@@ -1,5 +1,5 @@
 import quex.engine.generator.state_coder.transition as transition
-from   quex.input.setup                                  import setup as Setup
+from   quex.blackboard                                  import setup as Setup
 from   quex.engine.interval_handling                import Interval
 
 import sys
