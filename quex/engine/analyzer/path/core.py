@@ -2,6 +2,7 @@
 from   quex.engine.interval_handling         import Interval
 from   quex.engine.analyzer.path.path        import CharacterPath
 import quex.engine.analyzer.path.path_walker as     path_walker
+
 from   copy        import deepcopy, copy
 from   collections import defaultdict
 """
@@ -86,8 +87,8 @@ from   collections import defaultdict
    loss.
 
 """
-def do(SM, UniformityF):
-    path_list = find_begin(SM, SM.init_state_index, SM.init_state_index, UniformityF)
+def do(TheAnalyzer, UniformityF):
+    path_list = find_begin(TheAnalyzer, TheAnalyzer.init_state_index, TheAnalyzer.init_state_index, UniformityF)
 
     __filter_redundant_paths(path_list)
 
@@ -103,7 +104,7 @@ def do(SM, UniformityF):
     # Group the paths according to their 'skeleton'. If uniformity is required
     # then this is also a grouping criteria. The result is a list of path walkers
     # that can walk the paths. They can act as AnalyzerState-s for code generation.
-    return path_walker.group(path_list)
+    return path_walker.group(path_list, TheAnalyzer, UniformityF)
 
 def __filter_redundant_paths(path_list):
     """Due to the search algorithm, it is not safe to assume that there are
