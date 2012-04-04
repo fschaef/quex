@@ -2,6 +2,7 @@
 #define QUEX_NAME(X) (X)
 #include <quex/code_base/bom>
 #include <quex/code_base/bom.i>
+#include <support/C/hwut_unit.h>
 
 
 int
@@ -22,12 +23,14 @@ main(int argc, char** argv)
     FILE*          fh = 0x0;
     QUEX_TYPE_BOM  bom = QUEX_BOM_NONE;
 
+    hwut_info("BOM Snap: FILE\n");
+
     for(iterator = file_names; *iterator != 0x0; ++iterator ) {
         fh = fopen(*iterator, "rb");
-        bom = QUEX_NAME(bom_snap)(fh);
+        bom = quex_bom_snap(fh);
 
         printf("%s\n", *iterator);
-        printf("   CODEC: %s\n", QUEX_NAME(bom_name)(bom));
+        printf("   CODEC: %s\n", quex_bom_name(bom));
         printf("   BYTES: ");
         while( ! feof(fh) )
         {
