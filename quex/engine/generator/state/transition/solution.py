@@ -79,29 +79,12 @@ from   math                  import log
 
 E_Type = Enum("SWITCH_CASE", "BISECTION", "COMPARISON_SEQUENCE", "TRANSITION")
 
-#class Cost:
-#    def __init__(self, C, M):
-#        self.computation = C
-#        self.memory      = M
-#
-#class CostRecord:
-#    def __init__(self, TriggerMap, Begin, End):
-#
-#        self.branch_table = CostRecord.get_branch_table_cost(TriggerMap, Begin, End)
-#        self.linear_cmp   = CostRecord.get_linear_cmp_cost(TriggerMap, Begin, End)
-#        self.bisection    = CostRecord.get_bisection_cost(TriggerMap, Begin, End)
-#
-#    @staticmethod
-#    def get_branch_table_cost(TriggerMap, Begin, End):
-#        pass
-#    def get_linear_cmp_cost(TriggerMap, Begin, End):
-#        pass
-#    def get_bisection_cost(TriggerMap, Begin, End):
-#        pass
-
 def get(TriggerMap, 
         size_all_intervals=None, 
         size_all_drop_out_intervals=None):
+    """See file 'solution-new.py' for an approach of a more sophisticated
+       implementation.
+    """
     TriggerSetN       = len(TriggerMap)
 
     if TriggerSetN == 1:
