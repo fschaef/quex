@@ -103,5 +103,6 @@ elif "non-numeric" in sys.argv:
     test("[\\v\\a] => grid variable kongo;>")
     test("[\\v\\a] => space variable2;>")
     test("[\\v\\a] => space variable 2;>")
+    test("\\default => space variable;>")
     test(">")
     test("/* empty will do */>")
