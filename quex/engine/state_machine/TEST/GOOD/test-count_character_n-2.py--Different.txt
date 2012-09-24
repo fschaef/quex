@@ -239,7 +239,6 @@ info  = {
 }
 
 expr. = "a"|"c"|"e"|"g"
-char-n =  VOID
 info  = {
     line_n_increment                    = 0;
     column_index                        = VOID;
@@ -252,7 +251,6 @@ info  = {
 }
 
 expr. = X("a"|"x"?|"e"|"g")
-char-n =  VOID
 info  = {
     line_n_increment                    = 0;
     column_index                        = VOID;
@@ -289,7 +287,6 @@ info  = {
 }
 
 expr. = abc("123"|("ABC"|"XYZ"))"123"("AAA"|"BBB"|"CCC")xyz
-char-n =  VOID
 info  = {
     line_n_increment                    = 0;
     column_index                        = VOID;
@@ -302,7 +299,6 @@ info  = {
 }
 
 expr. = abc("123"|("ABCD"|"XYZ"))"123"("AAA"|"BBB"|"CCC")xyz
-char-n =  VOID
 info  = {
     line_n_increment                    = 0;
     column_index                        = VOID;
@@ -313,3 +309,4 @@ info  = {
     grid_step_size_by_lexeme_length     = VOID;
     
 }
+
