@@ -3,17 +3,17 @@ import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
-import quex.input.regular_expression.engine  as regex
+import quex.input.regular_expression.engine               as regex
 import quex.engine.state_machine.algebra.complement_begin as complement_begin
-import quex.engine.state_machine.algebra.union as union
-import quex.engine.state_machine.algebra.intersection as intersection
-import quex.engine.state_machine.check.special as special
-import quex.engine.state_machine.check.identity as identity
-import quex.engine.state_machine.check.superset as superset
-import quex.engine.state_machine.algorithm.beautifier as beautifier
+import quex.engine.state_machine.algebra.union            as union
+import quex.engine.state_machine.algebra.intersection     as intersection
+import quex.engine.state_machine.check.special            as special
+import quex.engine.state_machine.check.identity           as identity
+import quex.engine.state_machine.check.superset           as superset
+import quex.engine.state_machine.algorithm.beautifier     as beautifier
 
 if "--hwut-info" in sys.argv:
-    print "Cut"
+    print "Complement Begin: Cut patterns from P that begin with Q."
     print "CHOICES: 0, 1, 2, 3, 4, 5;"
     sys.exit(0)
 
@@ -51,7 +51,10 @@ def test(A, B):
 #test('"1BAC"|"1BBC"', '"1ABC"')
 
 if "0" in sys.argv:
-    test('[0-9]+', '[0-9]')
+    test('[0-9]+',    '[0-9]')
+    test('[0-9]+',    '0')
+    test('[0-9]+',    '01')
+    test('[0-9]{2,}', '01')
     test('123', '123(4?)')
     test('12', '1(2?)')
     test('1', '1(2?)')
