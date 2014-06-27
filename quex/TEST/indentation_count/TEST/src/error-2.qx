@@ -12,8 +12,7 @@ mode X {
 mode Y : X 
 <indentation: 
     (\r\n)|\n => newline; 
-    [\t]      => grid 4; 
-    [ ]       => space; 
+    [ \t]     => whitespace; 
 >
 {
     a => QUEX_TKN_A;
