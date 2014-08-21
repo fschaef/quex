@@ -64,8 +64,7 @@ def test(TM_plain):
         for interval, target in TM_plain
     )
     print_tm(tm)
-    moat = tm.get_most_often_appearing_target()
-    node = ComparisonSequence(copy(tm), moat)
+    node = ComparisonSequence(copy(tm))
     print "    ---"
     tm, default = ComparisonSequence.optimize(tm)
     print_tm(tm)
