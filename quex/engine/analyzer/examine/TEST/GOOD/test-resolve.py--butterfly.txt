@@ -31,11 +31,11 @@ Mouth States (Resolved):
 Mouth States (Unresolved):
   01
 
-  from 00 
+  from  0 
          Accepter:
            MATCH_FAILURE
          InputOffsetDb:
            [MATCH_FAILURE] offset: 0
      
-  from 04 <void>
-  from 05 <void>
+  from  4 <void>
+  from  5 <void>
