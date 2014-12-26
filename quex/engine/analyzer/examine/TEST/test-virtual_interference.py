@@ -3,64 +3,97 @@ import os
 import sys
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
-from quex.engine.state_machine.core                             import StateMachine
+from quex.engine.state_machine.core                             import StateMachine, State
+from quex.engine.state_machine.state.single_entry               import SingleEntry
 from quex.engine.state_machine.TEST.helper_state_machine_shapes import *
+from quex.engine.operations.se_operations                       import SeAccept
 from quex.engine.analyzer.examine.TEST.helper                   import *
+from quex.engine.analyzer.examine.state_info                    import *
 from quex.engine.analyzer.examine.acceptance                    import RecipeAcceptance
 from quex.engine.analyzer.examine.core                          import Examiner, \
                                                                        LinearStateWalker
-from quex.engine.misc.tools import none_is_None
-from quex.blackboard import E_IncidenceIDs, E_PreContextIDs
+from quex.blackboard import E_PreContextIDs
+from copy import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "Dead Locks: Virtual Interference;"
-    print "CHOICES: fork, fork2, butterfly, long_loop;"
+    print "Virtual Interference: Acceptance;"
+    print "CHOICES: restore-all, sequence;"
     sys.exit()
 
-name             = sys.argv[1]
-sm, state_n, pic = get_sm_shape_by_name(name)
-
-print pic
-
-add_SeAccept(sm, sm.init_state_index, E_IncidenceIDs.MATCH_FAILURE)
-add_SeStoreInputPosition(sm, 1L, 77L)
-if state_n > 3:    add_SeAccept(sm, 3L, 33L, 333L)
-if state_n > 3:    add_SeAccept(sm, 4L, 44L)
-if state_n > 3:    add_SeAccept(sm, 3L, 33L, 333L)
-if state_n > 6:    add_SeAccept(sm, 6L, 66L, 666L)
-# Post-Context: Store in '1', restore in '7'
-if state_n > 7:    add_SeAccept(sm, 7L, 77L, E_PreContextIDs.NONE, True)
-print
-
-examiner        = Examiner(sm, RecipeAcceptance)
-examiner.categorize()
-springs         = examiner.setup_initial_springs()
-unresolved_set  = examiner.resolve(springs)
-examiner._interfere_virtually(unresolved_set)
-
-def print_recipe(si, R):
+def print_recipe(si, R, UndeterminedSet):
     if R is None: 
-        print "  %02i <void>" % (si)
+        print "  %02i <void> (ERROR!)" % si
     else:
-        print "  %02i %s" % (si, str(R).replace("\n", "\n     "))
-
-def print_entry_recipe_db(si, EntryRecipeDb):
-    print "  %02i\n" % si
-    for from_si, recipe in sorted(EntryRecipeDb.iteritems()):
-        if recipe is None: 
-            print "  from %02s <void>" % from_si
+        if UndeterminedSet is None:
+            undetermined_str = "ALL(ERROR!)"
         else:
-            print "  from %02s \n     %s" % (from_si, str(recipe).replace("\n", "\n     "))
+            undetermined_str = str(sorted(list(UndeterminedSet)))
 
-print "Linear States:"
-for si, info in examiner.linear_db.iteritems():
-    print_recipe(si, info.recipe)
+        print "  %02i %s    Undetermined: %s" % (si, str(R).replace("\n", "\n     "), 
+                                               undetermined_str)
 
-print "Mouth States (Resolved):"
-for si, info in examiner.mouth_db.iteritems():
-    print_recipe(si, info.recipe)
-    # There should be no entry with undetermiend recipe
-    for from_si, recipe in info.entry_recipe_db.iteritems():
-        if recipe is not None: continue
-        print "ERROR: Entry recipe from state '%i' not determined." % from_si
+def get_MouthStateInfo(AcceptanceScheme, SingleEntry):
+    info   = MouthStateInfo(FromStateIndexSet=set([0L, 1L]))
+    recipe_before = RecipeAcceptance(deepcopy(AcceptanceScheme), {})
+    entry_recipe  = RecipeAcceptance.accumulate(recipe_before, SingleEntry)
+    info.entry_recipe_db = {
+        0: None,
+        1: entry_recipe,
+    }
+    return info
+
+def set_SingleEntry(sm, StateIndex, TheSingleEntry):
+    sm.states[StateIndex] = State()
+    sm.states[StateIndex].single_entry = TheSingleEntry
+
+if "restore-all" in sys.argv:
+    scheme = [ 
+        RecipeAcceptance.RestoreAcceptance
+    ]
+else:
+    scheme = [ 
+        SeAccept(1111L, 11L, True), 
+        SeAccept(2222L, 22L, True), 
+        SeAccept(3333L, E_PreContextIDs.NONE, True) 
+    ]
+
+single_entry_1 = SingleEntry.from_iterable([])
+single_entry_2 = SingleEntry.from_iterable([ SeAccept(4444L, E_PreContextIDs.NONE, False) ])
+single_entry_3 = SingleEntry.from_iterable([ SeAccept(5555L, 55L, False) ])
+single_entry_4 = SingleEntry.from_iterable([
+    SeAccept(1111L, 11L, True), 
+    SeAccept(2222L, 22L, True), 
+])
+
+sm = StateMachine()
+# Empty 'op(i)'
+print "State 1: Empty op(i)"
+set_SingleEntry(sm, 1L, single_entry_1)
+
+print "State 2: Overwriting op(i)"
+set_SingleEntry(sm, 2L, single_entry_2)
+
+print "State 3: Concatenating op(i)"
+set_SingleEntry(sm, 3L, single_entry_3)
+
+print "State 4: Concatenating longer op(i)"
+set_SingleEntry(sm, 4L, single_entry_4)
+
+examiner = Examiner(sm, RecipeAcceptance)
+
+# For the test, only 'examiner.mouth_db' and 'examiner.recipe_type'
+# are important.
+
+examiner.mouth_db[1L] = get_MouthStateInfo(scheme, single_entry_1)
+examiner.mouth_db[2L] = get_MouthStateInfo(scheme, single_entry_2)
+examiner.mouth_db[3L] = get_MouthStateInfo(scheme, single_entry_3)
+examiner.mouth_db[4L] = get_MouthStateInfo(scheme, single_entry_4)
+
+
+examiner._interfere_virtually(set([1L, 2L, 3L, 4L]))
+
+print "Mouth States After:"
+for si, info in sorted(examiner.mouth_db.iteritems()):
+    print_recipe(si, info.recipe, info.undetermined_register_set)
+    print
 
