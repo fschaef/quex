@@ -15,7 +15,7 @@ from quex.blackboard import E_PreContextIDs
 from copy import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "Interference: Homogeneous Acceptance;"
+    print "Interference: Inhomogeneous Acceptance;"
     print "CHOICES: 2-entries, 3-entries;"
     print "SAME;"
     sys.exit()
@@ -23,17 +23,6 @@ if "--hwut-info" in sys.argv:
 choice  = sys.argv[1].split("-")
 entry_n = int(choice[0])
 
-def print_recipe(si, R, UndeterminedSet):
-    if R is None: 
-        print "  %02i <void> (ERROR!)" % si
-    else:
-        if UndeterminedSet is None:
-            undetermined_str = "ALL(ERROR!)"
-        else:
-            undetermined_str = str(sorted(list(UndeterminedSet)))
-
-        print "  %02i %s    Undetermined: %s" % (si, str(R).replace("\n", "\n     "), 
-                                               undetermined_str)
 
 def get_array(EntryN, AcceptanceScheme):
     def get_entry(i, AcceptanceScheme):
@@ -57,9 +46,15 @@ def get_MouthStateInfo(EntryN, AcceptanceScheme):
         info.entry_recipe_db[i] = recipe
     return info
 
-scheme_restore  = [ RecipeAcceptance.RestoreAll(0L) ]
-scheme_simple   = [ get_SeAccept(1111L, E_PreContextIDs.NONE, False) ]
-scheme_simple2  = [ get_SeAccept(2222L, 22L,                  True) ]
+scheme_restore  = [ 
+    RecipeAcceptance.RestoreAcceptance 
+]
+scheme_simple   = [ 
+    get_SeAccept(1111L, E_PreContextIDs.NONE, False) 
+]
+scheme_simple2  = [ 
+    get_SeAccept(2222L, 22L,                  True) 
+]
 scheme_list     = [ 
     get_SeAccept(3333L, 33L, True), 
     get_SeAccept(4444L, 44L, True), 
@@ -76,8 +71,4 @@ examiner.mouth_db[4L] = get_MouthStateInfo(entry_n, scheme_list)
 
 examiner._interfere(set([1L, 2L, 3L, 4L]))
 
-print "Mouth States:"
-for si, info in examiner.mouth_db.iteritems():
-    print_recipe(si, info.recipe, info.undetermined_register_set)
-    print
-
+print_interference_result(examiner.mouth_db)
