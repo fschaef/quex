@@ -1,11 +1,12 @@
 Mouth States:
-Common Acceptance Scheme:
-      0
+##Common Acceptance Scheme:
+##      0
+##
+##Input Pointer Offset Schemes:
+##          0         1         
+##   0: <reload>,       -1, 
 
-Input Pointer Offset Schemes:
-   0: <*>, -1, 
-
-Snapshot Map Schemes:
+##Snapshot Map Schemes:
 
 Output Recipe:
   01     Accepter:
@@ -16,13 +17,14 @@ Output Recipe:
            (PositionRegister, 0L)@1
      
 --------------------------------------------------------------------
-Common Acceptance Scheme:
-      0
+##Common Acceptance Scheme:
+##      0
+##
+##Input Pointer Offset Schemes:
+##          0         1         
+##   0:       -1,      999, 
 
-Input Pointer Offset Schemes:
-   0: -1, 999, 
-
-Snapshot Map Schemes:
+##Snapshot Map Schemes:
 
 Output Recipe:
   02     Accepter:
@@ -33,14 +35,15 @@ Output Recipe:
            (PositionRegister, 0)@2
      
 --------------------------------------------------------------------
-Common Acceptance Scheme:
-      0
+##Common Acceptance Scheme:
+##      0
+##
+##Input Pointer Offset Schemes:
+##          0         1         
+##   0:       -1,       -1, 
+##   1:       -2,      998, 
 
-Input Pointer Offset Schemes:
-   0: -1, 
-   1: -2, 998, 
-
-Snapshot Map Schemes:
+##Snapshot Map Schemes:
 
 Output Recipe:
   03     Accepter:
@@ -52,15 +55,16 @@ Output Recipe:
            (PositionRegister, 1)@3
      
 --------------------------------------------------------------------
-Common Acceptance Scheme:
-      0
+##Common Acceptance Scheme:
+##      0
+##
+##Input Pointer Offset Schemes:
+##          0         1         
+##   0:       -1,       -1, 
+##   1:       -2,       -2, 
+##   2:       -3,      997, 
 
-Input Pointer Offset Schemes:
-   0: -1, 
-   1: -2, 
-   2: -3, 997, 
-
-Snapshot Map Schemes:
+##Snapshot Map Schemes:
 
 Output Recipe:
   04     Accepter:
