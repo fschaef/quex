@@ -53,7 +53,7 @@ test_file(const char* FileName, const char* Codec, const char* FileStem)
      * containing the REFERENCE data and the INPUT file are the SAME.        */
     const char*               ref_file_name = find_reference(FileStem); 
     ByteLoader*               byte_loader   = ByteLoader_FILE_new_from_file_name(FileName);
-    QUEX_NAME(Converter)*     converter     = QUEX_NAME(Converter_ICU_new)();
+    QUEX_NAME(Converter)*     converter     = QUEX_NAME(Converter_ICU_new)(Codec, 0x0);
     QUEX_NAME(BufferFiller)*  filler;  
     const size_t              MemorySize  = true ? 5 : 16;
     QUEX_TYPE_CHARACTER       memory[MemorySize];
@@ -63,8 +63,7 @@ test_file(const char* FileName, const char* Codec, const char* FileStem)
         hwut_verify(false);
     }
 
-    filler = QUEX_NAME(BufferFiller_Converter_new)(byte_loader, converter, 
-                                                   Codec, 0x0, 7);
+    filler = QUEX_NAME(BufferFiller_Converter_new)(byte_loader, converter, 7);
 
     /* If file was not opened in binary mode no converter filler is created! */
     __quex_assert(filler); 
