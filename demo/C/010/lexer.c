@@ -69,8 +69,8 @@ main(int argc, char** argv)
  *     "copy"      --> user provides content to be copied into its 'place'.
  *                                                                           */
 {        
-    CLexer   qlex;
-    MemoryChunk       chunk = { 0, 0 };
+    CLexer        qlex;
+    MemoryChunk   chunk = { 0, 0 };
     CToken        token[2];       /* For 'syntactic', the second token
     *                                  * is redundant.                       */
     CToken*       prev_token;     /* For 'syntactic', the previous token
