@@ -37,26 +37,11 @@
 ------------------------------------------------------------------------
 */
 
-#include <quex/code_base/test_environment/TestAnalyzer-configuration>
-#include <quex/code_base/buffer/filler/BufferFiller.i>
-#include <quex/code_base/buffer/loader/ByteLoader_Memory>
-#include <quex/code_base/buffer/loader/ByteLoader_Memory.i>
-#include <quex/code_base/buffer/Buffer_debug.i>
-#include <quex/code_base/buffer/Buffer.i>
-#include <quex/code_base/MemoryManager>
-#include <quex/code_base/converter_helper/from-unicode-buffer.i>
-#include <quex/code_base/single.i>
-#include <hwut_unit.h>
+#include "commonly_pasted.c"
 #include <forward-gen.h>
 
 
-static const QUEX_TYPE_CHARACTER  PseudoFile[] = {
-   1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 11, 12, 13, 14, 15, 16, 
-   17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
-};
-#define PSEUDO_FILE_SIZE  sizeof(PseudoFile)
-
-static void                 test_load_forward(QUEX_NAME(Buffer)* buffer);
+static ptrdiff_t            test_load_forward(QUEX_NAME(Buffer)* buffer);
 static QUEX_TYPE_CHARACTER* random_between(QUEX_TYPE_CHARACTER* A, QUEX_TYPE_CHARACTER* B);
 static ptrdiff_t            walk_forward(ptrdiff_t ReadPDelta, ptrdiff_t LexemeStartPDelta);
 
@@ -65,6 +50,13 @@ main(int argc, char**argv)
 {
     G_t    it;
     int    count = 0;
+
+    if( argc > 1 && strcmp(argv[1], "--hwut-info") == 0 ) {
+        printf("Buffer_load_forward: (BPC=%i, FB=%i);\n", 
+               sizeof(QUEX_TYPE_CHARACTER),
+               (int)QUEX_SETTING_BUFFER_MIN_FALLBACK_N);
+        return 0;
+    }
 
     G_init(&it);
     while( G_next(&it) ) {
@@ -88,7 +80,8 @@ walk_forward(ptrdiff_t ReadPDelta, ptrdiff_t LexemeStartPDelta)
     const int                     MemorySize = 5;
 
     QUEX_NAME(ByteLoader_Memory_construct)(&loader, 
-                                           &PseudoFile[0], &PseudoFile[PSEUDO_FILE_SIZE]);
+                                           (uint8_t*)&PseudoFile[0], 
+                                           (const uint8_t*)&PseudoFile[PSEUDO_FILE_SIZE]);
     filler = QUEX_NAME(BufferFiller_new)(&loader.base, 
                                          (QUEX_NAME(Converter)*)0, 0);
 
@@ -106,13 +99,12 @@ walk_forward(ptrdiff_t ReadPDelta, ptrdiff_t LexemeStartPDelta)
         if( buffer._lexeme_start_p <= buffer._memory._front ) {
             buffer._lexeme_start_p = &buffer._memory._front[1];
         }
-        test_load_forward(&buffer);
-        ++count;
+        count += test_load_forward(&buffer);
     }
     return count;
 }
 
-static void
+static ptrdiff_t
 test_load_forward(QUEX_NAME(Buffer)* buffer) 
 {
     struct {
@@ -130,8 +122,7 @@ test_load_forward(QUEX_NAME(Buffer)* buffer)
     QUEX_TYPE_CHARACTER* NullP   = (QUEX_TYPE_CHARACTER*)0; 
     size_t               PositionRegisterN = 3;
     QUEX_TYPE_CHARACTER* (position_register[5]);
-    QUEX_TYPE_CHARACTER  expected;
-    QUEX_TYPE_CHARACTER* p;
+    ptrdiff_t            count = 0;
 
     position_register[0]       = PoisonP; 
     before.position_register_1 = position_register[1] = random_between(buffer->_lexeme_start_p, buffer->_read_p);
@@ -177,11 +168,12 @@ test_load_forward(QUEX_NAME(Buffer)* buffer)
     /* Make sure that the content has been loaded properly. From the 
      * variable 'pseudo_file' it can be previewed what the content is 
      * supposed to be.                                                   */
-    for(p=&buffer->_memory._front[1]; p != buffer->input.end_p ; ++p) {
-        expected = PseudoFile[buffer->input.character_index_begin + p - &buffer->_memory._front[1]];
-        hwut_verify(*p == expected);
-    }
+    count += verify_content(buffer);
+
+    hwut_verify(count == buffer->input.end_p - &buffer->_memory._front[1]);
     hwut_verify(buffer->input.end_p[0] == QUEX_SETTING_BUFFER_LIMIT_CODE);
+
+    return count + 1;
 }
 
 static QUEX_TYPE_CHARACTER*
