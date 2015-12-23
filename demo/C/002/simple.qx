@@ -1,4 +1,7 @@
-// -*- C++ -*-
+// -*- C++ -*-  vim:set ft=c:
+//
+// Default indentation handling setup, activated by '<inheritable: >'
+//_____________________________________________________________________________
 start = PROGRAM;
 
 mode END_OF_FILE :

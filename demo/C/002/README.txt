@@ -10,7 +10,7 @@ An indentation based analyzer produces tokens that indicate scope implicitly:
 This directory contains two examples of lexical analyzers:
 
   "simple.qx" defines a lexical analyzer that enables indentation scoping 
-              by then "<indentation>" tag, but does not customize it 
+              by the "<indentation>" tag, but does not customize it 
               further.
 
   "simple2.qx" demonstrates an example where 'whitespace', 'newline suppresser'
