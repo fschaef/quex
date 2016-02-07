@@ -41,10 +41,16 @@ class X:
                     s_idx = result.states[s_idx].target_map.get_resulting_target_state_index(byte)
 
                 # All acceptance flags must belong to the original state machine
-                for cmd in result.states[s_idx].single_entry:
-                    if cmd.__class__ != SeAccept: continue
-                    # HERE: As soon as something is wrong --> fire an exception
-                    assert cmd.acceptance_id() == self.id
+                if not any(cmd.acceptance_id() == self.id 
+                           for cmd in state.single_entry.get_iterable(SeAccept)):
+                    print 
+                    print "#sm.orig:  ", self.sm.get_string(NormalizeF=False, Option="hex")
+                    print "#sm.result:", SM.get_string(NormalizeF=False, Option="hex")
+                    print "#UCS: { interval: %s; value: %s; }" % (interval.get_string(Option="hex"), i)
+                    print "#Seq: ", ["0x%02X" % x for x in utf8_seq]
+                    print "#expected:", self.id
+                    print "#found:", cmd_list
+                    assert False
         print " (OK=%i)" % self.id
 
 def check_negative(SM, ImpossibleIntervals):
@@ -52,42 +58,42 @@ def check_negative(SM, ImpossibleIntervals):
     """
     print "Inverse Union Check:",
     for interval in ImpossibleIntervals:
-        for i in [interval.begin, (interval.end + interval.begin) / 2, interval.end - 1]:
+        front  = interval.begin
+        middle = (interval.end + interval.begin) / 2
+        back   = interval.end - 1
+        for i in [front, middle, back]:
             utf8_seq = unicode_to_utf8(i)
 
             # Apply sequence to state machine
-            s_idx = result.init_state_index
-            for byte in utf8_seq:
-                s_idx = result.states[s_idx].target_map.get_resulting_target_state_index(byte)
-                if s_idx is None: break
-            if s_idx is None: continue
+            state = result.apply_sequence(utf8_seq)
+            if state is None: continue
 
             # An acceptance state cannot be reached by a unicode value in ImpossibleIntervals
-            for cmd in result.states[s_idx].single_entry:
-                assert not cmd.is_acceptance()
+            assert not state.is_acceptance()
 
     print " (OK)"
 
-sets = map(lambda name: X(name),
-        ["Arabic", "Armenian", "Balinese", "Bengali", "Bopomofo", "Braille",
-            "Hanunoo", "Hebrew", "Hiragana", "Inherited", "Kannada",
-            "Katakana", "Kharoshthi", "Khmer", "Lao", "Latin", "Limbu", "Linear_B", "Malayalam",
-            "Mongolian", "Myanmar", "New_Tai_Lue", "Nko", "Ogham", "Old_Italic", "Old_Persian",
-            "Syriac", "Tagalog", "Tagbanwa", "Tai_Le", "Tamil", "Telugu", "Thaana", "Thai",
-            "Tibetan", "Tifinagh", "Ugaritic", "Yi"])
+sets = [ X(name)
+         for name in ["Arabic", "Armenian", "Balinese", "Bengali", "Bopomofo", "Braille",
+                      "Hanunoo", "Hebrew", "Hiragana", "Inherited", "Kannada",
+                      "Katakana", "Kharoshthi", "Khmer", "Lao", "Latin", "Limbu", "Linear_B", "Malayalam",
+                      "Mongolian", "Myanmar", "New_Tai_Lue", "Nko", "Ogham", "Old_Italic", "Old_Persian",
+                      "Syriac", "Tagalog", "Tagbanwa", "Tai_Le", "Tamil", "Telugu", "Thaana", "Thai",
+                      "Tibetan", "Tifinagh", "Ugaritic", "Yi"]
+]
 
-orig = get_combined_state_machine(map(lambda x: x.sm, sets))
+orig = get_combined_state_machine([x.sm for x in sets])
 print "Number of states in state machine:"
 print "   Unicode:       %i" % len(orig.states)
 result = trafo.do(orig)
 print "   UTF8-Splitted: %i" % len(result.states)
 
-for set in sets:
-    set.check(result)
+for x in sets:
+    x.check(result)
 
 union = NumberSet()
-for nset in map(lambda set: set.charset, sets):
-    union.unite_with(nset)
+for x in sets:
+    union.unite_with(x.charset)
 
 inverse_union = NumberSet(Interval(0, 0x110000))
 inverse_union.subtract(union)
