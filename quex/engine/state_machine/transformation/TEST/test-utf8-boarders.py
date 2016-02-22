@@ -34,15 +34,11 @@ from   quex.engine.misc.interval_handling                         import NumberS
 from   quex.engine.state_machine.transformation.utf8_state_split  import EncodingTrafoUTF8
 from   quex.engine.state_machine.core                             import StateMachine
 from   quex.engine.misc.utf8                                      import unicode_to_utf8
-import quex.engine.state_machine.index                            as     index
-import quex.engine.state_machine.TEST.helper_state_machine_shapes as     sms
-import quex.engine.state_machine.algorithm.beautifier             as     beautifier
 import quex.engine.state_machine.transformation.TEST.helper       as     helper
 
 
 from   quex.blackboard import setup as Setup, \
                               E_IncidenceIDs
-from   copy            import copy
 
 if "--hwut-info" in sys.argv:
     print "UTF8 Split: Repetition at Codec Boarders"
@@ -64,68 +60,16 @@ good_sequences = [
     unicode_to_utf8(x) for x in boarders
 ]
 
-def get_bad_sequences():
-    """Take each good sequence and implant a codec error at any possible byte
-    position.
+# Boarders of code unit ragnes which are encoding errors:
+bad_byte0s = [ 0x80, 0xBF, 0xFE, 0xFF ] # boarders of disallowed Byte[0]
+bad_byteNs = [ 0x00, 0x7F, 0xC0, 0xFF ] # boarders of disallowed Byte[>0]
 
-    RETURNS: List of bad sequences.
-    """
-    global good_sequences
-    bad_byte0s = [ 0x80, 0xBF, 0xFE, 0xFF ] # boarders of disallowed Byte[0]
-    bad_byteNs = [ 0x00, 0x7F, 0xC0, 0xFF ] # boarders of disallowed Byte[>0]
-    result     = []
-    for sequence in good_sequences:
-        # Implement a couple of bad sequences based on the good sequence.
-        for i, lexatom in enumerate(sequence):
-            if i == 0: bad_lexatoms = bad_byte0s
-            else:      bad_lexatoms = bad_byteNs
-            for bad in bad_lexatoms:
-                bad_copy    = copy(sequence)
-                bad_copy[i] = bad
-                result.append(bad_copy)
-    return result
+sm = helper.generate_sm_for_boarders(boarders, EncodingTrafoUTF8())
 
-def generate_sm():
-    sm = StateMachine()
-    for ucs_char in boarders:
-        target_idx = index.get() 
-        sms.line(sm, sm.init_state_index, 
-                 (ucs_char, target_idx), (ucs_char, target_idx))
-        sm.states[target_idx].set_acceptance()
-
-    verdict_f, result = EncodingTrafoUTF8().do_state_machine(sm, beautifier)
-    assert verdict_f
-    return result
-
-def sequence_string(Sequence):
-    return "".join("%02X." % x for x in Sequence)[:-1]
-
-def result_string(state):
-    if state is None:
-        return "None"
-    elif state.has_acceptance_id(E_IncidenceIDs.BAD_LEXATOM):
-        return "Bad Lexatom"
-    elif state.is_acceptance():
-        return "Accept"
-    else:
-        return "No Accept"
-
-sm = generate_sm()
+bad_sequence_list = helper.get_bad_sequences(good_sequences, bad_byte0s, bad_byteNs)
 
 if True:
-    print
-    print "Good Sequences: ________________________________________________________"
-    print
-    for sequence in good_sequences:
-        state = sm.apply_sequence(sequence, StopAtBadLexatomF=True)
-        print "%s: %s" % (result_string(state), sequence_string(sequence))
-           
-    print
-    print "Bad Sequences: _________________________________________________________"
-    print
-    for sequence in get_bad_sequences():
-        state = sm.apply_sequence(sequence, StopAtBadLexatomF=True)
-        print "%s: %s" % (result_string(state), sequence_string(sequence))
+    helper.test_good_and_bad_sequences(sm, good_sequences, bad_sequence_list)
 
 else:
     # Check on isolated sequence (debugging)
@@ -137,6 +81,5 @@ else:
         si = sm.states[si].target_map.get_resulting_target_state_index(lexatom)
         if si is None: break
         print "#si:", si, sm.states[si]
-
 
 #helper.show_graphviz(sm)
