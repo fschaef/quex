@@ -7,7 +7,7 @@ import quex.input.regular_expression.engine   as regex
 import quex.engine.state_machine.check.outrun as outrun_check
 
 if "--hwut-info" in sys.argv:
-    print "Commonality Checker"
+    print "Outrun - Matching Same and More"
     # print "CHOICES: True, False, Pre-Post-Contexts-True, Pre-Post-Contexts-False;"
     sys.exit(0)
     
