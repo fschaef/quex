@@ -24,7 +24,7 @@ main(int argc, char** argv)
 {        
     using namespace quex;
     CLexer*            lexer;
-    CToken*            token = (CToken*)0;
+    CToken*            token;
     QUEX_NAME(Feeder)* feeder;
     size_t             received_n;
     uint8_t*           rx_content_p;
@@ -32,27 +32,24 @@ main(int argc, char** argv)
     lexer  = new QUEX_TYPE_ANALYZER((QUEX_NAME(ByteLoader)*)0, CODEC_NAME);
     feeder = new QUEX_NAME(Feeder)(lexer, QUEX_TKN_BYE);
 
+    token = (CToken*)0;
     while( ! token || token->_id != QUEX_TKN_BYE ) {
 
-        received_n = receiver_get_pointer_to_received(&rx_content_p);
+        if( ! token ) {
+            received_n = receiver_get_pointer_to_received(&rx_content_p);
 
-        feeder->feed(&rx_content_p[0], &rx_content_p[received_n]);
+            feeder->feed(&rx_content_p[0], &rx_content_p[received_n]);
 
-        show_buffer(lexer, &rx_content_p[0], &rx_content_p[received_n]);
-
-        while( (token = feeder->deliver()) != 0 ) {
-            /* token == NULL, if the feeder only requires more content.
-             * else,          if a valid token that has been returned.       */
-
-            if( token ) {
-                printf("   TOKEN: %s\n", token->get_string().c_str());
-                if( token->_id == QUEX_TKN_BYE ) break;
-            }
+            show_buffer(lexer, &rx_content_p[0], &rx_content_p[received_n]);
         }
 
-        /* 'token == 0', means 'request to refill'. That is, all content of 
-         * 'rx_content_p' has been consumed or copied into internal buffer.   
-         * => 'rx_content_p' can be freed.                                   */
+        token = feeder->deliver();
+        /* token == NULL, if the feeder only requires more content.
+         * else,          if a valid token that has been returned.       */
+
+        if( token ) {
+            printf("   TOKEN: %s\n", token->get_string().c_str());
+        }
     }
 
     show_buffer(lexer, &rx_content_p[0], &rx_content_p[received_n]);
