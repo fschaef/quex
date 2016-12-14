@@ -48,8 +48,11 @@ $INCLUDE_CONVERTER_DECLARATION
     
         const std::string 
         pretty_char_text() const
-        /* Provides a somehow pretty-print of the text in the token. */
+        /* Provides a somehow pretty-print of the text in the token.          */
         {
+            /* Compiler complains => Are you using 'wchar_t' or 'wistream' ? 
+             * => Add file '$QUEX_PATH/quex/code_base/token/CppWChar.qx' to 
+             *    the list of quex input files.                               */
             std::string             tmp = $CONVERTER_STRING(self.text);
             std::string::size_type  pos = 0;
 
@@ -60,20 +63,6 @@ $INCLUDE_CONVERTER_DECLARATION
             return tmp;
         }
 
-#       if ! defined(__QUEX_OPTION_WCHAR_T_DISABLED)
-        const std::wstring 
-        pretty_wchar_text() const
-        {
-            std::wstring             tmp = $CONVERTER_WSTRING(self.text);
-            std::wstring::size_type  pos = 0;
-
-            while( (pos = tmp.find(L"\n") ) != __string::npos ) tmp.replace(pos, (size_t)1, L"\\n");
-            while( (pos = tmp.find(L"\t") ) != __string::npos ) tmp.replace(pos, (size_t)1, L"\\t");
-            while( (pos = tmp.find(L"\r") ) != __string::npos ) tmp.replace(pos, (size_t)1, L"\\r");
-
-            return tmp;
-        }
-#       endif
    }
 
    take_text {
