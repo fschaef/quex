@@ -43,8 +43,11 @@ main(int argc, char** argv)
     memset(&MemoryManager_UnitTest, 0, sizeof(MemoryManager_UnitTest));
 
     MemoryManager_UnitTest.allocation_addmissible_f = true;
+    MemoryManager_UnitTest.forbid_ByteLoader_f      = false;
+    MemoryManager_UnitTest.forbid_LexatomLoader_f   = false;
+    MemoryManager_UnitTest.forbid_BufferMemory_f    = false;
+    MemoryManager_UnitTest.forbid_InputName_f       = false;
     UserConstructor_UnitTest_return_value           = true;
-
 
     memset(&lexer[0], 0x5A, sizeof(lexer));            /* Poisson all memory. */
     lx = &lexer[0];
@@ -199,12 +202,6 @@ self_memory()
 {
     uint8_t memory[65536];
 
-    MemoryManager_UnitTest.forbid_ByteLoader_f    = false;
-    MemoryManager_UnitTest.forbid_LexatomLoader_f = false;
-    MemoryManager_UnitTest.forbid_BufferMemory_f  = false;
-    MemoryManager_UnitTest.forbid_InputName_f     = false;
-    UserConstructor_UnitTest_return_value         = true;
-
     memset(&memory[0], 0x5A, sizeof(memory));
     memory[0]       = QUEX_SETTING_BUFFER_LIMIT_CODE;
     memory[65536-1] = QUEX_SETTING_BUFFER_LIMIT_CODE;
@@ -215,7 +212,8 @@ self_memory()
     }
     ++lx;
     {
-        /* No alloaction of byte loader, lexatom loader or memory needed. */
+        /* Forbidding Allocation: ByteLoader, LexatomLoader, Memory
+         * => No Error!                                                       */
         MemoryManager_UnitTest.forbid_ByteLoader_f    = false;
         MemoryManager_UnitTest.forbid_LexatomLoader_f = false;
         MemoryManager_UnitTest.forbid_BufferMemory_f  = false;
