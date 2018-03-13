@@ -25,7 +25,7 @@ main(int argc, char** argv)
     printf("[END] number of tokens = %i\n", number_of_tokens);
     if( qlex.error_code != E_Error_None ) qlex.print_this(&qlex); 
 
-    QUEX_NAME(destruct)(&qlex);
+    quex_Easy_destruct(&qlex);
     return 0;
 }
 
