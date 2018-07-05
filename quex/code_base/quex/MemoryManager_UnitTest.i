@@ -7,8 +7,8 @@
  *
  * (C) Frank-Rene Schaefer                                                    */
 
-#ifndef __QUEX_INCLUDE_GUARD__MEMORY_MANAGER_UNIT_TEST_I
-#define __QUEX_INCLUDE_GUARD__MEMORY_MANAGER_UNIT_TEST_I
+#ifndef QUEX_INCLUDE_GUARD__QUEX__MEMORY_MANAGER_UNIT_TEST_I
+#define QUEX_INCLUDE_GUARD__QUEX__MEMORY_MANAGER_UNIT_TEST_I
 
 #ifdef   __cplusplus
 #include "test_cpp/lib/definitions"            
@@ -76,14 +76,14 @@ quex_MemoryManager_allocate(const size_t       ByteN,
     me = (uint8_t*)__QUEX_STD_malloc((size_t)ByteN);
 
     (void)Type;
-#   ifdef QUEX_OPTION_ASSERTS_EXT
+#   ifdef QUEX_OPTION_ASSERTS
     __QUEX_STD_memset((void*)me, 0xFF, ByteN);
 #   endif
 
     MemoryManager_UnitTest.allocation_n     += 1;
     MemoryManager_UnitTest.allocated_byte_n += ByteN;
 
-#   ifdef QUEX_OPTION_UNIT_TEST_MEMORY_MANAGER_VERBOSE
+#   ifdef QUEX_OPTION_UNIT_TEST_MEMORY_MANAGER_VERBOSE_EXT
     __QUEX_STD_printf("allocate: { adr: ((%p)); size: %i; }\n", (void*)me, (int)ByteN);
 #   endif
     return me;
@@ -120,7 +120,7 @@ quex_MemoryManager_free(void*              alter_ego,
     void* me = (void*)alter_ego;
     (void)Type;
 
-#   ifdef QUEX_OPTION_UNIT_TEST_MEMORY_MANAGER_VERBOSE
+#   ifdef QUEX_OPTION_UNIT_TEST_MEMORY_MANAGER_VERBOSE_EXT
     __QUEX_STD_printf("free:     { adr: ((%p)); }\n", (void*)me);
 #   endif
 
@@ -149,7 +149,7 @@ quex_MemoryManager_insert(uint8_t* drain_begin_p,  uint8_t* drain_end_p,
     if( DrainSize < size ) size = DrainSize;
 
     /* memcpy() might fail if the source and drain domain overlap! */
-#   ifdef QUEX_OPTION_ASSERTS_EXT 
+#   ifdef QUEX_OPTION_ASSERTS 
     if( drain_begin_p > source_begin_p ) __quex_assert(drain_begin_p >= source_begin_p + size);
     else                                 __quex_assert(drain_begin_p <= source_begin_p - size);
 #   endif
@@ -297,6 +297,6 @@ namespace quex {
 } /* namespace Quex */
 #endif
  
-#endif /*  __QUEX_INCLUDE_GUARD__MEMORY_MANAGER_I */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__MEMORY_MANAGER_I */
 
 
