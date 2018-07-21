@@ -1,0 +1,29 @@
+// Errors: on_bad_lexatom (Encoding UTF8);
+// CHOICES: bad-utf8-1st, bad-utf8-2nd, bad-utf8-3rd, bad-utf8-4th, good-utf8;
+token { X; NEWLINE; }
+
+header { 
+#include <stdio.h>
+#include <assert.h>
+}
+
+mode X :
+{
+    .+ => TK_X;
+    \n => TK_NEWLINE;
+
+    on_bad_lexatom { 
+        {
+            const QUEX_TYPE_LEXATOM* p;
+            printf("bad_lexatom: '0x%02X'\n", (int)BadLexatom); 
+            printf("lexeme:      ");
+            for(p=LexemeBegin; p != LexemeEnd; ++p) {
+                printf("%02X ", (int)*p);
+            }
+            printf("\n");
+            assert(Lexeme == LexemeBegin);
+            /* Error flag for bad lexatom is raised internally. */
+        }
+    }
+}
+

@@ -2,14 +2,28 @@
 // CHOICES: bad-utf16-1st, bad-utf16-2nd, good-utf16;
 token { X; NEWLINE; }
 
+header { 
+#include <stdio.h>
+#include <assert.h>
+}
+
 mode X :
 {
     .+ => TK_X;
     \n => TK_NEWLINE;
 
     on_bad_lexatom { 
-        printf("bad_lexatom: '0x%04X'\n", (int)BadLexatom); 
-        self.send(&self, TK_TERMINATION);
+        {
+            const QUEX_TYPE_LEXATOM* p;
+            printf("bad_lexatom: '0x%04X'\n", (int)BadLexatom); 
+            printf("lexeme:      ");
+            for(p=LexemeBegin; p != LexemeEnd; ++p) {
+                printf("%04X ", (int)*p);
+            }
+            printf("\n");
+            assert(Lexeme == LexemeBegin);
+            /* Error flag for bad lexatom is raised internally. */
+        }
     }
 }
 
