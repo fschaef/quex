@@ -1,3 +1,4 @@
+# -*- UTF8 -*-
 #! /usr/bin/env python
 import sys
 import generator_test
