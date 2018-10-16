@@ -30,7 +30,7 @@ add_executable(lexer lexer.c tiny/tiny.c)
 
 add_custom_command (
     OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/tiny/tiny.c
-    COMMAND quex -i ${CMAKE_CURRENT_SOURCE_DIR}/tiny.qx -o tiny --odir ${CMAKE_CURRENT_BINARY_DIR}/tiny --language C 
+    COMMAND quex -i ${CMAKE_CURRENT_SOURCE_DIR}/tiny.qx -o tiny --odir tiny --language C 
     DEPENDS tiny.qx
 )
 
