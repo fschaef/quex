@@ -6,7 +6,7 @@ Next Release:
      (/) Chapter 1
      (/) Chapter 2 
      (w) Chapter 3
-(/)  move repository to git
+(/)  migrate repository to git
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop
