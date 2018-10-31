@@ -5,6 +5,7 @@ import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 import quex.input.regular_expression.engine as core
+from   quex.engine.misc.file_in             import snap_until
 
 if "--hwut-info" in sys.argv:
     print "Basics: Snap string until (low level function)"
@@ -21,7 +22,7 @@ def test(the_string, ClosingDelimiter, OpenDelimiter=None):
     print "    closing delimiter  = " + repr(ClosingDelimiter)
     print "    --------------------------------------------------------"
     stream = StringIO.StringIO(the_string)
-    result = core.__snap_until(stream, ClosingDelimiter, OpenDelimiter)
+    result = snap_until(stream, ClosingDelimiter, OpenDelimiter)
     remainder = stream.read()
     print "    remaining string   = '%s'" % result
     print "    cut string         = '%s'" % remainder

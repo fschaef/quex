@@ -2,11 +2,11 @@ Next Release:
 
 (/) Complete CMakeLists.txt files for demos.
 (/)  UTs on CMakeLists.txt in demo/
+(/)  migrate repository to git
 (w)  Documentation, Documentation, Documentation 
      (/) Chapter 1
      (/) Chapter 2 
      (w) Chapter 3
-(/)  migrate repository to git
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop

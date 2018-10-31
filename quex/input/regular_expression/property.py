@@ -1,8 +1,8 @@
-from quex.engine.codec_db.unicode.parser    import ucs_property_db
-from quex.engine.misc.file_in         import skip_whitespace
-from quex.input.regular_expression.exception              import RegularExpressionException
+from quex.engine.codec_db.unicode.parser     import ucs_property_db
+from quex.engine.misc.file_in                import skip_whitespace, \
+                                                    snap_until
+from quex.input.regular_expression.exception import RegularExpressionException
 
-from quex.input.regular_expression.auxiliary import __snap_until 
 
 def do(stream):
     """Property expression: '\P{...}'
@@ -68,7 +68,7 @@ def __parse_property_expression(stream, PropertyLetter, EqualConditionPossibleF=
     if x != "{": 
         raise RegularExpressionException("Unicode property '\\%s' not followed by '{'." % PropertyLetter)
 
-    content = __snap_until(stream, "}")
+    content = snap_until(stream, "}")
     
     fields = content.split("=")
 

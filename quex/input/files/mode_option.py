@@ -374,13 +374,17 @@ def __parse_range_skipper_option(fh, identifier, new_mode):
     # Range state machines only accept 'strings' not state machines
     # Pattern: opener 'white space' closer 'white space' '>'
     skip_whitespace(fh)
-    opener_pattern = regular_expression.parse_non_precontexted_pattern(fh, identifier, ">",
-                                                                       AllowNothingIsFineF=False)
+    opener_pattern = regular_expression.parse(fh, identifier, ">", 
+                                              Name="skip_range",
+                                              AllowNothingIsFineF=False,
+                                              AllowPreContextF=False)
     _assert_pattern_constaints(opener_pattern, "Skip range opener", fh)
 
     skip_whitespace(fh)
-    closer_pattern = regular_expression.parse_non_precontexted_pattern(fh, identifier, ">",
-                                                                       AllowNothingIsFineF=True)
+    closer_pattern = regular_expression.parse(fh, identifier, ">",
+                                              Name="skip_range",
+                                              AllowNothingIsFineF=False, 
+                                              AllowPreContextF=False)
     _assert_pattern_constaints(closer_pattern, "Skip range closer", fh)
 
     opener_pattern.set_pattern_string("<%s open>" % identifier)

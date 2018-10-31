@@ -6,9 +6,13 @@ import quex.blackboard                      as     blackboard
 import quex.input.regular_expression.engine as     regex
 from   StringIO import StringIO
 
-def parse(Txt_or_File, AllowNothingIsFineF=False):
+def parse(Txt_or_File, AllowNothingIsFineF=False, Terminator=None, Name=None, 
+          AllowPreContextF=True, AllowPostContextF=True):
+    sh  = __stream(Txt_or_File)
+    pos = sh.tell()
 
-    pattern, dummy = __parse(Txt_or_File, AllowNothingIsFineF=AllowNothingIsFineF)
+    pattern, dummy = __parse(sh, AllowNothingIsFineF=AllowNothingIsFineF, 
+                             Terminator=Terminator, Name=Name)
 
     if     pattern.pre_context_trivial_begin_of_line_f \
        and len(blackboard.setup.buffer_encoding.do_single(ord('\n'))) != 1:
@@ -16,18 +20,14 @@ def parse(Txt_or_File, AllowNothingIsFineF=False):
                   "Number of code units for character 'newline' must be exactly 1.", 
                   fh=Txt_or_File)
 
-    return pattern
-
-def parse_non_precontexted_pattern(Txt_or_File, Name, Terminator, AllowNothingIsFineF=False):
-    sh  = __stream(Txt_or_File)
-    pos = sh.tell()
-
-    pattern, dummy = __parse(Txt_or_File, 
-                             Terminator          = Terminator,
-                             AllowNothingIsFineF = AllowNothingIsFineF)
-    if pattern.has_pre_context():
+    if not AllowPreContextF and pattern.has_pre_context():
         sh.seek(pos)
         error.log("Patterns in '%s' cannot contain pre-context." % Name, sh)
+
+    if not AllowPostContextF and pattern.has_post_context():
+        sh.seek(pos)
+        error.log("Patterns in '%s' cannot contain pre-context." % Name, sh)
+
     return pattern
 
 def parse_character_set(Txt_or_File, Terminator=None):

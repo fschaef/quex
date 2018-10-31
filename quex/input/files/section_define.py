@@ -44,32 +44,21 @@ def parse(fh):
 
         blackboard.shorthand_db[name] = value
 
-class FunctionCall:
-    def do(self, PatternDict):
-        # backup variables that are overwritten by local parameters
-        backup_dict = dict(
-            (name, value)
-            for name, value in PatternDict.iteritems()
-            if name in self.variable_names
-        )
-
-        # Parse the regular expression
-        result = regular_expression.parse(StringIO(self.function_body)).sm
-
-        # reset variables that have been temporarily overwritten
-        PatternDict.update(backup_dict)
-
-        return result
-
 def _parse_function(fh):
     signature_str = read_until_character(fh, ":")
     signature     = Signature.from_string(signature_str)
+    for arg in signature.argument_list:
+        if not arg.name:
+            error.log("Missing argument name in macro defitions.", fh)
+
     skip_whitespace(fh)
     # The function body remains a string until it is parsed at expansion time.
     function_body = read_until_character("\n").strip()
     name          = signature.function_name
-    value         = FunctionCall(signature, function_body,
-                                 Sr=SourceRef.from_FileHandle(fh))
+    value         = MacroCall(signature.function_name, 
+                              signature.argument_list,
+                              function_body,
+                              Sr=SourceRef.from_FileHandle(fh))
     return name, value
 
 def _parse_pattern(fh):

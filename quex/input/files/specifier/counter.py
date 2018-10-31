@@ -486,7 +486,8 @@ def _parse_definition_head(fh, IdentifierList):
     elif check(fh, "\\else"): 
         pattern = None
     else:                      
-        pattern = regular_expression.parse(fh)
+        pattern = regular_expression.parse(fh, AllowPreContextF=False, 
+                                           AllowPostContextF=False)
 
     skip_whitespace(fh)
     check_or_die(fh, "=>", " after character set definition.")

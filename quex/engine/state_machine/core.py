@@ -500,15 +500,15 @@ class DFA(object):
 
         Assumes: DFA is 'beautified'.
         """
-        if len(self.states) != 2:
-            return None
+        if len(self.states) != 2: return None
 
         # There can be only one target state from the init state
         target_map = self.get_init_state().target_map.get_map()
-        if len(target_map) != 1:
-            return None
+        if len(target_map) != 1: return None
 
-        return target_map.itervalues().next()
+        target, number_set = target_map.iteritems().next()
+        if self.states[target].has_transitions(): return None
+        return number_set
 
     def get_beginning_character_set(self):
         """Return the character set union of all triggers in the init state.

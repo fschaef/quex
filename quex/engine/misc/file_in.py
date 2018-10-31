@@ -382,6 +382,41 @@ def read_until_whitespace(fh):
         txt += tmp
         previous_tmp = tmp
 
+def snap_until(stream, ClosingDelimiter, OpeningDelimiter=None):
+     """Cuts the first letters of the utf8_string until an un-backslashed
+        Delimiter occurs.
+
+     TODO: may be this function can be replaced by the following.
+     """
+     cut_string = ""  
+     backslash_f = False
+     open_bracket_n = 1 
+     while 1 + 1 == 2:
+        letter = stream.read(1)
+        if letter == "": 
+            raise RegularExpressionException("Unable to find closing delimiter '%s'" % ClosingDelimiter)
+
+        cut_string += letter    
+
+        if letter == "\\": 
+            backslash_f = not backslash_f       
+            continue
+            
+        elif letter == ClosingDelimiter and not backslash_f: 
+            if open_bracket_n == 1: cut_string = cut_string[:-1]; break
+            open_bracket_n -= 1
+
+        elif letter == OpeningDelimiter and not backslash_f: 
+            # NOTE: if OpeningDelimiter is None, then this can never be the case!
+            open_bracket_n += 1
+
+        # if a backslash would have appeared, we would have 'continue'd (see above)
+        backslash_f = False    
+     else:
+        raise RegularExpressionException("Unable to find closing delimiter '%s'" % ClosingDelimiter)
+   
+     return cut_string
+
 def read_until_closing_bracket(fh, Opener, Closer,
                                IgnoreRegions = [ ['"', '"'],      # strings
                                                  ['\'', '\''],    # characters

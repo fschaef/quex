@@ -48,11 +48,9 @@ import quex.input.regular_expression.property                   as property
 from   quex.input.regular_expression.pattern                    import Pattern_Prep
 import quex.input.regular_expression.snap_backslashed_character as snap_backslashed_character
 import quex.input.regular_expression.snap_character_string      as snap_character_string
-from   quex.input.regular_expression.auxiliary                  import __snap_until, \
-                                                                       __debug_entry, \
+from   quex.input.regular_expression.debug                      import __debug_entry, \
                                                                        __debug_exit, \
-                                                                       __debug_print, \
-                                                                       snap_replacement
+                                                                       __debug_print
 
 import quex.engine.state_machine.construction.sequentialize    as sequentialize
 import quex.engine.state_machine.construction.parallelize      as parallelize
@@ -63,6 +61,8 @@ from   quex.engine.misc.interval_handling  import Interval, NumberSet
 import quex.engine.misc.error              as     error
 from   quex.engine.misc.file_in            import check, \
                                                   check_whitespace, \
+                                                  snap_until, \
+                                                  read_integer, \
                                                   skip_whitespace, \
                                                   read_identifier, \
                                                   optional_flags
@@ -437,7 +437,7 @@ def __snap_repetition_range(the_state_machine, stream):
     elif x == "*": result = repeat.do(the_state_machine)
     elif x == "?": result = repeat.do(the_state_machine, 0, 1)
     elif x == "{":
-        repetition_range_str = __snap_until(stream, "}")
+        repetition_range_str = snap_until(stream, "}")
         if len(repetition_range_str) and not repetition_range_str[0].isdigit():
             # no repetition range, so everything remains as it is
             stream.seek(position_0)
@@ -815,7 +815,7 @@ def snap_property_set(stream):
         skip_whitespace(stream)
         if check(stream, "{") == False:
             error.log("Missing '{' after '\\E'.", stream)
-        encoding_name = __snap_until(stream, "}").strip()
+        encoding_name = snap_until(stream, "}").strip()
         result = codec_db.get_supported_unicode_character_set(encoding_name)
         if result is None:
             error.log("Error occured at this place.", stream)
@@ -911,9 +911,96 @@ def snap_set_list(stream, set_operation_name, PatternDict):
                           stream)
             return __debug_exit(set_list, stream)
 
+def snap_replacement(stream, PatternDict, StateMachineF=True):
+    """Snaps a predefined pattern from the input string and returns the resulting
+       state machine.
+    """ 
+    skip_whitespace(stream)
+    pattern_name = read_identifier(stream)  
+    if pattern_name == "":
+        raise RegularExpressionException("Pattern replacement expression misses identifier after '{'.")
+    skip_whitespace(stream)
 
-   
+    error.verify_word_in_list(pattern_name, PatternDict.keys(),
+                             "Specifier '%s' not found in any preceeding 'define { ... }' section." % pattern_name, 
+                             stream)
 
+    reference = PatternDict[pattern_name]
+    assert    reference.__class__ == PatternShorthand \
+           or reference.__class__ == MacroCall
+
+    if not check(stream, "}"):
+        if reference.__class__ != MacroCall:
+            error.log("Must be a macro call.")
+        argument_setting_db = _parse_argument_setting(stream, 
+                                                      reference.variable_list, 
+                                                      pattern_name)
+        result              = reference.evaluate(argument_setting_db)
+    else:
+        # The replacement may be a state machine or a number set
+        if StateMachineF: result = reference.get_state_machine()
+        else:             result = reference.get_character_set()
+
+    if StateMachineF:
+        if not result.is_state_machine():
+            error.log("Replacement in state machine '%s' does not result in a state machine.\n" % pattern, 
+                      stream)
+        assert isinstance(state_machine, DFA)
+        assert not state_machine.has_specific_acceptance_id()
+    else:
+        if not StateMachineF and not result.is_character_set():
+            error.log("Replacement in character set '%s' is not a character set.\n" % pattern, 
+                      stream)
+        if character_set.is_empty():
+            error.warning("Referenced character set '%s' is empty." % pattern_name, stream)
+
+    return result
+
+def _parse_argument_setting(stream, VariableList, PatterName, PatternDict):
+    """VariableList: 
+        
+    list of tuples
+
+          (argment type, argument name, argument default value)
+    
+    RETURN: 
+          argument name --> (argument type, argument value)
+
+    If argument has not been specified, then the default value is taken.
+    """
+    def _check(stream, result, ArgName, ArgType):
+        if result is not None: return result
+        error.log("Missing %s for parameter '%s'." % (ArgType, ArgName), stream)
+
+    def _parse(stream, ArgName, ArgType, PatternDict):
+        if ArgType == "integer":
+            result = read_integer(stream)
+        else:
+            sm = __core(stream, PatternDict=PatternDict)
+            if   ArgType == "dfa": result = sm
+            elif ArgType == "set": result = sm.get_number_set()
+            else:                  assert False
+        return _check(stream, result, ArgName, ArgType)
+
+    result = {}
+    i      = -1
+    for i, arg in enumerate(VariableList):
+        skip_whitespace(stream)
+        if check(stream, "}"): i -= 1; break
+
+        arg_value = _parse(stream, arg.name, arg.type, PatternDict)
+        result[arg.name] = (arg.type, arg_value)
+    else:
+        skip_whitespace(stream)
+        if not check(stream, "}"): 
+            error.log("Missing closing '}' in macro expansion.", stream)
+
+    result.update(
+        (arg.name, (arg.type, arg.default)) for arg in VariableList[i+1:]
+    )
+
+    return result
+    
 def __error_check(ConditionLine, ConditionStream, Sm, stream, Name):
     condition_n = 0
     if   ConditionLine:   condition_n += 1
