@@ -18,3 +18,8 @@ expression:    'a+}'
 variable_list: [set x=[[55, 66]];]
 
 command line:1:error: Missing set for parameter 'x'.
+_____________________________________________________________
+expression:    'a b}'
+variable_list: [set x=[[55, 66]];]
+
+command line:1:error: Too many arguments in macro expansion 'unit test pattern'.

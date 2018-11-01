@@ -775,11 +775,11 @@ def snap_set_expression(stream, PatternDict):
     __debug_entry("set_expression", stream)
 
     result = snap_property_set(stream)
-    if result is not None: return result
+    if result is not None: return __debug_exit(result, stream)
 
     x = stream.read(2)
     if   x == "\\C":
-        return snap_case_folded_pattern(stream, PatternDict, NumberSetF=True)
+        result = snap_case_folded_pattern(stream, PatternDict, NumberSetF=True)
 
     elif x == "[:":
         result = snap_set_term(stream, PatternDict)
@@ -978,7 +978,6 @@ def _macro_evaluate(macro, ArgumentSettingDb, PatternDict):
 
     return result
 
-
 def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict):
     """VariableList: 
         
@@ -1019,7 +1018,7 @@ def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict)
     else:
         skip_whitespace(stream)
         if not check(stream, "}"): 
-            error.log("Missing closing '}' in macro expansion.", stream)
+            error.log("Too many arguments in macro expansion '%s'." % PatterName, stream)
 
     result.update(
         (arg.name, arg.default) for arg in VariableList[i+1:]
