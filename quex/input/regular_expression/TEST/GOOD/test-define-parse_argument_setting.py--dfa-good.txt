@@ -9,13 +9,13 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    ('dfa', init-state = 0L
+    init-state = 0L
     00000 
          == \1 ==> 00001
         
     00001 A
         
-    )
+    
 }
 
 _____________________________________________________________
@@ -29,14 +29,14 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    ('dfa', init-state = 0L
+    init-state = 0L
     00000 
          == 'a' ==> 00001
         
     00001 A
          == 'a' ==> 00001
         
-    )
+    
 }
 
 _____________________________________________________________
@@ -56,22 +56,22 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    ('dfa', init-state = 0L
+    init-state = 0L
     00000 
          == \1 ==> 00001
         
     00001 A
         
-    )
+    
 }
 y: {
-    ('dfa', init-state = 0L
+    init-state = 0L
     00000 
          == \2 ==> 00001
         
     00001 A
         
-    )
+    
 }
 
 _____________________________________________________________
@@ -91,23 +91,23 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    ('dfa', init-state = 0L
+    init-state = 0L
     00000 
          == 'a' ==> 00001
         
     00001 A
          == 'a' ==> 00001
         
-    )
+    
 }
 y: {
-    ('dfa', init-state = 0L
+    init-state = 0L
     00000 
          == \2 ==> 00001
         
     00001 A
         
-    )
+    
 }
 
 _____________________________________________________________
@@ -127,23 +127,23 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    ('dfa', init-state = 0L
+    init-state = 0L
     00000 
          == 'a' ==> 00001
         
     00001 A
          == 'a' ==> 00001
         
-    )
+    
 }
 y: {
-    ('dfa', init-state = 0L
+    init-state = 0L
     00000 
          == 'b' ==> 00001
         
     00001 A
          == 'b' ==> 00001
         
-    )
+    
 }
 

@@ -928,13 +928,11 @@ def snap_replacement(stream, PatternDict, StateMachineF=True):
                              stream)
 
     reference = PatternDict[pattern_name]
-    print "#reference:", reference.name
-    print "#reference:", reference.get_DFA()
     assert isinstance(reference, PatternShorthand)
 
     def _notify_if_error(result, TypeName):
         if result is not None: return
-        error.log("Replacement in '%s' does not result in a object of type '%s'.\n" % (pattern_name, TypeName),
+        error.log("Expansion of '%s' does not result in a object of type '%s'.\n" % (pattern_name, TypeName),
                   stream)
 
     if not check(stream, "}"):
@@ -960,11 +958,10 @@ def snap_replacement(stream, PatternDict, StateMachineF=True):
 
 def _macro_evaluate(macro, ArgumentSettingDb, PatternDict):
     # backup variables that are overwritten by local parameters
-    print "#ArgumentSettingDb:", ArgumentSettingDb
     backup_dict = dict(
         (name, setting)
         for name, setting in PatternDict.iteritems()
-        if name in macro.argument_list
+        if name in ArgumentSettingDb
     )
 
     PatternDict.update(
@@ -1001,10 +998,12 @@ def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict)
     def _parse(stream, ArgName, ArgType, PatternDict):
         if ArgType == "integer":
             result = read_integer(stream)
-        elif ArgType in ("dfa", "set"):
+        elif ArgType == "dfa":
             result = __core(stream, PatternDict=PatternDict)
-            if result is not None and result.get_number_set() is None: 
-                result = None
+        elif ArgType == "set":
+            result = __core(stream, PatternDict=PatternDict)
+            if result is not None:
+                result = result.get_number_set()
         else:
             assert False
         return _report_in_case_of_error(stream, result, ArgName, ArgType)

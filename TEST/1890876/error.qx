@@ -1,4 +1,5 @@
 define {
-C {B
+B something
 D {B}
+C {B
 }

@@ -1,7 +1,8 @@
-from   quex.engine.misc.tools         import typed
-from   quex.output.syntax_elements    import Argument
 from   quex.input.code.base           import SourceRef
+from   quex.engine.misc.tools         import typed
 from   quex.engine.state_machine.core import DFA
+from   quex.engine.misc.interval_handling  import Interval, NumberSet
+from   quex.output.syntax_elements    import Argument
 
 from   copy import deepcopy
 
@@ -16,21 +17,28 @@ class PatternShorthand:
         """A NumberSet is represented as 'DFA'. Only upon evaluation it can
         be seen whether the DFA can be represented as NumberSet.
         """
+        def _adapt(X):
+            # The 'PatternShorthand' can only contain 'integer' or 'DFA' objects
+            if isinstance(X, NumberSet): return DFA.from_character_set(X)
+            else:                        return X
+
         self.name    = Name
-        self.__value = Value
+        self.__value = _adapt(Value)
+
         if SourceReference is None: SourceReference = SourceRef()
         self.sr                 = SourceReference
         self.regular_expression = RE
 
     def get_DFA(self):
         if not isinstance(self.__value, DFA): return None
-        return self.__value.clone()
+        else:                                 return self.__value.clone()
 
     def get_NumberSet(self):
         if not isinstance(self.__value, DFA): return None
         result = self.__value.get_number_set()
+
         if result is None: return None
-        else:              result.clone()
+        else:              return result.clone()
 
     def get_MacroCall(self):
         if not isinstance(self.__value, MacroCall): return None

@@ -64,6 +64,7 @@ if "miss-typed" in sys.argv:
     test('[a-z]}', {}, [ Argument("integer", "x", 5555) ])
     test('123}',   {}, [ Argument("set", "x", NumberSet(Interval(55,67))) ])
     test('a+}',    {}, [ Argument("set", "x", NumberSet(Interval(55,67))) ])
+    test('a b}',   {}, [ Argument("set", "x", NumberSet(Interval(55,67))) ]) # One argument too much!
     #  Anything can be a DFA: 
     #         * integer: 123   triggers on three letters to acceptance.
     #         * set:     [a-z] triggers on a set to acceptance.

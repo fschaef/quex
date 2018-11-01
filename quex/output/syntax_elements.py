@@ -99,7 +99,7 @@ class Signature(Symbol):
         close_i = string.rfind(")")
         return_type, function_name, default_str = cls.type_and_name(string[:open_i])
         argument_list = [ 
-            Argument(cls.type_and_name(x))
+            Argument(*cls.type_and_name(x))
             for x in string[open_i+1:close_i].split(",") if x.strip()
         ]
 

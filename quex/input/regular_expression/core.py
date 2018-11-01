@@ -6,8 +6,9 @@ import quex.blackboard                      as     blackboard
 import quex.input.regular_expression.engine as     regex
 from   StringIO import StringIO
 
-def parse(Txt_or_File, AllowNothingIsFineF=False, Terminator=None, Name=None, 
-          AllowPreContextF=True, AllowPostContextF=True):
+def parse(Txt_or_File, Terminator=None, Name=None, 
+          AllowNothingIsFineF=False, AllowPreContextF=True, 
+          AllowPostContextF=True):
     sh  = __stream(Txt_or_File)
     pos = sh.tell()
 

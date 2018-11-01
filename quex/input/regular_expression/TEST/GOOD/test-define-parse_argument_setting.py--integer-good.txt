@@ -3,7 +3,7 @@ expression:    '}'
 variable_list: [integer x=5555;]
 
 x: {
-    ('integer', 5555)
+    5555
 }
 
 _____________________________________________________________
@@ -11,40 +11,39 @@ expression:    '1}'
 variable_list: [integer x=5555;]
 
 x: {
-    ('integer', 1)
-
+    1
 }
+
 _____________________________________________________________
 expression:    '}'
-
 variable_list: [integer x=5555; integer y=6666;]
+
 x: {
-    ('integer', 5555)
+    5555
 }
 y: {
-    ('integer', 6666)
-
+    6666
 }
+
 _____________________________________________________________
 expression:    '12}'
-
 variable_list: [integer x=5555; integer y=6666;]
+
 x: {
-    ('integer', 12)
+    12
 }
 y: {
-    ('integer', 6666)
-
+    6666
 }
+
 _____________________________________________________________
 expression:    '12 3}'
-
 variable_list: [integer x=5555; integer y=6666;]
+
 x: {
-    ('integer', 12)
+    12
 }
 y: {
-    ('integer', 3)
-
+    3
 }
 
