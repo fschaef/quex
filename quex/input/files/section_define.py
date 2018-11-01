@@ -4,7 +4,7 @@ from   quex.engine.misc.file_in                 import read_until_character, \
                                                        read_identifier, \
                                                        skip_whitespace
 import quex.input.regular_expression.core       as     regular_expression
-from   quex.input.regular_expression.auxiliary  import PatternShorthand
+from   quex.input.regular_expression.macro      import PatternShorthand
 from   quex.input.code.base                     import SourceRef
 import quex.blackboard                          as     blackboard
 from   quex.output.syntax_elements              import Signature

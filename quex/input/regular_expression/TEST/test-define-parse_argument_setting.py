@@ -6,7 +6,7 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from quex.engine.misc.interval_handling  import Interval, NumberSet
 from quex.engine.state_machine.core  import DFA
-from quex.input.regular_expression.engine import _parse_argument_setting
+from quex.input.regular_expression.engine import _macro_parse_argument_setting
 from quex.output.syntax_elements          import Argument
 
 if "--hwut-info" in sys.argv:
@@ -20,10 +20,10 @@ def test(TestString, PatternDict, VariableList):
     print "variable_list: [" + "; ".join("%s %s=%s" % (x.type, x.name, x.default) for x in VariableList) + ";]"
     print
     try:
-        result = _parse_argument_setting(StringIO(TestString), 
-                                         VariableList, 
-                                         "unit test pattern", 
-                                         PatternDict)
+        result = _macro_parse_argument_setting(StringIO(TestString), 
+                                               VariableList, 
+                                               "unit test pattern", 
+                                               PatternDict)
     except:
         return
     for name, value in sorted(result.iteritems()):

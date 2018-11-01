@@ -1,52 +1,42 @@
+from   quex.engine.misc.tools         import typed
+from   quex.output.syntax_elements    import Argument
+from   quex.input.code.base           import SourceRef
+from   quex.engine.state_machine.core import DFA
+
+from   copy import deepcopy
 
 class MacroCall:
-    def __init__(self, Name, ArgumentDb, SourceTxt):
-        self.name        = Name
-        self.argument_db = ArgumentDb
-        self.source_txt  = SourceTxt
+    @typed(ArgumentList=[Argument], SourceTxt=(unicode, str))
+    def __init__(self, ArgumentList, SourceTxt, SourceReference=None):
+        self.argument_list = ArgumentList
+        self.source_txt    = SourceTxt
 
-    def evaluate(self, ArgumentSettingDb, PatternDict):
-        # backup variables that are overwritten by local parameters
-        backup_dict = dict(
-            (name, value)
-            for name, value in PatternDict.iteritems()
-            if name in self.argument_db
-        )
+class PatternShorthand:
+    def __init__(self, Name="", Value=None, SourceReference=None, RE=""):
+        """A NumberSet is represented as 'DFA'. Only upon evaluation it can
+        be seen whether the DFA can be represented as NumberSet.
+        """
+        self.name    = Name
+        self.__value = Value
+        if SourceReference is None: SourceReference = SourceRef()
+        self.sr                 = SourceReference
+        self.regular_expression = RE
 
-        argument_setting_db = self.__get_argument_setting_db(ArgumentSettingDb)
-        PatternDict.update(argument_setting_db)
+    def get_DFA(self):
+        if not isinstance(self.__value, DFA): return None
+        return self.__value.clone()
 
-        # Parse the regular expression
-        result = regular_expression.parse(StringIO(self.source_txt),
-                                          PatternDict=PatternDict,
-                                          Name="expansion of '%s'" % self.name,
-                                          AllowPreContextF=False,
-                                          AllowPostContextF=False).extract_sm()
+    def get_NumberSet(self):
+        if not isinstance(self.__value, DFA): return None
+        result = self.__value.get_number_set()
+        if result is None: return None
+        else:              result.clone()
 
-        # reset variables that have been temporarily overwritten
-        for name in argument_setting_db:
-            del PatternDict[name]
-        PatternDict.update(backup_dict)
+    def get_MacroCall(self):
+        if not isinstance(self.__value, MacroCall): return None
+        else:                                       return self.__value
 
-        return result
-
-    def __get_argument_setting_db(self, ArgumentSettingDb):
-        result = {}
-        done_set = set()
-        for name, entry in self.argument_db:
-            if name not in ArgumentSettingDb:
-                error.log(missing argument)
-            arg_type, arg_default = entry
-            value = ArgumentSettingDb[name]
-            if not check_type(value, arg_type):
-                error.log(wrong type)
-
-            result[name] = value
-            done_set.add(name)
-
-        for name in ArgumentSettingDb:
-            if name not in done_set:
-                error.log(unknown argument 'name')
-
-        return result
+    def get_integer(self):
+        if isinstance(self.__value, ("int", "long")): return None
+        else:                                         return self.__value
 

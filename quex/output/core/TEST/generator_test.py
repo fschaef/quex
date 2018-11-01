@@ -38,7 +38,7 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 from   quex.input.code.base                        import SourceRef_VOID
 from   quex.input.setup                            import Lexatom
 from   quex.input.files.specifier.mode             import ModeDocumentation
-from   quex.input.regular_expression.auxiliary     import PatternShorthand
+from   quex.input.regular_expression.macro         import PatternShorthand
 import quex.input.regular_expression.engine        as     regex
 from   quex.input.regular_expression.exception     import RegularExpressionException
 from   quex.input.code.core                        import CodeTerminal

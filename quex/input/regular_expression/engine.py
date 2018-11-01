@@ -43,8 +43,10 @@ import quex.engine.state_machine.cut.stem_and_branches        as stem_and_branch
 import quex.engine.state_machine.cut.operations_on_lexemes    as cut
 from   quex.input.code.base                                   import SourceRef
 
-import quex.input.regular_expression.traditional_character_set  as traditional_character_set
-import quex.input.regular_expression.property                   as property
+import quex.input.regular_expression.traditional_character_set  as     traditional_character_set
+from   quex.input.regular_expression.macro                      import MacroCall, \
+                                                                       PatternShorthand
+import quex.input.regular_expression.property                   as     property
 from   quex.input.regular_expression.pattern                    import Pattern_Prep
 import quex.input.regular_expression.snap_backslashed_character as snap_backslashed_character
 import quex.input.regular_expression.snap_character_string      as snap_character_string
@@ -926,37 +928,61 @@ def snap_replacement(stream, PatternDict, StateMachineF=True):
                              stream)
 
     reference = PatternDict[pattern_name]
-    assert    reference.__class__ == PatternShorthand \
-           or reference.__class__ == MacroCall
+    print "#reference:", reference.name
+    print "#reference:", reference.get_DFA()
+    assert isinstance(reference, PatternShorthand)
+
+    def _notify_if_error(result, TypeName):
+        if result is not None: return
+        error.log("Replacement in '%s' does not result in a object of type '%s'.\n" % (pattern_name, TypeName),
+                  stream)
 
     if not check(stream, "}"):
-        if reference.__class__ != MacroCall:
-            error.log("Must be a macro call.")
-        argument_setting_db = _parse_argument_setting(stream, 
-                                                      reference.variable_list, 
-                                                      pattern_name)
-        result              = reference.evaluate(argument_setting_db)
+        macro = reference.get_MacroCall()
+        if macro is None:
+            error.log("Name '%s' does not refer to macro." % pattern_name)
+        argument_setting_db = _macro_parse_argument_setting(stream, 
+                                                            macro.argument_list, 
+                                                            pattern_name, 
+                                                            PatternDict)
+        result = _macro_evaluate(macro, argument_setting_db, PatternDict)
+    elif StateMachineF:
+        result = reference.get_DFA()
+        _notify_if_error(result, "dfa")
+        assert not result.has_specific_acceptance_id()
     else:
-        # The replacement may be a state machine or a number set
-        if StateMachineF: result = reference.get_state_machine()
-        else:             result = reference.get_character_set()
-
-    if StateMachineF:
-        if not result.is_state_machine():
-            error.log("Replacement in state machine '%s' does not result in a state machine.\n" % pattern, 
-                      stream)
-        assert isinstance(state_machine, DFA)
-        assert not state_machine.has_specific_acceptance_id()
-    else:
-        if not StateMachineF and not result.is_character_set():
-            error.log("Replacement in character set '%s' is not a character set.\n" % pattern, 
-                      stream)
-        if character_set.is_empty():
+        result = reference.get_NumberSet()
+        _notify_if_error(result, "set")
+        if result.is_empty():
             error.warning("Referenced character set '%s' is empty." % pattern_name, stream)
 
     return result
 
-def _parse_argument_setting(stream, VariableList, PatterName, PatternDict):
+def _macro_evaluate(macro, ArgumentSettingDb, PatternDict):
+    # backup variables that are overwritten by local parameters
+    print "#ArgumentSettingDb:", ArgumentSettingDb
+    backup_dict = dict(
+        (name, setting)
+        for name, setting in PatternDict.iteritems()
+        if name in macro.argument_list
+    )
+
+    PatternDict.update(
+        (name, PatternShorthand(name, setting))
+        for name, setting in ArgumentSettingDb.iteritems())
+
+    # Parse the regular expression
+    result = __core(StringIO(macro.source_txt), PatternDict=PatternDict)
+
+    # reset variables that have been temporarily overwritten
+    for name in ArgumentSettingDb:
+        del PatternDict[name]
+    PatternDict.update(backup_dict)
+
+    return result
+
+
+def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict):
     """VariableList: 
         
     list of tuples
@@ -968,19 +994,20 @@ def _parse_argument_setting(stream, VariableList, PatterName, PatternDict):
 
     If argument has not been specified, then the default value is taken.
     """
-    def _check(stream, result, ArgName, ArgType):
+    def _report_in_case_of_error(stream, result, ArgName, ArgType):
         if result is not None: return result
         error.log("Missing %s for parameter '%s'." % (ArgType, ArgName), stream)
 
     def _parse(stream, ArgName, ArgType, PatternDict):
         if ArgType == "integer":
             result = read_integer(stream)
+        elif ArgType in ("dfa", "set"):
+            result = __core(stream, PatternDict=PatternDict)
+            if result is not None and result.get_number_set() is None: 
+                result = None
         else:
-            sm = __core(stream, PatternDict=PatternDict)
-            if   ArgType == "dfa": result = sm
-            elif ArgType == "set": result = sm.get_number_set()
-            else:                  assert False
-        return _check(stream, result, ArgName, ArgType)
+            assert False
+        return _report_in_case_of_error(stream, result, ArgName, ArgType)
 
     result = {}
     i      = -1
@@ -989,14 +1016,14 @@ def _parse_argument_setting(stream, VariableList, PatterName, PatternDict):
         if check(stream, "}"): i -= 1; break
 
         arg_value = _parse(stream, arg.name, arg.type, PatternDict)
-        result[arg.name] = (arg.type, arg_value)
+        result[arg.name] = arg_value
     else:
         skip_whitespace(stream)
         if not check(stream, "}"): 
             error.log("Missing closing '}' in macro expansion.", stream)
 
     result.update(
-        (arg.name, (arg.type, arg.default)) for arg in VariableList[i+1:]
+        (arg.name, arg.default) for arg in VariableList[i+1:]
     )
 
     return result
