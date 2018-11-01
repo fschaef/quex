@@ -677,7 +677,7 @@ CommandDB = sorted([
    # 'snap_backslashed_character()'.
    ("C",            snap_case_folded_pattern),   # OK
    ("R",            snap_reverse),               # OK
-   #
+   # DFA Algebra
    ("Intersection", snap_intersection),          # OK
    ("Union",        snap_union),                 # OK
    ("Not",          snap_complement),            # OK
@@ -685,7 +685,7 @@ CommandDB = sorted([
    ("SymDiff",      snap_symmetric_difference),  # OK
    ("Universal",    snap_universal),             #
    ("Empty",        snap_empty),                 # 
-   #
+   # Helpers
    ("Nothing",      snap_nothing),               # OK
    ("Any",          snap_any),                   # OK
    ("Sanitize",     snap_sanitizer),             # 
@@ -705,6 +705,11 @@ CommandDB = sorted([
    ("CutEnd",       snap_cut_end),               # OK
    ("LeaveBegin",   snap_leave_begin),           # OK
    ("LeaveEnd",     snap_leave_end),             # OK
+   #
+   # Edit Distance / Levenstein Distance
+   ("EDInsert",     snap_insertion),             # Set of Patterns that can be build by N insertions
+   ("EDDelete",     snap_deletion),              # Set of Patterns that can be build by N deletions
+   ("EDSubstitute", snap_substitution),          # Set of Patterns that can be build by N replacements 
 
    # Sort by length (longest first), then sort by name
 ], key=lambda x: (-len(x[0]), x[0]))
