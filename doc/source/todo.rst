@@ -1,3 +1,5 @@
+-- \macro definition
+
 -- What modes are about!
     .. describe:: List of base modes  
 

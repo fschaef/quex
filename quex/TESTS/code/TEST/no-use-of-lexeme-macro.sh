@@ -13,9 +13,8 @@ echo "that referes to the Lexeme macros."
 echo
 echo "Following lines are suppossed to be accepted:"
 echo
-pushd $QUEX_PATH/quex
+pushd $QUEX_PATH/quex >& /dev/null
 tmp_file=$(mktemp)
-# echo "|||| potpourri begin"
 grep -sHIne '\(\bLexeme\b\)\|\(\bLexemeBegin\b\)\|\(\bLexemeEnd\b\)\|\(\bLexemeN\b\)' \
      . -r --exclude-dir TEST --exclude-dir .svn \
      --include "*.py" \
@@ -23,6 +22,5 @@ grep -sHIne '\(\bLexeme\b\)\|\(\bLexemeBegin\b\)\|\(\bLexemeEnd\b\)\|\(\bLexemeN
 
 bash $QUEX_PATH/TEST/quex_pathify.sh $tmp_file | sort 
 
-# echo "|||| potpourri end"
 rm -f $tmp_file
-popd
+popd >& /dev/null

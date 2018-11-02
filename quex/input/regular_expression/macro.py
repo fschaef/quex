@@ -1,7 +1,7 @@
 from   quex.input.code.base           import SourceRef
 from   quex.engine.misc.tools         import typed
 from   quex.engine.state_machine.core import DFA
-from   quex.engine.misc.interval_handling  import Interval, NumberSet
+from   quex.engine.misc.interval_handling  import NumberSet
 from   quex.output.syntax_elements    import Argument
 
 from   copy import deepcopy

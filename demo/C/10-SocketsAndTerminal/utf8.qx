@@ -16,24 +16,17 @@ token {
 }
 
 define {
-    LATIN              [: intersection(\P{Script=Latin},    [\X0-\XFFFF]) :]
-    GREEK              [: intersection(\P{Script=Greek},    [\X0-\XFFFF]) :]
-    CYRILLIC           [: intersection(\P{Script=Cyrillic}, [\X0-\XFFFF]) :]
+    RANGE                       [\X0-\XFFFF]
 
-    LATIN_ID_START     [: intersection({LATIN}, \P{ID_Start})    :]
-    LATIN_ID_CONTINUE  [: intersection({LATIN}, \P{ID_Continue}) :]
-    LATIN_IDENTIFIER   {LATIN_ID_START}{LATIN_ID_CONTINUE}*
+    \macro ID_START(set X):     [: intersection({X}, {RANGE}, \P{ID_Start})    :]
+    \macro ID_CONTINUE(set X):  [: intersection({X}, {RANGE}, \P{ID_Continue}) :]
+    \macro ID(set X):           {ID_START {X}}{ID_CONTINUE {X}}*
 
-    GREEK_ID_START     [: intersection({GREEK}, \P{ID_Start})    :]
-    GREEK_ID_CONTINUE  [: intersection({GREEK}, \P{ID_Continue}) :]
-    GREEK_IDENTIFIER   {GREEK_ID_START}{GREEK_ID_CONTINUE}*
+    CYRILLIC_ID {ID \P{Script=Cyrillic}} 
+    LATIN_ID    {ID \P{Script=Latin}} 
+    GREEK_ID    {ID \P{Script=Greek}} 
 
-    CYRILLIC_ID_START     [: intersection({CYRILLIC}, \P{ID_Start})    :]
-    CYRILLIC_ID_CONTINUE  [: intersection({CYRILLIC}, \P{ID_Continue}) :]
-    CYRILLIC_IDENTIFIER   {CYRILLIC_ID_START}{CYRILLIC_ID_CONTINUE}*
-
-    ID_START     (LATIN_ID_START|GREEK_ID_START|CYRILLIC_ID_START)
-    ID_CONTINUE  (LATIN_ID_CONTINUE|GREEK_ID_CONTINUE|CYRILLIC_ID_CONTINUE)
+    IDENTIFIER  (GREEK_ID|LATIN_ID|CYRILLIC_ID)
 }
 
 mode ONE_AND_ONLY :
@@ -49,7 +42,7 @@ mode ONE_AND_ONLY :
     "bit"|"бита"                       => QUEX_TKN_BIT(Lexeme);
 
     "bye"                              => QUEX_TKN_BYE(Lexeme);
-    {ID_START}{ID_CONTINUE}+           => QUEX_TKN_IDENTIFIER(Lexeme);
+    {IDENTIFIER}                       => QUEX_TKN_IDENTIFIER(Lexeme);
 }
 
 

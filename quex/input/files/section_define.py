@@ -4,7 +4,8 @@ from   quex.engine.misc.file_in                 import read_until_character, \
                                                        read_identifier, \
                                                        skip_whitespace
 import quex.input.regular_expression.core       as     regular_expression
-from   quex.input.regular_expression.macro      import PatternShorthand
+from   quex.input.regular_expression.macro      import PatternShorthand, \
+                                                       MacroCall
 from   quex.input.code.base                     import SourceRef
 import quex.blackboard                          as     blackboard
 from   quex.output.syntax_elements              import Signature
@@ -39,27 +40,27 @@ def parse(fh):
         
         # Get the name of the pattern
         skip_whitespace(fh)
-        if check(fh, "\\function"): name, value = _parse_function(fh)
-        else:                       name, value = _parse_pattern(fh)
+        if check(fh, "\\macro"): name, value = _parse_function(fh)
+        else:                    name, value = _parse_pattern(fh)
 
         blackboard.shorthand_db[name] = value
 
 def _parse_function(fh):
     signature_str = read_until_character(fh, ":")
-    signature     = Signature.from_string(signature_str)
+    signature     = Signature.from_String(signature_str)
     for arg in signature.argument_list:
         if not arg.name:
             error.log("Missing argument name in macro defitions.", fh)
 
     skip_whitespace(fh)
     # The function body remains a string until it is parsed at expansion time.
-    function_body = read_until_character("\n").strip()
+    function_body = read_until_character(fh, "\n").strip()
     name          = signature.function_name
-    value         = MacroCall(signature.function_name, 
-                              signature.argument_list,
-                              function_body,
-                              Sr=SourceRef.from_FileHandle(fh))
-    return name, value
+    value         = MacroCall(signature.argument_list,
+                              function_body)
+
+    return name, PatternShorthand(name, value, SourceRef.from_FileHandle(fh), 
+                                  signature.function_name)
 
 def _parse_pattern(fh):
     name = read_identifier(fh, 

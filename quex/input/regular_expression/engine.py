@@ -44,8 +44,7 @@ import quex.engine.state_machine.cut.operations_on_lexemes    as cut
 from   quex.input.code.base                                   import SourceRef
 
 import quex.input.regular_expression.traditional_character_set  as     traditional_character_set
-from   quex.input.regular_expression.macro                      import MacroCall, \
-                                                                       PatternShorthand
+from   quex.input.regular_expression.macro                      import PatternShorthand
 import quex.input.regular_expression.property                   as     property
 from   quex.input.regular_expression.pattern                    import Pattern_Prep
 import quex.input.regular_expression.snap_backslashed_character as snap_backslashed_character
@@ -670,6 +669,31 @@ def snap_curly_bracketed_expression(stream, PatternDict, Name, TriggerChar, MinN
 
     return [ensure_dfa(sm) for sm in result]
 
+def snap_ed_insertion(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, Min=3, Max=3)
+    dfa        = pattern_list[0]
+    n          = pattern_list[1].get_integer()
+    choice_set = pattern_list[2]
+
+    print "TODO"
+    return
+    
+def snap_ed_deletion(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, Min=3, Max=3)
+    dfa        = pattern_list[0]
+    n          = pattern_list[1].get_integer()
+    print "TODO"
+    return
+
+def snap_ed_substitution(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, Min=3, Max=3)
+    dfa        = pattern_list[0]
+    n          = pattern_list[1].get_integer()
+    choice_set = pattern_list[2]
+
+    print "TODO"
+    return
+
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
 CommandDB = sorted([
    # Note, that there are backlashed elements that may appear also in strings.
@@ -707,9 +731,9 @@ CommandDB = sorted([
    ("LeaveEnd",     snap_leave_end),             # OK
    #
    # Edit Distance / Levenstein Distance
-   ("EDInsert",     snap_insertion),             # Set of Patterns that can be build by N insertions
-   ("EDDelete",     snap_deletion),              # Set of Patterns that can be build by N deletions
-   ("EDSubstitute", snap_substitution),          # Set of Patterns that can be build by N replacements 
+   ("EDInsert",     snap_ed_insertion),          # Set of Patterns that can be build by N insertions
+   ("EDDelete",     snap_ed_deletion),           # Set of Patterns that can be build by N deletions
+   ("EDSubstitute", snap_ed_substitution),       # Set of Patterns that can be build by N replacements 
 
    # Sort by length (longest first), then sort by name
 ], key=lambda x: (-len(x[0]), x[0]))
@@ -870,7 +894,7 @@ def snap_set_term(stream, PatternDict):
                       "two sets to operate on them.",
                       stream)
             
-        elif   word == "union":
+        elif word == "union":
             for sub_set in set_list[1:]:
                 result.unite_with(sub_set)
         elif word == "intersection":

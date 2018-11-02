@@ -10,11 +10,10 @@ extra=`echo $QUEX_PATH | sed -e 's/\\/$//g' | sed -e 's/\\//\\\\\\//g'`
 
 case $1 in
     --string)
-        echo $2 | sed -e "s/$extra/<<QUEX_PATH>>/g"
+        echo $2 | sed -e "s/~/$( echo $HOME | sed -e 's/\//\\\//g')/g" | sed -e "s/$extra/<<QUEX_PATH>>/g"
     ;;
 
     *)
-        cat $1 | sed -e "s/$extra/<<QUEX_PATH>>/g"
-        rm -rf $1
+        cat $1 | sed -e "s/~/$( echo $HOME | sed -e 's/\//\\\//g')/g" | sed -e "s/$extra/<<QUEX_PATH>>/g"
     ;;
  esac

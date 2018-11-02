@@ -22,6 +22,8 @@ define {
     P_QUOTED_CHAR         ({P_QUOTED_CHAR_1}|{P_QUOTED_CHAR_2}|{P_QUOTED_CHAR_3})
     P_INCLUDE_FILE1       "<"[^>]+">"
     P_INCLUDE_FILE2       "\""[^"]+"\""
+
+    \macro PPC(dfa KEY):  "#"[ \t]*{KEY}
 }
 
 mode PROGRAM :
@@ -33,18 +35,18 @@ mode PROGRAM :
     on_failure       => QUEX_TKN_FAILURE(Lexeme);
 
     brief(iL) PP_ {
-        "#"[ \t]*"include"[ \t]*{P_INCLUDE_FILE2} INCLUDE;
-        "#"[ \t]*"include"[ \t]*{P_INCLUDE_FILE1} INCLUDE;
-        "#"[ \t]*"define"                         DEFINE;
-        "#"[ \t]*"if"                             IF;
-        "#"[ \t]*"elif"                           ELIF;
-        "#"[ \t]*"ifdef"                          IFDEF;
-        "#"[ \t]*"ifndef"                         IFNDEF;
-        "#"[ \t]*"endif"                          ENDIF;
-        "#"[ \t]*"else"                           ELSE;
-        "#"[ \t]*"pragma"                         PRAGMA;
-        "#"[ \t]*"error"                          ERROR;
-        defined                                   DEFINED;
+        {PPC "include"}[ \t]*{P_INCLUDE_FILE2} INCLUDE;
+        {PPC "include"}[ \t]*{P_INCLUDE_FILE1} INCLUDE;
+        {PPC "define"}                         DEFINE;
+        {PPC "if"}                             IF;
+        {PPC "elif"}                           ELIF;
+        {PPC "ifdef"}                          IFDEF;
+        {PPC "ifndef"}                         IFNDEF;
+        {PPC "endif"}                          ENDIF;
+        {PPC "else"}                           ELSE;
+        {PPC "pragma"}                         PRAGMA;
+        {PPC "error"}                          ERROR;
+        defined                                DEFINED;
     }
 
     "\\\n"             => QUEX_TKN_BACKLASHED_NEWLINE(Lexeme);

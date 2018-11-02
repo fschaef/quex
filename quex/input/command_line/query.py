@@ -206,7 +206,9 @@ def __display_set(CharSet, cl):
     CharSet.intersect_with(NumberSet(Interval(0, 0x110000)))
 
     print "Characters:\n"
-    if Setup.query_interval_f:
+    if CharSet.is_empty(): 
+        print "    <empty>"
+    elif Setup.query_interval_f:
         __print_set_in_intervals(CharSet, display, 80)
     elif Setup.query_unicode_names_f:
         __print_set_character_names(CharSet, display, 80)

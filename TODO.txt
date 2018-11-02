@@ -1,8 +1,9 @@
 Next Release:
 
 (/) Complete CMakeLists.txt files for demos.
-(/)  UTs on CMakeLists.txt in demo/
-(/)  migrate repository to git
+(/) UTs on CMakeLists.txt in demo/
+(/) migrate repository to git
+(/) pattern defition macros/functions
 (w)  Documentation, Documentation, Documentation 
      (/) Chapter 1
      (/) Chapter 2 
@@ -16,8 +17,7 @@ Next Release:
 ()  static_cast<*> in C++
 ()  example with linux kernel module
 ()  example with DNA
-()  pattern defition macros/functions
-()  functions for 'insert(P, set)', 'remove(P, set)', and 'alternative(P, set)'
+()  functions for 'insert(P, set)', 'delete(P, set)', and 'substitute(P, set)'
 ()  show how to build Levenstein Automaton.
 
 ===================================================================================

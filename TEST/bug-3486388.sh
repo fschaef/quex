@@ -22,5 +22,5 @@ cat tmp.txt | awk '(/[Ww][Aa][Rr][Nn][Ii][Nn][Gg]/ || /[Ee][Rr][Rr][Oo][Rr]/) &&
 rm -rf tmp.txt Fritz* Otto*
 
 # cleansening
-make clean >& /dev/null
+rm lexer.o
 cd $tmp
