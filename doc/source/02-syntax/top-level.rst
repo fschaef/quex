@@ -3,12 +3,13 @@
 Main Sections
 =============
 
-On the top level, the syntax is concerned with the subjects: 
+The main sections of a lexer specification are the following:
 
-    * Behavior of the lexical analyzer defined by modes and patterns.
-    * Token identifiers and token definitions.
-    * Class definition of the lexical analyzer.
-    * Class definition of a memento.
+    * The behavior of the lexical analyzer in terms of modes.
+
+    * The token class and token identifiers.
+
+    * The lexical analyzer class and its memento. 
 
 A particular type of sections are those that consist of solely of user
 code to be pasted into the generated code. Such sections are marked in the
@@ -18,7 +19,7 @@ following by::
            (user code)
        }
 
-Where ``section-name`` represent the describe section name.
+Where ``section-name`` represent the describe section name. 
 
 .. _sec:top-level-configuration:
 
@@ -30,9 +31,9 @@ The key sections to describe a lexer's behavior are ``start``,  ``mode``, and
 
 .. data:: start = mode_name;
 
-   Defines a mode with name ``mode_name`` as initial mode. Whenever the lexer
-   starts the first time, includes another file, or resets, this mode is 
-   setup.
+   The keyword ``start`` followed by a ``=`` and a name ``mode_name`` defines
+   that the mode with name ``mode_name`` as initial mode. Whenever the lexer
+   starts the first time, includes another file, or resets, this mode is setup.
 
 .. data:: mode
 
@@ -55,41 +56,78 @@ The key sections to describe a lexer's behavior are ``start``,  ``mode``, and
            ...
       }
 
-   The identifier following the ``mode`` keyword names the mode to be
-   specified.  Optional base modes and additional options, or 'tags', can be
-   specified after a colon. A base mode list consists of a list of one or more
-   white space separated names. Optional tags are bracketed in ``<`` and ``>``
-   brackets. The section in curly brackets which follows is mandatory. It
-   defines pattern-action pairs and incidence handlers. Patterns need to be
-   described as regular expressions following the POSIX Standard [#f1] (section
+   The identifier following keyword ``mode`` names the mode.  Optional base
+   modes and additional options, or 'tags', can be specified after a colon. A
+   base mode list consists of a list of one or more white space separated
+   names. Optional tags are bracketed in ``<`` and ``>`` brackets. The section
+   in curly brackets which follows is mandatory. It defines pattern-action
+   pairs and incidence handlers. Patterns need to be described as regular
+   expressions following the POSIX Standard [#f1] (section
    :reg:`sec:regular-expressions`). 
 
 .. data:: define
 
-   The ``define`` keyword is followed by a section in curly brackets.  In this
-   section patterns are associated with identifiers, i.e. shorthands. Such
-   shorthands may then be used to define other patterns.
-     
    .. code-block:: cpp
 
       define {
           ...
-          PATTERN_NAME    pattern-definition
-          ...
       }
 
-   Once defined, a pattern may be referenced in ``define`` and ``mode``
-   sections by putting the name in curly brackets, such as ``{PATTERN_NAME}``.
-   Pattern names, themselves, do not enter any name space of the generated
-   source code.  They are only known inside the mode definitions. 
+   The ``define`` keyword is followed by a section in curly brackets.  In this
+   section plain replacement *shorthands* and *macros* may be defined.  A 
+   shorthand in a define section has the following syntax.
 
-   Regular expressions tend to get lengthy, complex, and hard to read. Being
-   able to split them into named sub-patterns is *essential* for the
-   readability.  The limited ability of humans to treat complexity
-   :cite:`Marois2005capacity` implies that error susceptibility of regular
-   expressions increases with their complexity.  Thus, defining meaningful
-   sub-patterns is the basis for a robust lexer construction. Divide and 
-   conquer! 
+   .. code-block:: cpp
+
+      PATTERN_NAME  regular-expression
+
+   Once defined, the shorthand can be expanded in any ``define`` section or
+   any ``mode`` by surrounding the name with curly brackets, i.e.::
+
+      {MY_PATTERN}
+
+   expands to a regular expression that has been associated with ``MY_PATTERN``.
+   A macro is defined similarly, relying on the keyword ``\macro`` as shown 
+   below.::
+
+       \macro MACRO_NAME(type_0 arg_0 [, type_n arg_n]+):
+              regular-expression
+
+   The argument list may be a comma-separated list of argument definitions
+   where type and name of an argument is separated by whitespace. Possible
+   types are ``dfa`` for a deterministic finite automaton, i.e. a state
+   machine, ``set`` for a character set, and ``integer`` for an integer [#f2]_.
+   Multiple arguments can be listed separated by comma [#f3]_.  Macro arguments
+   are expanded in the same way as shorthands are expanded, i.e. by surrounding
+   their names in curly brackets.  For example, the macro::
+   
+      \macro PRUNE(set CHARSET, set RANGE):
+             \Intersection{{CHARSET} {RANGE}}
+
+   helps to prune any character set ``CHARSET`` to a given range ``RANGE``.
+   ``\Intersection`` is a Quex command that computes, well, the intersection of
+   two DFAs (section :ref:`sec-dfa-algebra`).  Again, a macro expansion is like a
+   shorthand expansion, only that the arguments to be passed are placed as
+   white-space-separated list before the closing curly bracket, i.e.::
+
+      {PRUNE \P{Script=Latin} [\X0-\XFF]}
+
+   delivers a character set that contains all latin letters below 255. The
+   expression ``\P{Script=Latin}`` aquires from the internal Unicode database
+   the set of all characters with the Unicode property ``Script=Latin``
+   (section :ref:`sec-unicode-properties`).
+
+   .. note::
+
+       Pattern names, themselves, do not enter any name space of the generated
+       source code.  They are only known inside the sections ``mode`` and
+       ``define``.
+
+   Regular expressions tend to get lengthy, complex, and hard to read.  The
+   limited ability of humans to reflect on complex issues
+   :cite:`Marois2005capacity` implies that error error-proneness increases with
+   complexity.  Thus, the reduction of patterns into meaningful sub-patterns is
+   essential for a robust design. Divide and conquer! 
 
 Token
 #####
@@ -295,4 +333,10 @@ memento handling.
 .. [#f1] Quex's regular expressions extend the POSIX regular expressions by queries 
          for unicode properties :ref:`sec:re-unicode-properties` and regular expression 
          algebra :ref:`sec:pattern`.
+
+.. [#f2] Argument types let Quex verify constraints at the time of the macro call, 
+         rather when arguments are actually used somewhere down the call tree. The 
+         early emergence of miss-use facilitates error analysis tremendously.
+
+.. [#f3] A macro with no arguments is functionally equivalent to a shorthand.
 
