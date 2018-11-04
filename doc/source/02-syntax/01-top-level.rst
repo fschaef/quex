@@ -127,20 +127,23 @@ The key sections to describe a lexer's behavior are ``start``,  ``mode``, and
    limited ability of humans to reflect on complex issues
    :cite:`Marois2005capacity` implies that error error-proneness increases with
    complexity.  Thus, the reduction of patterns into meaningful sub-patterns is
-   essential for a robust design. Divide and conquer! 
+   essential for a robust design. Use macros and shorthands to divide and
+   conquer [#f4]_! 
 
 Token
 #####
 
-The token, is the essential output of lexical analysis. The following keywords
-allow one to model the token class and the token identifiers.
+The token is the essential output of lexical analysis. As shown below, 
+the sections ``token``, ``token_type``, and ``repeated_token`` are used
+to specify is structure and behavior.
 
 .. data:: token
 
    The keyword ``token`` opens a token identifier definition section. It is
-   *optional*.  Nevertheless, Quex warns about undefined token-ids in order to
-   help to avoid dubious effects of typos, where the analyzer sends token ids
-   that no one catches.  The syntax of this section is 
+   *optional*.  Nevertheless, Quex warns if token-ids are sent that have not
+   been defined in the ``token`` section.  This helps  to avoid dubious effects
+   of typos where the analyzer sends token-ids that are unexpected and,
+   therefore, uncaught. The syntax of this section is 
 
        .. code-block:: cpp
 
@@ -169,13 +172,15 @@ allow one to model the token class and the token identifiers.
    The ``repeated_token`` section selects some token ids for the usage of
    efficient token repetition.  Instead of multiple token objects being
    produced, the same token object is sent multiple times until the repetition
-   count is achieved.  A practical application of this can be considered in
-   indentation based lexical analysis :ref:`sec-indentation` (off-side rule).
-   There, a single less indented line may cause multiple closing scopes. Each
-   closed scope is notified by a ``DEDENT`` token. Instead of putting `n`
-   ``DEDENT`` tokens into the queue, a single token can now be prepared with
-   the repetition count of `n`. The content of the ``repeated_token`` section
-   are the names of token identifiers which are subject to repetition.
+   count is achieved.  
+   
+   A practical application of this can be considered in indentation based
+   lexical analysis :ref:`sec-indentation` (off-side rule).  There, a single
+   less indented line may cause multiple closing scopes. Each closed scope is
+   notified by a ``DEDENT`` token. Instead of putting `n` ``DEDENT`` tokens
+   into the queue, a single token can now be prepared with the repetition count
+   of `n`. The content of the ``repeated_token`` section are the names of token
+   identifiers which are subject to repetition.
 
    .. code-block:: cpp
 
@@ -202,8 +207,12 @@ token class can be specified by ``--external-token-class``.
 Lexer Class
 ###########
 
-Whatever is contained between the two brackets is pasted in the corresponding location
-for the given section-name. The available sections are the following:
+A lexical analyzer is generated as a ``class`` in C++ or a ``struct`` in C. 
+While C has no classes, the implementation mimics object oriented behavior.
+In the following, the term 'class' shall refer in C++ to ``class`` and in C
+to the according ``struct`` plus additional functions that implement the
+member functions. The following sections allow to specify the lexer class'
+behavior and structure.
 
 .. data:: header { (user code) }
 
@@ -212,9 +221,9 @@ for the given section-name. The available sections are the following:
 
 .. data:: body { (user code) }
 
-   Extensions to the lexical analyzer class definition. This is useful for 
-   adding new class members to the analyzers or declaring ``friend``-ship
-   relationships to other classes. For example:
+   Extensions to the class' definition. This is useful for adding new class
+   members to the analyzers or declaring ``friend``-ship relationships to other
+   classes. For example:
 
    .. code-block:: cpp
 
@@ -229,9 +238,8 @@ for the given section-name. The available sections are the following:
 .. data:: constructor { (user code) }
 
    Extensions to the lexer's  constructor. This is the place to initialize the
-   additional members mentioned in the ``body`` section. Note, that as in every
-   code fragment, the analyzer itself is referred to via the ``self`` variable.
-   For example
+   additional members mentioned in the ``body`` section. Note, The lexer is
+   referred to via the ``self`` variable.  For example
 
    .. code-block:: cpp
 
@@ -272,16 +280,16 @@ for the given section-name. The available sections are the following:
 Memento Class
 #############
 
-Some pattern may trigger a 'stream inclusion'. Inclusion means that the lexer
-interrupts the analysis of the current stream and continues with an 'included'
-stream.  Once the analysis of the included stream terminates it continues at
-the position where it was interrupted in the including file. The storing and
-restoring of a lexer's state follows the 'memento pattern'
-:cite:`Gamma1994design`.  Upon inclusion a memento is pushed on the inclusion
-stack  and upon return a memento is popped. The sections used to configure
-customized memento handling upon inclusion and return from inclusion are the
-following. Lexer's which are not user-extended do not require any customized
-memento handling.
+Some pattern may trigger a 'stream inclusion', such as the C-Preprocess command
+``#include``. Inclusion means that the lexer interrupts the analysis of the
+current stream and continues with an 'included' stream.  Once the analysis of
+the included stream terminates it continues at the position where it was
+interrupted in the including file. The storing and restoring of a lexer's state
+follows the 'memento pattern' :cite:`Gamma1994design`.  Upon inclusion a
+memento is pushed on the inclusion stack  and upon return a memento is popped.
+The sections used to configure customized memento handling upon inclusion and
+return from inclusion are the following. Lexer's which are not user-extended do
+not require any customized memento handling.
 
 .. data:: memento { (user code) }
 
@@ -340,3 +348,12 @@ memento handling.
 
 .. [#f3] A macro with no arguments is functionally equivalent to a shorthand.
 
+.. [#f4] The latin paradigm of 'divide et impera', indeed, shows very useful in
+         engineering, namely the reduction of systems into well-defined smaller 
+         subsystems of low complexity. Once the containment of all small-complexity 
+         subsystems is maintained, the larger system can be controlled. Nevertheless,
+         the author wishes to express his extreme disdain towards its political 
+         implementation. The strategy of breaking up existing powers into smaller
+         groups causing rivalries and dispute has caused a tremendous amount of
+         bloudshed around the world :cite:`Xypolia2016`.        
+         

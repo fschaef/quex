@@ -3,14 +3,12 @@
 Token Identifiers
 =================
 
-A token identifier is an integer representing the type of lexeme which matches
-a pattern at a specific position in the input stream. Token identifiers may be
-referred to by named constants. In the following, the term token identifier, or
-'token-ids', stands for both the integer representing the token type and the
-token identifier name. Which one is meant shall be clear from the context.
-
-Named constants to be used as token identifiers are specified in a ``token``
-section such as the following. 
+A token identifier is an integer value representing a type of lexeme. Token
+identifiers may be referred to by named constants. In the following, the term
+token identifier, or 'token-ids', stands for both the integer representing the
+token type and the token identifier name. Which one is meant shall be clear
+from the context.  Named constants to be used as token identifiers are
+specified in a ``token`` section such as the following. 
 
 .. code:: cpp
 
@@ -36,14 +34,14 @@ defines a prefix which consist of a name space reference. A call such as::
 specifies further that only tokens in the given name space are considered which
 start with ``TK_``. 
 
-Token identifiers do not need to be specified explicitly. Any identifier which
-is used in a place where a token identifier is expected is added to the list of
-token identifiers (provided it starts with the correct prefix).  This
-facilitates the quick definition of a lexical analyzer. Nevertheless, a warning
-is issued if an undefined token identifier is used. This is because such a
-reliance on implicit definitions is error prone.  Assume a users drops a typo
-in a pattern-action pair such as the `V` instead of the `Y` in the following
-fragment.
+Token identifiers do not need to be specified explicitly. Whenever an
+identifier appears in a place  where a token identifier is expected, it is
+added to the list of token identifiers (provided it starts with the correct
+prefix).  This facilitates the quick definition of a lexers.  Nevertheless, a
+warning is issued if an undefined token identifier is used.  This is because
+such a reliance on implicit definitions is error prone.  Assume a users drops a
+typo in a pattern-action pair such as the `V` instead of the `Y` in the
+following fragment.
 
 .. code-block:: cpp
 
@@ -51,19 +49,19 @@ fragment.
     "key"  => QUEX_TKN_KEV;   // typo: KEV instead of KEY
     ...
 
-Assume it was intended to send ``QUEX_TKN_KEY`` and somewhere in the user's
-code something expects that particular token id by name. Since, the generated
-lexer sends only ``QUEX_TKN_KEV`` (with a `V` instead of `Y`) that expectation
-is always failed.  Quex's warning in such situations is intended to prevent
-users from long exhausting debugging sessions on pattern matching behavior.
+Assume it was intended to send ``QUEX_TKN_KEY`` and this token id is caught
+somewhere in the user's code. Since, the generated lexer sends only
+``QUEX_TKN_KEV`` (with a `V` instead of `Y`) that expectation is always failed.
+Quex's warning in such situations is intended to prevent users from long
+exhausting debugging sessions on pattern matching behavior.
 
-By default each token identifier name is associated with a unique numeric
-constant. It is possible, though, to define numeric constants explicitly.
-Relying on the number specification syntax as mentioned in
-:ref:`sec:basics-number-format` even allows one to do some tricks. For example,
+By default each token identifier name is associated automatically with a unique
+integer. It is possible, though, to define numeric constants explicitly.  A
+sophisticated design of token identifiers lets one do some tricks. For example,
 token id groups may be expressed in terms of a signalling bit. In the following
-example, the integers associated with ``DIV``, ``MULTIPLY``, ``PLUS`` and
-``MINUS`` are the only ones with bit zero being set.
+example, assume four token ids associated with math operators, namely ``DIV``,
+ ``PLUS``, ``MINUS``, ``MULTIPLY``, and ``DIV``.  Let the numeric values be 
+ chosen so that only operators have bit zero set, such as below.
 
 .. code-block:: cpp
 
@@ -76,13 +74,13 @@ example, the integers associated with ``DIV``, ``MULTIPLY``, ``PLUS`` and
         MINUS         = 0b0100.0001;
    }
 
-Based on this setup, it is possible to identify operators quickly, such as in
-the following C-code fragment.
+Based on this setup, it is possible to identify operators by a single operation
+as in the following C-code fragment.
 
 .. code-block:: cpp
 
-   if( token->id & 0x1 ) {
-       // 'token->id' is either DIV, MULTIPLY, PLUS, or MINUS 
+   if( token->id & 0x1 ) { // bit 0 set?
+       // 'token->id' is either PLUS, MINUS, MULTIPLY, OR DIV
        ...
    }
 
@@ -91,7 +89,7 @@ External Token Identifier Definitions
 
 
 Parser generators such as bison :cite:`donnelly2004bison` and  ANTLR
-:cite:`parr2013definitive` may provide token identifier defintions themselves.
+:cite:`parr2013definitive` may provide token identifier definitions themselves.
 Assuming that the files are provided in the target language (C or C++), Quex
 may scan those files for token identifier names. This is done with the goal to
 *supervise the consistency* of provided token identifiers and their usage. An
@@ -99,12 +97,12 @@ external token-id definition file may be passed on the command line
 following the option ``--foreign-token-id-file``.
 
 The parsing of external files is very rudimental and far from a semantic
-interpretation. As a result, Quex does not claim to *understand* the numeric
-values which are associated with the identifiers. Consequently, the
-functionality to generate unique numeric constants for token identifiers cannot
-be provided. Since this is an essential feature of the ``token`` section, the
-``token`` section itself becomes impossible. The usage of external token
-id definition files and the ``token`` section are *mutually exclusive*.
+interpretation. Quex does *not understand* the values which are associated with
+the token identifiers. Consequently, the functionality to generate unique
+numeric constants for token identifiers cannot be provided. Since this is an
+essential feature of the ``token`` section, the ``token`` section itself
+becomes impossible. The usage of external token id definition files and the
+``token`` section are *mutually exclusive*.
 
 When token ids are defined externally, *all* token ids must be defined in the
 external file, somewhere. This includes the implicit token ids for

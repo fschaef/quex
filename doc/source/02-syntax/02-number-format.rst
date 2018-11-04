@@ -35,7 +35,17 @@ are meaningless for the parser, but may facilitate the reading.  Octal numbers
 are preceded by '0o'.  Binary numbers are preceded by '0b'. Again, redundant
 dots may facilitate the human interpretation of the specified number.  Roman
 numbers must be preceded by a '0r' prefix.  Napier numbers, as used in location
-arithmetic :cite:`Napier1990R`, must be preceded by a '0n' prefix.
+arithmetic :cite:`Napier1990R`, must be preceded by a '0n' prefix. 
 
-The number format in regular expressions differs, since it follows the POSIX
-conventions.
+The aforementioned number format is used in *token identifier* definitions
+(section :ref:`sec-token-id-definitions`), *line and column number increment*
+definitions (section :ref:`sec-line-column-counting`),  *encoding* files
+(section :ref:`sec-engine-encoding-tables`), and for integer *macro arguments*
+(section :ref:`sec-section-define`).
+
+The number format in *regular expressions* differs, since it follows the POSIX
+conventions. Only decimal numbers can be used as repetition numbers.  That is,
+``a{11,12}`` matches eleven or twelve ``a`` s.  For character definitions, the
+escape-backslash ``\`` may be used to specify octal numbers, ``\x``, ``\X``,
+and ``\U`` for hexadecimal numbers.  The exact syntax of number specifications
+is explained in section :ref:`sec-context-free-regular-expressions`.

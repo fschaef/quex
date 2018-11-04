@@ -14,7 +14,9 @@ Contents:
 
    01-basic-concepts/00-main.rst
 
-   02-syntax/main.rst
+   02-syntax/00-main.rst
+
+   03-regular-expressions/00-main.rst
 
    03-algebra-and-arithmetic/main.rst
 
