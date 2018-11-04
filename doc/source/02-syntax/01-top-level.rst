@@ -219,6 +219,10 @@ behavior and structure.
    Content of this section is pasted into the header of the generated files. Here, 
    additional include files or constants may be specified. 
 
+.. data:: footer { (user code) }
+
+   The content of this section is pasted in the header file after all definitions.
+
 .. data:: body { (user code) }
 
    Extensions to the class' definition. This is useful for adding new class
@@ -276,6 +280,13 @@ behavior and structure.
    executed *after* the reset of the remaining parts of the lexical analyser.
    The analyzer is referred to by ``self``.
 
+.. data:: print { (user code) }
+
+   Content of this section is added to the automatically generated print
+   function for the lexer.  ``QUEX_SETTING_DEBUG_OUTPUT_CHANNEL`` which
+   defaults to the standard output.  This function is only relevant for
+   pruposes where insight into the lexer is required. The lexer is referred to
+   by ``self``.  
 
 Memento Class
 #############
