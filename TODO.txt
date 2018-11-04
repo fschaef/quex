@@ -5,9 +5,10 @@ Next Release:
 (/) migrate repository to git
 (/) pattern defition macros/functions
 (w)  Documentation, Documentation, Documentation 
-     (/) Chapter 1
-     (/) Chapter 2 
-     (w) Chapter 3
+     (/) Make It!
+     (/) Basic Concepts
+     (/) Syntax Introduction
+     (W) Regular Expressions
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop
