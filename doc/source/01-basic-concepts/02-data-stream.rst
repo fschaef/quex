@@ -96,12 +96,14 @@ the same character is represented by a sequences of lexatoms namely 0xF0,
 0x93, 0x8A, and 0x9D. A code unit fits into a single byte. In this case four
 instances of a code unit, for lexatoms, represent the given code point.
 
-The concepts of a code unit and a lexatom seems subtle. TODO
+The concepts of a code unit and a lexatom seems subtle. A lexatom is the entity
 which acts as event in a state machine. If a state machine runs on code points,
 a lexatom is a code point. Additionally, the term code unit is rather uncommon
 outside the field of Unicode and character encoding. To express generality
 beyond the treatment of human-readable text, the author of this text chose the
 term lexatom in the context of lexical analysis.
+
+TODO: show engine runs on converted utf8 to unicode <-> engine runs on utf8.
 
 .. rubric:: Footnotes
 

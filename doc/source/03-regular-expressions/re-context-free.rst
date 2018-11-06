@@ -7,93 +7,30 @@ Context free regular expressions match  against an input independent on the
 context of what precedes or follows it.  Pre- and post-context dependent
 pattern matching is explained in the subsequent section.  The syntax of Quex's
 regular expressions is in many aspects identical to that of the popular tools
-'lex' and 'flex' :cite:`Lesk1975lex`. Accordingly, the explanation of basic
-syntax follows the scheme of flex's man page.
+'lex' and 'flex' :cite:`Lesk1975lex`. The input file encoding of all Quex files
+is UTF8. Explanations are kept partly formal and partly exemplary to facilitate
+comprehension.
 
-.. describe:: x 
+Character/Lexatom Specification
+###############################
 
-     matches the character 'x'.  Characters match simply the character that
-     they represent.  This is true, as long as those characters are not part of
-     the set of syntactic operators--such as ``.``, ``[``, and  ``]``. All
-     input files must be UTF8 encoded. Consequently, any byte sequence that
-     represents a Unicode character may be specified that way--as long as it does
-     not represent a syntactic operator.
+The syntax elements to specify a single character are the following.
 
-.. describe:: . 
+.. describe:: x (a character in its UTF8 encoding)
 
-     The dot is a syntactic operator. It matches any character in the current
-     encoding except for the buffer limit code and '0x0A' for newline.  On
-     systems where newline is coded as '0x0D, 0x0A' this does match the '0x0D'
-     character whenever a newline occurs.
+    matches the character 'x', i.e. the code point that they represent.
+    Exceptions are characters which are used as syntactic operators--such as
+    ``.``, ``[``, and  ``]``. 
 
-.. describe:: \\Any
-
-     Matches absolutely anything, but not the lexeme of zero length.
-
-.. describe:: [xyz]
-
-     a 'character class' or 'character set'; in this case, the pattern matches
-     either an ``x``, a ``y``, or a ``z``.  Character sets specify an
-     *alternative* expression for a single character.  If the brackets ``[``
-     and ``]`` are to be matched quotes or backslashes have to be used.
-
-.. describe:: [:expression:]
-
-     matches a set of characters that result from a character set expression
-     `expression`. Section :ref:`sec:re-character-sets` discusses this feature
-     in detail.  In particular ``[:alnum:]``, ``[:alpha:]`` and the like are
-     the character sets as defined as POSIX bracket expressions.
-
-.. describe:: [abj-oZ]
-
-     a "character class" with a range in it; matches an ``a``, a ``b``, any
-     letter from ``j`` through ``o``, and a ``Z``. The minus ``-`` is used to
-     specify a range. The character to its left is the first character in the
-     range.  The character to its right part is the last character of the range
-     (``j-o`` is equivalent to ``jklmno``). Precisely, for all characters in
-     the range it holds that their code point in Unicode is greater or equal
-     to that of the left character and lesser or equal to that of the right
-     character.
-
-.. describe:: [^A-Z\\n]
-
-     a "negated character class", i.e., any character but those in the class.
-     The ``^`` character indicates *negation* at this point.  The example
-     expression matches any character *except* any latin uppercase letter or
-     newline.
-
-.. describe:: "[xyz]\\"foo"
-
-     matches the literal string: ``[xyz]"foo``.  Any character, that is not
-     backslash or backslash proceeded is applied in its original sense. A ``[``
-     stands for code point 91 (hex.  5B), matches against a ``[`` and does not
-     mean 'open character set'. 
-     
-     Several characters inside a string may be specified by a preceeding
-     backslash. In particular the ANSI-C escape characters are available via
-     backslash, as they are `\\a`, `\\b`, `\\f`, `\\n`, `\\r`, `\\t`, `\\v`,
-     `\\\\`, and `\\"`. 
-     
-     The Unicode property ``\N{...}`` is also available since it results in a
-     *single character*. However, other operators such as ``\P{....}`` result
-     in *character sets*. They cannot be used inside strings.
-      
 .. describe:: \\a \\b \\f \\n \\r \\t \\v \\\\ \\"
 
-    the ANSI-C escape characters can also be applied outside a quoted string.
+    the ANSI-C escape characters.
 
 .. describe:: \\+ \\* \\? \\/ \\: \\| \\$ \\^ \\- \\. \\[ \\] \\( \\) \\{ \\} 
 
     that is, backslashed syntactic operators represent the syntactic operator's
     character itself. For example `\\+` represents a '+' and does not trigger a
     syntax operation.
-
-.. describe:: \\0 
-
-     a NULL character (ASCII/Unicode code point 0). This is to be used with
-     *extreme caution*!  The NULL character is also used a buffer delimiter!
-     See section :ref:`sec:formal-command-line-options` for specifying a different
-     value for the buffer limit code.
 
 .. describe:: \\U11A0FF 
 
@@ -123,86 +60,93 @@ syntax follows the scheme of flex's man page.
     can follow the backslash. The delimiting rules are analogous to the rules
     for `\U`. 
 
-.. describe:: \\C{ R } or \\C(flags){ R }
+.. describe:: \\0 
 
-    Applies case folding for the given regular expression or character set 'R'.
-    This basically provides a shorthand for writing regular expressions that
-    need to map upper and lower case patterns, i.e.::
+     a NULL character (ASCII/Unicode code point 0). This is to be used with
+     *caution*!  The NULL character is also used a buffer delimiter!
+     See section :ref:`sec:formal-command-line-options` for specifying a different
+     value for the buffer limit code.
 
-           \C{select} 
+Two special expressions are exist for historic reasons, due to the tradition of
+lex/flex, namely the signals for *failure* and *end of input stream*.
 
-    matches for example:: 
+.. describe:: <<EOF>> 
 
-           "SELECT", "select", "sElEcT", ...
+    the incidence of an end-of-file (end of data-stream) it is a synonym for
+    the incidence handler ``on_end_of_stream``. 
 
-    The expression ``R`` passed to the case folding operation needs to fit 
-    the environment in which it was called. If the case folding is applied
-    in a character set expression, then its content must be a character
-    set expression, i.e.::
+.. describe:: <<FAIL>> 
 
-               [:\C{[:union([a-z], [ﬀİ]):]}:]   // correct
-               [:\C{[a-z]}:]                    // correct
+    the incidence of failure, i.e. no single pattern matched. It is a synonym
+    for ``on_failure``.
 
-     but *not*::
+In Quex's terminology they are actually event handlers.  The corresponding
+event handlers ``on_end_of_stream`` and ``on_failure`` are explained in section
+:ref:`sec:incidence-handlers`.
 
-               [:\C{union([a-z], [ﬀİ])}:]       // wrong
-               [:\C{a-z}:]                      // wrong
+.. note::
 
-     The algorithm for case folding follows Unicode Standard Annex #21 "CASE
-     MAPPINGS", Section 1.3 :cite:`Unicode2015`. That is for example, the
-     character 'k' is not only folded to 'k' (0x6B) and 'K' (0x4B) but also to
-     'K' (0x212A).  Additionally, Unicode defines case foldings to multi
-     character sequences, such as::
+   The space character (UCS code point 32) is not allowed except in quotes or
+   in range boundaries. In fact, it is supposed to separate the pattern from
+   subsequent tokens such as ``=>``. Also, it cannot be backslash-ed.
+   
+   The backslash also does not suppress newline. A pattern must be completely
+   specified in a single line. The ``define`` section may be used to break
+   down patterns into smaller ones and combine them by expansion.
 
-            ΐ   (0390) --> ι(03B9)̈(0308)́(0301)
-            ŉ   (0149) --> ʼ(02BC)n(006E)
-            I   (0049) --> i(0069), İ(0130), ı(0131), i(0069)̇(0307)
-            ﬀ   (FB00) --> f(0066)f(0066)
-            ﬃ   (FB03) --> f(0066)f(0066)i(0069)
-            ﬗ   (FB17) --> մ(0574)խ(056D)
+When the lexer's engine runs on Unicode a character corresponds directly to a
+lexatom, a character corresponds to the triggering condition for a state
+transition. If the engine runs on UTF8, for example, a character corresponds to
+the sequence of byte lexatoms that represent the character in UTF8. The 
+values specified by the syntax elements below are characters. If a buffer
+encoding is specified, the values are translated accordingly.
 
-     .. note::
+Character Sets
+##############
 
-        Some case mappings may be supprising and trigger unexpected
-        notifications. For example the case mapping for '\C{s}' consists not
-        only of the letters 's' (0x53) and 'S' (0x73) but also of 'ſ' (0x17F).
-        So if '\C{s}' is used in a single-byte buffer setup, Quex will 
-        warn about the pattern containing elements that are incompatible with
-        the buffer specification.
+Set of alternative characters may be specified by set expressions. 
 
-     As a speciality of the Turkish language, the 'i' with and without the dot
-     are not the same. That is, a dot-less lowercase 'i' is folded to a dot-less 
-     uppercase 'I' and a dotted 'i' is mapped to a dotted uppercase 'İ'. This 
-     mapping, though, is mutually exclusive with the 'normal' case folding and 
-     is not active by default. The following flags can be set in order to
-     control the detailed case folding behavior:
+.. describe:: . 
 
-     .. describe:: s
+   matches any character until the occurrence of 0x0A for newline. This still
+   works on systems where newline is coded as the sequence 0x0D, 0x0A. However,
+   it fails where newline is encoded as 0x0A, 0x0D. In such cases,
+   ``\Not{(\r\n)|(\n\r)|\n}`` might be used as explained later. (TODO: clearer!
+   avoid forward references).
 
-        The *s* flag enables simple case folding disabling the generation 
-        of multi-character sequences.
+.. describe:: [xyz]
 
-     .. describe:: m
+   a set of characters. In this example, the pattern matches either an ``x``, a
+   ``y``, or a ``z``.  Character sets specify an *alternative* expression for a
+   single character.  For the specification syntactic operators in their original
+   meaning backslashes have to be prefixed.
 
-        The *m* flag enables the case folding to multi-character sequences.
-        This flag is not available in character set expressions. In this
-        case the result must be a set of characters and not a set of character
-        sequences.
+.. describe:: [:expression:]
 
-     .. describe:: t
+   matches a set of characters that result from a character set expression
+   `expression`. Section :ref:`sec:re-character-sets` discusses this feature
+   in detail.  In particular ``[:alnum:]``, ``[:alpha:]`` and the like are
+   the character sets as defined as POSIX bracket expressions.
 
-        By setting the *t* flag, the turkish case mapping is enabled. Whenever
-        the turkish case folding is an alternative, it is preferred.
-    
-     The default behavior corresponds to the flags *s* and *m* (i.e. ``\C{R}``
-     ≡ ``\C(sm){R}``) for patterns and *s* (i.e. ``\C{R}`` ≡ ``\C(s){R}``) for
-     character sets. Characters that are beyond the scope of the current
-     encoding or input character byte width are cut out. 
+.. describe:: [abj-oZ]
+
+   matches a character set with a range in it. The example matches an ``a``, a
+   ``b``, any letter from ``j`` through ``o``, and a ``Z``. The minus ``-`` is
+   used to specify a range. The character to its left is the first character in
+   the range.  The character to its right part is the last character of the
+   range. Thus, ``j-o`` is equivalent to ``jklmno``. 
+
+.. describe:: [^A-Z\\n]
+
+   matches a negated character set, i.e., any character but those specified.
+   The ``^`` character indicates *negation* at this point.  The example
+   expression matches any character *except* any latin uppercase letter or
+   newline.
 
 .. describe:: \\P{ Unicode Property Expression }
 
-     the set of characters for which the `Unicode Property Expression` holds.
-     Note, that these expressions cannot be used inside quoted strings.
+   the set of characters for which the `Unicode Property Expression` holds.
+   Note, that these expressions cannot be used inside quoted strings.
 
 .. describe:: \\N{ UNICODE CHARACTER NAME }
 
@@ -223,46 +167,45 @@ syntax follows the scheme of flex's man page.
      Using this is particularly helpful to cut out uncovered characters when a
      encoding engine is used (see :ref:`sec:engine-encoding`).
 
-Any character specified as character code, i.e. using `\`, `\x`, `\X`, or `\U`
-is considered to be a Unicode code point. For applications in English spoken
-cultures this is identical to the ASCII encoding. For details about Unicode
-code tables consider the standard :ref:`Unicode50`. Section
-:ref:`sec:ucs-properties` gives an overview over the Unicode property system.
+For details about Unicode code tables consider the standard :ref:`Unicode50`.
+Section :ref:`sec:ucs-properties` gives an overview over the Unicode property
+system.
 
-Two special expressions are due to the tradition of lex/flex. In Quex's
-terminology they are actually event handlers. They are still present in the
-form of patterns in recognition of history and can only be used in the ``mode``
-section:
+Repetition, Concatenation, and Alternatives
+###########################################
 
-.. describe:: <<EOF>> 
+.. describe:: " ... " (a sequence of characters in double quotes)
 
-    the incidence of an end-of-file (end of data-stream) it is a synonym for
-    the incidence handler ``on_end_of_stream``. 
+   Double quotes are used to encode a linear sequence of characters as-is,
+   except backslash ``\`` and double quote ``"``, as is. Any character, in
+   particular the syntax operators, are coded with their code point. For
+   example, a ``[`` stands for code point 91 (hex.  5B), matches against a
+   ``[`` and does not mean 'open character set'. 
+     
+   A backslash is the first character of a special character. The ANSI-C escape
+   characters are available via backslash, as they are ``\a``, ``\b``,
+   ``\f``, ``\n``, ``\r``, ``\t``, ``\v``. Further, there is ``\\``
+   which represents a 'real' backslash and ``\"`` which represents a double
+   quote. 
+     
+   The Unicode property ``\N{...}`` is also available since it results in a
+   *single character*. However, other operators such as ``\P{....}`` result
+   in *character sets*. They cannot be used inside strings.
 
-.. describe:: <<FAIL>> 
-
-    the incidence of failure, i.e. no single pattern matched. It is a synonym
-    for ``on_failure``.
-
-The incidence handlers ``on_end_of_stream`` and ``on_failure`` are explained in
-section :ref:`sec:incidence-handlers`.
-
-.. note::
-
-   The space character (UCS 32) is not allowed except in quotes or in range
-   boundaries. In fact, it is supposed to separate the pattern from subsequent
-   tokens such as ``=>``. Also, it cannot be backslash-ed.
-   
-   The backslash also does not suppress newline. A pattern must be completely
-   specified in a single line. The ``define`` section may be used to break
-   down patterns into smaller ones and combine them by expansion.
 
 Let ``R`` and ``S`` be regular expressions, i.e. a chain of characters
 specified in the way mentioned above, or a regular expression as a result from
 the operations below.  Much of the syntax is directly based on POSIX extended
 regular expressions.
      
-*Repetition*    
+.. describe:: RS 
+
+   concatenates two regular expression ``R`` followed by the regular expression
+   ``S``. The result matches any lexeme that can be represented by the
+   concatenation of a lexeme that matches ``R`` followed by a lexeme that
+   matches ``S`.  Concatenation on DFAs together with the *empty DFA* form a
+   *monoid* :cite:`Hazewinkel1997`. Section :ref:`sec-cut-concatenate`
+   discusses this subject in detail.
 
 .. describe:: R* 
 
@@ -288,23 +231,47 @@ regular expressions.
 
     exactly four repetitions of the regular expression ``R``.
 
-*Concatenation and Alternatives*
-
 .. describe:: R|S 
 
     either an ``R`` or an ``S``, i.e. ``R`` and ``S`` both match. This is usually 
     called an *alternative*. The union is, in fact, a set operation which is 
     discussed in detail in the frame of DFA algebra :ref:`sec-dfa-algebra`.
 
-.. describe:: RS 
+.. describe:: (R) 
 
-    the regular expression ``R`` followed by the regular expression ``S``. This
-    is usually called a *concatenation* or a *sequence*. Concatenation on DFAs
-    together with the *empty DFA* form a *monoid* :cite:`Hazewinkel1997`. Section
-    :ref:`sec-cut-concatenate` discusses this subject in detail.
+    match an ``R``; parentheses are used to *group* operations, i.e. to
+    override precedence, in the same way as the brackets in ``(a + b) * c``
+    override the precedence of multiplication over addition in algebraic
+    expressions.
 
-*Reversion*
+Shorthand and Macro Expansion
+#############################
 
+.. describe:: {NAME} 
+
+   the expansion of the shorthand "NAME" as defined in the ``define`` section
+   (see section :ref:`sec:top-level-configuration`).
+
+.. describe:: {MACRO ARG0 ARG1]
+
+   expands the macro ``MACRO`` and passes ``ARG0`` and ``ARG1`` as argments.
+
+.. note:: 
+
+   The brackets for pattern substituion and the brackets required for framing
+   a command are not the same--both need to be specified. E.g.  to reverse
+   what has been defined as ``PATTERN`` it needs to to be written::
+
+                      \R{{PATTERN}} 
+
+   which reads from inside to outside: expand the pattern definition,
+   then reverse expanded pattern. 
+
+Modifiers
+##########
+
+The following modifiers allow to modify a given pattern.
+      
 .. describe:: \\R{ ... }
 
      Reverses the pattern specified in brackets. If for example, it is
@@ -325,32 +292,87 @@ regular expressions.
     of DFA algebra and Cut/Concatenate Arithmetic.
 
 
-*Expansion*
+.. describe:: \\C{ R } or \\C(flags){ R }
 
-.. describe:: {NAME} 
+    Applies case folding for the given regular expression or character set 'R'.
+    This supports the definition of regular expressions that need to map upper
+    and lower case patterns, i.e.::
 
-    the expansion of the defined pattern "NAME". Pattern names can
-    be defined in *define* sections (see section :ref:`sec:top-level-configuration`).
+           \C{select} 
 
-.. note:: 
+    matches for example:: 
 
-    The brackets for pattern substituion and the brackets required for framing
-    a command are not the same--both need to be specified. E.g.  to reverse
-    what has been defined as ``PATTERN`` it needs to to be written::
+           "SELECT", "select", "sElEcT", ...
 
-                      \R{{PATTERN}} 
+    The expression ``R`` passed to the case folding operation needs to fit 
+    the environment in which it was called. If the case folding is applied
+    in a character set expression, then its content must be a character
+    set expression, i.e.::
 
-    which reads from inside to outside: expand the pattern definition,
-    then reverse expanded pattern. 
+               [:\C{[:union([a-z], [ﬀİ]):]}:]   // correct
+               [:\C{[a-z]}:]                    // correct
 
-*Grouping* 
+    but *not*::
 
-.. describe:: (R) 
+               [:\C{union([a-z], [ﬀİ])}:]       // wrong
+               [:\C{a-z}:]                      // wrong
 
-    match an ``R``; parentheses are used to *group* operations, i.e. to
-    override precedence, in the same way as the brackets in ``(a + b) * c``
-    override the precedence of multiplication over addition in algebraic
-    expressions.
+    The algorithm for case folding follows Unicode Standard Annex #21 "CASE
+    MAPPINGS", Section 1.3 :cite:`Unicode2015`. That is for example, the
+    character 'k' is not only folded to 'k' (0x6B) and 'K' (0x4B) but also to
+    'K' (0x212A).  Additionally, Unicode defines case foldings to multi
+    character sequences, such as::
+
+            ΐ   (0390) --> ι(03B9)̈(0308)́(0301)
+            ŉ   (0149) --> ʼ(02BC)n(006E)
+            I   (0049) --> i(0069), İ(0130), ı(0131), i(0069)̇(0307)
+            ﬀ   (FB00) --> f(0066)f(0066)
+            ﬃ   (FB03) --> f(0066)f(0066)i(0069)
+            ﬗ   (FB17) --> մ(0574)խ(056D)
+
+     .. note::
+
+        Some case mappings may be supprising and trigger unexpected
+        notifications. For example the case mapping for '\C{s}' consists not
+        only of the letters 's' (0x53) and 'S' (0x73) but also of 'ſ' (0x17F).
+        So if '\C{s}' is used in a single-byte buffer setup, Quex will 
+        warn about the pattern containing elements that are incompatible with
+        the buffer specification.
+
+    As a speciality of the Turkish language, the 'i' with and without the dot
+    are not the same. That is, a dot-less lowercase 'i' is folded to a dot-less 
+    uppercase 'I' and a dotted 'i' is mapped to a dotted uppercase 'İ'. This 
+    mapping, though, is mutually exclusive with the 'normal' case folding and 
+    is not active by default. The following flags can be set in order to
+    control the detailed case folding behavior:
+
+     .. describe:: s
+
+        The *s* flag enables simple case folding disabling the generation 
+        of multi-character sequences.
+
+     .. describe:: m
+
+        The *m* flag enables the case folding to multi-character sequences.
+        This flag is not available in character set expressions. In this
+        case the result must be a set of characters and not a set of character
+        sequences.
+
+     .. describe:: t
+
+        By setting the *t* flag, the turkish case mapping is enabled. Whenever
+        the turkish case folding is an alternative, it is preferred.
+    
+    The default behavior corresponds to the flags *s* and *m* (i.e. ``\C{R}``
+    ≡ ``\C(sm){R}``) for patterns and *s* (i.e. ``\C{R}`` ≡ ``\C(s){R}``) for
+    character sets. Characters that are beyond the scope of the current
+    encoding or input character byte width are cut out. 
+
+
+Any character specified as character code, i.e. using `\`, `\x`, `\X`, or `\U`
+is considered to be a Unicode code point. For applications in English spoken
+cultures this is identical to the ASCII encoding. 
+
 
 *Sanity*
 
@@ -383,12 +405,12 @@ following command may be used.
      acceptance of the zero-length lexeme. Second, it removes acceptance of
      tails of infinite length and arbirtrary lexatoms. 
      
- The command line option ``--language dot`` allows to print state machine
- graphs. It is advisable to print graphs for the sanitized state machine
- in order to see whether it conforms the expectations.
+The command line option ``--language dot`` allows to print state machine
+graphs. It is advisable to print graphs for the sanitized state machine
+in order to see whether it conforms the expectations.
 
- Notably, this command cannot sanitize patterns that do not accept anything or
- accept everything. 
+Notably, this command cannot sanitize patterns that do not accept anything or
+accept everything. 
 
 
 *Special DFAs*
@@ -407,6 +429,10 @@ pattern matching on their own. They are the following:
    is a DFA where the associated set of matched lexemes is empty. It does not
    accept any lexatom. A lexer containing only this pattern will inavitably
    trigger a 'match failure'.
+
+.. describe:: \\Any
+
+   Matches absolutely anything, but not the lexeme of zero length.
 
 .. describe:: \\Universal
 

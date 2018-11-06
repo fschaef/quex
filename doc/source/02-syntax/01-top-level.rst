@@ -130,6 +130,24 @@ The key sections to describe a lexer's behavior are ``start``,  ``mode``, and
    essential for a robust design. Use macros and shorthands to divide and
    conquer [#f4]_! 
 
+.. note::
+
+    The ``define`` section can be used to an extend that modes describe
+    patterns in terms of single shorthands or single macros.  As a consequence,
+    the pattern-action pairs become very readable.  Below, a boxed definition
+    of two example patterns ``WHITESPACE`` and ``IDENTIFIER`` displays the
+    idea.
+         
+    .. code-block:: cpp
+
+        mode MINE {
+            {WHITESPACE}                   { } // do nothing
+            {IDENTIFIER \P{Script=Latin}}  => QUEX_TKN_IDENTIFIER(Lexeme);
+        }
+
+    Following this strict approach supports the separation of *pattern
+    definition* and *pattern matching behavior*. 
+
 Token
 #####
 

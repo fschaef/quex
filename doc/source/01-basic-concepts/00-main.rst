@@ -15,7 +15,6 @@ Throughout the text, the portmanteau '*lexer*' shall stand for 'lexical
 analyzer', that is the program that performs the analysis.  When this text
 talks about the *reader*, it actually addresses *you*.
 
-
 .. toctree::
 
    01-approach.rst
