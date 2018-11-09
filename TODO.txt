@@ -9,6 +9,8 @@ Next Release:
      (/) Basic Concepts
      (/) Syntax Introduction
      (W) Regular Expressions
+        (/) Context-Free REs
+        ()  Pictures for Context-Free REs
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop
@@ -20,6 +22,9 @@ Next Release:
 ()  example with DNA
 ()  functions for 'insert(P, set)', 'delete(P, set)', and 'substitute(P, set)'
 ()  show how to build Levenstein Automaton.
+()  validate {} section for assert such as "IsNotEmpty RE", or "Match RE string list"
+()  check on syntactic operator exception in character set specification: [+] possible?
+    => may be issue warning!
 
 ===================================================================================
 

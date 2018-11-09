@@ -16,7 +16,7 @@ Contents:
 
    02-syntax/00-main.rst
 
-   03-regular-expressions/main.rst
+   03-regular-expressions/00-main.rst
 
    03-algebra-and-arithmetic/main.rst
 
