@@ -18,7 +18,7 @@ class EndOfStreamException(Exception):
 
 temporary_files  = []
 
-def skip_whitespace(fh):
+def skip_whitespace(fh, ExceptNewlineF=False):
     def __skip_until_newline(fh):
         tmp = ""
         while tmp != '\n':
@@ -28,8 +28,9 @@ def skip_whitespace(fh):
     while 1 + 1 == 2:
         tmp = fh.read(1)
 
-        if   tmp.isspace(): continue
-        elif tmp == "": raise EndOfStreamException()
+        if   ExceptNewlineF and tmp == "\n": fh.seek(-1, 1); return
+        elif tmp.isspace(): continue
+        elif tmp == "":     raise EndOfStreamException()
 
         # -- character was not a whitespace character
         #    => is there a '//' or a '/*' -comment ?
@@ -394,7 +395,7 @@ def snap_until(stream, ClosingDelimiter, OpeningDelimiter=None):
      while 1 + 1 == 2:
         letter = stream.read(1)
         if letter == "": 
-            raise RegularExpressionException("Unable to find closing delimiter '%s'" % ClosingDelimiter)
+            raise error.log("Unable to find closing delimiter '%s'" % ClosingDelimiter, stream)
 
         cut_string += letter    
 
@@ -413,7 +414,7 @@ def snap_until(stream, ClosingDelimiter, OpeningDelimiter=None):
         # if a backslash would have appeared, we would have 'continue'd (see above)
         backslash_f = False    
      else:
-        raise RegularExpressionException("Unable to find closing delimiter '%s'" % ClosingDelimiter)
+        raise error.log("Unable to find closing delimiter '%s'" % ClosingDelimiter, stream)
    
      return cut_string
 
@@ -552,10 +553,10 @@ def check_or_die(fh, What, Comment = "."):
     if not check(fh, What):
         error.log("Missing '%s'" % What + Comment, fh)
 
-def check(fh, Word):
+def check(fh, Word, SkipWhitespaceExceptNewlineF=False):
     position = fh.tell()
     try:
-        skip_whitespace(fh)
+        skip_whitespace(fh, SkipWhitespaceExceptNewlineF)
         dummy = fh.read(len(Word))
         if dummy == Word: return True
     except:

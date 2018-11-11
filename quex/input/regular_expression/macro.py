@@ -4,8 +4,6 @@ from   quex.engine.state_machine.core import DFA
 from   quex.engine.misc.interval_handling  import NumberSet
 from   quex.output.syntax_elements    import Argument
 
-from   copy import deepcopy
-
 class MacroCall:
     @typed(ArgumentList=[Argument], SourceTxt=(unicode, str))
     def __init__(self, ArgumentList, SourceTxt, SourceReference=None):

@@ -166,7 +166,6 @@ def snap_conditional_expression(stream, PatternDict):
        TODO: <- ($8592) for pre-context
              -> ($8594) for post-context
 
-
         RETURNS: pre_context, core_pattern, post_context
     """                     
     __debug_entry("conditional expression", stream)    
@@ -279,7 +278,7 @@ def snap_primary(stream, PatternDict):
     elif x == "[":  
         stream.seek(-1, 1); 
         result = snap_character_set_expression(stream, PatternDict)
-    elif x == "{":  result = snap_replacement(stream, PatternDict)
+    elif x == "{":  result = _snap_expansion(stream, PatternDict)
     elif x == ".":  result = create_ALL_BUT_NEWLINE_state_machine(stream)
     elif x == "(":  result = snap_bracketed_expression(stream, PatternDict)
 
@@ -676,14 +675,14 @@ def snap_ed_insertion(stream, PatternDict):
     choice_set = pattern_list[2]
 
     print "TODO"
-    return
+    return dfa, n, choice_set
     
 def snap_ed_deletion(stream, PatternDict):
     pattern_list = snap_curly_bracketed_expression(stream, PatternDict, Min=3, Max=3)
     dfa        = pattern_list[0]
     n          = pattern_list[1].get_integer()
     print "TODO"
-    return
+    return dfa, n
 
 def snap_ed_substitution(stream, PatternDict):
     pattern_list = snap_curly_bracketed_expression(stream, PatternDict, Min=3, Max=3)
@@ -692,7 +691,7 @@ def snap_ed_substitution(stream, PatternDict):
     choice_set = pattern_list[2]
 
     print "TODO"
-    return
+    return dfa, n, choice_set
 
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
 CommandDB = sorted([
@@ -823,7 +822,7 @@ def snap_set_expression(stream, PatternDict):
 
     elif x[0] == "{":
         stream.seek(-1, 1)
-        result = snap_replacement(stream, PatternDict, StateMachineF=False)   
+        result = _snap_expansion(stream, PatternDict, StateMachineF=False)   
 
     else:
         result = None
@@ -942,7 +941,7 @@ def snap_set_list(stream, set_operation_name, PatternDict):
                           stream)
             return __debug_exit(set_list, stream)
 
-def snap_replacement(stream, PatternDict, StateMachineF=True):
+def _snap_expansion(stream, PatternDict, StateMachineF=True):
     """Snaps a predefined pattern from the input string and returns the resulting
        state machine.
     """ 
@@ -950,7 +949,6 @@ def snap_replacement(stream, PatternDict, StateMachineF=True):
     pattern_name = read_identifier(stream)  
     if pattern_name == "":
         raise RegularExpressionException("Pattern replacement expression misses identifier after '{'.")
-    skip_whitespace(stream)
 
     error.verify_word_in_list(pattern_name, PatternDict.keys(),
                              "Specifier '%s' not found in any preceeding 'define { ... }' section." % pattern_name, 
@@ -964,15 +962,18 @@ def snap_replacement(stream, PatternDict, StateMachineF=True):
         error.log("Expansion of '%s' does not result in a object of type '%s'.\n" % (pattern_name, TypeName),
                   stream)
 
-    if not check(stream, "}"):
-        macro = reference.get_MacroCall()
-        if macro is None:
-            error.log("Name '%s' does not refer to macro." % pattern_name)
+    macro = reference.get_MacroCall()
+    if macro is not None:
         argument_setting_db = _macro_parse_argument_setting(stream, 
                                                             macro.argument_list, 
                                                             pattern_name, 
                                                             PatternDict)
         result = _macro_evaluate(macro, argument_setting_db, PatternDict)
+
+    elif not check(stream, "}", SkipWhitespaceExceptNewlineF=True):
+        error.log("Missing closing '}' for shorthand expansion '%s'." % pattern_name,
+                  stream)
+
     elif StateMachineF:
         result = reference.get_DFA()
         _notify_if_error(result, "dfa")

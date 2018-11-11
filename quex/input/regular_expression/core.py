@@ -15,19 +15,20 @@ def parse(Txt_or_File, Terminator=None, Name=None,
     pattern, dummy = __parse(sh, AllowNothingIsFineF=AllowNothingIsFineF, 
                              Terminator=Terminator, Name=Name)
 
-    if     pattern.pre_context_trivial_begin_of_line_f \
-       and len(blackboard.setup.buffer_encoding.do_single(ord('\n'))) != 1:
-        error.log("Pre-context 'begin-of-line' cannot be implemented with given encoding.\n"
-                  "Number of code units for character 'newline' must be exactly 1.", 
-                  fh=Txt_or_File)
+    if pattern is not None:
+        if     pattern.pre_context_trivial_begin_of_line_f \
+           and len(blackboard.setup.buffer_encoding.do_single(ord('\n'))) != 1:
+            error.log("Pre-context 'begin-of-line' cannot be implemented with given encoding.\n"
+                      "Number of code units for character 'newline' must be exactly 1.", 
+                      fh=Txt_or_File)
 
-    if not AllowPreContextF and pattern.has_pre_context():
-        sh.seek(pos)
-        error.log("Patterns in '%s' cannot contain pre-context." % Name, sh)
+        if not AllowPreContextF and pattern.has_pre_context():
+            sh.seek(pos)
+            error.log("Patterns in '%s' cannot contain pre-context." % Name, sh)
 
-    if not AllowPostContextF and pattern.has_post_context():
-        sh.seek(pos)
-        error.log("Patterns in '%s' cannot contain pre-context." % Name, sh)
+        if not AllowPostContextF and pattern.has_post_context():
+            sh.seek(pos)
+            error.log("Patterns in '%s' cannot contain post-context." % Name, sh)
 
     return pattern
 
@@ -49,6 +50,9 @@ def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None,
         pattern = regex.do(sh, blackboard.shorthand_db, 
                            AllowNothingIsNecessaryF = AllowNothingIsFineF,
                            SpecialTerminator        = Terminator)
+        if pattern is None:
+            sh.seek(start_position)
+            error.log("Expression does not result in regular expression.", sh)
 
     except RegularExpressionException, x:
         sh.seek(start_position)

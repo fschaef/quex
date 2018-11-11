@@ -5,7 +5,7 @@
 #______________________________________________________________________________
 
 if [[ "$1" = "--hwut-info" ]]; then
-    echo "Checking SVN status;"
+    echo "Checking GIT status;"
     exit
 fi
 
@@ -22,9 +22,7 @@ bash make_clean.sh >& /dev/null
 
 cd $QUEX_PATH
 echo "Almost no output is good output:"
-svn status \
-| grep '^?' \
-| awk ' ! /quex\/engine\/analyzer\/examine\/doc\// && ! /demo\/C\/01-Trivial\/CMakeLists.txt/'
+git status --porcelain | awk '/^\?\?/ { print $2; }'
 
 cd $original_dir
 rm -f $example
