@@ -81,7 +81,7 @@ def _parse_shorthand(fh):
         skip_whitespace(fh)
         pattern = regular_expression.parse(fh, 
                                            Name="define",
-                                           AllowNothingIsFineF = True,
+                                           AllowAcceptanceOnNothingF = True,
                                            AllowPreContextF=False,
                                            AllowPostContextF=False) 
 

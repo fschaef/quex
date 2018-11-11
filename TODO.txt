@@ -11,16 +11,17 @@ Next Release:
      (W) Regular Expressions
         (/) Context-Free REs
         ()  Pictures for Context-Free REs
+()  functions for 'insert(P, set)', 'delete(P, set)', and 'substitute(P, set)'
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop
 ()  Docker Image for App and Dev
 ()  Remove QUEX_ERROR_EXIT and ASSERT!
 ()  Unify 'target_map_ops.trigger_set_line_up' and 'loop.combine ...'
+()  Unify '_macro_parse_argument_list' and '_snap_curly_bracket_expression'
 ()  static_cast<*> in C++
 ()  example with linux kernel module
 ()  example with DNA
-()  functions for 'insert(P, set)', 'delete(P, set)', and 'substitute(P, set)'
 ()  show how to build Levenstein Automaton.
 ()  "validate {}" section for assert such as "IsNotEmpty RE", or "Match RE string list"
 ()  check on syntactic operator exception in character set specification: [+] possible?

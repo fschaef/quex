@@ -7,12 +7,12 @@ import quex.input.regular_expression.engine as     regex
 from   StringIO import StringIO
 
 def parse(Txt_or_File, Terminator=None, Name=None, 
-          AllowNothingIsFineF=False, AllowPreContextF=True, 
+          AllowAcceptanceOnNothingF=False, AllowPreContextF=True, 
           AllowPostContextF=True):
     sh  = __stream(Txt_or_File)
     pos = sh.tell()
 
-    pattern, dummy = __parse(sh, AllowNothingIsFineF=AllowNothingIsFineF, 
+    pattern, dummy = __parse(sh, AllowAcceptanceOnNothingF=AllowAcceptanceOnNothingF, 
                              Terminator=Terminator, Name=Name)
 
     if pattern is not None:
@@ -22,11 +22,11 @@ def parse(Txt_or_File, Terminator=None, Name=None,
                       "Number of code units for character 'newline' must be exactly 1.", 
                       fh=Txt_or_File)
 
-        if not AllowPreContextF and pattern.has_pre_context():
+        elif not AllowPreContextF and pattern.has_pre_context():
             sh.seek(pos)
             error.log("Patterns in '%s' cannot contain pre-context." % Name, sh)
 
-        if not AllowPostContextF and pattern.has_post_context():
+        elif not AllowPostContextF and pattern.has_post_context():
             sh.seek(pos)
             error.log("Patterns in '%s' cannot contain post-context." % Name, sh)
 
@@ -40,7 +40,7 @@ def __stream(Txt_or_File):
     else:                                         return StringIO(Txt_or_File)
 
 def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None, 
-            AllowNothingIsFineF=False):
+            AllowAcceptanceOnNothingF=False):
 
     sh = __stream(Txt_or_File)
 
@@ -48,7 +48,7 @@ def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None,
     start_position = sh.tell()
     try:
         pattern = regex.do(sh, blackboard.shorthand_db, 
-                           AllowNothingIsNecessaryF = AllowNothingIsFineF,
+                           AllowNothingIsNecessaryF = AllowAcceptanceOnNothingF,
                            SpecialTerminator        = Terminator)
         if pattern is None:
             sh.seek(start_position)
