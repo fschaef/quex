@@ -29,7 +29,7 @@ if "simply-three" in sys.argv:
     print "##result = ", sm
 else:
     sm0 = regex.do("xy?", {}).sm
-    for si in sm0.get_acceptance_state_index_list():
+    for si in sm0.acceptance_state_index_list():
         sm0.states[si].set_read_position_store_f(True)
     sm1 = regex.do("y?a", {}, AllowNothingIsNecessaryF=True).sm
     sm  = sequentialize.do([sm0, sm1])

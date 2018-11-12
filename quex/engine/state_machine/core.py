@@ -144,6 +144,28 @@ class DFA(object):
         result.add_transition_sequence(result.init_state_index, Sequence)
         return result
 
+    def from_path_list(PathList, AcceptanceSiList):
+        si_db = {}
+        def state_index(si_db, OrigSi):
+            si = si_db.get(OrigSi)
+            if si is None:
+                si = index.get()
+                si_db[OrigSi] = si
+            return si
+
+        # Build state machine from paths
+        result = DFA()
+        for path in result.path_list:
+            for prev_start_si, prev_target_si, character_set in path:
+                start_si  = _state_index(prev_start_si)
+                target_si = _state_index(prev_target_si)
+                result.add_transition(start_si, character_set, target_si)
+
+        for si in AcceptanceSiList:
+            result.states[_state_index].set_acceptance()
+
+        return result
+
     @staticmethod
     def from_character_set(CharacterSet, StateMachineId=None):
         result = DFA()
@@ -301,7 +323,7 @@ class DFA(object):
         """
         from_db = self.get_from_db()
 
-        work_set     = set(  self.get_acceptance_state_index_list() 
+        work_set     = set(  self.acceptance_state_index_list() 
                            + self.get_bad_lexatom_detector_state_index_list())
         reaching_set = set()  # set of states that reach acceptance states
         while len(work_set) != 0:
@@ -384,7 +406,7 @@ class DFA(object):
                   if state.is_bad_lexatom_detector() 
         ]
 
-    def get_acceptance_state_index_list(self, AcceptanceID=None):
+    def acceptance_state_index_list(self, AcceptanceID=None):
         if AcceptanceID is None:
             return [ 
                 index for index, state in self.states.iteritems() 
@@ -521,7 +543,7 @@ class DFA(object):
            newline or suppressor end with an indentation character (grid or space).
         """
         result = NumberSet()
-        for end_state_index in self.get_acceptance_state_index_list():
+        for end_state_index in self.acceptance_state_index_list():
             for state in self.states.itervalues():
                 if state.target_map.has_target(end_state_index) == False: continue
                 result.unite_with(state.target_map.get_trigger_set_to_target(end_state_index))

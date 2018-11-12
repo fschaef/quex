@@ -127,33 +127,43 @@ class TreeWalker:
         self.abort_f = False
 
     def do(self, InitNode_OrInitList):
+        frame = self._get_initial_frame(InitNode_OrInitList)
+        
+        self.work_stack = []
+        while frame is not None:
+            frame.i += 1
+            node          = frame.node_list[frame.i]
+            sub_node_list = self.on_enter(node)
+            if self.abort_f: break
+
+            frame = self._digest_new_sub_node_list(frame, node, sub_node_list)
+
+    def _get_initial_frame(self, InitNode_OrInitList):
         if type(InitNode_OrInitList) == list: 
             assert InitNode_OrInitList
             init_node_list = InitNode_OrInitList 
         else:                                 
             init_node_list = [ InitNode_OrInitList ]
 
-        frame = TreeWalkerFrame(None, init_node_list, -1)
-        self.work_stack = []
-        while 1 + 1 == 2:
-            frame.i += 1
-            node          = frame.node_list[frame.i]
-            sub_node_list = self.on_enter(node)
-            if self.abort_f: return
+        return TreeWalkerFrame(None, init_node_list, -1)
 
-            if (sub_node_list is not None) and sub_node_list:
-                self.work_stack.append(frame)                      # branch node
-                frame = TreeWalkerFrame(node, sub_node_list, -1) 
-            else:
-                if sub_node_list is not None:                 # is node not totally refused?
-                    self.on_finished(node)                    # no sub nodes
-                while frame.i == len(frame.node_list) - 1:    # last in row    
-                    if len(self.work_stack) == 0:    
-                        return
-                    frame = self.work_stack.pop()
-                    self.on_finished(frame.node_list[frame.i])
-                    if frame.i != len(frame.node_list) - 1: 
-                        break
+    def _digest_new_sub_node_list(self, current_frame, current_node, sub_node_list):
+        frame = current_frame
+        if sub_node_list:
+            self.work_stack.append(frame)                 # branch node
+            return TreeWalkerFrame(current_node, sub_node_list, -1) 
+        else:
+            if sub_node_list is not None:                 # is node not totally refused?
+                self.on_finished(current_node)            # no sub nodes
+            while frame.i == len(frame.node_list) - 1:    # last in row    
+                if len(self.work_stack) == 0:    
+                    return None
+                frame = self.work_stack.pop()
+                self.on_finished(frame.node_list[frame.i])
+                if frame.i != len(frame.node_list) - 1: 
+                    break
+            return frame
+
     @property
     def depth(self):
         return len(self.work_stack)
@@ -161,42 +171,35 @@ class TreeWalker:
     def on_enter(self, node):     assert False # --> user's derived class
     def on_finished(self, node):  assert False #           - " -
 
-if __name__ == "__main__":
-    # Example: Some tree about regions in the world and beyond. 
-    class Some:
-        def __init__(self, Name):
-            self.name   = Name
-            self.places = None
-    a = [Some("World"), Some("Mars") ]
-    a[0].places = [ Some("Asia"), Some("Europe"), Some("Afrika") ]
-    a[0].places[0].places = [ Some("China"), Some("Japan"), Some("Thailand") ]
-    a[0].places[1].places = [ Some("France"), Some("Germany"), Some("Poland"), Some("Italy") ]
-    a[0].places[1].places[1].places = [ Some("Schwaben"), Some("Baden") ]
-    a[0].places[1].places[1].places[0].places = [ Some("Stuttgart"), Some("Ulm") ]
-    a[0].places[1].places[1].places[1].places = [ Some("Karlsruhe"), Some("Rastadt") ]
-    a[0].places[2].places = [ Some("Morocco"), Some("Egypt"), Some("Nigeria"), Some("Kongo") ]
-    a[1].places = [ Some("A") ]
-    a[1].places[0].places = [ Some("AB") ]
-    a[1].places[0].places[0].places = [ Some("ABC") ]
+class TreeIterator(TreeWalker):
+    """Similar to a 'TreeWalker', a 'TreeIterator' walks along a tree.
+    It does so without recursive function calls. The difference to the
+    'TreeWalker' is that it may yield results which are produced by the
+    '.on_enter()' function. 
 
-    class DirectoryTreeWalker(TreeWalker):
-        def __init__(self):  
-            self.path = []
-            self.depth = 0
-            TreeWalker.__init__(self)
+    With this class it is, for example, possible to generate iterators
+    over the list of possible paths in a state machine.
 
-        def on_enter(self, node):  
-            self.depth += 1
-            print "    " * self.depth + " + " + node.name
-            self.path.append(node.name)
-            if node.places is None: return []
-            # print repr(self.path)[1:-1]
-            return node.places
+    .on_enter() must return two objects:
+        [0] the new sub_node_list (same as with TreeWalker)
+        [1] None, if nothing is to be yielded, or
+            anything not None, if that needs to be yielded.
+    """
+    def do(self, InitNode_OrInitList):
+        frame = self._get_initial_frame(InitNode_OrInitList)
+        
+        self.work_stack = []
+        while frame is not None:
+            frame.i += 1
+            node          = frame.node_list[frame.i]
+            sub_node_list, yield_this = self.on_enter(node)
 
-        def on_finished(self, node):   
-            print "    " * self.depth + " - " + node.name
-            self.depth -= 1
-            self.path.pop()
-    
-    DirectoryTreeWalker().do(a)
+            if   yield_this is not None: yield yield_this
+            elif self.abort_f: break
+
+            frame = self._digest_new_sub_node_list(frame, node, sub_node_list)
+
+    def on_enter(self, node):     assert False 
+    def on_finished(self, node):  assert False #           - " -
+
 

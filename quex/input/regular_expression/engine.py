@@ -669,29 +669,34 @@ def snap_curly_bracketed_expression(stream, PatternDict, Name, TriggerChar, MinN
     return [ensure_dfa(sm) for sm in result]
 
 def snap_ed_insertion(stream, PatternDict):
-    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, Min=3, Max=3)
-    dfa        = pattern_list[0]
-    n          = pattern_list[1].get_integer()
-    choice_set = pattern_list[2]
+    variable_list = [ ("dfa",     "dfa",              None), 
+                      ("integer", "insertion_number", 0), 
+                      ("set",     "character_set",    NumberSet()) ]
+    argument_db = _macro_parse_argument_setting(stream)
 
-    print "TODO"
-    return dfa, n, choice_set
+    return edit_distance.insert(argument_db["dfa"],
+                                argument_db["insertion_number"],
+                                argument_db["character_set"])
     
 def snap_ed_deletion(stream, PatternDict):
-    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, Min=3, Max=3)
-    dfa        = pattern_list[0]
-    n          = pattern_list[1].get_integer()
-    print "TODO"
-    return dfa, n
+    variable_list = [ ("dfa",     "dfa", None), 
+                      ("integer", "deletion_number", 0) ] 
+
+    argument_db = _macro_parse_argument_setting(stream)
+
+    return edit_distance.delete(argument_db["dfa"],
+                                argument_db["deletion_number"])
 
 def snap_ed_substitution(stream, PatternDict):
-    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, Min=3, Max=3)
-    dfa        = pattern_list[0]
-    n          = pattern_list[1].get_integer()
-    choice_set = pattern_list[2]
+    variable_list = [ ("dfa",     "dfa",                 None), 
+                      ("integer", "substitution_number", 0), 
+                      ("set",     "similarity_matrix",   SimilarityMatrix()) ]
 
-    print "TODO"
-    return dfa, n, choice_set
+    argument_db = _macro_parse_argument_setting(stream)
+
+    return edit_distance.substitute(argument_db["dfa"],
+                                    argument_db["substitution_number"],
+                                    argument_db["similarity_matrix"])
 
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
 CommandDB = sorted([

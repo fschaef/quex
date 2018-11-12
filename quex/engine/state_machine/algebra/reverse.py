@@ -20,7 +20,7 @@ def __do(SM):
     """Creates a state machine that matches the reverse of what 'SM' matches.
     """
     result                               = DFA(InitStateIndex=SM.init_state_index)
-    original_acceptance_state_index_list = SM.get_acceptance_state_index_list()
+    original_acceptance_state_index_list = SM.acceptance_state_index_list()
 
     if len(original_acceptance_state_index_list) == 0:
         # If there is no acceptance state in a state machine, the state machine

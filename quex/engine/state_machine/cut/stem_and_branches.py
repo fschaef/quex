@@ -61,7 +61,7 @@ def branches(Dfa):
     return [
         Dfa.clone_subset(acceptance_si, 
                          Dfa.get_successors(acceptance_si))
-        for acceptance_si in Dfa.get_acceptance_state_index_list()
+        for acceptance_si in Dfa.acceptance_state_index_list()
     ]
 
 def partials(Dfa):
@@ -71,7 +71,7 @@ def partials(Dfa):
     return [
         Dfa.clone_subset(acceptance_si, 
                          predecessor_db[acceptance_si] + [acceptance_si])
-        for acceptance_si in Dfa.get_acceptance_state_index_list()
+        for acceptance_si in Dfa.acceptance_state_index_list()
     ]
 
 def __clone_until_acceptance(Dfa, StartSi):

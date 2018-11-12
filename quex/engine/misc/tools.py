@@ -1,7 +1,7 @@
 from quex.engine.misc.enum  import Enum
 from quex.DEFINITIONS       import QUEX_PATH
 
-from   itertools   import izip, islice, chain
+from   itertools   import izip, islice, chain, combinations
 from   collections import deque
 import sys
 import os
@@ -302,6 +302,21 @@ def typed(**_parameters_):
             return _func_(**kw)
         return modified
     return check_types
+
+def iterator_N_on_M_slots(N,M):
+    """YIELDS: array of size N,
+               where 'array[i]' number of the slot occupied by object 'i'
+
+    If 'cursor' (something that points to positions) is the yielded
+    by this function, then the code fragment 
+
+        slots = [ int(slot_index in choice) for slot_index in range(M) ]
+
+    delivers the slot settings for a given combination.
+    """
+    assert M >= N
+    for cursor in combinations(range(M), N):
+        yield cursor
 
 class TypedSet(set):
     def __init__(self, Cls):

@@ -76,15 +76,15 @@ def _do(dfa, post_context_dfa, EndOfLinePostContextF, EndOfStreamPostContextF,
 
     if EndOfLinePostContextF: 
         if post_context_dfa is None:
-            where_to_setup_eos_state_index_list = dfa.get_acceptance_state_index_list()
+            where_to_setup_eos_state_index_list = dfa.acceptance_state_index_list()
             post_context_dfa                    = DFA_Newline() 
         else:
-            where_to_setup_eos_state_index_list = post_context_dfa.get_acceptance_state_index_list()
+            where_to_setup_eos_state_index_list = post_context_dfa.acceptance_state_index_list()
             post_context_dfa                    = sequentialize.do([post_context_dfa, 
                                                                     DFA_Newline()],
                                                                    MountToFirstStateMachineF=True)
     else:
-        where_to_setup_eos_state_index_list = dfa.get_acceptance_state_index_list()
+        where_to_setup_eos_state_index_list = dfa.acceptance_state_index_list()
 
     if post_context_dfa is None:
         # -- Solely 'End-Of-Stream' post contexts (done at end of function)
@@ -125,7 +125,7 @@ def _do(dfa, post_context_dfa, EndOfLinePostContextF, EndOfStreamPostContextF,
         #           take over all transitions of a start index into the result without
         #           considering interferences (see below)
         #
-        orig_acceptance_state_id_list = dfa.get_acceptance_state_index_list()
+        orig_acceptance_state_id_list = dfa.acceptance_state_index_list()
 
         # -- mount on every acceptance state the initial state of the following state
         #    machine via epsilon transition

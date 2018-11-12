@@ -182,7 +182,7 @@ class FSM:
 
     @typed(SM=DFA, OnBeforeEntry=OpList)
     def _prepare_state_information(self, SM, OnBeforeEntry):
-        self.__acceptance_state_index_list = SM.get_acceptance_state_index_list()
+        self.__acceptance_state_index_list = SM.acceptance_state_index_list()
         self.__state_machine_id            = SM.get_id()
 
         # (*) From/To Databases
