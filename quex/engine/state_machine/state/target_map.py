@@ -141,7 +141,6 @@ class TargetMap:
             yield state_index
         for state_index in self.__epsilon_target_index_list:
             yield state_index
-        yield None
 
     def get_target_state_index_list(self):
         """Union of target states that can be reached either via epsilon transition

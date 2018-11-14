@@ -168,8 +168,11 @@ class TreeWalker:
     def depth(self):
         return len(self.work_stack)
 
-    def on_enter(self, node):     assert False # --> user's derived class
-    def on_finished(self, node):  assert False #           - " -
+    def on_enter(self, node):     
+        assert False # --> user's derived class
+
+    def on_finished(self, node):  
+        assert False # --> user's derived class
 
 class TreeIterator(TreeWalker):
     """Similar to a 'TreeWalker', a 'TreeIterator' walks along a tree.
@@ -182,8 +185,7 @@ class TreeIterator(TreeWalker):
 
     .on_enter() must return two objects:
         [0] the new sub_node_list (same as with TreeWalker)
-        [1] None, if nothing is to be yielded, or
-            anything not None, if that needs to be yielded.
+        [1] iterable, that can be yielded to the 'caller'.
     """
     def do(self, InitNode_OrInitList):
         frame = self._get_initial_frame(InitNode_OrInitList)
@@ -192,14 +194,13 @@ class TreeIterator(TreeWalker):
         while frame is not None:
             frame.i += 1
             node          = frame.node_list[frame.i]
-            sub_node_list, yield_this = self.on_enter(node)
 
-            if   yield_this is not None: yield yield_this
-            elif self.abort_f: break
+            sub_node_list, harvest = self.on_enter(node)
+
+            for result in harvest:
+                yield result
+
+            if self.abort_f: break
 
             frame = self._digest_new_sub_node_list(frame, node, sub_node_list)
-
-    def on_enter(self, node):     assert False 
-    def on_finished(self, node):  assert False #           - " -
-
 

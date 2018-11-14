@@ -14,6 +14,11 @@ def insert(Dfa, InsertionN, CharacterSet):
                 whi[a-z]le
                 whil[a-z]e
 
+    .------------------------------------------------------------------.
+    | NOTE: If the DFA contains CYCLES, and 'insert N' might actually  |
+    |       tolerate an infinite number of additional characters.      |
+    '------------------------------------------------------------------'
+
     That is, any transtion such as
 
                ( 0 )-- 'h' -->( 1 )
@@ -25,35 +30,24 @@ def insert(Dfa, InsertionN, CharacterSet):
     If 'InsertionN' is greater than 1, more than one transition is replaced at
     a time.
     """
-    def adapt(path):
-        L        = len(SiList)
-        insert_n = max(L-1, self.max_insertion_n)
-        for cursor in iterator_N_on_M_slots(insert_n, L-1):
-            # cursor[i] -> where the i-th insertion happens.
-            new_path = []
-            for position, si in enumerate(SiList):
-                start_si      = SiList[insert_pos_index]
-                target_si     = SiList[insert_pos_index+1]
-                character_set = self.dfa.states[start_si].target_map[target_si]
+    def _treat_transition(new_path, StartSi, TargetSi, CharacterSet, ConcernedCharacterSet):
+        """The transition 
+        
+           (StartSi)--- CharacterSet --->(TargetSi)
+                   
+        receives an intermediate transition, so that it becomes
 
-                if position in cursor:
-                    new_path.append((start_si, new_si, self.insert_character_set))
-                new_path.append((new_si, target_si, character_set))
+           (StartSi)--- InsertCharacterSet --->(NewSi)--- CharacterSet --->(TargetSi)
 
-            self.path_list.append(new_path)
+        """
+        new_si = index.get()
+        new_path.append((start_si, new_si,    ConcernedCharacterSet))
+        new_path.append((new_si,   target_si, CharacterSet))
 
-    def __treat_transition(path, PositionIndex):
-        start_si      = SiList[PositionIndex]
-        target_si     = SiList[PositionIndex+1]
-        character_set = self.dfa.states[start_si].target_map[target_si]
-
-        if position in cursor:
-            path.append((start_si, new_si, self.insert_character_set))
-        path.append((new_si, target_si, character_set))
-
-    path_list = [
-        adapt(path) for path in DFA.paths_without_loops_iterable()
-    ]
+    path_list = flatten_list_of_lists(
+        _generate_adapted_paths(path, _treat_transition, CharacterSet) 
+        for path in DFA.iterable_paths(1)
+    )
     return DFA.from_path_list(path_list,
                               Dfa.acceptance_state_index_list())
 
@@ -73,50 +67,84 @@ def delete(Dfa, N, CharacterSet):
 
     characters not mentioned in 'CharacterSet' are never removed.
     """
-    result = DeleteWalker(Dfa, N, CharacterSet).do()
-    return DFA.from_path_list(result.path_list, Dfa.acceptance_state_index_list())
+    def _treat_transition(new_path, StartSi, TargetSi, CharacterSet, ConcernedCharacterSet):
+        """Remove all elements from 'CharacterSet' which are mentioned in 
+        'ConcernedCharacterSet'. A transition,
+        
+           (StartSi)--- CharacterSet --->(TargetSi)
+                   
+        is replaced by a transition
 
-class InsertWalker(TreeWalker):
+           (StartSi)--- 'CharacterSet - ConcernedCharacterSet' --->(TargetSi)
 
-class DeleteWalker(TreeWalker):
-    def on_path_found(self, SiList):
-        L        = len(SiList)
-        insert_n = max(L-1, self.max_insertion_n)
-        for cursor in iterator_N_on_M_slots(insert_n, L-1):
-            # cursor[i] -> where the i-th insertion happens.
-            new_path = []
-            for position, si in enumerate(SiList):
-                start_si      = SiList[insert_pos_index]
-                target_si     = SiList[insert_pos_index+1]
-                character_set = self.dfa.states[start_si].target_map[target_si]
+        If the resulting set is empty, the transition is removed completely.
+        """
+        if character_set.has_intersection(ConcernedCharacterSet):
+            remainder = character_set.difference(ConcernedCharacterSet)
+            # Add an epsilon transition 
+            new_path.append((start_si, target_si, None))
+            if not remainer.is_empty():
+                new_path.append((start_si, target_si, remainder))
+        else:
+            # Old transition remains in place
+            new_path.append((start_si, target_si, CharacterSet))
 
-                if position in cursor:
-                    new_character_set = character_set.subtract(self.delete_character_set)
-                    if new_character_set.is_empty(): continue
-                    new_path.append((start_si, new_si, new_character_set))
-                else:
-                    new_path.append((new_si, target_si, character_set))
+    path_list = flatten_list_of_lists(
+        _generate_adapted_paths(path, _treat_transition, CharacterSet) 
+        for path in DFA.iterable_paths(1)
+    )
+    return DFA.from_path_list(path_list,
+                              Dfa.acceptance_state_index_list())
 
-            self.path_list.append(new_path)
+def substitute(Dfa, N, ConcernedCharacterSet, SubstituteCharacterSet):
+    def _treat_transition(new_path, StartSi, TargetSi, CharacterSet, 
+                          InfoTuple):
+        """Remove all elements from 'CharacterSet' which are mentioned in 
+        'ConcernedCharacterSet'. If that happened, enter the complete 
+        SubstituteCharacterSet into the transition.
+        
+           (StartSi)--- CharacterSet --->(TargetSi)
+                   
+        is replaced by a transition
 
-class SubstituteWalker(TreeWalker):
-    def on_path_found(self, SiList):
-        L        = len(SiList)
-        insert_n = max(L-1, self.max_insertion_n)
-        for cursor in iterator_N_on_M_slots(insert_n, L-1):
-            # cursor[i] -> where the i-th insertion happens.
-            new_path = []
-            for position, si in enumerate(SiList):
-                start_si      = SiList[insert_pos_index]
-                target_si     = SiList[insert_pos_index+1]
-                character_set = self.dfa.states[start_si].target_map[target_si]
+           (StartSi)--- 'CharacterSet - ConcernedCharacterSet + SubstituteCharacterSet' --->(TargetSi)
 
-                if position in cursor:
-                    new_character_set = self.__substitute_all(character_set)
-                    if new_character_set.is_empty(): continue
-                    new_path.append((start_si, new_si, new_character_set))
-                else:
-                    new_path.append((new_si, target_si, character_set))
+        If the resulting set is empty, the transition is removed completely.
+        """
+        ConcernedCharacterSet, SubstituteCharacterSet = InfoTuple
+        if not CharacterSet.has_intersection(ConcernedCharacterSet): return
+        new_character_set = CharacterSet.difference(ConcernedCharacterSet)
+        new_character_set.unite_with(SubstituteCharacterSet)
+        new_path.append((start_si, new_si, new_character_set))
 
-            self.path_list.append(new_path)
+    path_list = flatten_list_of_lists(
+        _generate_adapted_paths(path, _treat_transition, 
+                                (ConcernedCharacterSet, SubstituteCharacterSet)) 
+        for path in DFA.iterable_paths(1)
+    )
+    return DFA.from_path_list(path_list,
+                              Dfa.acceptance_state_index_list())
+
+def _generate_adapted_paths(Path, treat_transition, Info):
+    """Receives a 'Path' through a DFA where each element is a tuple
+     
+       (state index reached, character set that triggered transition)
+
+    According to the three edit distance operations 'insert', 'delete',
+    and 'substitute' the path is adapted. The result is a list of paths.
+    """
+    L        = len(Path)
+    insert_n = max(L-1, self.max_insertion_n)
+    for cursor in iterator_N_on_M_slots(insert_n, L-1):
+        # cursor[i] -> where the i-th insertion happens.
+        new_path = []
+        for position, si in enumerate(Path):
+            start_si      = Path[PositionIndex]
+            target_si     = Path[PositionIndex+1]
+            character_set = dfa.states[start_si].target_map[target_si]
+            if position in cursor:
+                treat_transition(new_path, start_si, target_si, Info)
+            else:
+                new_path.append((start_si, target_si, character_set)
+        yield new_path
 

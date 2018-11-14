@@ -7,6 +7,7 @@ from   quex.engine.state_machine.state.core         import DFA_State
 from   quex.engine.state_machine.state.single_entry import SeAccept
 from   quex.input.code.base                         import SourceRef_VOID
 
+from   quex.engine.misc.tree_walker  import TreeWalker, TreeIterator
 from   quex.engine.misc.tools  import typed, flatten_it_list_of_lists
 from   quex.constants          import E_IncidenceIDs, \
                                       E_AcceptanceCondition, \
@@ -144,25 +145,40 @@ class DFA(object):
         result.add_transition_sequence(result.init_state_index, Sequence)
         return result
 
-    def from_path_list(PathList, AcceptanceSiList):
-        si_db = {}
-        def state_index(si_db, OrigSi):
-            si = si_db.get(OrigSi)
-            if si is None:
-                si = index.get()
-                si_db[OrigSi] = si
-            return si
+    def from_path_list(PathList, AcceptanceSiList, CloneF=True):
+        """Path = list of (StateIndex, CharacterSet)
 
-        # Build state machine from paths
+        where the 'CharacterSet' let to the 'StateIndex'. Therefore,
+        Path[0][0] is None, since nothing has let to the initial state.
+        """
+        # All paths must have the same initial state
+        assert all(path[0] == PathList[0][0] for path in PathList)
+
         result = DFA()
-        for path in result.path_list:
-            for prev_start_si, prev_target_si, character_set in path:
-                start_si  = _state_index(prev_start_si)
-                target_si = _state_index(prev_target_si)
+
+        if CloneF:
+            si_db = { PathList[0][0]: result.init_state_index }
+            def state_index(si_db, OrigSi):
+                si = si_db.get(OrigSi)
+                if si is None:
+                    si = index.get()
+                    si_db[OrigSi] = si
+                return si
+        else:
+            si_db = None
+            def state_index(si_db, OrigSi):
+                return OrigSi
+
+        for path in PatList:
+            raw_start_si, character_set = path[0]
+            start_si = _state_index(si_db, raw_start_si)
+            for target_si, character_set in path[1:]:
+                target_si = _state_index(si_db, raw_target_si)
                 result.add_transition(start_si, character_set, target_si)
+                start_si  = target_si
 
         for si in AcceptanceSiList:
-            result.states[_state_index].set_acceptance()
+            result.states[_state_index(si_db, si)].set_acceptance()
 
         return result
 
@@ -683,11 +699,6 @@ class DFA(object):
 
         return result
 
-###    def has_cycles(self):
-###        for si, predecessor_si_list in self.get_predecessor_db():
-###            if si in predecessor_si_list: return True
-###        return False
-
     def longest_path_to_first_acceptance(self):
         """Find the longest path to first acceptance state.
 
@@ -979,6 +990,41 @@ class DFA(object):
         for state in self.states.values(): 
             state.single_entry.delete_dominated()
 
+    def iterable_paths(self, MaxLoopN):
+        class PathsFinder(TreeIterator):
+            def __init__(self, Dfa, MaxLoopN):
+                self.dfa             = Dfa
+                self.path            = []
+                self.done_on_path_db = defaultdict(int)
+                self.max_loop_n      = MaxLoopN
+                TreeIterator.__init__(self)
+
+            def on_enter(self, Node):
+                from_si, character_set = Node
+                self.path.append((from_si, character_set))
+                self.done_on_path_db[from_si] += 1
+
+                harvest       = []
+                if self.dfa.states[from_si].is_acceptance():
+                    harvest.append(self.path)
+
+                sub_node_list = []
+                target_map    = self.dfa.states[from_si].target_map
+                for target_si, character_set in self.dfa.states[from_si].target_map:
+                    if self.done_on_path_db[target_si] <= self.max_loop_n:
+                        sub_node_list.append((target_si, character_set))
+                    else:
+                        new_path = self.path + [(target_si, character_set)]
+
+                return sub_node_list, harvest
+
+            def on_finished(self, Node):
+                si, cs = self.path.pop()
+                self.done_on_path_db[si] -= 1
+
+        for path in PathsFinder(self, MaxLoopN).do((self.init_state_index, None)):
+            yield path
+
     @typed(Sequence=list)
     def apply_sequence(self, Sequence, StopAtBadLexatomF=True):
         """RETURNS: Resulting target state if 'Sequence' is applied on 
@@ -1012,3 +1058,38 @@ class DFA(object):
             for number_set in state.target_map.get_map().itervalues():
                 number_set.assert_range(Range.minimum(), Range.least_greater_bound())
            
+    def has_cycles(self):
+        """Searches recursively for cycles.
+
+        RETURNS: True, if a cycle has been found.
+                 False, else.
+        """
+        class CycleSearcher(TreeWalker):
+            def __init__(self, Dfa):
+                self.dfa           = Dfa
+                self.path          = []
+                self.found_cycle_f = False
+                TreeWalker.__init__(self)
+
+            def on_enter(self, FromSi):
+                self.path.append(FromSi)
+
+                sub_node_list = []
+                target_map    = self.dfa.states[FromSi].target_map
+                for target_si in self.dfa.states[FromSi].target_map.iterable_target_state_indices():
+                    if target_si in self.path: 
+                        self.abort_f       = True
+                        self.found_cycle_f = True
+                    else:
+                        sub_node_list.append(target_si)
+
+                return sub_node_list
+
+            def on_finished(self, Node):
+                self.path.pop()
+
+        searcher = CycleSearcher(self)
+        searcher.do(self.init_state_index)
+        return searcher.found_cycle_f
+
+

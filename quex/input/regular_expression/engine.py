@@ -668,13 +668,21 @@ def snap_curly_bracketed_expression(stream, PatternDict, Name, TriggerChar, MinN
 
     return [ensure_dfa(sm) for sm in result]
 
+def _edit_distance_check_cycles(Dfa, OpName, stream):
+    if not Dfa.has_cycles(): return
+    error.warning("DFA contains loop.\n"
+                  "Edit distance operation '%s' might match more than expected." % OpName,
+                  stream)
+
 def snap_ed_insertion(stream, PatternDict):
     variable_list = [ ("dfa",     "dfa",              None), 
                       ("integer", "insertion_number", 0), 
                       ("set",     "character_set",    NumberSet()) ]
     argument_db = _macro_parse_argument_setting(stream)
+    dfa         = argument_db["dfa"]
+    _edit_distance_check_cycles(dfa, "insert", stream)
 
-    return edit_distance.insert(argument_db["dfa"],
+    return edit_distance.insert(dfa,
                                 argument_db["insertion_number"],
                                 argument_db["character_set"])
     
@@ -683,8 +691,10 @@ def snap_ed_deletion(stream, PatternDict):
                       ("integer", "deletion_number", 0) ] 
 
     argument_db = _macro_parse_argument_setting(stream)
+    dfa         = argument_db["dfa"]
+    _edit_distance_check_cycles(dfa, "delete", stream)
 
-    return edit_distance.delete(argument_db["dfa"],
+    return edit_distance.delete(dfa,
                                 argument_db["deletion_number"])
 
 def snap_ed_substitution(stream, PatternDict):
@@ -693,8 +703,10 @@ def snap_ed_substitution(stream, PatternDict):
                       ("set",     "similarity_matrix",   SimilarityMatrix()) ]
 
     argument_db = _macro_parse_argument_setting(stream)
+    dfa         = argument_db["dfa"]
+    _edit_distance_check_cycles(dfa, "substitute", stream)
 
-    return edit_distance.substitute(argument_db["dfa"],
+    return edit_distance.substitute(dfa,
                                     argument_db["substitution_number"],
                                     argument_db["similarity_matrix"])
 

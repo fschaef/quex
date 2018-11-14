@@ -1,0 +1,15 @@
+World.Asia.China
+World.Asia.Japan
+World.Asia.Thailand
+World.Europe.France
+World.Europe.Germany.Schwaben.Stuttgart
+World.Europe.Germany.Schwaben.Ulm
+World.Europe.Germany.Baden.Karlsruhe
+World.Europe.Germany.Baden.Rastadt
+World.Europe.Poland
+World.Europe.Italy
+World.Afrika.Morocco
+World.Afrika.Egypt
+World.Afrika.Nigeria
+World.Afrika.Kongo
+Mars.A.AB.ABC

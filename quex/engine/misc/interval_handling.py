@@ -304,6 +304,10 @@ class Interval(object):
     def __hash__(self):
         return hash(self.begin) ^ hash(self.end)
 
+    def iterable_integers(self):
+        for i in range(self.begin, self.end): 
+            yield i
+
 class NumberSet(object):
     """Represents an arbitrary set of numbers. The set is described
        in terms of intervals, i.e. objects of class 'Interval'. This
@@ -346,6 +350,12 @@ class NumberSet(object):
         else:
             # assert: arg_type in [Interval, NumberSet, int, list] or Arg is None
             assert False, "#Arg: '%s'" % Arg 
+
+    @staticmethod
+    def from_integer(Value):
+        result = NumberSet()
+        result.add_interval(Interval(Value, Value+1))
+        return result
 
     @staticmethod
     def from_range(Begin, End):
@@ -1047,6 +1057,11 @@ class NumberSet(object):
         if msg != "": msg = msg[:-2]
         return msg
 
+    def iterable_integers(self):
+        for interval in self.__intervals:
+            for i in interval.iterable_integers():
+                yield i
+
     def gnuplot_string(self, y_coordinate):
         txt = ""
         for interval in self.__intervals:
@@ -1070,7 +1085,6 @@ class NumberSet(object):
                "FAIL: %s >= %s" % (self.minimum(), Minimum)
         assert self.least_greater_bound() <= Supremum, \
                "FAIL: %s <= %s" % (self.least_greater_bound(), Supremum)
-
 
 # Range of code points that are covered by Unicode
 def UnicodeInterval():
