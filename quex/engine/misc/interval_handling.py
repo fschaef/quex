@@ -304,8 +304,9 @@ class Interval(object):
     def __hash__(self):
         return hash(self.begin) ^ hash(self.end)
 
-    def iterable_integers(self):
-        for i in range(self.begin, self.end): 
+    def UT_iterable_integers(self):
+        """Function only used for UTs."""
+        for i in xrange(self.begin, self.end): 
             yield i
 
 class NumberSet(object):
@@ -1057,9 +1058,9 @@ class NumberSet(object):
         if msg != "": msg = msg[:-2]
         return msg
 
-    def iterable_integers(self):
+    def UT_iterable_integers(self):
         for interval in self.__intervals:
-            for i in interval.iterable_integers():
+            for i in interval.UT_iterable_integers():
                 yield i
 
     def gnuplot_string(self, y_coordinate):

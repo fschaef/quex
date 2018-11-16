@@ -5,6 +5,7 @@ DFA Tests
 --not OUTDATED-*.py 
 --not __init__.py 
 --not test_state_machines.py 
+--not helper.py 
 --not debug.py
 --not helper_state_machine_shapes.py
 -------------------------------------------

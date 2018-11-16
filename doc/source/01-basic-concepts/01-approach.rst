@@ -107,6 +107,7 @@ Pattern:
    configuration of a DFA where only those lexatom sequences reach 
    an acceptance state which belong to the defined set of lexemes.
 
+
 .. _fig:state-machine-lexer:
 
 .. figure:: ../figures/state-machine-lexer.png
@@ -129,6 +130,11 @@ match* :cite:`Frisch2004greedy`. With the shortest match approach, a lexer
 stops at the first acceptance state that it reaches. With the *longest match*
 approach a lexer only stops upon drop-out, i.e. when there is no further
 transition for the given lexatom. 
+
+Match:
+   A match is the event of a DFA reaching an acceptance state starting
+   from a specific position in the input stream while preceeding as much
+   as possible.
 
 Shortest match implies restrictions. For example, consider the set of lexemes
 (``for``, ``forester``). The lexatom sequence ``f``, ``o``, ``r``, ``e``,

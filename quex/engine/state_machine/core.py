@@ -145,7 +145,8 @@ class DFA(object):
         result.add_transition_sequence(result.init_state_index, Sequence)
         return result
 
-    def from_path_list(PathList, AcceptanceSiList, CloneF=True):
+    @staticmethod
+    def from_path_list(PathList, AcceptanceSiList):
         """Path = list of (StateIndex, CharacterSet)
 
         where the 'CharacterSet' let to the 'StateIndex'. Therefore,
@@ -156,29 +157,29 @@ class DFA(object):
 
         result = DFA()
 
-        if CloneF:
-            si_db = { PathList[0][0]: result.init_state_index }
-            def state_index(si_db, OrigSi):
-                si = si_db.get(OrigSi)
-                if si is None:
-                    si = index.get()
-                    si_db[OrigSi] = si
-                return si
-        else:
-            si_db = None
-            def state_index(si_db, OrigSi):
-                return OrigSi
-
-        for path in PatList:
+        for path in PathList:
             raw_start_si, character_set = path[0]
-            start_si = _state_index(si_db, raw_start_si)
-            for target_si, character_set in path[1:]:
-                target_si = _state_index(si_db, raw_target_si)
-                result.add_transition(start_si, character_set, target_si)
-                start_si  = target_si
+            start_si = result.init_state_index
+            if raw_start_si in AcceptanceSiList:
+                dfa.states[raw_start_si].set_acceptance()
+            # Every path needs its own states, otherwise strange relations might
+            # be webbed into the DFA.
+            db       = { raw_start_si: start_si }
+            for raw_target_si, character_set in path[1:]:
+                if raw_target_si not in db:
+                    target_si         = state_machine_index.get()
+                    db[raw_target_si] = target_si
+                else:
+                    target_si         = db[raw_target_si]
 
-        for si in AcceptanceSiList:
-            result.states[_state_index(si_db, si)].set_acceptance()
+                if character_set is not None:
+                    result.add_transition(start_si, character_set, target_si,
+                                          AcceptanceF=raw_target_si in AcceptanceSiList)
+                else:
+                    result.add_epsilon_transition(start_si, target_si,
+                                                  RaiseAcceptanceF=raw_target_si in AcceptanceSiList)
+
+                start_si = target_si
 
         return result
 

@@ -8,36 +8,17 @@ from   quex.engine.misc.interval_handling             import NumberSet
 import quex.engine.state_machine.construction.sequentialize 
 import quex.engine.state_machine.algorithm.beautifier  as beautifier 
 from   quex.engine.state_machine.TEST_help.some_dfas   import *
+import quex.engine.state_machine.TEST.helper           as helper
 
 if "--hwut-info" in sys.argv:
     print "Find iterable of paths;"
     print "CHOICES: loops, sequences;"
     sys.exit(0)
 
-
-def prepare(SequenceList):
-    dfa = DFA()
-    for sequence in SequenceList:
-        character_set_sequence = [ NumberSet.from_integer(ord(x)) for x in sequence ]
-        dfa.add_transition_sequence(dfa.init_state_index, 
-                                    character_set_sequence)
-    return beautifier.do(dfa)
-
-def print_result(dfa, MaxLoopN):
-    def str(X):
-        if X is None: return "None"
-        else:         return "(%s)" % ("|".join(chr(x) for x in X.iterable_integers()))
-
-    print "#________________________________________________"
-    for path in dfa.iterable_paths(MaxLoopN):
-        print "-".join(str(x[1]) for x in path)
-
-    print
-
 if "sequences" in sys.argv:
     def test(*SequenceList):
-        dfa = prepare(SequenceList)
-        print_result(dfa, MaxLoopN=1)
+        dfa = helper.DFA_from_SequenceList(SequenceList)
+        helper.DFA_print_SequenceList(dfa, MaxLoopN=1)
 
     test("Ali")
     test("Ali", "Max")
@@ -49,7 +30,7 @@ else:
         print "#________________________________________________"
         dfa = beautifier.do(dfa)
         for n in range(4):
-            print_result(dfa, MaxLoopN=n)
+            helper.DFA_print_SequenceList(dfa, MaxLoopN=n)
 
     dfa = DFA()
     si0 = dfa.add_transition(dfa.init_state_index, ord('a'), 
