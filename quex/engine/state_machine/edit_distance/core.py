@@ -271,24 +271,3 @@ def _generate_adapted_paths_on_pivots(Dfa, Path, AdaptN, User_treat_transition, 
         if some_change_f:
             yield new_path
 
-def levenshtein(Dfa, N, ConcernedCharacterSet):
-    clones = [ Dfa.clone() for i in range(N) ]
-
-    # Insert transitions => Transition to the clones same state
-    for level, clone in enumerate(clones):
-        for si, state in clone.states.iteritems():
-            add_transition_to_upper_levels(state, level, ConcernedCharacterSet)
-
-    # Delete transitions => Epsilon to the clones subsequent states
-    for level, clone in enumerate(clones):
-        for si, state in clone.states.iteritems():
-            for target_state in state.target_state_index_iterable():
-                add_transition_to_upper_levels(state, level, None)
-
-    # Substitute transitions => Epsilon to the clones subsequent states
-    for level, clone in enumerate(clones):
-        for si, state in clone.states.iteritems():
-            for target_state in state.target_state_index_iterable():
-                add_transition_to_upper_levels(state, level, SubstituteCharacterSet)
-
-    return beautifier.do(result)
