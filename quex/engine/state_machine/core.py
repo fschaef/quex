@@ -150,15 +150,17 @@ class DFA(object):
         """Path = list of (StateIndex, CharacterSet)
 
         where the 'CharacterSet' let to the 'StateIndex'. Therefore,
-        Path[0][0] is None, since nothing has let to the initial state.
+        Path[0][1] is None, since nothing has let to the initial state.
         """
-        # All paths must have the same initial state
-        assert all(path[0] == PathList[0][0] for path in PathList)
-
         result = DFA()
+        if not PathList or not PathList[0]: return result
 
+        prototype_init_state_index = PathList[0][0][0]
         for path in PathList:
             raw_start_si, character_set = path[0]
+            # All paths must have the same initial state
+            assert raw_start_si == prototype_init_state_index
+
             start_si = result.init_state_index
             if raw_start_si in AcceptanceSiList:
                 dfa.states[raw_start_si].set_acceptance()

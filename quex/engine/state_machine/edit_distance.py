@@ -107,13 +107,9 @@ def delete(Dfa, DeleteN, CharacterSet):
         """
         if CharacterSet.has_intersection(ConcernedCharacterSet):
             remainder = CharacterSet.difference(ConcernedCharacterSet)
-            print "#CharacterSet:         ", CharacterSet
-            print "#ConcernedCharacterSet:", ConcernedCharacterSet
-            print "#remainder:            ", remainder
             # Add an epsilon transition 
             new_path.append((TargetSi, None))
             if not remainder.is_empty():
-                print "#Append"
                 new_path.append((TargetSi, remainder))
             return True
         else:
@@ -126,8 +122,6 @@ def delete(Dfa, DeleteN, CharacterSet):
                                 _treat_transition, CharacterSet) 
         for path in Dfa.iterable_paths(1)
     )
-    for path in path_list:
-        print "#p:", path
     result = DFA.from_path_list(path_list,
                                 Dfa.acceptance_state_index_list())
     return beautifier.do(result)
@@ -159,6 +153,33 @@ def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
     path_list = flatten_list_of_lists(
         _generate_adapted_paths(Dfa, path, SubstN, _treat_transition, 
                                 (ConcernedCharacterSet, SubstituteCharacterSet)) 
+        for path in Dfa.iterable_paths(1)
+    )
+    return DFA.from_path_list(path_list,
+                              Dfa.acceptance_state_index_list())
+
+def transpose(Dfa, TransposeN, ConcernedCharacterSet):
+    def _treat_transition(new_path, PrevStep, CurrentStep, ConcernedCharacterSet): 
+        """Switch to subsequent transitions.
+        
+           (StartSi)--- Cs0 --->(TargetSi)--- Cs1 --->(TargetSi)
+                   
+        is replaced by a transition
+
+           (StartSi)--- Cs1 --->(TargetSi)--- Cs0 --->(TargetSi)
+
+        RETURNS: True, if something happend; False, else.
+        """
+        start_si, cs0  = PrevStep
+        target_si, cs1 = CurrentStep
+        if     cs0.has_intersection(ConcernedCharacterSet) \
+           and cs1.has_intersection(ConcernedCharacterSet):
+            return (start_si,  cs1), (target_si, cs0), True
+        else:
+            return PrevStep, CurrentStep, False
+
+    path_list = flatten_list_of_lists(
+        _generate_adapted_paths_on_pivots(Dfa, path, TransposeN, _treat_transition, ConcernedCharacterSet)
         for path in Dfa.iterable_paths(1)
     )
     return DFA.from_path_list(path_list,
@@ -199,3 +220,75 @@ def _generate_adapted_paths(Dfa, Path, AdaptN, User_treat_transition, UserInfo):
         if some_change_f:
             yield new_path
 
+def _generate_adapted_paths_on_pivots(Dfa, Path, AdaptN, User_treat_transition, UserInfo):
+    """Receives a 'Path' through a DFA where each element is a tuple
+     
+       (state index reached, character set that triggered transition)
+
+    According to the three edit distance operations 'insert', 'delete',
+    and 'substitute' the path is adapted. The result is a list of paths.
+
+    The path is, at 'AdaptN' positions. This functions finds all combinations
+    of positions on the path, where adaptations can be made. For example,
+    if a path has 3 steps and 2 adaptations are to be made then the 
+    the following arrays display the possible change configurations
+
+                            [1, 1, 0]
+                            [1, 0, 1]
+                            [0, 1, 1]
+                 
+                2 --> bacd
+                3 --> acbd
+                4 --> abdc
+
+    were a 'array[i] == 1' indicates a change is to be made at step 'i' and
+    else, it is left as is. A path of N elements has N-1 steps.
+    """
+    L        = len(Path)
+    insert_n = max(L-1, AdaptN)
+    for cursor in iterator_N_on_M_slots(AdaptN, L-1):
+        if len(Path) <= 1: continue
+        # cursor[i] -> position before the pivot
+        some_change_f = False
+        new_path      = [ Path[0] ]
+        current_step  = Path[1]
+        for position, si in enumerate(Path[2:], start=2):
+            prev_step    = current_step
+            current_step = Path[position]
+            print "#position, cursor:", position, cursor
+            if position - 2 in cursor:
+                print "#do"
+                prev_step, \
+                current_step, change_f = User_treat_transition(new_path, 
+                                                               prev_step, 
+                                                               current_step, UserInfo)
+                print "#done", change_f
+                some_change_f |= change_f
+            new_path.append(prev_step)
+        new_path.append(current_step)
+        print "#new_path:", new_path
+
+        if some_change_f:
+            yield new_path
+
+def levenshtein(Dfa, N, ConcernedCharacterSet):
+    clones = [ Dfa.clone() for i in range(N) ]
+
+    # Insert transitions => Transition to the clones same state
+    for level, clone in enumerate(clones):
+        for si, state in clone.states.iteritems():
+            add_transition_to_upper_levels(state, level, ConcernedCharacterSet)
+
+    # Delete transitions => Epsilon to the clones subsequent states
+    for level, clone in enumerate(clones):
+        for si, state in clone.states.iteritems():
+            for target_state in state.target_state_index_iterable():
+                add_transition_to_upper_levels(state, level, None)
+
+    # Substitute transitions => Epsilon to the clones subsequent states
+    for level, clone in enumerate(clones):
+        for si, state in clone.states.iteritems():
+            for target_state in state.target_state_index_iterable():
+                add_transition_to_upper_levels(state, level, SubstituteCharacterSet)
+
+    return beautifier.do(result)
