@@ -3,8 +3,8 @@ import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
-import quex.engine.state_machine.edit_distance         as ed
-import quex.engine.state_machine.TEST.helper           as helper
+import quex.engine.state_machine.edit_distance.core        as ed
+import quex.engine.state_machine.edit_distance.TEST.helper as helper
 
 if "--hwut-info" in sys.argv:
     print "Edit Distance: Delete;"
