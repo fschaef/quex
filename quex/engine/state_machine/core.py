@@ -54,7 +54,10 @@ class DFA(object):
 
         self.sr = SourceRef_VOID
 
-        if DoNothingF: return
+        if DoNothingF: 
+            self.init_state_index = -1
+            self.states           = {}
+            return
 
         if InitStateIndex is None: InitStateIndex = state_machine_index.get()
         self.init_state_index = InitStateIndex

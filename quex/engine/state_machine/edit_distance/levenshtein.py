@@ -3,29 +3,58 @@ from   quex.engine.state_machine.core                 import DFA
 import quex.engine.state_machine.index                as     index
 import quex.engine.state_machine.algorithm.beautifier as     beautifier
 
-def levenshtein(Dfa, N, InsertableCs, DeletableCs, SubstitutableCs, SubstituteCs):
-    clone_levels = CloneLevels(Dfa, N)
+def do(Dfa, N, InsertableCs, DeletableCs, SubstitutableCs, SubstituteCs):
+    """Generates a Levenshtein Automaton (brief 'LA').
+    
+    An 'LA' of a given 'Dfa' matches all lexemes which can be matched by the
+    'Dfa', plus the lexemes that can be produced by 'N' edit distance 
+    operations. Edit distance operations are 'insert', 'delete', and 
+    'substitute'.
 
-    for level, clone, si, state, next_level_state_db in clone_levels.level_state_iterable():
+    'InsertableCs':    characters inserted during an 'Insert' ed-op.
+    'DeleteableCs':    characters deleted during an 'Delete' ed-op.
+    'SubstitutableCs': characters substitutable during an 'Substitute' ed-op.
+    'SubstituteCs':    characters substituted during an 'Substitute' ed-op.
+
+    NOTE: For DFAs with cycles, the result is still functional. It still
+          matches similar lexemes, but the edit distance assumption may not 
+          hold.
+    
+    RETURNS: Levenshtein Automaton.
+    """
+    # HOW IT WORKS:
+    #
+    # An edit distance operation (ed-op) that fixes a deviation from an
+    # original lexeme corresponds to special transitions. For an edit distance
+    # of 'N' create 'N' levels of clones of the original DFA. Every clone
+    # stands for the number of remaining ed-ops. Whenever and ed-op is applied,
+    # it transits to the next level. When the highest level is reached no 
+    # further ed-ops can be applied.
+
+    grid = LevelGrid(Dfa, N)
+
+    for next_level_db, si, state_tm in grid:
+        # Copy the original transitions before any new ones are added.
+        transition_iterable = list(iter(state_tm))
+
         # Insert transitions => Transition to the clones same state
-        next_level_si = next_level_state_db[si]
-        clone.add_transition(si, next_level_si, InsertableCs)
+        next_level_si = next_level_db[si]
+        state_tm.add_transition(InsertableCs, next_level_si)
 
-        # Delete transitions => Epsilon to the clones subsequent states
-        for target_si in state.target_map.get_target_state_index_list():
-            next_level_target_si = next_level_state_db[target_si]
-            if character_set.has_intersection(DeletableCs):
-                clone.add_epsilon_transition(si, next_level_target_si)
-            
-        # Substitutable transitions => Substituted to the clones subsequent states
-        for target_si in state.target_map.get_target_state_index_list():
-            character_set = state.target_map().get_trigger_set_to_target(target_si)
-            if character_set.has_intersection(SubstitutableCs):
-                clone.add_transition(si, target_si, SubstituteCs)
+        for target_si, character_set in transition_iterable:
+            next_level_target_si = next_level_db[target_si]
+            if character_set.has_intersection(DeletableCs): 
+                # Delete transitions => Epsilon to the clones subsequent states
+                state_tm.add_epsilon_target_state(next_level_target_si)
+        
+            remainder = SubstituteCs.difference(character_set)
+            if remainder.is_empty(): 
+                # Substitutable transitions => Remainder to next level target
+                state_tm.add_transition(remainder, next_level_target_si)
 
-    return beautifier.do(result)
+    return beautifier.do(grid.dfa)
 
-class CloneLevels:
+class LevelGrid:
     def __init__(self, Dfa, N):
         """Whenever a transition happens which can only occur with an edit
         operation 'insert', 'delete', or 'substitute', there is a transition
@@ -42,32 +71,29 @@ class CloneLevels:
         from where the state 'state_i' has been cloned.
         """
         def get_replacement_db(SiIterable):
-            return dict((orig_si, index.get() for orig_si in SiIterable))
+            return dict((orig_si, index.get()) for orig_si in SiIterable)
 
-        self.dfa             = Dfa
-        state_index_iterable = Dfa.states.iterkeys()
-        self.clone_state_db  = []
-        self.clone_list      = []
-        prev_clone           = Dfa
-        for clone_i in range(N):
-            replacement_db       = get_replacement_db(state_index_iterable)
-            state_index_iterable = clone_state_db.itervalues()
-            clone_state_db.append(replacement_db)
-            clone_list.append(prev_clone.clone(replacement_db))
+        self.dfa                       = DFA(DoNothingF=True)
+        self.level_n                   = N
+        self.next_level_state_index_db = []
+        prev_clone                     = Dfa
+        for level in range(self.level_n+1):
+            next_level_db = get_replacement_db(prev_clone.states.iterkeys())
+            if level:
+                self.next_level_state_index_db.append(next_level_db)
+            else:
+                # The grid's init state is the init state of the clone on the lowest 
+                # level of the grid.
+                self.dfa.init_state_index = next_level_db[prev_clone.init_state_index]
+            next_level_clone    = prev_clone.clone(next_level_db)
+            self.dfa.states.update(next_level_clone.states)
+            # ... connections between states are done later.
 
-    def level_state_iterable(self):
-        for level, clone in enumerate(clones):
-            next_level_state_db = next_level_clone_state_db[level]
-            for si, state in clone.states.iteritems():
-                yield level, clone, si, state, next_level_state_db
+            prev_clone = next_level_clone
+            assert(set(next_level_db.values()) == set(next_level_clone.states.keys()))
 
-    def _get_next_level_correspondent_state(clone_state_db, StateIdx, Level):
-        if Level > len(clone_state_db): return None
-        return clone_state_db[Level+1][StateIdx]
+    def __iter__(self):
+        for next_level_db in self.next_level_state_index_db:
+            for si in next_level_db.iterkeys():
+                yield next_level_db, si, self.dfa.states[si].target_map 
 
-    def _get_next_level_successor_states(clone_state_db, StateIdx, Level):
-        target_si_list = [
-            for target_si in self.dfa.states.get_target_state_index_list()
-        ]
-        if Level > len(self.clone_state_db): return None
-        return return [ (si, self.clone_state_db[Level+1][si]) for si in target_si_list ]
