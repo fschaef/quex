@@ -14,6 +14,9 @@ if "--hwut-info" in sys.argv:
 
 all_set = NumberSet.from_range(ord('1'), ord('4'))
 
-dfa = helper.DFA_from_SequenceList(["123"])
+dfa = helper.DFA_from_SequenceList(["12"])
 result = levenshtein.do(dfa, 1, all_set, all_set, all_set, all_set)
-print helper.DFA_print_SequenceList(result, 3)
+print result
+print "#--"
+helper.DFA_print_SequenceList(result, 3)
+print "#--"

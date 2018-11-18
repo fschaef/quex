@@ -710,6 +710,40 @@ def snap_ed_substitution(stream, PatternDict):
                                     argument_db["substitution_number"],
                                     argument_db["similarity_matrix"])
 
+def snap_ed_transposition(stream, PatternDict):
+    variable_list = [ ("dfa",     "dfa",                 None), 
+                      ("integer", "substitution_number", 0), 
+                      ("set",     "similarity_matrix",   SimilarityMatrix()) ]
+
+    argument_db = _macro_parse_argument_setting(stream)
+    dfa         = argument_db["dfa"]
+    _edit_distance_check_cycles(dfa, "substitute", stream)
+
+    return edit_distance.transpose(dfa,
+                                   argument_db["substitution_number"],
+                                   argument_db["similarity_matrix"])
+
+def snap_ed_levenshtein(stream, PatternDict):
+    variable_list = [ 
+        ("dfa",     "dfa",                  None), 
+        ("integer", "levenshtein_distance", 0), 
+        ("set",     "insertable_cs",        NumberSet.Any())
+        ("set",     "deletable_cs",         NumberSet.Any())
+        ("set",     "substitutable_cs",     NumberSet.Any())
+        ("set",     "substitute_cs",        NumberSet.Any())
+    ]
+
+    argument_db = _macro_parse_argument_setting(stream)
+    dfa         = argument_db["dfa"]
+    _edit_distance_check_cycles(dfa, "substitute", stream)
+
+    return ed_levenshtein.do(dfa,
+                             argument_db["levenshtein_distance"],
+                             argument_db["insertable_cs"],
+                             argument_db["deletable_cs"],
+                             argument_db["substitutable_cs"],
+                             argument_db["substitute_cs"])
+
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
 CommandDB = sorted([
    # Note, that there are backlashed elements that may appear also in strings.
@@ -747,9 +781,11 @@ CommandDB = sorted([
    ("LeaveEnd",     snap_leave_end),             # OK
    #
    # Edit Distance / Levenstein Distance
-   ("EDInsert",     snap_ed_insertion),          # Set of Patterns that can be build by N insertions
-   ("EDDelete",     snap_ed_deletion),           # Set of Patterns that can be build by N deletions
-   ("EDSubstitute", snap_ed_substitution),       # Set of Patterns that can be build by N replacements 
+   ("EDInsert",      snap_ed_insertion),          # Set of Patterns that can be build by N insertions
+   ("EDDelete",      snap_ed_deletion),           # Set of Patterns that can be build by N deletions
+   ("EDSubstitute",  snap_ed_substitution),       # Set of Patterns that can be build by N replacements 
+   ("EDTranspose",   snap_ed_transposition),      # Set of Patterns that can be build by N transpositions 
+   ("EDLevenshtein", snap_ed_levenshtein),        # Set of Patterns w/ Levenshtein distance <= N
 
    # Sort by length (longest first), then sort by name
 ], key=lambda x: (-len(x[0]), x[0]))
