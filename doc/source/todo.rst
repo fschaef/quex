@@ -2,6 +2,13 @@
    that match a finite set of lexemes 
    => Cannot be applied to DFAs with loops in it.
 
+   Levenshtein adds to the end of lexeme.
+   'Insert' does not add to end of lexeme:
+       * Because, that generates a definite END!
+         I.e. when a pattern matched there is nothing such as
+         'it may have been anything at the end'. The conclusion
+         would be that the consecutive step is uncertain.
+
 -- \macro definition
 
 -- What modes are about!

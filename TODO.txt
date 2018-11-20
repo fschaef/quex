@@ -11,7 +11,8 @@ Next Release:
      (W) Regular Expressions
         (/) Context-Free REs
         ()  Pictures for Context-Free REs
-()  functions for 'insert(P, set)', 'delete(P, set)', and 'substitute(P, set)'
+(w)  functions for insert, delete, and substitute, transpose
+(w)  Levenstein Automaton.
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop
@@ -22,7 +23,6 @@ Next Release:
 ()  static_cast<*> in C++
 ()  example with linux kernel module
 ()  example with DNA
-()  show how to build Levenstein Automaton.
 ()  "validate {}" section for assert such as "IsNotEmpty RE", or "Match RE string list"
 ()  check on syntactic operator exception in character set specification: [+] possible?
     => may be issue warning!

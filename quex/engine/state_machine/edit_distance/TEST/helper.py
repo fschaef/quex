@@ -20,34 +20,33 @@ def DFA_print_SequenceList(dfa, MaxLoopN, Indent=""):
     print
 
 def test_EditDistance(Function, SqL, N, Cs):
-    print "#__ %s ____________________________________________" % Function.__name__
-    print "# BEFORE:"
+    global test_EditDistance_index
+    test_EditDistance_index += 1
+
+    print "#__ (%i) %s ____________________________________________" \
+          % (test_EditDistance_index, Function.__name__)
+    print "# before:"
     dfa    = DFA_from_SequenceList(SqL)
-    DFA_print_SequenceList(dfa, 2, "        ")
+    DFA_print_SequenceList(dfa, 2, "            ")
     result = Function(dfa, N, Cs)
     print "#_______"
-    print "# AFTER:"
-    DFA_print_SequenceList(result, 2, "        ")
+    print "# after:"
+    DFA_print_SequenceList(result, 2, "            ")
 
-def test_EditDistance_samples(Function):
-    a_set    = NumberSet.from_integer(ord('a'))
-    all_set  = NumberSet.from_range(ord('a'), ord('c'))
+def test_EditDistance_samples(Function, N, Cs):
+    global test_EditDistance_index 
+    test_EditDistance_index = 0
 
-    print "#----------------------------------------------------------------"
-    print "# ONE -----------------------------------------------------------"
-    print "#----------------------------------------------------------------"
-    test_EditDistance(Function, ["baba"], 1,         a_set)
-    test_EditDistance(Function, ["baba", "mama"], 1, a_set)
-    test_EditDistance(Function, ["baba", "bla"], 1,  a_set)
-    test_EditDistance(Function, ["baba", "a"], 1,    a_set)
+    print "#________________________________________________________________"
+    print "# ONE "
+    print "#"
+    test_EditDistance(Function, ["1"],          N, Cs)
+    test_EditDistance(Function, ["12"],         N, Cs)
+    test_EditDistance(Function, ["123"],        N, Cs)
+    test_EditDistance(Function, ["123", "134"], N, Cs)
+    test_EditDistance(Function, ["12",  "13"],  N, Cs)
+    test_EditDistance(Function, ["12",  "1"],   N, Cs)
 
-    print "#----------------------------------------------------------------"
-    print "# ALL -----------------------------------------------------------"
-    print "#----------------------------------------------------------------"
-    test_EditDistance(Function, ["baba"], 1,         all_set)
-    test_EditDistance(Function, ["baba", "mama"], 1, all_set)
-    test_EditDistance(Function, ["baba", "bla"], 1,  all_set)
-    test_EditDistance(Function, ["baba", "a"], 1,    all_set)
 
 
 

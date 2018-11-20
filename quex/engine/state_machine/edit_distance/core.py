@@ -16,6 +16,8 @@ from   quex.engine.state_machine.core                 import DFA
 import quex.engine.state_machine.index                as     index
 import quex.engine.state_machine.algorithm.beautifier as     beautifier
 
+from   copy import copy
+
 def insert(Dfa, InsertN, CharacterSet):
     """Modify 'Dfa' so that it matches lexemes with additional characters. For 
     example, given a DFA that matches
@@ -61,18 +63,23 @@ def insert(Dfa, InsertN, CharacterSet):
 
         RETURNS: True, if something happend; False, else (i.e. never)
         """
+        new_si                = index.get()
         ConcernedCharacterSet = Info
-        new_si = index.get()
-        new_path.append((new_si,   ConcernedCharacterSet))
-        new_path.append((TargetSi, CharacterSet))
+        if   TargetSi is None:      # terminal step
+            new_path.append((new_si,   ConcernedCharacterSet))
+        elif CharacterSet is None:  # initial step
+            new_path.append((new_si,   None))
+            new_path.append((TargetSi, ConcernedCharacterSet))
+        else:
+            new_path.append((new_si,   ConcernedCharacterSet))
+            new_path.append((TargetSi, CharacterSet))
         return True
 
     path_list = flatten_list_of_lists(
         _generate_adapted_paths(Dfa, path, InsertN, _treat_transition, CharacterSet) 
         for path in Dfa.iterable_paths(1)
     )
-    result = DFA.from_path_list(path_list,
-                                Dfa.acceptance_state_index_list())
+    result = DFA.from_path_list(path_list)
     return beautifier.do(result)
 
 def delete(Dfa, DeleteN, CharacterSet):
@@ -105,12 +112,12 @@ def delete(Dfa, DeleteN, CharacterSet):
 
         RETURNS: True, if something happend; False, else.
         """
-        if CharacterSet.has_intersection(ConcernedCharacterSet):
+        if     CharacterSet is not None \
+           and CharacterSet.has_intersection(ConcernedCharacterSet):
             remainder = CharacterSet.difference(ConcernedCharacterSet)
             # Add an epsilon transition 
-            new_path.append((TargetSi, None))
-            if not remainder.is_empty():
-                new_path.append((TargetSi, remainder))
+            new_path.append((TargetSi, None)) 
+            if not remainder.is_empty(): new_path.append((TargetSi, remainder)) 
             return True
         else:
             # Old transition remains in place
@@ -122,9 +129,10 @@ def delete(Dfa, DeleteN, CharacterSet):
                                 _treat_transition, CharacterSet) 
         for path in Dfa.iterable_paths(1)
     )
-    result = DFA.from_path_list(path_list,
-                                Dfa.acceptance_state_index_list())
-    return beautifier.do(result)
+    result = DFA.from_path_list(path_list)
+    result = beautifier.do(result)
+    result.get_init_state().set_acceptance(False)
+    return result
 
 def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
     def _treat_transition(new_path, TargetSi, CharacterSet, 
@@ -205,20 +213,30 @@ def _generate_adapted_paths(Dfa, Path, AdaptN, User_treat_transition, UserInfo):
     were a 'array[i] == 1' indicates a change is to be made at step 'i' and
     else, it is left as is. A path of N elements has N-1 steps.
     """
-    L        = len(Path)
-    insert_n = max(L-1, AdaptN)
-    for cursor in iterator_N_on_M_slots(AdaptN, L-1):
+    L         = len(Path)
+    insert_n  = max(L-1, AdaptN)
+    changed_f = False
+    for cursor in iterator_N_on_M_slots(AdaptN, L+1):
+        print "#cursor:", cursor, len(Path)
         # cursor[i] -> where the i-th insertion happens.
-        new_path = [ Path[0] ] # (initial state, entered from 'None')
-        some_change_f = False
-        for position, si in enumerate(Path[:-1]):
-            target_si, character_set = Path[position+1]
+        new_path      = []
+        operation_done_f = False
+        for position, step in enumerate(Path + [(None, None)]):
+            target_si, character_set = step
             if position in cursor:
-                some_change_f |= User_treat_transition(new_path, target_si, character_set, UserInfo)
-            else:
+                operation_done_f |= User_treat_transition(new_path, 
+                                                          target_si, 
+                                                          character_set, 
+                                                          UserInfo)
+            elif target_si is not None:
                 new_path.append((target_si, character_set))
-        if some_change_f:
+
+        if operation_done_f:
+            changed_f = True
             yield new_path
+
+    if not changed_f:
+        yield copy(Path)
 
 def _generate_adapted_paths_on_pivots(Dfa, Path, AdaptN, User_treat_transition, UserInfo):
     """Receives a 'Path' through a DFA where each element is a tuple
@@ -255,18 +273,14 @@ def _generate_adapted_paths_on_pivots(Dfa, Path, AdaptN, User_treat_transition, 
         for position, si in enumerate(Path[2:], start=2):
             prev_step    = current_step
             current_step = Path[position]
-            print "#position, cursor:", position, cursor
             if position - 2 in cursor:
-                print "#do"
                 prev_step, \
                 current_step, change_f = User_treat_transition(new_path, 
                                                                prev_step, 
                                                                current_step, UserInfo)
-                print "#done", change_f
                 some_change_f |= change_f
             new_path.append(prev_step)
         new_path.append(current_step)
-        print "#new_path:", new_path
 
         if some_change_f:
             yield new_path

@@ -149,7 +149,7 @@ class DFA(object):
         return result
 
     @staticmethod
-    def from_path_list(PathList, AcceptanceSiList):
+    def from_path_list(PathList):
         """Path = list of (StateIndex, CharacterSet)
 
         where the 'CharacterSet' let to the 'StateIndex'. Therefore,
@@ -159,33 +159,38 @@ class DFA(object):
         if not PathList or not PathList[0]: return result
 
         prototype_init_state_index = PathList[0][0][0]
+        real_transition_f = False
         for path in PathList:
+            # The state entered by 'None', can only be one!
             raw_start_si, character_set = path[0]
-            # All paths must have the same initial state
-            assert raw_start_si == prototype_init_state_index
-
             start_si = result.init_state_index
-            if raw_start_si in AcceptanceSiList:
-                dfa.states[raw_start_si].set_acceptance()
+
             # Every path needs its own states, otherwise strange relations might
             # be webbed into the DFA.
             db       = { raw_start_si: start_si }
-            for raw_target_si, character_set in path[1:]:
+            LastIdx  = len(path) - 1
+            for i, step in enumerate(path[1:], start=1):
+                raw_target_si, character_set = step
+
                 if raw_target_si not in db:
                     target_si         = state_machine_index.get()
                     db[raw_target_si] = target_si
                 else:
                     target_si         = db[raw_target_si]
 
-                if character_set is not None:
-                    result.add_transition(start_si, character_set, target_si,
-                                          AcceptanceF=raw_target_si in AcceptanceSiList)
-                else:
+                if character_set is None: # epsilon transition 
                     result.add_epsilon_transition(start_si, target_si,
-                                                  RaiseAcceptanceF=raw_target_si in AcceptanceSiList)
+                                                  RaiseAcceptanceF=(i == LastIdx))
+                    # next transition starts from same 'start_si'
+                else:
+                    real_transition_f = True
+                    result.add_transition(start_si, character_set, target_si,
+                                          AcceptanceF=(i == LastIdx))
+                    # next transition starts from current 'target_si'
+                    start_si = target_si
 
-                start_si = target_si
-
+        if not real_transition_f: 
+            return DFA()
         return result
 
     @staticmethod
