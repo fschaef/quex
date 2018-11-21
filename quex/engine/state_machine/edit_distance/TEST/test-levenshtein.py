@@ -8,7 +8,7 @@ import quex.engine.state_machine.edit_distance.TEST.helper as helper
 from   quex.engine.misc.interval_handling                  import NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "Edit Distance: Levenshtein Automaton;"
+    print "Levenshtein: Distance 1;"
     print "CHOICES: Sequences;"
     sys.exit()
 

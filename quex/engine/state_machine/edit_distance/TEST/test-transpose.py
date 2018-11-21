@@ -8,7 +8,7 @@ import quex.engine.state_machine.edit_distance.TEST.helper as helper
 from   quex.engine.misc.interval_handling                  import NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "Edit Distance: Transpose;"
+    print "Transpose;"
     print "CHOICES: seq-1-12, seq-1-123;"
     sys.exit()
 

@@ -10,7 +10,7 @@ from   quex.engine.state_machine.TEST_help.many_shapes     import *
 from   quex.engine.misc.interval_handling                  import NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "Edit Distance: Substitute;"
+    print "Substitute;"
     print "CHOICES: seq-1-1, seq-1-2, seq-1-3, seq-1-all;"
     sys.exit()
 

@@ -8,7 +8,7 @@ import quex.engine.state_machine.edit_distance.core        as ed
 import quex.engine.state_machine.edit_distance.TEST.helper as helper
 
 if "--hwut-info" in sys.argv:
-    print "Edit Distance: Delete;"
+    print "Delete;"
     print "CHOICES: seq-1-1, seq-1-2, seq-1-3, seq-1-all;"
     sys.exit()
 
