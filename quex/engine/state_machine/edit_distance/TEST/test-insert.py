@@ -9,13 +9,14 @@ import quex.engine.state_machine.edit_distance.TEST.helper as helper
 
 if "--hwut-info" in sys.argv:
     print "Edit Distance: Insert;"
-    print "CHOICES: seq-1-1, seq-1-all;"
+    print "CHOICES: seq-1-1, seq-1-2, seq-1-all;"
     sys.exit()
 
 name, n_str, charset_name = sys.argv[1].split("-")
 
 cs = {
     "1":   NumberSet.from_integer(ord('1')),
+    "2":   NumberSet.from_integer(ord('2')),
     "all": NumberSet.from_range(ord('0'), ord('5'))
 }[charset_name]
 

@@ -14,12 +14,15 @@ def DFA_print_SequenceList(dfa, MaxLoopN, Indent=""):
         if X is None: return "None"
         else:         return "(%s)" % ("|".join(chr(x) for x in X.UT_iterable_integers()))
 
-    for path in dfa.iterable_paths(MaxLoopN):
-        print Indent + "-".join(str_this(x[1]) for x in path)
+    txt = sorted(
+        Indent + "-".join(str_this(x[1]) for x in path)
+        for path in dfa.iterable_paths(MaxLoopN)
+    )
 
+    print "\n".join(txt)
     print
 
-def test_EditDistance(Function, SqL, N, Cs):
+def test_EditDistance(Function, SqL, N, Cs, ExtraCs=None):
     global test_EditDistance_index
     test_EditDistance_index += 1
 
@@ -28,24 +31,25 @@ def test_EditDistance(Function, SqL, N, Cs):
     print "# before:"
     dfa    = DFA_from_SequenceList(SqL)
     DFA_print_SequenceList(dfa, 2, "            ")
-    result = Function(dfa, N, Cs)
+    if not ExtraCs: result = Function(dfa, N, Cs)
+    else:           result = Function(dfa, N, Cs, ExtraCs)
     print "#_______"
     print "# after:"
     DFA_print_SequenceList(result, 2, "            ")
 
-def test_EditDistance_samples(Function, N, Cs):
+def test_EditDistance_samples(Function, N, Cs, ExtraCs=None):
     global test_EditDistance_index 
     test_EditDistance_index = 0
 
     print "#________________________________________________________________"
     print "# ONE "
     print "#"
-    test_EditDistance(Function, ["1"],          N, Cs)
-    test_EditDistance(Function, ["12"],         N, Cs)
-    test_EditDistance(Function, ["123"],        N, Cs)
-    test_EditDistance(Function, ["123", "134"], N, Cs)
-    test_EditDistance(Function, ["12",  "13"],  N, Cs)
-    test_EditDistance(Function, ["12",  "1"],   N, Cs)
+    test_EditDistance(Function, ["1"],          N, Cs, ExtraCs)
+    test_EditDistance(Function, ["12"],         N, Cs, ExtraCs)
+    test_EditDistance(Function, ["123"],        N, Cs, ExtraCs)
+    test_EditDistance(Function, ["123", "134"], N, Cs, ExtraCs)
+    test_EditDistance(Function, ["12",  "13"],  N, Cs, ExtraCs)
+    test_EditDistance(Function, ["12",  "1"],   N, Cs, ExtraCs)
 
 
 

@@ -3,11 +3,16 @@
    => Cannot be applied to DFAs with loops in it.
 
    Levenshtein adds to the end of lexeme.
-   'Insert' does not add to end of lexeme:
-       * Because, that generates a definite END!
-         I.e. when a pattern matched there is nothing such as
-         'it may have been anything at the end'. The conclusion
-         would be that the consecutive step is uncertain.
+   'Insert' match anything that is admisible if only a 'Cs' is too much. 
+
+   'Delete' match anything that is addmissible if only a 'Cs' is missing.
+   
+            if a lexeme is not subject to deletion it is left as is.
+            if a lexeme is reduced to 'Any', the result is 'Nothing'.
+            the result can be 'Nothing', i.e. insane.
+
+   'Substitute' match anything that is admissible if a 'X' appears instead of a 'Y'.
+         
 
 -- \macro definition
 

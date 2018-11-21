@@ -10,12 +10,21 @@ from   quex.engine.state_machine.TEST_help.many_shapes     import *
 from   quex.engine.misc.interval_handling                  import NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "Detect cycles in DFA;"
+    print "Edit Distance: Substitute;"
+    print "CHOICES: seq-1-1, seq-1-2, seq-1-3, seq-1-all;"
     sys.exit()
 
-dfa    = helper.DFA_from_SequenceList(["baba"])
-result = ed.substitute(dfa, 1, NumberSet.from_integer(ord('b')), NumberSet.from_integer(ord('m')))
+name, n_str, charset_name = sys.argv[1].split("-")
 
-helper.DFA_print_SequenceList(result, 2)
+cs_db = {
+    "1":   NumberSet.from_integer(ord('1')),
+    "2":   NumberSet.from_integer(ord('2')),
+    "3":   NumberSet.from_integer(ord('3')),
+    "all": NumberSet.from_range(ord('0'), ord('5')),
+    "abc": NumberSet.from_range(ord('a'), ord('c') + 1)
+}
+cs = cs_db[charset_name]
 
-
+if name == "seq":
+    helper.test_EditDistance_samples(ed.substitute, N=int(n_str), 
+                                     Cs=cs, ExtraCs=cs_db["abc"])

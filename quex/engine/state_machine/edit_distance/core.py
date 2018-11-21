@@ -152,7 +152,8 @@ def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
         RETURNS: True, if something happend; False, else.
         """
         ConcernedCharacterSet, SubstituteCharacterSet = InfoTuple
-        if not CharacterSet.has_intersection(ConcernedCharacterSet): return False
+        if   not CharacterSet:                                         return False
+        elif not CharacterSet.has_intersection(ConcernedCharacterSet): return False
         new_character_set = CharacterSet.difference(ConcernedCharacterSet)
         new_character_set.unite_with(SubstituteCharacterSet)
         new_path.append((TargetSi, new_character_set))
@@ -163,8 +164,7 @@ def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
                                 (ConcernedCharacterSet, SubstituteCharacterSet)) 
         for path in Dfa.iterable_paths(1)
     )
-    return DFA.from_path_list(path_list,
-                              Dfa.acceptance_state_index_list())
+    return DFA.from_path_list(path_list)
 
 def transpose(Dfa, TransposeN, ConcernedCharacterSet):
     def _treat_transition(new_path, PrevStep, CurrentStep, ConcernedCharacterSet): 
@@ -182,7 +182,13 @@ def transpose(Dfa, TransposeN, ConcernedCharacterSet):
         target_si, cs1 = CurrentStep
         if     cs0.has_intersection(ConcernedCharacterSet) \
            and cs1.has_intersection(ConcernedCharacterSet):
-            return (start_si,  cs1), (target_si, cs0), True
+            remove0    = cs0.intersection(ConcernedCharacterSet)
+            remainder0 = cs0.difference(ConcernedCharacterSet)
+            remove1    = cs1.intersection(ConcernedCharacterSet)
+            remainder1 = cs1.difference(ConcernedCharacterSet)
+            new_cs0 = remainder0.union(remove1)
+            new_cs1 = remainder1.union(remove0)
+            return (start_si,  new_cs0), (target_si, new_cs1), True
         else:
             return PrevStep, CurrentStep, False
 
@@ -190,8 +196,7 @@ def transpose(Dfa, TransposeN, ConcernedCharacterSet):
         _generate_adapted_paths_on_pivots(Dfa, path, TransposeN, _treat_transition, ConcernedCharacterSet)
         for path in Dfa.iterable_paths(1)
     )
-    return DFA.from_path_list(path_list,
-                              Dfa.acceptance_state_index_list())
+    return DFA.from_path_list(path_list)
 
 def _generate_adapted_paths(Dfa, Path, AdaptN, User_treat_transition, UserInfo):
     """Receives a 'Path' through a DFA where each element is a tuple
@@ -217,7 +222,6 @@ def _generate_adapted_paths(Dfa, Path, AdaptN, User_treat_transition, UserInfo):
     insert_n  = max(L-1, AdaptN)
     changed_f = False
     for cursor in iterator_N_on_M_slots(AdaptN, L+1):
-        print "#cursor:", cursor, len(Path)
         # cursor[i] -> where the i-th insertion happens.
         new_path      = []
         operation_done_f = False
@@ -262,26 +266,31 @@ def _generate_adapted_paths_on_pivots(Dfa, Path, AdaptN, User_treat_transition, 
     were a 'array[i] == 1' indicates a change is to be made at step 'i' and
     else, it is left as is. A path of N elements has N-1 steps.
     """
-    L        = len(Path)
-    insert_n = max(L-1, AdaptN)
+    L         = len(Path)
+    insert_n  = max(L-1, AdaptN)
+    changed_f = False
     for cursor in iterator_N_on_M_slots(AdaptN, L-1):
         if len(Path) <= 1: continue
         # cursor[i] -> position before the pivot
-        some_change_f = False
-        new_path      = [ Path[0] ]
-        current_step  = Path[1]
+        operation_done_f = False
+        new_path         = [ Path[0] ]
+        current_step     = Path[1]
         for position, si in enumerate(Path[2:], start=2):
             prev_step    = current_step
             current_step = Path[position]
             if position - 2 in cursor:
                 prev_step, \
-                current_step, change_f = User_treat_transition(new_path, 
+                current_step, done_f = User_treat_transition(new_path, 
                                                                prev_step, 
                                                                current_step, UserInfo)
-                some_change_f |= change_f
+                operation_done_f |= done_f
             new_path.append(prev_step)
         new_path.append(current_step)
 
-        if some_change_f:
+        if operation_done_f:
+            changed_f = True
             yield new_path
+
+    if not changed_f:
+        yield copy(Path)
 
