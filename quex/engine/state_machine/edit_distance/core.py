@@ -22,7 +22,7 @@ from   copy import copy
 class EdOperation:
     def do(self, Dfa, EdOp, AdaptN, MinStepN):
         path_list = flatten_list_of_lists(
-            _generate_adapted_paths(Dfa, path, AdaptN, EdOp) 
+            self._generate_adapted_paths(Dfa, path, AdaptN, EdOp) 
             for path in Dfa.iterable_paths(1)
             if len(path) > MinStepN
         )
@@ -31,9 +31,89 @@ class EdOperation:
         result.get_init_state().set_acceptance(False)
         return result
 
-class EdInsert:
-    def __init__(self, CharacterSet):
+    def _generate_adapted_paths(self, Dfa, Path, AdaptN, EdOp): 
+        """Receives a 'Path' through a DFA where each element is a tuple
+         
+           (state index reached, character set that triggered transition)
+
+        According to the three edit distance operations 'insert', 'delete',
+        and 'substitute' the path is adapted. The result is a list of paths.
+
+        The path is, at 'AdaptN' positions. This functions finds all combinations
+        of positions on the path, where adaptations can be made. For example,
+        if a path has 3 steps and 2 adaptations are to be made then the 
+        the following arrays display the possible change configurations
+
+                                [1, 1, 0]
+                                [1, 0, 1]
+                                [0, 1, 1]
+
+        were a 'array[i] == 1' indicates a change is to be made at step 'i' and
+        else, it is left as is. A path of N elements has N-1 steps.
+        """
+        changed_f  = False
+        for cursor in EdOp.generator(AdaptN, len(Path)):
+            # cursor[i] -> where the i-th insertion happens.
+            new_path         = []
+            operation_done_f = False
+            for position, step in enumerate(Path + [(None, None)]):
+                target_si, character_set = step
+                if position in cursor:
+                    occupancy_n = sum(int(p == position) for p in cursor)
+                    operation_done_f |= EdOp.treat_transition(new_path, target_si, character_set, 
+                                                              occupancy_n)
+                elif target_si is not None:
+                    new_path.append((target_si, character_set))
+
+            if operation_done_f:
+                changed_f = True
+                yield new_path
+
+        if not changed_f:
+            yield copy(Path)
+
+
+class EdInsert(EdOperation):
+    """Modify 'Dfa' so that it matches lexemes with additional characters. For 
+    example, given a DFA that matches
+
+                while
+
+    an insertion of '1' from the character set '[a-z]' results in a DFA that
+    corresponds to the union of the following regular expressions:
+
+                w[a-z]hile
+                wh[a-z]ile
+                whi[a-z]le
+                whil[a-z]e
+
+    .------------------------------------------------------------------.
+    | NOTE: If the DFA contains CYCLES, and 'insert N' might actually  |
+    |       tolerate an infinite number of additional characters.      |
+    '------------------------------------------------------------------'
+
+    That is, any transtion such as
+
+               ( 0 )-- 'h' -->( 1 )
+
+    is replaced by
+
+               ( 0 )-- [a-z] -->( 2 )-- 'h' -->( 1 )
+
+    If 'InsertionN' is greater than 1, more than one transition is replaced at
+    a time.
+
+    NOTE: There is NO INSERTION after the lexeme, because this is 
+          in contradiction to the concept of a 'match' that goes
+          until no match occurs.
+    """
+    def __init__(self, Dfa, CharacterSet, InsertN):
         self._character_set = CharacterSet
+        self._dfa           = Dfa
+        self._insert_n      = InsertN
+
+    def do_this(self):
+        return self.do(self._dfa, self, self._insert_n, 0)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         """The transition 
@@ -69,9 +149,29 @@ class EdInsert:
     def generator(InsertN, PathL):
         return iterator_N_on_M_slots_multiple_occupancy(InsertN, PathL+1)
 
-class EdDelete:
-    def __init__(self, CharacterSet):
+class EdDelete(EdOperation):
+    """Modify 'Dfa' so that it matches lexemes with deleted characters. For 
+    example, given a DFA that matches
+
+                silencium
+
+    an deletion of '1' from the character set '[sim]' results in a DFA that
+    corresponds to the union of the following regular expressions:
+
+                ilencium   ('s'        removed)
+                slencium   (first 'i'  removed)
+                silencum   (second 'i' removed)
+                silencu    ( 'm'       removed)
+
+    characters not mentioned in 'CharacterSet' are never removed.
+    """
+    def __init__(self, Dfa, CharacterSet, DeleteN):
+        self._dfa           = Dfa
         self._character_set = CharacterSet
+        self._delete_n      = DeleteN
+
+    def do_this(self):
+        return self.do(self._dfa, self, self._delete_n, self._delete_n)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         """Remove all elements from 'CharacterSet' which are mentioned in 
@@ -106,26 +206,29 @@ class EdDelete:
         for cursor in iterator_N_on_M_slots(occupier_n, PathL-1):
             yield tuple(cursor[i] + 1 for i, x in enumerate(cursor))
 
-class EdSubstitute:
+class EdSubstitute(EdOperation):
+    """Remove all elements from 'CharacterSet' which are mentioned in 
+    'ConcernedCharacterSet'. If that happened, enter the complete 
+    SubstituteCharacterSet into the transition.
+    
+       (StartSi)--- CharSet --->(TargetSi)
+               
+    is replaced by a transition
+
+       (StartSi)--- 'CharSet - ConcernedCharSet + SubstituteCharSet' --->(TargetSi)
+
+    If the resulting set is empty, the transition is removed completely.
+
+    RETURNS: True, if something happend; False, else.
+    """
     def __init__(self, ConcernedCharacterSet, SubstituteCharacterSet):
         self._character_set            = ConcernedCharacterSet
         self._substitute_character_set = SubstituteCharacterSet
 
+    def do_this(self, Dfa, EdOp, AdaptN, MinStepN):
+        return self.do(Dfa, EdOp, AdaptN, MinStepN)
+
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
-        """Remove all elements from 'CharacterSet' which are mentioned in 
-        'ConcernedCharacterSet'. If that happened, enter the complete 
-        SubstituteCharacterSet into the transition.
-        
-           (StartSi)--- CharacterSet --->(TargetSi)
-                   
-        is replaced by a transition
-
-           (StartSi)--- 'CharacterSet - ConcernedCharacterSet + SubstituteCharacterSet' --->(TargetSi)
-
-        If the resulting set is empty, the transition is removed completely.
-
-        RETURNS: True, if something happend; False, else.
-        """
         ConcernedCharacterSet  = self._character_set
         SubstituteCharacterSet = self._substitute_character_set
         if   not CharacterSet:                                         return False
@@ -143,61 +246,13 @@ class EdSubstitute:
 
 
 def insert(Dfa, InsertN, CharacterSet):
-    """Modify 'Dfa' so that it matches lexemes with additional characters. For 
-    example, given a DFA that matches
-
-                while
-
-    an insertion of '1' from the character set '[a-z]' results in a DFA that
-    corresponds to the union of the following regular expressions:
-
-                w[a-z]hile
-                wh[a-z]ile
-                whi[a-z]le
-                whil[a-z]e
-
-    .------------------------------------------------------------------.
-    | NOTE: If the DFA contains CYCLES, and 'insert N' might actually  |
-    |       tolerate an infinite number of additional characters.      |
-    '------------------------------------------------------------------'
-
-    That is, any transtion such as
-
-               ( 0 )-- 'h' -->( 1 )
-
-    is replaced by
-
-               ( 0 )-- [a-z] -->( 2 )-- 'h' -->( 1 )
-
-    If 'InsertionN' is greater than 1, more than one transition is replaced at
-    a time.
-
-    NOTE: There is NO INSERTION after the lexeme, because this is 
-          in contradiction to the concept of a 'match' that goes
-          until no match occurs.
-    """
-    return EdOperation().do(Dfa, EdInsert(CharacterSet), InsertN, 0)
+    return EdInsert(Dfa, CharacterSet, InsertN).do_this()
 
 def delete(Dfa, DeleteN, CharacterSet):
-    """Modify 'Dfa' so that it matches lexemes with deleted characters. For 
-    example, given a DFA that matches
-
-                silencium
-
-    an deletion of '1' from the character set '[sim]' results in a DFA that
-    corresponds to the union of the following regular expressions:
-
-                ilencium   ('s'        removed)
-                slencium   (first 'i'  removed)
-                silencum   (second 'i' removed)
-                silencu    ( 'm'       removed)
-
-    characters not mentioned in 'CharacterSet' are never removed.
-    """
-    return EdOperation().do(Dfa, EdDelete(CharacterSet), DeleteN, DeleteN)
+    return EdDelete(Dfa, CharacterSet, DeleteN).do_this()
 
 def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
-    return EdOperation().do(Dfa, EdSubstitute(ConcernedCharacterSet, SubstituteCharacterSet), SubstN, SubstN)
+    return EdSubstitute(ConcernedCharacterSet, SubstituteCharacterSet).do_this(Dfa, EdSubstitute(ConcernedCharacterSet, SubstituteCharacterSet), SubstN, SubstN)
 
 def transpose(Dfa, TransposeN, ConcernedCharacterSet):
     def treat_transition(new_path, PrevStep, CurrentStep, ConcernedCharacterSet): 
@@ -230,47 +285,6 @@ def transpose(Dfa, TransposeN, ConcernedCharacterSet):
         for path in Dfa.iterable_paths(1)
     )
     return DFA.from_path_list(path_list)
-
-def _generate_adapted_paths(Dfa, Path, AdaptN, EdOp): 
-    """Receives a 'Path' through a DFA where each element is a tuple
-     
-       (state index reached, character set that triggered transition)
-
-    According to the three edit distance operations 'insert', 'delete',
-    and 'substitute' the path is adapted. The result is a list of paths.
-
-    The path is, at 'AdaptN' positions. This functions finds all combinations
-    of positions on the path, where adaptations can be made. For example,
-    if a path has 3 steps and 2 adaptations are to be made then the 
-    the following arrays display the possible change configurations
-
-                            [1, 1, 0]
-                            [1, 0, 1]
-                            [0, 1, 1]
-
-    were a 'array[i] == 1' indicates a change is to be made at step 'i' and
-    else, it is left as is. A path of N elements has N-1 steps.
-    """
-    changed_f  = False
-    for cursor in EdOp.generator(AdaptN, len(Path)):
-        # cursor[i] -> where the i-th insertion happens.
-        new_path         = []
-        operation_done_f = False
-        for position, step in enumerate(Path + [(None, None)]):
-            target_si, character_set = step
-            if position in cursor:
-                occupancy_n = sum(int(p == position) for p in cursor)
-                operation_done_f |= EdOp.treat_transition(new_path, target_si, character_set, 
-                                                          occupancy_n)
-            elif target_si is not None:
-                new_path.append((target_si, character_set))
-
-        if operation_done_f:
-            changed_f = True
-            yield new_path
-
-    if not changed_f:
-        yield copy(Path)
 
 def _generate_adapted_paths_on_pivots(Dfa, Path, AdaptN, User_treat_transition, UserInfo):
     """Receives a 'Path' through a DFA where each element is a tuple
