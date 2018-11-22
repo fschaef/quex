@@ -12,6 +12,15 @@
             the result can be 'Nothing', i.e. insane.
 
    'Substitute' match anything that is admissible if a 'X' appears instead of a 'Y'.
+
+-- Difference '\Levenshtein(i){5 DFA}' and '\EdInsert{5 DFA}' is that 
+   '\Levenshtein' matches 0 to five deviations of insertion. \EdInsert
+   matches upon exactly five deviations. Same for delete and substitute.
+
+
+   {\DeleleteDiakritic \Levenshtein(d){{N} DFA \P{Diakritic}}}
+
+
          
 
 -- \macro definition

@@ -9,7 +9,7 @@ import quex.engine.state_machine.edit_distance.TEST.helper as helper
 
 if "--hwut-info" in sys.argv:
     print "Insert;"
-    print "CHOICES: seq-1-1, seq-1-2, seq-1-all;"
+    print "CHOICES: seq-1-1, seq-1-2, seq-2-X, seq-3-X;"
     sys.exit()
 
 name, n_str, charset_name = sys.argv[1].split("-")
@@ -17,7 +17,7 @@ name, n_str, charset_name = sys.argv[1].split("-")
 cs = {
     "1":   NumberSet.from_integer(ord('1')),
     "2":   NumberSet.from_integer(ord('2')),
-    "all": NumberSet.from_range(ord('0'), ord('5'))
+    "X":   NumberSet.from_integer(ord('X'))
 }[charset_name]
 
 if name == "seq":

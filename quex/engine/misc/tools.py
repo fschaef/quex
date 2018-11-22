@@ -318,6 +318,21 @@ def iterator_N_on_M_slots(N,M):
     for cursor in combinations(range(M), N):
         yield cursor
 
+def iterator_N_on_M_slots_multiple_occupancy(N,M):
+    """YIELDS: array of size N,
+               where 'array[i]' number of the slot occupied by object 'i'
+
+    If 'cursor' (something that points to positions) is the yielded
+    by this function, then the code fragment 
+
+        slots = [ int(slot_index in choice) for slot_index in range(M) ]
+
+    delivers the slot settings for a given combination.
+    """
+    assert M >= N
+    for cursor in combinations(range(M+(N-1)), N):
+        yield tuple(cursor[i]-i for i in range(N))
+
 class TypedSet(set):
     def __init__(self, Cls):
         self.__element_class = Cls
