@@ -35,11 +35,8 @@
 #_______
 # after:
             None-(1)-(a|b|c)-(a|b|c)
-            None-(1)-(a|b|c)-(a|b|c)
-            None-(a|b|c)-(2)-(a|b|c)
-            None-(a|b|c)-(3)-(a|b|c)
-            None-(a|b|c)-(a|b|c)-(3)
-            None-(a|b|c)-(a|b|c)-(4)
+            None-(a|b|c)-(2|3)-(a|b|c)
+            None-(a|b|c)-(a|b|c)-(3|4)
 
 #__ (5) substitute ____________________________________________
 # before:
@@ -48,8 +45,8 @@
 #_______
 # after:
             None-(a|b|c)-(a|b|c)
-
 #__ (6) substitute ____________________________________________
+
 # before:
             None-(1)
             None-(1)-(2)

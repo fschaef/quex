@@ -19,6 +19,129 @@ import quex.engine.state_machine.algorithm.beautifier as     beautifier
 
 from   copy import copy
 
+class EdOperation:
+    def do(self, Dfa, EdOp, AdaptN, MinStepN):
+        path_list = flatten_list_of_lists(
+            _generate_adapted_paths(Dfa, path, AdaptN, EdOp) 
+            for path in Dfa.iterable_paths(1)
+            if len(path) > MinStepN
+        )
+        result = DFA.from_path_list(path_list)
+        result = beautifier.do(result)
+        result.get_init_state().set_acceptance(False)
+        return result
+
+class EdInsert:
+    def __init__(self, CharacterSet):
+        self._character_set = CharacterSet
+
+    def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
+        """The transition 
+        
+           (StartSi)--- CharacterSet --->(TargetSi)
+                   
+        receives an intermediate transition, so that it becomes
+
+           (StartSi)--- InsertCharacterSet --->(NewSi)--- CharacterSet --->(TargetSi)
+
+        RETURNS: True, if something happend; False, else (i.e. never)
+        """
+        ConcernedCharacterSet = self._character_set
+        if   TargetSi is None:      # terminal step
+            for i in range(OccupancyN):
+                new_si = index.get()
+                new_path.append((new_si,   ConcernedCharacterSet))
+        elif CharacterSet is None:  # initial step
+            new_si = index.get()
+            new_path.append((new_si,   None))
+            for i in range(OccupancyN-1):
+                new_si = index.get()
+                new_path.append((new_si,   ConcernedCharacterSet))
+            new_path.append((TargetSi, ConcernedCharacterSet))
+        else:
+            for i in range(OccupancyN):
+                new_si = index.get()
+                new_path.append((new_si,   ConcernedCharacterSet))
+            new_path.append((TargetSi, CharacterSet))
+        return True
+
+    @staticmethod
+    def generator(InsertN, PathL):
+        return iterator_N_on_M_slots_multiple_occupancy(InsertN, PathL+1)
+
+class EdDelete:
+    def __init__(self, CharacterSet):
+        self._character_set = CharacterSet
+
+    def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
+        """Remove all elements from 'CharacterSet' which are mentioned in 
+        'ConcernedCharacterSet'. A transition,
+        
+           (StartSi)--- CharacterSet --->(TargetSi)
+                   
+        is replaced by a transition
+
+           (StartSi)--- 'CharacterSet - ConcernedCharacterSet' --->(TargetSi)
+
+        If the resulting set is empty, the transition is removed completely.
+
+        RETURNS: True, if something happend; False, else.
+        """
+        ConcernedCharacterSet = self._character_set
+        if     CharacterSet is not None \
+           and CharacterSet.has_intersection(ConcernedCharacterSet):
+            remainder = CharacterSet.difference(ConcernedCharacterSet)
+            # Add an epsilon transition 
+            new_path.append((TargetSi, None)) 
+            if not remainder.is_empty(): new_path.append((TargetSi, remainder)) 
+            return True
+        else:
+            # Old transition remains in place
+            new_path.append((TargetSi, CharacterSet))
+            return False
+
+    @staticmethod
+    def generator(DeleteN, PathL):
+        occupier_n = min(PathL-1, DeleteN)
+        for cursor in iterator_N_on_M_slots(occupier_n, PathL-1):
+            yield tuple(cursor[i] + 1 for i, x in enumerate(cursor))
+
+class EdSubstitute:
+    def __init__(self, ConcernedCharacterSet, SubstituteCharacterSet):
+        self._character_set            = ConcernedCharacterSet
+        self._substitute_character_set = SubstituteCharacterSet
+
+    def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
+        """Remove all elements from 'CharacterSet' which are mentioned in 
+        'ConcernedCharacterSet'. If that happened, enter the complete 
+        SubstituteCharacterSet into the transition.
+        
+           (StartSi)--- CharacterSet --->(TargetSi)
+                   
+        is replaced by a transition
+
+           (StartSi)--- 'CharacterSet - ConcernedCharacterSet + SubstituteCharacterSet' --->(TargetSi)
+
+        If the resulting set is empty, the transition is removed completely.
+
+        RETURNS: True, if something happend; False, else.
+        """
+        ConcernedCharacterSet  = self._character_set
+        SubstituteCharacterSet = self._substitute_character_set
+        if   not CharacterSet:                                         return False
+        elif not CharacterSet.has_intersection(ConcernedCharacterSet): return False
+        new_character_set = CharacterSet.difference(ConcernedCharacterSet)
+        new_character_set.unite_with(SubstituteCharacterSet)
+        new_path.append((TargetSi, new_character_set))
+        return True
+
+    @staticmethod
+    def generator(SubstituteN, PathL):
+        occupier_n = min(PathL-1, SubstituteN)
+        for cursor in iterator_N_on_M_slots(occupier_n, PathL-1):
+            yield tuple(cursor[i] + 1 for i, x in enumerate(cursor))
+
+
 def insert(Dfa, InsertN, CharacterSet):
     """Modify 'Dfa' so that it matches lexemes with additional characters. For 
     example, given a DFA that matches
@@ -53,46 +176,7 @@ def insert(Dfa, InsertN, CharacterSet):
           in contradiction to the concept of a 'match' that goes
           until no match occurs.
     """
-    def _treat_transition(new_path, TargetSi, CharacterSet, OccupancyN, Info):
-        """The transition 
-        
-           (StartSi)--- CharacterSet --->(TargetSi)
-                   
-        receives an intermediate transition, so that it becomes
-
-           (StartSi)--- InsertCharacterSet --->(NewSi)--- CharacterSet --->(TargetSi)
-
-        RETURNS: True, if something happend; False, else (i.e. never)
-        """
-        ConcernedCharacterSet = Info
-        if   TargetSi is None:      # terminal step
-            for i in range(OccupancyN):
-                new_si = index.get()
-                new_path.append((new_si,   ConcernedCharacterSet))
-        elif CharacterSet is None:  # initial step
-            new_si = index.get()
-            new_path.append((new_si,   None))
-            for i in range(OccupancyN-1):
-                new_si = index.get()
-                new_path.append((new_si,   ConcernedCharacterSet))
-            new_path.append((TargetSi, ConcernedCharacterSet))
-        else:
-            for i in range(OccupancyN):
-                new_si = index.get()
-                new_path.append((new_si,   ConcernedCharacterSet))
-            new_path.append((TargetSi, CharacterSet))
-        return True
-
-    def _generator(InsertN, PathL):
-        return iterator_N_on_M_slots_multiple_occupancy(InsertN, PathL+1)
-
-    path_list = flatten_list_of_lists(
-        _generate_adapted_paths(Dfa, path, InsertN, _treat_transition, CharacterSet, 
-                                generator=_generator) 
-        for path in Dfa.iterable_paths(1)
-    )
-    result = DFA.from_path_list(path_list)
-    return beautifier.do(result)
+    return EdOperation().do(Dfa, EdInsert(CharacterSet), InsertN, 0)
 
 def delete(Dfa, DeleteN, CharacterSet):
     """Modify 'Dfa' so that it matches lexemes with deleted characters. For 
@@ -110,87 +194,13 @@ def delete(Dfa, DeleteN, CharacterSet):
 
     characters not mentioned in 'CharacterSet' are never removed.
     """
-    def _treat_transition(new_path, TargetSi, CharacterSet, OccupancyN, ConcernedCharacterSet):
-        """Remove all elements from 'CharacterSet' which are mentioned in 
-        'ConcernedCharacterSet'. A transition,
-        
-           (StartSi)--- CharacterSet --->(TargetSi)
-                   
-        is replaced by a transition
-
-           (StartSi)--- 'CharacterSet - ConcernedCharacterSet' --->(TargetSi)
-
-        If the resulting set is empty, the transition is removed completely.
-
-        RETURNS: True, if something happend; False, else.
-        """
-        if     CharacterSet is not None \
-           and CharacterSet.has_intersection(ConcernedCharacterSet):
-            remainder = CharacterSet.difference(ConcernedCharacterSet)
-            # Add an epsilon transition 
-            new_path.append((TargetSi, None)) 
-            if not remainder.is_empty(): new_path.append((TargetSi, remainder)) 
-            return True
-        else:
-            # Old transition remains in place
-            new_path.append((TargetSi, CharacterSet))
-            return False
-
-    def _generator(DeleteN, PathL):
-        occupier_n = min(PathL-1, DeleteN)
-        for cursor in iterator_N_on_M_slots(occupier_n, PathL-1):
-            yield tuple(cursor[i] + 1 for i, x in enumerate(cursor))
-
-    path_list = flatten_list_of_lists(
-        _generate_adapted_paths(Dfa, path, DeleteN, 
-                                _treat_transition, CharacterSet, generator=_generator) 
-        for path in Dfa.iterable_paths(1)
-    )
-    result = DFA.from_path_list(path_list)
-    result = beautifier.do(result)
-    result.get_init_state().set_acceptance(False)
-    return result
+    return EdOperation().do(Dfa, EdDelete(CharacterSet), DeleteN, DeleteN)
 
 def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
-    def _treat_transition(new_path, TargetSi, CharacterSet, OccupancyN, InfoTuple):
-        """Remove all elements from 'CharacterSet' which are mentioned in 
-        'ConcernedCharacterSet'. If that happened, enter the complete 
-        SubstituteCharacterSet into the transition.
-        
-           (StartSi)--- CharacterSet --->(TargetSi)
-                   
-        is replaced by a transition
-
-           (StartSi)--- 'CharacterSet - ConcernedCharacterSet + SubstituteCharacterSet' --->(TargetSi)
-
-        If the resulting set is empty, the transition is removed completely.
-
-        RETURNS: True, if something happend; False, else.
-        """
-        ConcernedCharacterSet, SubstituteCharacterSet = InfoTuple
-        if   not CharacterSet:                                         return False
-        elif not CharacterSet.has_intersection(ConcernedCharacterSet): return False
-        new_character_set = CharacterSet.difference(ConcernedCharacterSet)
-        new_character_set.unite_with(SubstituteCharacterSet)
-        new_path.append((TargetSi, new_character_set))
-        return True
-
-    def _generator(SubstituteN, PathL):
-        occupier_n = min(PathL-1, SubstituteN)
-        for cursor in iterator_N_on_M_slots(occupier_n, PathL-1):
-            yield tuple(cursor[i] + 1 for i, x in enumerate(cursor))
-
-    path_list = flatten_list_of_lists(
-        _generate_adapted_paths(Dfa, path, SubstN, _treat_transition, 
-                                (ConcernedCharacterSet, SubstituteCharacterSet),
-                               _generator) 
-        for path in Dfa.iterable_paths(1)
-        if len(path) > SubstN
-    )
-    return DFA.from_path_list(path_list)
+    return EdOperation().do(Dfa, EdSubstitute(ConcernedCharacterSet, SubstituteCharacterSet), SubstN, SubstN)
 
 def transpose(Dfa, TransposeN, ConcernedCharacterSet):
-    def _treat_transition(new_path, PrevStep, CurrentStep, ConcernedCharacterSet): 
+    def treat_transition(new_path, PrevStep, CurrentStep, ConcernedCharacterSet): 
         """Switch to subsequent transitions.
         
            (StartSi)--- Cs0 --->(TargetSi)--- Cs1 --->(TargetSi)
@@ -216,13 +226,12 @@ def transpose(Dfa, TransposeN, ConcernedCharacterSet):
             return PrevStep, CurrentStep, False
 
     path_list = flatten_list_of_lists(
-        _generate_adapted_paths_on_pivots(Dfa, path, TransposeN, _treat_transition, ConcernedCharacterSet)
+        _generate_adapted_paths_on_pivots(Dfa, path, TransposeN, treat_transition, ConcernedCharacterSet)
         for path in Dfa.iterable_paths(1)
     )
     return DFA.from_path_list(path_list)
 
-def _generate_adapted_paths(Dfa, Path, AdaptN, User_treat_transition, UserInfo, 
-                            generator=None):
+def _generate_adapted_paths(Dfa, Path, AdaptN, EdOp): 
     """Receives a 'Path' through a DFA where each element is a tuple
      
        (state index reached, character set that triggered transition)
@@ -242,15 +251,8 @@ def _generate_adapted_paths(Dfa, Path, AdaptN, User_treat_transition, UserInfo,
     were a 'array[i] == 1' indicates a change is to be made at step 'i' and
     else, it is left as is. A path of N elements has N-1 steps.
     """
-    L          = len(Path)
-    if generator is None: 
-        occupier_n = min(L-1, AdaptN)
-        iterator = iterator_N_on_M_slots(occupier_n, L+1)
-    else:                 
-        iterator = generator(AdaptN, L)
-
     changed_f  = False
-    for cursor in iterator:
+    for cursor in EdOp.generator(AdaptN, len(Path)):
         # cursor[i] -> where the i-th insertion happens.
         new_path         = []
         operation_done_f = False
@@ -258,11 +260,8 @@ def _generate_adapted_paths(Dfa, Path, AdaptN, User_treat_transition, UserInfo,
             target_si, character_set = step
             if position in cursor:
                 occupancy_n = sum(int(p == position) for p in cursor)
-                operation_done_f |= User_treat_transition(new_path, 
-                                                          target_si, 
-                                                          character_set, 
-                                                          occupancy_n,
-                                                          UserInfo)
+                operation_done_f |= EdOp.treat_transition(new_path, target_si, character_set, 
+                                                          occupancy_n)
             elif target_si is not None:
                 new_path.append((target_si, character_set))
 
