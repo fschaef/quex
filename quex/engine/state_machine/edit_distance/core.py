@@ -20,7 +20,7 @@ import quex.engine.state_machine.algorithm.beautifier as     beautifier
 from   copy import copy
 
 class EdOperation:
-    def do(self, Dfa, EdOp, AdaptN, MinStepN):
+    def _modify_paths(self, Dfa, EdOp, AdaptN, MinStepN):
         path_list = flatten_list_of_lists(
             self._generate_adapted_paths(Dfa, path, AdaptN, EdOp) 
             for path in Dfa.iterable_paths(1)
@@ -112,8 +112,8 @@ class EdInsert(EdOperation):
         self._dfa           = Dfa
         self._insert_n      = InsertN
 
-    def do_this(self):
-        return self.do(self._dfa, self, self._insert_n, 0)
+    def do(self):
+        return self._modify_paths(self._dfa, self, self._insert_n, 0)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         """The transition 
@@ -170,8 +170,8 @@ class EdDelete(EdOperation):
         self._character_set = CharacterSet
         self._delete_n      = DeleteN
 
-    def do_this(self):
-        return self.do(self._dfa, self, self._delete_n, self._delete_n)
+    def do(self):
+        return self._modify_paths(self._dfa, self, self._delete_n, self._delete_n)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         """Remove all elements from 'CharacterSet' which are mentioned in 
@@ -221,12 +221,14 @@ class EdSubstitute(EdOperation):
 
     RETURNS: True, if something happend; False, else.
     """
-    def __init__(self, ConcernedCharacterSet, SubstituteCharacterSet):
+    def __init__(self, Dfa, ConcernedCharacterSet, SubstituteCharacterSet, SubstN):
+        self._dfa                      = Dfa
         self._character_set            = ConcernedCharacterSet
         self._substitute_character_set = SubstituteCharacterSet
+        self._substitution_n           = SubstN
 
-    def do_this(self, Dfa, EdOp, AdaptN, MinStepN):
-        return self.do(Dfa, EdOp, AdaptN, MinStepN)
+    def do(self):
+        return self._modify_paths(self._dfa, self, self._substitution_n, self._substitution_n)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         ConcernedCharacterSet  = self._character_set
@@ -246,13 +248,13 @@ class EdSubstitute(EdOperation):
 
 
 def insert(Dfa, InsertN, CharacterSet):
-    return EdInsert(Dfa, CharacterSet, InsertN).do_this()
+    return EdInsert(Dfa, CharacterSet, InsertN).do()
 
 def delete(Dfa, DeleteN, CharacterSet):
-    return EdDelete(Dfa, CharacterSet, DeleteN).do_this()
+    return EdDelete(Dfa, CharacterSet, DeleteN).do()
 
 def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
-    return EdSubstitute(ConcernedCharacterSet, SubstituteCharacterSet).do_this(Dfa, EdSubstitute(ConcernedCharacterSet, SubstituteCharacterSet), SubstN, SubstN)
+    return EdSubstitute(Dfa, ConcernedCharacterSet, SubstituteCharacterSet, SubstN).do()
 
 def transpose(Dfa, TransposeN, ConcernedCharacterSet):
     def treat_transition(new_path, PrevStep, CurrentStep, ConcernedCharacterSet): 
