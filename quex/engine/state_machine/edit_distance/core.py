@@ -19,64 +19,65 @@ import quex.engine.state_machine.algorithm.beautifier as     beautifier
 
 from   copy import copy
 
+def _modify_paths(Dfa, ed_operation):
+    """Iterate over paths of 'Dfa'. Apply the derived class's adaptations
+    and build a new DFA from the given list of paths.
+
+    RETURNS: New DFA
+    """
+    path_list = flatten_list_of_lists(
+        _generate_adapted_paths(ed_operation, Dfa, path) 
+        for path in Dfa.iterable_paths(1) if len(path) > ed_operation.min_step_n
+    )
+    result = DFA.from_path_list(path_list)
+    result = beautifier.do(result)
+    result.get_init_state().set_acceptance(False)
+    return result
+
+def _generate_adapted_paths(ed_operation, Dfa, Path): 
+    """Receives a 'Path' through a DFA where each element is a tuple
+     
+       (state index reached, character set that triggered transition)
+
+    According to the three edit distance operations 'insert', 'delete',
+    and 'substitute' the path is adapted. The result is a list of paths.
+
+    The path is, at 'AdaptN' positions. This functions finds all combinations
+    of positions on the path, where adaptations can be made. For example,
+    if a path has 3 steps and 2 adaptations are to be made then the 
+    the following arrays display the possible change configurations
+
+                            [1, 1, 0]
+                            [1, 0, 1]
+                            [0, 1, 1]
+
+    were a 'array[i] == 1' indicates a change is to be made at step 'i' and
+    else, it is left as is. A path of N elements has N-1 steps.
+    """
+    changed_f  = False
+    for cursor in ed_operation.generator(len(Path)):
+        # cursor[i] -> where the i-th insertion happens.
+        new_path         = []
+        operation_done_f = False
+        for position, step in enumerate(Path + [(None, None)]):
+            target_si, character_set = step
+            if position in cursor:
+                occupancy_n = sum(int(p == position) for p in cursor)
+                operation_done_f |= ed_operation.treat_transition(new_path, target_si, 
+                                                                  character_set, occupancy_n)
+            elif target_si is not None:
+                new_path.append((target_si, character_set))
+
+        if operation_done_f:
+            changed_f = True
+            yield new_path
+
+    if not changed_f:
+        yield copy(Path)
+
 class EdOperation:
-    def _modify_paths(self, Dfa, MinStepN):
-        """Iterate over paths of 'Dfa'. Apply the derived class's adaptations
-        and build a new DFA from the given list of paths.
-
-        RETURNS: New DFA
-        """
-        path_list = flatten_list_of_lists(
-            self._generate_adapted_paths(Dfa, path) 
-            for path in Dfa.iterable_paths(1)
-            if len(path) > MinStepN
-        )
-        result = DFA.from_path_list(path_list)
-        result = beautifier.do(result)
-        result.get_init_state().set_acceptance(False)
-        return result
-
-    def _generate_adapted_paths(self, Dfa, Path): 
-        """Receives a 'Path' through a DFA where each element is a tuple
-         
-           (state index reached, character set that triggered transition)
-
-        According to the three edit distance operations 'insert', 'delete',
-        and 'substitute' the path is adapted. The result is a list of paths.
-
-        The path is, at 'AdaptN' positions. This functions finds all combinations
-        of positions on the path, where adaptations can be made. For example,
-        if a path has 3 steps and 2 adaptations are to be made then the 
-        the following arrays display the possible change configurations
-
-                                [1, 1, 0]
-                                [1, 0, 1]
-                                [0, 1, 1]
-
-        were a 'array[i] == 1' indicates a change is to be made at step 'i' and
-        else, it is left as is. A path of N elements has N-1 steps.
-        """
-        changed_f  = False
-        for cursor in self.generator(len(Path)):
-            # cursor[i] -> where the i-th insertion happens.
-            new_path         = []
-            operation_done_f = False
-            for position, step in enumerate(Path + [(None, None)]):
-                target_si, character_set = step
-                if position in cursor:
-                    occupancy_n = sum(int(p == position) for p in cursor)
-                    operation_done_f |= self.treat_transition(new_path, target_si, 
-                                                              character_set, occupancy_n)
-                elif target_si is not None:
-                    new_path.append((target_si, character_set))
-
-            if operation_done_f:
-                changed_f = True
-                yield new_path
-
-        if not changed_f:
-            yield copy(Path)
-
+    def __init__(self, MinStepN):
+        self.min_step_n = MinStepN
 
 class EdInsert(EdOperation):
     """Modify 'Dfa' so that it matches lexemes with additional characters. For 
@@ -112,13 +113,10 @@ class EdInsert(EdOperation):
           in contradiction to the concept of a 'match' that goes
           until no match occurs.
     """
-    def __init__(self, Dfa, CharacterSet, InsertN):
+    def __init__(self, CharacterSet, InsertN):
         self._character_set = CharacterSet
-        self._dfa           = Dfa
         self._insert_n      = InsertN
-
-    def do(self):
-        return self._modify_paths(self._dfa, 0)
+        EdOperation.__init__(self, MinStepN=0)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         """The transition 
@@ -169,13 +167,10 @@ class EdDelete(EdOperation):
 
     characters not mentioned in 'CharacterSet' are never removed.
     """
-    def __init__(self, Dfa, CharacterSet, DeleteN):
-        self._dfa           = Dfa
+    def __init__(self, CharacterSet, DeleteN):
         self._character_set = CharacterSet
         self._delete_n      = DeleteN
-
-    def do(self):
-        return self._modify_paths(self._dfa, self._delete_n)
+        EdOperation.__init__(self, MinStepN=DeleteN)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         """Remove all elements from 'CharacterSet' which are mentioned in 
@@ -224,14 +219,11 @@ class EdSubstitute(EdOperation):
 
     RETURNS: True, if something happend; False, else.
     """
-    def __init__(self, Dfa, ConcernedCharacterSet, SubstituteCharacterSet, SubstN):
-        self._dfa                      = Dfa
+    def __init__(self, ConcernedCharacterSet, SubstituteCharacterSet, SubstN):
         self._character_set            = ConcernedCharacterSet
         self._substitute_character_set = SubstituteCharacterSet
         self._substitution_n           = SubstN
-
-    def do(self):
-        return self._modify_paths(self._dfa, self._substitution_n)
+        EdOperation.__init__(self, MinStepN=SubstN)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         ConcernedCharacterSet  = self._character_set
@@ -249,13 +241,13 @@ class EdSubstitute(EdOperation):
             yield tuple(cursor[i] + 1 for i, x in enumerate(cursor))
 
 def insert(Dfa, InsertN, CharacterSet):
-    return EdInsert(Dfa, CharacterSet, InsertN).do()
+    return _modify_paths(Dfa, EdInsert(CharacterSet, InsertN))
 
 def delete(Dfa, DeleteN, CharacterSet):
-    return EdDelete(Dfa, CharacterSet, DeleteN).do()
+    return _modify_paths(Dfa, EdDelete(CharacterSet, DeleteN))
 
 def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
-    return EdSubstitute(Dfa, ConcernedCharacterSet, SubstituteCharacterSet, SubstN).do()
+    return _modify_paths(Dfa, EdSubstitute(ConcernedCharacterSet, SubstituteCharacterSet, SubstN))
 
 def transpose(Dfa, TransposeN, ConcernedCharacterSet):
     def treat_transition(new_path, PrevStep, CurrentStep, ConcernedCharacterSet): 
