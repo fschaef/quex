@@ -3,7 +3,7 @@ import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
-import quex.engine.state_machine.edit_distance.core        as ed
+import quex.engine.state_machine.edit_distance.transposition as transposition
 import quex.engine.state_machine.edit_distance.TEST.helper as helper
 from   quex.engine.misc.interval_handling                  import NumberSet
 
@@ -20,4 +20,4 @@ cs = {
 }[charset_name]
 
 if name == "seq":
-    helper.test_EditDistance_samples(ed.transpose, N=int(n_str), Cs=cs)
+    helper.test_EditDistance_samples(transposition.do, N=int(n_str), Cs=cs)
