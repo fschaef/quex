@@ -20,9 +20,14 @@ import quex.engine.state_machine.algorithm.beautifier as     beautifier
 from   copy import copy
 
 class EdOperation:
-    def _modify_paths(self, Dfa, EdOp, AdaptN, MinStepN):
+    def _modify_paths(self, Dfa, AdaptN, MinStepN):
+        """Iterate over paths of 'Dfa'. Apply the derived class's adaptations
+        and build a new DFA from the given list of paths.
+
+        RETURNS: New DFA
+        """
         path_list = flatten_list_of_lists(
-            self._generate_adapted_paths(Dfa, path, AdaptN, EdOp) 
+            self._generate_adapted_paths(Dfa, path, AdaptN) 
             for path in Dfa.iterable_paths(1)
             if len(path) > MinStepN
         )
@@ -31,7 +36,7 @@ class EdOperation:
         result.get_init_state().set_acceptance(False)
         return result
 
-    def _generate_adapted_paths(self, Dfa, Path, AdaptN, EdOp): 
+    def _generate_adapted_paths(self, Dfa, Path, AdaptN): 
         """Receives a 'Path' through a DFA where each element is a tuple
          
            (state index reached, character set that triggered transition)
@@ -52,7 +57,7 @@ class EdOperation:
         else, it is left as is. A path of N elements has N-1 steps.
         """
         changed_f  = False
-        for cursor in EdOp.generator(AdaptN, len(Path)):
+        for cursor in self.generator(len(Path)):
             # cursor[i] -> where the i-th insertion happens.
             new_path         = []
             operation_done_f = False
@@ -60,8 +65,8 @@ class EdOperation:
                 target_si, character_set = step
                 if position in cursor:
                     occupancy_n = sum(int(p == position) for p in cursor)
-                    operation_done_f |= EdOp.treat_transition(new_path, target_si, character_set, 
-                                                              occupancy_n)
+                    operation_done_f |= self.treat_transition(new_path, target_si, 
+                                                              character_set, occupancy_n)
                 elif target_si is not None:
                     new_path.append((target_si, character_set))
 
@@ -113,7 +118,7 @@ class EdInsert(EdOperation):
         self._insert_n      = InsertN
 
     def do(self):
-        return self._modify_paths(self._dfa, self, self._insert_n, 0)
+        return self._modify_paths(self._dfa, self._insert_n, 0)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         """The transition 
@@ -145,9 +150,8 @@ class EdInsert(EdOperation):
             new_path.append((TargetSi, CharacterSet))
         return True
 
-    @staticmethod
-    def generator(InsertN, PathL):
-        return iterator_N_on_M_slots_multiple_occupancy(InsertN, PathL+1)
+    def generator(self, PathL):
+        return iterator_N_on_M_slots_multiple_occupancy(self._insert_n, PathL+1)
 
 class EdDelete(EdOperation):
     """Modify 'Dfa' so that it matches lexemes with deleted characters. For 
@@ -171,7 +175,7 @@ class EdDelete(EdOperation):
         self._delete_n      = DeleteN
 
     def do(self):
-        return self._modify_paths(self._dfa, self, self._delete_n, self._delete_n)
+        return self._modify_paths(self._dfa, self._delete_n, self._delete_n)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         """Remove all elements from 'CharacterSet' which are mentioned in 
@@ -200,9 +204,8 @@ class EdDelete(EdOperation):
             new_path.append((TargetSi, CharacterSet))
             return False
 
-    @staticmethod
-    def generator(DeleteN, PathL):
-        occupier_n = min(PathL-1, DeleteN)
+    def generator(self, PathL):
+        occupier_n = min(PathL-1, self._delete_n)
         for cursor in iterator_N_on_M_slots(occupier_n, PathL-1):
             yield tuple(cursor[i] + 1 for i, x in enumerate(cursor))
 
@@ -228,7 +231,7 @@ class EdSubstitute(EdOperation):
         self._substitution_n           = SubstN
 
     def do(self):
-        return self._modify_paths(self._dfa, self, self._substitution_n, self._substitution_n)
+        return self._modify_paths(self._dfa, self._substitution_n, self._substitution_n)
 
     def treat_transition(self, new_path, TargetSi, CharacterSet, OccupancyN):
         ConcernedCharacterSet  = self._character_set
@@ -240,9 +243,8 @@ class EdSubstitute(EdOperation):
         new_path.append((TargetSi, new_character_set))
         return True
 
-    @staticmethod
-    def generator(SubstituteN, PathL):
-        occupier_n = min(PathL-1, SubstituteN)
+    def generator(self, PathL):
+        occupier_n = min(self._substitution_n, PathL-1)
         for cursor in iterator_N_on_M_slots(occupier_n, PathL-1):
             yield tuple(cursor[i] + 1 for i, x in enumerate(cursor))
 
@@ -326,8 +328,8 @@ def _generate_adapted_paths_on_pivots(Dfa, Path, AdaptN, User_treat_transition, 
             if position - 2 in cursor:
                 prev_step, \
                 current_step, done_f = User_treat_transition(new_path, 
-                                                               prev_step, 
-                                                               current_step, UserInfo)
+                                                             prev_step, 
+                                                             current_step, UserInfo)
                 operation_done_f |= done_f
             new_path.append(prev_step)
         new_path.append(current_step)
