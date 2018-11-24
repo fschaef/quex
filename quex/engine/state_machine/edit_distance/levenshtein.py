@@ -1,4 +1,3 @@
-
 from   quex.engine.state_machine.core                 import DFA
 import quex.engine.state_machine.index                as     index
 import quex.engine.state_machine.algorithm.beautifier as     beautifier
@@ -12,8 +11,11 @@ def do(Dfa, N, InsertableCs, DeletableCs, SubstitutableCs, SubstituteCs):
     'substitute'.
 
     'InsertableCs':    characters inserted during an 'Insert' ed-op.
+                       '= None' disables insertion.
     'DeleteableCs':    characters deleted during an 'Delete' ed-op.
+                       '= None' disables deletion.
     'SubstitutableCs': characters substitutable during an 'Substitute' ed-op.
+                       '= None' disables substitution.
     'SubstituteCs':    characters substituted during an 'Substitute' ed-op.
 
     NOTE: For DFAs with cycles, the result is still functional. It still
@@ -38,19 +40,23 @@ def do(Dfa, N, InsertableCs, DeletableCs, SubstitutableCs, SubstituteCs):
         transition_iterable = list(iter(state_tm))
 
         # Insert transitions => Transition to the clones same state
-        next_level_si = next_level_db[si]
-        state_tm.add_transition(InsertableCs, next_level_si)
+        if InsertableCs is not None:
+            next_level_si = next_level_db[si]
+            state_tm.add_transition(InsertableCs, next_level_si)
 
         for target_si, character_set in transition_iterable:
             next_level_target_si = next_level_db[target_si]
-            if character_set.has_intersection(DeletableCs): 
-                # Delete transitions => Epsilon to the clones subsequent states
+            # Delete transitions => Epsilon to the clones subsequent states
+            if     DeleteableCs is not None \
+               and DeleteableCs.has_intersection(character_set): 
                 state_tm.add_epsilon_target_state(next_level_target_si)
         
-            remainder = SubstituteCs.difference(character_set)
-            if remainder.is_empty(): 
-                # Substitutable transitions => Remainder to next level target
-                state_tm.add_transition(remainder, next_level_target_si)
+            # Substitutable transitions => Remainder to next level target
+            if     SubstitutableCs is not None \
+               and SubstitutableCs.has_intersection(character_set):
+                remainder = SubstituteCs.difference(character_set)
+                if remainder.is_empty(): 
+                    state_tm.add_transition(remainder, next_level_target_si)
 
     return beautifier.do(grid.dfa)
 

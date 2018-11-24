@@ -1,5 +1,7 @@
 """PURPOSE: Edit Distance Functions
 
+NOTE: Those functions are supposed to operate on non-cyclic DFAs.
+
 This module implements functions to transform a given DFA into
 a similar DFA. This may happen by means of the following functions:
 
@@ -8,18 +10,81 @@ a similar DFA. This may happen by means of the following functions:
  'delete':     Remove one transition for each matching lexeme.
  'substitute': Substitute any character of a set by another 
                character set.
- 'transpose':  Transpose to adjacent characters.
+
+For each function 'func()', there is a sister function 'func_upto()' that 
+matches lexemes produced from up to 'N' operations.
 """
-from   quex.engine.misc.tools                         import iterator_N_on_M_slots, \
-                                                             iterator_N_on_M_slots_multiple_occupancy, \
-                                                             flatten_list_of_lists
-from   quex.engine.state_machine.core                 import DFA
-import quex.engine.state_machine.index                as     index
-import quex.engine.state_machine.algorithm.beautifier as     beautifier
+from   quex.engine.misc.tools                              import iterator_N_on_M_slots, \
+                                                                  iterator_N_on_M_slots_multiple_occupancy, \
+                                                                  flatten_list_of_lists
+from   quex.engine.state_machine.core                      import DFA
+import quex.engine.state_machine.index                     as     index
+import quex.engine.state_machine.algorithm.beautifier      as     beautifier
+import quex.engine.state_machine.algebra.union             as     union
+import quex.engine.state_machine.edit_distance.levenshtein as     levenshtein
 
 from   copy import copy
 
-def _modify_paths(Dfa, ed_operation):
+def insert(Dfa, N, CharacterSet):
+    """RETURNS: DFA that matches all lexemes that can be produced by EXACTLY 'N'
+                insertions of 'CharacterSet'.
+    """
+    return _apply(Dfa, EdInsert(CharacterSet, N))
+
+def insert_upto(Dfa, N, CharacterSet):
+    """RETURNS: DFA that matches all lexemes that can be produce by UP TO 'N'
+                insertions of 'CharacterSet'.
+    """
+    return levenshtein.do(Dfa, N, 
+                          InsertableCs=CharacterSet, 
+                          DeletableCs=None, 
+                          SubstitutableCs=None, 
+                          SubstituteCs=None)
+    if InsertN < 1: return Dfa
+    return union.do(
+        [Dfa] + [ insert(Dfa, n, CharacterSet) for n in range(1, N+1) ]
+    )
+
+def delete(Dfa, N, CharacterSet):
+    """RETURNS: DFA that matches all lexemes that can be produced by EXACTLY 'N' 
+                deletions of 'CharacterSet'.
+    """
+    return _apply(Dfa, EdDelete(CharacterSet, N))
+
+def delete_upto(Dfa, N, CharacterSet):
+    """RETURNS: DFA that matches all lexemes that can be produce by UP TO 'N'
+                deletions of 'CharacterSet'.
+    """
+    return levenshtein.do(Dfa, N, 
+                          InsertableCs=None, 
+                          DeletableCs=CharacterSet, 
+                          SubstitutableCs=None, 
+                          SubstituteCs=None)
+    return union.do(
+        [Dfa] + [ delete(Dfa, n, CharacterSet) for n in range(1, N+1) ])
+
+def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
+    """RETURNS: DFA that matches all lexemes that can be produce by EXACTLY 'N'
+                substitions of characters from 'ConcernedCharacterSet' by 
+                characters from 'SubstituteCharacterSet'.
+    """
+    return _apply(Dfa, EdSubstitute(ConcernedCharacterSet, SubstituteCharacterSet, SubstN))
+
+def substitute_upto(Dfa, N, ConcernedCharacterSet, SubstituteCharacterSet):
+    """RETURNS: DFA that matches all lexemes that can be produce by UP TO 'N'
+                substitions of characters from 'ConcernedCharacterSet' by 
+                characters from 'SubstituteCharacterSet'.
+    """
+    return levenshtein.do(Dfa, N, 
+                          InsertableCs=None, 
+                          DeletableCs=None, 
+                          SubstitutableCs=ConcernedCharacterSet, 
+                          SubstituteCs=SubstituteCharacterSet)
+    return union.do(
+        [Dfa] + [substitute(Dfa, n, ConcernedCharacterSet, SubstituteCharacterSet) 
+                     for n in range(1, N+1)])
+
+def _apply(Dfa, ed_operation):
     """Iterate over paths of 'Dfa'. Apply the derived class's adaptations
     and build a new DFA from the given list of paths.
 
@@ -77,7 +142,7 @@ def _generate_adapted_paths(ed_operation, Dfa, Path):
 
 class EdOperation:
     def __init__(self, MinStepN):
-        self.min_step_n = MinStepN
+        self.min_step_n = MinStepN # Minimum number of steps on path to operate
 
 class EdInsert(EdOperation):
     """Modify 'Dfa' so that it matches lexemes with additional characters. For 
@@ -239,13 +304,4 @@ class EdSubstitute(EdOperation):
         occupier_n = min(self._substitution_n, PathL-1)
         for cursor in iterator_N_on_M_slots(occupier_n, PathL-1):
             yield tuple(cursor[i] + 1 for i, x in enumerate(cursor))
-
-def insert(Dfa, InsertN, CharacterSet):
-    return _modify_paths(Dfa, EdInsert(CharacterSet, InsertN))
-
-def delete(Dfa, DeleteN, CharacterSet):
-    return _modify_paths(Dfa, EdDelete(CharacterSet, DeleteN))
-
-def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
-    return _modify_paths(Dfa, EdSubstitute(ConcernedCharacterSet, SubstituteCharacterSet, SubstN))
 
