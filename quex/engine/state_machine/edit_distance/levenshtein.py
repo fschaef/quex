@@ -55,8 +55,7 @@ def do(Dfa, N, InsertableCs, DeletableCs, SubstitutableCs, SubstituteCs):
             if     SubstitutableCs is not None \
                and SubstitutableCs.has_intersection(character_set):
                 remainder = SubstituteCs.difference(character_set)
-                if remainder.is_empty(): 
-                    state_tm.add_transition(remainder, next_level_target_si)
+                state_tm.add_transition(remainder, next_level_target_si)
 
     return beautifier.do(grid.dfa)
 

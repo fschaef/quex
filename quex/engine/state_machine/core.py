@@ -1027,7 +1027,7 @@ class DFA(object):
 
                 harvest       = []
                 if self.dfa.states[from_si].is_acceptance():
-                    harvest.append(self.path)
+                    harvest.append(copy(self.path))
 
                 sub_node_list = []
                 target_map    = self.dfa.states[from_si].target_map
@@ -1043,7 +1043,8 @@ class DFA(object):
                 si, cs = self.path.pop()
                 self.done_on_path_db[si] -= 1
 
-        for path in PathsFinder(self, MaxLoopN).do((self.init_state_index, None)):
+        path_finder = PathsFinder(self, MaxLoopN)
+        for path in path_finder.do((self.init_state_index, None)):
             yield path
 
     @typed(Sequence=list)

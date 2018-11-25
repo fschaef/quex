@@ -193,7 +193,7 @@ class TreeIterator(TreeWalker):
         self.work_stack = []
         while frame is not None:
             frame.i += 1
-            node          = frame.node_list[frame.i]
+            node = frame.node_list[frame.i]
 
             sub_node_list, harvest = self.on_enter(node)
 

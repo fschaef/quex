@@ -205,24 +205,24 @@ function collect_packages()
     scriptfile=
     cat > /tmp/quex-packages/sftp-frs.sourceforge.net.sh << EOF
 RSYNC:
-rsync -e ssh quex* fschaef@frs.sourceforge.net:/home/frs/project/quex/DOWNLOAD
+rsync -e ssh quex* fschaef@frs.sourceforge.net:/home/frs/project/quex
 SSH:
 ssh fschaef,quex@shell.sourceforge.net  -t create
 FTP:
 cd uploads
-put quex-$1.7z                           /home/frs/project/quex/DOWNLOAD
-put quex-$1.tar.gz                       /home/frs/project/quex/DOWNLOAD
-put quex-$1.zip                          /home/frs/project/quex/DOWNLOAD
-put quex_$1-0_i386.deb                   /home/frs/project/quex/DOWNLOAD
-put quex-$1-0.i386.rpm                   /home/frs/project/quex/DOWNLOAD
-put quex-$1-windows-installer.exe        /home/frs/project/quex/DOWNLOAD
-put quex-$1-linux-installer.bin          /home/frs/project/quex/DOWNLOAD
-put quex-$1-osx-installer.app.zip        /home/frs/project/quex/DOWNLOAD
-put quex-$1-freebsd-installer.bin        /home/frs/project/quex/DOWNLOAD
-put quex-$1-solaris-intel-installer.bin  /home/frs/project/quex/DOWNLOAD
+put quex-$1.7z                           /home/frs/project/quex
+put quex-$1.tar.gz                       /home/frs/project/quex
+put quex-$1.zip                          /home/frs/project/quex
+put quex_$1-0_i386.deb                   /home/frs/project/quex
+put quex-$1-0.i386.rpm                   /home/frs/project/quex
+put quex-$1-windows-installer.exe        /home/frs/project/quex
+put quex-$1-linux-installer.bin          /home/frs/project/quex
+put quex-$1-osx-installer.app.zip        /home/frs/project/quex
+put quex-$1-freebsd-installer.bin        /home/frs/project/quex
+put quex-$1-solaris-intel-installer.bin  /home/frs/project/quex
 cd /home/frs/project/quex
 mkdir HISTORY/OLD
-cd /home/frs/project/quex/DOWNLOAD
+cd /home/frs/project/quex
 rename quex-OLD.7z                           ../HISTORY/OLD/quex-OLD.7z
 rename quex-OLD.tar.gz                       ../HISTORY/OLD/quex-OLD.tar.gz
 rename quex-OLD.zip                          ../HISTORY/OLD/quex-OLD.zip   

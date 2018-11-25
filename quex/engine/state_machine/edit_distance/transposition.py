@@ -1,8 +1,9 @@
-from   quex.engine.misc.tools                         import r_enumerate, \
-                                                             iterator_N_on_M_slots, \
-                                                             iterator_N_on_M_slots_multiple_occupancy, \
-                                                             flatten_list_of_lists
-from   quex.engine.state_machine.core                 import DFA
+from   quex.engine.misc.tools                          import r_enumerate, \
+                                                              iterator_N_on_M_slots, \
+                                                              iterator_N_on_M_slots_multiple_occupancy, \
+                                                              flatten_list_of_lists
+from   quex.engine.state_machine.core                  import DFA
+import quex.engine.state_machine.algorithm.beautifier  as     beautifier
 
 from copy import copy
 from itertools import izip
@@ -34,7 +35,7 @@ def do(Dfa, N, ConcernedCharacterSet):
     for i in range(N):
         iterable = _unique_iter(_next_path_list(iterable, ConcernedCharacterSet))
             
-    return DFA.from_path_list(list(p for p in iterable))
+    return beautifier.do(DFA.from_path_list(list(p for p in iterable)))
 
 def do_upto(Dfa, N, ConcernedCharacterSet):
     """Same as 'do()' but result matches any lexeme that can be produced by 
@@ -47,14 +48,14 @@ def do_upto(Dfa, N, ConcernedCharacterSet):
 
     # Lists as iterable => may be consumed multiple times.
     # (Assumed 'list' operates faster then 'itertools.tee')
-    iterable = [x for x in Dfa.iterable_paths(1)]
-    result   = copy(iterable)
+    iterable      = [x for x in Dfa.iterable_paths(1)]
+    all_path_list = copy(iterable)
     for i in range(N):
         path_list = _next_path_list(iterable, ConcernedCharacterSet)
         iterable  = [x for x in _unique_iter(path_list)]
-        result.extend(iterable)
+        all_path_list.extend(iterable)
 
-    return result
+    return beautifier.do(DFA.from_path_list(all_path_list))
 
 def _next_path_list(iterable, ConcernedCharacterSet):
     return flatten_list_of_lists(
