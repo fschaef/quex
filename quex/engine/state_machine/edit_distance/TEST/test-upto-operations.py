@@ -9,7 +9,9 @@ import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from   quex.engine.misc.interval_handling                  import NumberSet
-import quex.engine.state_machine.algebra.identity          as     identity
+import quex.engine.state_machine.algebra.intersection      as     intersection
+import quex.engine.state_machine.check.identity            as     identity
+import quex.engine.state_machine.check.superset            as     superset
 import quex.engine.state_machine.algebra.union             as     union
 import quex.engine.state_machine.edit_distance.core        as     ed
 import quex.engine.state_machine.edit_distance.TEST.helper as     helper
@@ -21,25 +23,31 @@ if "--hwut-info" in sys.argv:
     sys.exit()
 
 if "insert" in sys.argv:
-    def produce(dfa, N, Cs0, Cs1):
-        manual = union.do( 
-              [dfa] + [ed.insert(dfa, n, ConcernedCharacterSet=Cs0)              
-                       for n in range(1, N+1)])
-        return manual, ed.insert_upto(N, dfa)
+    def upto_n(dfa, N, Cs0, Cs1):
+        if N == 0: return dfa
+        return ed.insert_upto(dfa, N, Cs0)
+
+    def exact_n(dfa, N, Cs0, Cs1):
+        if N == 0: return dfa
+        return ed.insert(dfa, N, Cs0)
 
 elif "delete" in sys.argv:
-    def produce(dfa, N, Cs0, Cs1):
-        manual = union.do( 
-              [dfa] + [ed.delete(dfa, n, ConcernedCharacterSet=Cs0)              
-                       for n in range(1, N+1)])
-        return manual, ed.delete_upto(N, dfa)
+    def upto_n(dfa, N, Cs0, Cs1):
+        if N == 0: return dfa
+        return ed.delete_upto(dfa, N, Cs0)
+
+    def exact_n(dfa, N, Cs0, Cs1):
+        if N == 0: return dfa
+        return ed.delete(dfa, N, Cs0)
 
 elif "substitute" in sys.argv:
-    def produce(dfa, N, Cs0, Cs1):
-        manual = union.do( 
-              [dfa] + [ed.substitue(dfa, n, ConcernedCharacterSet=Cs0, SubstituteCharacterSet=Cs1)              
-                       for n in range(1, N+1)])
-        return manual, ed.substitute_upto(N, dfa)
+    def upto_n(dfa, N, Cs0, Cs1):
+        if N == 0: return dfa
+        return ed.substitute_upto(dfa, N, Cs0, Cs1)
+
+    def exact_n(dfa, N, Cs0, Cs1):
+        if N == 0: return dfa
+        return ed.substitute(dfa, N, Cs0, Cs1)
 
 elif "transpose" in sys.argv:
     def produce(dfa, N, Cs0, Cs1):
@@ -49,21 +57,35 @@ elif "transpose" in sys.argv:
 
         return manual, transposition.do_upto(N, dfa)
 
-def get_all_characters(Dfa):
-    return union.do([
-        state.target_map.get_trigger_set_union()
-        for state in Dfa.states.itervalues()
-    ])
+def test(dfa, FuncUptoN, FuncExactN):
+    dfa_before = dfa.clone()
 
-for i, dfa in enumerate(get_sm_list()):
-    cs = get_all_characters(dfa)
+    cs = dfa.get_union_of_number_sets()
 
-    result, result0, resultN, manual = produce(dfa, cs, cs)
+    N = 4
+    exact_list = [ # exact_list[0] == dfa
+        FuncExactN(dfa, k, cs, cs) for k in range(N+1)
+    ]
 
-    assert identity.do(manual,                        result)
-    assert identity.do(result0,                       dfa)
-    assert identity.do(intersection(result, dfa),     dfa)
-    assert identity.do(intersection(result, resultN), resultN)
-    assert superset.do(result, dfa)
+    for n in range(1,N):
+        result_upto_n = FuncUptoN(dfa, n, cs, cs)
+        assert identity.do(union.do(exact_list[:n+1]), result_upto_n)
+
+        for k in range(n+1): 
+            result_k = exact_list[k]
+
+            assert superset.do(result_upto_n, result_k)
+            assert identity.do(intersection.do([result_upto_n, result_k]), result_k)
+
+        ## result_n_p1 = exact_list[n+1]
+        ## print "#result:", result_upto_n, result_n_p1
+        ## assert not superset.do(result_upto_n, result_n_p1)
+
+    assert identity.do(dfa, dfa_before)
+
+for i, dfa in enumerate(get_sm_list(NoLoopsF=True)):
+    print "%i" % i
+    test(dfa, FuncUptoN=upto_n, FuncExactN=exact_n)
 
 print "<terminated %i>" % (i+1)
+

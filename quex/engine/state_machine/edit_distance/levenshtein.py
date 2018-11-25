@@ -47,8 +47,8 @@ def do(Dfa, N, InsertableCs, DeletableCs, SubstitutableCs, SubstituteCs):
         for target_si, character_set in transition_iterable:
             next_level_target_si = next_level_db[target_si]
             # Delete transitions => Epsilon to the clones subsequent states
-            if     DeleteableCs is not None \
-               and DeleteableCs.has_intersection(character_set): 
+            if     DeletableCs is not None \
+               and DeletableCs.has_intersection(character_set): 
                 state_tm.add_epsilon_target_state(next_level_target_si)
         
             # Substitutable transitions => Remainder to next level target

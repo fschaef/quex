@@ -40,10 +40,6 @@ def insert_upto(Dfa, N, CharacterSet):
                           DeletableCs=None, 
                           SubstitutableCs=None, 
                           SubstituteCs=None)
-    if InsertN < 1: return Dfa
-    return union.do(
-        [Dfa] + [ insert(Dfa, n, CharacterSet) for n in range(1, N+1) ]
-    )
 
 def delete(Dfa, N, CharacterSet):
     """RETURNS: DFA that matches all lexemes that can be produced by EXACTLY 'N' 
@@ -60,8 +56,6 @@ def delete_upto(Dfa, N, CharacterSet):
                           DeletableCs=CharacterSet, 
                           SubstitutableCs=None, 
                           SubstituteCs=None)
-    return union.do(
-        [Dfa] + [ delete(Dfa, n, CharacterSet) for n in range(1, N+1) ])
 
 def substitute(Dfa, SubstN, ConcernedCharacterSet, SubstituteCharacterSet):
     """RETURNS: DFA that matches all lexemes that can be produce by EXACTLY 'N'
@@ -80,9 +74,6 @@ def substitute_upto(Dfa, N, ConcernedCharacterSet, SubstituteCharacterSet):
                           DeletableCs=None, 
                           SubstitutableCs=ConcernedCharacterSet, 
                           SubstituteCs=SubstituteCharacterSet)
-    return union.do(
-        [Dfa] + [substitute(Dfa, n, ConcernedCharacterSet, SubstituteCharacterSet) 
-                     for n in range(1, N+1)])
 
 def _apply(Dfa, ed_operation):
     """Iterate over paths of 'Dfa'. Apply the derived class's adaptations
@@ -211,6 +202,7 @@ class EdInsert(EdOperation):
                 new_si = index.get()
                 new_path.append((new_si,   ConcernedCharacterSet))
             new_path.append((TargetSi, CharacterSet))
+
         return True
 
     def generator(self, PathL):

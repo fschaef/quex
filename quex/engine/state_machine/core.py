@@ -191,6 +191,7 @@ class DFA(object):
 
         if not real_transition_f: 
             return DFA()
+
         return result
 
     @staticmethod
@@ -558,6 +559,15 @@ class DFA(object):
         target, number_set = target_map.iteritems().next()
         if self.states[target].has_transitions(): return None
         return number_set
+
+    def get_union_of_number_sets(self):
+        """RETURNS: union of all NumberSet-s in transition trigger sets.
+        """
+        return NumberSet.from_union_of_iterable(
+            state.target_map.get_trigger_set_union()
+            for state in self.states.itervalues()
+        )
+
 
     def get_beginning_character_set(self):
         """Return the character set union of all triggers in the init state.

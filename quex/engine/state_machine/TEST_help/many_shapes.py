@@ -1,4 +1,5 @@
-from quex.engine.state_machine.core import DFA
+from   quex.engine.state_machine.core import DFA
+import quex.engine.state_machine.index as index
 
 def line(sm, *StateIndexSequence):
     prev_si = long(StateIndexSequence[0])
@@ -307,16 +308,25 @@ def get_sm_shape_by_name(Name):
     else:                       sm, state_n, pic = get_tree(sm)
     return sm, state_n, pic
 
-def get_sm_list():
+def get_sm_list(NoLoopsF=False):
     global __value
 
     set_unique_transition_f()
     result  = []
+    max_state_index = -1
     for name in get_sm_shape_names_list():
         __value = 1
-        result.append( 
-            get_sm_shape_by_name_with_acceptance(name)
-        )
+        sm = get_sm_shape_by_name_with_acceptance(name)
+        if not NoLoopsF or not sm.has_cycles(): 
+            result.append(sm)
+            if max(sm.states.iterkeys()) > max_state_index:
+                max_state_index = max(sm.states.iterkeys())
+
+    # Make sure, that the largest state index used, is actually taken
+    # by the globa state index counter.
+    while index.get() < max_state_index:
+        pass
+
     return result
 
 __unique_transition_f = [ False ]
