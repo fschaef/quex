@@ -82,7 +82,7 @@ def _apply(Dfa, ed_operation):
     RETURNS: New DFA
     """
     path_list = flatten_list_of_lists(
-        _generate_adapted_paths(ed_operation, Dfa, path) 
+        _generate_adapted_paths(ed_operation, path) 
         for path in Dfa.iterable_paths(1) if len(path) > ed_operation.min_step_n
     )
     result = DFA.from_path_list(path_list)
@@ -90,7 +90,7 @@ def _apply(Dfa, ed_operation):
     result.get_init_state().set_acceptance(False)
     return result
 
-def _generate_adapted_paths(ed_operation, Dfa, Path): 
+def _generate_adapted_paths(ed_operation, Path): 
     """Receives a 'Path' through a DFA where each element is a tuple
      
        (state index reached, character set that triggered transition)

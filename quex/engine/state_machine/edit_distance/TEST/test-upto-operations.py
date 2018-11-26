@@ -33,7 +33,7 @@ if "insert" in sys.argv:
         if N == 0: return dfa
         return ed.insert(dfa, N, Cs0)
 
-    operation_n = 4
+    operation_n = 3
 
 elif "delete" in sys.argv:
     def upto_n(dfa, N, Cs0, Cs1):
@@ -64,7 +64,7 @@ elif "transpose" in sys.argv:
     def exact_n(dfa, N, Cs0, Cs1):
         return transposition.do(dfa, N, Cs0)
 
-    operation_n = 10
+    operation_n = 5
 
 def test(dfa, N, FuncUptoN, FuncExactN):
     dfa_before = dfa.clone()
@@ -92,6 +92,7 @@ def test(dfa, N, FuncUptoN, FuncExactN):
 
 for i, dfa in enumerate(get_sm_list(NoLoopsF=True)):
     print "%i" % i
+    if "insert" in sys.argv and i % 2 == 0: continue # cut the test number for 'insert'
     test(dfa, operation_n, FuncUptoN=upto_n, FuncExactN=exact_n)
 
 print "<terminated %i>" % (i+1)

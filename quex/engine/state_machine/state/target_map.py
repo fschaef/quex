@@ -156,6 +156,17 @@ class TargetMap:
             if trigger_set.contains(Trigger): return target_index
         return None
 
+    def get_resulting_target_state_index_list_if_complete(self, Trigger):
+        result = []
+        remainder = Trigger.clone()
+        for target_index, trigger_set in self.__db.items():
+            if trigger_set.has_intersection(Trigger) and target_index not in result:
+                result.append(target_index) 
+                remainder.subtract(trigger_set.intersection(Trigger))
+
+        if remainder.is_empty(): return result
+        else:                    return None
+
     def get_resulting_target_state_index_list(self, Trigger):
         result = []
         if Trigger.__class__.__name__ == "NumberSet":

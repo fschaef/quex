@@ -1062,6 +1062,25 @@ class DFA(object):
                 break
         return self.states[si]
 
+    @typed(Sequence=[NumberSet])
+    def match_NumberSet_sequence(self, Sequence):
+        """RETURNS: 'True', if sequence of NumberSets can be matched by self.
+                    'False', else.
+        """
+        if not Sequence:
+            return True
+
+        worklist = [(self.get_init_state().target_map, Sequence)]
+        while worklist:
+            tm, tail      = worklist.pop()
+            character_set = tail.pop(0)
+            submap        = tm.get_resulting_target_state_index_list_if_complete(character_set)
+            if submap is None: return False
+            elif not tail:     continue
+            for ti in submap:
+                worklist.append((self.states[ti].target_map, copy(tail)))
+        return True
+
     def iterable_target_state_indices(self, StateIndex):
         return self.state_db[StateIndex].iterable_target_state_indices(StateIndex)
 
