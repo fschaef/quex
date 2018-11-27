@@ -372,7 +372,7 @@ class DFA(object):
 
             # Epsilon closure for current state
             ec = set([index]) 
-            if len(index_list) != 0: 
+            if index_list: 
                 for target_index in ifilter(lambda x: x not in ec, index_list):
                     ec.add(target_index)
                     self.__dive_for_epsilon_closure(target_index, ec)

@@ -4,6 +4,8 @@ Next Release:
 (/) UTs on CMakeLists.txt in demo/
 (/) migrate repository to git
 (/) pattern defition macros/functions
+(/) Edit Distance functions: insert, delete, and substitute, transpose
+(/) Levenstein Automaton.
 (w)  Documentation, Documentation, Documentation 
      (/) Make It!
      (/) Basic Concepts
@@ -11,14 +13,14 @@ Next Release:
      (W) Regular Expressions
         (/) Context-Free REs
         ()  Pictures for Context-Free REs
-(w)  functions for insert, delete, and substitute, transpose
-(w)  Levenstein Automaton.
+()  Demo on Fuzzy Match with Levenstein
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop
 ()  Docker Image for App and Dev
 ()  Remove QUEX_ERROR_EXIT and ASSERT!
 ()  Unify 'target_map_ops.trigger_set_line_up' and 'loop.combine ...'
+()  'target_map_ops': reconsider role of 'epsilon_closure_db'. 
 ()  Unify '_macro_parse_argument_list' and '_snap_curly_bracket_expression'
 ()  static_cast<*> in C++
 ()  example with linux kernel module

@@ -39,6 +39,12 @@ line(sm, 1, (None, 5))
 line(sm, 3, (None, 5))
 
 dfa = nfa_to_dfa.do(sm)
+assert dfa.apply_sequence([0x11, 0x22]) is not None
+assert dfa.apply_sequence([0x11, 0x66]) is not None
+assert dfa.apply_sequence([0x11, 0x44]) is None
+assert dfa.apply_sequence([0x33, 0x44]) is not None
+assert dfa.apply_sequence([0x33, 0x66]) is not None
+assert dfa.apply_sequence([0x33, 0x22]) is None
 print plot_txt
 print dfa.get_string(NormalizeF=False, Option="hex")
 
