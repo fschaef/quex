@@ -40,6 +40,8 @@ def do(SM, Class_StateMachine=None, Class_State=None):
     # (*) prepare the initial worklist
     worklist = [ ( result.init_state_index, initial_state_epsilon_closure) ]
 
+    SM.replace_target_si(db)
+
     epsilon_closure_db = SM.get_epsilon_closure_db()
 
     while worklist:

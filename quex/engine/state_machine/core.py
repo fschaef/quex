@@ -381,6 +381,33 @@ class DFA(object):
 
         return db
 
+    def epsilon_closure_db(self):
+        """RETURNS: 
+                    state index --> set(epsilon target state indices)
+        """
+        db = {}
+        for si, state in SM.states.iteritems():
+            etsi_list = state.target.get_epsilon_target_state_index_list()
+            if not etsi_list: continue
+            db[si] = set(etsi_list)
+
+        worklist = db.items()
+        while worklist:
+            si, check_etsi_set = worklist.pop()
+
+            new_etsi_set = set()
+            for etsi in check_etsi_set:
+                related_etsi_set = db.get(etsi)
+                if related_etsi_list is None: continue
+                new_etsi_set.update(related_etsi_set)
+
+            update_etsi_set = db[si].difference(new_etsi_set)
+            if not update_etsi_set: continue
+            db[si].update(update_etsi_set)
+            worklist.append((si, update_etsi_set))
+
+        return db
+
     def get_epsilon_closure_of_state_set(self, TargetStateIndiceDb, EC_DB):
         """Returns the epsilon closure of a set of states, i.e. the union
            of the epsilon closures of the single states.
