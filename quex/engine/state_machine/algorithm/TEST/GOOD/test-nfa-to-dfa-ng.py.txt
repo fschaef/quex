@@ -67,3 +67,41 @@ init-state = 26L
 00022 
     
 
+_______________________________________________________________________________
+
+
+          .---- 11 ---->( 1 )-- 44 --->(( 2 ))
+          |               ^    
+          |               |       State '3' is combined with '4', because it is 
+          |               33      reached by the same trigger '22'. Then, '0' and 
+          |               |       '1' need to be combined. However, in that case,
+        ( 0 )---- 22 -->( 3 )     it must be sure, that they are combined into
+          ^  '.                   as 'cloned' states. No re-transtion to '0' can be
+          |    '- 22 -->( 4 )     may be done.
+          |               |
+          '---- 33 -------'
+
+init-state = 31L
+00031 
+     == [0011]  ==> 00027
+     == [0022]  ==> 00032
+    
+00027 
+     == [0044]  ==> 00024
+    
+00024 A
+    
+00032 
+     == [0033]  ==> 00033
+    
+00033 
+     == [0011]  ==> 00027
+     == [0022]  ==> 00032
+     == [0044]  ==> 00024
+    
+
+[1] 0x11.0x44
+[1] 0x22.0x33.0x44
+[1] 0x22.0x33.0x11.0x44
+[1] 0x22.0x33.0x22.0x33.0x44
+[1] 0x22.0x33.0x22.0x33.0x11.0x44
