@@ -6,6 +6,7 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from   quex.engine.state_machine.TEST_help.some_dfas   import *
 from   quex.engine.state_machine.core       import *
+import quex.engine.state_machine.index       as state_machine_index 
 import quex.engine.state_machine.construction.repeat     as repeat
 import quex.engine.state_machine.algorithm.nfa_to_dfa as nfa_to_dfa
 
@@ -13,6 +14,9 @@ if "--hwut-info" in sys.argv:
     print "NFA: Conversion to DFA (subset construction)"
     sys.exit(0)
     
+while state_machine_index.get() < 10000:
+    pass
+
 print "_______________________________________________________________________________"
 print "Example A:"
 sm = DFA()

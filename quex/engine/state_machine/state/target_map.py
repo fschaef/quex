@@ -196,9 +196,12 @@ class TargetMap:
     def get_map(self):
         return self.__db
 
-    def update(self, Other):
-        self.__db.update(Other.__db)
-        self.__epsilon_target_index_list.extend(Other.__epsilon_target_index_list)
+    def update(self, Other, UpdateEpsilonTransitionsF=True):
+        for tsi, trigger_set in Other.__db.iteritems():
+            if tsi not in self.__db: self.__db[tsi] = trigger_set
+            else:                    self.__db[tsi].unite_with(trigger_set)
+        if UpdateEpsilonTransitionsF:
+            self.__epsilon_target_index_list.extend(Other.__epsilon_target_index_list)
 
     def get_trigger_set_line_up(self, Key=None):
         ## WATCH AND SEE THAT WE COULD CACHE HERE AND GAIN A LOT OF SPEED during construction
@@ -359,6 +362,20 @@ class TargetMap:
 
         # Escape backslashed characters
         return msg.replace("\\", "\\\\")
+
+    def ambiguities_possible(self):
+        """RETURNS: False, if ambiguities are not possible!
+                    True, if.
+        """
+        if   self.__epsilon_target_index_list: return True
+        elif len(self.__db) == 1:              return False
+
+        trigger_set_list = sorted(self.__db.itervalues(), key=lambda x: x.minimum())
+        for i in range(len(trigger_set_list)-1):
+            if trigger_set_list[i].least_greater_bound() > trigger_set_list[i+1].minimum():
+                return True
+        else:
+            return False
 
 class history_item(object):
     """To be used by: member function 'get_trigger_set_line_up(self)'

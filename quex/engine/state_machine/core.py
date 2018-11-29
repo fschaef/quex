@@ -386,25 +386,28 @@ class DFA(object):
                     state index --> set(epsilon target state indices)
         """
         db = {}
-        for si, state in SM.states.iteritems():
-            etsi_list = state.target.get_epsilon_target_state_index_list()
+        occurrence_db = defaultdict(int)
+        for si, state in self.states.iteritems():
+            etsi_list = state.target_map.get_epsilon_target_state_index_list()
             if not etsi_list: continue
             db[si] = set(etsi_list)
+            db[si].add(si)
+            for etsi in etsi_list: 
+                occurrence_db[etsi] += 1
 
-        worklist = db.items()
-        while worklist:
-            si, check_etsi_set = worklist.pop()
-
-            new_etsi_set = set()
-            for etsi in check_etsi_set:
-                related_etsi_set = db.get(etsi)
-                if related_etsi_list is None: continue
-                new_etsi_set.update(related_etsi_set)
-
-            update_etsi_set = db[si].difference(new_etsi_set)
-            if not update_etsi_set: continue
-            db[si].update(update_etsi_set)
-            worklist.append((si, update_etsi_set))
+        # Expand those with the highest amount of references first.
+        for si, closure in sorted(db.iteritems(), key=lambda x: - occurrence_db[x[0]]):
+            worklist = set(closure)
+            done_set = set([si])
+            while worklist:
+                csi          = worklist.pop()
+                csi_closure  = db.get(csi)
+                done_set.add(csi)
+                if csi_closure is None: continue
+                new_etsi_set = csi_closure.difference(closure)
+                closure.update(new_etsi_set)
+                worklist.update(x for x in new_etsi_set if x not in done_set)
+            # 'closure' (a reference) of 'si' has been updated.
 
         return db
 
@@ -941,6 +944,22 @@ class DFA(object):
             if RestoreInputPositionF:
                 new_state.set_read_position_restore_f()
 
+        self.states[new_si] = new_state
+        return new_si
+
+    def create_new_state_from_closure(self, Closure, UpdateEpsilonTransitionsF=True):
+        """'Closure' = set of state indices to be combined. States remain in 
+        place.
+        """
+        state_list = [self.states[i] for i in Closure]
+        # Merge 'single_entry'
+        new_state = DFA_State.from_state_iterable(state_list)
+        # Merge target maps.
+        for state in state_list:
+            new_state.target_map.update(state.target_map,
+                                        UpdateEpsilonTransitionsF=UpdateEpsilonTransitionsF)
+
+        new_si = state_machine_index.get()
         self.states[new_si] = new_state
         return new_si
         

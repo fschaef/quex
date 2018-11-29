@@ -4,7 +4,7 @@
 # (C) Frank-Rene Schaefer
 #from   quex.engine.state_machine.core                 import DFA
 #from   quex.engine.state_machine.state.core           import DFA_State
-from   quex.engine.state_machine.state.target_map_ops import get_elementary_trigger_sets
+from   quex.engine.state_machine.state.target_map_ops import NEW_get_elementary_trigger_sets
 from   quex.engine.state_machine.index                import map_state_combination_to_index
 
 def do(SM, Class_StateMachine=None, Class_State=None):
@@ -17,78 +17,71 @@ def do(SM, Class_StateMachine=None, Class_State=None):
     sets. A very good description of the subset construction algorithm can be
     found in 'Engineering a Compiler' by Keith Cooper.
     """
-    Class_StateMachine = SM.__class__
-    Class_State        = SM.get_init_state().__class__
+    result = SM.clone()
 
-    # (*) create the result state machine
-    initial_state_epsilon_closure = SM.get_epsilon_closure(SM.init_state_index) 
+    _combine_all_epsilon_closures(result)
 
-    # (*) initial state of resulting DFA = epsilon closure of initial state of NFA
-    #     -- add the command list of all states in the epsilon closure
-    InitState = Class_State.from_state_iterable(
-                           SM.states[i] for i in initial_state_epsilon_closure)
-
-    # NOTE: 
-    # DFAs with an initial acceptance state are conceivable!  In a
-    # 'define' section building bricks of patterns may be defined that 'accept
-    # nothing'. Those 'building bricks' may use nfa_to_dfa here, too.  
-    #
-    # (A pattern state machine for pattern matching, of course, has to disallow 
-    #  'accept nothing'.)
-    result = Class_StateMachine(InitState=InitState)
-                          
-    # (*) prepare the initial worklist
-    worklist = [ ( result.init_state_index, initial_state_epsilon_closure) ]
-
-    SM.replace_target_si(db)
-
-    epsilon_closure_db = SM.get_epsilon_closure_db()
+    worklist   = result.states.keys()
+    closure_db = {}
 
     while worklist:
         # 'start_state_index' is the index of an **existing** state in the state machine.
         # It was either created above, in DFA's constructor, or as a target
         # state index.
-        start_state_index, start_state_combination = worklist.pop()
- 
-        # (*) compute the elementary trigger sets together with the 
-        #     epsilon closure of target state combinations that they trigger to.
-        #     In other words: find the ranges of characters where the state triggers to
-        #     a unique state combination. E.g:
-        #                Range        Target DFA_State Combination 
-        #                [0:23]   --> [ State1, State2, State10 ]
-        #                [24:60]  --> [ State1 ]
-        #                [61:123] --> [ State2, State10 ]
+        si    = worklist.pop()
+        state = result.states[si]
+
+        # if not state.target_map.ambiguities_possible(): continue
+
+        # Compute the elementary trigger sets together with the epsilon closure 
+        # of target state combinations that they trigger to. In other words: 
+        # find the ranges of characters where the state triggers to a unique state 
+        # combination. E.g:
+        #            Range        Target DFA_State Combination 
+        #            [0:23]   --> [ State1, State2, State10 ]
+        #            [24:60]  --> [ State1 ]
+        #            [61:123] --> [ State2, State10 ]
         #
-        elementary_trigger_set_infos = get_elementary_trigger_sets(start_state_combination,
-                                                                   SM, epsilon_closure_db)
-        ## DEBUG_print(start_state_combination, elementary_trigger_set_infos)
+        elementary_trigger_set_infos = NEW_get_elementary_trigger_sets(state.target_map)
 
         # (*) loop over all elementary trigger sets
-        for epsilon_closure_of_target_state_combination, trigger_set in elementary_trigger_set_infos.iteritems():
-            #  -- if there is no trigger to the given target state combination, then drop it
-            if trigger_set.is_empty(): continue
+        for closure_of_target_state_indices, trigger_set in elementary_trigger_set_infos.iteritems():
+            assert type(closure_of_target_state_indices) == tuple
+            if   trigger_set.is_empty():                            continue
+            elif len(closure_of_target_state_indices) <= 1:         continue
 
-            # -- add a new target state representing the state combination
-            #    (if this did not happen yet)
-            target_state_index = \
-                 map_state_combination_to_index(epsilon_closure_of_target_state_combination)
+            target_state_index = closure_db.get(closure_of_target_state_indices)
+            if target_state_index is None:
+                target_state_index = result.create_new_state_from_closure(closure_of_target_state_indices)
+                closure_db[closure_of_target_state_indices] = target_state_index
+                worklist.append(target_state_index)
 
-            # -- if target state combination was not considered yet, then create 
-            #    a new state in the state machine
-            if not result.states.has_key(target_state_index):
-                # create the new target state in the state machine
-                result.states[target_state_index] = \
-                    Class_State.from_state_iterable(
-                        SM.states[i] 
-                        for i in epsilon_closure_of_target_state_combination)
+            for tsi in closure_of_target_state_indices:
+                state.target_map.delete_transitions_to_target(tsi)
+            state.target_map.add_transition(trigger_set, target_state_index)
+        # del result.states[si]
 
-                worklist.append((target_state_index, 
-                                 epsilon_closure_of_target_state_combination))  
-
-            # -- add the transition 'start state to target state'
-            result.add_transition(start_state_index, trigger_set, target_state_index)
-
+    result.delete_orphaned_states()
     return result 
+
+def _combine_all_epsilon_closures(sm):
+    """For any state that inhabits epsilon transitions, generate a new state
+    from the states of its epsilon closure. The original state is removed.
+    All target state indices are adapted.
+    """
+    epsilon_closure_db = sm.epsilon_closure_db()
+    replacement_db = {}
+    for si, etsi_set in epsilon_closure_db.iteritems():
+        replacement_db[si] = sm.create_new_state_from_closure(etsi_set, 
+                                                              UpdateEpsilonTransitionsF=False)
+
+    # Delete only after all replacement states have been created.
+    for si, etsi_set in epsilon_closure_db.iteritems():
+        del sm.states[si]
+
+    sm.replace_target_indices(replacement_db)
+    if sm.init_state_index in replacement_db:
+        sm.init_state_index = replacement_db[sm.init_state_index]
 
 
 if False:
