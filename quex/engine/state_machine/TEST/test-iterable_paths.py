@@ -8,7 +8,7 @@ from   quex.engine.misc.interval_handling             import NumberSet
 import quex.engine.state_machine.construction.sequentialize 
 import quex.engine.state_machine.algorithm.beautifier  as beautifier 
 from   quex.engine.state_machine.TEST_help.some_dfas   import *
-import quex.engine.state_machine.TEST.helper           as helper
+import quex.engine.state_machine.edit_distance.TEST.helper  as helper
 
 if "--hwut-info" in sys.argv:
     print "Find iterable of paths;"
