@@ -365,23 +365,9 @@ class DFA(object):
         return [ i for i in self.states.iterkeys() if i not in reaching_set ]
 
     def get_epsilon_closure_db(self):
-        db = {}
-        for index, state in self.states.items():
-            # Do the first 'level of recursion' without function call, to save time
-            index_list = state.target_map.get_epsilon_target_state_index_list()
+        return self.epsilon_closure_db(AddNoEpsilonStatesF=True)
 
-            # Epsilon closure for current state
-            ec = set([index]) 
-            if index_list: 
-                for target_index in ifilter(lambda x: x not in ec, index_list):
-                    ec.add(target_index)
-                    self.__dive_for_epsilon_closure(target_index, ec)
-
-            db[index] = ec
-
-        return db
-
-    def epsilon_closure_db(self):
+    def epsilon_closure_db(self, AddNoEpsilonStatesF=False):
         """RETURNS: 
                     state index --> set(epsilon target state indices)
         """
@@ -389,7 +375,9 @@ class DFA(object):
         occurrence_db = defaultdict(int)
         for si, state in self.states.iteritems():
             etsi_list = state.target_map.get_epsilon_target_state_index_list()
-            if not etsi_list: continue
+            if not etsi_list: 
+                if AddNoEpsilonStatesF: db[si] = set([si])
+                continue
             db[si] = set(etsi_list)
             db[si].add(si)
             for etsi in etsi_list: 
@@ -947,7 +935,7 @@ class DFA(object):
         self.states[new_si] = new_state
         return new_si
 
-    def create_new_state_from_closure(self, Closure, UpdateEpsilonTransitionsF=True):
+    def create_new_state_from_closure(self, Closure, RemoveEpsilonTansitionsF=False):
         """'Closure' = set of state indices to be combined. States remain in 
         place.
         """
@@ -957,7 +945,7 @@ class DFA(object):
         # Merge target maps.
         for state in state_list:
             new_state.target_map.update(state.target_map,
-                                        UpdateEpsilonTransitionsF=UpdateEpsilonTransitionsF)
+                                        UpdateEpsilonTransitionsF=not RemoveEpsilonTansitionsF)
 
         new_si = state_machine_index.get()
         self.states[new_si] = new_state

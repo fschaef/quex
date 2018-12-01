@@ -73,7 +73,7 @@ def _combine_all_epsilon_closures(sm):
     replacement_db = {}
     for si, etsi_set in epsilon_closure_db.iteritems():
         replacement_db[si] = sm.create_new_state_from_closure(etsi_set, 
-                                                              UpdateEpsilonTransitionsF=False)
+                                                              RemoveEpsilonTansitionsF=True)
 
     # Delete only after all replacement states have been created.
     for si, etsi_set in epsilon_closure_db.iteritems():
