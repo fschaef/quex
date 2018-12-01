@@ -28,7 +28,7 @@ def test(TestString, PatternDict):
     stream = StringIO(TestString)
     print "expression    = " + TestString 
     try:
-        print "character set = " + snap_set_expression(stream, PatternDict).get_string(Option="hex")
+        print "character set = " + snap_set_expression(stream, PatternDict).get_string(Option="hex", NormalizeF=True)
     except RegularExpressionException, x:
         print "Expression Expansion:\n" + repr(x)
 
