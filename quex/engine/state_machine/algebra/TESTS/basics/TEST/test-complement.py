@@ -84,5 +84,6 @@ elif "Special" in sys.argv:
     sm = beautifier.do(sm)
     test(sm)
 else:
-    test('a|ab')
+    ## test('a|ab')
+    test('(((((((((p+)r)+i)+)p)+r)+i)+n)+|(priprin|riprin|iprin|prin|rin|in|n)+)x?')
 

@@ -18,11 +18,11 @@ def do(SM, Class_StateMachine=None, Class_State=None):
     found in 'Engineering a Compiler' by Keith Cooper.
     """
     result = SM.clone()
-
     _combine_all_epsilon_closures(result)
 
     worklist   = result.states.keys()
     closure_db = {}
+    expand_db  = dict((si, set([si])) for si in result.states.iterkeys())
 
     while worklist:
         # 'start_state_index' is the index of an **existing** state in the state machine.
@@ -43,26 +43,36 @@ def do(SM, Class_StateMachine=None, Class_State=None):
         #            [61:123] --> [ State2, State10 ]
         #
         elementary_trigger_set_infos = NEW_get_elementary_trigger_sets(state.target_map)
+        state.target_map.clear()
 
         # (*) loop over all elementary trigger sets
         for closure_of_target_state_indices, trigger_set in elementary_trigger_set_infos.iteritems():
             assert type(closure_of_target_state_indices) == tuple
-            if   trigger_set.is_empty():                            continue
-            elif len(closure_of_target_state_indices) <= 1:         continue
+            if   trigger_set.is_empty():                    
+                continue
+            elif len(closure_of_target_state_indices) == 1: 
+                target_state_index = closure_of_target_state_indices[0]
+                state.target_map.add_transition(trigger_set, target_state_index)
+            else:
+                closure_of_target_state_indices = _origin(expand_db, closure_of_target_state_indices)
+                target_state_index = closure_db.get(closure_of_target_state_indices)
+                if target_state_index is None:
+                    target_state_index = result.create_new_state_from_closure(closure_of_target_state_indices)
+                    closure_db[closure_of_target_state_indices] = target_state_index
+                    expand_db[target_state_index] = closure_of_target_state_indices
+                    worklist.append(target_state_index)
 
-            target_state_index = closure_db.get(closure_of_target_state_indices)
-            if target_state_index is None:
-                target_state_index = result.create_new_state_from_closure(closure_of_target_state_indices)
-                closure_db[closure_of_target_state_indices] = target_state_index
-                worklist.append(target_state_index)
-
-            for tsi in closure_of_target_state_indices:
-                state.target_map.delete_transitions_to_target(tsi)
-            state.target_map.add_transition(trigger_set, target_state_index)
+                state.target_map.add_transition(trigger_set, target_state_index)
         # del result.states[si]
 
     result.delete_orphaned_states()
     return result 
+
+def _origin(expand_db, Closure):
+    new_closure = []
+    for si in Closure:
+        new_closure.extend(expand_db[si])
+    return tuple(sorted(set(new_closure)))
 
 def _combine_all_epsilon_closures(sm):
     """For any state that inhabits epsilon transitions, generate a new state
@@ -83,44 +93,6 @@ def _combine_all_epsilon_closures(sm):
     if sm.init_state_index in replacement_db:
         sm.init_state_index = replacement_db[sm.init_state_index]
 
+    sm.delete_orphaned_states()
 
-if False:
-    # TODO: NFA-To-DFA: Use DFA +  Epsilon Transition Database.
-    # 
-    #       => Results are ONLY DFAs.
-    #       => No epsilon transition in states and/or state machines.
-    #
-    def new_do(StateDb, EpsilonTranstionDb):
-        """StateDb:             state index --> DFA_State
-        
-               Describes DFA states and their indices.
-
-           EpsilonTranstionDb:  source state index --> target state index
-
-               Describes added epsilon transitions between the states give by source
-               and target.
-        """
-
-    def new_get_epsilon_closure_db(StateDb, EpsilonTranstionDb):
-        db = {}
-        for si, state in StateDb.items():
-            # Do the first 'level of recursion' without function call, to save time
-            index_list = EpsilonTranstionDb[si] 
-
-            # Epsilon closure for current state
-            ec = set([si]) 
-            if len(index_list) != 0: 
-                for target_index in filter(lambda x: x not in ec, index_list):
-                    ec.add(target_index)
-                    state.__dive_for_epsilon_closure(EpsilonTranstionDb, target_index, ec)
-
-            db[si] = ec
-
-        return db
-
-    def new_dive_for_epsilon_closure(EpsilonTranstionDb, StateIndex, result):
-        index_list = EpsilonTranstionDb[StateIndex]
-        for target_index in filter(lambda x: x not in result, index_list):
-            result.add(target_index)
-            result.new_dive_for_epsilon_closure(target_index, result)
 

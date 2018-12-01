@@ -2,37 +2,25 @@ import os
 import sys
 sys.path.insert(0, os.environ["QUEX_PATH"])
 from quex.engine.state_machine.core                 import DFA
-from quex.engine.state_machine.algebra.TESTS.helper import test3, union, \
-                                                           intersection, \
-                                                           identity, dfa, \
-                                                           __dfa_list
+from quex.engine.state_machine.algebra.union        import do as union 
+from quex.engine.misc.interval_handling             import NumberSet, NumberSet_All
+from quex.engine.state_machine.algorithm.nfa_to_dfa import do as nfa_to_dfa
+from quex.engine.state_machine.algorithm.hopcroft_minimization import do as hopcroft_minimization
 
-if "--hwut-info" in sys.argv:
-    print "Associativity;"
-    print "HAPPY: [0-9]+;"
-    sys.exit()
+nfa = DFA()
+si_3 = 10000L
+si_2 = 10001L
+si_1 = 10003L
+nfa.states[nfa.init_state_index].target_map.add_epsilon_target_state(si_3)
+nfa.states[nfa.init_state_index].target_map.add_epsilon_target_state(si_1)
+nfa.add_transition(si_1, NumberSet.from_integer(ord('a')), si_2)
+nfa.add_transition(si_3, NumberSet_All(), si_3)
+nfa.states[si_2].set_acceptance(True)
+nfa.states[si_3].set_acceptance(True)
 
-count = 0
+print "#NFA:"
+print nfa
+print "#DFA:"
+dfa = hopcroft_minimization(nfa_to_dfa(nfa))
+print dfa
 
-
-def test(A, B, C):
-    print "#A:"
-    print A
-    print "#B:"
-    print B
-    print "#C:"
-    print C
-    print "#union A, B:", union([A, B])
-    global count
-    first  = union([union([A.clone(), B.clone()]), C.clone()])
-    second = union([A.clone(), union([B.clone(), C.clone()])])
-    if identity(first, second): print "#OK"; return
-
-    print "#first:"
-    print first
-    print "#second:"
-    print second
-
-test(__dfa_list[0], __dfa_list[2], __dfa_list[6])
-
-print "<terminated: %i>" % count
