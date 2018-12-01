@@ -5,9 +5,9 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 
 
 from   quex.engine.state_machine.core import *
-import quex.engine.state_machine.construction.repeat     as repeat 
+import quex.engine.state_machine.construction.repeat  as repeat 
 import quex.engine.state_machine.algorithm.nfa_to_dfa as nfa_to_dfa 
-import quex.input.regular_expression.engine  as core
+import quex.input.regular_expression.engine           as core
 
 if "--hwut-info" in sys.argv:
     print "NFA: Conversion to DFA - Special Case"
@@ -16,12 +16,19 @@ if "--hwut-info" in sys.argv:
 def test(RE):
     print "-------------------------------------------------------------------------------"
     print "## RE:", RE
-    result = core.do(RE, {}).extract_sm()
+    result      = core.do(RE, {}).extract_sm()
+    path_list_0 = [ 
+        ".".join(repr(x[1]) for x in path) for path in result.iterable_paths(5)
+    ]
     ## print "## DFA:", result
     ## result = repeat.do(result, 1)
     print "## RE+ (repetition):", result.get_string(NormalizeF=True)
     ## print result.get_graphviz_string(NormalizeF=False) 
-    result = nfa_to_dfa.do(result)
+    result      = nfa_to_dfa.do(result)
+    path_list_1 = [ 
+        ".".join(repr(x[1]) for x in path) for path in result.iterable_paths(5)
+    ]
+    assert set(path_list_1) == set(path_list_0)
     print "## NFA-to-DFA:"
     print result.get_string(NormalizeF=True)
     ## print result.get_graphviz_string() 

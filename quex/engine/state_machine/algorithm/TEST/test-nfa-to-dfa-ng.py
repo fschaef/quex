@@ -39,14 +39,14 @@ line(sm, 1, (None, 5))
 line(sm, 3, (None, 5))
 
 dfa = nfa_to_dfa.do(sm)
-print plot_txt
-print dfa.get_string(NormalizeF=False, Option="hex")
 assert dfa.apply_sequence([0x11, 0x22]) is not None
 assert dfa.apply_sequence([0x11, 0x66]) is not None
 assert dfa.apply_sequence([0x11, 0x44]) is None
 assert dfa.apply_sequence([0x33, 0x44]) is not None
 assert dfa.apply_sequence([0x33, 0x66]) is not None
 assert dfa.apply_sequence([0x33, 0x22]) is None
+print plot_txt
+print dfa.get_string(NormalizeF=True, Option="hex")
 
 print "_______________________________________________________________________________"
 plot_txt = """
@@ -68,5 +68,40 @@ line(sm, 4, (0x66, 6))
 
 dfa = nfa_to_dfa.do(sm)
 print plot_txt
-print dfa.get_string(NormalizeF=False, Option="hex")
+print dfa.get_string(NormalizeF=True, Option="hex")
+
+print "_______________________________________________________________________________"
+plot_txt = """
+
+          .---- 11 ---->( 1 )-- 44 --->(( 2 ))
+          |               ^    
+          |               |       State '3' is combined with '4', because it is 
+          |               33      reached by the same trigger '22'. Then, '0' and 
+          |               |       '1' need to be combined. However, in that case,
+        ( 0 )---- 22 -->( 3 )     it must be sure, that they are combined into
+          ^  '.                   as 'cloned' states. No re-transtion to '0' can be
+          |    '- 22 -->( 4 )     may be done.
+          |               |
+          '---- 33 -------'
+"""
+sm = DFA()
+line(sm, sm.init_state_index, (0x11, 1), (0x44, 2))
+line(sm, sm.init_state_index, (0x22, 3), (0x33, 1))
+line(sm, sm.init_state_index, (0x22, 4), (0x33, sm.init_state_index))
+sm.states[2].set_acceptance(True)
+
+path_list = [
+    [0x11, 0x44],
+    [0x22, 0x33, 0x44],
+    [0x22, 0x33, 0x11, 0x44],
+    [0x22, 0x33, 0x22, 0x33, 0x44],
+    [0x22, 0x33, 0x22, 0x33, 0x11, 0x44],
+]
+
+dfa = nfa_to_dfa.do(sm)
+print plot_txt
+print dfa.get_string(NormalizeF=True, Option="hex")
+
+for path in path_list:
+   print "[%i] %s" % (dfa.apply_sequence(path) is not None, ".".join("0x%X" % p for p in path))
 
