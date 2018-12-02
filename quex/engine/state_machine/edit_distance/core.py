@@ -20,7 +20,6 @@ from   quex.engine.misc.tools                              import iterator_N_on_
 from   quex.engine.state_machine.core                      import DFA
 import quex.engine.state_machine.index                     as     index
 import quex.engine.state_machine.algorithm.beautifier      as     beautifier
-import quex.engine.state_machine.algebra.union             as     union
 import quex.engine.state_machine.edit_distance.levenshtein as     levenshtein
 
 from   copy import copy

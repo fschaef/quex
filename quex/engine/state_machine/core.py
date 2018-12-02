@@ -158,7 +158,6 @@ class DFA(object):
         result = DFA()
         if not PathList or not PathList[0]: return result
 
-        prototype_init_state_index = PathList[0][0][0]
         real_transition_f = False
         for path in PathList:
             # The state entered by 'None', can only be one!
@@ -935,17 +934,17 @@ class DFA(object):
         self.states[new_si] = new_state
         return new_si
 
-    def create_new_state_from_closure(self, Closure, RemoveEpsilonTansitionsF=False):
-        """'Closure' = set of state indices to be combined. States remain in 
+    def create_new_state_from_closure(self, SiClosure, RemoveEpsilonTansitionsF=False):
+        """'SiClosure' = set of state indices to be combined. States remain in 
         place.
         """
-        state_list = [self.states[i] for i in Closure]
+        state_list = [self.states[si] for si in SiClosure]
+
         # Merge 'single_entry'
         new_state = DFA_State.from_state_iterable(state_list)
         # Merge target maps.
         for state in state_list:
-            new_state.target_map.update(state.target_map,
-                                        UpdateEpsilonTransitionsF=not RemoveEpsilonTansitionsF)
+            new_state.target_map.absorb_target_map(state.target_map.get_map())
 
         new_si = state_machine_index.get()
         self.states[new_si] = new_state
@@ -1064,12 +1063,9 @@ class DFA(object):
                     harvest.append(copy(self.path))
 
                 sub_node_list = []
-                target_map    = self.dfa.states[from_si].target_map
                 for target_si, character_set in self.dfa.states[from_si].target_map:
                     if self.done_on_path_db[target_si] <= self.max_loop_n:
                         sub_node_list.append((target_si, character_set))
-                    else:
-                        new_path = self.path + [(target_si, character_set)]
 
                 return sub_node_list, harvest
 
@@ -1150,7 +1146,6 @@ class DFA(object):
                 self.path.append(FromSi)
 
                 sub_node_list = []
-                target_map    = self.dfa.states[FromSi].target_map
                 for target_si in self.dfa.states[FromSi].target_map.iterable_target_state_indices():
                     if target_si in self.path: 
                         self.abort_f       = True

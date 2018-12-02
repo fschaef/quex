@@ -1,7 +1,4 @@
-from   quex.engine.misc.tools                          import r_enumerate, \
-                                                              iterator_N_on_M_slots, \
-                                                              iterator_N_on_M_slots_multiple_occupancy, \
-                                                              flatten_list_of_lists
+from   quex.engine.misc.tools                          import flatten_list_of_lists
 from   quex.engine.state_machine.core                  import DFA
 import quex.engine.state_machine.algorithm.beautifier  as     beautifier
 

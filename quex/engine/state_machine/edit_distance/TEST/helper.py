@@ -1,6 +1,13 @@
 from   quex.engine.state_machine.core import *
 import quex.engine.state_machine.algorithm.beautifier  as beautifier 
 
+def DFA_compare_path_iterables(Pi0, Pi1):
+    """RETURNS: True, if both path iterables are the same; False, else.
+    """
+    path_list_0 = [ ":".join(repr(x[1]) for x in path) for path in Pi0 ]
+    path_list_1 = [ ":".join(repr(x[1]) for x in path) for path in Pi1 ]
+    return set(path_list_0) == set(path_list_1)
+    
 def DFA_from_SequenceList(SequenceList):
     dfa = DFA()
     for sequence in SequenceList:

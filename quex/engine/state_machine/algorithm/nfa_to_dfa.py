@@ -4,8 +4,8 @@
 # (C) Frank-Rene Schaefer
 #from   quex.engine.state_machine.core                 import DFA
 #from   quex.engine.state_machine.state.core           import DFA_State
+from   quex.engine.state_machine.state.target_map     import TargetMap
 from   quex.engine.state_machine.state.target_map_ops import NEW_get_elementary_trigger_sets
-from   quex.engine.state_machine.index                import map_state_combination_to_index
 
 def do(SM, Class_StateMachine=None, Class_State=None):
     """Creates a deterministic finite automaton (DFA) from a state machine 
@@ -21,8 +21,9 @@ def do(SM, Class_StateMachine=None, Class_State=None):
     _combine_all_epsilon_closures(result)
 
     worklist   = result.states.keys()
-    closure_db = {}
-    expand_db  = dict((si, set([si])) for si in result.states.iterkeys())
+
+    closure_db = ClosureDb()
+    ### print "#IN:", result.get_string(NormalizeF=False)
 
     while worklist:
         # 'start_state_index' is the index of an **existing** state in the state machine.
@@ -42,37 +43,63 @@ def do(SM, Class_StateMachine=None, Class_State=None):
         #            [24:60]  --> [ State1 ]
         #            [61:123] --> [ State2, State10 ]
         #
+        new_target_map = TargetMap()
         elementary_trigger_set_infos = NEW_get_elementary_trigger_sets(state.target_map)
-        state.target_map.clear()
+        for target_si_closure, trigger_set in elementary_trigger_set_infos.iteritems():
+            assert type(target_si_closure) == tuple
+            if trigger_set.is_empty(): continue
 
-        # (*) loop over all elementary trigger sets
-        for closure_of_target_state_indices, trigger_set in elementary_trigger_set_infos.iteritems():
-            assert type(closure_of_target_state_indices) == tuple
-            if   trigger_set.is_empty():                    
-                continue
-            elif len(closure_of_target_state_indices) == 1: 
-                target_state_index = closure_of_target_state_indices[0]
-                state.target_map.add_transition(trigger_set, target_state_index)
-            else:
-                closure_of_target_state_indices = _origin(expand_db, closure_of_target_state_indices)
-                target_state_index = closure_db.get(closure_of_target_state_indices)
-                if target_state_index is None:
-                    target_state_index = result.create_new_state_from_closure(closure_of_target_state_indices)
-                    closure_db[closure_of_target_state_indices] = target_state_index
-                    expand_db[target_state_index] = closure_of_target_state_indices
-                    worklist.append(target_state_index)
+            target_state_index, \
+            original_target_si_closure = closure_db.get_target_state_index(target_si_closure)
 
-                state.target_map.add_transition(trigger_set, target_state_index)
-        # del result.states[si]
+            if target_state_index is None:
+                target_state_index = result.create_new_state_from_closure(original_target_si_closure)
+                closure_db.enter(target_state_index, original_target_si_closure)
+                worklist.append(target_state_index)
+
+            new_target_map.add_transition(trigger_set, target_state_index)
+
+            ## orphan_candidates.extend(original_target_si_closure)
+
+        state.set_target_map(new_target_map)
 
     result.delete_orphaned_states()
+    ### print "#OUT:", result.get_string(NormalizeF=False)
     return result 
 
-def _origin(expand_db, Closure):
-    new_closure = []
-    for si in Closure:
-        new_closure.extend(expand_db[si])
-    return tuple(sorted(set(new_closure)))
+class ClosureDb:
+    def __init__(self):
+        self.__closure_db = {}
+        self.__expand_db  = {}
+
+    def enter(self, TargetSi, OrigTargetSiClosure):
+        self.__closure_db[OrigTargetSiClosure] = TargetSi
+        self.__expand_db[TargetSi]             = OrigTargetSiClosure
+
+    def get_target_state_index(self, RawSiClosure):
+        assert RawSiClosure
+        original_si_closure = self.__originate(RawSiClosure)
+        if len(original_si_closure) == 1: si = RawSiClosure[0]
+        else:                             si = self.__closure_db.get(original_si_closure)
+        return si, original_si_closure
+
+    def __originate(self, SiClosure):
+        """RETURNS: Tuple that only contains state indices which belong to the
+                    original state machine.
+
+        RECURSON IS NOT NECESSARY, since only those closures are entered which are
+        original.
+        """
+        new_closure = []
+        for si in SiClosure:
+            expansion = self.__expand_db.get(si)
+            if not expansion: 
+                new_closure.append(si)
+            else:
+                # No recursion required
+                assert set(expansion).isdisjoint(self.__expand_db.keys())
+                new_closure.extend(expansion)
+        return tuple(sorted(set(new_closure)))
 
 def _combine_all_epsilon_closures(sm):
     """For any state that inhabits epsilon transitions, generate a new state

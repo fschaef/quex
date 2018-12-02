@@ -196,12 +196,15 @@ class TargetMap:
     def get_map(self):
         return self.__db
 
-    def update(self, Other, UpdateEpsilonTransitionsF=True):
-        for tsi, trigger_set in Other.__db.iteritems():
-            if tsi not in self.__db: self.__db[tsi] = trigger_set
-            else:                    self.__db[tsi].unite_with(trigger_set)
-        if UpdateEpsilonTransitionsF:
-            self.__epsilon_target_index_list.extend(Other.__epsilon_target_index_list)
+    def update(self, Other):
+        self.__db.update(Other.__db)
+        self.__epsilon_target_index_list.extend(Other.__epsilon_target_index_list)
+
+    def absorb_target_map(self, Db):
+        for ti, trigger_set in Db.iteritems():
+            reference = self.__db.get(ti)
+            if reference is not None: reference.unite_with(trigger_set)
+            else:                     self.__db[ti] = trigger_set.clone()
 
     def get_trigger_set_line_up(self, Key=None):
         ## WATCH AND SEE THAT WE COULD CACHE HERE AND GAIN A LOT OF SPEED during construction
