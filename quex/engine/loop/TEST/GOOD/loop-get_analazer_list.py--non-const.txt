@@ -7,21 +7,21 @@ State 12:
     .from 11: 
     .from 13: 
     .from 14: 
+
  -- .transition_map:
     [0, 255]: DoorID(s=DROP_OUT, d=1)
-
 State 15:
   .entry:
     .from 14: 
+
  -- .transition_map:
     [0, 255]: DoorID(s=DROP_OUT, d=2)
-
 State 16:
   .entry:
     .from 13: 
+
  -- .transition_map:
     [0, 255]: DoorID(s=DROP_OUT, d=3)
-
 State 17:
   .entry:
     .from 13: 
@@ -68,10 +68,10 @@ State 11:
 
 
 DoorID(s=DROP_OUT, d=0) => case Failure: pos = lexeme_start_p + 1;  goto Failure;
-DoorID(s=DROP_OUT, d=1) => case Bad Lexatom: goto Bad Lexatom;
 DoorID(s=DROP_OUT, d=2) => case 2: goto Pattern2;
 DoorID(s=DROP_OUT, d=3) => case 1: goto Pattern1;
 DoorID(s=DROP_OUT, d=4) => case 0: goto Pattern0;
+DoorID(s=DROP_OUT, d=1) => case Bad Lexatom: goto Bad Lexatom;
 --( 1: init si = 0 )-------------------------
 
 State 1:
