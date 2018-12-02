@@ -381,7 +381,7 @@ def _enter(result, begin, end, target_state_setup):
 
 # NO USES YET: 'MultiOccurrenceNumberList'
 # Candidate to support list based-indexing for caches.
-# in "DFA.get_elementary_trigger_sets(self, StateIdxList, ...)"
+# in "DFA.NEW_get_elementary_trigger_sets(self, StateIdxList, ...)"
 class MultiOccurrenceNumberList(object):
     __slots__ = ("db", "hash_value")
 

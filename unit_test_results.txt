@@ -897,7 +897,7 @@ quex/input/TEST                                                      <no date>
     Character Sets for Property Settings
         test-query-character-set.py ..................................[OK]
     Character Sets for Property Settings II
-        test-query-character-set-by-expression.py ....................[OK]
+        test-query-character-set-by-expression.py ..................[FAIL]
     Information about Properties
         test-query.py CodecInfo ......................................[OK]
                       CodecList ......................................[OK]
@@ -948,10 +948,12 @@ quex/input/TEST                                                      <no date>
                         Some-2 .......................................[OK]
                         Twice ........................................[OK]
                         Twice-2 ......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-query-character-set-by-expression.py
 ===============================================================================
                                                                                
                   Acceptance Conditions: Begin/End of Stream                   
@@ -2047,7 +2049,7 @@ quex/input/regular_expression/TEST                                   <no date>
                            3 .........................................[OK]
                            special ...................................[OK]
  * Transformations
-        test-transformation.py .......................................[OK]
+        test-transformation.py .....................................[FAIL]
 
  * Backslashed Characters:
 
@@ -2111,10 +2113,12 @@ quex/input/regular_expression/TEST                                   <no date>
         test-properties-2.py .........................................[OK]
     Simple
         test-properties.py ...........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-transformation.py
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -2762,7 +2766,7 @@ quex/engine/state_machine/transformation/TEST                        <no date>
  * State Split:
 
     Plug Interval Sequence
-        test-plug-interval-sequence.py 1.1 ...........................[OK]
+        test-plug-interval-sequence.py 1.1 .........................[FAIL]
                                        1.2 ...........................[OK]
                                        2.1 ...........................[OK]
                                        2.2 ...........................[OK]
@@ -2838,7 +2842,8 @@ quex/engine/state_machine/transformation/TEST                        <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] test-plug-interval-sequence.py _ 4.3
+    [FAIL] test-plug-interval-sequence.py _ 1.1
+                                        \__ 4.3
                                         \__ 4.4
     [FAIL] test-plug-interval-sequence-with-bad-lexatom-detection.py _ 3.3
                                                                    \__ 4.1
@@ -3559,21 +3564,21 @@ SUMMARY:
            8       [OK] ........................./construction/TEST                   
            33      [OK] ........................./cut/TEST                            
            24      [OK] ........................./edit_distance/TEST                  
-        6  62    [FAIL] ........................./transformation/TEST                 
-           58      [OK] ..../input/TEST                                               
+        7  62    [FAIL] ........................./transformation/TEST                 
+        1  58    [FAIL] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-           33      [OK] ........../regular_expression/TEST                            
+        1  33    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  ____            
-    |  ___|_ _(_) |___     / ||___ \     __  __
-    | |_ / _` | | / __|    | |  __) |    \ \/ /
-    |  _| (_| | | \__ \    | | / __/      >  < 
-    |_|  \__,_|_|_|___/    |_||_____|    /_/\_\
+     _____     _ _          _  ____             
+    |  ___|_ _(_) |___     / || ___|      __  __
+    | |_ / _` | | / __|    | ||___ \      \ \/ /
+    |  _| (_| | | \__ \    | | ___) |      >  < 
+    |_|  \__,_|_|_|___/    |_||____/      /_/\_\
                                                                    (1780 tests)
 
 ===============================================================================

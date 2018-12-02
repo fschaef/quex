@@ -32,7 +32,7 @@ def do(SM, Class_StateMachine=None, Class_State=None):
         si    = worklist.pop()
         state = result.states[si]
 
-        # if not state.target_map.ambiguities_possible(): continue
+        if not state.target_map.ambiguities_possible(): continue
 
         # Compute the elementary trigger sets together with the epsilon closure 
         # of target state combinations that they trigger to. In other words: 
@@ -120,6 +120,6 @@ def _combine_all_epsilon_closures(sm):
     if sm.init_state_index in replacement_db:
         sm.init_state_index = replacement_db[sm.init_state_index]
 
-    sm.delete_orphaned_states()
+    # sm.delete_orphaned_states()
 
 
