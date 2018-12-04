@@ -985,7 +985,7 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ..............................................[FAIL]
+        git-status.sh ................................................[OK]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .....................................[FAIL]
@@ -1007,7 +1007,6 @@ quex/TESTS/code/TEST                                                 <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] git-status.sh
     [FAIL] function-check.sh _ real
     [FAIL] pyflakes-check.sh
 ===============================================================================
@@ -1643,7 +1642,7 @@ quex/engine/analyzer/TEST                                            <no date>
  * Track Analyzis:
 
     Backward Input Position Detection
-        paths_analysis-backward-input-position-detection.py ........[FAIL]
+        paths_analysis-backward-input-position-detection.py ..........[OK]
     Backwards - For Pre-Context
         paths_analysis-backwards.py 0 ................................[OK]
                                     1 ................................[OK]
@@ -1730,12 +1729,10 @@ quex/engine/analyzer/TEST                                            <no date>
                                 AbsorbC ..............................[OK]
                                 Apart ................................[OK]
                                 Normal ...............................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] paths_analysis-backward-input-position-detection.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                        Loop Generation and Applications                        
@@ -2567,17 +2564,17 @@ quex/engine/state_machine/algorithm/TEST                             <no date>
  * NFA:
 
     Conversion to DFA (subset construction)
-        test-nfa-to-dfa-ng.py ........................................[OK]
+        test-nfa-to-dfa-ng.py ......................................[FAIL]
     Conversion to DFA (subset construction)
         test-nfa-to-dfa.py ...........................................[OK]
     Conversion to DFA - Special Case
-        test-nfa-to-dfa-special.py .................................[FAIL]
+        test-nfa-to-dfa-special.py ...................................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] test-nfa-to-dfa-special.py
+    [FAIL] test-nfa-to-dfa-ng.py
 ===============================================================================
                                                                                
                                   DFA Checks                                   
@@ -2766,7 +2763,7 @@ quex/engine/state_machine/transformation/TEST                        <no date>
  * State Split:
 
     Plug Interval Sequence
-        test-plug-interval-sequence.py 1.1 .........................[FAIL]
+        test-plug-interval-sequence.py 1.1 ...........................[OK]
                                        1.2 ...........................[OK]
                                        2.1 ...........................[OK]
                                        2.2 ...........................[OK]
@@ -2776,8 +2773,8 @@ quex/engine/state_machine/transformation/TEST                        <no date>
                                        3.3 ...........................[OK]
                                        4.1 ...........................[OK]
                                        4.2 ...........................[OK]
-                                       4.3 .........................[FAIL]
-                                       4.4 .........................[FAIL]
+                                       4.3 ...........................[OK]
+                                       4.4 ...........................[OK]
     Plug Interval Sequence - With BL Detection
         test-plug-interval-sequence-with-bad-lexatom-detection.py 1.1 [OK]
                                                                   1.2 [OK]
@@ -2786,10 +2783,10 @@ quex/engine/state_machine/transformation/TEST                        <no date>
                                                                   2.3 [OK]
                                                                   3.1 [OK]
                                                                   3.2 [OK]
-                                                                  3.3 [FAIL]
-                                                                  4.1 [FAIL]
-                                                                  4.2 [FAIL]
-                                                                  4.3 [FAIL]
+                                                                  3.3 [OK]
+                                                                  4.1 [OK]
+                                                                  4.2 [OK]
+                                                                  4.3 [OK]
                                                                   4.4 [OK]
 
  * Table-Based Transformations (fixed size):
@@ -2837,18 +2834,10 @@ quex/engine/state_machine/transformation/TEST                        <no date>
                               plain ..................................[OK]
     Unicode Language-Scripts as Examplary Ranges
         test-utf8-on-unicode-script-ranges.py ........................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-plug-interval-sequence.py _ 1.1
-                                        \__ 4.3
-                                        \__ 4.4
-    [FAIL] test-plug-interval-sequence-with-bad-lexatom-detection.py _ 3.3
-                                                                   \__ 4.1
-                                                                   \__ 4.2
-                                                                   \__ 4.3
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Output Cpp                                   
@@ -3516,7 +3505,7 @@ SUMMARY:
            56      [OK] ..../Cpp/TEST                                                 
            4       [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        3  10    [FAIL] ........../code/TEST                                          
+        2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../did-you-mean/TEST                                  
            2       [OK] ........../documentation/TEST                                 
@@ -3548,7 +3537,7 @@ SUMMARY:
            10      [OK] ............../lexeme_converter/TEST                          
            3       [OK] ............../token/TEST                                     
            42      [OK] ..../engine/TEST                                              
-        1  112   [FAIL] .........../analyzer/TEST                                     
+           112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
         1  40    [FAIL] .........../loop/TEST                                         
@@ -3564,7 +3553,7 @@ SUMMARY:
            8       [OK] ........................./construction/TEST                   
            33      [OK] ........................./cut/TEST                            
            24      [OK] ........................./edit_distance/TEST                  
-        7  62    [FAIL] ........................./transformation/TEST                 
+           62      [OK] ........................./transformation/TEST                 
         1  58    [FAIL] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
         1  33    [FAIL] ........../regular_expression/TEST                            
@@ -3574,11 +3563,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  ____             
-    |  ___|_ _(_) |___     / || ___|      __  __
-    | |_ / _` | | / __|    | ||___ \      \ \/ /
-    |  _| (_| | | \__ \    | | ___) |      >  < 
-    |_|  \__,_|_|_|___/    |_||____/      /_/\_\
+     _____     _ _           __             
+    |  ___|_ _(_) |___      / /_      __  __
+    | |_ / _` | | / __|    | '_ \     \ \/ /
+    |  _| (_| | | \__ \    | (_) |     >  < 
+    |_|  \__,_|_|_|___/     \___/     /_/\_\
                                                                    (1780 tests)
 
 ===============================================================================
