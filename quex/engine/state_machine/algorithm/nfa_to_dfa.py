@@ -3,11 +3,11 @@
 #
 # (C) Frank-Rene Schaefer
 #from   quex.engine.state_machine.core                 import DFA
-#from   quex.engine.state_machine.state.core           import DFA_State
+from   quex.engine.misc.tools                         import flatten_it_list_of_lists
 from   quex.engine.state_machine.state.target_map     import TargetMap
 from   quex.engine.state_machine.state.target_map_ops import NEW_get_elementary_trigger_sets
 
-def do(SM, Class_StateMachine=None, Class_State=None):
+def do(SM, CloneF=True):
     """Creates a deterministic finite automaton (DFA) from a state machine 
     - which may be a NFA (non-deterministic finite automaton). 
     
@@ -16,14 +16,15 @@ def do(SM, Class_StateMachine=None, Class_State=None):
     investigation of transitions, this algorithm focuses on elementary trigger
     sets. A very good description of the subset construction algorithm can be
     found in 'Engineering a Compiler' by Keith Cooper.
+
+    TODO: Identify places in the code, that can actually renounce on 'CloneF=True'.
     """
-    result = SM.clone()
+    if True or CloneF: result = SM.clone()
+    else:      result = SM
     _combine_all_epsilon_closures(result)
 
     worklist   = result.states.keys()
-
     closure_db = ClosureDb()
-    ### print "#IN:", result.get_string(NormalizeF=False)
 
     while worklist:
         # 'start_state_index' is the index of an **existing** state in the state machine.
@@ -59,13 +60,9 @@ def do(SM, Class_StateMachine=None, Class_State=None):
 
             new_target_map.add_transition(trigger_set, target_state_index)
 
-            ## orphan_candidates.extend(original_target_si_closure)
-
         state.set_target_map(new_target_map)
 
-    result.delete_orphaned_states()
-    ### print "#OUT:", result.get_string(NormalizeF=False)
-    return result 
+    return closure_db.remove_orphaned_states(result)
 
 class ClosureDb:
     def __init__(self):
@@ -82,6 +79,31 @@ class ClosureDb:
         if len(original_si_closure) == 1: si = RawSiClosure[0]
         else:                             si = self.__closure_db.get(original_si_closure)
         return si, original_si_closure
+
+    def remove_orphaned_states(self, result):
+        """TODO: Develop a 'delete_orphaned_states' version that only works on the
+                 superset of the state indices in union(self.__expand_db.values()).
+                 => Computational performance increase!
+
+        A state that is absorbed into a combined state may loose all its transitions
+        to it. If so, it is orphan and can be removed. 
+        The target states of an orphaned state still have their transitions from
+        the combined state, at least. Such a target state can only become orphan
+        if it is absorbed into a combined state.
+
+        => Only those states can possibly be orphans which are present in a closure.
+           That is, THERE ARE NO ORPHANS EXCEPT IN 'union(self.__expand_db.values())'.
+
+            (1) candidates = union(self.__expand_db.values())
+        .-->(2) remainder = copy(candidates)
+        |       for state in result.states:
+        |           remainder.difference_update(state.transition_map.get_map().keys())
+        |       => remainder are definitely 'real orphans'
+        |   (3) remove orphan states
+        '---(4) repeat until no new deletions
+        """
+        result.delete_orphaned_states()
+        return result
 
     def __originate(self, SiClosure):
         """RETURNS: Tuple that only contains state indices which belong to the

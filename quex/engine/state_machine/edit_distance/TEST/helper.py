@@ -4,9 +4,24 @@ import quex.engine.state_machine.algorithm.beautifier  as beautifier
 def DFA_compare_path_iterables(Pi0, Pi1):
     """RETURNS: True, if both path iterables are the same; False, else.
     """
-    path_list_0 = [ ":".join(repr(x[1]) for x in path) for path in Pi0 ]
-    path_list_1 = [ ":".join(repr(x[1]) for x in path) for path in Pi1 ]
-    return set(path_list_0) == set(path_list_1)
+    def _repr(Path):
+        return ":".join(repr(x[1]) for x in Path)
+
+    path_set_0 = set(_repr(path) for path in Pi0)
+    path_set_1 = set(_repr(path) for path in Pi1)
+
+    if path_set_0 == path_set_1: return True
+
+    print "#path_set_0:", path_set_0
+    print "#path_set_1:", path_set_1
+    print "#symdiff:", path_set_0.symmetric_difference(path_set_1)
+    
+    only_in_0 = [ path for path in Pi0 if _repr(path) not in path_set_1 ]
+    only_in_1 = [ path for path in Pi1 if _repr(path) not in path_set_0 ]
+
+    print "#only_in_1:", only_in_1
+    print "#only_in_0:", only_in_0
+    assert False
     
 def DFA_from_SequenceList(SequenceList):
     dfa = DFA()

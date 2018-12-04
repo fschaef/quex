@@ -1,6 +1,6 @@
 # Best To be Displayed by:
 #
-#  > ./test-plug-interval-sequence-with-bad-lexatom-detection.py 3.1 | dot -Tsvg -o tmp.svg
+#  > ./test-plug-interval-sequence-with-bad-lexatom-detection.py 3.1 | | sed -e 's/((//g' | sed -e 's/))//g' | dot -Tsvg -o tmp.svg
 #
 # -------------------------
 # Byte Sequences:     
@@ -16,6 +16,6 @@ node [shape = circle];
 ((0)) -> ((9)) [label ="[0080, 00BF] [00FE, 00FF] "];
 ((8)) -> ((9)) [label ="[0000, 007F] [00C0, 00FF] "];
 ((8)) -> ((10)) [label ="[0080, 00BF] "];
-((10)) -> ((9)) [label ="[0000, 007F] [00C0, 00FF] "];
+((10)) -> ((10)) [label ="[0000, 007F] [00C0, 00FF] "];
 ((10)) -> ((1)) [label ="[0080, 00BF] "];
 }

@@ -410,14 +410,18 @@ class NumberSet(object):
     def clone(self):
         return NumberSet([Interval(x.begin, x.end) for x in self.__intervals], ArgumentIsYoursF=True)
 
+    @typed(Other=Interval)
     def quick_append_interval(self, Other, SortF=True):
         """This function assumes that there are no intersections with other intervals.
            Use this function with caution. It is much faster than the 'union' function
            or the function 'add_interval'.
         """
         assert Other.__class__.__name__ == "Interval"
-
-        self.__intervals.append(Other)
+        assert not self.__intervals or self.__intervals[-1].end <= Other.begin
+        if not self.__intervals or self.__intervals[0].end != Other.begin:
+            self.__intervals.append(Other)
+        else:
+            self.__intervals[-1].end = Other.end
 
     def quick_append_value(self, Value):
         x = self.__intervals

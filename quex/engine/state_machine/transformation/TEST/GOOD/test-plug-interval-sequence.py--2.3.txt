@@ -1,6 +1,6 @@
 # Best To be Displayed by:
 #
-#  > ./test-plug-interval-sequence.py 2.3 | dot -Tsvg -o tmp.svg
+#  > ./test-plug-interval-sequence.py 2.3 | | sed -e 's/((//g' | sed -e 's/))//g' | dot -Tsvg -o tmp.svg
 #
 # -------------------------
 # Byte Sequences:     
