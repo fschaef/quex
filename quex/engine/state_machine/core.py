@@ -1100,7 +1100,7 @@ class DFA(object):
         if not Sequence:
             return True
 
-        worklist = [(self.get_init_state().target_map, Sequence)]
+        worklist = [(self.get_init_state().target_map, copy(Sequence))]
         while worklist:
             tm, tail      = worklist.pop()
             character_set = tail.pop(0)

@@ -2,6 +2,7 @@ __combine_transitionless_acceptance_states
 from_LinearState
 from_mouth
 from_MouthState
+get_integer
 get_outstanding_character
 get_predecessors
 get_pretty_string
@@ -12,9 +13,7 @@ __invert__
 MEMBER_VARIABLE_DECLARATION
 member_variables
 __missing__
-new_do
 NewFaster_Enum
-new_get_epsilon_closure_db
 __nonzero__
 pair_combinations
 partials

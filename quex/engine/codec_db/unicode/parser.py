@@ -99,7 +99,8 @@ def convert_table_to_associative_map(table, ValueColumnIdx, ValueType, KeyColumn
 
             if type(value) == int: value = Interval(value)
 
-            db.setdefault(key, NumberSet()).quick_append_interval(value, SortF=False)
+            # 'quick_append()' triggered assert!
+            db.setdefault(key, NumberSet()).add_interval(value)
 
     elif ValueType == "number" or ValueType == "string":
         for record in table:
@@ -507,7 +508,8 @@ class PropertyInfoDB:
         number_set = NumberSet()
         for row in table:
            begin = row[0]
-           number_set.quick_append_interval(Interval(begin, begin + 1))
+           # '.quick_append()' triggered assert!
+           number_set.add_interval(Interval(begin, begin + 1))
         number_set.clean()    
 
         self.db["CE"].code_point_db = number_set

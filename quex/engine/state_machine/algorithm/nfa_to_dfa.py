@@ -3,7 +3,6 @@
 #
 # (C) Frank-Rene Schaefer
 #from   quex.engine.state_machine.core                 import DFA
-from   quex.engine.misc.tools                         import flatten_it_list_of_lists
 from   quex.engine.state_machine.state.target_map     import TargetMap
 from   quex.engine.state_machine.state.target_map_ops import NEW_get_elementary_trigger_sets
 

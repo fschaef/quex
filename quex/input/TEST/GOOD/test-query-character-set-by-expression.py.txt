@@ -33,31 +33,44 @@ Characters:
 ----------------------------------------------------------------------
 ARGS:  ['intersection(\\G{Nd}, \\P{Script=Runic})']
 command line:1:warning: Regular Expression: Character set expression results in empty set.
-command line:1:error: Empty pattern.
+Characters:
+
+    <empty>
+
 
 command line:1:warning: Regular Expression: Character set expression results in empty set.
-command line:1:error: Empty pattern.
 
+
+Characters:
+
+    <empty>
 command line:1:warning: Regular Expression: Character set expression results in empty set.
-command line:1:error: Empty pattern.
+
+Characters:
+
+    <empty>
+
 
 ----------------------------------------------------------------------
 ARGS:  ['intersection(\\P{ID_Continue}, \\P{Script=Khmer})']
+
 Characters:
 
 
 ...
 01780: ក ខ គ ឃ ង ច ឆ ជ ឈ ញ ដ ឋ ឌ ឍ ណ ត ថ ទ ធ ន ប ផ ព ភ ម យ រ ល វ ឝ ឞ ស 
 017A0: ហ ឡ អ ឣ ឤ ឥ ឦ ឧ ឨ ឩ ឪ ឫ ឬ ឭ ឮ ឯ ឰ ឱ ឲ ឳ ឴ ឵ ា ិ ី ឹ ឺ ុ ូ ួ ើ ឿ 
+
+
 017C0: ៀ េ ែ ៃ ោ ៅ ំ ះ ៈ ៉ ៊ ់ ៌ ៍ ៎ ៏ ័ ៑ ្ ៓       ៗ         ៜ ៝ 
 017E0: ០ ១ ២ ៣ ៤ ៥ ៦ ៧ ៨ ៩ 
-
 Characters:
-
-
 ...
 01780: 01780 01781 01782 01783 01784 01785 01786 01787 
+
 01788: 01788 01789 0178A 0178B 0178C 0178D 0178E 0178F 
+
+
 01790: 01790 01791 01792 01793 01794 01795 01796 01797 
 01798: 01798 01799 0179A 0179B 0179C 0179D 0179E 0179F 
 017A0: 017A0 017A1 017A2 017A3 017A4 017A5 017A6 017A7 
@@ -70,9 +83,12 @@ Characters:
 017D8:                   017DC 017DD 
 017E0: 017E0 017E1 017E2 017E3 017E4 017E5 017E6 017E7 
 017E8: 017E8 017E9 
-
 Characters:
-
 [1780-17D3], [17D7], [17DC-17DD], [17E0-17E9], 
+
+
+
+
+
 
 

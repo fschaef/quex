@@ -2,11 +2,9 @@
 # special states:
 def clear():
     global __internal_state_index_counter
-    global __map_combination_to_index
     global __map_state_machine_id_to_state_machine
     global __internal_state_machine_id_counter
     __internal_state_index_counter = long(-1)
-    __map_combination_to_index = {}
     __map_state_machine_id_to_state_machine = {}    
     __internal_state_machine_id_counter = long(-1)
 
@@ -23,19 +21,6 @@ def get():
     global __internal_state_index_counter
     __internal_state_index_counter += long(1)
     return __internal_state_index_counter
-
-__map_combination_to_index = {}
-def map_state_combination_to_index(cc_combination):
-    """Returns index for the given combination. If the given combination
-    does **not** have an index, it gets a new one. Else the existing one is
-    returned."""
-    key = tuple(sorted(cc_combination))
-
-    if not __map_combination_to_index.has_key(key):
-        # use state_machine.index.get() to get a new unique index for the combination
-        __map_combination_to_index[key] = get()  
-    
-    return __map_combination_to_index[key]
 
 __internal_state_machine_id_counter = long(-1)
 def get_state_machine_id():
