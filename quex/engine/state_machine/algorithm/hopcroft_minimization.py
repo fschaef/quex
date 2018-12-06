@@ -152,7 +152,7 @@ class HopcroftMinization:
 
         def get_target_state_set_list(StateIndex):
             target_list = self.to_map[StateIndex].iterkeys()
-            return set([self.map[i] for i in target_list])
+            return set(self.map[i] for i in target_list)
 
         state_set = self.state_set_list[StateSetIndex]
         prototype = get_target_state_set_list(state_set[0])

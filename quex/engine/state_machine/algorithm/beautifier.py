@@ -8,7 +8,7 @@ def do(SM, NfaToDfaF=True, CloneF=True):
               transitions to the same target.
        -- Hopcroft-minimized.
     """
-    if NfaToDfaF: result = nfa_to_dfa.do(SM, CloneF=True)
+    if NfaToDfaF: result = nfa_to_dfa.do(SM, CloneF=CloneF)
     else:         result = SM
     hopcroft.do(result, CreateNewStateMachineF=False)
 

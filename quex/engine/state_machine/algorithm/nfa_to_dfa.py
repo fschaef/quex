@@ -18,7 +18,7 @@ def do(SM, CloneF=True):
 
     TODO: Identify places in the code, that can actually renounce on 'CloneF=True'.
     """
-    if True or CloneF: result = SM.clone()
+    if CloneF: result = SM.clone()
     else:      result = SM
     _combine_all_epsilon_closures(result)
 
@@ -118,7 +118,7 @@ class ClosureDb:
                 new_closure.append(si)
             else:
                 # No recursion required
-                assert set(expansion).isdisjoint(self.__expand_db.keys())
+                ## assert set(expansion).isdisjoint(self.__expand_db.keys())
                 new_closure.extend(expansion)
         return tuple(sorted(set(new_closure)))
 

@@ -157,15 +157,17 @@ class TargetMap:
         return None
 
     def get_resulting_target_state_index_list_if_complete(self, Trigger):
-        result = []
-        remainder = Trigger.clone()
-        for target_index, trigger_set in self.__db.items():
+        result       = []
+        subtractable = None
+        for target_index, trigger_set in self.__db.iteritems():
             if trigger_set.has_intersection(Trigger) and target_index not in result:
                 result.append(target_index) 
-                remainder.subtract(trigger_set.intersection(Trigger))
+                if not subtractable: subtractable = trigger_set.clone()
+                else:                subtractable.unite_with(trigger_set)
 
-        if remainder.is_empty(): return result
-        else:                    return None
+        if   subtractable is None and Trigger:  return None
+        elif subtractable.is_superset(Trigger): return result # All of 'Trigger' is covered
+        else:                                   return None
 
     def get_resulting_target_state_index_list(self, Trigger):
         result = []

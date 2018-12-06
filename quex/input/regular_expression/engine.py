@@ -738,7 +738,20 @@ def snap_ed_levenshtein(stream, PatternDict):
         ("set",     "substitutable_cs",     NumberSet.Any())
         ("set",     "substitute_cs",        NumberSet.Any())
     ]
-    return _snap_call_ed_function(stream, "EdDeleteN", levenshtein.do, 
+    return _snap_call_ed_function(stream, "EdLevenshtein", levenshtein.do, 
+                                  variable_list, PatternDict)
+
+def snap_ed_damerau(stream, PatternDict):
+    variable_list = [ 
+        ("dfa",     "dfa",                  None), 
+        ("integer", "levenshtein_distance", 0), 
+        ("set",     "insertable_cs",        NumberSet.Any())
+        ("set",     "deletable_cs",         NumberSet.Any())
+        ("set",     "substitutable_cs",     NumberSet.Any())
+        ("set",     "substitute_cs",        NumberSet.Any())
+        ("set",     "transposable_cs",      NumberSet.Any())
+    ]
+    return _snap_call_ed_function(stream, "EdDamerau", levenshtein.do, 
                                   variable_list, PatternDict)
 
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
@@ -778,15 +791,16 @@ CommandDB = sorted([
    ("LeaveEnd",     snap_leave_end),             # OK
    #
    # Edit Distance / Levenstein Distance
-   ("EDInsert",      snap_ed_insertion),          # Set of Patterns that can be build by N insertions
-   ("EDInsertN",     snap_ed_insertion_n),        # Set of Patterns that can be build by N insertions
-   ("EDDelete",      snap_ed_deletion),           # Set of Patterns that can be build by N deletions
-   ("EDDeleteN",     snap_ed_deletion_n),         # Set of Patterns that can be build by N deletions
-   ("EDSubstitute",  snap_ed_substitution),       # Set of Patterns that can be build by N replacements 
-   ("EDSubstituteN", snap_ed_substitution_n),     # Set of Patterns that can be build by N replacements 
-   ("EDTranspose",   snap_ed_transposition),      # Set of Patterns that can be build by N transpositions 
-   ("EDTransposeN",  snap_ed_transposition_n),    # Set of Patterns that can be build by N transpositions 
-   ("EDLevenshtein", snap_ed_levenshtein),        # Set of Patterns w/ Levenshtein distance <= N
+   ("EdInsert",      snap_ed_insertion),          # Set of Patterns that can be build by N insertions
+   ("EdInsertN",     snap_ed_insertion_n),        # Set of Patterns that can be build by N insertions
+   ("EdDelete",      snap_ed_deletion),           # Set of Patterns that can be build by N deletions
+   ("EdDeleteN",     snap_ed_deletion_n),         # Set of Patterns that can be build by N deletions
+   ("EdSubstitute",  snap_ed_substitution),       # Set of Patterns that can be build by N replacements 
+   ("EdSubstituteN", snap_ed_substitution_n),     # Set of Patterns that can be build by N replacements 
+   ("EdTranspose",   snap_ed_transposition),      # Set of Patterns that can be build by N transpositions 
+   ("EdTransposeN",  snap_ed_transposition_n),    # Set of Patterns that can be build by N transpositions 
+   ("EdLevenshtein", snap_ed_levenshtein),        # Set of Patterns w/ Levenshtein distance <= N
+   ("EdDamerau",     snap_ed_damerau),            # Set of Patterns w/ Damerau distance <= N
 
    # Sort by length (longest first), then sort by name
 ], key=lambda x: (-len(x[0]), x[0]))
