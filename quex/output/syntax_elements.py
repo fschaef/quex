@@ -13,6 +13,7 @@ class Symbol:
 
         RETURNS: (argument type, argument name, argument default value)
         """
+        assert SubString
         idx = SubString.find("=")
         if idx != -1:
             core_str    = SubString[:idx]
@@ -63,6 +64,7 @@ class Variable:
         """
         condition,     \
         remainder      = cls.condition_str(String)
+
         variable_type, \
         variable_name, \
         initial_value  = cls.type_and_name(remainder)

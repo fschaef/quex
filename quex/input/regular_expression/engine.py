@@ -59,9 +59,10 @@ import quex.engine.state_machine.construction.repeat           as repeat
 import quex.engine.state_machine.edit_distance.core            as edit_distance
 import quex.engine.state_machine.edit_distance.transposition   as transposition
 import quex.engine.state_machine.edit_distance.levenshtein     as levenshtein
+import quex.engine.state_machine.edit_distance.pseudo_damerau  as pseudo_damerau
 import quex.engine.codec_db.unicode.case_fold_parser           as ucs_case_fold
 
-from   quex.engine.misc.interval_handling  import Interval, NumberSet
+from   quex.engine.misc.interval_handling  import Interval, NumberSet, NumberSet_All
 import quex.engine.misc.error              as     error
 from   quex.engine.misc.file_in            import check, \
                                                   check_whitespace, \
@@ -71,6 +72,8 @@ from   quex.engine.misc.file_in            import check, \
                                                   read_identifier, \
                                                   optional_flags
 import quex.engine.misc.utf8               as utf8
+from   quex.output.syntax_elements         import Argument
+
 from   quex.blackboard import setup as Setup
 from   quex.constants  import INTEGER_MAX
 from   quex.input.regular_expression.exception import RegularExpressionException
@@ -118,6 +121,7 @@ def do(UTF8_String_or_Stream, PatternDict,
     if begin_of_line_f: begin_of_stream_f = True
     
     # -- MAIN: transform the pattern into a state machine
+    print "#core.stream:", stream
     pre, core, post = snap_conditional_expression(stream, PatternDict)
 
     if core is None: 
@@ -402,6 +406,7 @@ def snap_case_folded_pattern(sh, PatternDict, NumberSetF=False):
 def snap_command(stream, PatternDict):
     global CommandDB
 
+    print "#snap_command.stream:", stream
     for command_str, snap_function in CommandDB:
         if check(stream, command_str):
             return snap_function(stream, PatternDict)
@@ -678,7 +683,10 @@ def _edit_distance_check_cycles(Dfa, OpName, stream):
                   stream)
 
 def _snap_call_ed_function(stream, Name, func, VariableList, PatternDict):
-    VariableList.insert(0, ("dfa",     "dfa",              None)) 
+    if not check(stream, "{"):
+        error.log("Missing opening '{' after %s." % Name, stream)
+
+    VariableList.insert(0, Argument("dfa",     "dfa",              None)) 
     argument_db = _macro_parse_argument_setting(stream, VariableList, Name, PatternDict)
     dfa         = argument_db["dfa"]
     _edit_distance_check_cycles(dfa, Name, stream)
@@ -689,69 +697,70 @@ def _snap_call_ed_function(stream, Name, func, VariableList, PatternDict):
 
 def snap_ed_insertion(stream, PatternDict):
     return _snap_call_ed_function(stream, "EdInsert", edit_distance.insert_upto, 
-                                  [("integer", "insertion_number",    0), 
-                                   ("set",     "concerned_cs",     NumberSet.Any())], PatternDict)
+                                  [Argument("integer", "insertion_number",    0), 
+                                   Argument("set",     "concerned_cs",     NumberSet_All())], PatternDict)
 
 def snap_ed_insertion_n(stream, PatternDict):
     return _snap_call_ed_function(stream, "EdInsertN", edit_distance.insert, 
-                                  [("integer", "insertion_number",    0), 
-                                   ("set",     "concerned_cs",        NumberSet.Any())], PatternDict)
+                                  [Argument("integer", "insertion_number",    0), 
+                                   Argument("set",     "concerned_cs",        NumberSet_All())], PatternDict)
     
 def snap_ed_deletion(stream, PatternDict):
+    p=stream.tell(); print "#delete [%s]" % stream.read(32); stream.seek(p)
     return _snap_call_ed_function(stream, "EdDelete", edit_distance.delete_upto, 
-                                  [("integer", "deletion_number",     0), 
-                                   ("set",     "concerned_cs",        NumberSet.Any())], PatternDict)
+                                  [Argument("integer", "deletion_number",     0), 
+                                   Argument("set",     "concerned_cs",        NumberSet_All())], PatternDict)
 
 def snap_ed_deletion_n(stream, PatternDict):
     return _snap_call_ed_function(stream, "EdDeleteN", edit_distance.delete, 
-                                  [("integer", "deletion_number",     0), 
-                                   ("set",     "concerned_cs",        NumberSet.Any())], PatternDict)
+                                  [Argument("integer", "deletion_number",     0), 
+                                   Argument("set",     "concerned_cs",        NumberSet_All())], PatternDict)
 
 def snap_ed_substitution(stream, PatternDict):
     return _snap_call_ed_function(stream, "EdSubstitute", edit_distance.substitute_upto, 
-                                  [("integer", "substitution_number", 0), 
-                                   ("set",     "concerned_cs",        NumberSet.Any()),
-                                   ("set",     "substitute_set",      NumberSet.Any())], PatternDict)
+                                  [Argument("integer", "substitution_number", 0), 
+                                   Argument("set",     "concerned_cs",        NumberSet_All()),
+                                   Argument("set",     "substitute_set",      NumberSet_All())], PatternDict)
 
 def snap_ed_substitution_n(stream, PatternDict):
     return _snap_call_ed_function(stream, "EdSubstituteN", edit_distance.substitute_n, 
-                                  [("integer", "substitution_number", 0), 
-                                   ("set",     "concerned_cs",        NumberSet.Any()),
-                                   ("set",     "substitute_set",      NumberSet.Any())], PatternDict)
+                                  [Argument("integer", "substitution_number", 0), 
+                                   Argument("set",     "concerned_cs",        NumberSet_All()),
+                                   Argument("set",     "substitute_set",      NumberSet_All())], PatternDict)
 
 def snap_ed_transposition(stream, PatternDict):
     return _snap_call_ed_function(stream, "EdTransposition", transposition.do_upto, 
-                                  [("integer", "transposition_number", 0), 
-                                   ("set",     "concerned_cs",        NumberSet.Any())], PatternDict)
+                                  [Argument("integer", "transposition_number", 0), 
+                                   Argument("set",     "concerned_cs",        NumberSet_All())], PatternDict)
 
 def snap_ed_transposition_n(stream, PatternDict):
     return _snap_call_ed_function(stream, "EdTranspositionN", transposition.do, 
-                                  [("integer", "transposition_number", 0), 
-                                   ("set",     "concerned_cs",         NumberSet.Any())], PatternDict)
+                                  [Argument("integer", "transposition_number", 0), 
+                                   Argument("set",     "concerned_cs",         NumberSet_All())], PatternDict)
 
 def snap_ed_levenshtein(stream, PatternDict):
     variable_list = [ 
-        ("dfa",     "dfa",                  None), 
-        ("integer", "levenshtein_distance", 0), 
-        ("set",     "insertable_cs",        NumberSet.Any())
-        ("set",     "deletable_cs",         NumberSet.Any())
-        ("set",     "substitutable_cs",     NumberSet.Any())
-        ("set",     "substitute_cs",        NumberSet.Any())
+        Argument("dfa",     "dfa",                  None), 
+        Argument("integer", "levenshtein_distance", 0), 
+        Argument("set",     "insertable_cs",        NumberSet_All()),
+        Argument("set",     "deletable_cs",         NumberSet_All()),
+        Argument("set",     "substitutable_cs",     NumberSet_All()),
+        Argument("set",     "substitute_cs",        NumberSet_All())
     ]
     return _snap_call_ed_function(stream, "EdLevenshtein", levenshtein.do, 
                                   variable_list, PatternDict)
 
-def snap_ed_damerau(stream, PatternDict):
+def snap_ed_pseudo_damerau(stream, PatternDict):
     variable_list = [ 
-        ("dfa",     "dfa",                  None), 
-        ("integer", "levenshtein_distance", 0), 
-        ("set",     "insertable_cs",        NumberSet.Any())
-        ("set",     "deletable_cs",         NumberSet.Any())
-        ("set",     "substitutable_cs",     NumberSet.Any())
-        ("set",     "substitute_cs",        NumberSet.Any())
-        ("set",     "transposable_cs",      NumberSet.Any())
+        Argument("dfa",     "dfa",                  None), 
+        Argument("integer", "levenshtein_distance", 0), 
+        Argument("set",     "insertable_cs",        NumberSet_All()),
+        Argument("set",     "deletable_cs",         NumberSet_All()),
+        Argument("set",     "substitutable_cs",     NumberSet_All()),
+        Argument("set",     "substitute_cs",        NumberSet_All()),
+        Argument("set",     "transposable_cs",      NumberSet_All())
     ]
-    return _snap_call_ed_function(stream, "EdDamerau", levenshtein.do, 
+    return _snap_call_ed_function(stream, "EdPseudoDamerau", pseudo_damerau.do, 
                                   variable_list, PatternDict)
 
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
@@ -800,7 +809,7 @@ CommandDB = sorted([
    ("EdTranspose",   snap_ed_transposition),      # Set of Patterns that can be build by N transpositions 
    ("EdTransposeN",  snap_ed_transposition_n),    # Set of Patterns that can be build by N transpositions 
    ("EdLevenshtein", snap_ed_levenshtein),        # Set of Patterns w/ Levenshtein distance <= N
-   ("EdDamerau",     snap_ed_damerau),            # Set of Patterns w/ Damerau distance <= N
+   ("EdPseudoDamerau", snap_ed_pseudo_damerau),   # Set of Patterns w/ Damerau distance <= N
 
    # Sort by length (longest first), then sort by name
 ], key=lambda x: (-len(x[0]), x[0]))
@@ -1014,8 +1023,9 @@ def _snap_expansion(stream, PatternDict, StateMachineF=True):
        state machine.
     """ 
     skip_whitespace(stream)
+    p=stream.tell(); print "#in [%s]" % stream.read(32); stream.seek(p)
     pattern_name = read_identifier(stream)  
-    if pattern_name == "":
+    if not pattern_name:
         raise RegularExpressionException("Pattern replacement expression misses identifier after '{'.")
 
     error.verify_word_in_list(pattern_name, PatternDict.keys(),
@@ -1067,7 +1077,10 @@ def _macro_evaluate(macro, ArgumentSettingDb, PatternDict):
         for name, setting in ArgumentSettingDb.iteritems())
 
     # Parse the regular expression
-    result = __core(StringIO(macro.source_txt), PatternDict=PatternDict)
+    string_handle              = StringIO(macro.source_txt)
+    string_handle.reference_sr = macro.sr
+
+    result = __core(string_handle, PatternDict=PatternDict)
 
     # reset variables that have been temporarily overwritten
     for name in ArgumentSettingDb:
@@ -1088,7 +1101,9 @@ def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict)
 
     If argument has not been specified, then the default value is taken.
     """
+    print "#stream:", stream
     def _report_in_case_of_error(stream, result, ArgName, ArgType):
+        print "#stream:", stream
         if result is not None: return result
         error.log("Missing %s for parameter '%s'." % (ArgType, ArgName), stream)
 
@@ -1111,6 +1126,7 @@ def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict)
         skip_whitespace(stream)
         if check(stream, "}"): i -= 1; break
 
+        print "#stream:", stream
         arg_value = _parse(stream, arg.name, arg.type, PatternDict)
         result[arg.name] = arg_value
     else:

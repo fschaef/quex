@@ -41,9 +41,9 @@ argument_list2 = [
     Argument("set", "Y", NumberSet(Interval(11,23))) 
 ]
 pattern_dict = {}
-pattern_dict["OR"]   = PatternShorthand("OR",   MacroCall(argument_list2, "{X}|{Y}"))
-pattern_dict["ADDZ"] = PatternShorthand("ADDZ", MacroCall(argument_list1, "{X}z"))
-pattern_dict["NEST"] = PatternShorthand("NEST", MacroCall(argument_list2, "{ADDZ {OR {X} {Y}}}"))
+pattern_dict["OR"]   = PatternShorthand("OR",   MacroCall(argument_list2, "{X}|{Y}", None))
+pattern_dict["ADDZ"] = PatternShorthand("ADDZ", MacroCall(argument_list1, "{X}z", None))
+pattern_dict["NEST"] = PatternShorthand("NEST", MacroCall(argument_list2, "{ADDZ {OR {X} {Y}}}", None))
 
 if "direct" in sys.argv:
     test('{OR   a b}', pattern_dict)

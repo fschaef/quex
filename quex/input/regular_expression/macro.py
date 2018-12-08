@@ -5,10 +5,11 @@ from   quex.engine.misc.interval_handling  import NumberSet
 from   quex.output.syntax_elements    import Argument
 
 class MacroCall:
-    @typed(ArgumentList=[Argument], SourceTxt=(unicode, str))
-    def __init__(self, ArgumentList, SourceTxt, SourceReference=None):
+    @typed(ArgumentList=[Argument], SourceTxt=(unicode, str), ReferenceSr=(None, SourceRef))
+    def __init__(self, ArgumentList, SourceTxt, ReferenceSr):
         self.argument_list = ArgumentList
         self.source_txt    = SourceTxt
+        self.sr            = ReferenceSr
 
 class PatternShorthand:
     def __init__(self, Name="", Value=None, SourceReference=None, RE=""):

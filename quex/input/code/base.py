@@ -37,6 +37,15 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_name", "line_n", "mode_name
             line_n    = -1
         return SourceRef(file_name, line_n, ModeName)
 
+    @staticmethod
+    def from_FileHandle_and_Reference(FhWithReferenceSr):
+        result    = SourceRef.from_FileHandle(FhWithReferenceSr)
+        file_name = FhWithReferenceSr.reference_sr.file_name
+        line_n    = get_current_line_info_number(FhWithReferenceSr) \
+                    + FhWithReferenceSr.reference_sr.line_n
+        return SourceRef(file_name, line_n)
+
+
     def is_void(self):
         return     (self.file_name == "<default>") \
                and not self.line_n                 \

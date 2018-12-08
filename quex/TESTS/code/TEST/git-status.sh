@@ -22,7 +22,7 @@ bash make_clean.sh >& /dev/null
 
 cd $QUEX_PATH
 echo "Almost no output is good output:"
-git status --porcelain | awk '/^\?\?/ { print $2; }'
+git status --porcelain | awk '/^\?\?/ { print "$QUEX_PATH/" $2; }'
 
 cd $original_dir
 rm -f $example

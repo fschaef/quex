@@ -2,10 +2,11 @@ Next Release:
 
 (/) Complete CMakeLists.txt files for demos.
 (/) UTs on CMakeLists.txt in demo/
-(/) migrate repository to git
+(/) Migrate repository to git
 (/) pattern defition macros/functions
 (/) Edit Distance functions: insert, delete, and substitute, transpose
 (/) Levenstein Automaton.
+(/) Pseudo-Damerau Automaton.
 (/) Refactored NFA to NFA (powerset construction)
 (w)  Documentation, Documentation, Documentation 
      (/) Make It!
@@ -14,8 +15,9 @@ Next Release:
      (W) Regular Expressions
         (/) Context-Free REs
         ()  Pictures for Context-Free REs
+        (w) Edit-Distance (Fuzzy Matches)
 (w) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
-()  Demo on Fuzzy Match with Levenstein
+()  Demo on EditDistance Match with Levenstein and Damerau
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop

@@ -19,8 +19,9 @@ syntax.
 
 .. toctree::
    
-    01-re-context-free.rst
+    01-basic-re.rst
     re-character-sets.rst
+    edit-distance.rst
     ucs-properties.rst
     re-context-dependent.rst
     algebra/main.rst
