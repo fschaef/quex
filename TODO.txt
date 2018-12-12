@@ -17,7 +17,8 @@ Next Release:
         ()  Pictures for Context-Free REs
         (w) Edit-Distance (Fuzzy Matches)
 (w) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
-()  Demo on EditDistance Match with Levenstein and Damerau
+(w) Demo on EditDistance Match with Levenstein and Damerau
+()  Unit Tests for all in CommandDb in regular_expression/engine.py
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop

@@ -1,8 +1,12 @@
-all: tolerant
+all: tolerant dna_statistics
 
-tolerant: lexer.c diacritics.qx
-	quex -i diacritics.qx --encoding utf8 -o TolerantLex --language C
-	$(LD) $< diacritic/Tolerant.c -o $@
+tolerant: vowel-tolerance.c vowel-tolerance.qx
+	quex -i vowel-tolerance.qx --encoding utf8 -o TolerantLex --language C
+	gcc -I. $< TolerantLex/TolerantLex.c -o $@
+	
+dna_statistics: dna.c dna.qx
+	quex -i dna.qx -o DnaLex --language C
+	gcc -I. $< DnaLex/DnaLex.c -o $@ -ggdb
 	
 clean:
-	rm -rf diacritic 
+	rm -rf tolerant TolerantLex dna_statistics DnaLex 

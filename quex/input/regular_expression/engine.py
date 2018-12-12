@@ -51,7 +51,8 @@ import quex.input.regular_expression.snap_backslashed_character as snap_backslas
 import quex.input.regular_expression.snap_character_string      as snap_character_string
 from   quex.input.regular_expression.debug                      import __debug_entry, \
                                                                        __debug_exit, \
-                                                                       __debug_print
+                                                                       __debug_print, \
+                                                                       __debug_print_stream
 
 import quex.engine.state_machine.construction.sequentialize    as sequentialize
 import quex.engine.state_machine.construction.parallelize      as parallelize
@@ -121,7 +122,6 @@ def do(UTF8_String_or_Stream, PatternDict,
     if begin_of_line_f: begin_of_stream_f = True
     
     # -- MAIN: transform the pattern into a state machine
-    print "#core.stream:", stream
     pre, core, post = snap_conditional_expression(stream, PatternDict)
 
     if core is None: 
@@ -406,9 +406,18 @@ def snap_case_folded_pattern(sh, PatternDict, NumberSetF=False):
 def snap_command(stream, PatternDict):
     global CommandDB
 
-    print "#snap_command.stream:", stream
+    identifier = read_identifier(stream)
+    if   not identifier:         return None
+    pos = stream.tell()
+    if not check(stream, "{"): return None
+    stream.seek(pos)
+
+    error.verify_word_in_list(identifier, [x[0] for x in CommandDB],
+                              "Unidentified command '\\%s'." % identifier,
+                              stream, ExitF=False)
+
     for command_str, snap_function in CommandDB:
-        if check(stream, command_str):
+        if identifier == command_str:
             return snap_function(stream, PatternDict)
 
     return None
@@ -542,7 +551,7 @@ def snap_anti_pattern(stream, PatternDict):
     return sanitizer.do(complement.do(result))
 
 def snap_complement(stream, PatternDict):
-    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "complement operator", "Co")
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "complement operator", "Not")
     if len(pattern_list) == 1: tmp = pattern_list[0]
     else:                      tmp = union.do(pattern_list)
     return complement.do(tmp)
@@ -617,7 +626,7 @@ def snap_not_in(stream, PatternDict):
                                                     "not-in operator", "NotIn") 
 
 def snap_difference(stream, PatternDict):
-    sm_list = snap_curly_bracketed_expression(stream, PatternDict, "difference operator", "Intersection",
+    sm_list = snap_curly_bracketed_expression(stream, PatternDict, "difference operator", "Diff",
                                               MinN=2, MaxN=2)
     return difference.do(sm_list[0], sm_list[1])
 
@@ -706,7 +715,6 @@ def snap_ed_insertion_n(stream, PatternDict):
                                    Argument("set",     "concerned_cs",        NumberSet_All())], PatternDict)
     
 def snap_ed_deletion(stream, PatternDict):
-    p=stream.tell(); print "#delete [%s]" % stream.read(32); stream.seek(p)
     return _snap_call_ed_function(stream, "EdDelete", edit_distance.delete_upto, 
                                   [Argument("integer", "deletion_number",     0), 
                                    Argument("set",     "concerned_cs",        NumberSet_All())], PatternDict)
@@ -740,7 +748,6 @@ def snap_ed_transposition_n(stream, PatternDict):
 
 def snap_ed_levenshtein(stream, PatternDict):
     variable_list = [ 
-        Argument("dfa",     "dfa",                  None), 
         Argument("integer", "levenshtein_distance", 0), 
         Argument("set",     "insertable_cs",        NumberSet_All()),
         Argument("set",     "deletable_cs",         NumberSet_All()),
@@ -752,7 +759,6 @@ def snap_ed_levenshtein(stream, PatternDict):
 
 def snap_ed_pseudo_damerau(stream, PatternDict):
     variable_list = [ 
-        Argument("dfa",     "dfa",                  None), 
         Argument("integer", "levenshtein_distance", 0), 
         Argument("set",     "insertable_cs",        NumberSet_All()),
         Argument("set",     "deletable_cs",         NumberSet_All()),
@@ -1023,7 +1029,6 @@ def _snap_expansion(stream, PatternDict, StateMachineF=True):
        state machine.
     """ 
     skip_whitespace(stream)
-    p=stream.tell(); print "#in [%s]" % stream.read(32); stream.seek(p)
     pattern_name = read_identifier(stream)  
     if not pattern_name:
         raise RegularExpressionException("Pattern replacement expression misses identifier after '{'.")
@@ -1101,13 +1106,11 @@ def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict)
 
     If argument has not been specified, then the default value is taken.
     """
-    print "#stream:", stream
-    def _report_in_case_of_error(stream, result, ArgName, ArgType):
-        print "#stream:", stream
+    def _report_in_case_of_error(stream, result, ArgN, ArgName, ArgType):
         if result is not None: return result
-        error.log("Missing %s for parameter '%s'." % (ArgType, ArgName), stream)
+        error.log("Missing %s for parameter %s '%s'." % (ArgType, ArgN, ArgName), stream)
 
-    def _parse(stream, ArgName, ArgType, PatternDict):
+    def _parse(stream, ArgN, ArgName, ArgType, PatternDict):
         if ArgType == "integer":
             result = read_integer(stream)
         elif ArgType == "dfa":
@@ -1118,7 +1121,7 @@ def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict)
                 result = result.get_number_set()
         else:
             assert False
-        return _report_in_case_of_error(stream, result, ArgName, ArgType)
+        return _report_in_case_of_error(stream, result, ArgN, ArgName, ArgType)
 
     result = {}
     i      = -1
@@ -1126,8 +1129,7 @@ def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict)
         skip_whitespace(stream)
         if check(stream, "}"): i -= 1; break
 
-        print "#stream:", stream
-        arg_value = _parse(stream, arg.name, arg.type, PatternDict)
+        arg_value = _parse(stream, i+1, arg.name, arg.type, PatternDict)
         result[arg.name] = arg_value
     else:
         skip_whitespace(stream)

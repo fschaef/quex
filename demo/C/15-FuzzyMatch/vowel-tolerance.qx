@@ -12,10 +12,10 @@ define {
 token { KNOWLEDGE; BEFORE; SPEECH; AND; ACTION; }
 
 
-mode TOLERANT_MATCHER {
-    {ANY_POSSIBLE العِلمُ} => QUEX_TKN_KNOWLEDGE;
-    {ANY_POSSIBLE قَبلَ}   => QUEX_TKN_BEFORE;
-    {ANY_POSSIBLE القَولِ} => QUEX_TKN_SPEECH;
-    {ANY_POSSIBLE وَ}     => QUEX_TKN_AND;
-    {ANY_POSSIBLE العَملِ} => QUEX_TKN_ACTION;
+mode TOLERANT_MATCHER : <skip: [ \t\n]> {
+    {ANY_POSSIBLE العِلمُ} => QUEX_TKN_KNOWLEDGE(Lexeme);
+    {ANY_POSSIBLE قَبلَ}   => QUEX_TKN_BEFORE(Lexeme);
+    {ANY_POSSIBLE القَولِ} => QUEX_TKN_SPEECH(Lexeme);
+    {ANY_POSSIBLE وَ}     => QUEX_TKN_AND(Lexeme);
+    {ANY_POSSIBLE العَملِ} => QUEX_TKN_ACTION(Lexeme);
 }

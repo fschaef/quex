@@ -54,7 +54,7 @@ def _parse_macro(fh):
     pos = fh.tell()
     reference_sr = SourceRef.from_FileHandle(fh)
     try:
-        skip_whitespace(fh, ExceptNewlineF=True)
+        skip_whitespace(fh) #, ExceptNewlineF=True)
         # The function body remains a string until it is parsed at expansion time.
         function_body = read_until_character(fh, "\n").strip()
         name          = signature.function_name
