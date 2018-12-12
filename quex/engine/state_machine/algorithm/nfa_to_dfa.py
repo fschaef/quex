@@ -127,9 +127,11 @@ def _combine_all_epsilon_closures(sm):
     from the states of its epsilon closure. The original state is removed.
     All target state indices are adapted.
     """
-    epsilon_closure_db = sm.epsilon_closure_db()
+    pure_epsilon_state_set = sm.get_pure_epsilon_state_set()
+    epsilon_closure_db     = sm.epsilon_closure_db()
     replacement_db = {}
     for si, etsi_set in epsilon_closure_db.iteritems():
+        if si in pure_epsilon_state_set: continue
         replacement_db[si] = sm.create_new_state_from_closure(etsi_set, 
                                                               RemoveEpsilonTansitionsF=True)
 

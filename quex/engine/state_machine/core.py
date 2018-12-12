@@ -483,6 +483,20 @@ class DFA(object):
                 from_db[to_index].add(from_index)
         return from_db
 
+    def get_pure_epsilon_state_set(self):
+        """RETURNS: Set of indices of state which are not entered through
+                    trigger-transitions.
+
+        If there are no orphaned states, then the result are the states which
+        are only entered via epsilon transitions.
+        """
+        candidates = set(self.states.keys())
+        if self.init_state_index in candidates: 
+            candidates.remove(self.init_state_index)
+        for state in self.states.itervalues():
+            candidates.difference_update(state.target_map.get_map().keys())
+        return candidates
+
     def get_successors(self, SI):
         """RETURNS: State indices of all successor states of 'SI' 
                     including 'SI' itself.
@@ -607,14 +621,15 @@ class DFA(object):
         index_map         = {}
         inverse_index_map = {}
 
-        index_sequence = self.__get_state_sequence_for_normalization()
         if NormalizeF:
+            index_sequence = self.__get_state_sequence_for_normalization()
             counter = -1L
             for state_i in index_sequence:
                 counter += 1L
                 index_map[state_i]         = counter
                 inverse_index_map[counter] = state_i
         else:
+            index_sequence = self.states.keys()
             for state_i in index_sequence:
                 index_map[state_i]         = state_i
                 inverse_index_map[state_i] = state_i
@@ -653,7 +668,9 @@ class DFA(object):
         assert Option in ["utf8", "hex"]
 
         # (*) normalize the state indices
-        index_map, inverse_index_map, index_sequence = self.get_state_index_normalization(NormalizeF)
+        index_map,         \
+        inverse_index_map, \
+        index_sequence     = self.get_state_index_normalization(NormalizeF)
 
         # (*) construct text 
         msg = "init-state = " + repr(index_map[self.init_state_index]) + "\n"
@@ -693,7 +710,6 @@ class DFA(object):
                                       ["$$TRANSITIONS$$",       transition_str]])
         
     def __get_state_sequence_for_normalization(self):
-
         result     = []
         work_stack = [ self.init_state_index ]
         done_set   = set()
