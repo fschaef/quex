@@ -38,7 +38,7 @@ token {
 constructor {
     self.mismatch_begin_position = -1L;
 
-    self.count_db[ID_NONE].name = "NONE";
+    self.count_db[ID_NONE].name = "<NONE>";
     self.count_db[ID_NONE].count = 0;
     self.count_db[ID_AAACAATAAGAA].name = "AAACAATAAGAA";
     self.count_db[ID_AAACAATAAGAA].count = 0;

@@ -73,7 +73,7 @@ DnaCountDb_register(DnaLex* dna_lex, ptrdiff_t Id, size_t LexemeL)
 {
     long end_position = (long)dna_lex->tell(dna_lex);
     if( dna_lex->mismatch_begin_position != -1L ) {
-        printf("    %3i -%3i: NO MATCH\n", (int)dna_lex->mismatch_begin_position, 
+        printf("    %3i -%3i: <NONE>\n", (int)dna_lex->mismatch_begin_position, 
                (int)end_position - (int)LexemeL);
         dna_lex->mismatch_begin_position = -1L;
     }
