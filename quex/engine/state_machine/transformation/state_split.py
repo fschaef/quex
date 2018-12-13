@@ -210,7 +210,7 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
                 for target_si, interval in tm.iteritems():
                     replacement_si = replacement_db.get(target_si)
                     if replacement_si is not None: target_si = replacement_si
-                    new_tm[target_si].quick_append_interval(interval)
+                    new_tm[target_si].add_interval(interval)
 
                 if any(number_set.is_empty() for si, number_set in new_tm.items()):
                     for si, number_set in new_tm.iteritems():
@@ -218,7 +218,7 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
 
                 if from_si in tm_end_inv:
                     for interval in tm_end_inv[from_si]:
-                        new_tm[ToSi].quick_append_interval(interval)
+                        new_tm[ToSi].add_interval(interval)
 
                 result[from_si] = new_tm
 

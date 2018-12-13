@@ -2,10 +2,12 @@ Next Release:
 
 (/) Complete CMakeLists.txt files for demos.
 (/) UTs on CMakeLists.txt in demo/
-(/) migrate repository to git
+(/) Migrate repository to git
 (/) pattern defition macros/functions
 (/) Edit Distance functions: insert, delete, and substitute, transpose
 (/) Levenstein Automaton.
+(/) Pseudo-Damerau Automaton.
+(/) Refactored NFA to NFA (powerset construction)
 (w)  Documentation, Documentation, Documentation 
      (/) Make It!
      (/) Basic Concepts
@@ -13,14 +15,16 @@ Next Release:
      (W) Regular Expressions
         (/) Context-Free REs
         ()  Pictures for Context-Free REs
-()  Demo on Fuzzy Match with Levenstein
+        (w) Edit-Distance (Fuzzy Matches)
+(w) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
+(w) Demo on EditDistance Match with Levenstein and Damerau
+()  Unit Tests for all in CommandDb in regular_expression/engine.py
 ()  Python 3.0 compatibility
 ()  MIT License for all files
 ()  UTs for engine/loop
 ()  Docker Image for App and Dev
 ()  Remove QUEX_ERROR_EXIT and ASSERT!
 ()  Unify 'target_map_ops.trigger_set_line_up' and 'loop.combine ...'
-()  'target_map_ops': reconsider role of 'epsilon_closure_db'. 
 ()  Unify '_macro_parse_argument_list' and '_snap_curly_bracket_expression'
 ()  static_cast<*> in C++
 ()  example with linux kernel module

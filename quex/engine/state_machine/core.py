@@ -158,7 +158,6 @@ class DFA(object):
         result = DFA()
         if not PathList or not PathList[0]: return result
 
-        prototype_init_state_index = PathList[0][0][0]
         real_transition_f = False
         for path in PathList:
             # The state entered by 'None', can only be one!
@@ -365,19 +364,37 @@ class DFA(object):
         return [ i for i in self.states.iterkeys() if i not in reaching_set ]
 
     def get_epsilon_closure_db(self):
+        return self.epsilon_closure_db(AddNoEpsilonStatesF=True)
+
+    def epsilon_closure_db(self, AddNoEpsilonStatesF=False):
+        """RETURNS: 
+                    state index --> set(epsilon target state indices)
+        """
         db = {}
-        for index, state in self.states.items():
-            # Do the first 'level of recursion' without function call, to save time
-            index_list = state.target_map.get_epsilon_target_state_index_list()
+        occurrence_db = defaultdict(int)
+        for si, state in self.states.iteritems():
+            etsi_list = state.target_map.get_epsilon_target_state_index_list()
+            if not etsi_list: 
+                if AddNoEpsilonStatesF: db[si] = set([si])
+                continue
+            db[si] = set(etsi_list)
+            db[si].add(si)
+            for etsi in etsi_list: 
+                occurrence_db[etsi] += 1
 
-            # Epsilon closure for current state
-            ec = set([index]) 
-            if index_list: 
-                for target_index in ifilter(lambda x: x not in ec, index_list):
-                    ec.add(target_index)
-                    self.__dive_for_epsilon_closure(target_index, ec)
-
-            db[index] = ec
+        # Expand those with the highest amount of references first.
+        for si, closure in sorted(db.iteritems(), key=lambda x: - occurrence_db[x[0]]):
+            worklist = set(closure)
+            done_set = set([si])
+            while worklist:
+                csi          = worklist.pop()
+                csi_closure  = db.get(csi)
+                done_set.add(csi)
+                if csi_closure is None: continue
+                new_etsi_set = csi_closure.difference(closure)
+                closure.update(new_etsi_set)
+                worklist.update(x for x in new_etsi_set if x not in done_set)
+            # 'closure' (a reference) of 'si' has been updated.
 
         return db
 
@@ -465,6 +482,20 @@ class DFA(object):
             for to_index in state.target_map.get_target_state_index_list():
                 from_db[to_index].add(from_index)
         return from_db
+
+    def get_pure_epsilon_state_set(self):
+        """RETURNS: Set of indices of state which are not entered through
+                    trigger-transitions.
+
+        If there are no orphaned states, then the result are the states which
+        are only entered via epsilon transitions.
+        """
+        candidates = set(self.states.keys())
+        if self.init_state_index in candidates: 
+            candidates.remove(self.init_state_index)
+        for state in self.states.itervalues():
+            candidates.difference_update(state.target_map.get_map().keys())
+        return candidates
 
     def get_successors(self, SI):
         """RETURNS: State indices of all successor states of 'SI' 
@@ -590,14 +621,15 @@ class DFA(object):
         index_map         = {}
         inverse_index_map = {}
 
-        index_sequence = self.__get_state_sequence_for_normalization()
         if NormalizeF:
+            index_sequence = self.__get_state_sequence_for_normalization()
             counter = -1L
             for state_i in index_sequence:
                 counter += 1L
                 index_map[state_i]         = counter
                 inverse_index_map[counter] = state_i
         else:
+            index_sequence = self.states.keys()
             for state_i in index_sequence:
                 index_map[state_i]         = state_i
                 inverse_index_map[state_i] = state_i
@@ -636,7 +668,9 @@ class DFA(object):
         assert Option in ["utf8", "hex"]
 
         # (*) normalize the state indices
-        index_map, inverse_index_map, index_sequence = self.get_state_index_normalization(NormalizeF)
+        index_map,         \
+        inverse_index_map, \
+        index_sequence     = self.get_state_index_normalization(NormalizeF)
 
         # (*) construct text 
         msg = "init-state = " + repr(index_map[self.init_state_index]) + "\n"
@@ -676,7 +710,6 @@ class DFA(object):
                                       ["$$TRANSITIONS$$",       transition_str]])
         
     def __get_state_sequence_for_normalization(self):
-
         result     = []
         work_stack = [ self.init_state_index ]
         done_set   = set()
@@ -916,6 +949,22 @@ class DFA(object):
 
         self.states[new_si] = new_state
         return new_si
+
+    def create_new_state_from_closure(self, SiClosure, RemoveEpsilonTansitionsF=False):
+        """'SiClosure' = set of state indices to be combined. States remain in 
+        place.
+        """
+        state_list = [self.states[si] for si in SiClosure]
+
+        # Merge 'single_entry'
+        new_state = DFA_State.from_state_iterable(state_list)
+        # Merge target maps.
+        for state in state_list:
+            new_state.target_map.absorb_target_map(state.target_map.get_map())
+
+        new_si = state_machine_index.get()
+        self.states[new_si] = new_state
+        return new_si
         
     @typed(StartStateIdx=long, AcceptanceF=bool)
     def add_transition(self, StartStateIdx, TriggerSet, TargetStateIdx = None, AcceptanceF = False):
@@ -1030,12 +1079,9 @@ class DFA(object):
                     harvest.append(copy(self.path))
 
                 sub_node_list = []
-                target_map    = self.dfa.states[from_si].target_map
                 for target_si, character_set in self.dfa.states[from_si].target_map:
                     if self.done_on_path_db[target_si] <= self.max_loop_n:
                         sub_node_list.append((target_si, character_set))
-                    else:
-                        new_path = self.path + [(target_si, character_set)]
 
                 return sub_node_list, harvest
 
@@ -1070,7 +1116,7 @@ class DFA(object):
         if not Sequence:
             return True
 
-        worklist = [(self.get_init_state().target_map, Sequence)]
+        worklist = [(self.get_init_state().target_map, copy(Sequence))]
         while worklist:
             tm, tail      = worklist.pop()
             character_set = tail.pop(0)
@@ -1116,7 +1162,6 @@ class DFA(object):
                 self.path.append(FromSi)
 
                 sub_node_list = []
-                target_map    = self.dfa.states[FromSi].target_map
                 for target_si in self.dfa.states[FromSi].target_map.iterable_target_state_indices():
                     if target_si in self.path: 
                         self.abort_f       = True

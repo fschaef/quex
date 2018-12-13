@@ -57,7 +57,7 @@ def do(Dfa, N, InsertableCs, DeletableCs, SubstitutableCs, SubstituteCs):
                 remainder = SubstituteCs.difference(character_set)
                 state_tm.add_transition(remainder, next_level_target_si)
 
-    return beautifier.do(grid.dfa)
+    return beautifier.do(grid.dfa, CloneF=False)
 
 class LevelGrid:
     def __init__(self, Dfa, N):

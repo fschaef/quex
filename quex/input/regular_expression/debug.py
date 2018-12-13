@@ -16,7 +16,7 @@ def __debug_exit(result, stream):
 
     if __debug_output_enabled_f: 
         pos = stream.tell()
-        txt = stream.read()
+        txt = stream.read(64).replace("\n", "\\n")
         stream.seek(pos)    
         __debug_print("##exit: [%s], remainder = \"%s\"" % (type(result), txt))
         
@@ -28,7 +28,12 @@ def __debug_entry(function_name, stream):
 
     if __debug_output_enabled_f: 
         pos = stream.tell()
-        txt = stream.read()
+        txt = stream.read(64).replace("\n", "\\n")
         stream.seek(pos)    
         __debug_print("##entry: %s, remainder = \"%s\"" % (function_name, txt))
+
+def __debug_print_stream(Prefix, stream):
+    pos = stream.tell()
+    print "#%s: [%s]" % (Prefix, stream.read(64).replace("\n", "\\n"))
+    stream.seek(pos)    
 

@@ -5,7 +5,7 @@ from   quex.engine.state_machine.state.target_map   import TargetMap
 from   quex.engine.misc.tools import typed 
 from   quex.constants         import E_IncidenceIDs
 
-class DFA_State:
+class DFA_State(object):
     """A state consisting of ONE entry and multiple transitions to other
     states.  One entry means that the exact same actions are applied upon state
     entry, independent from where the state is entered.
@@ -32,6 +32,8 @@ class DFA_State:
     Whether or not a state complies to the requirements of a DFA can be checked
     by '.is_DFA_compliant()'.
     """
+    __slots__ = ("__target_map", "__single_entry")
+
     @typed(AcceptanceF=bool, CloneF=bool)
     def __init__(self, AcceptanceF=False, CloneF=False):
         """Contructor of a DFA_State, i.e. a aggregation of transitions.
@@ -84,6 +86,10 @@ class DFA_State:
     @property
     def target_map(self):
         return self.__target_map
+
+    @typed(TM=TargetMap)
+    def set_target_map(self, TM):
+        self.__target_map = TM
 
     @staticmethod
     def interference(StateList):

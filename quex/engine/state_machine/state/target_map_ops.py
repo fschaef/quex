@@ -6,7 +6,7 @@ from   collections import defaultdict
 
 assert E_Border.BEGIN > E_Border.END
 
-def NEW_get_elementary_trigger_sets(StateIdxList, sm=None, epsilon_closure_db=None):
+def NEW_get_elementary_trigger_sets(TM):
     """NOTE: 'epsilon_closure_db' must previously be calculcated by 
              sm.get_epsilon_closure_db(). This has to happen once
              and for all in order to save computation time.
@@ -100,9 +100,7 @@ def NEW_get_elementary_trigger_sets(StateIdxList, sm=None, epsilon_closure_db=No
 
     # (*) Accumulate the transitions for all states in the state list.
     #     transitions to the same target state are combined by union.
-    history = _get_plain_line_up([
-        sm.states[si].target_map for si in StateIdxList
-    ])
+    history = _get_plain_line_up([ TM ])
 
     # (*) build the elementary subset list 
     combinations           = {}          # use dictionary for uniqueness
@@ -146,9 +144,8 @@ def NEW_get_elementary_trigger_sets(StateIdxList, sm=None, epsilon_closure_db=No
                 del current_target_indices[item.target_idx] 
 
         # -- re-compute the epsilon closure of the target states
-        current_target_epsilon_closure = \
-            sm.get_epsilon_closure_of_state_set(current_target_indices,
-                                                epsilon_closure_db)
+        current_target_epsilon_closure = current_target_indices
+
         # -- set the begin of interval to come
         current_interval_begin = item.position                      
 
@@ -384,7 +381,7 @@ def _enter(result, begin, end, target_state_setup):
 
 # NO USES YET: 'MultiOccurrenceNumberList'
 # Candidate to support list based-indexing for caches.
-# in "DFA.get_elementary_trigger_sets(self, StateIdxList, ...)"
+# in "DFA.NEW_get_elementary_trigger_sets(self, StateIdxList, ...)"
 class MultiOccurrenceNumberList(object):
     __slots__ = ("db", "hash_value")
 

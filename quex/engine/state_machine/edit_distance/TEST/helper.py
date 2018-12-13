@@ -1,6 +1,55 @@
 from   quex.engine.state_machine.core import *
 import quex.engine.state_machine.algorithm.beautifier  as beautifier 
 
+def DFA_compare_path_iterables_in_state_machines(Sm0, Sm1, N):
+    paths_0 = [[step[1] for step in path[1:]] for path in Sm0.iterable_paths(N) ]
+    paths_1 = [[step[1] for step in path[1:]] for path in Sm1.iterable_paths(N) ]
+
+    for path in paths_1:
+        print "path:", _repr_sequence(path)
+
+    def _check(Name, Sm, PathSet):
+        for path in PathSet:
+            if not Sm.match_NumberSet_sequence(path):
+                print "#Sm0:", Sm0.get_string(Option="hex", NormalizeF=False)
+                print "#Sm1:", Sm1.get_string(Option="hex", NormalizeF=False)
+                print "#Not in Sm%s: %s" % (Name, _repr_sequence(path))
+                assert False
+
+
+    _check("0", Sm0, paths_1)
+    _check("1", Sm1, paths_0)
+            
+def _repr_sequence(Sequence):
+    return ":".join(x.get_string("hex") for x in Sequence)
+
+def _repr(Path):
+    return ":".join(repr(x[1]) for x in Path)
+
+def DFA_compare_path_iterables(Pi0, Pi1):
+    """RETURNS: True, if both path iterables are the same; False, else.
+    """
+    def _print_set(Name, PS):
+        print "#path_set:", Name
+        for path in sorted(PS):
+            print "    " + path
+
+    path_set_0 = set(_repr(path) for path in Pi0)
+    path_set_1 = set(_repr(path) for path in Pi1)
+
+    if path_set_0 == path_set_1: return True
+
+    _print_set("#path_set_0:", path_set_0)
+    _print_set("#path_set_1:", path_set_1)
+    print "#symdiff:", path_set_0.symmetric_difference(path_set_1)
+    
+    only_in_0 = [ path for path in Pi0 if _repr(path) not in path_set_1 ]
+    only_in_1 = [ path for path in Pi1 if _repr(path) not in path_set_0 ]
+
+    print "#only_in_1:", only_in_1
+    print "#only_in_0:", only_in_0
+    assert False
+    
 def DFA_from_SequenceList(SequenceList):
     dfa = DFA()
     for sequence in SequenceList:

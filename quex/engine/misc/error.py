@@ -43,6 +43,8 @@ def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=F
         sr = SourceRef_VOID
     elif isinstance(Fh_or_Sr, SourceRef):
         sr = Fh_or_Sr
+    elif hasattr(Fh_or_Sr, "reference_sr"):
+        sr = SourceRef.from_FileHandle_and_Reference(Fh_or_Sr)
     elif isinstance(Fh_or_Sr, (types.FileType, StringIO)):
         sr = SourceRef.from_FileHandle(Fh_or_Sr)
     else:

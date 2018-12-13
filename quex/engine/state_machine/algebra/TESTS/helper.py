@@ -73,7 +73,7 @@ def iterate2():
 def iterate3():
     for i, dfa0 in enumerate(__dfa_list):
         for k, dfa1 in enumerate(__dfa_list[i:]):
-            for dfa2 in __dfa_list[k:]:
+            for p, dfa2 in enumerate(__dfa_list[k:]):
                 yield dfa0.clone(), dfa1.clone(), dfa2.clone()
 
 def test1(function):

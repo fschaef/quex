@@ -1,6 +1,6 @@
 # Best To be Displayed by:
 #
-#  > ./test-plug-interval-sequence-with-bad-lexatom-detection.py 4.1 | dot -Tsvg -o tmp.svg
+#  > ./test-plug-interval-sequence-with-bad-lexatom-detection.py 4.1 | | sed -e 's/((//g' | sed -e 's/))//g' | dot -Tsvg -o tmp.svg
 #
 # -------------------------
 # Byte Sequences:     
@@ -9,23 +9,23 @@
 # (2)      [00F1]     [0082]     [0084]     [0080, 00A0]
 #    L    = 4
 #    DIdx = 2
-digraph ((state_machine_2)) {
+digraph ((state_machine_1)) {
 rankdir=LR;
 size="8,5"
 node [shape = doublecircle]; 
 node [shape = circle];
-((0)) -> ((14)) [label ="[0080, 00BF] [00FE, 00FF] "];
-((0)) -> ((13)) [label ="[00F1] "];
-((13)) -> ((14)) [label ="[0000, 007F] [00C0, 00FF] "];
-((13)) -> ((15)) [label ="[0082] "];
-((15)) -> ((14)) [label ="[0000, 007F] [00C0, 00FF] "];
-((15)) -> ((17)) [label ="[0082] "];
-((15)) -> ((18)) [label ="[0083] "];
-((15)) -> ((16)) [label ="[0084] "];
-((16)) -> ((14)) [label ="[0000, 007F] [00C0, 00FF] "];
-((16)) -> ((1)) [label ="[0080, 00A0] "];
-((17)) -> ((14)) [label ="[0000, 007F] [00C0, 00FF] "];
-((17)) -> ((1)) [label ="[00AE, 00BF] "];
-((18)) -> ((14)) [label ="[0000, 007F] [00C0, 00FF] "];
-((18)) -> ((1)) [label ="[0080, 00BF] "];
+((8)) -> ((10)) [label ="[0080, 00BF] [00FE, 00FF] "];
+((8)) -> ((11)) [label ="[00F1] "];
+((11)) -> ((10)) [label ="[0000, 007F] [00C0, 00FF] "];
+((11)) -> ((12)) [label ="[0082] "];
+((12)) -> ((10)) [label ="[0000, 007F] [00C0, 00FF] "];
+((12)) -> ((13)) [label ="[0082] "];
+((12)) -> ((14)) [label ="[0083] "];
+((12)) -> ((15)) [label ="[0084] "];
+((13)) -> ((10)) [label ="[0000, 007F] [00C0, 00FF] "];
+((13)) -> ((9)) [label ="[00AE, 00BF] "];
+((14)) -> ((10)) [label ="[0000, 007F] [00C0, 00FF] "];
+((14)) -> ((9)) [label ="[0080, 00BF] "];
+((15)) -> ((10)) [label ="[0000, 007F] [00C0, 00FF] "];
+((15)) -> ((9)) [label ="[0080, 00A0] "];
 }

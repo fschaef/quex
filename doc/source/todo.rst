@@ -20,9 +20,6 @@
 
    {\DeleleteDiakritic \Levenshtein(d){{N} DFA \P{Diakritic}}}
 
-
-         
-
 -- \macro definition
 
 -- What modes are about!

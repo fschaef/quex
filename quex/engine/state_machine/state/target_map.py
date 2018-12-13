@@ -157,15 +157,17 @@ class TargetMap:
         return None
 
     def get_resulting_target_state_index_list_if_complete(self, Trigger):
-        result = []
-        remainder = Trigger.clone()
-        for target_index, trigger_set in self.__db.items():
+        result       = []
+        subtractable = None
+        for target_index, trigger_set in self.__db.iteritems():
             if trigger_set.has_intersection(Trigger) and target_index not in result:
                 result.append(target_index) 
-                remainder.subtract(trigger_set.intersection(Trigger))
+                if not subtractable: subtractable = trigger_set.clone()
+                else:                subtractable.unite_with(trigger_set)
 
-        if remainder.is_empty(): return result
-        else:                    return None
+        if   subtractable is None and Trigger:  return None
+        elif subtractable.is_superset(Trigger): return result # All of 'Trigger' is covered
+        else:                                   return None
 
     def get_resulting_target_state_index_list(self, Trigger):
         result = []
@@ -199,6 +201,12 @@ class TargetMap:
     def update(self, Other):
         self.__db.update(Other.__db)
         self.__epsilon_target_index_list.extend(Other.__epsilon_target_index_list)
+
+    def absorb_target_map(self, Db):
+        for ti, trigger_set in Db.iteritems():
+            reference = self.__db.get(ti)
+            if reference is not None: reference.unite_with(trigger_set)
+            else:                     self.__db[ti] = trigger_set.clone()
 
     def get_trigger_set_line_up(self, Key=None):
         ## WATCH AND SEE THAT WE COULD CACHE HERE AND GAIN A LOT OF SPEED during construction
@@ -359,6 +367,20 @@ class TargetMap:
 
         # Escape backslashed characters
         return msg.replace("\\", "\\\\")
+
+    def ambiguities_possible(self):
+        """RETURNS: False, if ambiguities are not possible!
+                    True, if.
+        """
+        if   self.__epsilon_target_index_list: return True
+        elif len(self.__db) == 1:              return False
+
+        trigger_set_list = sorted(self.__db.itervalues(), key=lambda x: x.minimum())
+        for i in range(len(trigger_set_list)-1):
+            if trigger_set_list[i].least_greater_bound() > trigger_set_list[i+1].minimum():
+                return True
+        else:
+            return False
 
 class history_item(object):
     """To be used by: member function 'get_trigger_set_line_up(self)'

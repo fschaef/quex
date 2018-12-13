@@ -41,20 +41,26 @@ def parse(fh):
         blackboard.shorthand_db[name] = value
 
 def _parse_macro(fh):
-    signature_str = read_until_character(fh, ":")
+    signature_str = read_until_character(fh, ":").strip()
+    if not signature_str: 
+        error.log("Missing signature for macro definition.\n"
+                  "(Possibly misplaced ':').", fh)
+   
     signature     = Signature.from_String(signature_str)
     for arg in signature.argument_list:
         if not arg.name:
             error.log("Missing argument name in macro defitions.", fh)
 
     pos = fh.tell()
+    reference_sr = SourceRef.from_FileHandle(fh)
     try:
-        skip_whitespace(fh, ExceptNewlineF=True)
+        skip_whitespace(fh) #, ExceptNewlineF=True)
         # The function body remains a string until it is parsed at expansion time.
         function_body = read_until_character(fh, "\n").strip()
         name          = signature.function_name
         value         = MacroCall(signature.argument_list,
-                                  function_body)
+                                  function_body, 
+                                  reference_sr)
     except EndOfStreamException:
         fh.seek(pos)
         error.log("End of stream reached while parsing '%s' in 'define' section.",

@@ -255,7 +255,7 @@ def test_plug_sequence(ByteSequenceDB):
 
     print "# Best To be Displayed by:"
     print "#"
-    print "#  > " + sys.argv[0] + " " + sys.argv[1] + " | dot -Tsvg -o tmp.svg"
+    print "#  > " + sys.argv[0] + " " + sys.argv[1] + " | | sed -e 's/((//g' | sed -e 's/))//g' | dot -Tsvg -o tmp.svg"
     print "#"
     print "# -------------------------"
     print "# Byte Sequences:     "

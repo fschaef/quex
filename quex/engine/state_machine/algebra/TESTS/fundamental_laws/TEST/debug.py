@@ -1,0 +1,26 @@
+import os
+import sys
+sys.path.insert(0, os.environ["QUEX_PATH"])
+from quex.engine.state_machine.core                 import DFA
+from quex.engine.state_machine.algebra.union        import do as union 
+from quex.engine.misc.interval_handling             import NumberSet, NumberSet_All
+from quex.engine.state_machine.algorithm.nfa_to_dfa import do as nfa_to_dfa
+from quex.engine.state_machine.algorithm.hopcroft_minimization import do as hopcroft_minimization
+
+nfa = DFA()
+si_3 = 10000L
+si_2 = 10001L
+si_1 = 10003L
+nfa.states[nfa.init_state_index].target_map.add_epsilon_target_state(si_3)
+nfa.states[nfa.init_state_index].target_map.add_epsilon_target_state(si_1)
+nfa.add_transition(si_1, NumberSet.from_integer(ord('a')), si_2)
+nfa.add_transition(si_3, NumberSet_All(), si_3)
+nfa.states[si_2].set_acceptance(True)
+nfa.states[si_3].set_acceptance(True)
+
+print "#NFA:"
+print nfa
+print "#DFA:"
+dfa = hopcroft_minimization(nfa_to_dfa(nfa))
+print dfa
+
