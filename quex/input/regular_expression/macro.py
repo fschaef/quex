@@ -44,6 +44,6 @@ class PatternShorthand:
         else:                                       return self.__value
 
     def get_integer(self):
-        if isinstance(self.__value, ("int", "long")): return None
-        else:                                         return self.__value
+        if isinstance(self.__value, (int, long)): return self.__value
+        else:                                     return None
 

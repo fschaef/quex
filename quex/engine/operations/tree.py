@@ -113,8 +113,7 @@ class CommandTree:
     @staticmethod
     def from_AnalyzerState(TheState):
         door_id_command_list = [
-            (ta.door_id, ta.command_list) 
-            for ta in TheState.entry.itervalues()
+            (ta.door_id, ta.command_list) for ta in TheState.entry.itervalues()
         ]
         return CommandTree(TheState.index, door_id_command_list, TheState.entry.dial_db)
 

@@ -18,6 +18,8 @@ Next Release:
         (w) Edit-Distance (Fuzzy Matches)
 (w) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
 (w) Demo on EditDistance Match with Levenstein and Damerau
+()  Performance Review: nfa_to_dfa._combine_epsilon_closures()
+()  Performance Review: CommandTree -- on massive command lists see "demo/C/15-FuzzyMatch/spelling.qx"
 ()  Unit Tests for all in CommandDb in regular_expression/engine.py
 ()  Python 3.0 compatibility
 ()  MIT License for all files

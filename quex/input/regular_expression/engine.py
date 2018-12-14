@@ -1024,7 +1024,7 @@ def snap_set_list(stream, set_operation_name, PatternDict):
                           stream)
             return __debug_exit(set_list, stream)
 
-def _snap_expansion(stream, PatternDict, StateMachineF=True):
+def _snap_expansion(stream, PatternDict, StateMachineF=True, IntegerF=False):
     """Snaps a predefined pattern from the input string and returns the resulting
        state machine.
     """ 
@@ -1056,6 +1056,10 @@ def _snap_expansion(stream, PatternDict, StateMachineF=True):
     elif not check(stream, "}", SkipWhitespaceExceptNewlineF=True):
         error.log("Missing closing '}' for shorthand expansion '%s'." % pattern_name,
                   stream)
+
+    elif IntegerF:
+        result = reference.get_integer()
+        _notify_if_error(result, "integer")
 
     elif StateMachineF:
         result = reference.get_DFA()
@@ -1113,6 +1117,8 @@ def _macro_parse_argument_setting(stream, VariableList, PatterName, PatternDict)
     def _parse(stream, ArgN, ArgName, ArgType, PatternDict):
         if ArgType == "integer":
             result = read_integer(stream)
+            if result is None and check(stream, "{"):
+                result = _snap_expansion(stream, PatternDict, StateMachineF=False, IntegerF=True)
         elif ArgType == "dfa":
             result = __core(stream, PatternDict=PatternDict)
         elif ArgType == "set":
