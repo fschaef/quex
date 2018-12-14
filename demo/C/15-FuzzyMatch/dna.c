@@ -8,7 +8,6 @@ static void DnaCountDb_print(DnaCountDbEntry* Begin, size_t Size);
  {
      DnaLex_Token* token_p = 0x0;
      DnaLex        dna_lex;
-     const char*   file_name = (const char*)NULL;
 
      if( argc < 2 ) { printf("Missing file name.\n"); exit(-1); }
      

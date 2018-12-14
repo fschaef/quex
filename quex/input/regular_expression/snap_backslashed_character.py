@@ -13,7 +13,7 @@ backslashed_character_db = {
         '{': ord('{'), '}': ord('}'), 
 }
         
-def do(sh, ReducedSetOfBackslashedCharactersF=False):
+def do(sh, ReducedSetOfBackslashedCharactersF=False, ExceptionOnNoMatchF=True):
     """All backslashed characters shall enter this function. In particular 
        backslashed characters appear in:
         
@@ -41,7 +41,7 @@ def do(sh, ReducedSetOfBackslashedCharactersF=False):
         backslashed_character_list = backslashed_character_db.keys()
 
     tmp = sh.read(1)
-    if tmp == "":
+    if not tmp:
         raise RegularExpressionException("End of file while parsing backslash sequence.")
 
     if   tmp in backslashed_character_list: return backslashed_character_db[tmp]
@@ -50,7 +50,10 @@ def do(sh, ReducedSetOfBackslashedCharactersF=False):
     elif tmp == 'X':                        return __parse_hex_number(sh, 4)
     elif tmp == 'U':                        return __parse_hex_number(sh, 6)
     else:
-        raise RegularExpressionException("Backslashed '%s' is unknown to quex." % tmp)
+        if ExceptionOnNoMatchF:
+            raise RegularExpressionException("Backslashed '%s' is unknown to quex." % tmp)
+        sh.seek(-1, 1)
+        return None
 
 def __parse_octal_number(sh, MaxL):
     return __parse_base_number(sh, MaxL, 

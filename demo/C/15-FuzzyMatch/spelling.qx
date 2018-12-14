@@ -23,8 +23,8 @@ mode CORRECT : <skip: [ \t\n]> {
 }
 
 mode TOLERANT {
-    {TOL 2 handkerchief}  { notify("handkerchief", Lexeme); self.pop_mode(&self); }
-    {TOL 2 conscience}    { notify("conscience", Lexeme); self.pop_mode(&self); }
-    {TOL 2 playwright}    { notify("playwright", Lexeme); self.pop_mode(&self); }
-    [a-z]+                { printf("    no match for '%s'\n", Lexeme); self.pop_mode(&self); }
+    {TOL 2 handkerchief}  { notify("handkerchief", (const char*)Lexeme); self.pop_mode(&self); }
+    {TOL 2 conscience}    { notify("conscience", (const char*)Lexeme); self.pop_mode(&self); }
+    {TOL 2 playwright}    { notify("playwright", (const char*)Lexeme); self.pop_mode(&self); }
+    [a-z]+                { printf("    no match for '%s'\n", (const char*)Lexeme); self.pop_mode(&self); }
 }

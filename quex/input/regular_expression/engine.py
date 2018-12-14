@@ -299,18 +299,6 @@ def snap_primary(stream, PatternDict):
 
     elif x == "\\":
         result = snap_command(stream, PatternDict)
-        if result is None:
-            stream.seek(-1, 1)
-            trigger_set = snap_property_set(stream)
-            if trigger_set is None:
-                # snap the '\'
-                stream.read(1)
-                char_code = snap_backslashed_character.do(stream)
-                if char_code is None:
-                    raise RegularExpressionException("Backslash followed by unrecognized character code.")
-                trigger_set = char_code
-            result = DFA()
-            result.add_transition(result.init_state_index, trigger_set, AcceptanceF=True)
 
     elif x not in CONTROL_CHARACTERS and x != SPECIAL_TERMINATOR:
         # NOTE: The '\' is not inside the control characters---for a reason.
@@ -405,11 +393,20 @@ def snap_case_folded_pattern(sh, PatternDict, NumberSetF=False):
 
 def snap_command(stream, PatternDict):
     global CommandDB
+    pos = stream.tell()
+
+    char_code = snap_backslashed_character.do(stream, ExceptionOnNoMatchF=False)
+    if char_code is not None:
+        return DFA.from_character_set(NumberSet.from_integer(char_code))
+
+    stream.seek(pos-1)
+    trigger_set = snap_property_set(stream)
+    if trigger_set is not None: 
+        return DFA.from_character_set(trigger_set)
 
     identifier = read_identifier(stream)
-    if   not identifier:         return None
-    pos = stream.tell()
-    if not check(stream, "{"): return None
+    if not identifier:         stream.seek(pos); return None
+    if not check(stream, "{"): stream.seek(pos); return None
     stream.seek(pos)
 
     error.verify_word_in_list(identifier, [x[0] for x in CommandDB],
@@ -420,6 +417,7 @@ def snap_command(stream, PatternDict):
         if identifier == command_str:
             return snap_function(stream, PatternDict)
 
+    print "#command_str:", command_str
     return None
     
 def snap_non_control_character(stream, PatternDict):

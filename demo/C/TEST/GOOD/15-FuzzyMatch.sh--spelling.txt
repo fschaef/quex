@@ -13,7 +13,7 @@
 ##        http://sourceforge.net/tracker/?group_id=168259&atid=846112
 
 
-Analysing file '(null)'
+Analysing file 'spelling.txt'
 
     no match for 'hankerchiief'. Did you mean 'handkerchief'?
     no match for 'koncsience'. Did you mean 'conscience'?

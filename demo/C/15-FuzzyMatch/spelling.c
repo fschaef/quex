@@ -10,8 +10,9 @@ void notify(const char* Name, const char* Lexeme);
      const char*     file_name = (const char*)NULL;
 
      if( argc < 2 ) { printf("Missing file name. Try 'spelling.txt'.\n"); exit(-1); }
-     
-     SpellLex_from_file_name(&tlex, &argv[1][0], /* Converter */NULL);
+     file_name = &argv[1][0];
+
+     SpellLex_from_file_name(&tlex, file_name, /* Converter */NULL);
 
      printf("\n\nAnalysing file '%s'\n\n", file_name);
 
