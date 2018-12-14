@@ -1,5 +1,8 @@
 Lexer
 TolerantLex
 DnaLex
-tolerant
+vowel_tolerance
 dna_statistics
+SpellLex
+spelling
+build

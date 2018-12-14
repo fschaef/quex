@@ -1,7 +1,7 @@
-all: tolerant dna_statistics spelling
+all: vowel_tolerance dna_statistics spelling
 
-tolerant: vowel-tolerance.c vowel-tolerance.qx
-	quex -i vowel-tolerance.qx --encoding utf8 -o TolerantLex --language C
+vowel_tolerance: vowel_tolerance.c vowel_tolerance.qx
+	quex -i vowel_tolerance.qx --encoding utf8 -o TolerantLex --language C
 	gcc -I. $< TolerantLex/TolerantLex.c -o $@
 	
 dna_statistics: dna.c dna.qx
