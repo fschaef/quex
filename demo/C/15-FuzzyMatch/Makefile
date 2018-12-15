@@ -15,4 +15,4 @@ spelling: spelling.c spelling.qx
 	$(CC)  -I. $< SpellLex/SpellLex.c -o $@ -ggdb
 	
 clean:
-	rm -rf tolerant TolerantLex dna_statistics DnaLex spelling SpellLex
+	rm -rf vowel_tolerance TolerantLex dna_statistics DnaLex spelling SpellLex build
