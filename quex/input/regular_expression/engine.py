@@ -404,8 +404,10 @@ def snap_command(stream, PatternDict):
     if trigger_set is not None: 
         return DFA.from_character_set(trigger_set)
 
+    stream.seek(pos)
     identifier = read_identifier(stream)
     if not identifier:         stream.seek(pos); return None
+    pos = stream.tell()
     if not check(stream, "{"): stream.seek(pos); return None
     stream.seek(pos)
 

@@ -1,8 +1,8 @@
 digraph state_machine_8 {
 rankdir=LR;
 size="8,5"
-node [shape = doublecircle]; 40;
+node [shape = doublecircle]; 39;
 node [shape = circle];
-39 -> 40 [label ="['\\t', '\\n'], '\\r', ' '"];
-40 -> 40 [label ="['\\t', '\\n'], '\\r', ' '"];
+38 -> 39 [label ="['\\t', '\\n'], '\\r', ' '"];
+39 -> 39 [label ="['\\t', '\\n'], '\\r', ' '"];
 }
