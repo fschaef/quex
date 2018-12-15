@@ -59,3 +59,5 @@ test("\\SymDiff{%s}" % args)
 test("\\Union{%s}" % args)
 #test("\\Untie{%s}" % args)
 
+command_list = [x[0] for x in core.CommandDB]
+# Check whether all commands are testet here.

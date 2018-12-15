@@ -2,7 +2,6 @@ __combine_transitionless_acceptance_states
 from_LinearState
 from_mouth
 from_MouthState
-get_integer
 get_outstanding_character
 get_predecessors
 get_pretty_string

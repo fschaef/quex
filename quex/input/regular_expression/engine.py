@@ -395,7 +395,7 @@ def snap_command(stream, PatternDict):
     global CommandDB
     pos = stream.tell()
 
-    char_code = snap_backslashed_character.do(stream, ExceptionOnNoMatchF=False)
+    char_code = snap_backslashed_character.do(stream, ExceptionOnNoMatchF=False, HexNumbersF=False)
     if char_code is not None:
         return DFA.from_character_set(NumberSet.from_integer(char_code))
 
@@ -792,11 +792,27 @@ def snap_unicode_property_E(stream, PatternDict=None, DfaRequiredF=True):
     if DfaRequiredF: return DFA.from_character_set(result)
     else:            return result
 
+def snap_hex_number_2(stream, PatternDict=None, DfaRequiredF=True):
+    number = __parse_hex_number(sh, 2)
+    return DFA.from_character_set(NumberSet.from_integer(number))
+
+def snap_hex_number_4(stream, PatternDict=None, DfaRequiredF=True):
+    number = __parse_hex_number(sh, 4)
+    return DFA.from_character_set(NumberSet.from_integer(number))
+
+def snap_hex_number_6(stream, PatternDict=None, DfaRequiredF=True):
+    number = __parse_hex_number(sh, 6)
+    return DFA.from_character_set(NumberSet.from_integer(number))
+
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
 CommandDB = sorted([
    # Note, that there are backlashed elements that may appear also in strings.
-   # \a, \X, ... those are not treated here. They are treated in 
+   # \a, \r, ... those are not treated here. They are treated in 
    # 'snap_backslashed_character()'.
+   ("x",            snap_hex_number_2),          # OK
+   ("X",            snap_hex_number_4),          # OK
+   ("U",            snap_hex_number_6),          # OK
+   # Case folding, Reversion
    ("C",            snap_case_folded_pattern),   # OK
    ("R",            snap_reverse),               # OK
    # Unicode Property Sets
@@ -1170,3 +1186,5 @@ def __error_check(ConditionLine, ConditionStream, Sm, stream, Name):
 
     if condition_n > 1:
         error.log("More than one %s." % Name, stream)
+        # mention only to prevent 'unused'
+        __debug_print_stream("<none>", stream)

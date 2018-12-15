@@ -39,7 +39,6 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_name", "line_n", "mode_name
 
     @staticmethod
     def from_FileHandle_and_Reference(FhWithReferenceSr):
-        result    = SourceRef.from_FileHandle(FhWithReferenceSr)
         file_name = FhWithReferenceSr.reference_sr.file_name
         line_n    = get_current_line_info_number(FhWithReferenceSr) \
                     + FhWithReferenceSr.reference_sr.line_n
