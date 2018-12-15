@@ -13,4 +13,5 @@
   [OK]   12-EngineEncoding/CMakeLists.txt (73 lines)
   [OK]   13-MultipleLexers/CMakeLists.txt (59 lines)
   [OK]   14-MultipleLexersSameToken/CMakeLists.txt (67 lines)
-<terminated 15>
+  [OK]   15-FuzzyMatch/CMakeLists.txt (50 lines)
+<terminated 16>
