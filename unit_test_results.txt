@@ -1000,9 +1000,9 @@ quex/TESTS/code/TEST                                                 <no date>
         git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .....................................[FAIL]
+                          real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ..........................................[FAIL]
+        pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1020,8 +1020,6 @@ quex/TESTS/code/TEST                                                 <no date>
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
-    [FAIL] function-check.sh _ real
-    [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -2052,11 +2050,13 @@ quex/input/regular_expression/TEST                                   <no date>
                           set ........................................[OK]
  * DFA Pattern Matching
         test-pattern-matching.py .....................................[OK]
+ * Example calls to every element in CommandDB
+        test-CommandDB.py ..................................[NO GOOD FILE]
  * Operations
-        test-operations.py 0 .......................................[FAIL]
-                           1 .......................................[FAIL]
-                           2 .......................................[FAIL]
-                           3 .......................................[FAIL]
+        test-operations.py 0 .........................................[OK]
+                           1 .........................................[OK]
+                           2 .........................................[OK]
+                           3 .........................................[OK]
                            special ...................................[OK]
  * Transformations
         test-transformation.py .......................................[OK]
@@ -2114,7 +2114,7 @@ quex/input/regular_expression/TEST                                   <no date>
     parse macro argument setting.
         test-define-parse_argument_setting.py dfa-good ...............[OK]
                                               integer-good ...........[OK]
-                                              miss-typed ...........[FAIL]
+                                              miss-typed .............[OK]
                                               set-good ...............[OK]
 
  * Unicode properties:
@@ -2128,11 +2128,7 @@ quex/input/regular_expression/TEST                                   <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] test-operations.py _ 0
-                            \__ 1
-                            \__ 2
-                            \__ 3
-    [FAIL] test-define-parse_argument_setting.py _ miss-typed
+    [FAIL] test-CommandDB.py
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -3514,6 +3510,7 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
+    [NO GOOD FILE] test-CommandDB.py
 ===============================================================================
 
 SUMMARY:
@@ -3525,7 +3522,7 @@ SUMMARY:
            59      [OK] ..../Cpp/TEST                                                 
            4       [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        3  10    [FAIL] ........../code/TEST                                          
+        1  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../did-you-mean/TEST                                  
            2       [OK] ........../documentation/TEST                                 
@@ -3576,18 +3573,18 @@ SUMMARY:
            62      [OK] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-        5  33    [FAIL] ........../regular_expression/TEST                            
+        1  34    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _           ___            
-    |  ___|_ _(_) |___      / _ \     __  __
-    | |_ / _` | | / __|    | (_) |    \ \/ /
-    |  _| (_| | | \__ \     \__, |     >  < 
-    |_|  \__,_|_|_|___/       /_/     /_/\_\
-                                                                   (1789 tests)
+     _____     _ _       _____     _          
+    |  ___|_ _(_) |___  |_   _| __(_) ___ ___ 
+    | |_ / _` | | / __|   | || '__| |/ __/ _ \
+    |  _| (_| | | \__ \   | || |  | | (_|  __/
+    |_|  \__,_|_|_|___/   |_||_|  |_|\___\___|
+                                                                   (1790 tests)
 
 ===============================================================================

@@ -48,6 +48,7 @@ from   quex.input.regular_expression.macro                      import PatternSh
 import quex.input.regular_expression.property                   as     unicode_property
 from   quex.input.regular_expression.pattern                    import Pattern_Prep
 import quex.input.regular_expression.snap_backslashed_character as snap_backslashed_character
+from   quex.input.regular_expression.snap_backslashed_character import __parse_hex_number
 import quex.input.regular_expression.snap_character_string      as snap_character_string
 from   quex.input.regular_expression.debug                      import __debug_entry, \
                                                                        __debug_exit, \
@@ -402,18 +403,22 @@ def snap_command(stream, PatternDict):
     stream.seek(pos)
     identifier = read_identifier(stream)
     if not identifier:         stream.seek(pos); return None
-    pos = stream.tell()
-
-    error.verify_word_in_list(identifier, [x[0] for x in CommandDB],
-                              "Unidentified command '\\%s'." % identifier,
-                              stream, ExitF=False)
 
     for command_str, snap_function in CommandDB:
         if identifier == command_str:
             return snap_function(stream, PatternDict)
 
-    print "#command_str:", command_str
-    return None
+    
+    for command_str, snap_function in CommandDB:
+        if not identifier.startswith(command_str): continue
+        for i in range(len(command_str)):
+            if identifier[i] != command_str[i]: break
+        stream.seek(pos + i + 1)
+        return snap_function(stream, PatternDict)
+
+    error.verify_word_in_list(identifier, [x[0] for x in CommandDB],
+                              "Unidentified command '\\%s'." % identifier,
+                              stream)
     
 def snap_non_control_character(stream, PatternDict):
     __debug_entry("non-control characters", stream)
@@ -793,15 +798,15 @@ def snap_unicode_property_E(stream, PatternDict=None, DfaRequiredF=True):
     else:            return result
 
 def snap_hex_number_2(stream, PatternDict=None, DfaRequiredF=True):
-    number = __parse_hex_number(sh, 2)
+    number = __parse_hex_number(stream, 2)
     return DFA.from_character_set(NumberSet.from_integer(number))
 
 def snap_hex_number_4(stream, PatternDict=None, DfaRequiredF=True):
-    number = __parse_hex_number(sh, 4)
+    number = __parse_hex_number(stream, 4)
     return DFA.from_character_set(NumberSet.from_integer(number))
 
 def snap_hex_number_6(stream, PatternDict=None, DfaRequiredF=True):
-    number = __parse_hex_number(sh, 6)
+    number = __parse_hex_number(stream, 6)
     return DFA.from_character_set(NumberSet.from_integer(number))
 
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
