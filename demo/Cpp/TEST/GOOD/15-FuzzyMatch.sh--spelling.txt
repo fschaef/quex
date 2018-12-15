@@ -19,5 +19,5 @@ Analysing file 'spelling.txt'
     no match for 'koncsience'. Did you mean 'conscience'?
     no match for 'playrweight'. Did you mean 'playwright'?
     no match for 'seashell'
-<TERMINATION>
+
 VALGRIND:   All heap blocks were freed -- no leaks are possible

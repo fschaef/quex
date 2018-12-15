@@ -45,7 +45,7 @@ from   quex.input.code.base                                   import SourceRef
 
 import quex.input.regular_expression.traditional_character_set  as     traditional_character_set
 from   quex.input.regular_expression.macro                      import PatternShorthand
-import quex.input.regular_expression.property                   as     property
+import quex.input.regular_expression.property                   as     unicode_property
 from   quex.input.regular_expression.pattern                    import Pattern_Prep
 import quex.input.regular_expression.snap_backslashed_character as snap_backslashed_character
 import quex.input.regular_expression.snap_character_string      as snap_character_string
@@ -399,17 +399,10 @@ def snap_command(stream, PatternDict):
     if char_code is not None:
         return DFA.from_character_set(NumberSet.from_integer(char_code))
 
-    stream.seek(pos-1)
-    trigger_set = snap_property_set(stream)
-    if trigger_set is not None: 
-        return DFA.from_character_set(trigger_set)
-
     stream.seek(pos)
     identifier = read_identifier(stream)
     if not identifier:         stream.seek(pos); return None
     pos = stream.tell()
-    if not check(stream, "{"): stream.seek(pos); return None
-    stream.seek(pos)
 
     error.verify_word_in_list(identifier, [x[0] for x in CommandDB],
                               "Unidentified command '\\%s'." % identifier,
@@ -769,6 +762,36 @@ def snap_ed_pseudo_damerau(stream, PatternDict):
     return _snap_call_ed_function(stream, "EdPseudoDamerau", pseudo_damerau.do, 
                                   variable_list, PatternDict)
 
+def snap_unicode_property_P(stream, PatternDict=None, DfaRequiredF=True):
+    stream.seek(-2, 1)
+    result = unicode_property.do(stream)
+    if DfaRequiredF: return DFA.from_character_set(result)
+    else:            return result
+
+def snap_unicode_property_N(stream, PatternDict=None, DfaRequiredF=True):
+    stream.seek(-2, 1)
+    result = unicode_property.do_shortcut(stream, "N", "na") # UCS Property: Name
+    if DfaRequiredF: return DFA.from_character_set(result)
+    else:            return result
+
+def snap_unicode_property_G(stream, PatternDict=None, DfaRequiredF=True):
+    stream.seek(-2, 1)
+    result = unicode_property.do_shortcut(stream, "G", "gc") # UCS Property: General_Category
+    if DfaRequiredF: return DFA.from_character_set(result)
+    else:            return result
+
+def snap_unicode_property_E(stream, PatternDict=None, DfaRequiredF=True):
+    skip_whitespace(stream)
+    if check(stream, "{") == False:
+        error.log("Missing '{' after '\\E'.", stream)
+    encoding_name = snap_until(stream, "}").strip()
+    result = codec_db.get_supported_unicode_character_set(encoding_name)
+    if result is None:
+        error.log("Error occured at this place.", stream)
+
+    if DfaRequiredF: return DFA.from_character_set(result)
+    else:            return result
+
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
 CommandDB = sorted([
    # Note, that there are backlashed elements that may appear also in strings.
@@ -776,6 +799,11 @@ CommandDB = sorted([
    # 'snap_backslashed_character()'.
    ("C",            snap_case_folded_pattern),   # OK
    ("R",            snap_reverse),               # OK
+   # Unicode Property Sets
+   ("P",            snap_unicode_property_P),    # OK
+   ("N",            snap_unicode_property_N),    # OK
+   ("G",            snap_unicode_property_G),    # OK
+   ("E",            snap_unicode_property_E),    # OK
    # DFA Algebra
    ("Intersection", snap_intersection),          # OK
    ("Union",        snap_union),                 # OK
@@ -915,24 +943,10 @@ def snap_set_expression(stream, PatternDict):
 def snap_property_set(stream):
     position = stream.tell()
     x = stream.read(2)
-    if   x == "\\P": 
-        stream.seek(position)
-        return property.do(stream)
-    elif x == "\\N": 
-        stream.seek(position)
-        return property.do_shortcut(stream, "N", "na") # UCS Property: Name
-    elif x == "\\G": 
-        stream.seek(position)
-        return property.do_shortcut(stream, "G", "gc") # UCS Property: General_Category
-    elif x == "\\E": 
-        skip_whitespace(stream)
-        if check(stream, "{") == False:
-            error.log("Missing '{' after '\\E'.", stream)
-        encoding_name = snap_until(stream, "}").strip()
-        result = codec_db.get_supported_unicode_character_set(encoding_name)
-        if result is None:
-            error.log("Error occured at this place.", stream)
-        return result
+    if   x == "\\P": return snap_unicode_property_P(stream, DfaRequiredF=False)
+    elif x == "\\N": return snap_unicode_property_N(stream, DfaRequiredF=False)
+    elif x == "\\G": return snap_unicode_property_G(stream, DfaRequiredF=False)
+    elif x == "\\E": return snap_unicode_property_E(stream, DfaRequiredF=False)
     else:
         stream.seek(position)
         return None

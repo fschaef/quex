@@ -8,8 +8,9 @@
      const char*        file_name = (const char*)NULL;
 
      if( argc < 2 ) { printf("Missing file name.\n"); exit(-1); }
+     file_name = &argv[1][0];
      
-     TolerantLex_from_file_name(&tlex, &argv[1][0], /* Converter */NULL);
+     TolerantLex_from_file_name(&tlex, file_name, /* Converter */NULL);
 
      while( tlex.error_code == E_Error_None ) {
          tlex.receive(&tlex, &token_p);
