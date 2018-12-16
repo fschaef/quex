@@ -1,15 +1,5 @@
 Next Release:
 
-(/) Complete CMakeLists.txt files for demos.
-(/) UTs on CMakeLists.txt in demo/
-(/) Migrate repository to git
-(/) pattern defition macros/functions
-(/) Edit Distance functions: insert, delete, and substitute, transpose
-(/) Levenstein Automaton.
-(/) Pseudo-Damerau Automaton.
-(/) Refactored NFA to DFA
-(/) 15-FuzzyMatch: Demo on EditDistance Match with Levenstein and Damerau
-
 (w)  Documentation, Documentation, Documentation 
      (/) Make It!
      (/) Basic Concepts
