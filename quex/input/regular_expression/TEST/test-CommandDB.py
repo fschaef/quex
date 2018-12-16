@@ -18,7 +18,7 @@ if "--hwut-info" in sys.argv:
     
 example_db = {
    "x":            "\\x42",
-   "X":            "\\X0042",
+   "X":            "\\X2022",
    "U":            "\\U000042",
    # Case folding, Reversion
    "C":            ["\C{a}", "\C(t){i}"],
@@ -76,7 +76,6 @@ def test(Cmd, TestString):
         for test_string in TestString: test(Cmd, test_string)
         return
 
-    core.do(TestString, {}, AllowNothingIsNecessaryF=True)
     try: 
         core.do(TestString, {}, AllowNothingIsNecessaryF=True)
     except:
@@ -87,8 +86,7 @@ def test(Cmd, TestString):
     print "[%s] %s: %s\"%s\"" % (verdict, Cmd, " " * (L - len(Cmd)), TestString)
 
 
-## if True:
-##  cmd = "Crown"
+# for cmd in ("X","x"):
 for cmd in core.CommandDB:
     example_txt = example_db[cmd]
     assert (isinstance(example_txt, str) and example_txt.find(cmd) != -1) \

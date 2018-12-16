@@ -20,7 +20,7 @@
 [  OK] NotBegin:        "\NotBegin{123 ab3}"
 [  OK] Diff:            "\Diff{[012] [1]}"
 [  OK] EdSubstitute:    "\EdSubstitute{ab 2 a b}"
-[  OK] X:               "\X0042"
+[  OK] X:               "\X2022"
 [  OK] CutBegin:        "\CutBegin{123 12}"
 [  OK] Empty:           "A\Empty"
 [  OK] EdInsert:        "\EdInsert{ab 2 a }"

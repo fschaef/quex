@@ -14,8 +14,6 @@ Branch: All graphs from one acceptance state until another acceptance state
 A DFA has, obviously, only one head but potentially more than one tail. 
 """
 from   quex.engine.state_machine.core         import DFA
-from   quex.engine.state_machine.state.core   import DFA_State
-import quex.engine.state_machine.index        as     state_index
 
 def stem(Dfa):
     """Generates a DFA containing a copy of the 'Dfa's graph starting

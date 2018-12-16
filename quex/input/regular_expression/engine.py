@@ -410,7 +410,7 @@ def snap_command(stream, PatternDict):
         return snap_func(stream, PatternDict)
 
     if any(identifier.startswith(letter) for letter in ("x", "X", "U")):
-        stream.seek(pos + 2)
+        stream.seek(pos + 1)
         return CommandDB[identifier[0]](stream, PatternDict)
 
     error.verify_word_in_list(identifier, [x for x in CommandDB],
