@@ -373,7 +373,7 @@ TEST                                                                 <no date>
     1892227 accepted as identifiers in def
         bug-1892227.sh ...............................................[OK]
     1892809 0.20.4 \x, \X, \U accept too many digits
-        bug-1892809.sh ...............................................[OK]
+        bug-1892809.sh .............................................[FAIL]
     1893849 0.20.5 allows engine names that are not valid identifiers
         bug-1893849.sh ...............................................[OK]
     1893874 Missing colon in mode definition crashes 0.20.5
@@ -491,10 +491,12 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-1892809.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -611,9 +613,9 @@ demo/C/TEST                                                          <no date>
  * 11-ManualBufferFilling:
 
     Manual Buffer Filling (w/o Converter)
-        11-ManualBufferFilling.sh feeder-converter ...................[OK]
+        11-ManualBufferFilling.sh feeder-converter .................[FAIL]
                                   feeder-plain .......................[OK]
-                                  gavager-converter ..................[OK]
+                                  gavager-converter ................[FAIL]
                                   gavager-plain ......................[OK]
                                   point-plain ........................[OK]
 
@@ -655,10 +657,13 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 11-ManualBufferFilling.sh _ feeder-converter
+                                   \__ gavager-converter
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -754,9 +759,9 @@ demo/Cpp/TEST                                                        <no date>
  * 11-ManualBufferFilling:
 
     Manual Buffer Filling (w/o Converter)
-        11-ManualBufferFilling.sh feeder-converter ...................[OK]
+        11-ManualBufferFilling.sh feeder-converter .................[FAIL]
                                   feeder-plain .......................[OK]
-                                  gavager-converter ..................[OK]
+                                  gavager-converter ................[FAIL]
                                   gavager-plain ......................[OK]
                                   point-plain ........................[OK]
 
@@ -798,10 +803,13 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 11-ManualBufferFilling.sh _ feeder-converter
+                                   \__ gavager-converter
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -997,12 +1005,12 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ..............................................[FAIL]
+        git-status.sh ................................................[OK]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ............................................[OK]
+        pyflakes-check.sh ..........................................[FAIL]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1019,7 +1027,7 @@ quex/TESTS/code/TEST                                                 <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] git-status.sh
+    [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1979,7 +1987,7 @@ quex/engine/state_machine/TEST                                       <no date>
         test-count_character_n.py BeginOfLine ........................[OK]
                                   Normal .............................[OK]
     Characters of different horizontal sizes.
-        test-count_character_n-2.py Different ........................[OK]
+        test-count_character_n-2.py Different ......................[FAIL]
                                     Grid .............................[OK]
                                     Grid-BOL .........................[OK]
                                     Same .............................[OK]
@@ -2020,6 +2028,7 @@ quex/engine/state_machine/TEST                                       <no date>
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] test-StateMachine-epsilon-closure.py
+    [FAIL] test-count_character_n-2.py _ Different
 ===============================================================================
                                                                                
                              Testing Mode Parsing                              
@@ -2050,8 +2059,6 @@ quex/input/regular_expression/TEST                                   <no date>
                           set ........................................[OK]
  * DFA Pattern Matching
         test-pattern-matching.py .....................................[OK]
- * Example calls to every element in CommandDB
-        test-CommandDB.py ..................................[NO GOOD FILE]
  * Operations
         test-operations.py 0 .........................................[OK]
                            1 .........................................[OK]
@@ -2060,6 +2067,8 @@ quex/input/regular_expression/TEST                                   <no date>
                            special ...................................[OK]
  * Transformations
         test-transformation.py .......................................[OK]
+ * Very basic examples for all commands in CommandDB
+        test-CommandDB.py ............................................[OK]
 
  * Backslashed Characters:
 
@@ -2123,12 +2132,10 @@ quex/input/regular_expression/TEST                                   <no date>
         test-properties-2.py .........................................[OK]
     Simple
         test-properties.py ...........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-CommandDB.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -3510,16 +3517,15 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
-    [NO GOOD FILE] test-CommandDB.py
 ===============================================================================
 
 SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           240     [OK] TEST                                                          
-           59      [OK] demo/C/TEST                                                   
-           59      [OK] ..../Cpp/TEST                                                 
+        1  240   [FAIL] TEST                                                          
+        2  59    [FAIL] demo/C/TEST                                                   
+        2  59    [FAIL] ..../Cpp/TEST                                                 
            4       [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         1  10    [FAIL] ........../code/TEST                                          
@@ -3560,7 +3566,7 @@ SUMMARY:
            40      [OK] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
-        1  58    [FAIL] .........../state_machine/TEST                                
+        2  58    [FAIL] .........../state_machine/TEST                                
            9       [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
            5       [OK] ......................................./fundamental_laws/TEST 
@@ -3573,18 +3579,18 @@ SUMMARY:
            62      [OK] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-        1  34    [FAIL] ........../regular_expression/TEST                            
+           34      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _       _____     _          
-    |  ___|_ _(_) |___  |_   _| __(_) ___ ___ 
-    | |_ / _` | | / __|   | || '__| |/ __/ _ \
-    |  _| (_| | | \__ \   | || |  | | (_|  __/
-    |_|  \__,_|_|_|___/   |_||_|  |_|\___\___|
+     _____     _ _           ___            
+    |  ___|_ _(_) |___      ( _ )     __  __
+    | |_ / _` | | / __|     / _ \     \ \/ /
+    |  _| (_| | | \__ \    | (_) |     >  < 
+    |_|  \__,_|_|_|___/     \___/     /_/\_\
                                                                    (1790 tests)
 
 ===============================================================================
