@@ -1,3 +1,5 @@
+-- Stem and Branches --> Stem and Crown (tree analogy)
+
 -- edit distance (insert, delete, substitute) only make sense in DFAs
    that match a finite set of lexemes 
    => Cannot be applied to DFAs with loops in it.

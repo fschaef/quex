@@ -396,7 +396,8 @@ def snap_command(stream, PatternDict):
     global CommandDB
     pos = stream.tell()
 
-    char_code = snap_backslashed_character.do(stream, ExceptionOnNoMatchF=False, HexNumbersF=False)
+    char_code = snap_backslashed_character.do(stream, ExceptionOnNoMatchF=False, 
+                                              HexNumbersF=False)
     if char_code is not None:
         return DFA.from_character_set(NumberSet.from_integer(char_code))
 
@@ -404,19 +405,15 @@ def snap_command(stream, PatternDict):
     identifier = read_identifier(stream)
     if not identifier:         stream.seek(pos); return None
 
-    for command_str, snap_function in CommandDB:
-        if identifier == command_str:
-            return snap_function(stream, PatternDict)
+    snap_func = CommandDB.get(identifier)
+    if snap_func:
+        return snap_func(stream, PatternDict)
 
-    
-    for command_str, snap_function in CommandDB:
-        if not identifier.startswith(command_str): continue
-        for i in range(len(command_str)):
-            if identifier[i] != command_str[i]: break
-        stream.seek(pos + i + 1)
-        return snap_function(stream, PatternDict)
+    if any(identifier.startswith(letter) for letter in ("x", "X", "U")):
+        stream.seek(pos + 2)
+        return CommandDB[identifier[0]](stream, PatternDict)
 
-    error.verify_word_in_list(identifier, [x[0] for x in CommandDB],
+    error.verify_word_in_list(identifier, [x for x in CommandDB],
                               "Unidentified command '\\%s'." % identifier,
                               stream)
     
@@ -536,13 +533,13 @@ def snap_sanitizer(stream, PatternDict):
     result = snap_curly_bracketed_expression(stream, PatternDict, "sanatizer operator", "A")[0]
     return sanitizer.do(result)
 
-def snap_head(stream, PatternDict):
-    result = snap_curly_bracketed_expression(stream, PatternDict, "\\Head", "A")[0]
-    return stem_and_branches.head(result)
+def snap_stem(stream, PatternDict):
+    result = snap_curly_bracketed_expression(stream, PatternDict, "\\Stem", "A")[0]
+    return stem_and_branches.stem(result)
 
-def snap_tails(stream, PatternDict):
-    result = snap_curly_bracketed_expression(stream, PatternDict, "\\Head", "A")[0]
-    return stem_and_branches.tails(result)
+def snap_crown(stream, PatternDict):
+    result = snap_curly_bracketed_expression(stream, PatternDict, "\\Crown", "A")[0]
+    return union.do(stem_and_branches.branches(result))
 
 def snap_anti_pattern(stream, PatternDict):
     result = snap_curly_bracketed_expression(stream, PatternDict, "anti-pattern operator", "A")[0]
@@ -729,7 +726,7 @@ def snap_ed_substitution(stream, PatternDict):
                                    Argument("set",     "substitute_set",      NumberSet_All())], PatternDict)
 
 def snap_ed_substitution_n(stream, PatternDict):
-    return _snap_call_ed_function(stream, "EdSubstituteN", edit_distance.substitute_n, 
+    return _snap_call_ed_function(stream, "EdSubstituteN", edit_distance.substitute, 
                                   [Argument("integer", "substitution_number", 0), 
                                    Argument("set",     "concerned_cs",        NumberSet_All()),
                                    Argument("set",     "substitute_set",      NumberSet_All())], PatternDict)
@@ -810,64 +807,62 @@ def snap_hex_number_6(stream, PatternDict=None, DfaRequiredF=True):
     return DFA.from_character_set(NumberSet.from_integer(number))
 
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
-CommandDB = sorted([
+CommandDB = {
    # Note, that there are backlashed elements that may appear also in strings.
    # \a, \r, ... those are not treated here. They are treated in 
    # 'snap_backslashed_character()'.
-   ("x",            snap_hex_number_2),          # OK
-   ("X",            snap_hex_number_4),          # OK
-   ("U",            snap_hex_number_6),          # OK
+   "x":            snap_hex_number_2,
+   "X":            snap_hex_number_4,
+   "U":            snap_hex_number_6,
    # Case folding, Reversion
-   ("C",            snap_case_folded_pattern),   # OK
-   ("R",            snap_reverse),               # OK
+   "C":            snap_case_folded_pattern,
+   "R":            snap_reverse,
    # Unicode Property Sets
-   ("P",            snap_unicode_property_P),    # OK
-   ("N",            snap_unicode_property_N),    # OK
-   ("G",            snap_unicode_property_G),    # OK
-   ("E",            snap_unicode_property_E),    # OK
+   "P":            snap_unicode_property_P,
+   "N":            snap_unicode_property_N,
+   "G":            snap_unicode_property_G,
+   "E":            snap_unicode_property_E,
    # DFA Algebra
-   ("Intersection", snap_intersection),          # OK
-   ("Union",        snap_union),                 # OK
-   ("Not",          snap_complement),            # OK
-   ("Diff",         snap_difference),            # OK
-   ("SymDiff",      snap_symmetric_difference),  # OK
-   ("Universal",    snap_universal),             #
-   ("Empty",        snap_empty),                 # 
+   "Intersection": snap_intersection,
+   "Union":        snap_union,
+   "Not":          snap_complement,
+   "Diff":         snap_difference,
+   "SymDiff":      snap_symmetric_difference,
+   "Universal":    snap_universal,
+   "Empty":        snap_empty,
    # Helpers
-   ("Nothing",      snap_nothing),               # OK
-   ("Any",          snap_any),                   # OK
-   ("Sanitize",     snap_sanitizer),             # 
-   ("A",            snap_anti_pattern),          # OK
+   "Nothing":      snap_nothing,
+   "Any":          snap_any,
+   "Sanitize":     snap_sanitizer,
+   "A":            snap_anti_pattern,
    #
-   ("Head",         snap_head),                  # OK
-   ("Tails",        snap_tails),                 # OK
+   "Stem":         snap_stem,
+   "Crown":        snap_crown,
    #
-   ("Begin",        snap_begin),                 # OK
-   ("End",          snap_end),                   # OK
-   ("In",           snap_in),                    # OK
-   ("NotBegin",     snap_not_begin),             # OK
-   ("NotEnd",       snap_not_end),               # OK
-   ("NotIn",        snap_not_in),                # OK
+   "Begin":        snap_begin,
+   "End":          snap_end,
+   "In":           snap_in,
+   "NotBegin":     snap_not_begin,
+   "NotEnd":       snap_not_end,
+   "NotIn":        snap_not_in,
    #
-   ("CutBegin",     snap_cut_begin),             # OK
-   ("CutEnd",       snap_cut_end),               # OK
-   ("LeaveBegin",   snap_leave_begin),           # OK
-   ("LeaveEnd",     snap_leave_end),             # OK
+   "CutBegin":     snap_cut_begin,
+   "CutEnd":       snap_cut_end,
+   "LeaveBegin":   snap_leave_begin,
+   "LeaveEnd":     snap_leave_end,
    #
    # Edit Distance / Levenstein Distance
-   ("EdInsert",      snap_ed_insertion),          # Set of Patterns that can be build by N insertions
-   ("EdInsertN",     snap_ed_insertion_n),        # Set of Patterns that can be build by N insertions
-   ("EdDelete",      snap_ed_deletion),           # Set of Patterns that can be build by N deletions
-   ("EdDeleteN",     snap_ed_deletion_n),         # Set of Patterns that can be build by N deletions
-   ("EdSubstitute",  snap_ed_substitution),       # Set of Patterns that can be build by N replacements 
-   ("EdSubstituteN", snap_ed_substitution_n),     # Set of Patterns that can be build by N replacements 
-   ("EdTranspose",   snap_ed_transposition),      # Set of Patterns that can be build by N transpositions 
-   ("EdTransposeN",  snap_ed_transposition_n),    # Set of Patterns that can be build by N transpositions 
-   ("EdLevenshtein", snap_ed_levenshtein),        # Set of Patterns w/ Levenshtein distance <= N
-   ("EdPseudoDamerau", snap_ed_pseudo_damerau),   # Set of Patterns w/ Damerau distance <= N
-
-   # Sort by length (longest first), then sort by name
-], key=lambda x: (-len(x[0]), x[0]))
+   "EdInsert":        snap_ed_insertion,
+   "EdInsertN":       snap_ed_insertion_n,
+   "EdDelete":        snap_ed_deletion,
+   "EdDeleteN":       snap_ed_deletion_n,
+   "EdSubstitute":    snap_ed_substitution,
+   "EdSubstituteN":   snap_ed_substitution_n,
+   "EdTranspose":     snap_ed_transposition,
+   "EdTransposeN":    snap_ed_transposition_n,
+   "EdLevenshtein":   snap_ed_levenshtein,
+   "EdPseudoDamerau": snap_ed_pseudo_damerau,
+}
 
 special_character_set_db = {
     # The closing ']' is to trigger the end of the traditional character set

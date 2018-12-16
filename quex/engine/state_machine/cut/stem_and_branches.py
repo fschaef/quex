@@ -81,34 +81,28 @@ def __clone_until_acceptance(Dfa, StartSi):
 
     RETURNS: DFA containing the graph.
     """
-    correspondance_db = {
-        si: state_index.get() for si in Dfa.states
-    }
-    result = DFA(InitStateIndex = correspondance_db[StartSi],
+    result = DFA(InitStateIndex = StartSi,
                  AcceptanceF    = Dfa.states[StartSi].is_acceptance())
 
-    work_set = set([ StartSi ])
+    work_set = set([StartSi])
     done_set = set([StartSi])
     while work_set:
-        si    = work_set.pop()
+        si = work_set.pop()
         state = Dfa.states[si]
+        done_set.add(si)
 
-        if si == Dfa.init_state_index:
-            result_state       = result.get_init_state()
-            target_si_iterable = state.target_map.get_target_state_index_list()
-        elif not state.is_acceptance():
-            result_state       = state.clone(correspondance_db)
-            target_si_iterable = state.target_map.get_target_state_index_list()
-        else:
-            result_state       = DFA_State()
-            result_state.set_acceptance()
+        if state.is_acceptance() and si != Dfa.init_state_index:
             target_si_iterable = []
+            result.states[si]  = state.clone()
+            result.states[si].target_map.clear()
+        else:
+            result.states[si]  = state
+            target_si_iterable = state.target_map.get_target_state_index_list()
 
         work_set.update(
-            target_si 
+            target_si
             for target_si in target_si_iterable if target_si not in done_set
         )
-        result.states[correspondance_db[si]] = result_state
 
-    return result
+    return result.clone()
 
