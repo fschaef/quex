@@ -1,3 +1,7 @@
+-- Mention: Howto generate greedy-match like behavior with 
+     on_failure { self.undo(); goto NEXT_MODE; }
+   see 15-FuzzyMatch/spelling.qx
+
 -- Stem and Branches --> Stem and Crown (tree analogy)
 
 -- edit distance (insert, delete, substitute) only make sense in DFAs

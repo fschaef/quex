@@ -3,11 +3,11 @@
 Character Set Expressions
 ==========================
 
-Character set expressions are a tool to combine, filter and or select character
-ranges conveniently. The character set expression ``[:alpha:]``, for example
-matches all characters that are letters, i.e.  anything integer that corresponds
-to the ASCII/Unicode values from from `a` (0x61) to `z` (0x7a) and `A` (0x41)
-to `Z` (0x5A). It is part of the POSIX bracket expressions :ref:`Burns2001real` which
+Character set expressions select, filter and or combine character ranges
+conveniently. The character set expression ``[:alpha:]``, for example matches
+all characters that are letters, i.e.  anything integer that corresponds to the
+ASCII/Unicode values from from `a` (0x61) to `z` (0x7a) and `A` (0x41) to `Z`
+(0x5A). It is part of the POSIX bracket expressions :ref:`Burns2001real` which
 are listed below.  Further, this section explains how sets can be generated
 from other sets via the operations *union*, *intersection*, *difference*, and
 *complement*.
@@ -45,7 +45,7 @@ considered as explained in section :ref:`sec:ucs-properties`. In particular, it
 is advisable to use ``\P{ID_Start}``, ``\P{ID_Continue}``, ``\P{Hex_Digit}``,
 ``\P{White_Space}``, and ``\G{Nd}``.
 
-Character sets can be defined and expanded in ``define`` sections the same way
+Character sets can be defined and expanded in ``define`` sections in the same way
 as regular expressions. Character set operations may then be applied to complex
 hierarchical set descriptions. The available operations correspond to those of
 *algebra of sets* :cite:`Quine1969set` and are listed in table

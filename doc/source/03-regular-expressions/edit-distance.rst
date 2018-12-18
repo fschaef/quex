@@ -3,20 +3,20 @@ _sec:edit_distance:
 Edit Distance
 =============
 
-The *edit distance* quantifies the dissimilarity of two lexemes. It
-is equal to the minimum number of operations required to transform into the
-other :cite:`wiki:EditDistance`. It is applied, for example, in spelling
-correction, fuzzy matching, and analysis of similarities in DNA strings. With a
-given 'nominal DFA', Quex is able to produce DFAs that matche lexemes with a
-specific edit distances to the ones of the nominal DFA. Notably, the edit
-distance functions are designed for non-cyclic DFAs, i.e. those which do not
-contain arbitrary reptitions. The procedures still operate on cyclic DFAs
-(issuing a warning) but but the result may not be as expected.
+*Edit distance* quantifies the dissimilarity of two lexemes. It is equal to the
+minimum number of operations required to transform one lexeme into the other
+:cite:`wiki:EditDistance`. It is applied, for example, in spelling correction,
+fuzzy matching, and analysis of similarities in DNA strands. With a given
+nominal DFA, Quex is able to produce DFAs that matche lexemes with a specific
+edit distances to the ones matched by the nominal DFA. Notably, the edit distance
+functions are designed for non-cyclic DFAs, i.e. those which do not contain
+arbitrary repetitions. The procedures still operate on cyclic DFAs (issuing a
+warning) but but the result may not be as expected.
 
-The operations that define this distance are 'insert', 'delete', 'substitute',
-and 'transpose'. These operations generate DFAs that match a fuzzy version of
-what is matched by some nominal DFA. The following is a list of commands to
-generate such modified DFAs.
+Operations that define applied to define an edit distance are 'insert',
+'delete', 'substitute', and 'transpose'. These operations generate DFAs that
+match a fuzzy version of what is matched by some nominal DFA. The following is
+a list of commands to generate such modified DFAs.
 
 .. describe:: \EdInsertN{Dfa Number Cs}
 
@@ -38,9 +38,9 @@ generate such modified DFAs.
 
 There is a naming scheme for edit distance operations. ``\EdOperation``
 (without the *N* suffix) means 'matching the nominal lexemes and those achieved
-with upto ``N`` operations'. ``\EdOperationN`` (with the *N* suffix) means
-'matching only those lexemes achieved by ``N`` operations'. Accordingly,
-the remaining operations are defined.
+with up to ``N`` operations'. ``\EdOperationN`` (with the *N* suffix) means
+'matching only those lexemes achieved by precisely ``N`` operations'.
+Accordingly, the remaining operations are defined.
 
 .. describe:: \EdDeleteN{Dfa Number Cs}
 
@@ -96,7 +96,7 @@ deviation can be tolerated.
    by ``Dfa``.
 
 A variant of the Levenshtein distance is the Damerau-Levenshtein distance. It
-includes the *transposition* operation :cite:`brill2000`. To mimik the behavior
+includes the *transposition* operation :cite:`brill2000`. To mimic the behavior
 of a Damerau-Levenshtein automata, a *pseudo-damerau* DFA may be generated. The
 automaton is implemented as follows: For each number from 0 to the maximum edit
 distance N, derive a pair *(i, N-i)* where *i* is the number of allowed
@@ -115,42 +115,125 @@ The automaton is called a *pseudo*, i.e. seemingly, because it does not cover
 the complete set of lexemes with a specific Damerau-Levenshtein distance of
 ``N`` [#f2]_. It only applies transpositions on the original nominal lexemes.
 For example, a lexeme achieved by a deletion and a subsequent transposition is
-not necessarily matched [f#2]_.  
+not necessarily matched [f#2]_. The computation required for ``\EdPseudoDamerau``
+tends to be enormous. Whenever practical, a simple Levenshtein automata on
+a transposed DFA shall do, i.e. instead of::
 
-Applications of edit distance operations are manigfold and exceed the domain of
-fuzzy matching by far. For example, the deletion may be applied to match against
-words in Arabic or Hebrew with and without diacricts, i.e. with and without 
-vowelization, as shown in the following example.
+     \EdPseudoDamerau{"world" 4 [a-z] [a-z] [a-z] [a-z] [a-z]}
 
-#TODO refine examples once their counterpart in 'demo' is implemented.
+a simpler version
+
+     \EdLevenshtein{\EdTransposeN{"world" 1 N [a-z]} 3 [a-z] [a-z] [a-z] [a-z]}
+
+might do as well.  
+
+Applications
+------------
+
+The following paragraphs pinpoint the wide range of applications for edit
+distance based DFA generation.
+
+Diacritic Tolerance
+###################
+
+The deletion may be applied to match against words in Arabic or Hebrew with and
+without diacricts, i.e. with and without vowelization, as shown in the
+following for Arabic.
+
+    define {
+        // Arabic Vowelization: 
+        //    U+064B Fathatan     U+064C Dammatan     U+064D Kasratan     
+        //    U+064E Fatha        U+064F Damma        U+0650 Kasra    
+        //    U+0651 Shadda       U+0652 Sukun        U+0653 Maddah Above 
+        //    U+0654 Hamza Above  U+0655 Hamza Below  U+0656 Subscript Alef 
+        DIACRITICS [\X064B\X064C\X064D\X064E\X064F\X0650\X0651\X0652\X0653\X0654\X0655\X0656]
+
+        // A maximum number of 100 diacritics/word shall do.
+        \macro  ANY(integer N, dfa X): \EdDelete{{X} {N} {DIACRITICS}}
+    }
+
+ With the aforementioned setup, tolerant matching is achieved by the 
+ specification of the full vowelized word in the ``TOL`` macro call
+ preceeded by the number of vowels.
+
+    mode TOLERANT_MATCHER {
+       {ANY العَملِ 3}  // Tolerate up to missing diacrititcs
+    }
+
+Fuzzy Matching and Spelling Error Detection
+###########################################
+
+A classical application of fuzzy matching is the detection of spelling errors
+and the proposition of their correction. For example, it is natural to miss
+a letter when typing quickly such that, for example, the word ``shipment`` is
+written ``shpment``. A DFA that tolerates a deletion from lexemes matching
+``"shipment`` would match the deviating lexeme and ask something like
+'did you mean shipment'. 
+
+A potential problem arises when fuzzy matching DFAs tolerate insertions. Then,
+they are able outrun nominal DFAs by matching longer lexemes.  In other words,
+a fuzzy match would be detected while the original pattern is actually present.
+The solution is a mutual exclusive matching implemented by two modes. The first
+mode is matches the nominal patterns. If none matches, the input position must
+be reset and a mode for fuzzy matching is entered. This is shown in the
+following example.::
+
+    mode PRECISE {
+        AAACAATAAGAA       => QUEX_TKN_AAACAATAAGAA(Lexeme);
+        AAATAAAAATAAGAACAA => QUEX_TKN_AAATAAAAATAAGAACAA(Lexeme);
+        AAATAACAAGAA       => QUEX_TKN_AAATAACAAGAA(Lexeme);
+        on_failure         { self.undo(); self.enter(FUZZY); }
+        // In C:            'self.undo(&self);'
+    }
+
+    mode FUZZY {
+        {TOL AAACAATAAGAA}       => QUEX_TKN_FUZZY_AAACAATAAGAA(Lexeme);
+        {TOL AAATAAAAATAAGAACAA} => QUEX_TKN_FUZZY_AAATAAAAATAAGAACAA(Lexeme);
+        {TOL AAATAACAAGAA}       => QUEX_TKN_FUZZY_AAATAACAAGAA(Lexeme);
+        [ACTG]                   => QUEX_TKN_UNKNOWN(Lexeme);
+    }
+
+where ``TOL`` might be defined as::
+
+    define {
+       ...
+       \macro  TOL(dfa X):
+               \EdPseudoDamerau{{X} 2 [ACTG] [ACTG] [ACTG] [ACTG] [ACTG]}
+       ...
+    }
+
+In languages with delimiters, such as whitespace between lexemes, the problem
+of outrunning is reduced, but not categorily outruled. When parsing English
+texts the lexeme 'world' may be taken as a fuzzy version od 'word'. In such 
+circumstances it may not be necessary to have two separate modes. Instead,
+the fuzzy matchers may be subjected to subtraction of all nominal patterns.::
 
     define {
         ...
-        ARABIC_VOWELS  
-        HEBREW_VOWELS  
-        \macro VOWEL_TOLERANT(dfa Dfa, integer N):
-               \EdDelete{{Dfa} {N} {ARABIC_VOWELS}|{HEBREW_VOWELS}}
+        CS          [a-z]
+        ALL_NOMINAL "word"|"world"
+
+        \macro TOL(dfa X, integer N):
+               \Diff{\EdLevenshtein{{X} {N} {CS} {CS} {CS} {CS}} {ALL_NOMINAL}}
+        ...
     }
 
-    mode TOLERANT_MATCHER {
-       {VOWEL_TOLERANT العَملِ 3}  // Tolerate up to 3 missing diacrititcs
+ The ``\Diff`` operation ensures that a fuzzy matcher produced bz ``TOL`` does
+ not match any lexeme contained in ``ALL_NOMINAL``.
+
+    mode ENGLISH {
+        "word"          => QUEX_TKN_WORD(Lexeme);
+        "world"         => QUEX_TKN_WORLD(Lexeme);
+        {TOL 2 "word"}  => QUEX_TKN_FUZZY_WORD(Lexeme);
+        {TOL 2 "world"} => QUEX_TKN_FUZZY_WORLD(Lexeme);
     }
 
-In particular lexical analyzers may be generated that run only on a single
-lexeme in order to determine an edit distance.
+Edit Distance Measurement
+#########################
 
-TODO: clean up
-    mode L1 { 
-         \Lev{while    1 Cs Cs Cs Cs}  => TKN_WHILE(1); on_failure => GOTO(LEVEL_2); 
-         \Lev{for      1 Cs Cs Cs Cs}  => TKN_DIST(1); on_failure => GOTO(LEVEL_2); 
-         \Lev{if       1 Cs Cs Cs Cs}  => TKN_DIST(1); on_failure => GOTO(LEVEL_2); 
-         \Lev{def      1 Cs Cs Cs Cs}  => TKN_DIST(1); on_failure => GOTO(LEVEL_2); 
-         \Lev{break    1 Cs Cs Cs Cs}  => TKN_DIST(1); on_failure => GOTO(LEVEL_2); 
-         \Lev{continue 1 Cs Cs Cs Cs}  => TKN_DIST(1); on_failure => GOTO(LEVEL_2); 
-    }
-
-Instead of running through a complete input stream the lexer might be fed with 
-a single string, i.e.
+Another application is the very fast determination of a given lexeme with 
+respect to another lexeme, or the determination of the closest lexeme from
+a given bank of lexemes.
 
 .. code-block:: cpp
 

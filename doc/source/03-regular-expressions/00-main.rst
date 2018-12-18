@@ -29,5 +29,5 @@ syntax.
 .. rubric:: Footnotes
 
 .. [#f1] The syntax used follows *Unicode Regular Expressions* (Unicode UTR #18) 
-   only partly.
+         only partly.
 
