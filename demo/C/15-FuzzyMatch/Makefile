@@ -1,4 +1,4 @@
-all: vowel_tolerance dna_statistics spelling
+all: vowel_tolerance dna_statistics spelling measure_edit_distance
 
 CC := gcc -Wall -Werror
 
@@ -13,6 +13,10 @@ dna_statistics: dna.c dna.qx
 spelling: spelling.c spelling.qx
 	quex -i spelling.qx -o SpellLex --language C
 	$(CC)  -I. $< SpellLex/SpellLex.c -o $@ -ggdb
+
+measure_edit_distance: measure_edit_distance.c measure_edit_distance.qx
+	# quex -i measure_edit_distance.qx -o EdLex --language C
+	$(CC)  -I. $< EdLex/EdLex.c -o $@ -ggdb
 	
 clean:
 	rm -rf vowel_tolerance TolerantLex dna_statistics DnaLex spelling SpellLex build

@@ -1,6 +1,7 @@
 Lexer
 TolerantLex
 DnaLex
+EdLex
 vowel_tolerance
 dna_statistics
 SpellLex

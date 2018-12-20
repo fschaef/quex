@@ -1,5 +1,4 @@
 Next Release:
-
 (w)  Documentation, Documentation, Documentation 
      (/) Make It!
      (/) Basic Concepts
@@ -9,6 +8,14 @@ Next Release:
         ()  Pictures for Context-Free REs
         (w) Edit-Distance (Fuzzy Matches)
 ()  High level UTs for \EdTranspose, \EdInsert, ...
+()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.
+()  Pattern-Action Banks in Modes
+    \Bank:Levenshtein: {N}
+       {PATTERN} => QUEX_TKN_PATTERN(Lexeme, ED);
+    \End
+    \Bank:PseudoDamerau: {N}
+       {PATTERN} => QUEX_TKN_PATTERN(Lexeme, ED);
+    \End
 (w) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
 ()  Performance Review: nfa_to_dfa._combine_epsilon_closures()
 ()  Performance Review: CommandTree -- on massive command lists see "demo/C/15-FuzzyMatch/spelling.qx"

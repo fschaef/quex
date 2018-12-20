@@ -3,9 +3,9 @@
 
 void notify(const char* Name, const char* Lexeme);
 
- int main(int argc, char** argv)
- {
-     SpellLex_Token* token_p = 0x0;
+int main(int argc, char** argv)
+{
+     SpellLex_Token* token_p = NULL;
      SpellLex        tlex;
      const char*     file_name = (const char*)NULL;
 
@@ -26,7 +26,7 @@ void notify(const char* Name, const char* Lexeme);
      printf("\n");
      SpellLex_destruct(&tlex);
      return 0;
- }
+}
 
 void notify(const char* Name, const char* Lexeme)
 {

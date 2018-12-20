@@ -11,37 +11,49 @@ character. However, there are other interesting properties that simplify the
 description of regular expressions.
 
 Unicode Standard Properties can be accessed through ``\P{..}`` expressions,
-where the ``P`` stands for property. Properties can be divided into two
+where the ``P`` stands for property. Properties are divided into two
 categories: 
 
-.. describe:: Binary Properties, 
+.. describe:: ``\P{property}`` binary properties
 
-  i.e. properties that a character either has or has not. For example, a
+  i.e. properties that a character either *has or has not*. For example, a
   character is either a white space character or it is not. Sets of characters
-  having a binary property ``binary_property`` can be accessed through
-  ``\P{binary_property}``.
+  having a binary property with the name ``property`` can be accessed through
+  ``\P{property}``.
  
-.. describe:: Non-Binary Properties, 
+.. describe:: ``\P{property=value}`` non-binary properties
 
-  i.e. properties that require a particular value related to it. For example,
-  each character belongs to a certain script. A character belonging to the
-  Greek script has the property 'Script=Greek'. Sets of characters that have a
-  certain property setting can be accessed via ``\P{property=value}``.
+  i.e. properties that express *a particular categorization*. For example,
+  characters may be categorized by the scripts to which they belong (property
+  ``Script``).  For example, α belongs to the Greek script (value ``Greek``).
+  Sets of characters with a setting ``value`` for a property with name
+  ``property`` can be accessed via ``\P{property=value}``.
 
 The result of a ``\P{...}`` expression is always a *set of characters*.
 Therefore, it cannot be used inside a quoted string expression.  For
 convenience, the properties 'Name' and 'General_Category' are provided through
-the shortcuts ``\N{...}`` and ``\G{...}``. Thus, ``\N{MIDDLE DOT}`` is a
-shorthand for ``\P{Name=MIDDLE DOT}`` and ``\G{Uppercase_Letter}`` is a
-shorthand for ``\P{General_Category=Uppercase_Letter}``. 
+shortcuts 
 
-Unicode 8.0 provides more than 17000 character names. To review the complete
-list the standard literature may be referred [#f1]_ . Note also, that names as
-defined in Unicode 1.0 can be accessed through the 'Unicode_1_Name' property.
-This property also contains names of control functions according to ISO 6429
-:cite:`ISO1992_6429`.  Section :ref:`sec:appendix-property-general-category`
-provides detailed information about the property ``General_Category``. At this
-place, information about likely-to-be-used properties is listed. 
+.. describe:: ``\N{string}``
+
+   is a shortcut for ``\P{Name=string}``. For example, ``\N{MIDDLE DOT}`` can
+   be written also as ``\P{Name=MIDDLE DOT}``. Since this property results in a
+   single character, it may be used inside quoted strings.
+
+   Unicode 8.0 provides more than 17000 character names. To review the complete
+   list the standard literature may be referred [#f1]_ . Note also, that names
+   as defined in Unicode 1.0 can be accessed through the 'Unicode_1_Name'
+   property.  This property also contains names of control functions according
+   to ISO 6429 :cite:`ISO1992_6429`.  
+
+.. describe:: ``\G{string}``
+
+   is a shortcut for ``\P{General_Category=string}``. For example,
+   ``\G{Uppercase_Letter}`` is an abbreviation for
+   ``\P{General_Category=Uppercase_Letter}``.  Section
+   :ref:`sec:appendix-property-general-category` provides detailed information
+   about the property ``General_Category``. At this place, information about
+   likely-to-be-used properties is listed. 
 
 As an option to facilitate the specification of property values, wildcards may
 be used inside the property expressions. The ``*``, ``?`` and simple character
@@ -56,12 +68,11 @@ raw databases as provided by the Unicode Consortium and it is likely that
 the property system of any later standard is integrated as soon as it is in a
 major state [#f2]_ . 
 
-Unicode Character Properties are used to define *sets of characters* to be
-matched during lexical analysis. This excludes some properties from
-consideration, namely the properties tagged as `string` property types and the
-'quick-check' properties (Unicode Technical Report UCS #15). The expressions in
-brackets are the aliases that may be used as a shorthand for the full name of
-the property.
+Unicode Character Properties are used to define *sets of characters*.  This
+excludes some properties from consideration, namely the properties tagged as
+``string`` property types and the 'quick-check' properties (Unicode Technical
+Report UCS #15). The expressions in brackets are the aliases that may be used
+as a shorthand for the full name of the property.
 
 .. describe:: Binary Properties
 

@@ -8,15 +8,15 @@ minimum number of operations required to transform one lexeme into the other
 :cite:`wiki:EditDistance`. It is applied, for example, in spelling correction,
 fuzzy matching, and analysis of similarities in DNA strands. With a given
 nominal DFA, Quex is able to produce DFAs that matche lexemes with a specific
-edit distances to the ones matched by the nominal DFA. Notably, the edit distance
+edit distances to the ones matched by the nominal DFA. These edit distance
 functions are designed for non-cyclic DFAs, i.e. those which do not contain
 arbitrary repetitions. The procedures still operate on cyclic DFAs (issuing a
 warning) but but the result may not be as expected.
 
-Operations that define applied to define an edit distance are 'insert',
-'delete', 'substitute', and 'transpose'. These operations generate DFAs that
-match a fuzzy version of what is matched by some nominal DFA. The following is
-a list of commands to generate such modified DFAs.
+Operations subject to edit distance determination are 'insert', 'delete',
+'substitute', and 'transpose'. The according DFA transformations generate DFAs
+that match a fuzzy version of what is matched by the original DFA. The
+following is a list of commands to generate such modified DFAs.
 
 .. describe:: \EdInsertN{Dfa Number Cs}
 
@@ -233,19 +233,71 @@ Edit Distance Measurement
 
 Another application is the very fast determination of a given lexeme with 
 respect to another lexeme, or the determination of the closest lexeme from
-a given bank of lexemes.
+a given bank of lexemes. For given sets of lexemes, a mode for every
+edit distance is determined. The modes are then applied sequentially, from
+the mode for the lowest edit distance to the highest edit distance. The
+first mode that triggers reports the matching lexeme and its edit
+distance. This can be done as in the following example for C.
+
 
 .. code-block:: cpp
 
-    size_t determineLevenshteinDistance(const char* Begin, size_t N) 
-    // Determine Levenshtein distance to closest keyword.
-    {
-        LevLex  levlex(Begin, N);
-        Token*  token_p;
-        lexer->receive(&token_p);
-        if( token->id != TKN_DIST ) return (size_t)-1;
-        else                        return token->number;
+    mode ED_0 {
+        "handkerchief"         => QUEX_TKN_HANDKERCHIEF(number=0);
+        "conscience"           => QUEX_TKN_CONSCIENCE(number=0);
+        "playwright"           => QUEX_TKN_PLAYWRIGHT(number=0);
+        on_failure             { self.undo(&self); self.enter_mode(&self, ED_1); }
     }
+
+    mode ED_1 {
+        {TOL 1 "handkerchief"} => QUEX_TKN_HANDKERCHIEF(number=1);
+        {TOL 1 "conscience"}   => QUEX_TKN_CONSCIENCE(number=1);
+        {TOL 1 "playwright"}   => QUEX_TKN_PLAYWRIGHT(number=1);
+        on_failure             { self.undo(&self); self.enter_mode(&self, ED_2); }
+    }
+
+    mode ED_2 {
+        {TOL 2 "handkerchief"} => QUEX_TKN_HANDKERCHIEF(number=2);
+        {TOL 2 "conscience"}   => QUEX_TKN_CONSCIENCE(number=2);
+        {TOL 2 "playwright"}   => QUEX_TKN_PLAYWRIGHT(number=2);
+        on_failure             { self.undo(&self); self.enter_mode(&self, ED_2); }
+    }
+
+    mode ED_3 {
+        {TOL 3 "handkerchief"} => QUEX_TKN_HANDKERCHIEF(number=3);
+        {TOL 3 "conscience"}   => QUEX_TKN_CONSCIENCE(number=3);
+        {TOL 3 "playwright"}   => QUEX_TKN_PLAYWRIGHT(number=3);
+    }
+
+Omitting the ``on_failure`` handler in the last mode triggers the sending of
+``QUEX_TKN_FAILURE`` in case that no fuzzy matcher matched. An application
+interface for such an edit distance measure function is shown below:
+
+  .. code-block:: cpp
+
+     const char*
+     fuzzy_match(const char* Begin, size_t N, int* edit_distance) {
+     // INPUT:
+     //    Begin: pointer to first character of lexeme.
+     //    N:     number of bytes in lexeme.
+     // ADAPTS:
+     //    edit_distance: edit distance of the closest lexeme matching
+     // RETURNS:
+     //    Pointer to zero-terminated name of the closest lexeme matching. 
+     //    If nothing matches, then "<none>" is returned.
+         EdLex        ed(Begin, N, nullptr); 
+         EdLex_Token* token_p = nullptr;
+         ed.receive(token_p);
+         switch(token_p->id) {
+         case QUEX_TKN_HANDKERCHIEF: name = "handkerchief"; break;
+         case QUEX_TKN_CONSCIENCE:   name = "conscience"; break;
+         case QUEX_TKN_PLAYWRIGHT:   name = "playwright"; break;
+         default:                    name = "<none>"; break;
+         }
+         *edit_distance = token_p->number;
+         return name;
+     }
+
 
 .. rubric:: Footnotes
    

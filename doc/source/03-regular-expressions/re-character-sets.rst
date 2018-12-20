@@ -5,12 +5,11 @@ Character Set Expressions
 
 Character set expressions select, filter and or combine character ranges
 conveniently. The character set expression ``[:alpha:]``, for example matches
-all characters that are letters, i.e.  anything integer that corresponds to the
-ASCII/Unicode values from from `a` (0x61) to `z` (0x7a) and `A` (0x41) to `Z`
-(0x5A). It is part of the POSIX bracket expressions :ref:`Burns2001real` which
-are listed below.  Further, this section explains how sets can be generated
-from other sets via the operations *union*, *intersection*, *difference*, and
-*complement*.
+all characters that are letters, i.e.  all Unicode code points from from `a`
+(0x61) to `z` (0x7a) and `A` (0x41) to `Z` (0x5A). It is part of the POSIX
+bracket expressions :ref:`Burns2001real` which are listed below.  Further, this
+section explains how sets can be generated from other sets via the operations
+*union*, *intersection*, *difference*, and *complement*.
 
 POSIX bracket expressions are basically shortcuts for some more regular
 expressions that would look a bit more cumbersome if specified explicitly by
@@ -39,19 +38,16 @@ table :ref:`table:bracket-expressions`.
     ==============  =================================  =====================================
 
 Caution has to be taken if these expressions are used for non-English character
-encodings. They are *solely* concerned with the ASCII character set. For more
-sophisticated property processing the Unicode property expressions should be
-considered as explained in section :ref:`sec:ucs-properties`. In particular, it
-is advisable to use ``\P{ID_Start}``, ``\P{ID_Continue}``, ``\P{Hex_Digit}``,
-``\P{White_Space}``, and ``\G{Nd}``.
+encodings. They are *solely* concerned with the ASCII subset of Unicode code
+points. For more sophisticated property processing the Unicode property
+expressions should be considered as explained in section
+:ref:`sec:ucs-properties` [#f1]_. 
 
 Character sets can be defined and expanded in ``define`` sections in the same way
 as regular expressions. Character set operations may then be applied to complex
 hierarchical set descriptions. The available operations correspond to those of
 *algebra of sets* :cite:`Quine1969set` and are listed in table
-:ref:`table:character-set-operations`. Notably, the algebraic operations on
-*character sets* are not to be confused with the *DFA algebra* to be discussed
-later.
+:ref:`table:character-set-operations` [#f2]_. 
 
 .. _table:character-set-operations:
 
@@ -89,7 +85,7 @@ in case that multiple sets are concerned.
 
     .. code-block:: cpp
 
-      [: difference(\P{Script=Greek}, \G{Nd}, \G{Lowercase_Letter} :]
+      [: difference(\P{Script=Greek}, \G{Nd}, \G{Lowercase_Letter}) :]
 
     results in the set of Greek characters except the digits and except the
     lowercase letters. To allow only the numbers from the Arabic code block
@@ -114,4 +110,19 @@ The command line query feature is discussed in chapter
 concept of Unicode properties and how they may be used to produce character
 sets.
 
+.. rubric:: Footnotes
 
+   [#f1] In particular, the following expressions are preferable over the POSIX
+         expressions in practical applications of a broader range: 
+         ``\P{ID_Start}`` for the character set with which identifiers start, 
+         ``\P{ID_Continue}`` for the character set on that identifiers continue, 
+         ``\P{Hex_Digit}`` for hexadecimal digits, ``\P{White_Space}`` for all 
+         kinds of whitespace, and ``\G{Nd}`` for numbers.
+
+   [#f2] The algebra on character sets can be considered as a projection of
+         the algebra on DFAs, which is discussed in section :ref:`sec_dfa_algebra`.
+         That is, assume the subset of DFAs that consist solely of an initial state 
+         and an acceptance state reached by a character set. Applying DFA operations 
+         of union, intersection, difference, and complementation delivers a DFA 
+         with a state transition on a character set that is equal to the character 
+         set produced algebraic operations.

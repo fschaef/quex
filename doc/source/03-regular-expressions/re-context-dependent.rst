@@ -3,59 +3,31 @@
 Pre- and Post-Contexts
 #######################
 
-To this point, only patterns have been discussed that match absolutely,
-independent of their context.  Modes and mode transitions change the complete
-matching behavior of a lexer, they change the *language*. A more concise type
-of context is the *border* around a pattern, i.e. to what comes before or after
-the pattern. This section elaborates on conditional matching based such
-bordering contexts namely *pre-* and *post-contexts*. 
+Previous sections only discussed context-independent matching.  To this point,
+a change of matching behavior can only be achieved by mode transitions
+triggered by a pattern match. However, a mode transition changes the complete
+matching behavior of a lexer, i.e. it changes the *language*.  This section
+elaborates on a more concise way of context-sensitive matching based on what
+directly precedes or follows a pattern, namely *pre-* and *post-contexts*.
 
-Pre- and post-contexts are conditions on the data stream. Strictly, the lexer's
-state is not subject to this type of constraint.  There is an exception though:
-the conditions 'begin-of-stream' and 'end-of-stream'. Precisely, they are
-conditions on the lexer's current input pointer and the byte loader. In the frame
-of 'begin-of-line' and 'end-of-line' it would be counter-intuitive not to 
-provide those conditions, though. Consequently, conditions on stream boundaries
-can be specified as pre- and post-contexts.
+Pre- and post-contexts are conditions on the data stream and not on the state
+of the lexer [#f1]. The following constructs may be used to express context
+conditions of begin and end of stream, respectively begin and end of line.
 
-.. describe:: <<BOS>> P
+.. describe:: <<BOS>> R
 
-    Defines the pre-context 'begin-of-stream'. The pattern ``P`` only matches
+    Defines the pre-context 'begin-of-stream'. The pattern ``R`` only matches
     at the beginning of the input stream. 
 
-.. describe:: P <<EOS>>
+.. describe:: R <<EOS>>
 
-    Defines the post-context 'end-of-stream'. The pattern ``P`` only matches at
+    Defines the post-context 'end-of-stream'. The pattern ``R`` only matches at
     the end of the input stream. This post context must be considered with care
     in situations where there might be no explicit end-of-stream condition,
     such as byte loaders based on socket connections.
 
 Notably, there must be *white space* between the ``<<BOS>>`` and the pattern as
-well as after a pattern which is followed by ``<<EOS>>``.  A pre-context
-matches backwards before the start position of the current analyzer step. A
-post-context matches after what is matched by the core pattern.  Lexatoms
-matching the pre- and post-contexts are not part of the matching pattern's
-lexeme.  The example in figure :ref:`pre-and-post-context` shows the example of
-a matching pattern::
-
-    "hello "/"world"/"!"
-
-That is, ``world`` is only matched if it appears after ``"hello "`` and before
-``"!"``. The lexatoms before and after the sequence ``world`` are considered,
-but are they do not contribute to the resulting lexeme which is solely what
-matched the regular expression ``"world"``. The first lexatom to be considered
-in the next analysis step is the exclamation mark. That is, the input pointer
-is set to the position right after where the core pattern matches, even though
-further content has been considered already as a post-context.
-
-.. _fig:pre-and-post-context:
-
-.. figure:: ../../figures/pre-and-post-context.png
-
-   Pre- and post context around a core pattern.
- 
-The following syntax elements are available for the specification of line
-border context rules.
+well as after a pattern which is followed by ``<<EOS>>``.  
 
 .. describe:: ^R 
 
@@ -80,6 +52,30 @@ border context rules.
     context. It is then translated into a newline. Thus, the pattern `core/pc$` is
     equivalent to `core/pc(\n|\r\n)`. In that case, however, *end of input stream*
     is not implied.
+
+A post-context matches after what is matched by the core pattern.  Lexatoms
+matching the pre- and post-contexts are not part of the matching pattern's
+lexeme.  The example in figure :ref:`pre-and-post-context` shows the example of
+a matching pattern::
+
+    "hello "/"world"/"!"
+
+That is, ``world`` is only matched if it appears after ``"hello "`` and before
+``"!"``. The lexatoms before and after the sequence ``world`` are considered,
+but are they do not contribute to the resulting lexeme which is solely what
+matched the regular expression ``"world"``. The first lexatom to be considered
+in the next analysis step is the exclamation mark. That is, the input pointer
+is set to the position right after where the core pattern matches, even though
+further content has been considered already as a post-context.
+
+.. _fig:pre-and-post-context:
+
+.. figure:: ../../figures/pre-and-post-context.png
+
+   Pre- and post context around a core pattern.
+ 
+The following syntax elements are available for the specification of line
+border context rules.
 
 General border conditions can be defined in terms of regular expressions.  In
 the following, Let ``R`` represent the regular expression of the core pattern.
@@ -135,3 +131,9 @@ condition and associating it with the same action as follows.::
     exactly that, but it needs to modify the state machines sometimes (in which
     case a warning message is issued).
           
+.. [#f2] To be precise, the detection of conditions for 'begin of stream' 
+    and 'end of stream' rely on some information being stored in the lexer.
+    To prevent a counter-intuive behavior of 'begin of line' or 'end of line'
+    those conditions are included for the stream borders.
+
+
