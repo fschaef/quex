@@ -1,8 +1,8 @@
 DFA Algebra and Arithmetic
 ==========================
 
-A major contribution of Quex is the definition of a algebraic structure
-and an arithmetic frame for DFAs. This section explains the basic ideas.
+A major contribution of Quex is the definition of a algebraic structure and an
+arithmetic frame for DFAs. This section explains the basic ideas.
 
 .. toctree::
 

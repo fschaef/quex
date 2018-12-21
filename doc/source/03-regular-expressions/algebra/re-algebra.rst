@@ -41,11 +41,10 @@ DFAs.  The *fundamental operations* are available via the commands:
    matches the *complementary* set of lexemes of what is matched by the regular
    expressions ``X``.
 
-For the union operation the state machines are setup in parallel. The result of
-an intersection is a state machine, that contains only those paths to
-acceptance which are present in all operands.  The complementary operation
-develops a state machine that matches precisely anything but what is given as
-its operand. 
+For the union operation the DFAs are setup in parallel. The result of an
+intersection is a state machine, that contains only those paths to acceptance
+which are present in all operands.  The complementary operation develops a DFA
+that matches precisely anything but what is given as its operand. 
 
 The set of all lexemes, the *universal set*, and the *empty set* of lexemes
 find the counterpart in the space of DFAs in the *universally matching DFA* and
@@ -101,7 +100,6 @@ from the algebra of sets, as there are the fundamental laws:
 
 Union and intersection of a given pattern `A` with 'Empty' and the 'Universal' obey
 the *identity* and the *complement laws*.
-
 
     .. code:: tex
 

@@ -4,17 +4,18 @@ Character Set Expressions
 ==========================
 
 Character set expressions select, filter and or combine character ranges
-conveniently. The character set expression ``[:alpha:]``, for example matches
-all characters that are letters, i.e.  all Unicode code points from from `a`
-(0x61) to `z` (0x7a) and `A` (0x41) to `Z` (0x5A). It is part of the POSIX
-bracket expressions :ref:`Burns2001real` which are listed below.  Further, this
-section explains how sets can be generated from other sets via the operations
-*union*, *intersection*, *difference*, and *complement*.
+conveniently. The character set expression ``[:alpha:]``, for example, matches
+all Latin letters, i.e.  all Unicode code points from from `a` (0x61) to `z`
+(0x7a) and `A` (0x41) to `Z` (0x5A). It is part of the set of POSIX bracket
+expressions :ref:`Burns2001real` which are listed below.  Further, this section
+explains how sets can be generated from other sets via the operations *union*,
+*intersection*, *difference*, and *complement*. A character set expression is
+enclosed in between ``[:`` which opens the expression and ``:]`` which ends it.
+The result of any operation performed inside these brackets is a character set.
 
-POSIX bracket expressions are basically shortcuts for some more regular
-expressions that would look a bit more cumbersome if specified explicitly by
-code points and ranges. The expressions and what they stand for are shown in
-table :ref:`table:bracket-expressions`.
+POSIX bracket expressions are basically convenient shortcuts which abstract the
+details of their correspondent characters ranges.  The expressions and
+what they stand for are shown in table :ref:`table:bracket-expressions`.
 
 .. _table:bracket-expressions:
 
@@ -37,17 +38,16 @@ table :ref:`table:bracket-expressions`.
     ``[:xdigit:]``   Hexadecimal digits                ``[A-Fa-f0-9]``                          
     ==============  =================================  =====================================
 
-Caution has to be taken if these expressions are used for non-English character
-encodings. They are *solely* concerned with the ASCII subset of Unicode code
-points. For more sophisticated property processing the Unicode property
-expressions should be considered as explained in section
-:ref:`sec:ucs-properties` [#f1]_. 
+POSIX bracket expressions are only concerned with the ASCII subset of Unicode
+code points. This makes them impractical for a usage beyond the context of
+English.  More sophisticated property processing can be achieved by Unicode
+property expressions as explained in section :ref:`sec:ucs-properties` [#f1]_. 
 
-Character sets can be defined and expanded in ``define`` sections in the same way
-as regular expressions. Character set operations may then be applied to complex
-hierarchical set descriptions. The available operations correspond to those of
-*algebra of sets* :cite:`Quine1969set` and are listed in table
-:ref:`table:character-set-operations` [#f2]_. 
+Character set expressions may be processed by operations that correspond to the
+*algebra of sets* :cite:`Quine1969set`:w , i.e. there are the three operations
+``union``, ``intersection``, and ``complement``, as well as  the derived
+``difference`` operation.  Their syntax is shown table
+:ref:`table:character-set-operations`. 
 
 .. _table:character-set-operations:
 
@@ -71,12 +71,18 @@ computed via the ``difference`` function. Contrary to the ``union`` and
 ``intersection`` expressions, the arguments to ``difference`` may not be listed
 arbitrarily-- ``difference(A, B)`` is not equal to ``difference(B, A)``.  The
 ``difference`` determines the difference between the first mentioned set and
-all following arguments.  
+all following arguments. 
 
-At first glance, it seems unnatural to allow list of arbitrary size as
-arguments to ``complement`` and ``difference``. This choice, though, has been
-made for the sake of convenience, to spare the user a ``union`` expression,
-in case that multiple sets are concerned.
+At first glance, it seems unnatural to allow argument lists of arbitrary length
+as arguments to ``complement`` and ``difference``. This choice, though, has
+been made for the sake of convenience, to spare the user a ``union``
+expression, in case that multiple sets are concerned.
+
+A similar functionality to the character set algebra is provided by algebraic
+functions on DFAs, as shown later in :ref:`sec_dfa_algebra` [#f2]_. The latter
+are much more powerful than the character set related functions. However, they
+relate to operations on sets of lexemes which are much more difficult to 
+reflect on than the simple functions related algebra on numerical sets.
 
 .. note::
 
@@ -106,9 +112,7 @@ lowercase letters are taken out of the set of Greek letters.
    > quex --set-by-expression 'difference(\P{Script=Greek}, \G{Nd}, \G{Lowercase_Letter})'
 
 The command line query feature is discussed in chapter
-:ref:`sec:command-line-queries`.  The subsequent section elaborates on the
-concept of Unicode properties and how they may be used to produce character
-sets.
+:ref:`sec:command-line-queries`.  
 
 .. rubric:: Footnotes
 

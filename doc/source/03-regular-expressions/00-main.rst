@@ -20,10 +20,10 @@ syntax.
 .. toctree::
    
     01-basic-re.rst
-    re-character-sets.rst
-    edit-distance.rst
-    ucs-properties.rst
-    re-context-dependent.rst
+    02-character-sets.rst
+    03-unicode-properties.rst
+    04-context.rst
+    05-edit-distance.rst
     algebra/main.rst
 
 .. rubric:: Footnotes
