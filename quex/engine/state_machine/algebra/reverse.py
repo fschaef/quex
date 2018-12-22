@@ -19,18 +19,20 @@ def do(SM, EnsureDFA_f=True):
 def __do(SM):
     """Creates a state machine that matches the reverse of what 'SM' matches.
     """
-    result                               = DFA(InitStateIndex=SM.init_state_index)
     original_acceptance_state_index_list = SM.acceptance_state_index_list()
 
-    if len(original_acceptance_state_index_list) == 0:
+    if not original_acceptance_state_index_list:
         # If there is no acceptance state in a state machine, the state machine
         # cannot match any pattern, it is equivalent to '\Empty'. The reverse
         # of \Empty is \Empty.
         return DFA.Empty()
-       
+
     # Ensure that each target state index has a state inside the state machine
+    result = DFA(InitStateIndex=SM.init_state_index)
     for state_index in SM.states.keys():
         result.create_new_state(StateIdx=state_index)
+
+    print "#SM:", SM.get_string(NormalizeF=False)
 
     for state_index, state in SM.states.items():
         for target_state_index, trigger_set in state.target_map.get_map().items():
@@ -40,7 +42,7 @@ def __do(SM):
             result.states[target_state_index].target_map.add_epsilon_target_state(state_index)
 
     # -- copy all origins of the original state machine
-    # -- We need to cancel any acceptance, because the inverted engine now starts
+    # -- We need to cancel any acceptance, because the reversed engine now starts
     #    from a combination of the acceptance states and ends at the initial state.
     for state_index, state in SM.states.items():
         result.states[state_index].single_entry.set(
@@ -48,7 +50,7 @@ def __do(SM):
                 if cmd.__class__ != SeAccept
         ) # deepcopy implicit
 
-    # -- only the ORIGINAL initial state becomes an acceptance state (end of inverse)
+    # -- only the ORIGINAL initial state becomes an acceptance state (end of reversed)
     result.states[SM.init_state_index].set_acceptance(True)
 
     # -- setup an epsilon transition from an new init state to all previous 
