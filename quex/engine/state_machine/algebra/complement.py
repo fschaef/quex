@@ -50,7 +50,8 @@ def do(SM):
         result_state = result.states[state_index]
         result_state.set_acceptance(not state.is_acceptance())
 
-    result.delete_hopeless_states()
-
+    # 'result.delete_hopeless_states()' is not enough.
+    # There might be an acceptance state pending in the void.
+    result.clean_up()
     return result.clone()
 

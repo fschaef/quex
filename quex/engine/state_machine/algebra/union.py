@@ -8,5 +8,6 @@ def do(SM_List):
     in this case.
     """
     result = parallelize.do(SM_List)
-    return hopcroft_minimization.do(result, CreateNewStateMachineF=False)
+    result = hopcroft_minimization.do(result, CreateNewStateMachineF=False)
+    return result
 

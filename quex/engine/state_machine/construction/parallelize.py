@@ -42,7 +42,9 @@ def do(StateMachineList, CommonTerminalStateF=True):
     # state via epsilon transition.
     if __nfa_to_dfa_required(sm_list):
         for sm in sm_list:
-            result.states.update(sm.states)
+            result.states.update(
+                (si, state.clone()) for si, state in sm.states.iteritems()
+            )
             init_state.target_map.add_epsilon_target_state(sm.init_state_index)
         result = nfa_to_dfa.do(result)
     else:
@@ -55,8 +57,9 @@ def do(StateMachineList, CommonTerminalStateF=True):
             # => No transition to an an init state.
             # => Original init states can be taken out.
             result.states.update(
-                (si, state) for si, state in sm.states.iteritems()
-                            if si != sm.init_state_index
+                (si, state.clone()) 
+                # (si, state.clone()) 
+                for si, state in sm.states.iteritems() if si != sm.init_state_index
             )
         result.assert_consistency()
 

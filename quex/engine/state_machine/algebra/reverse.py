@@ -32,8 +32,6 @@ def __do(SM):
     for state_index in SM.states.keys():
         result.create_new_state(StateIdx=state_index)
 
-    print "#SM:", SM.get_string(NormalizeF=False)
-
     for state_index, state in SM.states.items():
         for target_state_index, trigger_set in state.target_map.get_map().items():
             result.states[target_state_index].add_transition(trigger_set.clone(), state_index)
