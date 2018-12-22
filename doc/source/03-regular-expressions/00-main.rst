@@ -24,7 +24,7 @@ syntax.
     03-unicode-properties.rst
     04-context.rst
     05-edit-distance.rst
-    algebra/main.rst
+    06-dfa-algebra.rst
 
 .. rubric:: Footnotes
 

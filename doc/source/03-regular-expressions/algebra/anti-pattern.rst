@@ -26,7 +26,7 @@ longer than any lexeme in `L`.
     DFA for the anti-pattern of ``"fun"``, i.e. ``\A{"fun"}``.
 
 Figures :ref:`fig-anti-pattern-0` and :ref:`fig-anti-pattern-1` show the
-state machines for matching the pattern ``fun`` and ``\A{fun}``. As can be
+DFAs for matching the pattern ``fun`` and ``\A{fun}``. As can be
 seen, the anti-pattern does not match all unmatched lexemes of ``fun``.
 The implicit ``\Sanitize`` operation ensures that there is no loop on
 ``\Any`` at an acceptance state. From the complementary set of `L` the
