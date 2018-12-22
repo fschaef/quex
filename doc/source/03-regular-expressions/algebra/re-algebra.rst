@@ -3,13 +3,13 @@
 Algebra of DFAs
 ===============
 
-Quex introduces an 'Algebra of DFAs'. That is, there is a set of operations on
-state machines and properties that is equivalent to the algebra of sets.  In
-fact, the operations on DFAs directly correspond to set operations in the *set
-of lexemes* which they match. For example, the union of two DFAs is defined as
-an operation that produces a DFA which matches the union of the lexemes which
-are matched by the two operand DFAs.  Let the regular expressions P and Q be
-defined as below::
+Quex provides a set of operations together with two DFAs that constitute a
+*mathematical field*, that is a 'Algebra of DFAs'. The operations directly
+correspond to set operations in the *set of lexemes* which are matched by the
+DFAs involved.  For example, the union of two DFAs is defined as an operation
+that produces a DFA which matches the union of the lexemes which are matched by
+the two operand DFAs.  Let the regular expressions P and Q be defined as
+below::
 
        P    [0-9]
        Q    fred
@@ -19,12 +19,11 @@ the space of lexemes the union between the two sets is::
 
     "0", "1", "2", ... "9", "fred"
 
-The patterns for 'P' and 'Q' can be combined using the already discussed union
-operator ``|`` as ``[0-9]|fred``. The same principle of correspondence between
-DFA operations and operations on the matching lexemes is implemented for
-intersection and complement as well as all derived operations. The result is a
-set of operations that shows a symmetric structure and enables a calculus on
-DFAs.  The *fundamental operations* are available via the commands:
+The patterns for ``P`` and ``Q`` can be combined using the already discussed
+union operator ``|`` as ``[0-9]|fred``. With the guideline of of correspondence
+between DFA operations and operations on the matched lexemes, the operations
+for *intersection* and *complement* are implemented. The result is a set of
+*fundamental operations* which are available via the commands:
 
 .. describe:: \\Union{X0 X1 ... Xn}
 
@@ -108,24 +107,15 @@ the *identity* and the *complement laws*.
        \Union{A \Not{A}}           = \Universal
        \Intersection{A \Not{A}}    = \Empty
 
-All of the above laws follow the principle of *symmetric duality*, in that if
-``\Union`` and ``\Intersection`` as well as ``\Empty`` and ``\Universal`` are
-interchanged, one set of rules translates into another.
-
-While ``\Diff`` and ``\Intersection`` proved above to produce meaningful
-operations, no meaningful according operation based on ``\Union`` is known to
-to the author Quex. Consequently, no shorthand for such operations exists.
-
 The introduced fundamental DFA operations of union, intersection, and
-complement together with the universal DFA and the empty DFA proved to obey the
-rules of an algebraic structure, namely commutativity, associativity,
-distributivity, the identity law and complement law. The symmetric dualities of
-union and intersection as well as empty DFA and universal DFA are maintained.
+complement together with the universal DFA and the empty DFA obey the rules of
+an algebraic structure, namely *commutativity*, *commutativity*,
+*commutativity*, the *identity law* and *complement law*. The *symmetric
+dualities* of union and intersection as well as empty DFA and universal DFA are
+maintained.
 
-*General Commutativity with Reversion*
-
-The basic three operations *union*, *intersection*, and *complement* are generally
-commutative with the reversion operation. That is,::
+Union, intersection, and complement are *generally commutative* with the
+reversion operation. That is,::
 
     \Union{\R{P} \R{Q}}        = \R{\Union{P Q}}
     \Intersection{\R{P} \R{Q}} = \R{\Intersection{P Q}}
