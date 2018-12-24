@@ -507,7 +507,6 @@ Notably, the ``\Sanitize`` command cannot sanitize the two extremes of
 the later becomes ``\Nothing`` when the described removal of acceptances is
 performed. ``\Nothing`` is by definition inadmissible.
 
-
 *Summary on Basic Regular Expressions*
 
 An elementary regular expression related to a state transition in a pattern

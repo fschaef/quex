@@ -16,7 +16,17 @@ Next Release:
     \Bank:PseudoDamerau: {N}
        {PATTERN} => QUEX_TKN_PATTERN(Lexeme, ED);
     \End
+()  Patterns can be grouped by
+          \group SOMETHING(Intersection, Union, Diff, SymDiff):
+              WHITESPACE  [ \t\n]
+              IDENTIFIER  [a-zA-Z0-9]+
+              OP_PLUS     "+"
+          \end
+    Each flag used can then be accessed via `group-name:flag`, e.g.
+    `SOMETHING:Intersection` delivers the intersection of all pattern
+    in the group.
 (w) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
+()  Bash shell completion
 ()  Performance Review: nfa_to_dfa._combine_epsilon_closures()
 ()  Performance Review: CommandTree -- on massive command lists see "demo/C/15-FuzzyMatch/spelling.qx"
 ()  Unit Tests for all in CommandDb in regular_expression/engine.py

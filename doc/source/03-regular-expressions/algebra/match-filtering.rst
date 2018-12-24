@@ -1,13 +1,14 @@
-Match Filtering
-###############
+Matching Subsets
+################
 
-In this section, it is shown how operations from DFA algebra may be used to
-produce DFAs that match a specific subset of lexemes. Given a DFA ``P`` which
-matches a certain set of lexemes, a new resulting DFA is constructed that
-matches only those lexeme which match a second DFA ``Q`` in some manner.
-It is possible to 'extract' those lexemes which match or match not a second
-DFA ``Q`` at the beginning, somwhere inside, or at the end. Namely, those
-lexemes are
+This section elaborates on the construction of DFAs that match only a subset
+the matched lexemes of a first DFA. The subset is determined by a second DFA
+and the specific relation that its lexemes take with respect to the first DFA's
+lexemes. Let ``P`` be the first DFA of which a subset is to be constructed. Let
+``Q`` be the second DFA that defines the restriction. With the following
+commands, DFAs can be constructed, that match anything that matches ``P`` under
+the with conditions on the *beginning*, the *content*, or the *end* of the
+lexemes expressed by ``Q``. Namely, those lexemes are
 
 .. describe:: ``\NotBegin{P Q}``: 
 

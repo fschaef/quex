@@ -7,9 +7,9 @@ The Anti-Pattern
     the result of ``\Sanitize{\Not{P}}``. 
     
 The complement operation ``\Not{...}`` alone generates patterns with acceptance
-on the zero-length lexeme and iterations on arbitrary lexatoms. The
-sanitization of the complement delivers a pattern that behaves as follows.  For
-a given pattern `P` that matches a set of lexemes `L`, the anti-pattern
+on the zero-length lexeme and tails consuming arbitrary lexatoms. Its sanitized
+version, the *anti-pattern*, delivers a pattern that behaves as follows.  For
+a given pattern ``P`` that matches a set of lexemes `L`, the anti-pattern
 ``\A{P}`` matches any lexeme which is not in `L` but is at most one lexatom
 longer than any lexeme in `L`.
 
@@ -39,21 +39,21 @@ should not be imposed to early. For example,::
 
     \Intersection{\A{print} [a-z]+}
 
-does not match any identifier except ``print``. It will only match against
-those which are not ``print`` and no longer than six lexatoms. To achieve the
-probably desired behavior, the sanitization must be applied explicitly to the
-final expression.::
+does not match the complete set of identifiers which are not  equal to
+``print``. It will only match against those which are not ``print`` and no
+longer than six lexatoms. To achieve the probably desired behavior, the
+sanitization must be applied explicitly to the final expression.::
 
     \Sanitize{\Intersection{\Not{print} [a-z]+}}
 
-The concatenation of pattern and anti pattern detects positions in the data
-stream where a sequential pattern changes.  Anti patterns in connection with
+The concatenation of pattern and anti-pattern detects positions in the data
+stream where a sequential pattern changes.  Anti-patterns in connection with
 post-context can express the following schemes:
 
 .. describe:: match until pattern ``\A{P}+/P``
 
     In connection with post-contexts, anti patterns may used to *match until* a
-    specific pattern arrives.  For example, the following mode reads in
+    specific pattern arrives.  For example, the following mode reads
     anything until the C-comment delimiter ``*/`` is found.
 
     .. code:: cpp
@@ -77,7 +77,7 @@ post-context can express the following schemes:
                 {NUMBER}+/\A{{NUMBER}} => QUEX_TKN_NUMBERS(Lexeme);
             }
 
-Notably, ``\A{P}+/P`` is not equivalent to ``\A{P}+``. The former requires that
+``\A{P}+/P`` is not equivalent to ``\A{P}+``. The former requires that
 ``P`` occurs at the end while the latter does not. In the example with the
 C-style comments a ``COMMENT`` token is only sent if the matching ``*/``
 appears in the input stream. Respectively, ``P+/\A{P}`` is not equivalent to
@@ -109,3 +109,19 @@ With a similar discussion as on post-contexts, ``\A{P}/P/`` is not equivalent
 to ``P`` and ``P/\A{P}/`` is not equivalent to ``\A{P}``. The pre-contexted
 patterns require a *change* in the input patterns.
 
+/// TODO: following example must be reviewed by practical application.
+
+/// A useful application of sanitization is during DNA Motif finding, where
+/// a pattern may be designed to step over all nucletoids which are impossible
+/// to be a candidate for a match.::
+/// 
+///      \Any*\Not{{COLLECTION}}
+/// 
+/// matches all lexemes that do not contain lexemes which are matched by
+/// ``COLLECTION``.  Let ``COLLECTION`` be the union of all motifs being searched
+/// for. The ``\Not`` operation leaves a pattern that may potentially consume
+/// the complete input stream. So, in this case the ``\Not`` is safely
+/// replaced by the anti-pattern operator, such that the expression for
+/// stepping over uninteresting strants becomes::
+/// 
+///      \Any*\A{{COLLECTION}}

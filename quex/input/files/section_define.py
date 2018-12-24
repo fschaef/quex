@@ -18,12 +18,12 @@ def parse(fh):
           IDENTIFIER  [a-zA-Z0-9]+
           OP_PLUS     "+"
 
-          \function SOMETHING(sm = X, set = Y, number = N):
+          \macro SOMETHING(sm = X, set = Y, number = N):
           
        That means: 'name' whitespace 'regular expression' whitespace newline.
        Comments can only be '//' nothing else and they have to appear at the
        beginning of the line.
-       
+
        One regular expression can have more than one name, but one name can 
        only have one regular expression.
     """
