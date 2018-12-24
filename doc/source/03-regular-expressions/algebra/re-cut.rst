@@ -44,23 +44,24 @@ operation, however, cuts "fried" from the beginning of "friedhelm". What
 remains is the lexeme "helm". The lexeme "otto" is not effected, since it does
 not start with "fried".
 
-*Neutral Element*
+A cutting of ``\Empty`` in both cases is an *undefined operation* in the same
+way that in ordanary arithmetic a division by zero has no meaning.
 
-There is a neutral element with respect to ``\CutBegin`` and ``\CutEnd`` is
-the ``\Nothing`` DFA. That is, for any pattern ``P`` it holds that::
+The neutral element with respect to cutting is ``\Nothing``.  That is, for any
+pattern ``P`` it holds that::
 
              \CutBegin{P \Nothing} = P
              \CutEnd{P \Nothing}   = P
 
-Respectively, the neutral element acts on concatenation
-
-             (\Nothing)P = P
-             P(\Nothing) = P
-
-Cutting a DFA ``P`` from itself results in the neutral element.
+Cutting a DFA ``P`` from itself results in the neutral element.::
 
              \CutBegin{P P} = \Nothing
              \CutEnd{P P}   = \Nothing
+
+Any concatenation operation with the neutral element is an identity::
+
+             (\Nothing)P = P
+             P(\Nothing) = P
 
 In the section :ref:`self-repetitiveness` it has been discussed how a DFA
 in its repeated version is equivalent to itself. For such DFAs special rules
