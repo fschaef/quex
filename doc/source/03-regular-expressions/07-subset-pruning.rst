@@ -2,12 +2,12 @@ Subsets Pruning
 ################
 
 Operations introduced in this section prune the *set of lexeme* matched by a
-given DFA.  The subset is determined by the match or mismatch of a second DFA
-and the position where it matches the first DFAs lexemes. Let ``P`` be the DFA
-of which a subset is to be constructed. Let ``Q`` be the DFA used to define the
-restriction. With the following commands, DFAs can be constructed, that match
-only those lexemes matched by ``P`` which match or mismatch ``Q`` at their 
-*beginning*, their *end*, or *inside*.  Possitive constraints are 
+given DFA.  Only those lexemes of the given DFA remain which match or mismatch
+a second DFA at the *beginning*, at the *end*, or *inside*.  Let ``P`` be the
+DFA of which a subset is to be constructed. Let ``Q`` be the DFA used to define
+the restriction. The following commands, show the commands to construct a DFA
+that matches a pruned subset of the lexemes matched by ``P``.  Possitive
+constraints are 
 
 .. describe:: ``\Begin{P Q}``: 
 

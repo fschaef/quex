@@ -25,6 +25,8 @@ syntax.
     04-context.rst
     05-edit-distance.rst
     06-dfa-algebra.rst
+    07-anti-pattern.rst 
+    07-subset-pruning.rst
 
 .. rubric:: Footnotes
 

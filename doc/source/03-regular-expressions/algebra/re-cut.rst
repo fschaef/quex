@@ -3,13 +3,18 @@
 Cut/Concetenate Arithmetic
 ==========================
 
-Algebraic expressions may *prune the set* of matching lexemes. However, they
-may not produce *sets of pruned lexemes*. This section produces DFA that
-actually prune lexemes which are matched by a DFA. Subsets of lexemes are then
-specified in which the concatenation operation can be inverted. Finally, 
-a arithmetic frame is introduced ... TODO.
+*Subset pruning*, *intersection*, *unione*, *difference*, or *symmetric
+difference* expressions *modify the set of lexemes* matched by DFAs.  No new
+lexemes are generated. In this section, however, operations are introduced that
+produce DFAs matching lexemes which are not present in the original DFA.  They
+produce *sets of modified lexemes*. The two operations are *concatenation* and
+*cutting*.  Concatenating DFAs is already been explained in the frame of basic
+regular expressions :ref:`sec_basic_regular_exressions`. If two DFAs are
+concatenated, the initial state of the second is mounted on all acceptance
+states of the first, as can be seen in :ref:`fig_concatenation`.
 
-Cut operations to be introduced are the following:
+Cutting is the opposite operation. Cutting may happen at the beginning or the
+end of DFA.
 
 .. describe:: \\CutBegin{P Q}
 
@@ -29,39 +34,82 @@ Cut operations to be introduced are the following:
    * the 'head' of lexemes matched by `P` which end with something `Q`. The
      'head' of a lexeme is what comes before what is matched by `Q`.
 
-The precise operation of these functions becomes clearer when seen in contrast
-to set-pruning operations. For example, the set-pruning operation ``\NotBegin``
-and the lexeme-pruning operation ``\CutBegin`` applied on the expressions
-``friedhelm|otto`` and ``fried`` deliver the following::
+The difference of *modified sets of lexemes* and *sets of modified lexemes*
+becomes clearer with an example. An operation that produces a modified set is
+the ``\NotBegin`` operation.  An operation that modifies lexemes is the
+operation ``\CutBegin``. Applied on the expressions ``friedhelm|otto`` and
+``fried`` they deliver the following::
 
     \NotBegin{friedhelm|otto fried}  -> "otto"
     \CutBegin{friedhelm|otto fried}  -> "helm", "otto"
 
 The expression ``friedhelm|otto`` matches two lexemes namely "friedhelm" and
 "otto". The ``\NotBegin`` operation removes any lexeme that starts with
-``fried``, so that "friedhelm" is completely taken out. The ``CutBegin``
+``fried``, so that "friedhelm" is completely taken out. The ``\CutBegin``
 operation, however, cuts "fried" from the beginning of "friedhelm". What
 remains is the lexeme "helm". The lexeme "otto" is not effected, since it does
 not start with "fried".
 
-A cutting of ``\Empty`` in both cases is an *undefined operation* in the same
-way that in ordanary arithmetic a division by zero has no meaning.
+``\Empty`` and ``\Universal``
+-----------------------------
 
-The neutral element with respect to cutting is ``\Nothing``.  That is, for any
-pattern ``P`` it holds that::
+``\Empty`` cannot be concatenated before a DFA, since it has no acceptance
+state to mount on. ``\Empty`` cannot be concatenated after a DFA, since the
+first DFA's acceptance states are cancelled and the suffix ``\Empty`` does not
+provide any.  Respectively, concatenating ``\Empty`` must be considered
+inadmissible.::
+
+         (\Empty)R  --> inadmissible
+         R(\Empty)  --> inadmissible
+
+Consequently, the cutting of ``\Empty`` from the beginning or the end of a DFA
+is meaningless.::
+
+       \CutBegin{P \Empty} --> inadmissible
+       \CutEnd{P \Empty}   --> inadmissible
+
+This is true for an arbitrary ``P``.  The result of a concatenation can never
+be ``\Empty``. So cutting from ``\Empty`` is equally meaningless. 
+
+       \CutBegin{\Empty Q} --> inadmissible
+       \CutEnd{\Empty Q}   --> inadmissible
+
+This holds for an arbitrary ``Q``.  Both, cutting and concatenating ``\Empty``
+is is an *undefined operation* in the same way that division by zero in
+ordinary arithmetic has no meaning.
+
+Operations with ``\Universal`` have meaning. For all lexemes that match a given
+``P``, there is one in ``\Universal`` that matches it. So, the following cutting
+operations always result in ``\Nothing``, i.e. only the lexeme of zero-length
+remains to be matched.
+
+       \CutBegin{P \Universal} = \Nothing
+       \CutEnd{P \Universal}   = \Nothing
+
+For any lexeme matched by ``\Universal`` that starts with a pattern matched
+by ``Q``, there is one with a tail after ``Q`` which is exactly the same. 
+For any lexeme, that ends with something matching ``Q``, there is on that 
+is longer, ends with ``Q`` and matches it. Thus,
+
+       \CutBegin{\Universal Q} = \Universal
+       \CutEnd{\Universal Q}   = \Universal
+
+The Neutral Element
+-------------------
+
+``\Nothing`` matches the zero-length lexeme.  It is the *neutral element* with
+respect to cutting and concatenation.  That is, for any pattern ``P`` it holds that::
 
              \CutBegin{P \Nothing} = P
              \CutEnd{P \Nothing}   = P
+
+             (\Nothing)P = P
+             P(\Nothing) = P
 
 Cutting a DFA ``P`` from itself results in the neutral element.::
 
              \CutBegin{P P} = \Nothing
              \CutEnd{P P}   = \Nothing
-
-Any concatenation operation with the neutral element is an identity::
-
-             (\Nothing)P = P
-             P(\Nothing) = P
 
 In the section :ref:`self-repetitiveness` it has been discussed how a DFA
 in its repeated version is equivalent to itself. For such DFAs special rules
@@ -70,29 +118,6 @@ apply. Obviously, if ``Q = Q{i,}`` for some ``i >= 0``, then
     \CutBegin{Q{i,} Q} = \Nothing
 
 
-*\\Empty and Emptiness*
-
-The DFA ``\Empty`` does not match any lexeme. Therefore, any pruning 
-operation results in ``\Empty`` itself, i.e.
-
-       \CutBegin{\Empty Q} = \Empty
-       \CutEnd{\Empty Q}   = \Empty
-
-for any DFA ``Q``.  Cutting never removes lexemes from the set of matching
-lexemes.  Consequently, a cutting operation on a non-empty DFA cannot result in
-``\Empty`` since at maximum all lexemes are pruned to the zero-length lexeme,
-resulting in ``\Nothing``. 
-
-``\Empty`` cannot be concatenated before a DFA, since it has no acceptance
-state to mount on. ``\Empty`` cannot be concatenated after a DFA, since the
-first DFA's acceptance states are cancelled and the suffix ``\Empty`` does not
-provide any.  Respectively, pruning ``\Empty`` must be considered
-inadmissible.::
-
-         (\Empty)R           --> inadmissible
-         R(\Empty)           --> inadmissible
-         \CutBegin{R \Empty} --> inadmissible
-         \CutEnd{R \Empty}   --> inadmissible
 
 *Repetition*
 
