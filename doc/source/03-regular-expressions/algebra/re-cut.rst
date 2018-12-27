@@ -3,7 +3,7 @@
 Cut/Concetenate Arithmetic
 ==========================
 
-*Subset pruning*, *intersection*, *unione*, *difference*, or *symmetric
+*Subset pruning*, *intersection*, *union*, *difference*, or *symmetric
 difference* expressions *modify the set of lexemes* matched by DFAs.  No new
 lexemes are generated. In this section, however, operations are introduced that
 produce DFAs matching lexemes which are not present in the original DFA.  They
@@ -116,9 +116,6 @@ Cutting a DFA ``P`` from itself results in the neutral element.::
              \CutEnd{P P}   = \Nothing
 
 
-The Neutral Element of Leaving
-------------------------------
-
 In the section :ref:`self-repetitiveness` it has been discussed how a DFA
 in its repeated version is equivalent to itself. For such DFAs special rules
 apply. Obviously, if ``Q = Q{i,}`` for some ``i >= 0``, then 
@@ -158,13 +155,13 @@ the reverse operation::
 Obviously, if the match filtering operations produce empty sets, then the 
 cut operations do not change anything, i.e.
 
-   \Begin{P Q} = \Empty  => \CutBegin{P Q} = P
-   \End{P Q}   = \Empty  => \CutEnd{P Q} = P
+   \Begin{P Q} = \Empty  <=> \CutBegin{P Q} = P
+   \End{P Q}   = \Empty  <=> \CutEnd{P Q} = P
 
 and
 
-   \NotBegin{P Q} = P  => \CutBegin{P Q} = P
-   \NotEnd{P Q}   = P  => \CutEnd{P Q} = P
+   \NotBegin{P Q} = P  <=> \CutBegin{P Q} = P
+   \NotEnd{P Q}   = P  <=> \CutEnd{P Q} = P
 
 However in general, it cannot be assumed that the result of the operation
 ``\CutBegin{P Q}`` does not begin with something matching ``Q``. Respectively,
@@ -273,39 +270,4 @@ statements can be made for ``\CutEnd`` and ``\CutIn`` as summarized below.
 Figure :ref:`fig:cut-in` displays the effect of the ``\CutIn`` operation
 applied on the pattern ``"fun"|"for"|"sun"`` cut by ``"o"|"un"``. No path
 matching containing an ``"o"`` or ``"un"`` is left in the result.
-
-.. describe:: \\LeaveBegin{P Q}
-
-   Matches the 'head' of lexemes of `P`, where the 'head' is the beginning
-   of the lexeme that matches Q.
-   
-   For example, let `P` be defined as `("Mr. "|"Mrs. ")"Bone"` which matches
-   `Mr. Bone` and `Mrs. Bone`. Then, `\\LeaveBegin{{P} "Mr."|"Mrs."}`
-   matches `Mr.` and `Mrs`.
-
-.. describe:: \\LeaveEnd{P Q}
-
-   Matches the 'tail' of lexemes of `P`, where the 'tail' is the end 
-   of the lexeme that matches Q.
-   
-   With `P` defined as `("Mr. "|"Mrs. ")"Bone"` the expression
-   `\\LeaveEnd{{P} "Bone"} matches `Bone`.
-
-.. describe:: \\LeaveIn{P Q}
-
-   Matches the 'stomach' of lexemes of `P`, where the 'stomach' is the part 
-   of the lexeme that matches Q.
-
-   With `P` defined as `"carpenter"` the result of `\\LeaveIn{{P} "pent"}
-   matches `pent`.
-
-Figure :ref:`fig:leave-in` displays the effect of the ``\LeaveIn`` operation
-applied on the pattern ``"fun"|"for"|"sun"`` leave by ``"o"|"un"``. No path
-matching containing an ``"o"`` or ``"un"`` is left in the result. The
-operations seem to be trivial enough to perform manually. However, consider the
-case where general DNA patterns given by ``[ATD]+`` are to be matched that do
-not contain a certain sequence ``"ATAT"`` as shown in Figure
-:ref:`fig-dna-cut-in`. The ``CutIn`` operation results in a massively 
-modified state machine.
-
 

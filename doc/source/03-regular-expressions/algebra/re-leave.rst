@@ -10,6 +10,17 @@ Leave-Cutting
    For an lexeme of ``P`` only the sub-lexeme remain which match ``Q`` at the *end*. 
 
 
+Figure :ref:`fig:leave-in` displays the effect of the ``\LeaveIn`` operation
+applied on the pattern ``"fun"|"for"|"sun"`` leave by ``"o"|"un"``. No path
+matching containing an ``"o"`` or ``"un"`` is left in the result. The
+operations seem to be trivial enough to perform manually. However, consider the
+case where general DNA patterns given by ``[ATD]+`` are to be matched that do
+not contain a certain sequence ``"ATAT"`` as shown in Figure
+:ref:`fig-dna-cut-in`. The ``CutIn`` operation results in a massively 
+modified state machine.
+
+
+
 
 lexeme set modification vs. lexeme modification
 
