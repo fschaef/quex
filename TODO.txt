@@ -1,12 +1,13 @@
 Next Release:
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.
-     (/) Make It!
-     (/) Basic Concepts
-     (/) Syntax Introduction
+     (/) Chapter: Make It!
+     (/) Chapter: Basic Concepts
+     (/) Chapter: Syntax Introduction
      (W) Regular Expressions
         (/) Context-Free REs
         (/) Edit-Distance (Fuzzy Matches)
+     () Chapter on Algebra and Arithmetic
         (/) DFA Basic Algebra
         (/) Anti-Pattern
         (/) Cut/Concatenate arithmetic
@@ -19,6 +20,15 @@ Next Release:
     \Bank:PseudoDamerau: {N}
        {PATTERN} => QUEX_TKN_PATTERN(Lexeme, ED);
     \End
+() Cascading: Code generation for stepping over unmatched code
+
+    mode {
+        ... pattern ...
+        [begin1] --> mode with only patterns that begin with [begin1]
+        [begin2] --> mode with only patterns that begin with [begin2]
+        [begin3] --> mode with only patterns that begin with [begin3]
+    }
+
 ()  Patterns can be grouped by
           \group SOMETHING(Intersection, Union, Diff, SymDiff):
               WHITESPACE  [ \t\n]

@@ -10,12 +10,12 @@ generators and test environments.  Additionally, some non-standard commands for
 the definition of character sets are provided which access the *Unicode
 Properties* database [#f1]_.
 
-The first section introduces basic elements of regular expressions. A short
-discussion on character set operations follows. Another section explains the
-means to query the Unicode database.  Then, a section elaborates on pre- and
-post-contexts conditions for regular expressions. Two sections on *DFA algebra*
-and *cut/concatenate arithmetic* seal the discussion on regular expression
-syntax.
+The first section of this chapter introduces basic elements of regular
+expressions. A short discussion on character set operations follows. Another
+section explains the means to query the Unicode database.  Then, a section
+elaborates on pre- and post-contexts conditions for regular expressions. A
+final section elaborates on *fuzzy matching*, i.e. the generation of patterns
+that deviate a specific *edit distance* from a nominal pattern.
 
 .. toctree::
    
@@ -24,9 +24,7 @@ syntax.
     03-unicode-properties.rst
     04-context.rst
     05-edit-distance.rst
-    06-dfa-algebra.rst
-    07-anti-pattern.rst 
-    07-subset-pruning.rst
+    06-summary.rst
 
 .. rubric:: Footnotes
 
