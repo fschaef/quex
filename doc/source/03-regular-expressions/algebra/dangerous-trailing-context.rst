@@ -24,7 +24,7 @@ because it is unclear what 'matching' shall mean in that context.  The
 condition is *insufficient*, as the examples ``xx/x`` and ``x/x+`` meet the
 condition but are of no issue for post-context implementation.  The same holds
 for ``x/x+``.  On the other hand, an expression such as ``[a-c]+/(ab|c)``
-inhabits a DTC, even if it is difficult to interprete the citations in a way to
+inhabits a DTC, even if it is difficult to interprete the citations in a way so
 that they relate to the setup.  Due to the lack of formal precise definitions,
 the DTC remains mysterious.  As a deficiency which is imprecisely defined, the
 DTC puts lexical analyzer generators in general at doubt!
@@ -37,8 +37,9 @@ post-contexted pattern ``R/P`` behaves as follows:
     # It signalizes a *match* if and only if the concatenation of ``RP``
       matches the current input stream.
 
-    # It *resets the input stream* such as that the end of the matched 
-      lexeme matches ``P``.
+    # It *resets the input stream* to the first lexatom after what is 
+      matched by ``R``. The next analysis step start then with what matched
+      ``P``.
 
 There is no reason to doubt the first characteristic, since it is built upon
 concatenation which is an well established procedure.  On the other hand, the

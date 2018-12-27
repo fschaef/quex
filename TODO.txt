@@ -1,12 +1,15 @@
 Next Release:
 (w)  Documentation, Documentation, Documentation 
+     () Pictures and references.
      (/) Make It!
      (/) Basic Concepts
      (/) Syntax Introduction
      (W) Regular Expressions
         (/) Context-Free REs
-        ()  Pictures for Context-Free REs
-        (w) Edit-Distance (Fuzzy Matches)
+        (/) Edit-Distance (Fuzzy Matches)
+        (/) DFA Basic Algebra
+        (/) Anti-Pattern
+        (/) Cut/Concatenate arithmetic
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.
 ()  Pattern-Action Banks in Modes

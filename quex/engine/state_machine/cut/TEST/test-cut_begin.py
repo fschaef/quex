@@ -19,17 +19,19 @@ NOTE: The operation ensures that no lexeme starts with `Q`. Thus, the any cut
 
 ADDITIONAL TESTS: 
 
-    () \CutBegin{Q Q}                   = \Nothing
-    () \CutBegin{P          \Empty}     = P
-    () \CutBegin{P          \Universal} = \Empty
-    () \CutBegin{\Empty     P}          = \Empty
+    () \CutBegin{P          \Empty}     --> inadmissible
+    () \CutBegin{\Empty     P}          --> inadmissible
 
+    () \CutBegin{Q          Q}          = \Nothing
+    () \CutBegin{P          \Nothing}   = P
+
+    () \CutBegin{P          \Universal} = \Nothing
     (not) \CutBegin{\Universal P}       = \Universal  # Does not hold 'p = 1+'
     (not) \CutBegin{Q*P Q}              = Q*P        => Does not hold if P starts with Q
 
     () \Intersection{Q \CutBegin{P Q+}} = \Empty
     () \NotBegin{\CutBegin{P Q+}} Q}    = \CutBegin{P Q+} 
-    () \IsBegin{\CutBegin{P Q+}} Q}     = \Empty
+    () \Begin{\CutBegin{P Q+}} Q}     = \Empty
 
 AUTHOR: Frank-Rene Schaefer
 """
@@ -50,7 +52,7 @@ from   quex.engine.state_machine.cut.TEST.common            import more_DFAs, \
                                                                    unary_checks, \
                                                                   parse_REs
 import quex.engine.state_machine.algebra.union              as union
-import quex.engine.state_machine.construction.sequentialize as     sequentialize
+import quex.engine.state_machine.construction.sequentialize as sequentialize
 import quex.engine.state_machine.algebra.intersection       as intersection
 import quex.engine.state_machine.check.identity             as identity
 import quex.engine.state_machine.check.superset             as superset

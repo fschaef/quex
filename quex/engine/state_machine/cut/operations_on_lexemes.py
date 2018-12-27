@@ -61,7 +61,7 @@ def leave_begin(DfaA, DfaB):
     return cut_begin(DfaA, complement.do(DfaB))
 
 def leave_end(DfaA, DfaB):
-    return cut_begin(DfaA, complement.do(DfaB))
+    return cut_end(DfaA, complement.do(DfaB))
 
 class WorkList:
     def __init__(self):

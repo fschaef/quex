@@ -14,25 +14,20 @@ concatenated, the initial state of the second is mounted on all acceptance
 states of the first, as can be seen in :ref:`fig_concatenation`.
 
 Cutting is the opposite operation. Cutting may happen at the beginning or the
-end of DFA.
+end of DFA. Let ``P`` be a DFA that is subject to cutting: the *chunk*. Let
+``Q`` be the DFA which specifies the lexemes to cut: the *cutter*. The following
+lists the cutting operations together with a description of lexemes that they
+match.
 
 .. describe:: \\CutBegin{P Q}
 
-   Matches the set of lexemes:
-   
-   * lexemes matched by `P` which *do not start* with something that matches `Q`. 
-
-   * the 'tail' of lexemes matched by `P` which start with something `Q`. The
-     'tail' of a lexeme is what comes after what is matched by `Q`.
+   Any lexeme of ``P`` is pruned at the *beginning* with what matches ``Q``. If it
+   does not match at the *beginning* with what matched ``Q``, it is left as is.
    
 .. describe:: \\CutEnd{P Q}
 
-   Matches the set of lexemes:
-   
-   * lexemes matched by `P` which *do not end* with something that matches `Q`. 
-
-   * the 'head' of lexemes matched by `P` which end with something `Q`. The
-     'head' of a lexeme is what comes before what is matched by `Q`.
+   Any lexeme of ``P`` is pruned at the *end* with what matches ``Q``. If it
+   does not match at the *end* with what matched ``Q``, it is left as is.
 
 The difference of *modified sets of lexemes* and *sets of modified lexemes*
 becomes clearer with an example. An operation that produces a modified set is
@@ -50,6 +45,12 @@ operation, however, cuts "fried" from the beginning of "friedhelm". What
 remains is the lexeme "helm". The lexeme "otto" is not effected, since it does
 not start with "fried".
 
+In the above example, the cutting did not leave a lexeme that starts with
+something matching the cutter, i.e. neither ``helm`` nor ``otto`` match
+``fried``. In that case, ``\Begin{\CutBegin{P Q} Q} = \Empty`` and
+``\NotBegin{\CutBegin{P Q} Q} = \CutBegin{P Q}``. The same would be true for
+end-related cutting if the result's tail does not match the cutter.
+
 ``\Empty`` and ``\Universal``
 -----------------------------
 
@@ -59,63 +60,71 @@ first DFA's acceptance states are cancelled and the suffix ``\Empty`` does not
 provide any.  Respectively, concatenating ``\Empty`` must be considered
 inadmissible.::
 
-         (\Empty)R  --> inadmissible
-         R(\Empty)  --> inadmissible
+       (\Empty)R  --> inadmissible
+       R(\Empty)  --> inadmissible
 
-Consequently, the cutting of ``\Empty`` from the beginning or the end of a DFA
+Consequently, ``\Empty`` as a cutter at the beginning or the end of a DFA
 is meaningless.::
 
-       \CutBegin{P \Empty} --> inadmissible
-       \CutEnd{P \Empty}   --> inadmissible
+       \CutBegin{P \Empty}   --> inadmissible
+       \CutEnd{P \Empty}     --> inadmissible
 
 This is true for an arbitrary ``P``.  The result of a concatenation can never
-be ``\Empty``. So cutting from ``\Empty`` is equally meaningless. 
+be ``\Empty``. So ``\Empty`` as a cutter is equally meaningless.::
 
-       \CutBegin{\Empty Q} --> inadmissible
-       \CutEnd{\Empty Q}   --> inadmissible
+       \CutBegin{\Empty Q}   --> inadmissible
+       \CutEnd{\Empty Q}     --> inadmissible
 
 This holds for an arbitrary ``Q``.  Both, cutting and concatenating ``\Empty``
 is is an *undefined operation* in the same way that division by zero in
 ordinary arithmetic has no meaning.
 
-Operations with ``\Universal`` have meaning. For all lexemes that match a given
-``P``, there is one in ``\Universal`` that matches it. So, the following cutting
-operations always result in ``\Nothing``, i.e. only the lexeme of zero-length
-remains to be matched.
+``\Universal`` as a cutter cuts everything and the result matches only the
+zero-length lexeme.
 
-       \CutBegin{P \Universal} = \Nothing
-       \CutEnd{P \Universal}   = \Nothing
+   \CutBegin{P \Universal}   = \Nothing
+   \CutEnd{P \Universal}     = \Nothing
 
-For any lexeme matched by ``\Universal`` that starts with a pattern matched
-by ``Q``, there is one with a tail after ``Q`` which is exactly the same. 
-For any lexeme, that ends with something matching ``Q``, there is on that 
-is longer, ends with ``Q`` and matches it. Thus,
+``\Universal`` as a chunk remains only, if ``Q`` does not contain arbitrary
+repetition. Any modification done to any lexeme in ``\Universal`` results in a
+lexeme that is matched by ``\Universal``. So, cutting does not generate lexemes
+outside. On the other hand, for any lexeme X in ``\Universal`` pruned by a
+finite lexeme there exists another lexeme in ``\Universal`` that results in X
+after pruning. So no lexeme is lost. This last statement is only true as long
+as ``Q`` does not contain arbitrary repetition. In that case, it can dig holes
+until infinity.
 
-       \CutBegin{\Universal Q} = \Universal
-       \CutEnd{\Universal Q}   = \Universal
+   \CutBegin{\Universal Q} = \Universal  <=> Q does not contain arbitrary repetion
+   \CutEnd{\Universal Q}   = \Universal  <=> Q does not contain arbitrary repetion
 
-The Neutral Element
--------------------
+
+Neutral Element
+---------------
 
 ``\Nothing`` matches the zero-length lexeme.  It is the *neutral element* with
 respect to cutting and concatenation.  That is, for any pattern ``P`` it holds that::
 
-             \CutBegin{P \Nothing} = P
-             \CutEnd{P \Nothing}   = P
-
              (\Nothing)P = P
              P(\Nothing) = P
+
+             \CutBegin{P \Nothing} = P
+             \CutEnd{P \Nothing}   = P
 
 Cutting a DFA ``P`` from itself results in the neutral element.::
 
              \CutBegin{P P} = \Nothing
              \CutEnd{P P}   = \Nothing
 
+
+The Neutral Element of Leaving
+------------------------------
+
 In the section :ref:`self-repetitiveness` it has been discussed how a DFA
 in its repeated version is equivalent to itself. For such DFAs special rules
 apply. Obviously, if ``Q = Q{i,}`` for some ``i >= 0``, then 
 
     \CutBegin{Q{i,} Q} = \Nothing
+
 
 
 

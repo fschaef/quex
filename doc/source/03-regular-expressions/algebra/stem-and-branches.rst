@@ -1,5 +1,5 @@
-Stem and Branches
-=================
+Stem and Crown
+==============
 
 This section defines two operations which are particularly useful in later
 sections of arithmetic and post context specifications. The two operations cut
@@ -11,37 +11,34 @@ The two operations are
    The result of this operations is a DFA that matches only those lexemes which
    are matched by the graph from the initial state to the first acceptance
    state. For example, ``\Stem{x+}`` matches only "x", because with "x" the
-   first acceptance state is reached. The remaining 'tail' is abandonned.
+   first acceptance state is reached.  In other words, the result matches the
+   smallest subset of ``R``'s matching lexemes so that all other lexemes of ``R``
+   start with one of them.  Figure :ref:`fig-heads-and-tails` graphically
+   displays the ``\Stem`` operation for ``x+``.
 
-   The result can be seen as the DFA that matches the smallest lexemes, or the
-   minimum which lexemes need to start with in order to trigger a match by the
-   ``R``. Figure :ref:`fig-heads-and-tails` graphically displays the ``\Stem``
-   operation for ``x+``.
-
-   If a pattern ``R`` matches the zero-length lexeme, then the first acceptance
-   state is the initial state and therefore no other acceptance state can be
-   reached. Then, the according head only matches the zero-length lexeme.  The
-   head cannot possibly contain loops, so it cannot contain a state which 
-   iterates on any lexatom. Consequently, if a head does not match the 
-   zero-length lexeme it is admissible. The contrary is trivial.
-
-            \Stem{R} != \Nothing  <=> \Stem{R} is admissible
-
-.. describe:: \\Branches{R}
+.. describe:: \\Crown{R}
 
    The result of this operation is a list of DFAs. Each DFA contains the graph
    starting from an acceptance state in ``R`` to the next reachable acceptance
-   state in ``R``.  For example, ``\Branches{x+}`` contains only ``x*``. 
+   state in ``R``.  For example, ``\Crown{x+}`` contains only ``x*``. 
 
    The result can be considered as the DFA that matches those lexeme parts
    which come after the 'mandatory' first part. Figure
-   :ref:`fig-heads-and-tails`b graphically displays the ``\Branches`` operation
-   for ``x+``. Note, that the ``\Branches`` operation provides a list of DFAs.
+   :ref:`fig-heads-and-tails`b graphically displays the ``\Crown`` operation
+   for ``x+``. Note, that the ``\Crown`` operation provides a list of DFAs.
 
    A tail always accepts the zero-length lexeme and is therefore always
    inadmissible on its own.
 
-          for any T in \Branches{R}: T is inadmissible
+          for any T in \Crown{R}: T is inadmissible
+
+Using ``\Stem`` the sanity condition on *matching the zero-lexeme* can be
+formalized.
+
+      \Stem{R} = \Nothing   --> insane
+
+      \CutBegin{P \Stem{P}}
+      \End{P \Any+} != \Empty
 
 For any DFA unequal to ``\Empty``, there exists a head, even if it is
 equivalent to ``\Nothing``.  This is so, since it must contain at least one
@@ -52,7 +49,7 @@ the tail, even if there are no further transitions.
 
 .. note:: 
 
-   The ``\Stem`` and ``\Branches`` operations for ``\Empty`` are undefined.
+   The ``\Stem`` and ``\Crown`` operations for ``\Empty`` are undefined.
 
 The head's and tail's pruning operations are not reversible in general.
 Consider, for example the expression ``ab*|cd*``. The head of the expression is
