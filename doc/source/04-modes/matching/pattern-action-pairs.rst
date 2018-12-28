@@ -3,81 +3,98 @@
 Pattern-Action Pairs
 ====================
 
-The operator to send a token together with its token-id is ``=>``.  Putting 
-this operator in between a regular expression and a token identifier is the
-simplest way to define a reaction for a pattern match. The following example
-demonstrates this.
+Patterns are specified as a regular expression :ref:`sec_regular_expression`.
+Reactions to matches are specified as *source code* in curly brackets ``{`` ...
+``}`` or as *brief commands* following a ``=>`` and terminated with ``;``.
+Brief commands are shorthands for actions solely related to token sending and
+mode transitions. A pattern is separated from its associated action by
+whitespace. The following shows a mode with three examples of pattern-action
+pairs.::
+
+    mode EXAMPLE {
+        "keyword"  => QUEX_TKN_KEYWORD;
+        [a-z]+     => QUEX_TKN_IDENTIFIER(Lexeme);
+        "<"        { self.count_opening_tag++; }
+    }
+
+The first pattern-action pair specifies that a token is sent with the token-id
+``QUEX_TKN_KEYWORD`` as soon as the string ``keyword`` is detected. Second,
+when a sequence of lowercase letters is found, it is considered as an
+identifier and a token with the id ``QUEX_TKN_IDENTIFIER`` is sent. The text
+that it carries is the content of the lexeme that matched. Finally, when a
+``<`` is found, some source code is executed that increments an internal
+counter of tags.
+
+Brief Command: Token Sending
+----------------------------
+
+A ``=>`` following a regular expression initiates the definition of a brief
+command. The most essential task, namely *token sending* is done as follows.
+Directly what follows the ``=>`` is the something that specifies the token
+identifier. A token id can be specified by a plain number as described in
+:ref:`sec_number_specification`. The followin defines how tokens can be sent
+with ids 27, 4096, 302, and 34469 as reactions to detected keywords ``Z``,
+``honey``, ``butter``, and ``bread``.
 
 .. code-block:: cpp
 
-   mode MINE {
-     ...
-         "while"  => QUEX_TKN_KEYWORD_WHILE;
-     ...
-   }
+    Z      => 27;
+    honey  => 0x1000;             // decimal: 4096
+    butter => 0o456;              // decimal: 302 hex: 12E
+    bread  => 0b1000011010100101; // decimal: 34469 hex: 86A5
 
-When the pattern ``while`` matches, then the token-id
-``QUEX_TKN_KEYWORD_WHILE`` is *sent*. This hides a lot of technicalities.  In
-the generated code the token constructor is called and the token-id is set to
-the specified value. Then, the token is pushed onto a queue from where the
-user may receive it. Another, fundamentally different way to define a
-reaction is by putting user code in *curly brackets*. The following code
-fragment is equivalent to the aforementioned.
+Token ids can also be specified in terms of their unicode code point. This can
+be done by specifying a character in single quotes, such as ``'a'`` for the
+code point 97, or with complete Unicode names such as in the following example.
 
 .. code-block:: cpp
 
-   mode MINE {
-     ...
-         "while"  { 
-             /* This is some code to send a token manually. */
-             self_send(QUEX_TKN_KEYWORD_WHILE); 
-         }
-     ...
-   }
+    "+"        => '+';
+    "-"        => '-';
+    ε          => 'ε';
+    ∞|infinity => '∞';
+    \U010455   => UC SHAVIAN_LETTER_MEASURE;
+    \x23       => UC NUMBER_SIGN;
 
-Now back to the simpler form where token sending is specified by token
-identifiers with the ``=>`` operator.  Adding brackets and arguments to the
-token identifier configures a token constructor call.  This may happen in the
-following way.
+The more explicit way to send tokens with specific token-ids is by the means of
+named token-ids as defined in the ``token`` section. However, it must be
+specified with its full name, i.e. including the token prefix. By default, the
+token-prefix is ``QUEX_TKN_``, so some of the above pattern action pairs could
+be specified as::
 
 .. code-block:: cpp
 
-   mode MINE {
-     ...
-     [0-9]+  => QUEX_TKN_KEYWORD_NUMBER(number=(size_t)atoi((char*)Lexeme), text=4711);
-     [a-z]+  => QUEX_TKN_KEYWORD_WORD(text=Lexeme);
-     ...
-   }
+    "+"        => QUEX_TKN_PLUS;
+    "-"        => QUEX_TKN_MINUS;
+    ε          => QUEX_TKN_EPSILON;
+    ∞|infinity => QUEX_TKN_INFINITY;
 
-The list of arguments contains assignments such as ``number = atoi(Lexeme)``.
-The assigned attributes are the members of the token class which are set. In
-the above example the lexeme's numerical interpretation is assigned to the
-member variable ``number`` inside the token, and the Lexeme itself is assigned
-directly to the ``text`` member variable. More than one of those assignments may
-occur. 
+Alongside the named token-id, actual content of the token object may be
+assigned. When the token-id name is followed by brackets ``(`` ... ``)``
+the list of comma separated arguments act as arguments to the constructor
+of the token to be sent. For example,::
+
+   [a-zA-Z_]+  => QUEX_TKN_VARIABLE(Lexeme);
+
+sends a token with the id ``QUEX_TKN_VARIABLE`` and the ``text`` member
+set to a copy of the lexeme that matched ``[a-zA-Z_]+``. Members of the 
+token class can also be set explicitly. For example,::
+
+     [0-9]+    => QUEX_TKN_NUMBER(number=(size_t)atoi((char*)Lexeme), text=LexemeNull);
+
+matches an integer number and assigns its interpretation to the member
+``number`` in the token object to be sent. Details of token construction
+are discussed in chapter :ref:`sec_token_classes`.
+
+The variable ``Lexeme`` is a special variable provided for brief commands.
+Figure :ref:`` shows all variables provided alongside brief commands as they
+are explained below.
 
 .. _fig-lexeme-variables:
 
 .. figure:: ../../figures/lexeme-variables.*
 
    Lexeme description variables.
-
-Figure :ref:`Lexeme variables <fig-lexeme-variables>` shows the variables [#f1]_
-which are available to access the matched lexeme. However, they are only available,
-if Quex detects their names in the source code. If they are subject to some
-type of referencing, such as macro expansion, Quex does not detect them for 
-the according handler and does not provide it as argument. In detail those
-variables are:
-
-.. warning:: It is not safe to assume that the place where ``Lexeme`` points to 
-             contains the lexeme *after* the pattern action terminated. This is
-             so, since it points directly into the buffer. If it shall safely 
-             survive, it must be copied to safe place--as done by the default 
-             token class. 
-
-             For high performance applications the 'on_buffer_change' handler
-             may be used to detect the point in time when lexemes are to be 
-             moved away from their original buffer position.
 
 .. data:: Lexeme
 
@@ -92,21 +109,15 @@ variables are:
 
    A pointer to the first character after the lexeme which matches the current pattern.
 
-   .. warning::  If the the identifier ``Lexeme`` is not specified inside a code
-                 fragment, then quex does not necessarily set the terminating zero.
-                 Alternatively the terminating zero may be set manually, i.e.
-                
-                    .. code-block:: cpp 
-                   
-                       *LexemeEnd = (QUEX_TYPE_LEXATOM)0;
+.. warning:: ``Lexeme``, ``LexemeBegin``, and ``LexemeEnd`` point directly into 
+        the lexer's buffer. ``Lexeme`` can only be assumed to be zero-terminated 
+        at the time when the related pattern matches. Further, it can only be 
+        assumed to be at its position until the event of *buffer change*.
 
-                 or one might rely on the borders ``LexemeBegin`` and
-                 ``LexemeEnd``, or on ``LexemeBegin`` and ``LexemeL`` for
-                 further processing. Note, that despite its being well
-                 established common practice, the terminating zero approach is
-                 almost never the fastest and most efficient approach for
-                 string handling!  Quex respects the tradition but leaves the
-                 door open for intelligent other solutions.
+        It is the default's token class behavior to copy the lexeme. An
+        alternative would be to store its length or the end of lexeme
+        alongside. In that case, however, it must be guaranteed that
+        ``on_buffer_change`` updates the pointers properly.
 
 .. data:: LexemeL
 
@@ -114,8 +125,8 @@ variables are:
 
 .. data:: LexemeNull
 
-   This is a pseudo-lexeme of length zero. It is useful in cases where 
-   it is required to set some string inside a token[#f2]_.
+   A globally constant object pointing to a lexeme of length zero. It is 
+   useful in cases where it is required to set some string inside a token[#f2]_.
 
 Earlier, it was said that the argument list of brief token senders can only
 contain named token members. For the sake of simplicity, though, two shorthands
@@ -164,6 +175,72 @@ are allowed that do not require named attribute assignments:
 
           "'"[a-z]+"'"  => QUEX_TKN_QUOTED_IDENTIFIER(LexemeBegin + 1, LexemeEnd - 1);
 
+Brief Command: Mode Transition
+----------------------------
+
+Source Code Reactions
+---------------------
+.. code-block:: cpp
+
+   mode MINE {
+     ...
+         "while"  { 
+             /* This is some code to send a token manually. */
+             self_send(QUEX_TKN_KEYWORD_WHILE); 
+         }
+     ...
+   }
+
+   .. warning::  If the the identifier ``Lexeme`` is not specified inside a code
+                 fragment, then quex does not necessarily set the terminating zero.
+                 Alternatively the terminating zero may be set manually, i.e.
+                
+                    .. code-block:: cpp 
+                   
+                       *LexemeEnd = (QUEX_TYPE_LEXATOM)0;
+
+                 or one might rely on the borders ``LexemeBegin`` and
+                 ``LexemeEnd``, or on ``LexemeBegin`` and ``LexemeL`` for
+                 further processing. Note, that despite its being well
+                 established common practice, the terminating zero approach is
+                 almost never the fastest and most efficient approach for
+                 string handling!  Quex respects the tradition but leaves the
+                 door open for intelligent other solutions.
+
+Now back to the simpler form where token sending is specified by token
+identifiers with the ``=>`` operator.  Adding brackets and arguments to the
+token identifier configures a token constructor call.  This may happen in the
+following way.
+
+.. code-block:: cpp
+
+   mode MINE {
+     ...
+     [0-9]+  => QUEX_TKN_KEYWORD_NUMBER(number=(size_t)atoi((char*)Lexeme), text=4711);
+     [a-z]+  => QUEX_TKN_KEYWORD_WORD(text=Lexeme);
+     ...
+   }
+
+The list of arguments contains assignments such as ``number = atoi(Lexeme)``.
+The assigned attributes are the members of the token class which are set. In
+the above example the lexeme's numerical interpretation is assigned to the
+member variable ``number`` inside the token, and the Lexeme itself is assigned
+directly to the ``text`` member variable. More than one of those assignments may
+occur. 
+
+.. _fig-lexeme-variables:
+
+.. figure:: ../../figures/lexeme-variables.*
+
+   Lexeme description variables.
+
+Figure :ref:`Lexeme variables <fig-lexeme-variables>` shows the variables [#f1]_
+which are available to access the matched lexeme. However, they are only available,
+if Quex detects their names in the source code. If they are subject to some
+type of referencing, such as macro expansion, Quex does not detect them for 
+the according handler and does not provide it as argument. In detail those
+variables are:
+
 Instead of relying on a named constant definition for a token-id, quex can
 directly use character codes as token-ids. This comes handy when used
 in conjunction with the parser generators like bison or yacc. The syntax
@@ -201,6 +278,13 @@ example is shown here:
 
 .. code-block:: cpp
 
+.. code-block:: cpp
+
+    "="          => '=';
+    "+"          => '+';
+    "-"          => '-';
+    ε            => 'ε';
+    ∞|infinity   => '∞';
     X         => UC LATIN_CAPITAL_LETTER_X;
     \U010455  => UC SHAVIAN_LETTER_MEASURE;
     \x23      => UC NUMBER_SIGN;
