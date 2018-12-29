@@ -17,6 +17,6 @@ mode STRING
     on_entry    { self.accumulator.clear (&self.accumulator); }
     on_exit     { self.accumulator.flush (&self.accumulator, QUEX_TKN_STRING); }
 
-    \"          => GOUP ();
+    \"          => RETURN ();
     .           { self.accumulator.add (&self.accumulator, Lexeme, LexemeEnd); }
 }

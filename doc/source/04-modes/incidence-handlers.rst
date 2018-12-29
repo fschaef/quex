@@ -115,7 +115,7 @@ are executed. The following implicit arguments may be passed along.
 
 The handlers ``on_entry`` and ``on_exit`` are triggered whenever the user
 triggers a mode transition. This may happen by explicit function calls such as
-``self_enter_mode()``, or one of the commands ``GOTO``. ``GOSUB``, or ``GOUP``.
+``self_enter_mode()``, or one of the commands ``GOTO``. ``GOSUB``, or ``RETURN``.
 ``on_exit`` is called before the mode transition is accomplished. ``on_entry``
 is called when the new mode has been set. Tokens may be sent from inside the
 entry/exit handlers. However, the lexical analyzer does not return immediately

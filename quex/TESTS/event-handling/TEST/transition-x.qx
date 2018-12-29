@@ -14,7 +14,7 @@ mode BASE :
 {
     on_entry { fprintf(stderr, "Enter: from %s\n", FromMode->name); }
     on_exit  { fprintf(stderr, "Exit:  to   %s\n", ToMode->name); }
-    return   => GOUP(TK_RETURN_TO_MODE(Lexeme));
+    return   => RETURN(TK_RETURN_TO_MODE(Lexeme));
 
     on_end_of_stream => TK_TERMINATION(LexemeNull);
 }

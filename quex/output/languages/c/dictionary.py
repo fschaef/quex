@@ -71,7 +71,7 @@ class Language(LanguageCpp):
     def MODE_GOSUB(self, Mode):
         return "self.push_mode(&self, %s);" % Mode
 
-    def MODE_GOUP(self):
+    def MODE_RETURN(self):
         return "self.pop_mode(&self);"
 
     def type_replacements(self, DirectF=False):

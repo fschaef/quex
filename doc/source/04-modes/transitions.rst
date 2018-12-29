@@ -7,7 +7,7 @@ re-activated. This is analogous to the call of a function and the return from
 it. A non-revertive mode transition does not store the previous mode. It's
 analogous to a 'goto' instruction. The syntax for mode transitions is derived
 from these analogies. The revertive transition to a mode is triggered by
-``GOSUB`` and the return from it by ``GOUP``. The non-revertive transition is
+``GOSUB`` and the return from it by ``RETURN``. The non-revertive transition is
 triggered by ``GOTO``.
 
 
@@ -47,15 +47,15 @@ transitions must be retained. When a comment starter ``/*`` appears in the
 'MATH' mode, it transits to 'COMMENT' mode. The comment mode, in turn, transits
 back to the previous mode upon a comment closing pattern ``*/``--without
 explicitly stating what the previous mode was. The return to the previous mode
-happens with the ``GOUP`` command. The 'TEXT' and 'MATH' modes are also
+happens with the ``RETURN`` command. The 'TEXT' and 'MATH' modes are also
 activated by ``GOSUB``. An internal mode stack keeps track of previous modes
-and takes care that the ``GOUP`` command triggers the correct transition. 
+and takes care that the ``RETURN`` command triggers the correct transition. 
 
 .. _fig:mode-transition-revertive:
 
 .. figure:: ../figures/mode-transition-revertive.png
    
-   Non-revertive mode transition via ``GOSUB`` and ``GOUP``.
+   Non-revertive mode transition via ``GOSUB`` and ``RETURN``.
 
 The three modes in source code are
 
@@ -71,13 +71,13 @@ The three modes in source code are
    mode MATH {
       ...
       "/*" => GOSUB(COMMENT);
-      "$"  => GOUP();
+      "$"  => RETURN();
       ...
    }
 
    mode COMMENT {
       ...
-      "*/" => GOUP();
+      "*/" => RETURN();
       ...
    }
 
@@ -85,7 +85,7 @@ The three modes in source code are
 
 Revertive mode transitions enable the definition of sub-languages in isolation.
 A sub-language can then be embedded into different other languages. It can
-return to the embedding language by ``GOUP`` without known what it was. 
+return to the embedding language by ``RETURN`` without known what it was. 
 
 .. warning::
 
@@ -105,11 +105,11 @@ as it in token sending.  For example,
     "%%" => GOSUB(COMMENT, QUEX_TKN_COMMENT_BEGIN);
 
 transits to 'COMMENT' and sends ``QUEX_TKN_COMMENT_BEGIN``. Passing, for
-example, the lexeme along a ``GOUP`` is done by,
+example, the lexeme along a ``RETURN`` is done by,
 
 .. code-block:: cpp
 
-    [a-z]+ => GOUP(QUEX_TKN_IDENTIFIER(Lexeme));
+    [a-z]+ => RETURN(QUEX_TKN_IDENTIFIER(Lexeme));
 
 The ``GOTO`` command may carry a second argument for the token to be sent in
 the same way as ``GOSUB`` does.  Transitions can be restricted by means of mode

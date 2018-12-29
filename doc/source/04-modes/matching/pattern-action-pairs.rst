@@ -146,6 +146,39 @@ if the class provides it [#f3]_.
 Brief Command: Mode Transition
 ------------------------------
 
+The second essential reaction to pattern matches are mode transitions, i.e.
+changes in the way that the input stream is interpreted. The brief commands to
+achieve this are ``GOTO`` and ``GOSUB``. The former plainly initiates a
+transition. The latter stores the current mode on the *mode stack* before the
+transition happens. The counter part to the ``GOSUB`` command is the ``RETURN``
+command which transits to the mode from where the last ``GOSUB`` happened. This
+corresponds to the elementary implementations of a function call/return
+mechanism [#f4]_.
+
+``GOTO`` and ``GOSUB`` take at least one argument, namely the target mode.  The
+following implements the transition to and from a ``STRING`` interpretation
+mode via ``GOTO`` as a reaction to a ``"``.
+
+   mode NORMAL {
+       "\"" => GOTO(STRING);
+   }
+   mode STRING {
+       "\"" => GOTO(NORMAL);
+   }
+
+In the example above, ``STRING`` needs to know the mode to which it needs to
+return.  With ``GOSUB`` and ``RETURN`` the same behavior may be implemented as
+follows.
+
+   mode NORMAL {
+       "\"" => GOSUB(STRING);
+   }
+   mode STRING {
+       "\"" => RETURN();
+   }
+
+The advantage is that ``STRING`` may be entered also from other modes and
+returns automatically to the calling mode without actually knowing it.
 
 
 Source Code Reactions
@@ -545,3 +578,7 @@ be sent.
 .. [#f3] In later chapters it is discussed how token classes can be customized.
          The ``text`` member can only be set during token sending, if the token
          class provides the ``take_text`` function.
+
+.. [#f4] The commands ``GOTO``, ``GOSUB``, and ``RETURN`` were actually 
+         designated due to the author's childhood memories of *Atari Basic* 
+         :cite:`Albrecht1985atari`.

@@ -99,7 +99,7 @@ mode definition), i.e.
     start = DERIVED;
 .fi
 
-defines 'DERIVED' as the start mode for lexical analysis. The transition from one mode to another may be initiated by a 'GOTO' statement. The statement 'GOSUB' behaves like 'GOTO' but remembers from where it came from. The target mode may call 'GOUP' to go back to the mode from where it was entered. Such behavior comes handy, for example, with a string parsing mode that is used in two different environments. A string in quotes in a MATH mode may mean a comment, in a STATEMENT mode, it may mean a character string. Both modes may transit to the STRING mode using GOSUB. Once the string mode is done, it calls GOUP and returns into the mode where it came from--be it MATH or STATEMENT. This example in quex-code looks like the following
+defines 'DERIVED' as the start mode for lexical analysis. The transition from one mode to another may be initiated by a 'GOTO' statement. The statement 'GOSUB' behaves like 'GOTO' but remembers from where it came from. The target mode may call 'RETURN' to go back to the mode from where it was entered. Such behavior comes handy, for example, with a string parsing mode that is used in two different environments. A string in quotes in a MATH mode may mean a comment, in a STATEMENT mode, it may mean a character string. Both modes may transit to the STRING mode using GOSUB. Once the string mode is done, it calls RETURN and returns into the mode where it came from--be it MATH or STATEMENT. This example in quex-code looks like the following
 
 .nf  
     mode MATH {
@@ -115,7 +115,7 @@ defines 'DERIVED' as the start mode for lexical analysis. The transition from on
     mode STRING {
         ...
         "\\\\" => QUEX_TKN_BACKSLASH;
-        "    => GOUP(QUEX_TKN_STRING_CLOSE);
+        "    => RETURN(QUEX_TKN_STRING_CLOSE);
         ...
     }
 .fi

@@ -21,18 +21,19 @@ that way can return to the mode from where it has been entered without knowing
 it explicitly. The means to perform that are ``GOTO`` and ``GOSUB`` keywords
 which underline its correspondence to traditional function calls.
 
-The primary goal of modes is to model *diversity*.  Behavioral diversity occurs
-when analysis depends on context.  That is, a data stream may contain several
-'languages', i.e. several way how information is coded. A programming language
-might provide a ``MATH`` mode, for example where the backslash ``\`` sign stands for
-set-subtraction, and a ``TEX_MARKUP`` mode :cite:`Knuth1986texbook` mode where the
-``\\`` prefixes a command.
+Modes model behavioral *diversity* as it is required when analysis depends on
+context.  That is, a data stream may contain several 'languages', i.e. several
+way how information is coded. A programming language might provide a ``MATH``
+mode, for example where the backslash ``\`` sign stands for set-subtraction,
+and a ``TEX_MARKUP`` mode :cite:`Knuth1986texbook` mode where the ``\\``
+prefixes a command.
 
-Behavioral *commonality* can be expressed by inheritance. That is, if two modes
-behave the same in some aspects, they may share a common base mode that
-implements this common behavior. This helps, for example, to specify the common
-behavior upon 'termination' in one single mode. All modes that inherit it
-behave the same with that respect.
+Behavioral *commonality* is expressed by inheritance relationships among
+modes.  If different modes behave the same in some aspects, they may share a
+common base mode that implements this common behavior. This way common 
+behavior is specified in a single distinct place. It is useful, for example
+when a base mode defines the reaction to end-of-stream or match failure
+for all derived modes in a distinct fashion.
 
 .. rubric:: Footnotes
 

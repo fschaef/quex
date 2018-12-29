@@ -4,7 +4,7 @@ Mode Transitions
 ================
 
 The transition from one mode to another can be controlled via the commands ``GOTO``, 
-``GOSUB``, and ``GOUP``. Consider an example of usage of ``GOTO`` for mode transitions:
+``GOSUB``, and ``RETURN``. Consider an example of usage of ``GOTO`` for mode transitions:
 
 .. code-block:: cpp
 
@@ -45,7 +45,7 @@ In case that one enters a mode from different other modes, the use of the mode
 stack comes handy. Imagine a mode ``FORMAT_STRING`` for parsing ANSI-C-like
 format strings. Now, those format strings may occur in a ``PROGRAM`` mode and
 in a ``MATH`` mode. If ``GOSUB`` is used instead of ``GOTO`` then the engine
-remembers the previous mode. The next ``GOUP`` triggers a transition to this
+remembers the previous mode. The next ``RETURN`` triggers a transition to this
 previous mode. Theoretically, the depth of sub-modes is only restricted by the
 computer's memory. Practically, using a depth of more than two risks to 
 end up in confusing mode transition behavior. In this cases the use
@@ -68,7 +68,7 @@ in order to detect undesired mode changes.
 
     mode FORMAT_STRING {
         ...
-        \"         => GOUP(QUEX_TKN_CLOSE_STRING);
+        \"         => RETURN(QUEX_TKN_CLOSE_STRING);
         ...
     }
 

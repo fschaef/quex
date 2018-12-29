@@ -85,7 +85,7 @@ def __parse_brief_token_sender(fh):
             skip_whitespace(fh)
             identifier = __read_token_identifier(fh)
             skip_whitespace(fh)
-            if identifier in ["GOTO", "GOSUB", "GOUP"]:
+            if identifier in ["GOTO", "GOSUB", "RETURN"]:
                 code = __create_mode_transition_and_token_sender(fh, identifier)
             else:
                 code = __create_token_sender_by_token_name(fh, identifier)
@@ -346,21 +346,21 @@ def __token_sender_with_implicit_member_names(TokenName, argument_list, fh):
 
 
 def __create_mode_transition_and_token_sender(fh, Op):
-    assert Op in ["GOTO", "GOSUB", "GOUP"]
+    assert Op in ["GOTO", "GOSUB", "RETURN"]
 
     position     = fh.tell()
     target_mode  = ""
     token_sender = "" # Lng.RETURN
     if check(fh, "("):
         skip_whitespace(fh)
-        if Op != "GOUP":
+        if Op != "RETURN":
             target_mode = __read_token_identifier(fh)
             skip_whitespace(fh)
 
         if check(fh, ")"):
             token_sender = ""
 
-        elif Op == "GOUP" or check(fh, ","):
+        elif Op == "RETURN" or check(fh, ","):
             skip_whitespace(fh)
             token_name = __read_token_identifier(fh)
             skip_whitespace(fh)
@@ -392,7 +392,7 @@ def __create_mode_transition_and_token_sender(fh, Op):
     # Code for mode change
     if   Op == "GOTO":  txt = Lng.MODE_GOTO(target_mode)
     elif Op == "GOSUB": txt = Lng.MODE_GOSUB(target_mode)
-    else:               txt = Lng.MODE_GOUP()
+    else:               txt = Lng.MODE_RETURN()
 
     # Code for token sending
     txt += token_sender

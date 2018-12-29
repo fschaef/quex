@@ -124,7 +124,7 @@ TEST                                                                 <no date>
                        30 ............................................[OK]
     1952747 TKN_TERMINATION
         bug-1952747.sh ...............................................[OK]
-    2078087 (feature) Mode transition shortcuts GOTO, GOSUB, GOUP
+    2078087 (feature) Mode transition shortcuts GOTO, GOSUB, RETURN
         feature-2078087.sh GOSUB .....................................[OK]
                            GOSUB-2 ...................................[OK]
                            GOTO ......................................[OK]

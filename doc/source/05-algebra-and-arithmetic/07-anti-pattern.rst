@@ -61,7 +61,7 @@ post-context can express the following schemes:
             define { DELIMITER "*/" }
 
             mode COMMENT {
-                {DELIMITER}                  => GOUP();   // Return to caller mode
+                {DELIMITER}                  => RETURN();   // Return to caller mode
                 \A{{DELIMITER}}+/{DELIMITER} => QUEX_TKN_COMMENT_BODY(Lexeme);
             }
 

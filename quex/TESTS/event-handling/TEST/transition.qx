@@ -13,7 +13,7 @@ mode ONE : <skip: [ \t\n] >
 {
     on_entry { fprintf(stderr, "Enter: from %s\n", FromMode->name); }
     on_exit  { fprintf(stderr, "Exit:  to   %s\n", ToMode->name); }
-    return   => GOUP(TK_RETURN_TO_MODE(Lexeme));
+    return   => RETURN(TK_RETURN_TO_MODE(Lexeme));
 
     2      => GOTO(TWO,    TK_GOTO(Lexeme));
     3      => GOTO(THREE,  TK_GOTO(Lexeme));
@@ -28,7 +28,7 @@ mode TWO : <skip: [ \t\n] >
 {
     on_entry { fprintf(stderr, "Enter: from %s\n", FromMode->name); }
     on_exit  { fprintf(stderr, "Exit:  to   %s\n", ToMode->name); }
-    return   => GOUP(TK_RETURN_TO_MODE(Lexeme));
+    return   => RETURN(TK_RETURN_TO_MODE(Lexeme));
 
     1      => GOTO(ONE,    TK_GOTO(Lexeme));
     3      => GOTO(THREE,  TK_GOTO(Lexeme));
@@ -43,7 +43,7 @@ mode THREE : <skip: [ \t\n] >
 {
     on_entry { fprintf(stderr, "Enter: from %s\n", FromMode->name); }
     on_exit  { fprintf(stderr, "Exit:  to   %s\n", ToMode->name); }
-    return   => GOUP(TK_RETURN_TO_MODE(Lexeme));
+    return   => RETURN(TK_RETURN_TO_MODE(Lexeme));
 
     1      => GOTO(ONE,    TK_GOTO(Lexeme));
     2      => GOTO(TWO,    TK_GOTO(Lexeme));

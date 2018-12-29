@@ -937,7 +937,7 @@ class Language(dict):
     def MODE_GOSUB(self, Mode):
         return "self.push_mode(%s);" % Mode
 
-    def MODE_GOUP(self):
+    def MODE_RETURN(self):
         return "self.pop_mode();"
 
     def NAME_IN_NAMESPACE_MAIN(self, Name):
