@@ -86,9 +86,9 @@ matches an integer number and assigns its interpretation to the member
 ``number`` in the token object to be sent. Details of token construction
 are discussed in chapter :ref:`sec_token_classes`.
 
-The variable ``Lexeme`` is a special variable provided for brief commands.
-Figure :ref:`` shows all variables provided alongside brief commands as they
-are explained below.
+The variable ``Lexeme`` used above is not the only special variable provided
+for brief commands.  Figure :ref:`` shows all variables provided alongside
+brief commands as they are explained below.
 
 .. _fig-lexeme-variables:
 
@@ -98,7 +98,7 @@ are explained below.
 
 .. data:: Lexeme
 
-   A pointer to the first character of the matched lexeme. The lexeme itself is
+   A pointer to the first lexatom of the matched lexeme. The lexeme itself is
    temporarily zero-terminated for during the pattern action. 
    
 .. data:: LexemeBegin
@@ -109,7 +109,7 @@ are explained below.
 
    A pointer to the first character after the lexeme which matches the current pattern.
 
-.. warning:: ``Lexeme``, ``LexemeBegin``, and ``LexemeEnd`` point directly into 
+.. warning:: ``Lexeme``, ``LexemeBegin``, and ``LexemeEnd`` point  into 
         the lexer's buffer. ``Lexeme`` can only be assumed to be zero-terminated 
         at the time when the related pattern matches. Further, it can only be 
         assumed to be at its position until the event of *buffer change*.
@@ -117,7 +117,7 @@ are explained below.
         It is the default's token class behavior to copy the lexeme. An
         alternative would be to store its length or the end of lexeme
         alongside. In that case, however, it must be guaranteed that
-        ``on_buffer_change`` updates the pointers properly.
+        the handler ``on_buffer_change`` updates the pointers properly.
 
 .. data:: LexemeL
 
@@ -128,55 +128,25 @@ are explained below.
    A globally constant object pointing to a lexeme of length zero. It is 
    useful in cases where it is required to set some string inside a token[#f2]_.
 
-Earlier, it was said that the argument list of brief token senders can only
-contain named token members. For the sake of simplicity, though, two shorthands
-are allowed that do not require named attribute assignments:
+Arguments to the token send command can be specified without named assignments
+of token object members. In that case, they set the solely the ``text`` member,
+if the class provides it [#f3]_.
 
-    .. cfunction::  QUEX_TKN_XYZ(Lexeme)
+.. cfunction::  QUEX_TKN_EXAMPLE(L)
 
-       If there is only one single unnamed parameter it must either be
-       ``Lexeme`` or ``LexemeNull``. No other identifier is allowed. This
-       shorthand triggers a call to the token's 'take_text' function:
+   If there is only one single unnamed parameter ``L``, it must either be
+   ``Lexeme`` or ``LexemeNull``. The token class shall absorb the lexatom based
+   on the assumption that the lexatom is zero-terminated.
+   
+.. cfunction:: QUEX_TKN_EXAMPLE(Begin, End)
 
-       .. code-block:: cpp
-        
-          QUEX_NAME_TOKEN(take_text)(..., LexemeBegin, LexemeEnd);
-
-       which sets text content inside a token object. If ``LexemeNull``
-       is specified it designates the begin and end of the text to
-       be passed the the take_text function. Example:
-
-       .. code-block:: cpp
-
-          [a-z]+  => QUEX_TKN_IDENTIFIER(Lexeme);         // CORRECT!
-
-       is admissible, but not
-
-       .. code-block:: cpp
-
-          "."[a-z]+  => QUEX_TKN_IDENTIFIER(Lexeme + 1);  // WRONG!
-
-       because the name of the argument is neither ``Lexeme`` nor ``LexemeNull``.
-       
-
-    .. cfunction:: QUEX_TKN_XYZ(Begin, End)
-
-       This special call requires ``Begin`` and ``End`` to be pointers 
-       to ``QUEX_TYPE_LEXATOM``. Their name does not play a role. The
-       shorthand triggers a call to 
-
-       .. code-block:: cpp
-        
-          QUEX_NAME_TOKEN(take_text)(..., Begin, End);
-
-       Example:
-
-       .. code-block:: cpp
-
-          "'"[a-z]+"'"  => QUEX_TKN_QUOTED_IDENTIFIER(LexemeBegin + 1, LexemeEnd - 1);
+   ``Begin`` points to the first lexatom of the text to be absorbed.
+   ``End`` points to the first lexatom after the text to be absorbed. 
 
 Brief Command: Mode Transition
-----------------------------
+------------------------------
+
+
 
 Source Code Reactions
 ---------------------
@@ -571,3 +541,7 @@ be sent.
 .. [#f2] For performance reasons, the token objects are not initialized before
          content is written to to them. Thus, if only the token-id is written
          to them the rest of the content inherited from previous usage.
+
+.. [#f3] In later chapters it is discussed how token classes can be customized.
+         The ``text`` member can only be set during token sending, if the token
+         class provides the ``take_text`` function.
