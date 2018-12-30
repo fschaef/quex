@@ -31,7 +31,7 @@ def write_member_functions(Modes):
     txt  = [
         Lng.DEFINE_SELF("me"), 
         "#define LexemeNull  (&QUEX_NAME(LexemeNull))\n"
-        "#define RETURN      return\n"
+        "#define FLUSH       return\n"
     ]
     txt.extend(
         get_implementation_of_mode_functions(mode, Modes)
@@ -40,7 +40,7 @@ def write_member_functions(Modes):
     txt.extend([
         "#undef self\n",
         "#undef LexemeNull\n",
-        "#undef RETURN\n",
+        "#undef FLUSH\n",
     ])
     return "".join(txt)
 

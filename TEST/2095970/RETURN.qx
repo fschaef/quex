@@ -9,7 +9,7 @@ mode MODULE {
     "\"" { 
         self.send_string(QUEX_TKN_EVENT_MODE_CHANGE_TO_STRING, LexemeNull); 
         self.enter_mode(STRING);
-        RETURN; 
+        FLUSH; 
     }
     [ \t\n] {}
     [^\"]+  => QUEX_TKN_MODULE_EATS(Lexeme);
@@ -28,7 +28,7 @@ mode STRING {
     "\"" { 
         self.send_string(QUEX_TKN_EVENT_MODE_CHANGE_TO_MODULE, LexemeNull); 
         self.enter_mode(MODULE);
-        RETURN;                          
+        FLUSH;                          
     }
     [^\"] { self.accumulator.add(Lexeme, LexemeEnd); CONTINUE; }
 }

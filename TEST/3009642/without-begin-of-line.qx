@@ -42,6 +42,6 @@ mode END_OF_FILE :
 {
 	<<EOF>> {
 		self.send(&self, QUEX_TKN_TERMINATION);
-		RETURN; /* Trigger the warning--deliberately ONCE. */
+		FLUSH; /* Trigger the warning--deliberately ONCE. */
 	}
 }

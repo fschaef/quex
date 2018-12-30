@@ -14,13 +14,13 @@ mode ONE_AND_ONLY
 // Order is relevant
 <<EOF>> {
     self.send_string(QUEX_TKN_TERMINATION, LexemeNull);
-    RETURN;
+    FLUSH;
 }
 
 {P_TOK}     => QUEX_TKN_TOK(Lexeme);
 \n          {
                 self.send_string(QUEX_TKN_NEWLINE, LexemeNull);
-                RETURN;
+                FLUSH;
             }
 [^ \r\n\t]+ => QUEX_TKN_WORD(Lexeme);
 .           => QUEX_TKN_NONE(Lexeme);

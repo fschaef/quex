@@ -49,7 +49,7 @@ mode MAIN
         self.send_string(&self, QUEX_TKN_INCLUDE, LexemeNull); 
         self.letter_count += strlen((char*)Lexeme); 
         self.enter_mode(&self, FIND_INCLUDE_NAME);
-        RETURN;
+        FLUSH;
     }
     //
     ([_a-zA-Z]|("/"|"."|"'"))+  { 

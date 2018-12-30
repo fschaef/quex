@@ -554,8 +554,8 @@ QUEX_NAMESPACE_MAIN_OPEN
 TestAnalyzer_lexatom_t   LexemeNull = (TestAnalyzer_lexatom_t)0;
 QUEX_NAMESPACE_MAIN_CLOSE     
 
-#ifndef RETURN
-#   define RETURN    return
+#ifndef FLUSH  
+#   define FLUSH     return
 #endif
 
 TestAnalyzer*        lexer_state;

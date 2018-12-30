@@ -71,7 +71,7 @@ def __read_token_identifier(fh):
     return Lng.NAME_IN_NAMESPACE(identifier, name_space_list) 
 
 def __parse_brief_token_sender(fh):
-    # shorthand for { self.send(TKN_SOMETHING); RETURN; }
+    # shorthand for { self.send(TKN_SOMETHING); FLUSH; }
     
     position = fh.tell()
     try: 

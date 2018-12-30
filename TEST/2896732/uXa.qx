@@ -249,7 +249,7 @@ mode COMMENT {
 			self.send(QUEX_UUID_NL);
 
 			// Return to the caller.
-			RETURN;
+			FLUSH;
 		} else {
 			self.textAccumulator.append(Lexeme,LexemeL);
 		}

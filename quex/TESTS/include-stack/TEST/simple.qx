@@ -46,9 +46,9 @@ token {
 
 mode END_INCLUDED_FILE {
     <<EOF>> { 
-       if( self.include_pop() ) RETURN;
+       if( self.include_pop() ) FLUSH;
        self.send(QUEX_TKN_TERMINATION);
-       RETURN;
+       FLUSH;
     }
 
     [ \t\r\n]+  { }
@@ -82,7 +82,7 @@ mode OPEN_INCLUDED_FILE : END_INCLUDED_FILE {
             if( input_handle ) delete input_handle;
         }
         /* IMPORTANT */
-        RETURN;
+        FLUSH;
     }
 
 

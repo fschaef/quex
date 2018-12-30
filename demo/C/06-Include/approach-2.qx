@@ -63,7 +63,7 @@ mode MAIN : BASE
     "include"   { 
         self.letter_count += strlen((char*)Lexeme); 
         self.enter_mode(&self, FIND_INCLUDE_NAME);
-        RETURN;
+        FLUSH;
     }
     //
     ([_a-zA-Z]|("/"|"."|"'"))+  { 

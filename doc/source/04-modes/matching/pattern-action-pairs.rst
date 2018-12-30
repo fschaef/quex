@@ -82,9 +82,9 @@ token class can also be set explicitly. For example,::
 
      [0-9]+    => QUEX_TKN_NUMBER(number=(size_t)atoi((char*)Lexeme), text=LexemeNull);
 
-matches an integer number and assigns its interpretation to the member
-``number`` in the token object to be sent. Details of token construction
-are discussed in chapter :ref:`sec_token_classes`.
+matches an integer number and assigns its numeric interpretation, using
+``atoi()``, to the member ``number`` in the token object to be sent. Details of
+token construction are discussed in chapter :ref:`sec_token_classes`.
 
 The variable ``Lexeme`` used above is not the only special variable provided
 for brief commands.  Figure :ref:`` shows all variables provided alongside
@@ -143,6 +143,173 @@ if the class provides it [#f3]_.
    ``Begin`` points to the first lexatom of the text to be absorbed.
    ``End`` points to the first lexatom after the text to be absorbed. 
 
+``brief`` and ``keywords``
+--------------------------
+
+The token sending can be done even more concisely relying on specific
+subsections tagged with ``brief`` and ``keywords``. In these sections no ``=>``
+operator is required.  A ``brief`` section, contains pattern action pairs
+given by regular expressions on brief token names. Further, the homogeneous
+construction of token objects is specified in terms of flags.
+That is a lengthy section of operators such as
+
+.. code-block:: cpp
+
+    ...
+    "="  => QUEX_TKN_OP_ASSIGNMENT(LexemeNull);
+    "+"  => QUEX_TKN_OP_PLUS(LexemeNull);
+    "-"  => QUEX_TKN_OP_MINUS(LexemeNull);
+    "*"  => QUEX_TKN_OP_MULT(LexemeNull);
+    "/"  => QUEX_TKN_OP_DIV(LexemeNull);
+    ...
+
+is provided more concisely as
+
+.. code-block:: cpp
+
+    brief (N) OP_ {
+        "=" ASSIGNMENT; "+" PLUS; "-" MINUS; "*" MULT; "/" DIV;
+    }
+
+A precise definition of the ``brief`` subsection is given below.
+
+.. describe:: brief ['(' flags ')'] [brief-prefix] '{' list of(re identifier ';') '}'
+    
+   Definition of a list of pattern-action pairs by a list of pairs of regular
+   expressions ``re`` and  brief token identifiers. The related token identifier
+   is contructed by the concatenation of the token id prefix, the *brief prefix*,
+   and the brief token identifier. That is, with a given token id prefix ``QUEX_TKN_``,
+   the following ``brief`` subsection
+
+   .. code-block:: cpp
+
+      brief IDENTIFIER_ { "something"  SOME; }
+
+   is equivalent to a line
+    
+      "something" => QUEX_TKN_IDENTIFIER_SOME;
+
+   The flags in optional brackets, namely ``L``, ``N``, or ``ì`` are 
+   explained below.
+
+   .. describe:: L
+
+      lets the ``Lexeme`` be passed to each token constructor. That is,
+      a pattern-action pair ``[a-z]+ => QUEX_TKN_WORD(Lexeme);`` can be 
+      expressed as
+
+      .. code-block:: cpp
+       
+         brief (L) { [a-z]+   WORD; }
+
+   .. describe:: N
+
+      lets the ``LexemeNull`` be passed to each token constructor. The
+      expression ``"hello"|"bonjour" => QUEX_TKN_GREETING(Lexeme);`` can be 
+
+      expressed as
+
+       .. code-block:: cpp
+
+         brief (L) { "hello"|"bonjour"  GREETING; }
+
+   .. describe:: i
+
+      defines token identifies implicitly, such that they do not need to
+      be mentioned in the ``token`` definition section.
+
+
+   The *brief prefix* may optionally be used to define a string to be pasted
+   at front of the token identifier, such as in 
+
+   .. code-block:: cpp
+
+         brief TYPE_ { int INT; float FLOAT; }
+
+   is equivalent to 
+
+       .. code-block:: cpp
+
+          "int"   => QUEX_TKN_TYPE_INT;
+          "float" => QUEX_TKN_TYPE_FLOAT;
+
+The convenience of ``brief`` sections becomes obvious when many simple patterns
+need to be defined.  When regular expressions are plain strings and the related
+token-id can be designated accordingly, the even more convenient ``keyewords``
+section may be used.  For example, the bank of patterns for some keywords as
+show below
+
+.. code-block:: cpp
+
+   "for"      => QUEX_TKN_KEYWORD_FOR(LexemeNull);
+   "while"    => QUEX_TKN_KEYWORD_WHILE(LexemeNull);
+   "until"    => QUEX_TKN_KEYWORD_UNTIL(LexemeNull);
+   "break"    => QUEX_TKN_KEYWORD_BREAK(LexemeNull);
+   "continue" => QUEX_TKN_KEYWORD_BREAK(LexemeNull);
+
+is equivalent to 
+
+.. code-block:: cpp
+
+   keywords (uN) KEYWORD_ { 
+      "for"; "while"; "until"; "break"; "continue"; 
+   }
+
+The precise definition of the ``keywords`` section follows.
+
+.. describe:: keywords ['(' flags ')'] [brief-prefix] '{' list of (identifier ';') '}'
+
+   Definition of a list of pattern-action pairs solely by a list of semi-colon
+   separated keywords.  The regular expression for a keyword is taken as the
+   last element of the token identifier name. For example,::
+   
+      keywords { word; } 
+
+   is equivalent to
+
+   .. code-block:: cpp
+
+      word => QUEX_TKN_word;
+
+   The optional flags ``u``, ``l``, ``L``, ``N``, and ``ì`` modify the token
+   sending as follows.
+
+   .. describe:: u
+
+      lets the according token identifier be specified in uppercase letters
+      of the original. That is, a keyword `key` is then reported as `QUEX_TKN_KEY`.
+
+   .. describe:: l
+
+      lets the according token identifier by specified in lowercase of the
+      original. That is, a keyword `Key` is then reported as `QUEX_TKN_key`.
+
+   .. describe:: L
+
+      lets the `Lexeme` be passed to the token's constructor. That is,
+      the according pattern-action pair is
+
+       .. code-block:: cpp
+
+          key => QUEX_TKN_key(Lexeme);
+
+   .. describe:: N
+
+      lets the `LexemeNull` be passed to the token's constructor. That is,
+      the according pattern-action pair is
+
+       .. code-block:: cpp
+
+          key => QUEX_TKN_key(LexemeNull);
+
+   .. describe:: i
+
+      defines token identifies implicitly, such that they do not need to
+      be mentioned in the ``token`` definition section.
+
+   The optional *brief prefix* works in exact the same way as in ``brief``.
+
+
 Brief Command: Mode Transition
 ------------------------------
 
@@ -157,32 +324,37 @@ mechanism [#f4]_.
 
 ``GOTO`` and ``GOSUB`` take at least one argument, namely the target mode.  The
 following implements the transition to and from a ``STRING`` interpretation
-mode via ``GOTO`` as a reaction to a ``"``.
+mode via ``GOTO`` as a reaction to a ``"``.::
 
-   mode NORMAL {
-       "\"" => GOTO(STRING);
-   }
-   mode STRING {
-       "\"" => GOTO(NORMAL);
-   }
+   mode NORMAL { "\"" => GOTO(STRING); }
+   mode STRING { "\"" => GOTO(NORMAL); }
 
 In the example above, ``STRING`` needs to know the mode to which it needs to
 return.  With ``GOSUB`` and ``RETURN`` the same behavior may be implemented as
-follows.
+follows.::
 
-   mode NORMAL {
-       "\"" => GOSUB(STRING);
-   }
-   mode STRING {
-       "\"" => RETURN();
-   }
+   mode NORMAL { "\"" => GOSUB(STRING); }
+   mode STRING { "\"" => RETURN(); }
 
 The advantage is that ``STRING`` may be entered also from other modes and
 returns automatically to the calling mode without actually knowing it.
 
+``GOTO``, ``GOSUB`` and ``RETURN`` may actually also *send* tokens alongside in
+terms of a comma separated argument list. The first argument is the token
+identifier. The remaining arguments are those passed to the token constructor.
+For example, to send ``QUEX_TKN_KEY`` while setting the ``LexemeNull`` alongside
+the mode transition, the code looks like::
+
+    "\"" => GOTO(STRING, QUEX_TKN_KEY, LexemeNull);
+    "\"" => GOSUB(STRING, QUEX_TKN_KEY, LexemeNull);
+    "\"" => RETURN(QUEX_TKN_KEY, LexemeNull);
 
 Source Code Reactions
 ---------------------
+
+When token sending and mode transitions are not enough to specify a lexer's
+behavior, reactions to pattern matches can be given in source code.
+
 .. code-block:: cpp
 
    mode MINE {
@@ -327,182 +499,6 @@ be assigned.
 
 'brief' and `keywords`
 --------------------------------
-
-The two commands `brief` and `keywords` are designed to minimize
-the effort to describe matching behavior. In an brief section, a list
-of regular expression an brief token identifier pairs are listed. The brief
-token identifiers are expanded to complete token identifiers, their identifiers
-might be implicitly defined, and the `LexemeNull` might be passed automatically
-to the token constructor. That is a lengthy section of operators such as
-
-.. code-block:: cpp
-
-    ...
-    "="  => QUEX_TKN_OP_ASSIGNMENT;
-    "+"  => QUEX_TKN_PLUS;
-    "-"  => QUEX_TKN_MINUS;
-    "*"  => QUEX_TKN_MULT;
-    "/"  => QUEX_TKN_DIV;
-    ...
-    ...
-    ";"  => QUEX_TKN_SEMICOLON;
-    "."  => QUEX_TKN_DOT;
-    ","  => QUEX_TKN_COMMA;
-    ...
-
-might be written more concisely as
-
-.. code-block:: cpp
-    ...
-    brief {
-        "=" OP_ASSIGNMENT; 
-        "+" PLUS; "-" MINUS; "*" MULT; "/" DIV;
-        ...
-        ...
-        ";" SEMICOLON; "." DOT; "," COMMA;
-    }
-
-In the case of *keywords* it is rational to choose the according token
-identifier as something derived from the keyword it self. For example the
-keyword 'while' might be reported as `QUEX_TKN_WHILE`. For such cases, an ever
-more concise description than `brief` can be used, namely the
-`keywords`. For example the following specification
-
-.. code-block:: cpp
-
-   token {
-       FOR;
-       WHILE;
-       UNTIL;
-       PERHAPS;
-   }
-   mode X {
-       ...
-       for     => QUEX_TKN_FOR(LexemeNull);
-       while   => QUEX_TKN_WHILE(LexemeNull);
-       until   => QUEX_TKN_UNTIL(LexemeNull);
-       perhaps => QUEX_TKN_PERHAPS(LexemeNull);
-       ...
-   }
-
-is equivalent to 
-
-.. code-block:: cpp
-
-   ...
-   keywords(uNi) { 
-      for; while; until; perhaps; 
-   }
-   ...
-
-The following item list describes those two commands and their flags in 
-detail.
-
-.. describe:: brief ['(' flags ')'] [prefix] '{' list of(re identifier ';') '}'
-    
-   Definition of a list of pattern-action pairs solely by a list of pairs of
-   regular expressions ``re`` and ``identifier``, i.e. token identifiers. A
-   brief token identifier is an identifier without the token identifier prefix
-   such as `QUEX_TKN_`.  Any pair of a regular expression and a brief token
-   sender as in
-
-   .. code-block:: cpp
-
-      re  BRIEF;
-
-   is equivalent to a line
-    
-      re => QUEX_TKN_BRIEF;
-
-   In optional brackets the one or more of the flags ``L``, ``N``, or ``ì`` may
-   be provided. They are explained below.
-
-   .. describe:: L
-
-      lets the `Lexeme` be passed to the token's constructor. That is,
-      the according pattern-action pair is
-
-       .. code-block:: cpp
-
-          key => QUEX_TKN_key(Lexeme);
-
-   .. describe:: N
-
-      lets the `LexemeNull` be passed to the token's constructor. That is,
-      the according pattern-action pair is
-
-       .. code-block:: cpp
-
-          key => QUEX_TKN_key(LexemeNull);
-
-   .. describe:: i
-
-      defines token identifies implicitly, such that they do not need to
-      be mentioned in the ``token`` definition section.
-
-
-   The *prefix* may optionally be used to define a string to be pasted
-   at front of the token identifier, such as in 
-
-       .. code-block:: cpp
-
-         brief TYPE_ { int INT; float FLOAT; }
-
-   is equivalent to 
-
-       .. code-block:: cpp
-
-          "int"   => QUEX_TKN_TYPE_INT;
-          "float" => QUEX_TKN_TYPE_FLOAT;
-
-.. describe:: keywords ['(' flags ')'] [prefix] '{' list of (identifier ';') '}'
-
-   Definition of a list of pattern-action pairs solely by a list of keywords.
-   Any keyword `key` mentioned in list specifies a pattern action pair equivalent
-   to 
-
-   .. code-block:: cpp
-
-      key => QUEX_TKN_key;
-
-   The optional flags ``u``, ``l``, ``L``, ``N``, and ``ì`` may be specified in
-   brackets to modify the token sending as follows.
-
-   .. describe:: u
-
-      lets the according token identifier by specified in uppercase of the
-      original. That is, a keyword `key` is then reported as `QUEX_TKN_KEY`.
-
-   .. describe:: l
-
-      lets the according token identifier by specified in lowercase of the
-      original. That is, a keyword `Key` is then reported as `QUEX_TKN_key`.
-
-   .. describe:: L
-
-      lets the `Lexeme` be passed to the token's constructor. That is,
-      the according pattern-action pair is
-
-       .. code-block:: cpp
-
-          key => QUEX_TKN_key(Lexeme);
-
-   .. describe:: N
-
-      lets the `LexemeNull` be passed to the token's constructor. That is,
-      the according pattern-action pair is
-
-       .. code-block:: cpp
-
-          key => QUEX_TKN_key(LexemeNull);
-
-   .. describe:: i
-
-      defines token identifies implicitly, such that they do not need to
-      be mentioned in the ``token`` definition section.
-
-   The optional *prefix* works in exact the same way as in ``brief``.
-
 
 Analyzis Continuation
 ---------------------

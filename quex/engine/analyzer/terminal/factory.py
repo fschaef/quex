@@ -135,7 +135,7 @@ class TerminalFactory:
             #
             adorned_code,
             #
-            Lng.RETURN # 'RETURN' since mode change may have occurred
+            Lng.ON_AFTER_MATCH_THEN_RETURN # 'RETURN' since mode change may have occurred
         ])
         t = self.__terminal(text, Code, 
                             ThePattern.pattern_string(),

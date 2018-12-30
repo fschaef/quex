@@ -69,7 +69,7 @@ class Language(dict):
     LEXEME_CONVERTER_DIR      = "lib/lexeme_converter"
                               
     INLINE                    = "inline"
-    RETURN                    = "RETURN;"
+    ON_AFTER_MATCH_THEN_RETURN = "FLUSH;"   
     PURE_RETURN               = "return;"
     UNREACHABLE               = "__quex_assert_no_passage();"
     ELSE                      = "else {"
@@ -122,8 +122,8 @@ class Language(dict):
         self.__code_generation_reload_label       = None
         self.__code_generation_on_reload_fail_adr = None
         self.__debug_unit_name                    = None
-        assert self.RETURN.endswith(";")
-        self.__re_RETURN                          = re.compile(r"\b%s\b" % self.RETURN[:-1])
+        assert self.ON_AFTER_MATCH_THEN_RETURN.endswith(";")
+        self.__re_FLUSH                          = re.compile(r"\b%s\b" % self.ON_AFTER_MATCH_THEN_RETURN[:-1])
         # NOTE: 'END_OF_STREAM' is not an error, it it caught upon the 
         #       termination token.
         self.__error_code_db = {
@@ -1333,7 +1333,7 @@ class Language(dict):
 
     def suspicious_RETURN_in_event_handler(self, IncidenceId, EventHandlerTxt):
         if IncidenceId not in self.__error_code_db: return False
-        return self.__re_RETURN.search(EventHandlerTxt) is not None
+        return self.__re_FLUSH.search(EventHandlerTxt) is not None
 
     def EXIT_ON_TERMINATION(self):
         # NOT: "self.PURE_RETURN" because the terminal end of stream 
@@ -1674,7 +1674,7 @@ cpp_reload_forward_str = """
     }
     case E_LoadResult_NO_MORE_DATA:   $$GOTO target_state_else_index$$ 
     case E_LoadResult_ENCODING_ERROR: goto $$ON_BAD_LEXATOM$$;
-    case E_LoadResult_OVERFLOW:       QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_Buffer_Overflow_LexemeTooLong); RETURN;
+    case E_LoadResult_OVERFLOW:       QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_Buffer_Overflow_LexemeTooLong); FLUSH;
     default:                          __quex_assert(false);
     }
 """
@@ -1694,7 +1694,7 @@ cpp_reload_backward_str = """
     case E_LoadResult_DONE:           $$GOTO target_state_index$$      
     case E_LoadResult_NO_MORE_DATA:   $$GOTO target_state_else_index$$ 
     case E_LoadResult_ENCODING_ERROR: goto $$ON_BAD_LEXATOM$$;
-    case E_LoadResult_FAILURE:        QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_OnLoadFailure); RETURN; 
+    case E_LoadResult_FAILURE:        QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_OnLoadFailure); FLUSH; 
     default:                          __quex_assert(false);
     }
 """
@@ -1708,10 +1708,10 @@ $$INC: token/TokenQueue$$
 #endif
 #define   CONTINUE do { goto $$CONTINUE_WITH_ON_AFTER_MATCH$$; } while(0)
 
-#ifdef    RETURN
-#   undef RETURN
+#ifdef    FLUSH
+#   undef FLUSH
 #endif
-#define   RETURN   do { goto $$RETURN_WITH_ON_AFTER_MATCH$$; } while(0)
+#define   FLUSH   do { goto $$RETURN_WITH_ON_AFTER_MATCH$$; } while(0)
 """
 
 cpp_lexeme_macro_setup = """

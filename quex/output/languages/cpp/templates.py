@@ -88,7 +88,7 @@ def _analyzer_function(StateMachineName, Setup, variable_definitions,
         "    /* Following labels are referenced in macros. It cannot be detected\n"
         "     * whether the macros are applied in user code or not. To avoid compiler.\n"
         "     * warnings of unused labels, they are referenced in unreachable code.   */\n"
-        "    %s /* in RETURN                */\n" % Lng.GOTO(DoorID.return_with_on_after_match(dial_db), dial_db),
+        "    %s /* in FLUSH                 */\n" % Lng.GOTO(DoorID.return_with_on_after_match(dial_db), dial_db),
         "    %s /* in CONTINUE              */\n" % Lng.GOTO(DoorID.continue_with_on_after_match(dial_db), dial_db),
         "    %s /* in CONTINUE and skippers */\n" % Lng.GOTO(DoorID.continue_without_on_after_match(dial_db), dial_db),
         "$$<not-computed-gotos>----------------------------------------------\n",
@@ -132,7 +132,7 @@ def reentry_preparation(Lng, PreConditionIDList, OnAfterMatchCode, dial_db):
     on_after_match_str          = Lng.SOURCE_REFERENCED(OnAfterMatchCode)
     return [ 
         "\n%s\n"  % Lng.LABEL(DoorID.return_with_on_after_match(dial_db)), 
-        Lng.COMMENT("RETURN -- after executing 'on_after_match' code."),
+        Lng.COMMENT("FLUSH: return after executing 'on_after_match' code."),
         on_after_match_str,
         "    %s\n\n" % Lng.PURE_RETURN,
         #

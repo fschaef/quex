@@ -277,7 +277,7 @@ def _get_pre_context_epilog_definition(dial_db):
             # "std::cout << std::endl;\n",
             Lng.IF("false", "==", Lng.BUFFER_SEEK(backup_position)),
                 Lng.RAISE_ERROR_FLAG("E_Error_File_SeekFailed"),
-                Lng.RETURN,
+                Lng.ON_AFTER_MATCH_THEN_RETURN,
             Lng.END_IF,
             Lng.LEXEME_START_SET(PositionStorage=None), # use '_read_p'
             # "std::cout << \"lexst \" << me->buffer._lexeme_start_p[0] << std::endl;",
