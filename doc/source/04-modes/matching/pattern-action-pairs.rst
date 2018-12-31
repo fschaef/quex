@@ -56,11 +56,13 @@ code point 97, or with complete Unicode names such as in the following example.
     \U010455   => UC SHAVIAN_LETTER_MEASURE;
     \x23       => UC NUMBER_SIGN;
 
-The more explicit way to send tokens with specific token-ids is by the means of
-named token-ids as defined in the ``token`` section. However, it must be
-specified with its full name, i.e. including the token prefix. By default, the
-token-prefix is ``QUEX_TKN_``, so some of the above pattern action pairs could
-be specified as::
+The way that plus and minus operators are passed comes handy in the context of
+parser generators such as yacc :cite:`Johnson1975yacc` or bison
+:cite:`Donnelly2000bison`.  The more explicit way to send tokens is by the
+means of named token-ids as defined in the ``token`` section with their full
+name, i.e. including the token prefix. By default, the token prefix is
+``QUEX_TKN_``, so some of the above pattern action pairs could be specified
+as::
 
 .. code-block:: cpp
 
@@ -71,7 +73,7 @@ be specified as::
 
 Alongside the named token-id, actual content of the token object may be
 assigned. When the token-id name is followed by brackets ``(`` ... ``)``
-the list of comma separated arguments act as arguments to the constructor
+the list of comma separated arguments act similar to constructor arguments 
 of the token to be sent. For example,::
 
    [a-zA-Z_]+  => QUEX_TKN_VARIABLE(Lexeme);
@@ -86,11 +88,21 @@ matches an integer number and assigns its numeric interpretation, using
 ``atoi()``, to the member ``number`` in the token object to be sent. Details of
 token construction are discussed in chapter :ref:`sec_token_classes`.
 
-The variable ``Lexeme`` used above is not the only special variable provided
-for brief commands.  Figure :ref:`` shows all variables provided alongside
-brief commands as they are explained below.
+.. warning::
 
-.. _fig-lexeme-variables:
+   Token sending does not really call the token constructor! Only those
+   members are initialized which are set explicitly. Tokens are heavily
+   reused, so anything not initialized remains as it was when it was last used.
+   An appropriate analogy for token objects are *ships*. They are constructed
+   before and desctructed only after the complete analysis processs. They ship
+   token information from the lexer to the user (parser). But, the construction
+   process is not supposed to slow down the analysis itself.
+   
+The variable ``Lexeme`` used above is not the only special variable provided
+for brief commands.  Figure :ref:`fig_lexeme_variables` shows all variables
+provided alongside brief commands as they are explained below.
+
+.. _fig_lexeme_variables:
 
 .. figure:: ../../figures/lexeme-variables.*
 
@@ -194,7 +206,7 @@ A precise definition of the ``brief`` subsection is given below.
 
    .. describe:: L
 
-      lets the ``Lexeme`` be passed to each token constructor. That is,
+      lets the ``Lexeme`` be passed to each token sender. That is,
       a pattern-action pair ``[a-z]+ => QUEX_TKN_WORD(Lexeme);`` can be 
       expressed as
 
@@ -204,7 +216,7 @@ A precise definition of the ``brief`` subsection is given below.
 
    .. describe:: N
 
-      lets the ``LexemeNull`` be passed to each token constructor. The
+      lets the ``LexemeNull`` be passed to each token sender. The
       expression ``"hello"|"bonjour" => QUEX_TKN_GREETING(Lexeme);`` can be 
 
       expressed as
@@ -286,7 +298,7 @@ The precise definition of the ``keywords`` section follows.
 
    .. describe:: L
 
-      lets the `Lexeme` be passed to the token's constructor. That is,
+      lets the `Lexeme` be passed to the token's sender. That is,
       the according pattern-action pair is
 
        .. code-block:: cpp
@@ -295,7 +307,7 @@ The precise definition of the ``keywords`` section follows.
 
    .. describe:: N
 
-      lets the `LexemeNull` be passed to the token's constructor. That is,
+      lets the `LexemeNull` be passed to the token's sender. That is,
       the according pattern-action pair is
 
        .. code-block:: cpp
@@ -341,8 +353,8 @@ returns automatically to the calling mode without actually knowing it.
 
 ``GOTO``, ``GOSUB`` and ``RETURN`` may actually also *send* tokens alongside in
 terms of a comma separated argument list. The first argument is the token
-identifier. The remaining arguments are those passed to the token constructor.
-For example, to send ``QUEX_TKN_KEY`` while setting the ``LexemeNull`` alongside
+identifier. The remaining arguments are those passed to the token sender.  For
+example, to send ``QUEX_TKN_KEY`` while setting the ``LexemeNull`` alongside
 the mode transition, the code looks like::
 
     "\"" => GOTO(STRING, QUEX_TKN_KEY, LexemeNull);
@@ -352,214 +364,141 @@ the mode transition, the code looks like::
 Source Code Reactions
 ---------------------
 
-When token sending and mode transitions are not enough to specify a lexer's
-behavior, reactions to pattern matches can be given in source code.
+When brief commands for token sending and mode transitions are not enough to
+specify a lexer's behavior, reactions to pattern matches can be given in curly
+brackets ``{`` ...  ``}`` as source code. As with brief commands, the implicit
+variables ``Lexeme``, ``LexemeBegin``, ``LexemeEnd``, and ``LexemeL`` as shown
+in ref:`fig_lexeme_variables` are available. Second, the lexical analyzer
+object is available via the variable ``self``. Code is explained for C and C++.
+The member functions for token sending in C++ are:
 
 .. code-block:: cpp
 
-   mode MINE {
-     ...
-         "while"  { 
-             /* This is some code to send a token manually. */
-             self_send(QUEX_TKN_KEYWORD_WHILE); 
-         }
-     ...
-   }
+    void send(QUEX_TYPE_TOKEN_ID Id);
+    void send_n(QUEX_TYPE_TOKEN_ID Id, 
+                size_t             RepetitionN);
+    bool send_text(QUEX_TYPE_TOKEN_ID Id, 
+                   QUEX_TYPE_LEXATOM* BeginP, 
+                   QUEX_TYPE_LEXATOM* EndP);
+    bool send_string(QUEX_TYPE_TOKEN_ID Id, 
+                     QUEX_TYPE_LEXATOM* ZeroTerminatedString);
 
-   .. warning::  If the the identifier ``Lexeme`` is not specified inside a code
-                 fragment, then quex does not necessarily set the terminating zero.
-                 Alternatively the terminating zero may be set manually, i.e.
-                
-                    .. code-block:: cpp 
-                   
-                       *LexemeEnd = (QUEX_TYPE_LEXATOM)0;
+In C, member functions are function pointers where the object is passed as
+first argument.
+ 
+.. code-block:: cpp
 
-                 or one might rely on the borders ``LexemeBegin`` and
-                 ``LexemeEnd``, or on ``LexemeBegin`` and ``LexemeL`` for
-                 further processing. Note, that despite its being well
-                 established common practice, the terminating zero approach is
-                 almost never the fastest and most efficient approach for
-                 string handling!  Quex respects the tradition but leaves the
-                 door open for intelligent other solutions.
+    void (*send)(QUEX_TYPE_ANALYZER* me, 
+                 QUEX_TYPE_TOKEN_ID Id);
+    void (*send_n)(QUEX_TYPE_ANALYZER* me, 
+                   QUEX_TYPE_TOKEN_ID  Id, 
+                   size_t              RepetitionN);
+    bool (*send_text)(QUEX_TYPE_ANALYZER* me, 
+                      QUEX_TYPE_TOKEN_ID Id, 
+                      QUEX_TYPE_LEXATOM* BeginP, 
+                      QUEX_TYPE_LEXATOM* EndP);
+    bool (*send_string)(QUEX_TYPE_ANALYZER* me, 
+                        QUEX_TYPE_TOKEN_ID Id, 
+                        QUEX_TYPE_LEXATOM* ZeroTerminatedString);
 
-Now back to the simpler form where token sending is specified by token
-identifiers with the ``=>`` operator.  Adding brackets and arguments to the
-token identifier configures a token constructor call.  This may happen in the
-following way.
+Accordingly, a token with the current lexeme as ``text`` content and the
+token id ``QUEX_TKN_SOMETHING`` is sent in C++ by
 
 .. code-block:: cpp
 
-   mode MINE {
-     ...
-     [0-9]+  => QUEX_TKN_KEYWORD_NUMBER(number=(size_t)atoi((char*)Lexeme), text=4711);
-     [a-z]+  => QUEX_TKN_KEYWORD_WORD(text=Lexeme);
-     ...
-   }
+    self.send(QUEX_TKN_SOMETHING, Lexeme);
 
-The list of arguments contains assignments such as ``number = atoi(Lexeme)``.
-The assigned attributes are the members of the token class which are set. In
-the above example the lexeme's numerical interpretation is assigned to the
-member variable ``number`` inside the token, and the Lexeme itself is assigned
-directly to the ``text`` member variable. More than one of those assignments may
-occur. 
-
-.. _fig-lexeme-variables:
-
-.. figure:: ../../figures/lexeme-variables.*
-
-   Lexeme description variables.
-
-Figure :ref:`Lexeme variables <fig-lexeme-variables>` shows the variables [#f1]_
-which are available to access the matched lexeme. However, they are only available,
-if Quex detects their names in the source code. If they are subject to some
-type of referencing, such as macro expansion, Quex does not detect them for 
-the according handler and does not provide it as argument. In detail those
-variables are:
-
-Instead of relying on a named constant definition for a token-id, quex can
-directly use character codes as token-ids. This comes handy when used
-in conjunction with the parser generators like bison or yacc. The syntax
-is simply the character written in single quotes. Quex uses UTF-8 as input
-coding for the source files. Characters with codes beyond ASCII ranges can 
-be specified in the same manner, if your editor is setup in UTF-8 mode. The
-following shows an example:
+and in C by
 
 .. code-block:: cpp
 
-    "="          => '=';
-    "+"          => '+';
-    "-"          => '-';
-    ε            => 'ε';
-    ∞|infinity   => '∞';
+    self.send(&self, QUEX_TKN_SOMETHING, Lexeme);
 
-As the last line points out, this type of token-id specification is not
-restricted to patterns of length one--they can be any other pattern.  The
-character code of the token-id can also be specified numerically. Numeric
-specifications of token ids can be done in decimal (without any prefix), 
-hexadecimal with a '0x' prefix, octal with a '0o' prefix, or binary with a '0b'
-prefix. This is shown in the following example:
+.. warning::  
+
+   If the the identifier ``Lexeme`` is not specified inside a code fragment,
+   then quex does not necessarily set the terminating zero.  That despite
+   its being well established common practice, the terminating zero approach is
+   almost never the most efficient approach for string handling!
+
+Tokens can be prepared before actually be sent. Safe access to the next token
+to-be-sent out is possible via the member function ``token_p()`` provides safe
+access to the next token to-be-sent, i.e.  in C++
+
+.. code-block:: cpp
+    
+   self.token_p()->number = 4711;
+   self.send(QUEX_TKN_INTEGER);
+
+sets the member ``number`` in the to-be-sent token to 4711. The same is 
+accomplished in C by
+
+.. code-block:: cpp
+    
+   self.token_p(&self)->number = 4711;
+   self.send(&self, QUEX_TKN_INTEGER);
+
+Once, the token is prepared, a call to a ``send`` function puts the token into
+the internal token queue. Mode transitions are controlled via the member
+functions
 
 .. code-block:: cpp
 
-    Z      => 27;
-    honey  => 0x1000;             // decimal: 4096
-    butter => 0o456;              // decimal: 302 hex: 12E
-    bread  => 0b1000011010100101; // decimal: 34469 hex: 86A5
+    const QUEX_NAME_Mode_*  mode();
 
-Finally, the token-id can be specified via the name of a character from the
-unicode character by using 'UC' plus white space as a prefix. The unicode
-character name must have the spaces inside replaced with underscores. An
-example is shown here:
+    void                    enter_mode(const Mode* TargetModeP);
+    void                    push_mode(Mode* TargetModeP);
+    void                    pop_mode();
+    void                    pop_drop_mode();
+
+In C, the according function pointers take the analyzer object as first
+argument.  The current mode is delivered by ``mode()``.  A transition into a
+mode is triggered by ``enter_mode(TargetModeP)``, where ``TargetModeP`` is a
+pointer to the desired target mode.  This corresponds to the ``GOTO`` command,
+as mentioned before. ``GOSUB`` and ``RETURN`` is implemented via the member
+functions ``push_mode(TargetModeP)`` and ``pop_mode()``.  Inside the source code
+sections, all mode pointers are available via their mode name, i.e.  ``STRING``
+would be a pointer to the ``STRING`` mode. In C++ a transition to this mode is
+triggered by
 
 .. code-block:: cpp
 
-.. code-block:: cpp
+   self.enter_mode(STRING);
 
-    "="          => '=';
-    "+"          => '+';
-    "-"          => '-';
-    ε            => 'ε';
-    ∞|infinity   => '∞';
-    X         => UC LATIN_CAPITAL_LETTER_X;
-    \U010455  => UC SHAVIAN_LETTER_MEASURE;
-    \x23      => UC NUMBER_SIGN;
+There are two special commands for source code sections:
 
-.. warning::
+.. describe:: FLUSH
 
-   The token is not initialized upon sending! In particular, this means, that
-   elements of the token which are not explicitly set during the sending are
-   left as they are. Tokens are considered as 'ships' that are constructed
-   before the analysis and destructed after the analysis. They ship token
-   information from the lexer to the user (parser). But, the construction
-   process is not supposed to slow down the lexical analysis.
+   terminates the source code section and stops the filling of the token
+   queue until it has been emptied completely.
    
-   When a token is 'sent' only the content that is explicitly set is changed,
-   old content remains as is.  If a token carries a ``.text`` and a ``.number``
-   member, but during sending only ``.text`` is set, then ``.number`` contains
-   the value which it has been assigned the last time ``.number`` has used.
 
-The token id accomplishes two functions: It identifies the detected lexeme as
-belonging to a certain category and it tells what content (object members) of
-the token are relevant for further analysis. There must be an understanding of
-what elements of a token may to be considered upon the reception of a token
-with a given token id. This information may be coded into the name of the token
-id, for example::
+.. describe:: CONTINUE
 
-        token {
-            N_NUMBER;   // Prefix 'N_' for 'token.number' being used.
-            T_VARIABLE; // Prefix 'T_' for 'token.text' being used.
-            T_KEYWORD;
-            S_MINUS;    // Prefix 'S_' for a signal where no member is used.
-            S_PLUS;
-        }
+   terminates the source code section, but does not necesarrily return
+   from the analyzer function.
 
-Then, whenever a token id is used in the program text, it becomes obvious
-from the name what members may be safely accessed or what members need to 
-be assigned.
-
-'brief' and `keywords`
---------------------------------
-
-Analyzis Continuation
----------------------
-
-If the token policy ``users_token`` is applied the analyzer returns after each
-sending of a token. When the token policy ``queue`` is used the analyzer
-continues its analysis until it hits the safety border in the queue. An
-exception to this is the reaction to the end of file incidence, i.e.
-``on_end_of_stream`` or ``<<EOF>>``. By default, the analyzer returns. This is
-to prevent sending tokens after the ``TERMINATION`` token.  Without an action
-defined for 'end of stream' or 'failure', the analyzer returns a
-``TERMINATION`` token, by default.
+Both commands ensure that the ``on_after_match`` handler is executed, if
+present. The top-level sections ``header``, ``body``, ``constructor``, etc.
+(section :ref:`sec_top_level`) enable the management of customized member
+variables of the lexer. Once properly setup, they can equally be references as
+members of ``self``.
 
 .. note::
 
-   When using the token policies ``queue`` while the asserts are active, the
-   engine **might** throw an exception if the user tries to send a token after
-   a ``TERMINATION`` token.  There is a scenario where it cannot detect it: if a
-   ``TERMINATION`` is sent, then the queue is cleared, and then new tokens are
-   sent. Then the engine has no reference to the last sent token. At the moment
-   of token sending it cannot tell whether the last token was a ``TERMINATION``
-   token or not.
-   
-   There are no worries when including other files. The include stack handler
-   re-initializes the token queues as soon as the engine returns from
-   an included file.
+   A token id signalizes a detected pattern and it tells *what content*
+   (object members) of the token are relevant for further analysis. 
+   It may make sense to indicate the relevant content by brief markes 
+   in the token id's name, such as ``N_`` for member ``number`` and ``T_``
+   for member ``text``.
 
-   The behavior is there to help the user, not to bother him. It is to 
-   prevent subtle errors where the token queue contains tokens beyond the
-   terminating token that signified the end of a file.
-
-
-Preparing a Token Object
-------------------------
-
-Sometimes, it might be necessary to perform some more complicated operations
-on a token object, before it can be sent. In this case, on must refer to the
-current token pointer. This can be achieved by accessing the current token
-directly using the 'write token pointer' as in
-
-   .. code-block:: cpp
-
-        (many)+[letters] {
-            self_write_token_p()->number = 4711;
-            self_send(QUEX_TKN_SOMETHING);
-        }
-
-This approach is safe to work with token policy queue and single. Actions that
-are applied on every token, may be accomplished in the ``on_match`` handler which
-is executed before the pattern action, e.g. when using a customized token class
-that stores end values of the column counters, then
-
-   .. code-block:: cpp
-      
-       on_match {
-            self_write_token_p()->my_end_column_n = self.column_number_at_end();
-       }
-
-does the job of 'stamping' the value in each and every token that is going to
-be sent.
-    
+   token {
+       N_NUMBER;   // Prefix 'N_' for 'token.number' being used.
+       T_VARIABLE; // Prefix 'T_' for 'token.text' being used.
+       T_KEYWORD;
+       MINUS;    
+       PLUS;
+   }
 
 .. rubric:: Footnotes
 
