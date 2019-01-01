@@ -1,34 +1,32 @@
-Incidence Handlers
-==================
+Event Handlers
+==============
 
-The dominant characteristic of a lexer is determined by its pattern matching
-behavior. While this subject has covered a large portion of the preceeding
-text, it is only one aspect of a lexer's behavior. In a more general sense, a
-lexer's behavior is determined by its way to react on incidents. In this
-section types of incidents are discussed other than pattern matching events. 
+The process of lexical analysis is subject to events that occur inside lexical
+analyzer and the input stream. From a more general perspective, even pattern
+matches, as discussed in earlier sections are only a type of event.  In this
+event handling is discussed beyond the plain  pattern matching. Event handlers
+are define inside mode definitions and follow the scheme ``on_`` + event name.
+For example, the event handler for buffer overflow is specified as
 
-In order to customize a lexer's reaction to incidences so called incidence
-handlers may be specified [#f1]_. They are specified inside a mode definition
-and follow the scheme of ``on_some_incidence`` as shown below in the mode
-'EXAMPLE'.::
+.. code-block:: cpp
 
     mode EXAMPLE {
-        on_some_incidence {
-            /* user code */
-        }
+        ... 
+        on_buffer_overflow /* Arguments are implicit */ {
+            /* user code */ }
     }
 
-The following subsections group the explanations of incidence handlers by
-subject. The specification of incidence handlers does not contain any
-named argument. Moreover, any argument is passed implicitly with a specific
-*name* and *type*. They are explained along with the incidence handlers 
-as if they were function arguments. For example the specification
+The following subsections group the explanations of event handlers by subject.
+Arguments to event handler are passed *implicitly*, in the same way as ``Lexeme``
+is passed to match actions.  All arguments are passed implicitly with a
+specific *name* and *type*. They are explained alongside their event handlers
+as follows. 
 
-.. function:: on_some_incidence(This, That)
+.. function:: on_event: (This, That)
 
-means, that inside the handler ``on_some_incidence`` the names ``This`` and
-``That`` may be referred. The types of implicit arguments are listed in
-the enumeration below. 
+means, that the event handler ``on_event`` receives two implicit arguments,
+namely ``This`` and ``That``. The types of all implicitly passed arguments are
+listed in the enumeration below. 
 
 .. variable:: QUEX_TYPE_ANALYZER self
 .. variable:: QUEX_NAME(Mode)*   FromMode
@@ -49,47 +47,29 @@ the enumeration below.
 
    Pointer to the first lexatom after the last lexatom in the lexeme.
 
+Pattern Matching Adornments
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Pattern Matching
-^^^^^^^^^^^^^^^^
+.. function:: on_match: (Lexeme, LexemeBegin, LexemeEnd, LexemeL)
 
-With the following two incidence handlers actions actions may be defined to be
-executed before and after *each* match action. 
-
-.. function:: on_match(Lexeme, LexemeBegin, LexemeEnd, LexemeL)
-
-    This incidence handler is executed on every match *before* the pattern's
-    action is executed.  
+    Is executed on every match *before* the pattern's action is executed.  
 
 
-.. function:: on_after_match(Lexeme, LexemeBegin, LexemeEnd, LexemeL)
+.. function:: on_after_match: (Lexeme, LexemeBegin, LexemeEnd, LexemeL)
 
-    The ``on_after_match`` handler is executed at every pattern match.
-    Contrary to ``on_match`` it is executed *after* the action of the winning
-    pattern.  To make sure that the handler is executed, it is essential that
+    Is executed on every match *after* the pattern's action is executed.  
+
+    To make sure that the handler is executed, it is essential that
     ``return`` is never used in any pattern action directly. To force an 
-    immediate return, ``RETURN`` must be used. 
+    immediate return, ``FLUSH`` must be used. For a continuation of the
+    analysis process ``CONTINUE`` must be used. 
 
-    .. warning::
+If a pattern matches, the following sequence of execution takes place. 
 
-        When using the token policy 'queue' and sending tokens from inside the 
-        ``on_after_match`` function, then it is highly advisable to set the safety
-        margin of the queue to the maximum number of tokens which are expected to
-        be sent from inside this handler. Define::
-
-               -DQUEX_SETTING_TOKEN_QUEUE_SAFETY_BORDER_EXT=...some number...
-     
-        on the command line to your compiler. Alternatively, quex can be passed the 
-        command line option ``--token-policy-queue-safety-border`` followed by the
-        specific number.
-
-If a pattern matches, the following sequence of execution takes place. First,
-``on_match`` of the mode is executed independently on what pattern matched.
-Second, the pattern-specific action is executed. Third, the ``on_after_match``
-is executed. Any handler that uses the ``return`` command breaks that sequence.
-Using ``RETURN`` or ``CONTINUE`` triggers a direct jump to the
-``on_after_match`` handler.
-
+  #.  ``on_match`` event handler.
+  #. pattern-match action
+  #. ``on_after_match`` event handler.
+      
 .. note::
 
    The ``on_failure`` handler, or the ``<<FAIL>>`` pattern handle actually
@@ -97,30 +77,27 @@ Using ``RETURN`` or ``CONTINUE`` triggers a direct jump to the
    executed in that case.
 
 
-Mode Entry and Exit
-^^^^^^^^^^^^^^^^^^^
+Mode Transitions
+^^^^^^^^^^^^^^^^
 
-Upon mode entry and exit the incidence handlers ``on_entry`` and ``on_exit``
-are executed. The following implicit arguments may be passed along.
+Upon a mode transition, the event handlers ``on_entry`` and ``on_exit``
+are executed. 
 
-.. function:: on_entry(self, QUEX_NAME(Mode)* FromMode)
+.. function:: on_entry: (self, FromModeP)
 
    Handles the event of entering the current mode. The ``FromMode``
    determines the mode from where this mode is entered.
 
-.. function:: on_exit(self, QUEX_NAME(Mode)* ToMode)
+.. function:: on_exit: (self, ToModeP)
 
    Handles the event of exeting the current mode. The ``ToMode``
    determines the mode from where this mode is entered.
 
-The handlers ``on_entry`` and ``on_exit`` are triggered whenever the user
-triggers a mode transition. This may happen by explicit function calls such as
-``self_enter_mode()``, or one of the commands ``GOTO``. ``GOSUB``, or ``RETURN``.
 ``on_exit`` is called before the mode transition is accomplished. ``on_entry``
 is called when the new mode has been set. Tokens may be sent from inside the
-entry/exit handlers. However, the lexical analyzer does not return immediately
-as it does when pattern matched. Tokens which are sent from inside these
-handlers are stacked in the token queue. 
+entry/exit handlers. However, the lexical analyzer cannot ``FLUSH`` or
+``CONTINUE`` immediately as upon pattern match. Tokens which are sent from
+inside these handlers are stacked in the token queue. 
 
 Buffer Handling
 ^^^^^^^^^^^^^^^
@@ -130,14 +107,14 @@ Buffer Handling
 .. variables:: LexemeEnd
 .. variables:: BufferSize
 
-.. function:: on_buffer_overflow(self, LexemeBegin, LexemeEnd, BufferSize, BufferBegin, BufferEnd)
+.. function:: on_buffer_overflow: (self, LexemeBegin, LexemeEnd, BufferSize, BufferBegin, BufferEnd)
 
    When new content is about to be loaded into the lexer's buffer, there must
-   be free space. First, it is tried to move content towards the beginning.
-   If this fails, because the current lexeme spans the complete buffer, the
-   incident ``on_buffer_overflow`` is triggered.  The corresponding default
-   handler tries to extend the current buffer, or copy it to a different
-   location. 
+   be free space. If there is not enough, it is tried to move content towards
+   the beginning.  If this fails, because the current lexeme spans the complete
+   buffer, the event ``on_buffer_overflow`` is triggered.  The corresponding
+   default handler tries to extend the current buffer, or copy it to a
+   different location. 
 
    .. note::
    
@@ -195,7 +172,7 @@ Buffer Handling
     an include operation. When applied to a nested buffer, the extension and
     migration concerns the root nesting buffer.
 
-.. function:: on_buffer_before_change(self, BufferBegin, BufferEnd)
+.. function:: on_buffer_before_change: (self, BufferBegin, BufferEnd)
 
    For performance reasons, it is conceivable, that users relate to buffer
    content via pointers, instead of copying lexemes to other places. For 
@@ -207,7 +184,7 @@ Failures and End of Stream
 
 Whenever it is impossible to match at a given position, whenever a lexatom
 appears that is unknown to the current encoding, and whenever the input stream
-terminates, then it lexer is in a state where it cannot continue. To handle
+terminates, then the lexer is in a state where it cannot proceed. To handle
 these cases, the following incidence handlers may be provided.
 
 .. data:: on_end_of_stream
@@ -419,10 +396,6 @@ following incidence handlers may be used.
    indentation character.
 
 .. rubric:: Footnotes
-
-.. [#f1] Lexical analysis is closely tied with the theory of state machines. 
-         For that reason, the term 'incidence' has been chosen instead of 'event'
-         which has a established meaning in the context of state machines.
 
 .. [#f2] Buffer fillers and byte loaders must take care that this does not happen.
          POSIX conform byte loaders over sockets, for example, detect a terminating

@@ -1,12 +1,12 @@
 ``brief`` and ``keywords``
 --------------------------
 
-The token sending can be done even more concisely relying on specific
-subsections tagged with ``brief`` and ``keywords``. In these sections no ``=>``
-operator is required.  A ``brief`` section, contains pattern action pairs
-given by regular expressions on brief token names. Further, the homogeneous
-construction of token objects is specified in terms of flags.
-That is a lengthy section of operators such as
+The token sending can be done concisely relying on specific subsections tagged
+with ``brief`` and ``keywords``. In these sections no ``=>`` operator is
+required.  A ``brief`` section, contains pattern-action pairs given by regular
+expressions on brief token names. Further, the homogeneous construction of
+token objects is specified in terms of flags.  That is a lengthy section of
+operators such as
 
 .. code-block:: cpp
 
