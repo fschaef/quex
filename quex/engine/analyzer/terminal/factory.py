@@ -258,9 +258,9 @@ class TerminalFactory:
         terminating_zero_f, \
         adorned_code        = self.__adorn_user_code(Code, MatchF=True)
         
-        # No indentation handler => Empty string.
         text = [ 
             self.__counter_code(LCCI=None),
+            # No indentation handler => Empty string.
             self.txt_indentation_handler_call,
             #
             adorned_code,
