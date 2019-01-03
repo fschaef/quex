@@ -5,11 +5,11 @@ Brief Command: Mode Transition
 Mode changes correspond to changes in the way that the input stream is
 interpreted.  The brief commands to achieve this are ``GOTO``, ``GOSUB``, and
 ``RETURN``.  ``GOTO`` initiates a plain transition. ``GOSUB`` stores the
-current mode on the *mode stack* before the transition happens. The counter
-part to the ``GOSUB`` command is the ``RETURN`` command which transits to the
-mode from where the last ``GOSUB`` happened, i.e. the last put mode on the mode
-stack. This corresponds to the elementary implementations of a function
-call/return mechanism [#f4]_.
+current mode on the *mode stack* before the transition happens. ``RETURN`` is
+the counter part to ``GOSUB``. It lets the lexer transit to the mode from where
+the last ``GOSUB`` happened, i.e. the last mode put on the mode stack. This
+corresponds to the elementary implementations of a function call/return
+mechanism [#f4]_.
 
 ``GOTO`` and ``GOSUB`` take at least one argument, namely the target mode.  The
 following implements the transition to and from a ``STRING`` interpretation
@@ -31,7 +31,7 @@ knowing it.
 
 ``GOTO``, ``GOSUB`` and ``RETURN`` may actually also *send* tokens alongside. A
 token to-be-sent is specified as additional argument in the same manner as in
-brief token sening commands. This is demonstrated in the examples below.
+brief token sending commands. This is demonstrated in the examples below.
 
 .. code-block:: cpp
 
@@ -43,3 +43,9 @@ The first ``GOTO`` sends a token with the id ``QUEX_TKN_KEY`` but leaves
 all members as they are. The ``GOSUB`` sends a token with the id ``QUEX_TKN_KEY``
 but sets the text to ``LexemeNull``. The ``RETURN`` sends a token with id
 ``QUEX_TKN_KEY`` and sets the member ``number`` to zero.
+
+.. rubric:: Footnotes
+
+.. [#f4] The commands ``GOTO``, ``GOSUB``, and ``RETURN`` were actually 
+         designated due to the Quex's author's childhood memories of *Atari Basic* 
+         :cite:`Albrecht1985atari`.

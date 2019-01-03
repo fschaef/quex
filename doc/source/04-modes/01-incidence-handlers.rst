@@ -4,16 +4,17 @@ Event Handlers
 The process of lexical analysis is subject to events that occur inside lexical
 analyzer and the input stream. From a more general perspective, even pattern
 matches, as discussed in earlier sections are only a type of event.  In this
-event handling is discussed beyond the plain  pattern matching. Event handlers
-are define inside mode definitions and follow the scheme ``on_`` + event name.
-For example, the event handler for buffer overflow is specified as
+section, event handling is discussed beyond the plain  pattern matching. Event
+handlers are defined inside mode definitions and follow the scheme ``on_`` +
+event name.  For example, the event handler for buffer overflow is specified as
 
 .. code-block:: cpp
 
     mode EXAMPLE {
         ... 
         on_buffer_overflow /* Arguments are implicit */ {
-            /* user code */ }
+            /* user code */ 
+        }
     }
 
 The following subsections group the explanations of event handlers by subject.
@@ -29,8 +30,13 @@ namely ``This`` and ``That``. The types of all implicitly passed arguments are
 listed in the enumeration below. 
 
 .. variable:: QUEX_TYPE_ANALYZER self
-.. variable:: QUEX_NAME(Mode)*   FromMode
-.. variable:: QUEX_NAME(Mode)*   ToMode
+
+   Reference to the lexer object.
+
+.. variable:: QUEX_NAME(Mode)*   FromModeP, ToModeP
+
+   Pointers to the mode that is exited and to what mode is entered.
+
 .. variable:: QUEX_TYPE_LEXATOM* Lexeme
 
    Pointer to a zero-terminated string that carries the matching lexeme. 
@@ -50,26 +56,41 @@ listed in the enumeration below.
 Pattern Matching Adornments
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Whenever a pattern matches on a lexeme in the input stream, the following sequence
+of actions is performed.
+
+  #. Count line and column number, if required.
+
+  #. Call indentation handler, if *off-side rule* is enabled.
+
+  #. Storage of last character, if required for 'begin of line' pre-context.
+
+  #. Storage of the terminating zero, if the ``Lexeme`` is required as a 
+     zero-terminated string.
+
+  #. ``on_match`` event handler.
+
+  #. pattern-match action
+
+  #. ``on_after_match`` event handler.
+
+With the handlers ``on_match`` and ``on_after_match`` it is possible to 
+define actions which are to be performed at any match without writing it
+in every pattern action.
+
 .. function:: on_match: (Lexeme, LexemeBegin, LexemeEnd, LexemeL)
 
     Is executed on every match *before* the pattern's action is executed.  
-
 
 .. function:: on_after_match: (Lexeme, LexemeBegin, LexemeEnd, LexemeL)
 
     Is executed on every match *after* the pattern's action is executed.  
 
-    To make sure that the handler is executed, it is essential that
-    ``return`` is never used in any pattern action directly. To force an 
-    immediate return, ``FLUSH`` must be used. For a continuation of the
-    analysis process ``CONTINUE`` must be used. 
+To make sure that the ``on_after_match`` handler is always executed, it is
+essential that the ``return`` statement is never used in any pattern action
+directly.  Immediate return can be triggered with the ``FLUSH`` command. For an
+immediate continuation of analysis, ``CONTINUE`` must be used. 
 
-If a pattern matches, the following sequence of execution takes place. 
-
-  #.  ``on_match`` event handler.
-  #. pattern-match action
-  #. ``on_after_match`` event handler.
-      
 .. note::
 
    The ``on_failure`` handler, or the ``<<FAIL>>`` pattern handle actually
@@ -80,8 +101,8 @@ If a pattern matches, the following sequence of execution takes place.
 Mode Transitions
 ^^^^^^^^^^^^^^^^
 
-Upon a mode transition, the event handlers ``on_entry`` and ``on_exit``
-are executed. 
+Upon a mode transition, the event handlers ``on_entry`` and ``on_exit`` are
+executed. 
 
 .. function:: on_entry: (self, FromModeP)
 
@@ -96,35 +117,31 @@ are executed.
 ``on_exit`` is called before the mode transition is accomplished. ``on_entry``
 is called when the new mode has been set. Tokens may be sent from inside the
 entry/exit handlers. However, the lexical analyzer cannot ``FLUSH`` or
-``CONTINUE`` immediately as upon pattern match. Tokens which are sent from
-inside these handlers are stacked in the token queue. 
+``CONTINUE`` immediately as it can upon pattern match. Tokens which are sent
+from inside these handlers are stacked in the token queue. 
 
 Buffer Handling
 ^^^^^^^^^^^^^^^
 
-.. variables:: self
-.. variables:: LexemeBegin
-.. variables:: LexemeEnd
-.. variables:: BufferSize
-
 .. function:: on_buffer_overflow: (self, LexemeBegin, LexemeEnd, BufferSize, BufferBegin, BufferEnd)
 
    When new content is about to be loaded into the lexer's buffer, there must
-   be free space. If there is not enough, it is tried to move content towards
-   the beginning.  If this fails, because the current lexeme spans the complete
-   buffer, the event ``on_buffer_overflow`` is triggered.  The corresponding
-   default handler tries to extend the current buffer, or copy it to a
-   different location. 
+   be enough free space. If there is not enough, it is tried to move content
+   towards the beginning.  If this fails, because the current lexeme spans the
+   complete buffer, the event ``on_buffer_overflow`` is triggered.  The
+   corresponding default handler tries to extend the current buffer, or copy it
+   to a different location. 
 
    .. note::
    
        The default on-buffer-overlow strategy for extending is the following.
-       It starts with a target size `s` as the double of the current size. If
-       that fails a new size `s` is tried which is the average between the
-       current size and the previous size `s`.  This procedure is repeated
-       until the allocation succeeds or `s` becomes equal to the current size
-       *+ 2 x B + F* where ``B`` is the number of border lexatoms on each
-       border (usually 1), and ``F`` is the required fallback region' size.
+       It starts with the attempt to allocate memory of a target size `s` as
+       the double of the current size. If that fails a new size `s` is tried
+       which is the average between the current size and the previous size `s`.
+       This procedure is repeated until the allocation succeeds or `s` becomes
+       equal to the current size *+ 2 x B + F* where ``B`` is the number of
+       border lexatoms on each border (usually 1), and ``F`` is the required
+       fallback region' size.
    
    .. note::
 
@@ -133,9 +150,9 @@ Buffer Handling
        is set.
 
    A customized ``on_buffer_overlow`` handler becomes mandatory, when the user
-   applies his own buffer memory management.  An embedded environment, where
-   dynamic allocation is forbidden might be such a case. Then, error code might
-   be sufficient and an empty handler might do.
+   applies his own buffer memory management.  In embedded systems where dynamic
+   allocation is forbidden, a user defined handler might be required. Then, 
+   error code might be sufficient and an empty handler might do.
 
    .. block:: cpp
 
@@ -147,15 +164,14 @@ Buffer Handling
       }
 
    Inside the handler, the current buffer is available via ``self.buffer``. In
-   particular the following two functions might be used to assing new memory or
-   to extend it.
+   particular the following two functions assign new memory or to extend it.
 
    .. function:: bool QUEX_NAME(Buffer_nested_extend)(QUEX_NAME(Buffer)*  me, 
                                                       ptrdiff_t           SizeAdd)
 
-      Attempts to allocate new memory for the buffer and migrates the
-      content to the new memory. Returns ``false`` if and only if that
-      attempt fails.
+      Attempts to allocate new memory for the buffer and migrates the 
+      current buffer content to the new memory. Returns ``false`` if and only
+      if that attempt fails.
 
    .. function:: bool QUEX_NAME(Buffer_nested_migrate)(QUEX_NAME(Buffer)*  me,
                                 QUEX_TYPE_LEXATOM*  memory,
@@ -168,16 +184,17 @@ Buffer Handling
     Operations on the buffer's setup are very sensitive.  Besides the two
     mentioned functions, it is advised not to tamper with the current buffer.
     The two functions operate on the ``root`` of nested buffers. This accounts
-    for the fact that a buffer may be nested into an *including* buffer due to
-    an include operation. When applied to a nested buffer, the extension and
-    migration concerns the root nesting buffer.
+    for the fact that a buffer may be potentially nested into an *including*
+    buffer due to an include operation. When applied to a nested buffer, the
+    extension and migration concerns the root nesting buffer.
 
 .. function:: on_buffer_before_change: (self, BufferBegin, BufferEnd)
 
    For performance reasons, it is conceivable, that users relate to buffer
    content via pointers, instead of copying lexemes to other places. For 
-   these scenarios, the handler ``on_buffer_before_change`` muse be used
-   to trigger a copying of all lexemes to a safe place. 
+   these scenarios, the handler ``on_buffer_before_change`` offers the
+   possibility to copy referred content away before the buffer's content
+   changes and the references become invalid.
    
 Failures and End of Stream
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -196,52 +213,50 @@ these cases, the following incidence handlers may be provided.
 
 .. data:: on_failure
 
-   Incidence handler for the case that a character stream does not match any
-   pattern in the mode. This is equivalent to the ``<<FAIL>>`` pattern in the
-   'lex' family of lexical analyzer generators. ``on_failure``, though, eats
-   one character. The lexical analyzer may retry matching from what follows.
+   This handler is executed when for the given starting position in the stream
+   none of the specified patterns in a mode matches.  This is equivalent to the
+   ``<<FAIL>>`` pattern in the 'lex' family of lexical analyzer generators.
+   ``on_failure``, though, eats one character. The lexical analyzer may retry
+   matching from what follows.
 
-   .. note:: ``on_failure`` catches unexpected lexemes--lexemes where there is
-             no match. This may be due to a syntax error in the data stream, 
-             or due to an incomplete mode definition. In the first case, failure
-             handling helps the user to reflect on what it feeds into the 
-             interpreter. In the second case, it helps the developer of the 
-             interpreter to debug its specification. It is always a good idea 
-             to implement this handler.
+   ``on_failure`` catches unexpected lexemes--lexemes where there is no
+   foresought pattern. This may be due to a syntax error in the data stream, or
+   due to an incomplete mode definition. In the first case, failure handling
+   helps the user to reflect on what it feeds into the interpreter. In the
+   second case, it helps the developer of the interpreter to debug its
+   specification. Anywaz, it is always a good idea to implement this handler.
 
-   .. note:: The ``on_match`` and ``on_after_match`` handlers are not executed
-             before and after the ``on_failure``. The reason is obvious, because 
-             ``on_failure`` is executed because nothing matched. If nothing matched 
-             then there is no incidence triggering ``on_match`` and ``on_after_match``.
+   The ``on_match`` and ``on_after_match`` handlers are not executed before and
+   after the ``on_failure``. ``on_failure`` signals that nothing matched which
+   contradicts the condition under which the two handlers operate.
 
-   .. note:: Quex does not allow the definition of patterns which accept nothing.
-             Actions, such as mode changes on the incidence of 'nothing has matched'
-             can be implemented by ``on_failure`` and ``undo()`` as
+   It is not admissble to specify patterns which accept nothing.  Actions, such
+   as mode changes on the event of 'nothing has matched' can be implemented
+   by ``on_failure`` and ``undo()`` as
 
-             .. code-block:: cpp
-              
-                on_failure { self.undo(); self.enter_mode(NEW_MODE); }
+   .. code-block:: cpp
+    
+      on_failure { self.undo(); self.enter_mode(NEW_MODE); }
 
-             Or, in plain C
+   Or, in plain C
 
-             .. code-block:: cpp
-              
-                on_failure { self_undo(); self_enter_mode(NEW_MODE); }
+   .. code-block:: cpp
+    
+      on_failure { self.undo(&self); self.enter_mode(NEW_MODE); }
 
-             If ``undo()`` is not used, the letter consumed by ``on_failure``
-             is not available to the patterns of mode ``NEW_MODE``. 
+   With ``undo()`` the ``NEW_MODE`` gets a chance to swallow what the current
+   mode was not able to swallow. Care has to be taken, though, that at some
+   point the current position is continued and the lexer does not iterate in
+   infinite ``on_failure``, ``undo()``, mode transition cycles.
 
       TODO: Raising of the 'E_Error_OnFailure' flag in case of manual 
             provision of the handler.
 
    .. note::
 
-      A lesser intuitive behavior may occur when the token policy 'queue' is
-      used, as it is by default. If the ``on_failure`` handler reports a
-      ``FAILURE`` token it is appended to the token queue. The analysis does
-      not necessarily stop immediately, but it continues until the queue is
-      filled or the stream ends.  To implement an immediate exception like
-      behavior, an additional member variable may be used, e.g.
+   Sending a ``FAILURE`` token might cause
+   misunderstandings.  Since token is stacked into a token queue, it might
+   be received much later than when the actual failure occurred. 
 
       .. code-block:: cpp
 

@@ -5,9 +5,8 @@ When brief commands for token sending and mode transitions are not enough to
 specify a lexer's behavior, reactions to pattern matches can be given in curly
 brackets ``{`` ...  ``}`` as source code. As with brief commands, the implicit
 variables ``Lexeme``, ``LexemeBegin``, ``LexemeEnd``, and ``LexemeL`` as shown
-in ref:`fig_lexeme_variables` are available. Second, the lexical analyzer
-object is available via the variable ``self``. Code is explained for C and C++.
-The member functions for token sending in C++ are:
+in ref:`fig_lexeme_variables` are available. The lexer object is available via
+the variable ``self``. The member functions for token sending in C++ are:
 
 .. code-block:: cpp
 
@@ -20,8 +19,8 @@ The member functions for token sending in C++ are:
     bool send_string(QUEX_TYPE_TOKEN_ID Id, 
                      QUEX_TYPE_LEXATOM* ZeroTerminatedString);
 
-In C, member functions are function pointers where the object is passed as
-first argument.
+In C, member functions are function pointers where a pointer to the lexer
+object is passed as first argument.
  
 .. code-block:: cpp
 
@@ -54,20 +53,59 @@ and in C by
 .. warning::  
 
    If the the identifier ``Lexeme`` is not specified inside a code fragment,
-   then quex does not necessarily set the terminating zero.  That despite
-   its being well established common practice, the terminating zero approach is
-   almost never the most efficient approach for string handling!
+   then Quex does not necessarily set the terminating zero [#f1]_. Thus, when
+   referring to ``Lexeme`` by means of some non-obvious macro expansion, the
+   produced code may actually not compile.
 
-Tokens can be prepared before actually be sent. Safe access to the next token
-to-be-sent out is possible via the member function ``token_p()`` provides safe
-access to the next token to-be-sent, i.e.  in C++
+
+.. note:: Reflections on Zero-Terminated Strings
+  
+   According to :cite:`Spolsky2004BackToBasics` it dates back to the PDP-7
+   micro, where there was a string type ``ASCIZ`` for zero-terminated ASCII
+   string. Possitive points about zero termination are:
+
+   * Only one extra character is used to determine length.
+   
+   * No extra string type is required--just the pointer to character.
+
+   * A single CPU register is enough to iterate over a string. Instead of
+     comparing the iterating pointer against a limit, the character holding 
+     register is compared against zero.
+
+   Those arguments, are partly anachronistic and partly carry counter
+   arguments with them. The advantage of length or end-pointer terminated
+   strings are:
+
+   * A length-terminated string can refer to immutable storage. When referring
+     to parts of other strings, this might not only be faster but also use
+     less memory.
+
+   * The length can be determined without iterating over the string.
+
+   * An accidentally left out, or overwritten, terminating zero does not
+     cause an unbounded iteration.
+
+   * Extra checking might be required if incoming strings contain early
+     terminating zeros.
+
+   * Comparisons on equality might happen quicker if lengths can be
+     compared beforehand.
+
+   * A string type provides some type safety.
+
+   Depending on a particular application, the decision of zero-termination
+   or length termination can have a significant impact on the overall
+   performance.
+
+Tokens can be prepared before actually being sent. Safe access to the next token
+to-be-sent is given via the member function ``token_p()``, i.e. in C++
 
 .. code-block:: cpp
     
    self.token_p()->number = 4711;
    self.send(QUEX_TKN_INTEGER);
 
-sets the member ``number`` in the to-be-sent token to 4711. The same is 
+sets the member ``number`` in the token to-be-sent token to 4711. The same is
 accomplished in C by
 
 .. code-block:: cpp
@@ -123,35 +161,32 @@ members of ``self``.
 
 .. note::
 
-   A token id signalizes a detected pattern and it tells *what content*
-   (object members) of the token are relevant for further analysis. 
-   It may make sense to indicate the relevant content by brief markes 
-   in the token id's name, such as ``N_`` for member ``number`` and ``T_``
-   for member ``text``.
+   A token id signalizes a detected pattern and it tells *what content* (object
+   members) of the token object is relevant for further analysis.  Providing
+   some hint about the relevant content may make the further code more
+   transparent. Assume, for example that ``N_`` marks the setting of ``number``
+   and ``T_`` the setting of ``text``.
 
-   token {
-       N_NUMBER;   // Prefix 'N_' for 'token.number' being used.
-       T_VARIABLE; // Prefix 'T_' for 'token.text' being used.
-       T_KEYWORD;
-       MINUS;    
-       PLUS;
-   }
+   .. code-block:: cpp
 
-.. rubric:: Footnotes
+      token { N_PIN; T_VARIABLE; T_KEYWORD; MINUS; PLUS; }
 
-.. [#f1] They are actually defined as C-preprocessor macros and they are only
-         active arround the generated code segments. If they are not used, no
-         computation time is consumed.
+   Then, the code that receives tokens may look like
 
-.. [#f2] For performance reasons, the token objects are not initialized before
-         content is written to to them. Thus, if only the token-id is written
-         to them the rest of the content inherited from previous usage.
+   .. code-block:: cpp
 
-.. [#f3] In later chapters it is discussed how token classes can be customized.
-         The ``text`` member can only be set during token sending, if the token
-         class provides the ``take_text`` function.
+      switch( token->id ) {
+          case QUEX_TKN_T_VARIABLE:
+               symbol_db.enter(token->text, value); break;
+          ...
+          case QUEX_TKN_N_PIN: // obvious error: 'N' and 'text'
+               check_pin(current_user, token->text); break;
+          ...
+      }
 
-.. [#f4] The commands ``GOTO``, ``GOSUB``, and ``RETURN`` were actually 
-         designated due to the author's childhood memories of *Atari Basic* 
-         :cite:`Albrecht1985atari`.
+   The passage reading ``text`` is quickly determined as propper, since the
+   ``T`` indicated that ``text`` is available. Now, when the pin is checked,
+   the a misuse of ``text`` becomes obvious. With the above convention, it is
+   not set when token is sent with the ``N`` marker. It may be unset or set
+   with nonsense values.
 

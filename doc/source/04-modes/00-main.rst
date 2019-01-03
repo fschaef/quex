@@ -26,14 +26,12 @@ The details of action definitions are shown immediately in the first section of
 this chapter. The list of event handlers to-be-defined in introduced in the
 second section.
 
-The third section deals with the derivation of complex
-modes from common base modes [#f1]_.  Then, a discussion on event handlers,
-such as end-of-file, follows. Further, mode tags (``<skip ...>``, ...) ...>``,
-...) are explained for skipping, line and column counting. A larger subsection
-of mode tags deals with the *off-side rule*, i.e. indentation based lexical
-analysis as specified with the ``indentation``.  Eventually, some light is
-shone on areas where vigilance is appropriate in order to avoid unexpected
-behavior.
+The third section deals with the derivation of complex modes from common base
+modes [#f1]_.  Further, mode tags (``<skip ...>``, ...) ...>``, ...) are
+explained for skipping, line and column counting. A larger subsection of mode
+tags deals with the *off-side rule*, i.e. indentation based scope lexical
+analysis.  Eventually, some light is shone on areas where vigilance is
+appropriate in order to avoid unexpected behavior.
 
 A mode determines a lexer's behavior,
 i.e. how it reacts on events in the input stream, mainly, in terms of *token
@@ -66,10 +64,10 @@ an input stream but also influences the *efficiency of interpretation*.
 
 .. toctree::
 
-   matching/main.rst 
+   actions/00-main.rst 
+   01-incidence-handlers.rst
    transitions.rst
    inheritance.rst
-   incidence-handlers.rst
    tags.rst
    pitfalls/main.rst
 
