@@ -126,7 +126,7 @@ class Language(dict):
         self.__re_FLUSH                          = re.compile(r"\b%s\b" % self.ON_AFTER_MATCH_THEN_RETURN[:-1])
         # NOTE: 'END_OF_STREAM' is not an error, it it caught upon the 
         #       termination token.
-        self.__error_code_db = {
+        self.error_code_db = {
             E_IncidenceIDs.END_OF_STREAM:   ("",                         "E_Error_NoHandler_OnEndOfStream"),
             E_IncidenceIDs.MATCH_FAILURE:   ("E_Error_OnFailure",        "E_Error_NoHandler_OnFailure"),
             E_IncidenceIDs.SKIP_RANGE_OPEN: ("E_Error_OnSkipRangeOpen",  "E_Error_NoHandler_OnSkipRangeOpen"),
@@ -1318,7 +1318,7 @@ class Language(dict):
 
     def RAISE_ERROR_FLAG_BY_INCIDENCE_ID(self, IncidenceId):
         if not IncidenceId: return ""
-        return self.RAISE_ERROR_FLAG(self.__error_code_db[IncidenceId][0])
+        return self.RAISE_ERROR_FLAG(self.error_code_db[IncidenceId][0])
 
     def RAISE_ERROR_FLAG_BY_TERMINAL_TYPE(self, TerminalType):
         incidence_id = standard_incidence_db_get_incidence_id(TerminalType)
@@ -1326,13 +1326,13 @@ class Language(dict):
 
     def EXIT_ON_MISSING_HANDLER(self, IncidenceId):
         return [
-            self.RAISE_ERROR_FLAG(self.__error_code_db[IncidenceId][1]),
+            self.RAISE_ERROR_FLAG(self.error_code_db[IncidenceId][1]),
             "%s\n"  % self.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION"),
             '%s;\n' % self.PURE_RETURN
         ]
 
     def suspicious_RETURN_in_event_handler(self, IncidenceId, EventHandlerTxt):
-        if IncidenceId not in self.__error_code_db: return False
+        if IncidenceId not in self.error_code_db: return False
         return self.__re_FLUSH.search(EventHandlerTxt) is not None
 
     def EXIT_ON_TERMINATION(self):

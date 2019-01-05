@@ -89,12 +89,14 @@ class IncidenceDB(dict):
     def __default_code_fragment(IncidenceId, ModeName):
         if IncidenceId != E_IncidenceIDs.END_OF_STREAM:
             code = [ 
-                Lng.RAISE_ERROR_FLAG(Lng.__error_code_db[IncidenceId][1]) 
+                Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId][1]) 
             ]
+        else:
+            code = []
 
         code.extend([
-                "%s\n"  % Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION"),
-                '%s;\n' % Lng.PURE_RETURN
+            "%s\n"  % Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION"),
+            '%s;\n' % Lng.PURE_RETURN
         ])
         return CodeFragment(code, SourceRef_DEFAULT)
 
