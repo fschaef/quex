@@ -53,6 +53,24 @@ listed in the enumeration below.
 
    Pointer to the first lexatom after the last lexatom in the lexeme.
 
+The default behavior of any unspecified handler is to *do nothing*, or to
+*raise an error flag* if analysis must be assumed to be flawed beyond any
+repair. Then, it sends the token ``TERMINATION`` and immediately exits the
+analysis state machine. The token receiver can check the lexer's member
+``.error_code`` against ``E_Error_None`` in order to determine whether to stop
+the token reception.
+
+.. note::
+
+   Setting and releasing error code is an essential part in event handling.
+   While the detailed API is explained later, it may be useful to know here
+   that the member functions to access the lexer's error core are:
+   ``error_code_clear()``, ``error_code_is_void()``, ``error_code_set_void()``,
+   and ``error_code_set_if_first(E_Error)``. The lexer in C
+   implements them as function pointers where the first argument needs to
+   be a pointer to the lexer itself.
+    
+
 Pattern Matching Adornments
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -249,38 +267,14 @@ these cases, the following incidence handlers may be provided.
    point the current position is continued and the lexer does not iterate in
    infinite ``on_failure``, ``undo()``, mode transition cycles.
 
-      TODO: Raising of the 'E_Error_OnFailure' flag in case of manual 
-            provision of the handler.
-
    .. note::
 
-   Sending a ``FAILURE`` token might cause
-   misunderstandings.  Since token is stacked into a token queue, it might
-   be received much later than when the actual failure occurred. 
-
-      .. code-block:: cpp
-
-         body {
-             bool   on_failure_exception_f;
-         } 
-         constructor {
-             on_failure_exception_f = false;
-         }
-         ...
-         mode MINE {
-            ...
-            on_failure { self.on_failure_exception_f = true; }
-         }
-
-      Then, in the code fragment that receives the tokens the flag could be
-      checked, i.e.
-
-      .. code-block:: cpp
-
-         ...
-         my_lexer.receive(&token);
-         if( my_lexer.on_failure_exception_f ) abort();
-         ...
+   When a match failure occurs, this is better signalized to who uses the
+   lexical analyzer.  By default, an error flag is raised, so that the token
+   reception loop can exit upon ``.error_code`` being unequal to
+   ``E_Error_None``.  Alternatively, the lexer might send a ``FAILURE`` token.
+   However, since token is stacked into a token queue, it might be received
+   much later than when the actual failure occurred. 
 
 .. data:: on_load_failure
 
@@ -288,17 +282,20 @@ these cases, the following incidence handlers may be provided.
    this error must never occurr. However, it may occurr for example if a file
    is changed in the background, or someone inadvertedly tempered with the
    analyzers data structures, or if a defective low-level file system driver is
-   used.
+   used. The default behavior is to set an error flag, send ``TERMINATION`` and
+   exit the analysis state machine.
 
 .. data:: on_bad_lexatom
 
    Implicit Arguments: ``BadLexatom``
 
-   ``BadLexatom`` contains the lexatom beyond what is admissible according to the
-   specified character encoding. If an input converter is specified, then the
-   error is triggered during conversion and depends on the specified input 
+   ``BadLexatom`` contains the lexatom beyond what is admissible according to
+   the specified character encoding. If an input converter is specified, then
+   the error is triggered during conversion and depends on the specified input
    encoding. If no input converter is specified, the specified encoding of the
-   engine itself determines whether a lexatom is admissible or not.
+   engine itself determines whether a lexatom is admissible or not.  The
+   default behavior is to set an error flag, send ``TERMINATION`` and exit the
+   analysis state machine.
 
    The bad lexatom detection can be disabled by the command line options
    ``--no-bad-lexatom-detection`` or ``--nbld``.
@@ -306,29 +303,25 @@ these cases, the following incidence handlers may be provided.
 The ``on_bad_lexatom`` has always precedence over ``on_failure``. That is, if
 '--encoding ASCII' is specified as engine encoding and a value greater than 0x7F
 appears, and encoding error is issued even if at the same time no pattern
-matches. ``on_bad_lexatom`` also detects non-complient buffer loads--a little
-late, hower. If a load procuder loads the buffer with data that contains the
-buffer limit code, this this is detected upon the next attempt to reload[#f2]_.
-When ``QUEX_OPTION_ON_LOAD_DETECT_BUFFER_LIMIT_CODE_IN_CONTENT`` is defined,
-such situations are detected directly after reload.
+matches. ``on_bad_lexatom`` also detects non-compliant buffer loads--a little
+late, however. 
 
 
 Skippers
 ^^^^^^^^
 
-In the case of range skipping, it is conceivable that the closing delimiters
-never appear in the stream. In that case the following handler is executed.
+Lexers may be setup to skip range from an opening to a closing delimiter.
+This comes handy, for example, to skip a C-style comment from ``/*``
+to ``*/``. If it happens that the closing ``*/`` is missing, an 
+event handler is called.
 
 .. data:: on_skip_range_open
 
+   This handler is called when a range skipper was started upon the 
+   occurrence of an opening delimiter, but the closing delimiter never
+   occurred. This may occurr with ``skip_range`` and ``skip_nested_range``.
    For a nested range skipper the ``Counter`` argument notifies additionally
    about the nesting level, i.e. the number of missing closing delimiters.
-
-   A range skipper skips until it find the closing delimiter. The event handler
-   ``on_skip_range_open`` handles the event that end of stream is reached
-   before the closing delimiter. This is the case, for example if a range
-   skipper scans for a terminating string "*/" but the end of file is reached
-   before it is found. 
 
 
 Indentation Based Scopes
@@ -339,46 +332,36 @@ The default indentation handler already sends ``INDENT``, ``DEDENT`` and
 ``<indentation:>``.  If the behavior needs to be controlled in more detail, the
 following incidence handlers may be used. 
 
-.. data:: on_indent
-
-   Implicit Arguments: ``Indentation``
+.. data:: on_indent: (Indentation)
 
    If an opening indentation incidence occurs. The ``Indentation`` tells about
    the level of indentation. Usually, it is enough to send an ``INDENT`` token.
 
-.. data:: on_dedent
-
-   Implicit Arguments: ``First``, ``Indentation``
+.. data:: on_dedent: (First, Indentation)
 
    If an closing indentation incidence occurs. If a line closes
    multiple indentation blocks, the handler is called *multiple*
    times. The argument ``First`` tells whether the first level of 
    indentation is reached. Sending a ``DEDENT`` token, should be enough.
 
-.. data:: on_n_dedent
-
-   Implicit Arguments: ``ClosedN``, ``Indentation``
+.. data:: on_n_dedent: (ClosedN, Indentation)
 
    If an closing indentation incidence occurs. If a line closes multiple
    indentation blocks, the handler is called only *once* with the number of
    closed domains. ``ClosedN`` tells about the number of levels that have been
    closed.
 
-   The handler should send ``ClosedN`` of ``DEDENT`` tokens, or if repeated
-   tokens are enabled, ``send_self_n(ClosedN, DEDENT)`` might be used to 
+   The handler should send ``ClosedN`` of ``DEDENT`` tokens. If repeated
+   tokens are enabled, ``send.self_n(QUEX_TKN_DEDENT, ClosedN)`` might be used to 
    communicate several closings in a single token.
 
-.. data:: on_nodent
-
-   Implicit Arguments: ``Indentation``
+.. data:: on_nodent: (Indentation)
 
    This handler is executed in case that the previous line had the same
    indentation as the current line.
 
-.. data:: on_indentation_error
-
-   Implicit Arguments: ``IndentationStackSize``, ``IndentationStack(I)``, 
-                       ``IndentationUpper``, ``IndentationLower``, ``ClosedN``.
+.. data:: on_indentation_error: (``IndentationStackSize``, ``IndentationStack(I)``, 
+                       ``IndentationUpper``, ``IndentationLower``, ``ClosedN``)
 
    Handler for the incidence that an indentation block was closed, but did not
    fit any open indentation domains. ``IndentationStackSize`` tells about
@@ -386,33 +369,18 @@ following incidence handlers may be used.
    the indentation on level ``I``, ``IndentationUpper`` delivers the highest
    indentation and ``IndentationLower`` the lowest.
 
-   Before this handler is called, the error flag 'Indentation_DedentNotOnIndentationBorder'
-   is set. This might stop the lexical analysis loop. In case that the indentation
-   error is to be treated by a token, the flag might have to be reset, such as
-   in the following code fragment.
+   Before this handler is called, the error flag
+   'E_Error_Indentation_DedentNotOnIndentationBorder' is set.  If this is not
+   desired, it must be deliberately reset. 
 
-   .. block:: cpp
-    
-    mode MINE {
-        ...
-        on_indentation_error { 
-            self_send1(QUEX_TKN_INDENTATION_ERROR, LexemeNull); 
-            QUEX_NAME(error_code_clear)(&self); 
-        }
-        ...
-    }
+There is a general argument about spaces vs. tabulators in particular when
+it comes to indentation based scopes (the *off-side rule*). It may be
+in the interest of a language designer to forbid one or the other and define
+it as ``bad``.  
 
-.. data:: on_indentation_bad
+.. data:: on_indentation_bad: (BadCharacter)
 
-   Implicit Arguments: ``BadCharacter``
-
-   In case that a character occurred in the indentation which was specified by
-   the user as being *bad*. ``BadCharacter`` contains the inadmissible
-   indentation character.
-
-.. rubric:: Footnotes
-
-.. [#f2] Buffer fillers and byte loaders must take care that this does not happen.
-         POSIX conform byte loaders over sockets, for example, detect a terminating
-         zero as part of the transmitted data and adapt the loaded number accordingly.
+   This handler treats the event that a character occurred in the indentation
+   which was specified as being *bad*. ``BadCharacter`` contains the
+   inadmissible indentation character.
 

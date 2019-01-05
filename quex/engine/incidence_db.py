@@ -54,16 +54,6 @@ class IncidenceDB(dict):
                 found_mode = mode_descr.name
             return found
 
-        def ensure_implementation_of_mandatory(IncidenceId, Code, ModeName):
-            """If IncidenceId relates to a mandatory incidence handler, and
-            'Code' is not defined by the user, refer to the default 
-            implementation.
-            """
-            if   Code is not None:                                    return Code
-            elif not standard_incidence_db_is_mandatory(IncidenceId): return Code
-
-            return IncidenceDB.__default_code_fragment(incidence_id, ModeName)
-
         assert len(BaseModeSequence) > 0
         mode_sr   = BaseModeSequence[-1].sr
         mode_name = BaseModeSequence[-1].name
@@ -77,7 +67,8 @@ class IncidenceDB(dict):
 
             # (2) Add default handler for undefined mandatory handlers
             incidence_id, comment = info
-            code = ensure_implementation_of_mandatory(incidence_id, code, mode_name)
+            if code is None and standard_incidence_db_is_mandatory(incidence_id): 
+                code = IncidenceDB.__default_code_fragment(incidence_id, mode_name)
 
             # (3) Add incidence handler to result database
             if code is None: continue
@@ -96,12 +87,16 @@ class IncidenceDB(dict):
 
     @staticmethod
     def __default_code_fragment(IncidenceId, ModeName):
-        if IncidenceId == E_IncidenceIDs.END_OF_STREAM:
-            return CodeFragment(Lng.EXIT_ON_TERMINATION(), 
-                                SourceRef_DEFAULT)
-        else:
-            return CodeFragment(Lng.EXIT_ON_MISSING_HANDLER(IncidenceId), 
-                                SourceRef_DEFAULT)
+        if IncidenceId != E_IncidenceIDs.END_OF_STREAM:
+            code = [ 
+                Lng.RAISE_ERROR_FLAG(Lng.__error_code_db[IncidenceId][1]) 
+            ]
+
+        code.extend([
+                "%s\n"  % Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION"),
+                '%s;\n' % Lng.PURE_RETURN
+        ])
+        return CodeFragment(code, SourceRef_DEFAULT)
 
     @typed(factory=TerminalFactory)
     def extract_terminal_db(self, factory, ReloadRequiredF):

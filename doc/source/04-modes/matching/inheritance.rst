@@ -1,14 +1,14 @@
 Inheritance
 ===========
 
-Inheritance has been introduced with the programming
-language SIMULA :cite:`Nygaard1978development` and popularized by C++
+Inheritance has been introduced with the programming language SIMULA
+:cite:`Nygaard1978development` and popularized by C++
 :cite:`Ekendahl2006hardware`, :cite:`Stroustrup1994design`.  It describes a
-relation between two classes which maintain an 'is-a' relationship [#f1]_. For
-example, the set of cars and the set of vehhicles: Any car is a vehicle, but not
-vice versa. In that sense, cars inherit general properties of vehciles, 
-such as having a position, a speed and an acceleration. But car has properties
-that not all vehicles have such as a motor or a trunk. 
+relation between two classes which maintain an uni-directional 'is-a' relationship
+[#f1]_. For example, the set of cars and the set of vehhicles: Any car is a
+vehicle, but not vice versa. In that sense, cars inherit general properties of
+vehciles, such as having a position, a speed and an acceleration. But car has
+properties that not all vehicles have such as a motor or a trunk. 
 
 If some classes 'Car', 'MotorBike', and 'Bicycle' are derived from class
 'Vehicle' then some work may be spared if the derived classes use content that
