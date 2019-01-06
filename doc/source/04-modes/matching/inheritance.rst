@@ -4,20 +4,22 @@ Inheritance
 Inheritance has been introduced with the programming language SIMULA
 :cite:`Nygaard1978development` and popularized by C++
 :cite:`Ekendahl2006hardware`, :cite:`Stroustrup1994design`.  It describes a
-relation between two classes which maintain an uni-directional 'is-a' relationship
-[#f1]_. For example, the set of cars and the set of vehhicles: Any car is a
-vehicle, but not vice versa. In that sense, cars inherit general properties of
-vehciles, such as having a position, a speed and an acceleration. But car has
-properties that not all vehicles have such as a motor or a trunk. 
+relation between two classes which maintain an uni-directional 'is-a'
+relationship [#f1]_. For example, the set of cars and the set of vehicles: Any
+car is a vehicle, but not vice versa. In that sense, cars inherit general
+properties of vehicles, such as having a position, a speed and an acceleration.
+But a car has properties that not all vehicles have in common such as a motor
+or wheels. 
 
-If some classes 'Car', 'MotorBike', and 'Bicycle' are derived from class
-'Vehicle' then some work may be spared if the derived classes use content that
-has already been implemented for 'Vehicle'. Besides the advantage of code
-reuse, inheritance is a means to express *commonality* in the base class and
-*speciality* in the derived class. Inheritance for modes does not comprise
-*subtyping* :cite:`Cook1989inheritance` as it does not provide *polymorphism*.
-That is, if a mode 'A1' inherits from mode 'A', then 'A1' is not expected to
-play seamlessly the role of 'A'. 
+Deriving from a base expresses commonality.  Once a motor bike, an air plain, a
+ship, a satellite, and or space craft is understood as being derived from
+vehicle, it is no longer necessary to define for them the properties of
+position, velocity, and acceleration. The fact that they have separate names
+indicates that each derived type has properties that express *speciality*.
+
+Inheritance for modes does not comprise *subtyping* :cite:`Cook1989inheritance`
+as it does not provide *polymorphism*.  That is, if a mode 'A1' inherits from
+mode 'A', then 'A1' is not expected to play seamlessly the role of 'A'. 
 
 Inheritance lets a set of derived modes share characteristics in a base mode.
 The following subsections elaborate on inheritance rules of those
@@ -25,77 +27,149 @@ characteristics, namely: pattern-action pairs, incidence handlers, skippers,
 entry- and exit- permissions, and counters. Let the base mode be called 'BASE'
 and the derived mode 'DERIVED'. 
 
--------------------------------
-Inherited Mode Characteristics
--------------------------------
 
-Pattern-Action Pairs
-^^^^^^^^^^^^^^^^^^^^
+*Pattern-Action Pairs*
 
 Mode 'DERIVED' inherits, i.e. receives, all patter-action pairs of 'BASE'.  The
-pattern-action pairs of 'BASE' have a higher precedence than those of
-'DERIVED'.  If a lexeme matches a pattern in 'BASE' and a pattern in 'DERIVED'
-of the same length, the pattern action of mode 'BASE' is executed.  The
-behavior of pattern-action pairs in 'DERIVED' is as if the patterns of 'BASE'
-were listed before the patterns of 'DERIVED'.  
+pattern-action pairs of 'BASE' have a higher precedence than those of 'DERIVED'
+[#f2]_.    If the exact same pattern appears in 'BASE' and 'DERIVED' an error
+is issued.  The same is true, if the exact same pattern appears in multiple
+base modes.
 
-If the exact same pattern appears in 'BASE' and 'DERIVED' an error is issued.
-The same is true, if the exact same pattern appears in multiple base modes.
+.. code-block:: cpp
 
-Patterns of a base class may be re-prioritized or even deleted using
-``PRIORITY-MARK`` and ``DELETION`` (section :ref:`sec:match-precendence`).
-However, they can only be considered workarounds, because with these two a
-derived mode may actually behave completely different from its base mode. If
-they are used, they are indicators for the need of mode structure redesign.
+   mode BASE           { [a-z]+ => QUEX_TKN_IDENTIFIER(Lexeme); }
+   mode DERIVED : BASE { [0-9]+ => QUEX_TKN_NUMBER(Lexeme); }
 
+In the example above, mode ``BASE`` matches only identifiers. The derived
+class ``DERIVED`` matches identifiers and numbers.
 
 .. sec:incidence-handlers
 
-Incidence Handlers
-^^^^^^^^^^^^^^^^^^^^
+*Event Handlers*
 
-Incidences handlers are *unique*. It is not allowed to have the same incidence
-handler in 'DERIVED' and in 'BASE'. If an incidence handler was the aggregation
-of shattered base class handlers, it would hardly be transparent what the
-resulting code is actually doing. If an incidence handler in 'DERIVED' could
-overwrite a handler in 'BASE', then 'DERIVED' could behave different from
-what is expected from 'BASE'. This would break the 'is-a' relationship between
-'DERIVED' and 'BASE'. The only possible conclusion is to make incidence handlers
-unique and disallow for a derived class to re-define an incidence that has been
-defined in one of the base modes.
+Event handlers are *distinct*. If an event handler was the aggregation of
+handlers shattered in some base modes, the resulting code would hardly be
+transparent. If an event handler could overwrite another event handler, the
+derived mode would behave differently from what is expected from its base.  The
+only possible conclusion is to impose that event handlers cannot be specified
+twice in an inheritance hierarchy.  
 
-Skippers
-^^^^^^^^^^^^^^^^^^^^
+When a derived mode should inhibit a special implementation of an event 
+handler which has already been defined in a base class, this indicates the 
+need for a redesign of the mode hierarchy. In the example below, all
+modes ``A``, ``B``, and ``C`` are derived from ``BASE``. However, ``C``
+requires a modified ``on_failure`` handler, which it cannot.
+
+.. code-block:: cpp
+
+   mode BASE     { ... on_failure { /* do something */ } ... }
+   mode A : BASE { ... /* inherit BASE's on_failure */ } ... }
+   mode B : BASE { ... /* inherit BASE's on_failure */ } ... }
+   mode C : BASE { ... on_failure { /* do something else */ } ... } // ERROR!
+
+To solve this situation, the base modes may be split in a way so that ``C``
+shares all commonalities, except for the ``on_failure`` handler.  An auxiliary
+mode, ``BASE_2`` behaves like ``BASE`` but has the ``on_failure`` handler which
+is required by ``A`` and ``B``.
+
+.. code-block:: cpp
+
+   mode BASE          { ... }
+   mode BASE_2 : BASE { ... on_failure { /* do something */ } ... }
+   mode A : BASE_2    { ... /* inherit BASE_2's on_failure */ } ... }
+   mode B : BASE_2    { ... /* inherit BASE_2's on_failure */ } ... }
+   mode C : BASE      { ... on_failure { /* do something else */ } ... } // OK!
+
+*Skippers*
 
 Skippers are by their nature *aggregative*. In a single mode any number of
-skipper definitions may occur. Adding skippers in 'DERIVED' only adds behavior
-to what is expected from 'BASE'.
+skipper definitions may occur. Adding skippers in a derived mode only *adds*
+behavior to what is expected from the base mode.
 
-Entry- and Exit-Permissions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+*Entry- and Exit-Permissions*
 
-Entry- and exit-restrictions are inherited differently. Entry permissions are
-aggregated *exclusively* and exit permissions are aggregated *inclusively*. If
-a class specifies admissible entry modes, then only those modes are admissible
-independent of the base modes. A single glance at the mode definition is enough
-to perceive from where a mode can be entered--no further modes need to be
-considered.  The exit modes of a class consists of the aggregation of all exit
-modes of the base classes. To overview the exit permissions, all base modes
-need to be considered.  However, this is necessary anyway since mode
-transitions occur as reactions to pattern matches in the base modes and pattern
-matches are collected inclusively upon inheritance.
+The tags ``<entry: ...>`` and ``<exit: ...>`` let the user make guarded
+promises about from where an to where mode transitions may happen. This way a
+mode transition graph can be depicted easily.  Entry permissions are inherited.
+If a mode allows the entry from a mode ``BASE``, it is allowed for any derived
+mode of ``BASE``.
 
-.. note::
+.. code-block:: cpp
 
-   Any pattern action exiting to a mode 'X' that is contained in a 'BASE' is
-   present in 'DERIVED'. If 'DERIVED' was to disallow the exit to 'X', then it
-   would contain a dysfunctional pattern action. Consequently, any desire to
-   have an 'exclusive' inheritance behavior with respect to exit permissions
-   solely indicates the necessity of a mode structure redesign.
-   
+   mode A : <entry: BASE> { ... }
+   mode BASE              { "go" => GOTO(A); } // OK! A allows BASE
+   mode DERIVED : BASE    { "go" => GOTO(A); } // OK! DERIVED 'is-a' BASE
 
-Counters
-^^^^^^^^^^^^^^^^^^^^
+Exit permissions are not inherited. When a mode transits to another mode,
+it is precisely known what 'language' is to be interpreted, i.e. what the 
+concrete mode is to be entered. There is no need to soften then condition
+and include derived modes.
+
+.. code-block:: cpp
+
+   mode BASE             { ... } 
+   mode DERIVED : BASE   { ... } 
+   mode A : <exit: BASE> { 
+       "go"    => GOTO(BASE);    // OK! A allows exit to base.
+       "sneak" => GOTO(DERIVED); // BAD! DERIVED is not mentioned explicitly.
+   } 
+
+The list of modes in the entry/exit specifiers behave as follows upon inheritance.
+
+.. Entry permissions:: *exclusively*
+
+   Entry permissions of base modes are irrelevant for a derived mode.  This
+   way, a glance at a mode definition is enough to perceive from where a mode
+   can be entered--the underlying mode hierarchy does not have to be reflected. 
+   The specification 
+
+   .. code-block:: cpp
+
+       mode BASE    : <entry: A>      { ... /* BASE mode content */ ... }
+       mode DERIVED : <entry: B> BASE { ... /* DERIVED mode content */ ... }
+
+   is equivalent to
+
+   .. code-block:: cpp
+
+       mode DERIVED : <entry: B> { 
+           ... /* BASE mode content */ ... 
+           ... /* DERIVED mode content */ ... 
+       }
+
+   The set of entry modes from where a derived mode can be entered *excludes*
+   the entry modes specified in its base modes. Thus, in the example above
+   the following cannot work.
+
+   .. code-block:: cpp
+
+       mode A { "go" => GOTO(DERIVED); } // BAD! DERIVED does not know about A
+
+.. Exit permissions:: *inclusively*
+
+   A derived mode inhabits actions from all of its base modes. These actions may
+   contain transitions to other modes. A derived mode cannot possibly constrain
+   those. The mode specification below
+
+   .. code-block:: cpp
+
+       mode BASE    : <exit: A>      { "go"  => GOTO(A); }
+       mode DERIVED : <exit: B> BASE { "run" => GOTO(B); }
+
+   is equivalent to
+
+   .. code-block:: cpp
+
+       mode DERIVED : <exit: A B> { 
+           "go"  => GOTO(A); 
+           "run" => GOTO(B); 
+       }
+
+   The set of admissible exit modes to which a derived mode can transit
+   *includes* the exit modes specified in its base modes.  
+
+*Counters*
 
 Counters are unique characteristics, if they are defined explicitly. It would
 be counter-intuitive if to consider 'DERIVED' being some kind of 'BASE' while
@@ -103,8 +177,7 @@ it counts lines and columns differently.  If 'DERIVED' and 'BASE' define
 counter schemes explicitly, then an error is issued.  The same is true, if two
 base modes define a counter scheme.
 
-Summary
-^^^^^^^^^^^^^^^^^^^^
+*Summary*
 
 The introduced rules mainly maintain the 'is-a' relationship between 'DERIVED'
 and 'BASE'. The inheritance rules are listed in table :ref:`table:inheritance`.
@@ -115,55 +188,23 @@ need to redesign the mode structure.
 
 .. table:: Inheritance Rules
 
-    +------------------------+-------------------+--------------------------------------+
-    | Characteristic         | Inheritance Rule  | Syntax                               |
-    +========================+===================+======================================+
-    | Pattern-Action Pairs   | aggregation       | Regular Expression                   |
-    +------------------------+-------------------+--------------------------------------+
-    | Skippers               | aggregation       | ``<skip:              ...>``         |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``<skip_range:        ...>``         |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``<skip_nested_range: ...>``         |
-    +------------------------+-------------------+--------------------------------------+
-    | Counters               | unique            | ``<counter: ...>``                   |
-    +------------------------+-------------------+--------------------------------------+
-    | Exit-Permission        | aggregation       | ``<exit: ...>``                      |
-    +------------------------+-------------------+--------------------------------------+
-    | Entry-Permission       | overwrite         | ``<entry: ...>``                     |
-    +------------------------+-------------------+--------------------------------------+
-    | Incidence Handlers     | unique            | ``on_after_match``                   |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_dedent``                        |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_bad_lexatom``                   |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_end_of_stream``                 |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_entry``                         |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_exit``                          |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_failure``                       |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_indent``                        |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_indentation``                   |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_indentation_bad``               |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_indentation_error``             |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_match``                         |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_n_dedent``                      |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_nodent``                        |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_nodent``                        |
-    +------------------------+-------------------+--------------------------------------+
-    |                        |                   | ``on_skip_range_open``               |
-    +------------------------+-------------------+--------------------------------------+
+    +------------------------+-------------------+
+    | Characteristic         | Inheritance Rule  |
+    +========================+===================+
+    | Pattern-Action Pairs   | overwrite         |
+    +------------------------+-------------------+
+    | Entry-Permission       | overwrite         |
+    +------------------------+-------------------+
+    | Exit-Permission        | aggregation       |
+    +------------------------+-------------------+
+    | Skippers               | aggregation       |
+    +------------------------+-------------------+
+    | Event Handlers         | distinct          |
+    +------------------------+-------------------+
+    | Indentation Handler    | distinct          |
+    +------------------------+-------------------+
+    | Counters               | distinct          |
+    +------------------------+-------------------+
 
 If a mode solely serves as a definition of commonality for derived modes, then
 there is no need to generate code for it. The mode itself will never be
@@ -315,3 +356,5 @@ pattern was inherited and the third column displays the pattern itself.
         :cite:`Liskov1987KAD`. That is, let S be a subtype of T. Then, if a property is
         true for all elements in T, then the property must also be be true for all
         elements in S.
+
+.. [#f2] See also the discussion on match precedence :ref:`sec_match_precedence`.

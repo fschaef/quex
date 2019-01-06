@@ -119,19 +119,12 @@ class ModeOptionInfo:
         return OptionSetting(content, SourceRef(), ModeName)
 
 mode_option_info_db = {
-   # -- a mode can be inheritable or not or only inheritable. if a mode
-   #    is only inheritable it is not printed on its on, only as a base
-   #    mode for another mode. default is 'yes'
+   # -- a mode can be 'inheritable', 'not inheritable', or 'only inheritable'.
    "inheritable":       ModeOptionInfo(False, True, ["no", "yes", "only"], Default="yes", InheritedF=False),
-   # -- a mode can restrict the possible modes to exit to. this for the
-   #    sake of clarity. if no exit is explicitly mentioned all modes are
-   #    possible. if it is tried to transit to a mode which is not in
-   #    the list of explicitly stated exits, an error occurs.
-   #    entrys work respectively.
+   # -- entry/exit restrictions
    "exit":              ModeOptionInfo(True, False, Default=__get_mode_name_list, ListF=True),
    "entry":             ModeOptionInfo(True, True,  Default=__get_mode_name_list, ListF=True),
-   # -- a mode can have 'skippers' that effectively skip ranges that are out 
-   #    of interest.
+   # -- 'skippers' that effectively skip ranges that are out of interest.
    "skip":              ModeOptionInfo(True, False), # "multiple: RE-character-set
    "skip_range":        ModeOptionInfo(True, False), # "multiple: RE-character-string RE-character-string
    "skip_nested_range": ModeOptionInfo(True, False), # "multiple: RE-character-string RE-character-string
