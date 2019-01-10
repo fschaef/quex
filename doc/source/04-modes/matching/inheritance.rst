@@ -9,7 +9,9 @@ relationship [#f1]_. For example, the set of cars and the set of vehicles: Any
 car is a vehicle, but not vice versa. In that sense, cars inherit general
 properties of vehicles, such as having a position, a speed and an acceleration.
 But a car has properties that not all vehicles have in common such as a motor
-or wheels. 
+or wheels. Derived modes behave with respect to their base mode in many
+aspects the same way supersets behave with respect to subsets in 
+set algebra :cite:`FILL`.
 
 Deriving from a base expresses commonality.  Once a motor bike, an air plain, a
 ship, a satellite, and or space craft is understood as being derived from
@@ -89,85 +91,45 @@ behavior to what is expected from the base mode.
 
 *Entry- and Exit-Permissions*
 
-The tags ``<entry: ...>`` and ``<exit: ...>`` let the user make guarded
-promises about from where an to where mode transitions may happen. This way a
-mode transition graph can be depicted easily.  Entry permissions are inherited.
-If a mode allows the entry from a mode ``BASE``, it is allowed for any derived
-mode of ``BASE``.
+The tags ``<entry: ...>`` and ``<exit: ...>`` are a feature to setup guarded
+promises about from where an to where mode transitions may happen. Their goal
+is to make mode transitions transparent and containable. The influence of
+inheritance is now investigated when it occurs at the mode of origin and the
+destination mode of a transition. In the following let ``BASE`` be a mode from
+which ``DERIVED`` is derived. Let ``X`` be a some mode unrelated to ``BASE``
+and ``DERIVED``.
 
-.. code-block:: cpp
+Figure :ref:`fig_inheritance_in_starting_mode` shows a mode ``BASE`` and its
+derived mode ``DERIVED`` as starting modes to a destination mode ``X``.
+Actions from ``BASE`` may be active in ``DERIVED`` and cause a transit to mode
+``X``. Thus, ``DERIVED`` *must inherit* the tag ``<exit: X>`` from its base.
+Otherwise, its actions received from ``BASE`` were dysfunctional.  On the other
+hand, the fact that ``X`` permits entries from ``BASE`` (say ``X : <entry:
+BASE>``) must *include the permission* for all derived modes.
 
-   mode A : <entry: BASE> { ... }
-   mode BASE              { "go" => GOTO(A); } // OK! A allows BASE
-   mode DERIVED : BASE    { "go" => GOTO(A); } // OK! DERIVED 'is-a' BASE
+Figure :ref:`fig_inheritance_in_terminal_mode` shows a mode ``BASE`` and its
+derived mode ``DERIVED`` as terminals of a transition from mode ``X``.  The
+``<entry: X>`` tag is *not inherited* by ``DERIVED``. There is no need for
+``X`` to be able to enter ``DERIVED`` stemming from the sole fact that it is
+derived from ``BASE``.  This has the convenient consequence, that a glance at a
+mode is enough to see from what modes it may be entered. The underlying
+inheritance hierarchy is irrelevant. ``X`` 's permission to leave towards
+``BASE`` (say ``X : <exit: BASE>``) *must not imply* the exit permission for
+derived modes. Below is a short list of all aforementioned rules:
 
-Exit permissions are not inherited. When a mode transits to another mode,
-it is precisely known what 'language' is to be interpreted, i.e. what the 
-concrete mode is to be entered. There is no need to soften then condition
-and include derived modes.
+  1. ``X : <entry: BASE>`` permits ``X`` to be entered from ``DERIVED``.
 
-.. code-block:: cpp
+  2. ``BASE : <exit: X>`` permits ``DERIVED`` to exit towards ``X``.
 
-   mode BASE             { ... } 
-   mode DERIVED : BASE   { ... } 
-   mode A : <exit: BASE> { 
-       "go"    => GOTO(BASE);    // OK! A allows exit to base.
-       "sneak" => GOTO(DERIVED); // BAD! DERIVED is not mentioned explicitly.
-   } 
+  3. ``X : <exit: BASE>`` does not permit ``X`` to exit towards ``DERIVED``.
 
-The list of modes in the entry/exit specifiers behave as follows upon inheritance.
+  4. ``BASE : <entry: X>`` does not permit ``DERIVED`` to be entered from ``X``.
 
-.. Entry permissions:: *exclusively*
-
-   Entry permissions of base modes are irrelevant for a derived mode.  This
-   way, a glance at a mode definition is enough to perceive from where a mode
-   can be entered--the underlying mode hierarchy does not have to be reflected. 
-   The specification 
-
-   .. code-block:: cpp
-
-       mode BASE    : <entry: A>      { ... /* BASE mode content */ ... }
-       mode DERIVED : <entry: B> BASE { ... /* DERIVED mode content */ ... }
-
-   is equivalent to
-
-   .. code-block:: cpp
-
-       mode DERIVED : <entry: B> { 
-           ... /* BASE mode content */ ... 
-           ... /* DERIVED mode content */ ... 
-       }
-
-   The set of entry modes from where a derived mode can be entered *excludes*
-   the entry modes specified in its base modes. Thus, in the example above
-   the following cannot work.
-
-   .. code-block:: cpp
-
-       mode A { "go" => GOTO(DERIVED); } // BAD! DERIVED does not know about A
-
-.. Exit permissions:: *inclusively*
-
-   A derived mode inhabits actions from all of its base modes. These actions may
-   contain transitions to other modes. A derived mode cannot possibly constrain
-   those. The mode specification below
-
-   .. code-block:: cpp
-
-       mode BASE    : <exit: A>      { "go"  => GOTO(A); }
-       mode DERIVED : <exit: B> BASE { "run" => GOTO(B); }
-
-   is equivalent to
-
-   .. code-block:: cpp
-
-       mode DERIVED : <exit: A B> { 
-           "go"  => GOTO(A); 
-           "run" => GOTO(B); 
-       }
-
-   The set of admissible exit modes to which a derived mode can transit
-   *includes* the exit modes specified in its base modes.  
+The intuitive nature of these rules makes it unlikely that they actually
+effects the user.  Notably, though, the tempting similarity of '*entering a
+base mode*' and '*accessing a base class*', however, guides to wrong
+assumptions. A mode that can enter a mode ``BASE`` cannot implicitly enter all
+of ``BASE``'s derived modes.
 
 *Counters*
 

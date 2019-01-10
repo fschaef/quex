@@ -15,6 +15,7 @@ from   quex.engine.misc.file_in           import EndOfStreamException, \
                                                  read_identifier, \
                                                  read_until_letter, \
                                                  read_until_whitespace, \
+                                                 is_identifier, \
                                                  skip_whitespace, \
                                                  optional_flags
 from   quex.output.token.id_generator     import token_id_db_enter
@@ -322,7 +323,7 @@ def __parse_brief(new_mode, fh):
     while not check(fh, "}"):
         skip_whitespace(fh)
 
-        pattern    = regular_expression.parse(fh)
+        pattern = regular_expression.parse(fh)
         skip_whitespace(fh)
         
         position   = fh.tell()
@@ -350,6 +351,33 @@ def __parse_keyword_list(new_mode, fh):
     RETURNS: True, in case of success.
     EXITS:   in case of syntax errors.
     """
+    def to_identifier(PatternCarryingIdentifier, fh):
+        """RETURNS: Path in 'PatternCarryingIdentifier' given as string if 
+                         there is single path on single characters that comply 
+                         the requirements to be part of an identifier.
+                    None, else.
+        """
+        sm = PatternCarryingIdentifier.borrow_sm()
+        if not sm: return None
+        code_point_sequence = sm.get_sequence()
+        if not code_point_sequence: return None
+
+        candidate = "".join(unichr(x) for x in code_point_sequence)
+
+        if not is_identifier(candidate): return None
+        else:                            return candidate
+
+    def error_exit(fh, position):
+        current_position = fh.tell()
+        fh.seek(position)
+        text = fh.read(current_position - position)
+        for suspicious in ";.:,|":
+            if suspicious in text:
+                error.log("keywords in 'keyword_list' are must be white space separated. Found '%s'." % suspicious, fh)
+        else:
+            error.log("Cannot convert regular expression into identifier.", fh)
+
+
     flags = optional_flags(fh, "keyword_list", "", 
                            {"u": "make correspondent token identifiers uppercase.",
                             "l": "make correspondent token identifiers lowercase.",
@@ -372,13 +400,11 @@ def __parse_keyword_list(new_mode, fh):
     while not check(fh, "}"):
         skip_whitespace(fh)
         position   = fh.tell()
-        identifier = read_identifier(fh)
-        pattern    = regular_expression.parse(StringIO("%s " % identifier))
-
-        check_or_die(fh, ";", "Semincolon required after keyword '%s'." % identifier)
-        if not identifier: continue
-        if   uppercase_f: identifier = identifier.upper()
-        elif lowercase_f: identifier = identifier.lower()
+        pattern    = regular_expression.parse(fh)
+        identifier = to_identifier(pattern, fh)
+        if   identifier is None: error_exit(fh, position)
+        elif uppercase_f:        identifier = identifier.upper()
+        elif lowercase_f:        identifier = identifier.lower()
 
         identifier = "%s%s" % (prefix, identifier)
 

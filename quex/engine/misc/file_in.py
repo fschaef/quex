@@ -2,7 +2,8 @@
 """SPDX license identifier: MIT; Project 'http://quex.sf.net';
    (C) Frank-Rene Schaefer
 """
-import quex.engine.misc.error       as     error
+import quex.engine.misc.error              as     error
+from   quex.engine.codec_db.unicode.parser import ucs_property_db
 
 from   StringIO import StringIO
 import os
@@ -55,29 +56,37 @@ def skip_whitespace(fh, ExceptNewlineF=False):
             fh.seek(-2, 1)
             return                
 
+__id_start = None
 def is_identifier_start(character):
+    global __id_start
+
+    if __id_start is None:
+        __id_start = ucs_property_db.get_character_set("ID_Start", None, -1)
+
     if len(character) != 1:
         # It is theoretically possible that a character > 0x10000 arrives on a python
         # narrow build.
         error.log("The underlying python build cannot handle character '%s'." % character)
 
     char_value = ord(character)
-    return    character == "_" \
-           or (char_value >= ord('a') and char_value <= ord('z')) \
-           or (char_value >= ord('A') and char_value <= ord('Z'))
+    return __id_start.contains(char_value)
 
+__id_continue = None
 def is_identifier_continue(character):
+    global __id_continue
+    if __id_continue is None:
+        __id_continue = ucs_property_db.get_character_set("ID_Continue", None, -1)
+
     if len(character) != 1:
         # It is theoretically possible that a character > 0x10000 arrives on a python
         # narrow build.
         error.log("The underlying python build cannot handle character '%s'." % character)
 
     char_value = ord(character)
-    return    is_identifier_start(character) \
-           or (char_value >= ord('0') and char_value <= ord('9'))
+    return __id_continue.contains(char_value)
 
 def is_identifier(identifier, TolerantF=False):
-    if identifier == "": return False
+    if not identifier: return False
 
     if TolerantF:
         # Do not require 'identifier start'
@@ -125,19 +134,20 @@ def optional_flags(fh, SectionName, Default, AdmissibleDb, BadCombinationList):
 def read_identifier(fh, TolerantF=False, OnMissingStr=None):
     def __read(fh, TolerantF):
         txt = fh.read(1)
-        if len(txt) == 0: return ""
+        if not txt: fh.seek(-1, 1); return ""
 
         if TolerantF:
-            if is_identifier_continue(txt) == False: fh.seek(-1, 1); return ""
+            if not is_identifier_continue(txt): fh.seek(-1, 1); return ""
         else:
-            if is_identifier_start(txt) == False: fh.seek(-1, 1); return ""
+            if not is_identifier_start(txt): fh.seek(-1, 1); return ""
 
         while 1 + 1 == 2:
             tmp = fh.read(1)
-            if len(tmp) == 0: return txt
+            if not tmp: return txt
 
             if is_identifier_continue(tmp): txt += tmp
             else:                           fh.seek(-1, 1); return txt
+
     result = __read(fh, TolerantF)
 
     if len(result) == 0 and OnMissingStr is not None: 

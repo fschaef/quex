@@ -1,0 +1,19 @@
+// Inheritance in starting mode
+
+token { letter; bretter; }
+
+// RULE: derived mode inherits exit to X
+// RULE: entry from BASE permits entry of all derived modes
+mode BASE    : <exit: X>     { keyword_list { letter } } 
+mode DERIVED : BASE          { keyword_list { bretter } "go" => GOTO(X); } 
+mode X       : <entry: BASE> { keyword_list { letter } }
+start = BASE;
+
+-----------------------------------------------------------
+
+// RULE: derived mode does not inherit entry from base
+// RULE: exit towards BASE does not permit exit to DERIVED
+mode X       : <exit: BASE>  { keywords {"letter"} "go" => GOTO(DERIVED); } // BAD!
+mode BASE    : <entry: X>    { keywords {"letter"} } 
+mode DERIVED : BASE          { keywords {"letter"} } 
+

@@ -52,7 +52,7 @@ mode PROGRAM :
     "\\\n"             => QUEX_TKN_BACKLASHED_NEWLINE(Lexeme);
 
     keyword_list(uiL) TYPE_ {
-        unsigned; int; long; float; double; char;
+        unsigned int long float double char
     }
 
     brief(iL) {
@@ -87,8 +87,7 @@ mode PROGRAM :
     }
 
     keyword_list(iuL) { 
-        struct; const; if; else; switch; for;
-        do; while; break; continue;
+        struct const if else switch for do while break continue
     }
 
     brief(iL) {

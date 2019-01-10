@@ -1,7 +1,7 @@
-``brief`` and ``keywords``
+``brief`` and ``keyword_list``
 --------------------------
 
-The mode subsections ``brief`` and ``keywords`` enable a concise specification
+The mode subsections ``brief`` and ``keyword_list`` enable a concise specification
 of patter-action pairs.  In these sections no ``=>`` operator is required.  A
 ``brief`` section applied a common scheme for all related tokens. Its tokens
 share a common prefix, which does not have to be specified. Further, the
@@ -91,7 +91,7 @@ A precise definition of the ``brief`` subsection is given below.
 When many similar patterns are involved, the ``brief`` section supports
 transparency by its concise way of patter-action definition.  For
 pattern-action pairs where the pattern is a plain string the even more
-convenient ``keywords`` section may be used.  For example, the list of
+convenient ``keyword_list`` section may be used.  For example, the list of
 pattern-pairs as shown below
 
 .. code-block:: cpp
@@ -106,21 +106,21 @@ is equivalent to
 
 .. code-block:: cpp
 
-   keywords (uN) KEYWORD_ { 
+   keyword_list (uN) KEYWORD_ { 
       "for"; "while"; "until"; "break"; "continue"; 
    }
 
-The precise definition of the ``keywords`` section follows.
+The precise definition of the ``keyword_list`` section follows.
 
-.. describe:: keywords ['(' flags ')'] [brief-prefix] '{' list of (identifier ';') '}'
+.. describe:: keyword_list ['(' flags ')'] [brief-prefix] '{' list of (identifier whitespace) '}'
 
-   Defines a list of pattern-action pairs by a list of semi-colon separated
+   Defines a list of pattern-action pairs by a list of whitespace separated
    keywords.  The regular expression for a keyword is taken as the last element
    of the token identifier name. With the given *brief prefix* the token
    identifier name is composed as describe for the ``brief`` section. For
    example,::
    
-      keywords MINE_ { "Word"; } 
+      keyword_list MINE_ { "Word" } 
 
    is equivalent to
 
@@ -132,13 +132,30 @@ The precise definition of the ``keywords`` section follows.
 
    .. describe:: u
 
-      Uses the keywords string in *upper case* for token id naming. 
-      That is, a keyword `Word` is reported as `QUEX_TKN_WORD`.
+      Generates the token id name from keyword in *upper case*.  That is, a
+      keyword `Word` is reported as `QUEX_TKN_WORD`.
 
    .. describe:: l
 
-      Uses the keywords string in *lower case* for token id naming. 
-      That is, a keyword `Word` is reported as `QUEX_TKN_word`.
+      Generates the token id name from keyword in *lower case*.  That is, a
+      keyword `Word` is reported as `QUEX_TKN_word`.
 
    The flags ``L``, ``N`` and ``i`` work the same way as for the ``brief``
    section.  
+
+The requirements on the DFAs in the keyword list is that they match only a
+single lexeme, that the first letter falls has the Unicode Property *ID_Start*
+and the second character has the Unicode Property *ID_Continue*.  Any means 
+syntactical means mentioned in the previous chapters may be used to describe
+them. For example,
+
+.. code-block:: cpp
+
+        define       { TYPE_PREFIX Type_ }
+        mode EXAMPLE { keyword_list (u) { {TYPE_PREFIX}_integer }
+
+is equivalent to
+
+.. code-block:: cpp
+
+        mode EXAMPLE { "Type_integer" => QUEX_TKN_TYPE_INTEGER; }

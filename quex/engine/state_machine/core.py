@@ -574,6 +574,28 @@ class DFA(object):
                 successor_db[predecessor_si].add(si)
         return successor_db
 
+    def get_sequence(self):
+        """RETURNS: list of number if all transitions happen on single numbers
+                         and no state has more than one transition.
+                    None, else.
+        """
+        sequence = []
+        state = self.get_init_state()
+        done  = set([self.init_state_index])
+        while state.has_transitions():
+            tm = state.target_map.get_map()
+            if len(tm) != 1: return None
+            si, number_set = tm.iteritems().next()
+            if not number_set.has_size_one(): return None
+            elif si in done: return None
+
+            sequence.append(number_set.minimum())
+            state = self.states[si]
+            done.add(si)
+
+        if state.is_acceptance(): return sequence
+        else:                     return None
+
     def get_number_set(self):
         """Returns a number set that represents the state machine.
         If the state machine cannot be represented by a plain NumberSet,

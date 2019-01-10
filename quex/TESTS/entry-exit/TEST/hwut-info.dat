@@ -1,4 +1,6 @@
 Mode Transition Permissions 'entry' and 'exit'
 -----------------------------------------------
 bash *.sh
+bash executer.sh *-inheritance.qx
+--not executer.sh
 -----------------------------------------------
