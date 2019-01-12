@@ -17,6 +17,7 @@ mode ONE_AND_ONLY
     <<FAIL>> {
         self.undo_n(&self, LexemeL - 1);
         self.send_string(&self, QUEX_TKN_FAILED, Lexeme);
+        self.error_code_clear_this(&self, E_Error_OnFailure);
     }
 }
 

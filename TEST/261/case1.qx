@@ -20,7 +20,7 @@ mode ONE_AND_ONLY :
     // Longest string that can't be matched by L BUT immeadiately followed by L, 
     // which should treated normally. Makes "core dumped"... 
     \A{{L}}/{L}       => QUEX_TKN_UNUSED(Lexeme);
-    on_failure        => QUEX_TKN_FAILURE(Lexeme);
+    on_failure        { self.send_string(&self, QUEX_TKN_FAILURE, Lexeme); self.error_code_clear_this(&self, E_Error_OnFailure); }
     on_end_of_stream  => QUEX_TKN_TERMINATION;
 }
 

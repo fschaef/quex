@@ -17,7 +17,7 @@ constructor {
 
 mode MINE {
     on_end_of_stream => QUEX_TKN_TERMINATION(LexemeNull);
-    on_failure => QUEX_TKN_ON_FAILURE____(Lexeme);
+    on_failure { self.send_string(&self, QUEX_TKN_ON_FAILURE____, Lexeme); self.error_code_clear_this(&self, E_Error_OnFailure); }
     on_match {
         self.token_p(&self)->number = self.my_number;
         self.send(&self, QUEX_TKN_ON_MATCH______);

@@ -17,8 +17,7 @@ A
 A
 <TERMINATION>
   mode:       X;
-  error_code: NoHandler_OnFailure;
-              (* 'on_failure' has not been specified for mode*)
+  error_code: OnFailure;
   counter: {
     _line_number_at_begin:   1;
     _line_number_at_end:     1;
@@ -73,9 +72,9 @@ _________________________________________________________________
                                            [1FFFC] 0x00FF
                                            [1FFFD] 0x00FF
                                            [1FFFE] 0x00FF
-
-
    buffer back---------------------------->[1FFFF] 0x0000
+
+
 _________________________________________________________________
 | [END] number of token = 3
 `------------------------------------------------------------------------------------

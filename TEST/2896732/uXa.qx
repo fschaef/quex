@@ -207,7 +207,7 @@ mode DEFAULT {
 		         analyzer mode which sends something different from TERMINATION. [ ... ] By
 		         default, the Queχ engine sends a TERMINATION token on failure.
 	*/
-	on_failure => QUEX_UUID_FCK;
+	on_failure { self.send(QUEX_UUID_FCK); self.error_code_clear_this(E_Error_OnFailure); }
 }
 
 mode COMMENT {

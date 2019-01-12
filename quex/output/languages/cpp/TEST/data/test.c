@@ -342,9 +342,9 @@ if(0) {
     goto _25;
     goto _26;
 }
-_33: /* TERMINAL: BAD_LEXATOM */
+_33: /* COUNT TERMINAL: BAD_LEXATOM */
 ;
-_32: /* TERMINAL: FAILURE     */
+_32: /* COUNT TERMINAL: FAILURE     */
 goto _0;
 _0:
 /* Assert: lexeme in codec's character boundaries. */

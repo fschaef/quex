@@ -11,7 +11,7 @@ define
 mode STANDARD
 {
 	<<EOF>>		=> QUEX_TKN_TERMINATION;
-	<<FAIL>>	=> QUEX_TKN_REST(Lexeme);
+	<<FAIL>>	{ self.send_string(&self, QUEX_TKN_REST, Lexeme); self.error_code_clear_this(&self, E_Error_OnFailure); } 
 
     [ \n]       => QUEX_TKN_NEWLINE(LexemeNull); // Input stream contains newline!
 	[\X00AC]	=> QUEX_TKN_SC(Lexeme);

@@ -362,7 +362,7 @@ def __parse_keyword_list(new_mode, fh):
         code_point_sequence = sm.get_sequence()
         if not code_point_sequence: return None
 
-        candidate = "".join(unichr(x) for x in code_point_sequence)
+        candidate = "".join(eval("u'\U%08X'" % x) for x in code_point_sequence)
 
         if not is_identifier(candidate): return None
         else:                            return candidate

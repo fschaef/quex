@@ -9,7 +9,7 @@ token
 mode COMMON:
 <inheritable: only>
 {
-    <<FAIL>>  => QUEX_TKN_FAILURE(Lexeme);
+    <<FAIL>>  { self.send_string(&self, QUEX_TKN_FAILURE, Lexeme); self.error_code_clear_this(&self, E_Error_OnFailure); }
     <<EOF>>   => QUEX_TKN_TERMINATION(LexemeNull);
 }
 

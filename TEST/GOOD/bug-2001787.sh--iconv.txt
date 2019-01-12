@@ -4,8 +4,7 @@
 URL 'http://www.dog.com/get?q=food'
 <TERMINATION> ''
   mode:       ONE_AND_ONLY;
-  error_code: NoHandler_OnFailure;
-              (* 'on_failure' has not been specified for mode*)
+  error_code: OnFailure;
   counter: {
     _line_number_at_begin:   1;
     _line_number_at_end:     2;
@@ -83,9 +82,9 @@ _________________________________________________________________
                                            [FFFC] 0xFFFFFFFF
                                            [FFFD] 0xFFFFFFFF
                                            [FFFE] 0xFFFFFFFF
-
-
    buffer back---------------------------->[FFFF] 0x0000
+
+
 _________________________________________________________________
 | [END] number of token = 2
 `------------------------------------------------------------------------------------
