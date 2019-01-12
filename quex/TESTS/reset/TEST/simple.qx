@@ -15,7 +15,7 @@ start = SIMPLE;
 mode SIMPLE : 
 <skip: [ \t\n] > 
 {
-    on_failure           => QUEX_TKN_ERROR(Lexeme);
+    on_failure { self.send_string(QUEX_TKN_ERROR, Lexeme); self.error_code_clear_this(E_Error_OnFailure); }
     on_end_of_stream     => QUEX_TKN_TERMINATION(LexemeNull);
     [0-9]+               => QUEX_TKN_NUMBER(Lexeme);
     I[ ]+[a-z]+          => QUEX_TKN_ME(Lexeme);
@@ -30,6 +30,6 @@ mode SIMPLE :
 }
 
 mode EXTRA { 
-    on_failure => QUEX_TKN_ERROR(Lexeme);
+    on_failure { self.send_string(QUEX_TKN_ERROR, Lexeme); self.error_code_clear_this(E_Error_OnFailure); }
     a          => QUEX_TKN_MINE(Lexeme); 
 }

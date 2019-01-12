@@ -225,6 +225,7 @@ public:
     /*__( Error Codes )________________________________________________________
      *                                                                       */
     $$MF: void error_code_clear()$$
+    $$MF: void error_code_clear_this(E_Error ErrorCode)$$
     $$MF: bool error_code_is_void()$$
     $$MF: void error_code_set_void()$$
     $$MF: void error_code_set_if_first(E_Error ErrorCode)$$

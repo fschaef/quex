@@ -177,6 +177,7 @@ typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$LEXER_CLASS_NAME
     /*__( Error Codes )________________________________________________________
      *                                                                       */
     $$MF: void error_code_clear()$$
+    $$MF: void error_code_clear_this(E_Error ErrorCode)$$
     $$MF: bool error_code_is_void()$$
     $$MF: void error_code_set_void()$$
     $$MF: void error_code_set_if_first(E_Error ErrorCode)$$

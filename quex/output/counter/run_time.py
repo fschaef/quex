@@ -123,12 +123,12 @@ def __frame(FunctionName, CodeTxt, IteratorName, DoorIdReturn, dial_db):
         door_id_bad_lexatom = DoorID.incidence(E_IncidenceIDs.BAD_LEXATOM, dial_db)
 
         txt.append(
-              "%s /* TERMINAL: BAD_LEXATOM */\n;\n"  % Lng.LABEL(door_id_bad_lexatom)
+              "%s /* COUNT TERMINAL: BAD_LEXATOM */\n;\n"  % Lng.LABEL(door_id_bad_lexatom)
             # BETTER: A lexeme that is 'counted' has already matched!
             #         => FAILURE is impossible!
-            # "%s /* TERMINAL: FAILURE     */\n%s\n" % Lng.UNREACHABLE
-            + "%s /* TERMINAL: FAILURE     */\n%s\n" % (Lng.LABEL(door_id_failure), 
-                                                        Lng.GOTO(DoorIdReturn, dial_db))
+            # "%s /* COUNT TERMINAL: FAILURE     */\n%s\n" % Lng.UNREACHABLE
+            + "%s /* COUNT TERMINAL: FAILURE     */\n%s\n" % (Lng.LABEL(door_id_failure), 
+                                                              Lng.GOTO(DoorIdReturn, dial_db))
         )
         txt.append(
              "%s\n" % Lng.LABEL(DoorIdReturn)

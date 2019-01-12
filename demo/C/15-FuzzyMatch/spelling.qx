@@ -19,7 +19,7 @@ mode CORRECT : <skip: [ \t\n]> {
     "conscience"   => QUEX_TKN_CONSCIENCE();
     "playwright"   => QUEX_TKN_PLAYWRIGHT();
 
-    on_failure     { self.undo(&self); self.push_mode(&self, TOLERANT); }
+    on_failure     { self.undo(&self); self.push_mode(&self, TOLERANT); self.error_code_clear_this(&self, E_Error_OnFailure); }
 }
 
 mode TOLERANT {

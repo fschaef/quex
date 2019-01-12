@@ -51,14 +51,6 @@ typedef enum {
     /* --------------------------------------------------*/
     E_Error_Accumulator_OutOfMemory,
     /* --------------------------------------------------*/
-    E_Error_NoHandler_OnBadLexatom,
-    E_Error_NoHandler_OnEndOfStream,
-    E_Error_NoHandler_OnFailure,
-    E_Error_NoHandler_OnIndentationBad,
-    E_Error_NoHandler_OnLoadFailure,
-    E_Error_NoHandler_OnOverflow,
-    E_Error_NoHandler_OnSkipRangeOpen,
-    /* Flags to be set even if handlers are implemented. */
     E_Error_OnBadLexatom,
     E_Error_OnFailure,
     E_Error_OnIndentationBad,
@@ -110,13 +102,6 @@ typedef enum {
      : (E) == E_Error_OnLoadFailure                      ? "OnLoadFailure"                      \
      : (E) == E_Error_OnOverflow                         ? "OnOverflow"                         \
      : (E) == E_Error_OnSkipRangeOpen                    ? "OnSkipRangeOpen"                    \
-     : (E) == E_Error_NoHandler_OnBadLexatom             ? "NoHandler_OnBadLexatom"             \
-     : (E) == E_Error_NoHandler_OnEndOfStream            ? "NoHandler_OnEndOfStream"            \
-     : (E) == E_Error_NoHandler_OnFailure                ? "NoHandler_OnFailure"                \
-     : (E) == E_Error_NoHandler_OnIndentationBad         ? "NoHandler_OnIndentationBad"         \
-     : (E) == E_Error_NoHandler_OnLoadFailure            ? "NoHandler_OnLoadFailure"            \
-     : (E) == E_Error_NoHandler_OnOverflow               ? "NoHandler_OnOverflow"               \
-     : (E) == E_Error_NoHandler_OnSkipRangeOpen          ? "NoHandler_OnSkipRangeOpen"          \
      : (E) == E_Error_None                               ? "None"                               \
      : (E) == E_Error_ProvidedExternal_Memory_Corrupt    ? "ProvidedExternal_Memory_Corrupt"    \
      : (E) == E_Error_ProvidedExternal_Memory_Intersects ? "ProvidedExternal_Memory_Intersects" \
@@ -132,14 +117,6 @@ typedef enum {
      : (E) == E_Error_ModeStack_Overflow                 ? "ModeStack_Overflow"                 \
      :                                                     "<Error Void>")
 
-#define E_Error_MISSING_HANDLER_NAME(E) \
-     (  (E) == E_Error_NoHandler_OnBadLexatom     ? "on_bad_lexatom"     \
-      : (E) == E_Error_NoHandler_OnFailure        ? "on_failure"         \
-      : (E) == E_Error_NoHandler_OnIndentationBad ? "on_indentation_bad" \
-      : (E) == E_Error_NoHandler_OnLoadFailure    ? "on_load_failure"    \
-      : (E) == E_Error_NoHandler_OnOverflow       ? "on_buffer_overflow"        \
-      : (E) == E_Error_NoHandler_OnSkipRangeOpen  ? "on_skip_range_open" \
-      :                                             (const char*)0)
 
 #define E_Boolean_NAME(B) ((B == 0) ? "false" : "true")
 

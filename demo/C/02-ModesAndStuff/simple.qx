@@ -78,6 +78,7 @@ mode STRING_READER :
 
     <<FAIL>> {
         self.accumulator.add(&self.accumulator, Lexeme, LexemeEnd); 
+        self.error_code_clear_this(&self, E_Error_OnFailure);
     }
 }
 

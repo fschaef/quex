@@ -31,9 +31,10 @@ define {
 
 mode ONE_AND_ONLY :
 {
-    on_end_of_stream             => QUEX_TKN_TERMINATION(LexemeNull);
-    on_failure                   => QUEX_TKN_SOMETHING(Lexeme);
-    [ \t\n]                      => QUEX_TKN_WHITESPACE(Lexeme);
+    on_end_of_stream => QUEX_TKN_TERMINATION(LexemeNull);
+    on_failure       { self.send_string(QUEX_TKN_SOMETHING, Lexeme); 
+                       self.error_code_clear_this(E_Error_OnFailure); }
+    [ \t\n]          => QUEX_TKN_WHITESPACE(Lexeme);
     
     "Ένα μήνυμα"|"message"|"Сообщение" => QUEX_TKN_MESSAGE(Lexeme);
     "kilobyte"|"килобайт"              => QUEX_TKN_KILOBYTE(Lexeme);

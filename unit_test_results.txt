@@ -29,8 +29,8 @@ TEST                                                                 <no date>
                        iconv .........................................[OK]
                        icu ...........................................[OK]
     2001787 RE Problem with inverted whitespace
-        bug-2001787.sh iconv .........................................[OK]
-                       icu ...........................................[OK]
+        bug-2001787.sh iconv .......................................[FAIL]
+                       icu .........................................[FAIL]
     2002070 Output buffer overflow
         bug-2002070.sh iconv .........................................[OK]
                        icu ...........................................[OK]
@@ -71,7 +71,7 @@ TEST                                                                 <no date>
     3486388 0.61.2 Need better errmsg when incorrectly using 2 Lexers at once
         bug-3486388.sh ...............................................[OK]
     3495127 Event Handler on_after_match
-        feature-3495127.sh queue .....................................[OK]
+        feature-3495127.sh queue ...................................[FAIL]
     3503831 0.61.2 Missleading error message in anti-pattern A{foo$}
         bug-3503831.sh ...............................................[OK]
     3504730 0.61.2 Post condition with OR causes crash
@@ -88,13 +88,13 @@ TEST                                                                 <no date>
                        PathTemplateCompression .......................[OK]
                        TemplateCompression ...........................[OK]
     3392478 UTF-8 Backward Input Position Detection Error
-        bug-3392478.sh ...............................................[OK]
+        bug-3392478.sh .............................................[FAIL]
 
  * dlazesz:
 
     261 Track Analysis--dangerous paths.
-        bug-261.sh 1 .................................................[OK]
-                   2 .................................................[OK]
+        bug-261.sh 1 ...............................................[FAIL]
+                   2 ...............................................[FAIL]
     3510261 0.61.2 Failed ydd (0xFF) and begin of line pattern
         bug-3510261.sh ...............................................[OK]
 
@@ -138,7 +138,7 @@ TEST                                                                 <no date>
                        funny_comments ................................[OK]
                        shell_comments ................................[OK]
     2209142 0.33.1-pre-release: RE not suited for comment elimination
-        bug-2209142.sh error .........................................[OK]
+        bug-2209142.sh error .......................................[FAIL]
                        good ..........................................[OK]
     2277660 character count pre-determination
         bug-2277660.sh ...............................................[OK]
@@ -154,15 +154,15 @@ TEST                                                                 <no date>
     3038088 token_id = numeric value
         feature-3038088.sh ...........................................[OK]
     3039173 On Mismatch: abort()
-        feature-3039173.sh ...........................................[OK]
+        feature-3039173.sh .........................................[FAIL]
     3082041 0.52.4 Buffer Memory Size not Accepted
         bug-3082041.sh ...............................................[OK]
     3102035 0.55.1 Weird Setup causes Duplicate State Label
         bug-3102035.sh 1 .............................................[OK]
                        2 .............................................[OK]
                        3 .............................................[OK]
-                       4 .............................................[OK]
-                       5 .............................................[OK]
+                       4 ...........................................[FAIL]
+                       5 ...........................................[FAIL]
     3157923 Memory Leak by Components
         bug-3157923.sh ...............................................[OK]
     3513568 0.62.2 Memory Leak when using ICU
@@ -238,14 +238,14 @@ TEST                                                                 <no date>
  * nazim-can-bedir:
 
     2896732 0.46.2 - Memory leak
-        bug-2896732.sh ...............................................[OK]
+        bug-2896732.sh .............................................[FAIL]
 
  * nobody:
 
     2395200 assert  in QuexLexatomLoader_load_forward (The StrangeStream Issue)
         bug-2395200.sh lexer .........................................[OK]
     2841726 0.44.2 Unknown exception on unicode properties
-        bug-2841726.sh ...............................................[OK]
+        bug-2841726.sh .............................................[FAIL]
     2891125 0.45.1 bug in -- version
         bug-2891125.sh ...............................................[OK]
     2894648 0.46.2 Backslashed . is unknown to quex
@@ -373,7 +373,7 @@ TEST                                                                 <no date>
     1892227 accepted as identifiers in def
         bug-1892227.sh ...............................................[OK]
     1892809 0.20.4 \x, \X, \U accept too many digits
-        bug-1892809.sh ...............................................[OK]
+        bug-1892809.sh .............................................[FAIL]
     1893849 0.20.5 allows engine names that are not valid identifiers
         bug-1893849.sh ...............................................[OK]
     1893874 Missing colon in mode definition crashes 0.20.5
@@ -466,7 +466,7 @@ TEST                                                                 <no date>
                            Normal ....................................[OK]
                            NotExist ..................................[OK]
     2163753 0.32.1 Incorrect on_failure behavior
-        bug-2163753.sh ...............................................[OK]
+        bug-2163753.sh .............................................[FAIL]
 
  * yaroslavkrv:
 
@@ -491,10 +491,25 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-2001787.sh _ iconv
+                        \__ icu
+    [FAIL] feature-3495127.sh _ queue
+    [FAIL] bug-3392478.sh
+    [FAIL] bug-261.sh _ 1
+                    \__ 2
+    [FAIL] bug-2209142.sh _ error
+    [FAIL] feature-3039173.sh
+    [FAIL] bug-3102035.sh _ 4
+                        \__ 5
+    [FAIL] bug-2896732.sh
+    [FAIL] bug-2841726.sh
+    [FAIL] bug-1892809.sh
+    [FAIL] bug-2163753.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -1000,9 +1015,9 @@ quex/TESTS/code/TEST                                                 <no date>
         git-status.sh ................................................[OK]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .......................................[OK]
+                          real .....................................[FAIL]
  * Code Check with pyflakes
-        pyflakes-check.sh ............................................[OK]
+        pyflakes-check.sh ..........................................[FAIL]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1014,10 +1029,13 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] function-check.sh _ real
+    [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1086,14 +1104,28 @@ quex/TESTS/drop-outs/TEST                                            <no date>
                                                                                
 quex/TESTS/entry-exit/TEST                                           <no date>
 -------------------------------------------------------------------------------
+ * Inheritance and transitions
+        inheritance.sh inheritance@destination .............[NO GOOD FILE]
+                       inheritance@start ...................[NO GOOD FILE]
  * With Errors
         bad.sh .......................................................[OK]
  * Without Errors
         good.sh ......................................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+
+ * Inheritance Rules for <entry:
+
+    ...>
+        exit-inheritance.qx inherit-exits ..................[NO GOOD FILE]
+                            inherit-right-to-exit ..........[NO GOOD FILE]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] inheritance.sh _ inheritance@destination
+                        \__ inheritance@start
+    [FAIL] exit-inheritance.qx _ inherit-exits
+                             \__ inherit-right-to-exit
 ===============================================================================
                                                                                
                               Errors and Warnings                              
@@ -1176,7 +1208,7 @@ quex/TESTS/event-handling/TEST                                       <no date>
  * Matching:
 
     on_failure, on_match, on_after_match
-        on_match.qx failure ..........................................[OK]
+        on_match.qx failure ........................................[FAIL]
                     match ............................................[OK]
 
  * Mode Transitions:
@@ -1191,10 +1223,12 @@ quex/TESTS/event-handling/TEST                                       <no date>
                       2 ..............................................[OK]
                       3 ..............................................[OK]
                       error ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] on_match.qx _ failure
 ===============================================================================
                                                                                
                                  Include Stack                                 
@@ -1530,11 +1564,13 @@ quex/TESTS/token-policies/TEST                                       <no date>
     Pseudo Analysis
         queue.exe ....................................................[OK]
     Real Analysis
-        queue-real.exe ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        queue-real.exe .............................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] queue-real.exe
 ===============================================================================
                                                                                
                                  FSM Code Base                                 
@@ -2028,11 +2064,13 @@ quex/input/files/TEST                                                <no date>
     abridgement
         abridgement.py ...............................................[OK]
     keyword_list
-        keyword_list.py ..............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        keyword_list.py ............................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] keyword_list.py
 ===============================================================================
                                                                                
                           Regular Expression Parsing                           
@@ -2687,6 +2725,15 @@ quex/engine/state_machine/cut/TEST                                   <no date>
                           4 ..........................................[OK]
                           5 ..........................................[OK]
                           wild .......................................[OK]
+    Cut P so that it does not start with Q.
+        test-leave_begin.py 0 ..............................[NO GOOD FILE]
+                            0b .............................[NO GOOD FILE]
+                            1 ..............................[NO GOOD FILE]
+                            2 ..............................[NO GOOD FILE]
+                            3 ..............................[NO GOOD FILE]
+                            4 ..............................[NO GOOD FILE]
+                            5 ..............................[NO GOOD FILE]
+                            wild ...........................[NO GOOD FILE]
 
  * Cut End:
 
@@ -2708,10 +2755,19 @@ quex/engine/state_machine/cut/TEST                                   <no date>
                           3 ..........................................[OK]
                           4 ..........................................[OK]
                           5 ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-leave_begin.py _ 0
+                             \__ 0b
+                             \__ 1
+                             \__ 2
+                             \__ 3
+                             \__ 4
+                             \__ 5
+                             \__ wild
 ===============================================================================
                                                                                
            Edit Distance -- Transform DFAs to match similar pattern            
@@ -3515,25 +3571,37 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
+    [NO GOOD FILE] inheritance.sh _ inheritance@destination
+                                \__ inheritance@start
+    [NO GOOD FILE] exit-inheritance.qx _ inherit-exits
+                                     \__ inherit-right-to-exit
+    [NO GOOD FILE] test-leave_begin.py _ 0
+                                     \__ 0b
+                                     \__ 1
+                                     \__ 2
+                                     \__ 3
+                                     \__ 4
+                                     \__ 5
+                                     \__ wild
 ===============================================================================
 
 SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           240     [OK] TEST                                                          
+       14  240   [FAIL] TEST                                                          
            59      [OK] demo/C/TEST                                                   
            59      [OK] ..../Cpp/TEST                                                 
            4       [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-           10      [OK] ........../code/TEST                                          
+        2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../did-you-mean/TEST                                  
            2       [OK] ........../documentation/TEST                                 
            6       [OK] ........../drop-outs/TEST                                     
-           2       [OK] ........../entry-exit/TEST                                    
+        4  6     [FAIL] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-           48      [OK] ........../event-handling/TEST                                
+        1  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
            21      [OK] ........../indentation_count/TEST                             
            8       [OK] ........../loop/TEST                                          
@@ -3542,7 +3610,7 @@ SUMMARY:
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            5       [OK] ........../token-class/TEST                                   
-           2       [OK] ........../token-policies/TEST                                
+        1  2     [FAIL] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
            11      [OK] ......................./struct/TEST                           
@@ -3572,11 +3640,11 @@ SUMMARY:
            11      [OK] ........................./algorithm/TEST                      
            14      [OK] ........................./check/TEST                          
            9       [OK] ........................./construction/TEST                   
-           33      [OK] ........................./cut/TEST                            
+        8  41    [FAIL] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
-           2       [OK] ........../files/TEST                                         
+        1  2     [FAIL] ........../files/TEST                                         
            34      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
@@ -3584,11 +3652,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     ___  _ _   _  __                        _      _ 
-    / _ \| | | | |/ /___  _ __ _ __ ___  ___| |_   | |
-   | | | | | | | ' // _ \| '__| '__/ _ \/ __| __|  | |
-   | |_| | | | | . \ (_) | |  | | |  __/ (__| |_   |_|
-    \___/|_|_| |_|\_\___/|_|  |_|  \___|\___|\__|  (_)
-                                                                   (1796 tests)
+     _____     _ _          _____  _           
+    |  ___|_ _(_) |___     |___ / / |    __  __
+    | |_ / _` | | / __|      |_ \ | |    \ \/ /
+    |  _| (_| | | \__ \     ___) || |     >  < 
+    |_|  \__,_|_|_|___/    |____/ |_|    /_/\_\
+                                                                   (1808 tests)
 
 ===============================================================================

@@ -229,7 +229,7 @@ these cases, the following incidence handlers may be provided.
    to an including file can be handled. This is equivalent to the ``<<EOF>>`` 
    pattern.
 
-.. data:: on_failure
+.. data:: on_failure (raises: ``E_Error_OnFailure``)
 
    This handler is executed when for the given starting position in the stream
    none of the specified patterns in a mode matches.  This is equivalent to the
@@ -237,44 +237,75 @@ these cases, the following incidence handlers may be provided.
    ``on_failure``, though, eats one character. The lexical analyzer may retry
    matching from what follows.
 
-   ``on_failure`` catches unexpected lexemes--lexemes where there is no
-   foresought pattern. This may be due to a syntax error in the data stream, or
-   due to an incomplete mode definition. In the first case, failure handling
-   helps the user to reflect on what it feeds into the interpreter. In the
-   second case, it helps the developer of the interpreter to debug its
-   specification. Anywaz, it is always a good idea to implement this handler.
+``on_failure`` catches unexpected lexemes--lexemes where there is no
+foresought pattern. This may be due to a syntax error in the data stream, or
+due to an incomplete mode definition. In the first case, failure handling
+helps the user to reflect on what it feeds into the interpreter. In the
+second case, it helps the developer of the interpreter to debug its
+specification. Anywaz, it is always a good idea to implement this handler.
 
-   The ``on_match`` and ``on_after_match`` handlers are not executed before and
-   after the ``on_failure``. ``on_failure`` signals that nothing matched which
-   contradicts the condition under which the two handlers operate.
+The ``on_match`` and ``on_after_match`` handlers are *not* executed before and
+after the ``on_failure``. ``on_failure`` signals that nothing matched which
+contradicts the condition under which the two handlers operate.
 
-   It is not admissble to specify patterns which accept nothing.  Actions, such
-   as mode changes on the event of 'nothing has matched' can be implemented
-   by ``on_failure`` and ``undo()`` as
+The event of match failure raises the error flag ``E_Error_OnFailure``, if
+this is not desired, it must be reset explicitly, i.e.
 
-   .. code-block:: cpp
-    
-      on_failure { self.undo(); self.enter_mode(NEW_MODE); }
+.. code-block:: cpp
 
-   Or, in plain C
+   on_failure { 
+       self.error_code_clear_this(E_Error_OnFailure); 
+       self.send_string(QUEX_TKN_ERROR, Lexeme); 
+   }
 
-   .. code-block:: cpp
-    
-      on_failure { self.undo(&self); self.enter_mode(NEW_MODE); }
+in C++, or accordingly in C
 
-   With ``undo()`` the ``NEW_MODE`` gets a chance to swallow what the current
-   mode was not able to swallow. Care has to be taken, though, that at some
-   point the current position is continued and the lexer does not iterate in
-   infinite ``on_failure``, ``undo()``, mode transition cycles.
+.. code-block:: cpp
 
-   .. note::
+   on_failure { 
+       self.error_code_clear_this(&self, E_Error_OnFailure); 
+       self.send_string(&self, QUEX_TKN_ERROR, Lexeme); 
+   }
 
-   When a match failure occurs, this is better signalized to who uses the
-   lexical analyzer.  By default, an error flag is raised, so that the token
-   reception loop can exit upon ``.error_code`` being unequal to
-   ``E_Error_None``.  Alternatively, the lexer might send a ``FAILURE`` token.
-   However, since token is stacked into a token queue, it might be received
-   much later than when the actual failure occurred. 
+It is not admissble to specify patterns which accept nothing.  Actions, such
+as mode changes on the event of 'nothing has matched' can be implemented
+by ``on_failure`` and ``undo()`` as
+
+.. code-block:: cpp
+
+  on_failure { 
+      self.error_code_clear_this(E_Error_OnFailure); 
+      self.undo(); 
+      self.enter_mode(NEW_MODE); 
+  }
+
+With ``undo()`` the ``NEW_MODE`` gets a chance to swallow what the current
+mode was not able to swallow. Care has to be taken, though, that at some
+point the current position is continued and the lexer does not iterate in
+infinite ``on_failure``, ``undo()``, mode transition cycles.
+
+Alternatively, the ``on_failure`` handler may be used to react on lexemes
+which are unknown at the point in time when the mode has been written. This
+may be used to collect strands of DNA, for example, which are not identified
+as an motif. Also, the error flag must be cancelled, since otherwise the lexer
+may break up analysis.
+
+.. code-block:: cpp
+
+    on_failure {
+        self.error_code_clear_this(E_Error_OnFailure); 
+        self.send_string(&self, QUEX_TKN_MOTIFS_MISMATCHED, Lexeme); 
+        self.undo_n(LexemeL-1);
+    }
+
+.. note::
+
+    Singalizing an actual error by sending a ``FAILURE`` token instead of an
+    error flag has a significant disadvantage.  An error flag causes
+    immediately stops the reception loop. A ``FAILURE`` token is stacked in the
+    token queue.  At the time when the token is popped from the queue, the
+    lexer might be in a state that does not allow to analyse the reason for the
+    failure anymore.
 
 .. data:: on_load_failure
 

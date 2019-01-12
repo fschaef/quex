@@ -26,6 +26,10 @@ QUEX_NAME(MF_error_code_clear)(QUEX_TYPE_ANALYZER* me)
 { me->error_code = E_Error_None; }
 
 QUEX_INLINE void 
+QUEX_NAME(MF_error_code_clear_this)(QUEX_TYPE_ANALYZER* me, E_Error ErrorCode)
+{ if( me->error_code == ErrorCode ) me->error_code = E_Error_None; }
+
+QUEX_INLINE void 
 QUEX_NAME(MF_error_code_set_void)(QUEX_TYPE_ANALYZER* me)
 { me->error_code = E_Error_Uninitialized; }
 
@@ -125,19 +129,9 @@ QUEX_NAME(MF_version)(QUEX_TYPE_ANALYZER* me)
 QUEX_INLINE void
 QUEX_NAME(MF_print_this)(QUEX_TYPE_ANALYZER* me)
 {
-    const char*       handler_name = (const char*)0;
-
     QUEX_DEBUG_PRINT1("  mode:       %s;\n", 
                       me->__current_mode_p == 0x0 ? "0x0" : me->__current_mode_p->name);
     QUEX_DEBUG_PRINT1("  error_code: %s;\n", E_Error_NAME(me->error_code));
-
-    if( me->error_code != E_Error_None ) {
-        handler_name = E_Error_MISSING_HANDLER_NAME(me->error_code);
-        if( handler_name ) {
-            QUEX_DEBUG_PRINT1("              (* '%s' has not been specified for mode*)\n", 
-                              handler_name);
-        }
-    }
 
     $$<count> QUEX_NAME(Counter_print_this)(&me->counter);$$
     $$<indentation>------------------------------------------------------------
