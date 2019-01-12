@@ -56,7 +56,7 @@ class Interval(object):
             self.begin = Begin            
             if End is None:  
                 if self.begin != INTEGER_MAX: self.end = self.begin + 1
-                else:                        self.end = self.begin
+                else:                         self.end = self.begin
             else:    
                 self.end = End
 
@@ -386,6 +386,12 @@ class NumberSet(object):
                 prev = interval.clone()
                 result.__intervals.append(prev)
         return result
+
+    @staticmethod
+    def from_tuples(TupleList):
+        return NumberSet.from_IntervalList([
+            Interval(x[0], x[1]) for x in TupleList
+        ])
 
     def __clone_intervals(self):
         return [ Interval(x.begin, x.end) for x in self.__intervals ]
@@ -1054,6 +1060,13 @@ class NumberSet(object):
         for interval in self.__intervals:
             txt += interval.get_string(Option, Delimiter) + " "
         return txt
+
+    def get_PythonCode(self):
+        interval_txt = ", ".join(
+            "(0x%04X,0x%04X)" % (intv.begin, intv.end)
+            for intv in self.__intervals
+        )
+        return "NumberSet.from_tuples([%s])" % interval_txt
 
     def get_utf8_string(self):
         msg = ""

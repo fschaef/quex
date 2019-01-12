@@ -73,6 +73,8 @@ class IncidenceDB(dict):
             # (3) Add incidence handler to result database
             if code is None: continue
 
+            IncidenceDB.__insert_raise_error_flag_in_front_if_relevant(incidence_id, code)
+
             result[incidence_id] = code
 
         if (    E_IncidenceIDs.INDENTATION_DEDENT   in result \
@@ -86,18 +88,22 @@ class IncidenceDB(dict):
         dict.__setitem__(self, Key, Value)
 
     @staticmethod
-    def __default_code_fragment(IncidenceId, ModeName):
-        if IncidenceId != E_IncidenceIDs.END_OF_STREAM:
-            code = [ 
-                Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId][1]) 
-            ]
-        else:
-            code = []
+    def __insert_raise_error_flag_in_front_if_relevant(IncidenceId, code_fragment):
+        """Modifies 'code_fragment' so that the error flag is always raised, even
+           if the user might have missed to set it.
+        """
+        if   IncidenceId == E_IncidenceIDs.END_OF_STREAM: return
+        elif not IncidenceId in Lng.error_code_db:        return
+        code_fragment.get_pure_code().insert(0,
+            Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId])
+        )
 
-        code.extend([
-            "%s\n"  % Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION"),
-            '%s;\n' % Lng.PURE_RETURN
-        ])
+    @staticmethod
+    def __default_code_fragment(IncidenceId, ModeName):
+        code = [
+            "%s\n" % Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION"),
+            '%s\n' % Lng.PURE_RETURN
+        ]
         return CodeFragment(code, SourceRef_DEFAULT)
 
     @typed(factory=TerminalFactory)

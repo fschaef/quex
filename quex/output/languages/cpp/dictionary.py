@@ -127,12 +127,12 @@ class Language(dict):
         # NOTE: 'END_OF_STREAM' is not an error, it it caught upon the 
         #       termination token.
         self.error_code_db = {
-            E_IncidenceIDs.END_OF_STREAM:   ("",                         "E_Error_NoHandler_OnEndOfStream"),
-            E_IncidenceIDs.MATCH_FAILURE:   ("E_Error_OnFailure",        "E_Error_NoHandler_OnFailure"),
-            E_IncidenceIDs.SKIP_RANGE_OPEN: ("E_Error_OnSkipRangeOpen",  "E_Error_NoHandler_OnSkipRangeOpen"),
-            E_IncidenceIDs.INDENTATION_BAD: ("E_Error_OnIndentationBad", "E_Error_NoHandler_OnIndentationBad"),
-            E_IncidenceIDs.BAD_LEXATOM:     ("E_Error_OnBadLexatom",     "E_Error_NoHandler_OnBadLexatom"),
-            E_IncidenceIDs.LOAD_FAILURE:    ("E_Error_OnLoadFailure",    "E_Error_NoHandler_OnLoadFailure"),
+            E_IncidenceIDs.END_OF_STREAM:   "",                         
+            E_IncidenceIDs.MATCH_FAILURE:   "E_Error_OnFailure",       
+            E_IncidenceIDs.SKIP_RANGE_OPEN: "E_Error_OnSkipRangeOpen",  
+            E_IncidenceIDs.INDENTATION_BAD: "E_Error_OnIndentationBad", 
+            E_IncidenceIDs.BAD_LEXATOM:     "E_Error_OnBadLexatom",     
+            E_IncidenceIDs.LOAD_FAILURE:    "E_Error_OnLoadFailure",    
         }
             
     def ASSERT(self, Condition):
@@ -1318,18 +1318,7 @@ class Language(dict):
 
     def RAISE_ERROR_FLAG_BY_INCIDENCE_ID(self, IncidenceId):
         if not IncidenceId: return ""
-        return self.RAISE_ERROR_FLAG(self.error_code_db[IncidenceId][0])
-
-    def RAISE_ERROR_FLAG_BY_TERMINAL_TYPE(self, TerminalType):
-        incidence_id = standard_incidence_db_get_incidence_id(TerminalType)
-        return self.RAISE_ERROR_FLAG_BY_INCIDENCE_ID(incidence_id)
-
-    def EXIT_ON_MISSING_HANDLER(self, IncidenceId):
-        return [
-            self.RAISE_ERROR_FLAG(self.error_code_db[IncidenceId][1]),
-            "%s\n"  % self.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION"),
-            '%s;\n' % self.PURE_RETURN
-        ]
+        return self.RAISE_ERROR_FLAG(self.error_code_db[IncidenceId])
 
     def suspicious_RETURN_in_event_handler(self, IncidenceId, EventHandlerTxt):
         if IncidenceId not in self.error_code_db: return False

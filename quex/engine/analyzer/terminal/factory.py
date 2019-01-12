@@ -29,28 +29,28 @@ def _aux_adorn_on_bad_lexatom(Code):
     ])
 
 aux_db = {
-    E_TerminalType.PLAIN:           (_aux_adorn_nothing, None, False, ""),
-    E_TerminalType.MATCH_PATTERN:   (_aux_adorn_nothing, None, False, ""),
+    E_TerminalType.PLAIN:           (_aux_adorn_nothing, None, ""),
+    E_TerminalType.MATCH_PATTERN:   (_aux_adorn_nothing, None, ""),
 
-    E_TerminalType.MATCH_FAILURE:   (_aux_adorn_nothing, "FAILURE", True, ""),
+    E_TerminalType.MATCH_FAILURE:   (_aux_adorn_nothing, "FAILURE", ""),
 
     E_TerminalType.END_OF_STREAM:   
-     (_aux_adorn_nothing, "END_OF_STREAM", False,
+     (_aux_adorn_nothing, "END_OF_STREAM",
       "End of Stream FORCES a return from the lexical analyzer, so that no\n" \
       "tokens can be filled after the termination token.",
      ),
     E_TerminalType.BAD_LEXATOM:     
-     (_aux_adorn_on_bad_lexatom, "BAD_LEXATOM", True,
+     (_aux_adorn_on_bad_lexatom, "BAD_LEXATOM",
       "Bad lexatom detection FORCES a return from the lexical analyzer, so that no\n" \
       "tokens can be filled after the termination token.",
      ),
     E_TerminalType.LOAD_FAILURE:    
-     (_aux_adorn_nothing, "LOAD_FAILURE", True,
+     (_aux_adorn_nothing, "LOAD_FAILURE",
       "Load failure FORCES a return from the lexical analyzer, so that no\n" \
       "tokens can be filled after the termination token.",
      ),
     E_TerminalType.SKIP_RANGE_OPEN: 
-     (_aux_adorn_on_skip_range_open, "SKIP_RANGE_OPEN", True,
+     (_aux_adorn_on_skip_range_open, "SKIP_RANGE_OPEN",
       "End of Stream appeared, while scanning for end of skip-range.",
      ),
 }
@@ -101,9 +101,7 @@ class TerminalFactory:
                             E_TerminalType.LOAD_FAILURE,
                             E_TerminalType.SKIP_RANGE_OPEN):
 
-            adorn, name, raise_error_f, comment_txt = aux_db[TerminalType]
-            if raise_error_f:
-                Code.insert_front(Lng.RAISE_ERROR_FLAG_BY_TERMINAL_TYPE(TerminalType))
+            adorn, name, comment_txt = aux_db[TerminalType]
 
             return self.__terminate_analysis_step(adorn(Code), name, comment_txt)
         else:
