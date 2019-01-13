@@ -359,6 +359,13 @@ class NumberSet(object):
         return result
 
     @staticmethod
+    def from_integer_list(ValueList):
+        result = NumberSet()
+        for value in ValueList:
+            result.add_interval(Interval(value, value+1))
+        return result
+
+    @staticmethod
     def from_range(Begin, End):
         result = NumberSet()
         result.add_interval(Interval(Begin, End))
@@ -809,6 +816,9 @@ class NumberSet(object):
         elif self.__intervals[0].begin > Begin: return False
         elif self.__intervals[0].end < End:     return False
         else:                                   return True
+
+    def cut(self, Value):
+        self.cut_interval(Interval(Value, Value+1))
 
     def cut_interval(self, CutInterval):
         """Adds an interval and ensures that no overlap with existing

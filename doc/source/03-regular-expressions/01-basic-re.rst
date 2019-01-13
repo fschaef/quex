@@ -332,6 +332,40 @@ Regular expressions can be modified by the following operations.
     for any pattern ``P``. Reversion plays an important role in the discussion
     of DFA algebra and Cut/Concatenate Arithmetic.
 
+.. describe:: \\DNA{ ... }
+
+   Checks the regular expection specified in brackets for that it contains only
+   the ``GATC`` nucleotide symbols plus the shorthands ``R``, ``Y``, ``M``,
+   ``K``, ``S``, ``W``, ``H``, ``B``, ``V``, ``D``, ``N`` following the
+   nomenclature for incompletely specified bases
+   :cite:`Cornish1985nomenclature`. The shorthands are expanded to alternative
+   nucleotides as shown in table :ref:`tab_expanded_letter_code`.
+
+.. describe:: \\RNA{ ... }
+
+   Works respectively to ``\DNA`` only that thymin (``T``) is replaced by uracil 
+   (``U``). The nomenclature is described in table :ref:`tab_expanded_letter_code`.
+
+.. _tab_expanded_letter_code:
+
+.. table:: Symbols for incompletely specified sequences of DNA/RNA.
+
+   ======   =======================================  =================================
+   Symbol   Represented Set                          Mnemonic
+   ======   =======================================  =================================
+    ``R``   ``G``, ``A``                             pu\ ``R``\ ine
+    ``Y``   ``T``\ (≙\ ``U``), ``C``                 p\ ``Y``\ rimidine
+    ``W``   ``A``, ``T``                             ``W``\ eak hydrogene bond
+    ``S``   ``G``, ``C``                             ``S``\ trong hydrogene bond
+    ``M``   ``A``, ``C``                             a\ ``M``\ ino group (|NH2| group)
+    ``K``   ``G``, ``T``\  (≙\ ``U``)                ``K``\ etone
+    ``H``   ``A``, ``C``, ``T``\  (≙ \``U``)         All but ``G`` (``G`` precedes ``H``)
+    ``B``   ``G``, ``T``\  (≙\ ``U``), ``C``         All but ``A`` (``A`` precedes ``B``)
+    ``V``   ``G``, ``C``, ``A``                      All but ``U``\ (≙\ ``T``) (``U`` precedes ``V``)
+    ``D``   ``G``, ``T``\  (≙\ ``U``), ``A``         All but ``C`` (``C`` precedes ``D``)
+    ``N``   ``G``, ``T``\  (≙\ ``U``), ``A``, ``U``  a\ ``N``\ y
+   ======   =======================================  =================================
+
 .. describe:: \\C{ R } or \\C(flags){ R }
 
     Applies case folding for the given regular expression or character set 'R'.
@@ -371,15 +405,6 @@ Regular expressions can be modified by the following operations.
             ﬃ   (FB03) --> f(0066)f(0066)i(0069)
             ﬗ   (FB17) --> մ(0574)խ(056D)
 
-     .. note::
-
-        Some case mappings may be supprising and trigger unexpected
-        notifications. For example the case mapping for '\C{s}' consists not
-        only of the letters 's' (0x53) and 'S' (0x73) but also of 'ſ' (0x17F
-        for Unicode 'LATIN SMALL LETTER LONG S').  So if '\C{s}' is used in a
-        while the lexatom size is setup to one byte, Quex will warn about the
-        pattern containing elements which are incompatible with the setup.
-
     As a speciality of the Turkish language, the 'i' with and without the dot
     are not the same. That is, a dot-less lowercase 'i' is folded to a dot-less 
     uppercase 'I' and a dotted 'i' is mapped to a dotted uppercase 'İ'. This 
@@ -406,6 +431,15 @@ Regular expressions can be modified by the following operations.
     for patterns and *s* (i.e. ``\C{R}`` ≡ ``\C(s){R}``) for character sets.
     Characters that are beyond the scope of the current encoding or input
     character byte width are cut out. 
+
+.. note::
+
+   Some case mappings may be supprising and trigger unexpected
+   notifications. For example the case mapping for '\C{s}' consists not
+   only of the letters 's' (0x53) and 'S' (0x73) but also of 'ſ' (0x17F
+   for Unicode 'LATIN SMALL LETTER LONG S').  So if '\C{s}' is used in a
+   while the lexatom size is setup to one byte, Quex will warn about the
+   pattern containing elements which are incompatible with the setup.
 
 Any character specified as character code, i.e. using `\`, `\x`, `\X`, or `\U`
 is considered to be a Unicode code point. For ranges below 0x7F, this is
@@ -526,3 +560,6 @@ sections will further introduce sophisticated operations on DFAs as they are
 .. [#f2] When the buffer runs on an encoding where a character is represented
          by more than one code unit, there might actually be multiple intermediate
          states between the source and the target state.
+
+
+.. |NH2| replace:: NH\ :sub:`2`

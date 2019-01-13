@@ -794,6 +794,65 @@ def snap_unicode_property_E(stream, PatternDict=None, DfaRequiredF=True):
     if DfaRequiredF: return DFA.from_character_set(result)
     else:            return result
 
+__BASE_nucleotide = NumberSet.from_integer_list([
+    ord("A"), ord("G"), ord("C"), ord("R"), ord("Y"), ord("M"), ord("K"), 
+    ord("S"), ord("W"), ord("H"), ord("B"), ord("V"), ord("D"), ord("N")
+])
+__DNA_nucleotide = __BASE_nucleotide.clone()      # DNA: T instead of U
+__DNA_nucleotide_list.add(ord("T")) 
+__DNA_replacement_db = {
+    ord("R"):   NumberSet.from_integer_list([ord(x) for x in "GA"]),
+    ord("Y"):   NumberSet.from_integer_list([ord(x) for x in "TC"]),
+    ord("M"):   NumberSet.from_integer_list([ord(x) for x in "AC"]),
+    ord("K"):   NumberSet.from_integer_list([ord(x) for x in "GT"]),
+    ord("S"):   NumberSet.from_integer_list([ord(x) for x in "GC"]),
+    ord("W"):   NumberSet.from_integer_list([ord(x) for x in "AT"]),
+    ord("H"):   NumberSet.from_integer_list([ord(x) for x in "ACT"]),
+    ord("B"):   NumberSet.from_integer_list([ord(x) for x in "GTC"]),
+    ord("V"):   NumberSet.from_integer_list([ord(x) for x in "GCA"]),
+    ord("D"):   NumberSet.from_integer_list([ord(x) for x in "GTA"]),
+    ord("N"):   NumberSet.from_integer_list([ord(x) for x in "GTAC"]), 
+}
+__RNA_nucleotide = __BASE_nucleotide_list.clone() # RNA: U instead of T
+__RNA_nucleotide_list.add(ord("U"))
+__RNA_replacement_db = {
+    ord("R"):   NumberSet.from_integer_list([ord(x) for x in "GA"]),
+    ord("Y"):   NumberSet.from_integer_list([ord(x) for x in "UC"]),
+    ord("M"):   NumberSet.from_integer_list([ord(x) for x in "AC"]),
+    ord("K"):   NumberSet.from_integer_list([ord(x) for x in "GU"]),
+    ord("S"):   NumberSet.from_integer_list([ord(x) for x in "GC"]),
+    ord("W"):   NumberSet.from_integer_list([ord(x) for x in "AU"]),
+    ord("H"):   NumberSet.from_integer_list([ord(x) for x in "ACU"]),
+    ord("B"):   NumberSet.from_integer_list([ord(x) for x in "GUC"]),
+    ord("V"):   NumberSet.from_integer_list([ord(x) for x in "GCA"]),
+    ord("D"):   NumberSet.from_integer_list([ord(x) for x in "GUA"]),
+    ord("N"):   NumberSet.from_integer_list([ord(x) for x in "GUAC"]), 
+}
+
+def __snap_nucleotide_expresssion(stream, Parse, Name, NucleotideSet, NucleotidDb)
+    dfa = snap_curly_bracketed_expression(stream, PatternDict, "%s expression" % Name, Name)[0]
+    all_set = dfa.get_union_of_number_sets()
+
+    if all_set.has_intersection(NucleotideSet):
+        error.log("DNA pattern contains nucletoide bases beyond the admissible range.\n",
+                  "Use only: %s." % ", ".join(sorted(NucleotideSet))
+    dfa.replace_triggers(NucleotidDb)
+    return dfa
+
+def snap_DNA(stream, PatternDict, DfaRequiredF=True):
+    """Parse a DNA expression and interpret the nucleotide as alternatives.
+       DNA has 'T' (thymin) but no 'U' (uracil).
+    """
+    return __snap_nucleotide_expresssion(stream, PatternDict, "DNA",
+                                         __DNA_nucleotide, __DNA_replacement_db)
+
+def snap_RNA(stream, PatternDict, DfaRequiredF=True):
+    """Parse a RNA expression and interpret the nucleotide as alternatives.
+       DNA has no 'T' (thymin) but has 'U' (uracil).
+    """
+    return __snap_nucleotide_expresssion(stream, PatternDict, "RNA",
+                                         __RNA_nucleotide, __RNA_replacement_db)
+
 def snap_hex_number_2(stream, PatternDict=None, DfaRequiredF=True):
     number = __parse_hex_number(stream, 2)
     return DFA.from_character_set(NumberSet.from_integer(number))
@@ -822,6 +881,9 @@ CommandDB = {
    "N":            snap_unicode_property_N,
    "G":            snap_unicode_property_G,
    "E":            snap_unicode_property_E,
+   # DNA/RNA
+   "DNA":          snap_DNA,
+   "RNA":          snap_RNA,
    # DFA Algebra
    "Intersection": snap_intersection,
    "Union":        snap_union,

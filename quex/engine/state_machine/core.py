@@ -621,7 +621,6 @@ class DFA(object):
             for state in self.states.itervalues()
         )
 
-
     def get_beginning_character_set(self):
         """Return the character set union of all triggers in the init state.
         """
@@ -1073,6 +1072,10 @@ class DFA(object):
                 # If there was a condition to acceptance => Cancel it first
                 state.set_acceptance_condition_id(None) 
                 state.set_acceptance(False)
+
+    def replace_triggers(self, ReplacementDict):
+        for state in self.states.itervalues():
+            state.target_map.replace_triggers(ReplacementDict)
 
     def replace_target_indices(self, ReplacementDict):
         for state in self.states.itervalues():

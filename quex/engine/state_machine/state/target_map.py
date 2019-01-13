@@ -266,6 +266,20 @@ class TargetMap:
         if self.__db.has_key(TargetIdx): return self.__db[TargetIdx]
         else:                            return NumberSet()
 
+    def replace_triggers(self, Db):
+        """Db: 
+            
+                    ScalarValue ---> ReplacementNumberSet
+
+        Whenever a 'ScalarValue' of 'Db' occurs in a trigger set, it
+        is replaced by all characters in the 'ReplacementNumberSet'.
+        """
+        for trigger, replacement_set in Db.iteritems():
+            for target_idx, trigger_set in self.__db.iteritems():
+                if not trigger_set.contains(trigger): continue
+                trigger_set.cut(trigger)
+                trigger_set.unite_with(replacement_set)
+            
     def replace_target_indices(self, ReplacementDict):
         new_db = {}
         for target_idx, trigger_set in self.__db.iteritems():
