@@ -284,28 +284,27 @@ mode was not able to swallow. Care has to be taken, though, that at some
 point the current position is continued and the lexer does not iterate in
 infinite ``on_failure``, ``undo()``, mode transition cycles.
 
-Alternatively, the ``on_failure`` handler may be used to react on lexemes
-which are unknown at the point in time when the mode has been written. This
-may be used to collect strands of DNA, for example, which are not identified
-as an motif. Also, the error flag must be cancelled, since otherwise the lexer
-may break up analysis.
+Alternatively, the ``on_failure`` handler may be used to react on lexemes which
+are unknown at the point in time when the mode has been written. This may be
+used to count strands of DNA, for example, which are not identified as a
+sequence motif :cite:`TODO`. Also, the error flag must be cancelled, since
+otherwise the lexer may break up analysis.
 
 .. code-block:: cpp
 
     on_failure {
         self.error_code_clear_this(E_Error_OnFailure); 
-        self.send_string(&self, QUEX_TKN_MOTIFS_MISMATCHED, Lexeme); 
-        self.undo_n(LexemeL-1);
+        self.send_string(&self, QUEX_TKN_NO_MOTIF, Lexeme); 
+        self.undo_n(LexemeL-1); // continue analysis at next nucleotide
     }
 
 .. note::
 
     Singalizing an actual error by sending a ``FAILURE`` token instead of an
-    error flag has a significant disadvantage.  An error flag causes
-    immediately stops the reception loop. A ``FAILURE`` token is stacked in the
-    token queue.  At the time when the token is popped from the queue, the
-    lexer might be in a state that does not allow to analyse the reason for the
-    failure anymore.
+    error flag has a significant disadvantage.  An error flag immediately stops
+    the reception loop. A ``FAILURE`` token is stacked in the token queue.  The
+    momement when the token is popped from the queue might be so much delayed,
+    that the circumstances of failure may no longer be apparent.
 
 .. data:: on_load_failure
 
