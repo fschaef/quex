@@ -441,6 +441,9 @@ class NumberSet(object):
         if len(x) != 0  and x[-1].end == Value: x[-1].end = Value + 1
         else:                                   x.append(Interval(Value))
 
+    def add(self, X):
+        self.add_interval(Interval(X, X+1))
+        
     def add_interval(self, X):
         """Adds an interval and ensures that no overlap with existing
         intervals occurs. Note: the 'touch' test is faster here, because

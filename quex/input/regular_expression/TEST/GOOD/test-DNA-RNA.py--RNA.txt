@@ -1,0 +1,75 @@
+-------------------------------------------------------------------
+expression    = "\RNA{GAUC}"
+state machine
+init-state = 0L
+00000 
+     == 'G' ==> 00001
+    
+00001 
+     == 'A' ==> 00002
+    
+00002 
+     == 'U' ==> 00003
+    
+00003 
+     == 'C' ==> 00004
+    
+00004 A
+    
+
+-------------------------------------------------------------------
+expression    = "\RNA{RYMKSWHBVDN}"
+state machine
+init-state = 0L
+00000 
+     == 'A', 'G' ==> 00001
+    
+00001 
+     == 'C', 'U' ==> 00002
+    
+00002 
+     == 'A', 'C' ==> 00003
+    
+00003 
+     == 'G', 'U' ==> 00004
+    
+00004 
+     == 'C', 'G' ==> 00005
+    
+00005 
+     == 'A', 'U' ==> 00006
+    
+00006 
+     == 'A', 'C', 'U' ==> 00007
+    
+00007 
+     == 'C', 'G', 'U' ==> 00008
+    
+00008 
+     == 'A', 'C', 'G' ==> 00009
+    
+00009 
+     == 'A', 'G', 'U' ==> 00010
+    
+00010 
+     == 'A', 'C', 'G', 'U' ==> 00011
+    
+00011 A
+    
+
+-------------------------------------------------------------------
+expression    = "\RNA{gatc}"
+command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
+-------------------------------------------------------------------
+expression    = "\RNA{rymkswhbvdn}"
+command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
+-------------------------------------------------------------------
+expression    = "\RNA{T}"
+command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
+-------------------------------------------------------------------
+expression    = "\RNA{X}"
+command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.

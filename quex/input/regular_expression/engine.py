@@ -794,12 +794,6 @@ def snap_unicode_property_E(stream, PatternDict=None, DfaRequiredF=True):
     if DfaRequiredF: return DFA.from_character_set(result)
     else:            return result
 
-__BASE_nucleotide = NumberSet.from_integer_list([
-    ord("A"), ord("G"), ord("C"), ord("R"), ord("Y"), ord("M"), ord("K"), 
-    ord("S"), ord("W"), ord("H"), ord("B"), ord("V"), ord("D"), ord("N")
-])
-__DNA_nucleotide = __BASE_nucleotide.clone()      # DNA: T instead of U
-__DNA_nucleotide_list.add(ord("T")) 
 __DNA_replacement_db = {
     ord("R"):   NumberSet.from_integer_list([ord(x) for x in "GA"]),
     ord("Y"):   NumberSet.from_integer_list([ord(x) for x in "TC"]),
@@ -813,8 +807,7 @@ __DNA_replacement_db = {
     ord("D"):   NumberSet.from_integer_list([ord(x) for x in "GTA"]),
     ord("N"):   NumberSet.from_integer_list([ord(x) for x in "GTAC"]), 
 }
-__RNA_nucleotide = __BASE_nucleotide_list.clone() # RNA: U instead of T
-__RNA_nucleotide_list.add(ord("U"))
+__DNA_nucleotide = NumberSet.from_integer_list(__DNA_replacement_db.keys() + [ord(x) for x in "GATC"])
 __RNA_replacement_db = {
     ord("R"):   NumberSet.from_integer_list([ord(x) for x in "GA"]),
     ord("Y"):   NumberSet.from_integer_list([ord(x) for x in "UC"]),
@@ -828,14 +821,16 @@ __RNA_replacement_db = {
     ord("D"):   NumberSet.from_integer_list([ord(x) for x in "GUA"]),
     ord("N"):   NumberSet.from_integer_list([ord(x) for x in "GUAC"]), 
 }
+__RNA_nucleotide = NumberSet.from_integer_list(__RNA_replacement_db.keys() + [ord(x) for x in "GAUC"])
 
-def __snap_nucleotide_expresssion(stream, Parse, Name, NucleotideSet, NucleotidDb)
+def __snap_nucleotide_expresssion(stream, PatternDict, Name, NucleotideSet, NucleotidDb):
     dfa = snap_curly_bracketed_expression(stream, PatternDict, "%s expression" % Name, Name)[0]
     all_set = dfa.get_union_of_number_sets()
 
-    if all_set.has_intersection(NucleotideSet):
-        error.log("DNA pattern contains nucletoide bases beyond the admissible range.\n",
-                  "Use only: %s." % ", ".join(sorted(NucleotideSet))
+    if not NucleotideSet.is_superset(all_set):
+        error.log("DNA pattern contains nucletoide bases beyond the admissible range.\n"
+                  "Use only: %s." % ", ".join(chr(x) for x in NucleotideSet.get_number_list()),
+                  stream)
     dfa.replace_triggers(NucleotidDb)
     return dfa
 
