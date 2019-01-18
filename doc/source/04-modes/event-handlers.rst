@@ -1,75 +1,99 @@
 Event Handlers
 ==============
 
-The process of lexical analysis is subject to events that occur inside lexical
-analyzer and the input stream. From a more general perspective, even pattern
-matches, as discussed in earlier sections are only a type of event.  In this
-section, event handling is discussed beyond the plain  pattern matching. Event
-handlers are defined inside mode definitions and follow the scheme ``on_`` +
-event name.  For example, the event handler for buffer overflow is specified as
+A mode is an association between events and the reaction which are caused by
+them. Pattern matches, as discussed in earlier sections, are events related to
+the input stream.  In this section, event handling is discussed beyond the
+plain pattern matching.  Event handlers are defined inside mode definitions and
+follow the scheme ``on_`` + *event name*.  For example, the event handler for
+buffer overflow inside a mode ``EXAMPLE`` is specified as
 
 .. code-block:: cpp
 
     mode EXAMPLE {
-        ... 
         on_buffer_overflow /* Arguments are implicit */ {
             /* user code */ 
         }
     }
 
-The following subsections group the explanations of event handlers by subject.
-Arguments to event handler are passed *implicitly*, in the same way as ``Lexeme``
-is passed to match actions.  All arguments are passed implicitly with a
-specific *name* and *type*. They are explained alongside their event handlers
-as follows. 
+The following subsections correspond to different aspects of events related to
+the analysis process.  Arguments to event handler are passed *implicitly*, in
+the same way as ``Lexeme`` is passed to match actions.  All arguments are
+passed implicitly with a specific *name* and *type*. They are explained
+alongside their event handlers as follows. 
 
 .. function:: on_event: (This, That)
 
 means, that the event handler ``on_event`` receives two implicit arguments,
-namely ``This`` and ``That``. The types of all implicitly passed arguments are
-listed in the enumeration below. 
+namely ``This`` and ``That``. Lexeme-related variables are typed as mentioned
+in :ref:`table_variables_implicit_lexemes`. Further implicit variables are 
+shown in ref:`table_more_implicit_variables`.
 
-.. variable:: QUEX_TYPE_ANALYZER self
+.. _table_more_implicit_variables:
 
-   Reference to the lexer object.
+.. table:: Implicit variables and their type, if they occur.
 
-.. variable:: QUEX_NAME(Mode)*   FromModeP, ToModeP
-
-   Pointers to the mode that is exited and to what mode is entered.
-
-.. variable:: QUEX_TYPE_LEXATOM* Lexeme
-
-   Pointer to a zero-terminated string that carries the matching lexeme. 
-
-.. variable:: size_t             LexemeL
-
-   Length of the matching lexeme.
-
-.. variable:: QUEX_TYPE_LEXATOM* LexemeBegin
-
-   Pointer to the begin of the lexeme which is not necessarily zero-terminated.
-
-.. variable:: QUEX_TYPE_LEXATOM* LexemeEnd
-
-   Pointer to the first lexatom after the last lexatom in the lexeme.
+   ==============    ===================  ======================================
+   name              type                 meanining
+   ==============    ===================  ======================================
+   self              LEXER                lexical analyser
+   FromModeP         pointer(MODE)        starting mode of transition
+   ToModeP           pointer(MODE)        terminal mode of transition
+   BufferSize        SIZE                 size of the current buffer
+   BufferBegin       pointer(LEXATOM)     begin of current buffer
+   BufferEnd         pointer(LEXATOM)     end of current buffer
+   BadLexatom        LEXATOM              lexatom non-compliant to encoding
+   ==============    ===================  ======================================
 
 The default behavior of any unspecified handler is to *do nothing*, or to
 *raise an error flag* if analysis must be assumed to be flawed beyond any
 repair. Then, it sends the token ``TERMINATION`` and immediately exits the
 analysis state machine. The token receiver can check the lexer's member
 ``.error_code`` against ``E_Error_None`` in order to determine whether to stop
-the token reception.
+the token reception. The event handlers an the error codes which are set
+immediately upon the occurence of an event are listed in
+:ref:`tab_events_and_error_codes`.
 
-.. note::
+.. _tab_events_and_error_codes:
 
-   Setting and releasing error code is an essential part in event handling.
-   While the detailed API is explained later, it may be useful to know here
-   that the member functions to access the lexer's error core are:
-   ``error_code_clear()``, ``error_code_is_void()``, ``error_code_set_void()``,
-   and ``error_code_set_if_first(E_Error)``. The lexer in C
-   implements them as function pointers where the first argument needs to
-   be a pointer to the lexer itself.
-    
+.. table:: Event handlers and implicitly set error codes.
+
+    ====================    ===========================================
+     event handler           error code 
+    ====================    ===========================================
+     on_bad_lexatom          ``E_Error_OnBadLexatom``     
+     on_failure              ``E_Error_OnFailure``       
+     on_indentation_bad      ``E_Error_OnIndentationBad`` 
+     on_load_failure         ``E_Error_OnLoadFailure``    
+     on_skip_range_open      ``E_Error_OnSkipRangeOpen``  
+    ====================    ===========================================
+
+Setting and releasing an error code is an essential part in event handling.
+Prefetching later explanations, two useful functions to operate on the current
+error code are.
+
+.. function:: error_code_set_if_first(ErrorCode)
+
+   Sets the error code, if it is the first error code that appeared. A
+   sequence of calls to this function leaves the error code with the
+   error code of the first call and does not overwrite it with the 
+   code of *aftereffects*. 
+
+.. function:: error_code_clear_this(ErrorCode)
+
+   Clears the current error code if it is equal to ``ErrorCode``. In 
+   cooperation with ``error_code_set_if_first()`` it removes the
+   error flag, if ``ÈrrorCode`` happens to be the first error being
+   recorded.
+
+For example, consider the handler ``on_failure``. If a previous error
+``E_Error_Something`` is stored as error code, ``error_code_set_if_first()``
+cannot not change it anymore upon match failure. In other words,
+``.error_code`` carries the code of the current error event, if and only if the
+current event is the root issue [#f1]_. Thus ``error_code_clear_this()``
+applied on the current error code removes it, if and only if it is the root
+issue. The consequent application of the two functions enables an error
+reporting while maintaining the root issue.
 
 Pattern Matching Adornments
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -152,7 +176,7 @@ Buffer Handling
 
    .. note::
    
-       The default on-buffer-overlow strategy for extending is the following.
+       The default on-buffer-overflow strategy for extending is the following.
        It starts with the attempt to allocate memory of a target size `s` as
        the double of the current size. If that fails a new size `s` is tried
        which is the average between the current size and the previous size `s`.
@@ -167,7 +191,7 @@ Buffer Handling
        contains free space, the error ``E_Error_Buffer_Overflow_LexemeTooLong``
        is set.
 
-   A customized ``on_buffer_overlow`` handler becomes mandatory, when the user
+   A customized ``on_buffer_overflow`` handler becomes mandatory, when the user
    applies his own buffer memory management.  In embedded systems where dynamic
    allocation is forbidden, a user defined handler might be required. Then, 
    error code might be sufficient and an empty handler might do.
@@ -184,17 +208,13 @@ Buffer Handling
    Inside the handler, the current buffer is available via ``self.buffer``. In
    particular the following two functions assign new memory or to extend it.
 
-   .. function:: bool QUEX_NAME(Buffer_nested_extend)(QUEX_NAME(Buffer)*  me, 
-                                                      ptrdiff_t           SizeAdd)
+   .. function:: bool QUEX_NAME(Buffer_nested_extend)(QUEX_NAME(Buffer)*  me, ptrdiff_t           SizeAdd)
 
       Attempts to allocate new memory for the buffer and migrates the 
       current buffer content to the new memory. Returns ``false`` if and only
       if that attempt fails.
 
-   .. function:: bool QUEX_NAME(Buffer_nested_migrate)(QUEX_NAME(Buffer)*  me,
-                                QUEX_TYPE_LEXATOM*  memory,
-                                const size_t        MemoryLexatomN,
-                                E_Ownership         Ownership) 
+   .. function:: bool QUEX_NAME(Buffer_nested_migrate)(QUEX_NAME(Buffer)*  me, QUEX_TYPE_LEXATOM*  memory, const size_t        MemoryLexatomN, E_Ownership         Ownership) 
 
       Migrates the current buffer's content to the specified memory chunk.
       Returns ``false`` if and only if that attempt fails.
@@ -222,14 +242,16 @@ appears that is unknown to the current encoding, and whenever the input stream
 terminates, then the lexer is in a state where it cannot proceed. To handle
 these cases, the following incidence handlers may be provided.
 
-.. data:: on_end_of_stream
+.. function:: on_end_of_stream
 
    Incidence handler for the case that the end of file, or end of stream is reached.
    By means of this handler the termination of lexical analysis, or the return
    to an including file can be handled. This is equivalent to the ``<<EOF>>`` 
    pattern.
 
-.. data:: on_failure (raises: ``E_Error_OnFailure``)
+.. function:: on_failure i
+
+   *raises:* ``E_Error_OnFailure``
 
    This handler is executed when for the given starting position in the stream
    none of the specified patterns in a mode matches.  This is equivalent to the
@@ -237,19 +259,18 @@ these cases, the following incidence handlers may be provided.
    ``on_failure``, though, eats one character. The lexical analyzer may retry
    matching from what follows.
 
-``on_failure`` catches unexpected lexemes--lexemes where there is no
-foresought pattern. This may be due to a syntax error in the data stream, or
-due to an incomplete mode definition. In the first case, failure handling
-helps the user to reflect on what it feeds into the interpreter. In the
-second case, it helps the developer of the interpreter to debug its
-specification. Anywaz, it is always a good idea to implement this handler.
+``on_failure`` catches unexpected lexemes where there is no foresought pattern.
+This may be due to a syntax error in the data stream, or due to an incomplete
+mode definition. In the first case, failure handling helps the user to reflect
+on what it feeds into the interpreter. In the second case, it helps the
+developer of the interpreter to debug its specification. Anyway, it is always a
+good idea to implement this handler.
 
 The ``on_match`` and ``on_after_match`` handlers are *not* executed before and
 after the ``on_failure``. ``on_failure`` signals that nothing matched which
-contradicts the condition under which the two handlers operate.
-
-The event of match failure raises the error flag ``E_Error_OnFailure``, if
-this is not desired, it must be reset explicitly, i.e.
+contradicts the condition under which the two handlers operate. In case,
+that ``on_failure`` is deliberately designed to catch exceptions, it may
+make sense to remove the ``E_Error_OnFailure`` flag, i.e.
 
 .. code-block:: cpp
 
@@ -267,9 +288,9 @@ in C++, or accordingly in C
        self.send_string(&self, QUEX_TKN_ERROR, Lexeme); 
    }
 
-It is not admissble to specify patterns which accept nothing.  Actions, such
-as mode changes on the event of 'nothing has matched' can be implemented
-by ``on_failure`` and ``undo()`` as
+It is not admissible to specify patterns which accept nothing.  However,
+actions such a *mode change on the event that nothing matched* can be
+implemented by ``on_failure`` and ``undo()`` as
 
 .. code-block:: cpp
 
@@ -284,7 +305,7 @@ mode was not able to swallow. Care has to be taken, though, that at some
 point the current position is continued and the lexer does not iterate in
 infinite ``on_failure``, ``undo()``, mode transition cycles.
 
-Alternatively, the ``on_failure`` handler may be used to react on lexemes which
+Also, the ``on_failure`` handler may be used to react on lexemes which
 are unknown at the point in time when the mode has been written. This may be
 used to count strands of DNA, for example, which are not identified as a
 sequence motif :cite:`TODO`. Also, the error flag must be cancelled, since
@@ -306,46 +327,47 @@ otherwise the lexer may break up analysis.
     momement when the token is popped from the queue might be so much delayed,
     that the circumstances of failure may no longer be apparent.
 
-.. data:: on_load_failure
+.. function:: on_load_failure
 
-   Buffer loading failed for some unspecific reason. Under 'normal' conditions,
+   *raises:* ``E_Error_OnLoadFailure``
+
+   Buffer loading failed for some unspecific reason. Under normal conditions,
    this error must never occurr. However, it may occurr for example if a file
-   is changed in the background, or someone inadvertedly tempered with the
+   has changed in the background, someone inadvertedly tempered with the
    analyzers data structures, or if a defective low-level file system driver is
    used. The default behavior is to set an error flag, send ``TERMINATION`` and
    exit the analysis state machine.
 
-.. data:: on_bad_lexatom
+.. function:: on_bad_lexatom(BadLexatom)
 
-   Implicit Arguments: ``BadLexatom``
+   *raises:* ``E_Error_OnBadLexatom``
 
-   ``BadLexatom`` contains the lexatom beyond what is admissible according to
-   the specified character encoding. If an input converter is specified, then
-   the error is triggered during conversion and depends on the specified input
-   encoding. If no input converter is specified, the specified encoding of the
-   engine itself determines whether a lexatom is admissible or not.  The
-   default behavior is to set an error flag, send ``TERMINATION`` and exit the
-   analysis state machine.
+   This handler is called upon the occurence of a character which is not present
+   in the engine's encoding, or if a converter is used the occurence of a
+   conversion error. Only in the former case ``BadLexatom`` carries the value
+   that has no correspondance in the engine's encoding. In the latter case,
+   the value is hidden inside the converters.
 
-   The bad lexatom detection can be disabled by the command line options
-   ``--no-bad-lexatom-detection`` or ``--nbld``.
+   The default behavior is to set an error flag, send ``TERMINATION`` and exit
+   the analysis state machine.  The bad lexatom detection can be disabled by
+   the command line options ``--no-bad-lexatom-detection`` or ``--nbld``.
    
-The ``on_bad_lexatom`` has always precedence over ``on_failure``. That is, if
-'--encoding ASCII' is specified as engine encoding and a value greater than 0x7F
-appears, and encoding error is issued even if at the same time no pattern
-matches. ``on_bad_lexatom`` also detects non-compliant buffer loads--a little
-late, however. 
-
+The handler ``on_bad_lexatom`` has always precedence over ``on_failure``. That
+is, if ``--encoding ASCII`` is specified as engine encoding and a value greater
+than 0x7F appears, an encoding error is issued even if at the same time no
+pattern matches. ``on_bad_lexatom`` may also detects buffer loads that contain
+the border sentinel.
 
 Skippers
 ^^^^^^^^
 
-Lexers may be setup to skip range from an opening to a closing delimiter.
-This comes handy, for example, to skip a C-style comment from ``/*``
-to ``*/``. If it happens that the closing ``*/`` is missing, an 
-event handler is called.
+Lexers may be setup to skip range from an opening to a closing delimiter.  This
+comes handy, for example, to skip a C-style comment from ``/*`` to ``*/``. If
+it happens that the closing ``*/`` is missing, an event handler is called.
 
-.. data:: on_skip_range_open
+.. function:: on_skip_range_open
+
+   *raises:* ``E_Error_OnSkipRangeOpen``
 
    This handler is called when a range skipper was started upon the 
    occurrence of an opening delimiter, but the closing delimiter never
@@ -362,19 +384,19 @@ The default indentation handler already sends ``INDENT``, ``DEDENT`` and
 ``<indentation:>``.  If the behavior needs to be controlled in more detail, the
 following incidence handlers may be used. 
 
-.. data:: on_indent: (Indentation)
+.. function:: on_indent: (Indentation)
 
    If an opening indentation incidence occurs. The ``Indentation`` tells about
    the level of indentation. Usually, it is enough to send an ``INDENT`` token.
 
-.. data:: on_dedent: (First, Indentation)
+.. function:: on_dedent: (First, Indentation)
 
    If an closing indentation incidence occurs. If a line closes
    multiple indentation blocks, the handler is called *multiple*
    times. The argument ``First`` tells whether the first level of 
    indentation is reached. Sending a ``DEDENT`` token, should be enough.
 
-.. data:: on_n_dedent: (ClosedN, Indentation)
+.. function:: on_n_dedent: (ClosedN, Indentation)
 
    If an closing indentation incidence occurs. If a line closes multiple
    indentation blocks, the handler is called only *once* with the number of
@@ -385,12 +407,12 @@ following incidence handlers may be used.
    tokens are enabled, ``send.self_n(QUEX_TKN_DEDENT, ClosedN)`` might be used to 
    communicate several closings in a single token.
 
-.. data:: on_nodent: (Indentation)
+.. function:: on_nodent: (Indentation)
 
    This handler is executed in case that the previous line had the same
    indentation as the current line.
 
-.. data:: on_indentation_error: (``IndentationStackSize``, ``IndentationStack(I)``, 
+.. function:: on_indentation_error: (``IndentationStackSize``, ``IndentationStack(I)``, 
                        ``IndentationUpper``, ``IndentationLower``, ``ClosedN``)
 
    Handler for the incidence that an indentation block was closed, but did not
@@ -403,14 +425,20 @@ following incidence handlers may be used.
    'E_Error_Indentation_DedentNotOnIndentationBorder' is set.  If this is not
    desired, it must be deliberately reset. 
 
-There is a general argument about spaces vs. tabulators in particular when
+There is a general argument about spaces vs. tabulator spaces in particular when
 it comes to indentation based scopes (the *off-side rule*). It may be
 in the interest of a language designer to forbid one or the other and define
 it as ``bad``.  
 
-.. data:: on_indentation_bad: (BadCharacter)
+.. function:: on_indentation_bad: (BadCharacter)
+
+   *raises:* ``E_Error_OnIndentationBad``
 
    This handler treats the event that a character occurred in the indentation
    which was specified as being *bad*. ``BadCharacter`` contains the
    inadmissible indentation character.
 
+.. rubric:: Footnotes
+
+.. [#f1] Or, if the root error code has been remove by means of 
+         ``error_code_clear_this()`` at the time of its occcurence.

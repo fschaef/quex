@@ -8,9 +8,7 @@ Contents:
 .. toctree::
    :maxdepth: 4
 
-   introduction/main.rst
-
-   00-make-it/main.rst
+   00-make-it/00-main.rst
 
    01-basic-concepts/00-main.rst
 
@@ -18,9 +16,9 @@ Contents:
 
    03-regular-expressions/00-main.rst
 
-   03-algebra-and-arithmetic/main.rst
+   04-modes/00-main.rst
 
-   modes/main.rst
+   algebra-and-arithmetic/main.rst
 
    tokens/main.rst
         

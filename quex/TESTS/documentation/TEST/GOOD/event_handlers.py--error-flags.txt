@@ -1,0 +1,33 @@
+(*) All documented errors are in database
+      [OK] 'on_bad_lexatom'
+      [OK] 'on_failure'
+      [OK] 'on_indentation_bad'
+      [OK] 'on_load_failure'
+      [OK] 'on_skip_range_open'
+
+(*) All errors in database are documented
+      [PRESENT] [CORRECT] 'BAD_LEXATOM' on_bad_lexatom E_Error_OnBadLexatom
+      [PRESENT] [CORRECT] 'LOAD_FAILURE' on_load_failure E_Error_OnLoadFailure
+      [PRESENT] [CORRECT] 'INDENTATION_BAD' on_indentation_bad E_Error_OnIndentationBad
+      [PRESENT] [CORRECT] 'MATCH_FAILURE' on_failure E_Error_OnFailure
+      [PRESENT] [CORRECT] 'SKIP_RANGE_OPEN' on_skip_range_open E_Error_OnSkipRangeOpen
+<terminated 10 ok: True>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

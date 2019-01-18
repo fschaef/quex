@@ -334,7 +334,7 @@ Regular expressions can be modified by the following operations.
 
 .. describe:: \\DNA{ ... }
 
-   Checks the regular expection specified in brackets for that it contains only
+   Checks the regular expression specified in brackets for that it contains only
    the ``GATC`` nucleotide symbols plus the shorthands ``R``, ``Y``, ``M``,
    ``K``, ``S``, ``W``, ``H``, ``B``, ``V``, ``D``, ``N`` following the
    nomenclature for incompletely specified bases
@@ -434,12 +434,11 @@ Regular expressions can be modified by the following operations.
 
 .. note::
 
-   Some case mappings may be supprising and trigger unexpected
-   notifications. For example the case mapping for '\C{s}' consists not
-   only of the letters 's' (0x53) and 'S' (0x73) but also of 'ſ' (0x17F
-   for Unicode 'LATIN SMALL LETTER LONG S').  So if '\C{s}' is used in a
-   while the lexatom size is setup to one byte, Quex will warn about the
-   pattern containing elements which are incompatible with the setup.
+   Some case mappings may be supprising and trigger unexpected notifications.
+   For example the case mapping for '\C{s}' consists not only of the letters
+   's' (0x53) and 'S' (0x73) but also of 'ſ' (0x17F for Unicode 'LATIN SMALL
+   LETTER LONG S').  So if '\C{s}' is used while the lexatom size is setup to
+   one byte, the result will exceed the numerical boundaries.
 
 Any character specified as character code, i.e. using `\`, `\x`, `\X`, or `\U`
 is considered to be a Unicode code point. For ranges below 0x7F, this is

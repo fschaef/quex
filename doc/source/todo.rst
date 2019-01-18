@@ -68,7 +68,7 @@ TODO:
    callback must saveguard all related strings.
 
 -- TODO: Mention the 'ByteLoader_Memory'
-    TODO: callbacks 'on_buffer_overflow', 'on_content_change'
+    TODO: callbacks 'on_buffer_overflow', 'on_buffer_before_change'
           that can load sequentially from memory.
 
 -- '-o namespace::lexer' when used with multiple lexers where only the namespace

@@ -31,6 +31,7 @@ from   quex.constants    import E_Files, \
                                 E_TransitionN,   \
                                 E_AcceptanceCondition, \
                                 E_Op
+
 from   itertools import islice, izip
 from   math      import log
 import re
@@ -124,10 +125,10 @@ class Language(dict):
         self.__debug_unit_name                    = None
         assert self.ON_AFTER_MATCH_THEN_RETURN.endswith(";")
         self.__re_FLUSH                          = re.compile(r"\b%s\b" % self.ON_AFTER_MATCH_THEN_RETURN[:-1])
-        # NOTE: 'END_OF_STREAM' is not an error, it it caught upon the 
-        #       termination token.
+        # NOTE: 'END_OF_STREAM' is not an error, it is the event of input 
+        #       stream exhaustion.
+        #       E_IncidenceIDs.END_OF_STREAM:   "",                         
         self.error_code_db = {
-            E_IncidenceIDs.END_OF_STREAM:   "",                         
             E_IncidenceIDs.MATCH_FAILURE:   "E_Error_OnFailure",       
             E_IncidenceIDs.SKIP_RANGE_OPEN: "E_Error_OnSkipRangeOpen",  
             E_IncidenceIDs.INDENTATION_BAD: "E_Error_OnIndentationBad", 

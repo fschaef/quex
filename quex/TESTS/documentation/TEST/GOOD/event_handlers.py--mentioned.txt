@@ -1,0 +1,22 @@
+(*) All handlers from 'standard_incidence_db':
+
+ [DESCRIBED] on_after_match
+ [DESCRIBED] on_bad_lexatom
+ [DESCRIBED] on_buffer_before_change
+ [DESCRIBED] on_buffer_overflow
+ [DESCRIBED] on_dedent
+ [DESCRIBED] on_end_of_stream
+ [DESCRIBED] on_entry
+ [DESCRIBED] on_exit
+ [DESCRIBED] on_failure
+ [DESCRIBED] on_indent
+ [DESCRIBED] on_indentation
+ [DESCRIBED] on_indentation_bad
+ [DESCRIBED] on_indentation_error
+ [DESCRIBED] on_load_failure
+ [DESCRIBED] on_match
+ [DESCRIBED] on_n_dedent
+ [DESCRIBED] on_nodent
+ [DESCRIBED] on_skip_range_open
+
+<terminated 18 ok: True>

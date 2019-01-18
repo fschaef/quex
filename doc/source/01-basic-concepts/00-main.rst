@@ -22,4 +22,5 @@ talks about the *reader*, it actually addresses *you*.
    03-input.rst
    04-output.rst
    05-modes.rst
+   06-glossary.rst
    06-summary.rst

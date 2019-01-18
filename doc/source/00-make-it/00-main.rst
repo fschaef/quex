@@ -175,7 +175,10 @@ the directory names with the subject on which the example elaborates.
   Using multiple lexical analyzers in one application.
 
 14-MultipleLexersSameToken/:
-  Using a generated token class in multiple lexical analyzers.
+  Using a common generated token class in multiple lexical analyzers.
+
+15-FuzzyMatch/:
+  Levenshtein, PseudoDamerau and edit distance functions for fuzzy matches.
 
 Each directory contains a ``Makefile`` and a ``CMakeLists.txt`` file.
 For UNIX users, that means that typing::
