@@ -1,4 +1,5 @@
 Next Release:
+(/) UTs on inheritance behavior of entry/exit
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.
      (/) Chapter: Make It!
@@ -14,8 +15,7 @@ Next Release:
      () Modes
         (/) Actions (send, goto, brief, keyword_list, source code)
         (w) Event handlers 
-        
-(w) UTs on inheritance behavior of entry/exit
+()  \plot command in define section
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.
 ()  Pattern-Action Banks in Modes

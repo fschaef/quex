@@ -37,7 +37,11 @@ Negative constraints are
       All lexemes that match ``P``, except for those that *begin* with something
       that matches ``Q``.  The corresponding regular expression is::
 
-          \Diff{P (\Universal)Q}  
+          \Diff{P Q(\Universal)}  
+
+      TODO: Explore: \NotBegin{\Universal X} = \Diff{\Universal X(\Universal)} = \Not{X}
+
+          
 
 .. describe:: ``\NotEnd{P Q}`` 
 
