@@ -1120,6 +1120,7 @@ def _snap_expansion(stream, PatternDict, StateMachineF=True, IntegerF=False):
     if not pattern_name:
         raise RegularExpressionException("Pattern replacement expression misses identifier after '{'.")
 
+    ## print "#PatternDict:", id(PatternDict), PatternDict
     error.verify_word_in_list(pattern_name, PatternDict.keys(),
                              "Specifier '%s' not found in any preceeding 'define { ... }' section." % pattern_name, 
                              stream)

@@ -210,7 +210,7 @@ class DFA_State(object):
         return " %s%s" % (se_str, tm_str)
 
     def get_graphviz_string(self, OwnStateIdx, StateIndexMap, Option):
-        assert Option in ["hex", "utf8"]
+        assert Option in ("hex", "dec", "utf8")
         return self.target_map.get_graphviz_string(OwnStateIdx, StateIndexMap, Option)
 
     def __repr__(self):

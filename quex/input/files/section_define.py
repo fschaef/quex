@@ -1,5 +1,8 @@
 import quex.engine.misc.error                   as     error
-from   quex.engine.misc.file_in                 import read_until_character, \
+from   quex.engine.misc.file_operations         import open_file_or_die
+from   quex.engine.misc.file_in                 import optional_flags, \
+                                                       read_until_whitespace, \
+                                                       read_until_character, \
                                                        check, \
                                                        read_identifier, \
                                                        skip_whitespace, \
@@ -34,11 +37,76 @@ def parse(fh):
         if check(fh, "}"): 
             return
         
+        skip_whitespace(fh)
         # Get the name of the pattern
-        if check(fh, "\\macro"): name, value = _parse_macro(fh)
-        else:                    name, value = _parse_shorthand(fh)
-
+        if  check(fh, "\\macro"): name, value = _parse_macro(fh)
+        elif check(fh, "\\plot"): _parse_plot(fh); continue
+        else:                     name, value = _parse_shorthand(fh)
+        ## print "#DONE"
         blackboard.shorthand_db[name] = value
+        ## print "#shorthand_db:", id(shorthand_db), shorthand_db
+
+def _parse_plot(fh):
+    PatternDict = blackboard.shorthand_db
+
+    sr = SourceRef.from_FileHandle(fh)
+
+    flags = optional_flags(fh, "brief pattern action pair list", "he", 
+                           {"h": "(default) hexadecimal values",
+                            "d": "decimal values",
+                            "c": "unicode characters",
+                            "e": "(default) print shortcut to file with same name + \".dot\"",
+                            "f": "plot expression to file (name to follow)",
+                           },
+                           BadCombinationList=["hdc", "ef"])
+
+    skip_whitespace(fh)
+    if "f" in flags:
+        pos = fh.tell()
+        file_name = read_until_whitespace(fh)
+
+        if not file_name:
+            error.log("Missing file name after '\plot' (option 'f' for filename).", sr)
+
+        skip_whitespace(fh)
+        pattern = regular_expression.parse(fh, 
+                                           Name="\plot",
+                                           AllowAcceptanceOnNothingF = True,
+                                           AllowPreContextF=False,
+                                           AllowPostContextF=False) 
+        if not pattern: dfa = None
+        else:           dfa = pattern.extract_sm()
+
+    else:
+        identifier = read_identifier(fh)
+        if not identifier:
+            error.log("Missing identifier following '\plot'.", sr)
+        file_name  = "%s.dot" % identifier
+
+        reference = PatternDict.get(identifier)
+        if not reference:
+            error.log("Dfa '%s' has not been defined yet." % identifier, sr)
+
+        dfa = reference.get_DFA()
+
+    if dfa is None:
+        fh.seek(pos)
+        error.log("Expression did not result in DFA.", fh)
+
+    if "h" in flags:
+        Option = "hex"
+    elif "d" in flags:
+        Option = "dec"
+    else:
+        Option = "utf8"
+
+    txt = dfa.get_graphviz_string(NormalizeF=True, Option=Option)
+
+    fh = open_file_or_die(file_name, "wb")
+    fh.write(txt)
+    fh.close()
+
+    error.note("plot (%s) to file '%s'." % (flags, file_name), sr)
 
 def _parse_macro(fh):
     signature_str = read_until_character(fh, ":").strip()
@@ -46,7 +114,7 @@ def _parse_macro(fh):
         error.log("Missing signature for macro definition.\n"
                   "(Possibly misplaced ':').", fh)
    
-    signature     = Signature.from_String(signature_str)
+    signature = Signature.from_String(signature_str)
     for arg in signature.argument_list:
         if not arg.name:
             error.log("Missing argument name in macro defitions.", fh)
@@ -61,6 +129,7 @@ def _parse_macro(fh):
         value         = MacroCall(signature.argument_list,
                                   function_body, 
                                   reference_sr)
+        print "#macro:", name, function_body
     except EndOfStreamException:
         fh.seek(pos)
         error.log("End of stream reached while parsing '%s' in 'define' section.",

@@ -686,7 +686,7 @@ class DFA(object):
                repl_db_acceptance_id
 
     def get_string(self, NormalizeF=False, Option="utf8", OriginalStatesF=True):
-        assert Option in ["utf8", "hex"]
+        assert Option in ("hex", "dec", "utf8")
 
         # (*) normalize the state indices
         index_map,         \
@@ -705,7 +705,7 @@ class DFA(object):
         return msg
 
     def get_graphviz_string(self, NormalizeF=False, Option="utf8"):
-        assert Option in ["hex", "utf8"]
+        assert Option in ("hex", "dec", "utf8")
 
         # (*) normalize the state indices
         index_map, inverse_index_map, index_sequence = self.get_state_index_normalization(NormalizeF)

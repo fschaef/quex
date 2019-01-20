@@ -230,7 +230,7 @@ class Interval(object):
                                else "oo" if x == INTEGER_MAX - 1 \
                                else "%s" % x
         
-        if self.begin == self.end:       return "[]"
+        if   self.begin == self.end:     return "[]"
         elif self.end - self.begin == 1: return "[" + __repr(self.begin) + "]" 
         else:                            return "[" + __repr(self.begin) + Delimiter + __repr(self.end-1) + "]"
 

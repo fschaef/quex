@@ -254,29 +254,41 @@ extended regular expressions.
 .. describe:: RS 
 
    concatenates two regular expression ``R`` followed by the regular expression
-   ``S``. The result matches any lexeme that can be built from the
-   concatenation of a lexeme that matches ``R`` followed by a lexeme that
-   matches ``S`.  Concatenation on DFAs together with the *empty DFA* form a
-   *monoid* :cite:`Hazewinkel1997`. Section :ref:`sec-cut-concatenate`
-   discusses this subject in detail.
+   ``S``. 
+   
+The result of ``RS`` matches any lexeme that can be built from the
+concatenation of a lexeme that matches ``R`` followed by a lexeme that matches
+``S``.  Concatenation on DFAs together with the *empty DFA* form a *monoid*
+:cite:`Hazewinkel1997`. Section :ref:`sec-cut-concatenate` discusses this
+subject in detail.
 
 .. describe:: R* 
 
     *zero* or any number of occurrences of the regular expression ``R``.
 
+
+The ``*`` applied to the set of a language's characters  represents the set of
+anything that may be said. Applied on the set of Latin characters ``[a-z]+``,
+it comprises all possible English words including those that are not yet
+invented and those that do not make sense.  Applied on the nucleotide basis
+``[GATC]``, it includes any DNA possible, those of all possibly living things
+and those beyond.  Indeed, such expressions are instances of Ian Stewart's
+'hyperwebster' :cite:`Wapner2005pea` [#f3]_. It has commonalities with the
+concept of infinity in real numbers. Infinity plus or minus any real number is
+still Infinity. When the lexemes of a hyperwebster are all pruned at the front
+or the end by any string of letters, the remaining set is still the original
+hyperwebster.
+
 .. describe:: R+ 
 
     *one* or any number of occurrences of the regular expression ``R``.
 
-    .. note::
-
-       The common usage of the ``.`` (all characters but newline) together with
-       the ``+`` repetition operator in a regular expression ``.+`` matches
-       everything until newline.  This also works on systems where newline is
-       coded as the sequence 'carriage return', 'line feed' (0x0D, 0x0A),
-       because the 0x0D is eaten before the 0x0A arrives.  However, it fails
-       where newline is encoded as 'line feed', 'carriage return' (0x0A, 0x0D)
-       [#f1]_. 
+The common usage of the ``.`` (all characters but newline) together with the
+``+`` repetition operator in a regular expression ``.+`` matches everything
+until newline.  This also works on systems where newline is coded as the
+sequence 'carriage return', 'line feed' (0x0D, 0x0A), because the 0x0D is eaten
+before the 0x0A arrives.  However, it fails where newline is encoded as 'line
+feed', 'carriage return' (0x0A, 0x0D) [#f1]_. 
 
 .. describe:: R? 
 
@@ -559,6 +571,16 @@ sections will further introduce sophisticated operations on DFAs as they are
 .. [#f2] When the buffer runs on an encoding where a character is represented
          by more than one code unit, there might actually be multiple intermediate
          states between the source and the target state.
+
+.. [#f3] Given a language ``X`` with *N* letters, the set of matched
+         lexemes by ``X*`` may be divided into *N* volumes according to the first letter. 
+         Assumably, each volume's size should be the *N*'ths of the size of the complete set. 
+         Since the first letter in each volume is the same, it is redundant
+         and may be spared. However, when the first letter is cut in each volume, 
+         what remains is the complet set of lexemes matched by ``X*``. Each 
+         volume has the size of the complete set. These considerations relate
+         to continuum theory and the cardinality of the set of real numbers 
+         :cite:`Cohen2008set`.
 
 
 .. |NH2| replace:: NH\ :sub:`2`

@@ -67,6 +67,18 @@ def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=F
 
     if not DontExitF: sys.exit(-1)  # Here, sys.exit(-1) is accepted
 
+def note(Text, Sr, MorePrefix=""):
+    prefix = __SourceRef_to_string(Sr)
+    for line in Text.splitlines():
+        print prefix + ":%s %s" % (MorePrefix, line)
+
+def __SourceRef_to_string(Sr, Prefix=None):
+    if Sr == -1:
+        if not Prefix: return "command line"
+        else:          return Prefix
+    else:              return "%s:%i:" % (Sr.file_name, Sr.line_n)   
+
+
 def error_eof(title, fh):
     log("End of file reached while parsing '%s' section." % title, fh)
 

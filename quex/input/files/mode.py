@@ -309,7 +309,7 @@ def __parse_brief(new_mode, fh):
                            {"N": "pass LexemeNull to token contructor.",
                             "L": "pass Lexeme to token constructor.",
                             "i": "implicit token identifier definition."},
-                           ["NL"])
+                            BadCombinationList=["NL"])
 
     skip_whitespace(fh)
     prefix = read_identifier(fh)
@@ -378,13 +378,13 @@ def __parse_keyword_list(new_mode, fh):
             error.log("Cannot convert regular expression into identifier.", fh)
 
 
-    flags = optional_flags(fh, "keyword_list", "", 
-                           {"u": "make correspondent token identifiers uppercase.",
+    flags = optional_flags(fh, "keyword_list", "uN", 
+                           {"u": "(default) make correspondent token identifiers uppercase.",
                             "l": "make correspondent token identifiers lowercase.",
-                            "N": "pass LexemeNull to token contructor.",
+                            "N": "(default) pass LexemeNull to token contructor.",
                             "L": "pass Lexeme to token constructor.",
                             "i": "implicit token identifier definition."},
-                           ["ul", "NL"])
+                           BadCombinationList=["ul", "NL"])
 
     lexeme_null_f  = "N" in flags
     lexeme_f       = "L" in flags

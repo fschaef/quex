@@ -1,5 +1,6 @@
 Next Release:
 (/) UTs on inheritance behavior of entry/exit
+(/)  \plot command in define section
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.
      (/) Chapter: Make It!
@@ -8,14 +9,13 @@ Next Release:
      (W) Regular Expressions
         (/) Context-Free REs
         (/) Edit-Distance (Fuzzy Matches)
-     () Chapter on Algebra and Arithmetic
+     (w) Chapter on Algebra and Arithmetic
         (/) DFA Basic Algebra
         (/) Anti-Pattern
         (/) Cut/Concatenate arithmetic
-     () Modes
+     (w) Modes
         (/) Actions (send, goto, brief, keyword_list, source code)
         (w) Event handlers 
-()  \plot command in define section
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.
 ()  Pattern-Action Banks in Modes
