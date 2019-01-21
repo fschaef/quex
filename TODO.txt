@@ -16,6 +16,7 @@ Next Release:
      (w) Modes
         (/) Actions (send, goto, brief, keyword_list, source code)
         (w) Event handlers 
+        ()  Documentation '\plot' in define section
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.
 ()  Pattern-Action Banks in Modes

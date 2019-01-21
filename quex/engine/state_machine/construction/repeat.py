@@ -6,7 +6,8 @@ import quex.engine.state_machine.construction.sequentialize as sequentialize
 
 def do(the_state_machine, min_repetition_n = 0, max_repetition_n = -1):
     """ Creates a state machine that represents a repetition of the given 
-        'the_state_machine'. Minimum and maximim number of repetitions can be specified.
+        'the_state_machine'. Minimum and maximim number of repetitions 
+        can be specified.
     """
     assert min_repetition_n <= max_repetition_n or max_repetition_n == -1
     def clone_n(SM, N):

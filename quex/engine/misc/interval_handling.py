@@ -224,15 +224,20 @@ class Interval(object):
                                else "oo" if x == INTEGER_MAX - 1 \
                                else "%04X" % x
         elif Option == "utf8": 
-            __repr = lambda x: utf8.unicode_to_pretty_utf8(x)
+            __repr = lambda x: utf8.unicode_to_pretty_utf8(x, QuoteF=False)
         else: 
             __repr = lambda x:     "-oo" if x == - INTEGER_MAX   \
                                else "oo" if x == INTEGER_MAX - 1 \
                                else "%s" % x
         
-        if   self.begin == self.end:     return "[]"
-        elif self.end - self.begin == 1: return "[" + __repr(self.begin) + "]" 
-        else:                            return "[" + __repr(self.begin) + Delimiter + __repr(self.end-1) + "]"
+        if   self.begin == self.end:     
+            content = "" 
+        elif self.end - self.begin == 1: 
+            content = __repr(self.begin)
+        else:                            
+            content = "%s%s%s" % (__repr(self.begin), Delimiter, __repr(self.end-1))
+
+        return "[%s]" % content
 
     def get_utf8_string(self):
         #_____________________________________________________________________________

@@ -264,31 +264,37 @@ subject in detail.
 
 .. describe:: R* 
 
-    *zero* or any number of occurrences of the regular expression ``R``.
+    *zero* or any number of occurrences of the regular expression ``R``. This
+    is called the *Kleene operator*.
 
 
-The ``*`` applied to the set of a language's characters  represents the set of
-anything that may be said. Applied on the set of Latin characters ``[a-z]+``,
-it comprises all possible English words including those that are not yet
-invented and those that do not make sense.  Applied on the nucleotide basis
-``[GATC]``, it includes any DNA possible, those of all possibly living things
-and those beyond.  Indeed, such expressions are instances of Ian Stewart's
-'hyperwebster' :cite:`Wapner2005pea` [#f3]_. It has commonalities with the
-concept of infinity in real numbers. Infinity plus or minus any real number is
-still Infinity. When the lexemes of a hyperwebster are all pruned at the front
-or the end by any string of letters, the remaining set is still the original
-hyperwebster.
+The ``*`` applied to the set of a language's characters is called the *Kleene
+closure* :cite:`Hopcroft2006automata` or in the *free monoid construction*
+:cite:`Lothaire1997combinatorics`. It represents the set of anything that may
+be said in that language, including the empty word. Applied on the set of Latin
+characters ``[a-z]+``, it comprises all possible English words including those
+that are not yet invented and those that do not make sense.  Applied on the
+nucleotide basis ``[GATC]``, it includes any DNA possible, those of all
+possibly living things and those beyond.  Indeed, such expressions are
+instances of Ian Stewart's 'hyperwebster' :cite:`Wapner2005pea` [#f3]_. It has
+commonalities with the concept of infinity in real numbers. Infinity plus or
+minus any real number is still infinity. When the lexemes of a hyperwebster are
+all pruned at the front or the end by any string of letters, the remaining set
+is still the original hyperwebster.
 
 .. describe:: R+ 
 
-    *one* or any number of occurrences of the regular expression ``R``.
-
-The common usage of the ``.`` (all characters but newline) together with the
-``+`` repetition operator in a regular expression ``.+`` matches everything
-until newline.  This also works on systems where newline is coded as the
-sequence 'carriage return', 'line feed' (0x0D, 0x0A), because the 0x0D is eaten
-before the 0x0A arrives.  However, it fails where newline is encoded as 'line
-feed', 'carriage return' (0x0A, 0x0D) [#f1]_. 
+    *one* or any number of occurrences of the regular expression ``R``. 
+    
+    
+The ``+`` also called the *Kleene plus operation*. The correspondent set of
+lexemes is equal to the Kleene closure without the empty word.  The common
+usage of the ``.`` (all characters but newline) together with the ``+``
+repetition operator in a regular expression ``.+`` matches everything until
+newline.  This also works on systems where newline is coded as the sequence
+'carriage return', 'line feed' (0x0D, 0x0A), because the 0x0D is eaten before
+the 0x0A arrives.  However, it fails where newline is encoded as 'line feed',
+'carriage return' (0x0A, 0x0D) [#f1]_. 
 
 .. describe:: R? 
 
