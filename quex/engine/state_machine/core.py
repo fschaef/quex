@@ -145,6 +145,7 @@ class DFA(object):
         """
         assert type(Sequence) == list
         result = DFA()
+        print "#Sequence:", Sequence
         result.add_transition_sequence(result.init_state_index, Sequence)
         return result
 

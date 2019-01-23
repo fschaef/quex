@@ -590,6 +590,16 @@ def snap_leave_end(stream, PatternDict):
                                                     stream, PatternDict,
                                                     "leave-end", "LeaveEnd")
 
+def snap_tersest_complement(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "tersest complement operator", "TNot")
+    if len(pattern_list) == 1: tmp = pattern_list[0]
+    else:                      tmp = union.do(pattern_list)
+    return complement.do_tersest(tmp)
+
+def snap_until_cmd(stream, PatternDict):
+    result = snap_curly_bracketed_expression(stream, PatternDict, "until operator", "Until")[0]
+    return until.do(result)
+
 def snap_begin(stream, PatternDict):
     return snap_two_or_union_of_more_state_machines(derived.is_begin, 
                                                     stream, PatternDict, 
@@ -907,6 +917,9 @@ CommandDB = {
    "CutEnd":       snap_cut_end,
    "LeaveBegin":   snap_leave_begin,
    "LeaveEnd":     snap_leave_end,
+   #
+   "TNot":         snap_tersest_not,
+   "Until":        snap_until_cmd,
    #
    # Edit Distance / Levenstein Distance
    "EdInsert":        snap_ed_insertion,

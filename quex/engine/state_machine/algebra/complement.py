@@ -14,6 +14,14 @@ from   quex.engine.misc.interval_handling      import NumberSet_All
 from   copy import deepcopy
 
 def do(SM):
+    """Matches the any lexeme that does not match SM."""
+    return _core(SM, RecursionF=True)
+
+def do_tersest(SM):
+    """Matches the shortest lexeme that does not match SM."""
+    return _core(SM, RecursionF=False)
+
+def _core(SM, RecursionF):
     """RETURNS: A state machines that matches anything which is 
                 not matched by SM.
 
@@ -31,8 +39,9 @@ def do(SM):
     result = deepcopy(SM) # Not clone, state indices MUST be SAME!
 
     accept_all_state_index = result.create_new_state(AcceptanceF=True) 
-    result.add_transition(accept_all_state_index, NumberSet_All(), 
-                          accept_all_state_index)
+    if RecursionF:
+        result.add_transition(accept_all_state_index, NumberSet_All(), 
+                              accept_all_state_index)
 
     for state_index, state in SM.states.iteritems():
         result_state = result.states[state_index]
