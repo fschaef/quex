@@ -65,7 +65,7 @@ an input stream but also influences the *efficiency of interpretation*.
 .. toctree::
 
    actions/00-main.rst 
-   01-event-handlers.rst
+   event-handlers.rst
    tags.rst
    inheritance.rst
    pitfalls/main.rst

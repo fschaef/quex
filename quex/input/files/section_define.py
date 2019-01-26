@@ -55,10 +55,10 @@ def _parse_plot(fh):
                            {"h": "(default) hexadecimal values",
                             "d": "decimal values",
                             "c": "unicode characters",
-                            "e": "(default) print shortcut to file with same name + \".dot\"",
+                            "s": "(default) print shortcut to file with same name + \".dot\"",
                             "f": "plot expression to file (name to follow)",
                            },
-                           BadCombinationList=["hdc", "ef"])
+                           BadCombinationList=["hdc", "sf"])
 
     skip_whitespace(fh)
     if "f" in flags:

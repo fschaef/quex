@@ -56,67 +56,69 @@ definition inside the mode and error message is issued.
 
 .. data:: <skip_range: start-re end-re>
 
-   This option allows to define an optimized skipper for regions that are of no
-   interest and which are determined by delimiters. In order to define a
-   skipper for C/C++ like comments one could write::
+   Skips text in between the regular expressions ``start-re`` and ``end-re``.
 
-      mode MINE : 
-      <skip_range:  "/*" "*/"> 
-      <skip_range:  "//" "\n"> {
-          ...
-      }
 
-   when the ``skip_range`` option is specified, there is an incidence handler
-   available that can catch the incidence of a missing delimiter, i.e. if an
-   end of file occurs while the range is not yet closed. The handler's name is
-   ``on_skip_range_open`` as described in
-   :ref:`_sec-usage-modes-characteristics-incidence-handlers`. The ``start-re``
-   can be an arbitrary regular expression. The ``end-string`` must be a linear
-   string.
+This option allows to define an optimized skipper for regions that are of no
+interest and which are determined by delimiters. In order to define a skipper
+for C/C++ like comments one could write::
 
-   .. note:: 
-   
-      The ``skip_range`` cannot produce a behavior that conforms to the C++
-      standard. To be compliant a lexical analyzer must cope with the following
-      as a line of comment
+  mode MINE : 
+  <skip_range:  "/*" "*/"> 
+  <skip_range:  "//" "\n"> {
+      ...
+  }
 
-      .. code-block:: cpp
+when the ``skip_range`` option is specified, there is an incidence handler
+available that can catch the incidence of a missing delimiter, i.e. if an
+end of file occurs while the range is not yet closed. The handler's name is
+``on_skip_range_open`` as described in
+:ref:`_sec-usage-modes-characteristics-incidence-handlers`. The ``start-re``
+can be an arbitrary regular expression. 
 
-           // Hello \ this \
-              is \
-              a comment
+.. note:: 
 
-      Characters cannot be exempted during a ``skip_range`` run, such as the
-      newline is exempted above by backslash. A standard conform C++ comment
-      skipping may be achieved by the pattern-action pair below.
+  The ``skip_range`` cannot produce a skipper that that conforms to the C++
+  standard comments. To be compliant a lexical analyzer must cope with the
+  following as a line of comment
 
-      .. code-block:: cpp
+  .. code-block:: cpp
 
-            mode X { 
-                ...
-                "//"([^\n]|(\\[ \t]*\r?\n))*\r?\n   { }
-                ...
-            }
+       // Hello \ this \
+          is \
+          a comment
 
-      The general form of a comment with exempted patterns is 
+  Characters cannot be exempted during a ``skip_range`` run, such as the
+  newline is exempted above by backslash. A standard conform C++ comment
+  skipping may be achieved by the pattern-action pair below.
 
-      define {
-         \macro COMMENT(dfa BEGIN, dfa END, dfa SUPPRESSOR):
-                {BEGIN}([:\Not{\Last{{END}}:]|({SUPPRESSOR}{WHITESPACE}*{END}))*{END}
-                
-      }
+  .. code-block:: cpp
 
-          {COMMENT "//" "\n" "\\"}
-          {COMMENT "//" "\n" "\\"[ \t]+}
+        mode X { 
+            ...
+            "//"([^\n]|(\\[ \t]*\r?\n))*\r?\n   { }
+            ...
+        }
 
-      .. code-block:: cpp
+  The general form of a comment with exempted patterns is 
 
-              {BEGIN}([:inverse({EOE}):]|({SUPPRESSOR}{WHITESPACE}*{END}))*{END}    { }
+  define {
+     \macro COMMENT(dfa BEGIN, dfa END, dfa SUPPRESSOR):
+            {BEGIN}([:\Not{\Last{{END}}:]|({SUPPRESSOR}{WHITESPACE}*{END}))*{END}
+            
+  }
 
-      where ``BEGIN`` is the opening pattern, ``EOE`` is the last character of the
-      end delimiter, ``SUPPRESSOR`` is a pattern that prevents the end-delimiter 
-      from delimiting, ``END`` is the end delimiter, and ``WHITESPACE`` is describes
-      whitespace. 
+      {COMMENT "//" "\n" "\\"}
+      {COMMENT "//" "\n" "\\"[ \t]+}
+
+  .. code-block:: cpp
+
+          {BEGIN}([:inverse({EOE}):]|({SUPPRESSOR}{WHITESPACE}*{END}))*{END}    { }
+
+  where ``BEGIN`` is the opening pattern, ``EOE`` is the last character of the
+  end delimiter, ``SUPPRESSOR`` is a pattern that prevents the end-delimiter 
+  from delimiting, ``END`` is the end delimiter, and ``WHITESPACE`` is describes
+  whitespace. 
 
 
 .. data::   <skip_nested_range: start-re end-re> 

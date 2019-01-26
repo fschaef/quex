@@ -33,60 +33,65 @@ A precise definition of the ``brief`` subsection is given below.
    Defines a list of pattern-action pairs by a list of pairs of regular
    expressions ``re`` and  brief token identifiers. The final token id name is
    composed of the global token id prefix, the *brief prefix*, and the brief
-   token identifier. That is, with a given token id prefix ``QUEX_TKN_``, the
-   following ``brief`` subsection
+   token identifier. 
+   
+That is, with a given token id prefix ``QUEX_TKN_``, the
+following ``brief`` subsection
+
+.. code-block:: cpp
+
+  brief MINE_ { "something"  SOME; }
+
+is equivalent to a line
+
+  "something" => QUEX_TKN_MINE_SOME;
+
+The flags in optional brackets, namely ``L``, ``N``, or ``ì`` are 
+explained in table :ref:`tab_flags_for_brief`.
+
+.. _tab_flags_for_brief:
+
+.. table:: Flags passed to ``brief``.
+
+   ======  ====================================================
+   Flag    Meaning
+   ======  ====================================================
+   ``L``   pass ``Lexeme`` exeme pointer to token.
+   ``N``   pass ``LexemeNull`` to token. 
+   ``t``   define ``i``\ dentifiers implicitly.
+   ======  ====================================================
+
+
+``L``  lets the ``Lexeme`` be passed to each token sender. That is, a
+pattern-action pair ``[a-z]+ => QUEX_TKN_WORD(Lexeme);`` can be expressed as
+
+  .. code-block:: cpp
+   
+     brief (L) { [a-z]+   WORD; }
+
+The ``LexemeNull`` is passed to the token, when ``N`` is specified. The
+expression ``"hello"|"bonjour" => QUEX_TKN_GREETING(LexemeNull);`` can be 
+
+  expressed as
 
    .. code-block:: cpp
 
-      brief MINE_ { "something"  SOME; }
+     brief (L) { "hello"|"bonjour"  GREETING; }
 
-   is equivalent to a line
-    
-      "something" => QUEX_TKN_MINE_SOME;
+When ``i`` is specified, the used token identifers do not have to be defined
+explicitly in the ``token`` section.  The *brief prefix* may optionally be used
+to define a string to be pasted at front of the token identifier, such as in 
 
-   The flags in optional brackets, namely ``L``, ``N``, or ``ì`` are 
-   explained below.
+.. code-block:: cpp
 
-   .. describe:: L
+     brief TYPE_ { int INT; float FLOAT; }
 
-      lets the ``Lexeme`` be passed to each token sender. That is,
-      a pattern-action pair ``[a-z]+ => QUEX_TKN_WORD(Lexeme);`` can be 
-      expressed as
+is equivalent to 
 
-      .. code-block:: cpp
-       
-         brief (L) { [a-z]+   WORD; }
+.. code-block:: cpp
 
-   .. describe:: N
-
-      lets the ``LexemeNull`` be passed to each token sender. The
-      expression ``"hello"|"bonjour" => QUEX_TKN_GREETING(Lexeme);`` can be 
-
-      expressed as
-
-       .. code-block:: cpp
-
-         brief (L) { "hello"|"bonjour"  GREETING; }
-
-   .. describe:: i
-
-      defines token identifiers implicitly, such that they do not need to
-      be mentioned in the ``token`` definition section.
-
-
-   The *brief prefix* may optionally be used to define a string to be pasted
-   at front of the token identifier, such as in 
-
-   .. code-block:: cpp
-
-         brief TYPE_ { int INT; float FLOAT; }
-
-   is equivalent to 
-
-   .. code-block:: cpp
-
-         "int"   => QUEX_TKN_TYPE_INT;
-         "float" => QUEX_TKN_TYPE_FLOAT;
+     "int"   => QUEX_TKN_TYPE_INT;
+     "float" => QUEX_TKN_TYPE_FLOAT;
 
 When many similar patterns are involved, the ``brief`` section supports
 transparency by its concise way of patter-action definition.  For
@@ -126,22 +131,31 @@ The precise definition of the ``keyword_list`` section follows.
 
    .. code-block:: cpp
 
-      word => QUEX_TKN_MINE_Word;
-
-   The optional flag ``u`` and ``l`` adapt the token id name as follows.
-
-   .. describe:: u
-
-      Generates the token id name from keyword in *upper case*.  That is, a
-      keyword `Word` is reported as `QUEX_TKN_WORD`.
-
-   .. describe:: l
-
-      Generates the token id name from keyword in *lower case*.  That is, a
-      keyword `Word` is reported as `QUEX_TKN_word`.
+      "Word" => QUEX_TKN_MINE_Word;
 
    The flags ``L``, ``N`` and ``i`` work the same way as for the ``brief``
-   section.  
+   section. The complete list of flags passed to ``keyword_list`` is given
+   in table :ref:`tab_flags_for_keyword_list`.
+
+.. _tab_flags_for_keyword_list:
+
+.. table:: Flags passed to ``keyword_list``.
+
+   =============== ====================================================
+   Flag            Meaning
+   =============== ====================================================
+   ``u`` (default) ``uppercase`` token identifiers. 
+   ``l``           ``lowercase`` token identifiers. 
+   ``L``           pass ``Lexeme`` exeme pointer to token.
+   ``N``           pass ``LexemeNull`` to token. 
+   ``i``           define ``i``\ dentifiers implicitly.
+   =============== ====================================================
+
+With the ``u`` flag token id names correspond to keywords in *uppercase*.
+That is, a keyword `Word` is reported as `QUEX_TKN_WORD`.  With ``l`` token id
+names correspond to keywords in *lowercase*.  That is, a keyword `Word` is
+reported as `QUEX_TKN_word`.
+
 
 The requirements on the DFAs in the keyword list is that they match only a
 single lexeme, that the first letter falls has the Unicode Property *ID_Start*

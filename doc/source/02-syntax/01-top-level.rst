@@ -31,15 +31,17 @@ The key sections to describe a lexer's behavior are ``start``,  ``mode``, and
 
 .. data:: start = mode_name;
 
-   The keyword ``start`` followed by a ``=`` and a name ``mode_name`` defines
-   that the mode with name ``mode_name`` as initial mode. Whenever the lexer
-   starts the first time, includes another file, or resets, this mode is setup.
+   This command determines the mode with name ``mode_name`` to be the initial
+   mode.  Whenever the lexer starts the first time, includes another file, or
+   resets, then it is setup into this mode.
 
 .. data:: mode
 
    This keyword opens a section to define a lexer mode.  The precise syntax of
    a mode is defined in a dedicated chapter (namely :ref:`sec:modes`). The
-   following fragment provides a rough impression.
+   following fragment provides a rough impression. 
+   
+The following fragment shows the scheme of a mode definition.
 
    .. code-block:: cpp
 
@@ -56,16 +58,17 @@ The key sections to describe a lexer's behavior are ``start``,  ``mode``, and
            ...
       }
 
-   The identifier following keyword ``mode`` names the mode.  Optional base
-   modes and additional options, or 'tags', can be specified after a colon. A
-   base mode list consists of a list of one or more white space separated
-   names. Optional tags are bracketed in ``<`` and ``>`` brackets. The section
-   in curly brackets which follows is mandatory. It defines pattern-action
-   pairs and incidence handlers. Patterns need to be described as regular
-   expressions following the POSIX Standard [#f1] (section
-   :reg:`sec:regular-expressions`). 
+The identifier following keyword ``mode`` names the mode.  Optional base modes
+and additional options, or 'tags', can be specified after a colon. A base mode
+list consists of a list of one or more white space separated names. Optional
+tags are bracketed in ``<`` and ``>`` brackets. The section in curly brackets
+which follows is mandatory. It defines pattern-action pairs and incidence
+handlers. Patterns need to be described as regular expressions following the
+POSIX Standard [#f1] (section :reg:`sec:regular-expressions`). 
 
 .. data:: define
+
+   Section to define shorthands, macros, and trigger plots of state machines.
 
    .. code-block:: cpp
 
@@ -73,84 +76,124 @@ The key sections to describe a lexer's behavior are ``start``,  ``mode``, and
           ...
       }
 
-   The ``define`` keyword is followed by a section in curly brackets.  In this
-   section plain replacement *shorthands* and *macros* may be defined.  A 
-   shorthand in a define section has the following syntax.
+The ``define`` keyword is followed by a section in curly brackets.  In this
+section *plain replacement shorthands* and *macros* may be defined.  A 
+shorthand in a define section has the following syntax.
 
-   .. code-block:: cpp
+.. code-block:: cpp
 
-      PATTERN_NAME  regular-expression
+  PATTERN_NAME  regular-expression
 
-   Once defined, the shorthand can be expanded in any ``define`` section or
-   any ``mode`` by surrounding the name with curly brackets, i.e.::
+Once defined, the shorthand can be expanded in any ``define`` section or
+any ``mode`` by surrounding the name with curly brackets, i.e.::
 
-      {MY_PATTERN}
+  {MY_PATTERN}
 
-   expands to a regular expression that has been associated with ``MY_PATTERN``.
-   A macro is defined similarly, relying on the keyword ``\macro`` as shown 
-   below.::
+expands to a regular expression that has been associated with ``MY_PATTERN``.
+A macro is defined similarly, relying on the keyword ``\macro`` as shown 
+below.::
 
-       \macro MACRO_NAME(type_0 arg_0 [, type_n arg_n]+):
-              regular-expression
+   \macro MACRO_NAME(type_0 arg_0 [, type_n arg_n]+):
+          regular-expression
 
-   The argument list may be a comma-separated list of argument definitions
-   where type and name of an argument is separated by whitespace. Possible
-   types are ``dfa`` for a deterministic finite automaton, i.e. a state
-   machine, ``set`` for a character set, and ``integer`` for an integer [#f2]_.
-   Multiple arguments can be listed separated by comma [#f3]_.  Macro arguments
-   are expanded in the same way as shorthands are expanded, i.e. by surrounding
-   their names in curly brackets.  For example, the macro::
-   
-      \macro PRUNE(set CHARSET, set RANGE):
-             \Intersection{{CHARSET} {RANGE}}
+The argument list may be a comma-separated list of argument definitions
+where type and name of an argument is separated by whitespace. Possible
+types are ``dfa`` for a deterministic finite automaton, i.e. a state
+machine, ``set`` for a character set, and ``integer`` for an integer [#f2]_.
+Multiple arguments can be listed separated by comma [#f3]_.  Macro arguments
+are expanded in the same way as shorthands are expanded, i.e. by surrounding
+their names in curly brackets.  For example, the macro::
 
-   helps to prune any character set ``CHARSET`` to a given range ``RANGE``.
-   ``\Intersection`` is a Quex command that computes, well, the intersection of
-   two DFAs (section :ref:`sec-dfa-algebra`).  Again, a macro expansion is like a
-   shorthand expansion, only that the arguments to be passed are placed as
-   white-space-separated list before the closing curly bracket, i.e.::
+  \macro PRUNE(set CHARSET, set RANGE):
+         \Intersection{{CHARSET} {RANGE}}
 
-      {PRUNE \P{Script=Latin} [\X0-\XFF]}
+helps to prune any character set ``CHARSET`` to a given range ``RANGE``.
+``\Intersection`` is a Quex command that computes, well, the intersection of
+two DFAs (section :ref:`sec-dfa-algebra`).  Again, a macro expansion is like a
+shorthand expansion, only that the arguments to be passed are placed as
+white-space-separated list before the closing curly bracket, i.e.::
 
-   delivers a character set that contains all latin letters below 255. The
-   expression ``\P{Script=Latin}`` aquires from the internal Unicode database
-   the set of all characters with the Unicode property ``Script=Latin``
-   (section :ref:`sec-unicode-properties`).
+  {PRUNE \P{Script=Latin} [\X0-\XFF]}
 
-   .. note::
-
-       Pattern names, themselves, do not enter any name space of the generated
-       source code.  They are only known inside the sections ``mode`` and
-       ``define``.
-
-   Regular expressions tend to get lengthy, complex, and hard to read.  The
-   limited ability of humans to reflect on complex issues
-   :cite:`Marois2005capacity` implies that error error-proneness increases with
-   complexity.  Thus, the reduction of patterns into meaningful sub-patterns is
-   essential for a robust design. Use macros and shorthands to divide and
-   conquer [#f4]_! 
-
-   .. describe \plot (flags) expression or filename
-
-   TODO
+delivers a character set that contains all latin letters below 255. The
+expression ``\P{Script=Latin}`` aquires from the internal Unicode database
+the set of all characters with the Unicode property ``Script=Latin``
+(section :ref:`sec-unicode-properties`).
 
 .. note::
 
-    The ``define`` section can be used to an extend that modes describe
-    patterns in terms of single shorthands or single macros.  As a consequence,
-    the pattern-action pairs become very readable.  Below, a boxed definition
-    of two example patterns ``WHITESPACE`` and ``IDENTIFIER`` displays the
-    idea.
-         
-    .. code-block:: cpp
+   Pattern names, themselves, do not enter any name space of the generated
+   source code.  They are only known inside the sections ``mode`` and
+   ``define``.
 
-        mode MINE {
-            {WHITESPACE}                   { } // do nothing
-            {IDENTIFIER \P{Script=Latin}}  => QUEX_TKN_IDENTIFIER(Lexeme);
-        }
+Regular expressions tend to get lengthy, complex, and hard to read.  The
+limited ability of humans to reflect on complex issues
+:cite:`Marois2005capacity` implies that error error-proneness increases with
+complexity.  Thus, the reduction of patterns into meaningful sub-patterns is
+essential for a robust design. Use macros and shorthands to divide and
+conquer [#f4]_! 
 
-    Following this strict approach supports the separation of *pattern
-    definition* and *pattern matching behavior*. 
+.. data:: \plot ['(' flags ')'] shorthand-name or file-name expression
+
+   Writes a state machine graph to a file in Graphviz format
+   :cite:`Ellson2001graphviz`.
+
+The ``\plot`` may be used to visualize results of regular expressions. It
+comes in two flavors. When no flag is set, or if the ``e`` flag is set,
+then it takes the name of a shorthand, and writes the according graph 
+into a file with its name suffixed by ``.dot``. For example,
+
+.. code-block:: cpp
+
+   define {
+      MINE   abc
+      \plot  MINE
+   }
+
+plots the state machine implemting the match of ``abc`` into the file
+``MINE.dot``. If the ``f`` flag is given, then the ``\plot`` command 
+expects a *file name* followed by an *expression* to plot. For example,
+
+.. code-block:: cpp
+
+   define {
+      MINE     abc
+      \plot(f) MINE.dot {MINE}
+   }
+
+does the exact same thing as the aforementioned example. The flags of the
+``\plot`` given in table :ref:`tab_flags_of_plot_command`.
+
+.. _tab_flags_of_plot_command:
+
+.. table:: Flags passed to ``\plot``.
+
+   ===============  ==============================================
+   Flag             Meaning
+   ===============  ==============================================
+   ``h`` (default)  Annotate with ``h``\ exadecimal numbers.
+   ``d``            Annotate with ``d``\ ecimal numbers.
+   ``c``            Annotate with unicode ``c``\ haracters.
+   ``s`` (default)  plot ``s``\ horthand.
+   ``f``            plot to ``f``\ ile.
+   ===============  ==============================================
+
+
+The ``define`` section can be used to an extend that modes describe
+patterns in terms of single shorthands or single macros.  As a consequence,
+the pattern-action pairs become very readable.  Below, a boxed definition
+of two example patterns ``WHITESPACE`` and ``IDENTIFIER`` displays the
+idea.
+     
+.. code-block:: cpp
+
+    mode MINE {
+        {WHITESPACE}                   { } // do nothing
+        {IDENTIFIER \P{Script=Latin}}  => QUEX_TKN_IDENTIFIER(Lexeme);
+    }
+
+Following this strict approach supports the separation of *pattern
+definition* and *pattern matching behavior*. 
 
 Token
 #####

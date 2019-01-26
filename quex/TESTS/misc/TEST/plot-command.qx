@@ -4,12 +4,12 @@ define {
     Xd a
     Xc a
     \plot (f)  tmp-f.dot  {X}
-    \plot (fh) tmp-fh.dot {X}
-    \plot (fc) tmp-fc.dot {X}
+    \plot(fh) tmp-fh.dot {X}
+    \plot (fc)tmp-fc.dot {X}
     \plot (fd) tmp-fd.dot {X}
 
     \plot      X
-    \plot (eh) Xh
-    \plot (ed) Xd
-    \plot (ec) Xc
+    \plot (sh)Xh
+    \plot(sd) Xd
+    \plot(sc)Xc
 }

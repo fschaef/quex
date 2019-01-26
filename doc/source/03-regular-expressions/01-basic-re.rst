@@ -391,14 +391,16 @@ Regular expressions can be modified by the following operations.
 .. describe:: \\C{ R } or \\C(flags){ R }
 
     Applies case folding for the given regular expression or character set 'R'.
-    This supports the definition of regular expressions that need to map upper
-    and lower case patterns, i.e.::
 
-           \C{select} 
 
-    matches for example:: 
+This supports the definition of regular expressions that need to map upper
+and lower case patterns, i.e.::
 
-           "SELECT", "select", "sElEcT", ...
+       \C{select} 
+
+matches for example:: 
+
+       "SELECT", "select", "sElEcT", ...
 
 The expression ``R`` passed to the case folding operation needs to fit 
 the environment in which it was called. If the case folding is applied
@@ -415,7 +417,7 @@ This is so, since ``[a-z]`` is a character set and ``\C``, therefore,
 produces a character set. ``[a-z]+`` is a state machine and, therefore
 ``\C`` delivers a state machine which cannot be used in ``[:`` ... ``:]``
 set expressions.  The algorithm for case folding follows Unicode Standard
-Annex #21 "CASE MAPPINGS", Section 1.3 :cite:`Unicode2015`. That is for
+Annex #21 "CASE MAPPINGS", Section 1.3 :cite:`Unicode2015`. For
 example, the character 'k' is not only folded to 'k' (0x6B) and 'K' (0x4B)
 but also to 'K' (0x212A).  Additionally, Unicode defines case foldings to
 multi character sequences, such as::
@@ -427,27 +429,24 @@ multi character sequences, such as::
         ﬃ   (FB03) --> f(0066)f(0066)i(0069)
         ﬗ   (FB17) --> մ(0574)խ(056D)
 
-As a speciality of the Turkish language, the 'i' with and without the dot
-are not the same. That is, a dot-less lowercase 'i' is folded to a dot-less 
-uppercase 'I' and a dotted 'i' is mapped to a dotted uppercase 'İ'. This 
-mapping, though, is mutually exclusive with the 'normal' case folding and 
-is not active by default. The following flags can be set in order to
-control the detailed case folding behavior:
+As a speciality of the Turkish language, the 'i' with and without the dot are
+not the same. That is, a dot-less lowercase 'i' is folded to a dot-less
+uppercase 'I' and a dotted 'i' is mapped to a dotted uppercase 'İ'. This
+mapping, though, is mutually exclusive with the 'normal' case folding and is
+not active by default. Table :ref:`_tab_flags_for_case_folding` describes the
+flags to control the detailed case folding behavior:
 
- .. describe:: s
+.. _tab_flags_for_case_folding:
 
-    The *s* flag enables simple case folding disabling the generation 
-    of multi-character sequences.
+.. table:: Flags passed to ``\C`` case folding.
 
- .. describe:: m
-
-    The *m* flag enables the case folding to multi-character sequences.
-    Since the result is a state machine, this flag is not available in
-    character set expressions. 
-
- .. describe:: t
-
-    By setting the *t* flag, the turkish case mapping is enabled. 
+   ======  =================================================
+   Flag    Enables
+   ======  =================================================
+   ``s``   ``s``\ imple case folding (no multi-characters).
+   ``m``   ``m``\ ulti-character sequence generation.
+   ``t``   ``t`` urkish case folding. 
+   ======  =================================================
 
 By default the flags *s* and *m* are set (i.e. ``\C{R}`` ≡ ``\C(sm){R}``)
 for patterns and *s* (i.e. ``\C{R}`` ≡ ``\C(s){R}``) for character sets.
@@ -461,21 +460,16 @@ example the case mapping for '\C{s}' consists not only of the letters 's'
 LONG S').  So if '\C{s}' is used while the lexatom size is setup to one byte,
 the result will exceed the numerical boundaries.
 
-
 .. describe:: \\TNot{R}
 
    Matches the *tersest complement* of ``R`` (``TNot`` is short for *tersest
    not*). This expression accepts when the first character appears that
-   lets the current lexeme be beyond what ``R``matches. 
+   lets wards off ``R`` from matching. 
 
-For example, let ``R`` be the pattern ``[x]+`` matching an arbitrary non-empty
-sequence of ``x``-s. The ``\TNot{P}`` applied on the character ``a`` immediately
-matches. The matching lexeme is ``a``. Given the sequence ``xxxxa``, the 
-'tersest not' matches ``xxxxa``, since only with the occurence of a, it is safe
-to say that the input does not match ``R``. The tersest not operation is closely
-related to the ``\\Not`` operator. However, it does not fit into the according 
-algebraic field.
-
+For example, `\TNot{abc}`` matches on an incoming ``z`` immediately, because a
+lexeme starting with ``z`` may never match ``abc``. When a sequence starts with
+``ab``, then ``\TNot{abc}`` matches only, if ``ab`` is followed by something
+different from ``c``. So, ``abz`` is a lexeme matched by ``\TNot{abc}``.
 
 
 Shorthand and Macro Expansion
