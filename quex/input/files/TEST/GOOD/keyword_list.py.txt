@@ -1,89 +1,88 @@
 ________________________________________________________
 
-keyword_list{ a; }
+keyword_list{ a }
 
-    'a' -> self.send(TOKEN_a);
-    Token Identifiers: 'a'
-    Token Identifiers(implicit): 'a'
+    'a' -> self.send(TOKEN_A);
+    Token Identifiers:  'A'
+    Token Identifiers(implicit): 'A'
 
 ________________________________________________________
 
-keyword_list(u)  { x; }
+keyword_list(u)  { x }
 
     'x' -> self.send(TOKEN_X);
-    Token Identifiers: 'X'
+    Token Identifiers:  'X'
     Token Identifiers(implicit): 'X'
 
 ________________________________________________________
 
-keyword_list(u)  { Z; }
+keyword_list(u)  { Z }
 
     'Z' -> self.send(TOKEN_Z);
-    Token Identifiers: 'Z'
+    Token Identifiers:  'Z'
     Token Identifiers(implicit): 'Z'
 
 ________________________________________________________
 
-keyword_list(l)  { x; }
+keyword_list(l)  { x }
 
     'x' -> self.send(TOKEN_x);
-    Token Identifiers: 'x'
+    Token Identifiers:  'x'
     Token Identifiers(implicit): 'x'
 
 ________________________________________________________
 
-keyword_list(l)  { Z; }
+keyword_list(l)  { Z }
 
     'Z' -> self.send(TOKEN_z);
-    Token Identifiers: 'z'
+    Token Identifiers:  'z'
     Token Identifiers(implicit): 'z'
 
 ________________________________________________________
 
-keyword_list(Nl) { Z; }
+keyword_list(Nl) { Z }
 
     'Z' -> self.send_text(TOKEN_z, LexemeNull, LexemeNull);
-    Token Identifiers: 'z'
+    Token Identifiers:  'z'
     Token Identifiers(implicit): 'z'
 
 ________________________________________________________
 
-keyword_list(Nu) { x; }
+keyword_list(Nu) { x }
 
     'x' -> self.send_text(TOKEN_X, LexemeNull, LexemeNull);
-    Token Identifiers: 'X'
-
+    Token Identifiers:  'X'
     Token Identifiers(implicit): 'X'
 
 ________________________________________________________
 
-keyword_list(i)  { x; }
+keyword_list(i)  { x }
+
     'x' -> self.send(TOKEN_x);
-    Token Identifiers: 'x'
-
+    Token Identifiers:  'x'
     Token Identifiers(implicit): 
 
 ________________________________________________________
 
-keyword_list(i)  { Z; }
+keyword_list(i)  { Z }
+
     'Z' -> self.send(TOKEN_Z);
-    Token Identifiers: 'Z'
-
+    Token Identifiers:  'Z'
     Token Identifiers(implicit): 
 
 ________________________________________________________
 
-keyword_list PREFIX_{ a; }
-    'a' -> self.send(TOKEN_PREFIX_a);
-    Token Identifiers: 'PREFIX_a'
+keyword_list PREFIX_{ a }
 
-    Token Identifiers(implicit): 'PREFIX_a'
+    'a' -> self.send(TOKEN_PREFIX_A);
+    Token Identifiers:  'PREFIX_A'
+    Token Identifiers(implicit): 'PREFIX_A'
 
 ________________________________________________________
 
-keyword_list(u)PREFIX_ { x; }
-    'x' -> self.send(TOKEN_PREFIX_X);
-    Token Identifiers: 'PREFIX_X'
+keyword_list(u)PREFIX_ { x }
 
+    'x' -> self.send(TOKEN_PREFIX_X);
+    Token Identifiers:  'PREFIX_X'
     Token Identifiers(implicit): 'PREFIX_X'
 

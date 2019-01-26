@@ -6,7 +6,8 @@ from   quex.engine.misc.tools                import all_isinstance
 from   quex.engine.misc.tools                import typed, \
                                                     flatten_list_of_lists
 import quex.engine.misc.error                as     error
-from   quex.engine.misc.file_in              import skip_whitespace, \
+from   quex.engine.misc.file_in              import check, \
+                                                    skip_whitespace, \
                                                     read_identifier, \
                                                     EndOfStreamException
 
@@ -19,13 +20,18 @@ def __get_mode_name_list():
     return blackboard.mode_db.keys()
 
 class SkipRangeData: 
-    def __init__(self, OpenerPattern, CloserPattern, CoreDict=None):
+    def __init__(self, OpenerPattern, CloserPattern, SuppressorPattern):
         self.opener_pattern = OpenerPattern
         self.closer_pattern = CloserPattern
+        self.closer_suppressor_pattern = SuppressorPattern
 
     def clone(self):
+        cloned_suppressor = None
+        if self.closer_suppressor_pattern is not None:
+            cloned_suppressor = self.closer_suppressor_pattern.clone()
         return SkipRangeData(self.opener_pattern.clone(),
-                             self.closer_pattern.clone())
+                             self.closer_pattern.clone(),
+                             cloned_suppressor)
 
 class Loopers:
     """Loopers -- loops that are integrated into the pattern state machine.
@@ -364,31 +370,30 @@ def __parse_range_skipper_option(fh, identifier, new_mode):
     """A non-nesting skipper can contain a full fledged regular expression as opener,
     since it only effects the trigger. Not so the nested range skipper-see below.
     """
+    def _parse(Identifier, Name, ShortName, fh):
+        skip_whitespace(fh)
+        pattern = regular_expression.parse(fh, 
+                                           Name=Identifier, Terminator=">", 
+                                           AllowAcceptanceOnNothingF=False,
+                                           AllowPreContextF=False)
+        _assert_pattern_constaints(pattern, Name, fh)
+        pattern.set_pattern_string("<%s %s>" % (identifier, ShortName))
+        return pattern
+
     # Range state machines only accept 'strings' not state machines
     # Pattern: opener 'white space' closer 'white space' '>'
-    skip_whitespace(fh)
-    opener_pattern = regular_expression.parse(fh, 
-                                              Name=identifier, Terminator=">", 
-                                              AllowAcceptanceOnNothingF=False,
-                                              AllowPreContextF=False)
-    _assert_pattern_constaints(opener_pattern, "Skip range opener", fh)
+    opener_pattern = _parse(identifier, "Skip range opener", "open", fh)
+    closer_pattern = _parse(identifier, "Skip range closer", "closer", fh)
 
-    skip_whitespace(fh)
-    closer_pattern = regular_expression.parse(fh, 
-                                              Name=identifier, Terminator=">",
-                                              AllowAcceptanceOnNothingF=False, 
-                                              AllowPreContextF=False)
-    _assert_pattern_constaints(closer_pattern, "Skip range closer", fh)
+    if check(fh, ">"):
+        suppressor_pattern = None
+    else:
+        suppressor_pattern = _parse(identifier, "Skip range closer suppressor", 
+                                   "closer suppressor", fh)
+        if not check(fh, ">"):
+            error.log("missing closing '>' for mode option '%s'" % identifier, fh)
 
-    opener_pattern.set_pattern_string("<%s open>" % identifier)
-    closer_pattern.set_pattern_string("<%s close>" % identifier)
-
-    # -- closer
-    skip_whitespace(fh)
-    if fh.read(1) != ">":
-        error.log("missing closing '>' for mode option '%s'" % identifier, fh)
-
-    return SkipRangeData(opener_pattern, closer_pattern)
+    return SkipRangeData(opener_pattern, closer_pattern, suppressor_pattern)
 
 def read_option_start(fh):
     skip_whitespace(fh)

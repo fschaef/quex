@@ -13,6 +13,7 @@ mode X :
     }
 
     on_failure {
+        self.error_code_clear_this(&self, E_Error_OnFailure);
         printf("on_failure:     {}\n");
     }
 

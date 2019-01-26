@@ -378,7 +378,7 @@ def __parse_keyword_list(new_mode, fh):
             error.log("Cannot convert regular expression into identifier.", fh)
 
 
-    flags = optional_flags(fh, "keyword_list", "uN", 
+    flags = optional_flags(fh, "keyword_list", "u", 
                            {"u": "(default) make correspondent token identifiers uppercase.",
                             "l": "make correspondent token identifiers lowercase.",
                             "N": "(default) pass LexemeNull to token contructor.",

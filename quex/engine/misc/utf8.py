@@ -67,7 +67,7 @@ def unicode_to_pretty_utf8(Code, QuoteF=True):
 
     if utf8_char_db.has_key(Code): return utf8_char_db[Code]
     elif Code < ord(' '):          return "\\" + repr(Code) #  from ' ' to '9' things are 'visible'
-    elif QuoteF:
+    elif not QuoteF:
         char_str = "".join(map(chr, unicode_to_utf8(Code)))
     else:
         char_str = "".join(["'"] + map(chr, unicode_to_utf8(Code)) + ["'"])

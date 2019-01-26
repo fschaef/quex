@@ -29,6 +29,6 @@ def test(Command, Txt):
         action_str  = pap.action().get_text()
         print "    '%s' -> %s" % (pattern_str, action_str)
 
-    print "    Token Identifiers: %s" % repr(sorted(token_id_db.keys())).replace("[", "").replace("]", "")
-    print "    Token Identifiers(implicit): %s" % repr([x[0] for x in token_id_implicit_list]).replace("[", "").replace("]", "")
+    print "    Token Identifiers: %s" % repr(sorted(token_id_db.keys())).replace("[", "").replace("]", "").replace("u'"," '")
+    print "    Token Identifiers(implicit): %s" % repr([x[0] for x in token_id_implicit_list]).replace("[", "").replace("]", "").replace("u'", "'")
     print
