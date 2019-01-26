@@ -1,5 +1,8 @@
+-- three types of complement: \Not, \TNot (tersest not), \WNot (while not)
+
 -- explain all error codes.
    undefined handler => error code and tkn termination
+
 -- Mention: Howto generate greedy-match like behavior with 
      on_failure { self.undo(); goto NEXT_MODE; }
    see 15-FuzzyMatch/spelling.qx

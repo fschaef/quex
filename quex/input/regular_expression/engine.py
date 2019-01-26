@@ -33,6 +33,7 @@ import quex.engine.state_machine.algorithm.beautifier         as beautifier
 import quex.engine.state_machine.algorithm.nfa_to_dfa         as nfa_to_dfa
 import quex.engine.state_machine.algebra.sanitizer            as sanitizer
 import quex.engine.state_machine.algebra.complement           as complement
+import quex.engine.state_machine.algebra.complement_variants  as complement_variants
 import quex.engine.state_machine.algebra.reverse              as reverse
 import quex.engine.state_machine.algebra.intersection         as intersection
 import quex.engine.state_machine.algebra.difference           as difference
@@ -594,11 +595,11 @@ def snap_tersest_complement(stream, PatternDict):
     pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "tersest complement operator", "TNot")
     if len(pattern_list) == 1: tmp = pattern_list[0]
     else:                      tmp = union.do(pattern_list)
-    return complement.do_tersest(tmp)
+    return complement_variants.do_tersest(tmp)
 
-def snap_until_cmd(stream, PatternDict):
+def snap_while_complement(stream, PatternDict):
     result = snap_curly_bracketed_expression(stream, PatternDict, "until operator", "Until")[0]
-    return until.do(result)
+    return complement_variants.do_while(result)
 
 def snap_begin(stream, PatternDict):
     return snap_two_or_union_of_more_state_machines(derived.is_begin, 
@@ -918,8 +919,8 @@ CommandDB = {
    "LeaveBegin":   snap_leave_begin,
    "LeaveEnd":     snap_leave_end,
    #
-   "TNot":         snap_tersest_not,
-   "Until":        snap_until_cmd,
+   "TNot":         snap_tersest_complement,
+   "WNot":         snap_while_complement,
    #
    # Edit Distance / Levenstein Distance
    "EdInsert":        snap_ed_insertion,

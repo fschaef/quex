@@ -10,18 +10,10 @@ ALGEBRAIC RELATIONS:
 
 (C) 2013-2016 Frank-Rene Schaefer
 """
-from   quex.engine.misc.interval_handling      import NumberSet_All
-from   copy import deepcopy
+from quex.engine.misc.interval_handling import NumberSet_All
+from copy                               import deepcopy
 
 def do(SM):
-    """Matches the any lexeme that does not match SM."""
-    return _core(SM, RecursionF=True)
-
-def do_tersest(SM):
-    """Matches the shortest lexeme that does not match SM."""
-    return _core(SM, RecursionF=False)
-
-def _core(SM, RecursionF):
     """RETURNS: A state machines that matches anything which is 
                 not matched by SM.
 
@@ -38,10 +30,9 @@ def _core(SM, RecursionF):
 
     result = deepcopy(SM) # Not clone, state indices MUST be SAME!
 
-    accept_all_state_index = result.create_new_state(AcceptanceF=True) 
-    if RecursionF:
-        result.add_transition(accept_all_state_index, NumberSet_All(), 
-                              accept_all_state_index)
+    accept_on_drop_out_si = result.create_new_state(AcceptanceF=True) 
+    result.add_transition(accept_on_drop_out_si, NumberSet_All(), 
+                          accept_on_drop_out_si)
 
     for state_index, state in SM.states.iteritems():
         result_state = result.states[state_index]
@@ -49,7 +40,9 @@ def _core(SM, RecursionF):
         # drop-out --> transition to 'Accept-All' state.
         drop_out_trigger_set = state.target_map.get_drop_out_trigger_set_union()
         if not drop_out_trigger_set.is_empty():
-            result_state.add_transition(drop_out_trigger_set, accept_all_state_index)
+            result_state.add_transition(drop_out_trigger_set, 
+                                        accept_on_drop_out_si)
+        # All other transitions are forgotten in result
 
     # acceptance state     --> non-acceptance state.
     # non-acceptance state --> acceptance state.

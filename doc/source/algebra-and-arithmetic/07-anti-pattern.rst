@@ -1,4 +1,4 @@
-The Anti-Pattern
+NO LONGER EXISTS: Remove The Anti-Pattern, replaced by \TNot
 ================
 
 .. describe:: \\A{P}

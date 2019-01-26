@@ -130,6 +130,10 @@ The key sections to describe a lexer's behavior are ``start``,  ``mode``, and
    essential for a robust design. Use macros and shorthands to divide and
    conquer [#f4]_! 
 
+   .. describe \plot (flags) expression or filename
+
+   TODO
+
 .. note::
 
     The ``define`` section can be used to an extend that modes describe

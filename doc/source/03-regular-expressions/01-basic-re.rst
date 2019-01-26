@@ -218,6 +218,10 @@ system. An elementary regular expression denotes a regular expression that
 is described by a character or a character set. It corresponds to the
 transition condition from one source state to one target state in a DFA [#f2]_. 
 
+Any character specified as character code, i.e. using `\`, `\x`, `\X`, or `\U`
+is considered to be a Unicode code point. For ranges below 0x7F, this is
+identical to the ASCII encoding. 
+
 
 Composition
 ###########
@@ -396,71 +400,83 @@ Regular expressions can be modified by the following operations.
 
            "SELECT", "select", "sElEcT", ...
 
-    The expression ``R`` passed to the case folding operation needs to fit 
-    the environment in which it was called. If the case folding is applied
-    in a character set expression, then its content must be a character
-    set expression, i.e.::
+The expression ``R`` passed to the case folding operation needs to fit 
+the environment in which it was called. If the case folding is applied
+in a character set expression, then its content must be a character
+set expression, i.e.::
 
-               [:\C{[a-z]]}:]   // is correct!
+           [:\C{[a-z]]}:]   // is correct!
 
-    but::
+but::
 
-               [:\C{[a-z]+)}:]  // is wrong!
+           [:\C{[a-z]+)}:]  // is wrong!
 
-    This is so, since ``[a-z]`` is a character set and ``\C``, therefore,
-    produces a character set. ``[a-z]+`` is a state machine and, therefore
-    ``\C`` delivers a state machine which cannot be used in ``[:`` ... ``:]``
-    set expressions.  The algorithm for case folding follows Unicode Standard
-    Annex #21 "CASE MAPPINGS", Section 1.3 :cite:`Unicode2015`. That is for
-    example, the character 'k' is not only folded to 'k' (0x6B) and 'K' (0x4B)
-    but also to 'K' (0x212A).  Additionally, Unicode defines case foldings to
-    multi character sequences, such as::
+This is so, since ``[a-z]`` is a character set and ``\C``, therefore,
+produces a character set. ``[a-z]+`` is a state machine and, therefore
+``\C`` delivers a state machine which cannot be used in ``[:`` ... ``:]``
+set expressions.  The algorithm for case folding follows Unicode Standard
+Annex #21 "CASE MAPPINGS", Section 1.3 :cite:`Unicode2015`. That is for
+example, the character 'k' is not only folded to 'k' (0x6B) and 'K' (0x4B)
+but also to 'K' (0x212A).  Additionally, Unicode defines case foldings to
+multi character sequences, such as::
 
-            ΐ   (0390) --> ι(03B9)̈(0308)́(0301)
-            ŉ   (0149) --> ʼ(02BC)n(006E)
-            I   (0049) --> i(0069), İ(0130), ı(0131), i(0069)̇(0307)
-            ﬀ   (FB00) --> f(0066)f(0066)
-            ﬃ   (FB03) --> f(0066)f(0066)i(0069)
-            ﬗ   (FB17) --> մ(0574)խ(056D)
+        ΐ   (0390) --> ι(03B9)̈(0308)́(0301)
+        ŉ   (0149) --> ʼ(02BC)n(006E)
+        I   (0049) --> i(0069), İ(0130), ı(0131), i(0069)̇(0307)
+        ﬀ   (FB00) --> f(0066)f(0066)
+        ﬃ   (FB03) --> f(0066)f(0066)i(0069)
+        ﬗ   (FB17) --> մ(0574)խ(056D)
 
-    As a speciality of the Turkish language, the 'i' with and without the dot
-    are not the same. That is, a dot-less lowercase 'i' is folded to a dot-less 
-    uppercase 'I' and a dotted 'i' is mapped to a dotted uppercase 'İ'. This 
-    mapping, though, is mutually exclusive with the 'normal' case folding and 
-    is not active by default. The following flags can be set in order to
-    control the detailed case folding behavior:
+As a speciality of the Turkish language, the 'i' with and without the dot
+are not the same. That is, a dot-less lowercase 'i' is folded to a dot-less 
+uppercase 'I' and a dotted 'i' is mapped to a dotted uppercase 'İ'. This 
+mapping, though, is mutually exclusive with the 'normal' case folding and 
+is not active by default. The following flags can be set in order to
+control the detailed case folding behavior:
 
-     .. describe:: s
+ .. describe:: s
 
-        The *s* flag enables simple case folding disabling the generation 
-        of multi-character sequences.
+    The *s* flag enables simple case folding disabling the generation 
+    of multi-character sequences.
 
-     .. describe:: m
+ .. describe:: m
 
-        The *m* flag enables the case folding to multi-character sequences.
-        Since the result is a state machine, this flag is not available in
-        character set expressions. 
+    The *m* flag enables the case folding to multi-character sequences.
+    Since the result is a state machine, this flag is not available in
+    character set expressions. 
 
-     .. describe:: t
+ .. describe:: t
 
-        By setting the *t* flag, the turkish case mapping is enabled. 
-    
-    By default the flags *s* and *m* are set (i.e. ``\C{R}`` ≡ ``\C(sm){R}``)
-    for patterns and *s* (i.e. ``\C{R}`` ≡ ``\C(s){R}``) for character sets.
-    Characters that are beyond the scope of the current encoding or input
-    character byte width are cut out. 
+    By setting the *t* flag, the turkish case mapping is enabled. 
 
-.. note::
+By default the flags *s* and *m* are set (i.e. ``\C{R}`` ≡ ``\C(sm){R}``)
+for patterns and *s* (i.e. ``\C{R}`` ≡ ``\C(s){R}``) for character sets.
+Characters that are beyond the scope of the current encoding or input
+character byte width are cut out. 
 
-   Some case mappings may be supprising and trigger unexpected notifications.
-   For example the case mapping for '\C{s}' consists not only of the letters
-   's' (0x53) and 'S' (0x73) but also of 'ſ' (0x17F for Unicode 'LATIN SMALL
-   LETTER LONG S').  So if '\C{s}' is used while the lexatom size is setup to
-   one byte, the result will exceed the numerical boundaries.
 
-Any character specified as character code, i.e. using `\`, `\x`, `\X`, or `\U`
-is considered to be a Unicode code point. For ranges below 0x7F, this is
-identical to the ASCII encoding. 
+Some case mappings may be supprising and trigger unexpected notifications.  For
+example the case mapping for '\C{s}' consists not only of the letters 's'
+(0x53) and 'S' (0x73) but also of 'ſ' (0x17F for Unicode 'LATIN SMALL LETTER
+LONG S').  So if '\C{s}' is used while the lexatom size is setup to one byte,
+the result will exceed the numerical boundaries.
+
+
+.. describe:: \\TNot{R}
+
+   Matches the *tersest complement* of ``R`` (``TNot`` is short for *tersest
+   not*). This expression accepts when the first character appears that
+   lets the current lexeme be beyond what ``R``matches. 
+
+For example, let ``R`` be the pattern ``[x]+`` matching an arbitrary non-empty
+sequence of ``x``-s. The ``\TNot{P}`` applied on the character ``a`` immediately
+matches. The matching lexeme is ``a``. Given the sequence ``xxxxa``, the 
+'tersest not' matches ``xxxxa``, since only with the occurence of a, it is safe
+to say that the input does not match ``R``. The tersest not operation is closely
+related to the ``\\Not`` operator. However, it does not fit into the according 
+algebraic field.
+
+
 
 Shorthand and Macro Expansion
 #############################

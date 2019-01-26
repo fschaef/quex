@@ -1,0 +1,172 @@
+____________________________________________________
+--- ORIGINAL: 
+
+y
+
+--- RESULT:
+
+init-state = 0L
+00000 A
+     == [-oo, x], [z, oo] ==> 00000
+    
+
+
+--- TEST SEQUENCES:
+
+
+    |a|b|c|y|
+          A ^
+
+    |a|b|c|y|y|
+          A ^  
+
+    |a|b|c|y|a|
+          A ^  
+
+    |a|b|c|a|y|
+            A ^
+
+    |y|
+    A ^
+
+    |y|y|
+    A ^  
+
+    |y|a|
+    A ^  
+
+    |a|y|
+      A ^
+____________________________________________________
+--- ORIGINAL: 
+
+yy
+
+--- RESULT:
+
+init-state = 0L
+00000 A
+     == [-oo, x], [z, oo] ==> 00000
+     == y ==> 00001
+    
+00001 
+     == [-oo, x], [z, oo] ==> 00000
+    
+
+
+--- TEST SEQUENCES:
+
+
+    |a|b|c|y|y|
+          A   ^
+
+    |a|b|c|y|y|y|
+          A   ^  
+
+    |a|b|c|y|y|a|
+          A   ^  
+
+    |a|b|c|a|y|y|
+            A   ^
+
+    |y|y|
+    A   ^
+
+    |y|y|y|
+    A   ^  
+
+    |y|y|a|
+    A   ^  
+
+    |a|y|y|
+      A   ^
+____________________________________________________
+--- ORIGINAL: 
+
+xy
+
+--- RESULT:
+
+init-state = 0L
+00000 A
+     == [-oo, w], [y, oo] ==> 00000
+     == x ==> 00001
+    
+00001 
+     == [-oo, x], [z, oo] ==> 00000
+    
+
+
+--- TEST SEQUENCES:
+
+
+    |a|b|c|x|y|
+          A   ^
+
+    |a|b|c|x|y|y|
+          A   ^  
+
+    |a|b|c|x|y|a|
+          A   ^  
+
+    |a|b|c|a|x|y|
+            A   ^
+
+    |x|y|
+    A   ^
+
+    |x|y|y|
+    A   ^  
+
+    |x|y|a|
+    A   ^  
+
+    |a|x|y|
+      A   ^
+____________________________________________________
+--- ORIGINAL: 
+
+yyy
+
+--- RESULT:
+
+init-state = 0L
+00000 A
+     == [-oo, x], [z, oo] ==> 00000
+     == y ==> 00001
+    
+00001 
+     == [-oo, x], [z, oo] ==> 00000
+     == y ==> 00002
+    
+00002 
+     == [-oo, x], [z, oo] ==> 00000
+    
+
+
+--- TEST SEQUENCES:
+
+
+    |a|b|c|y|y|y|
+          A     ^
+
+    |a|b|c|y|y|y|y|
+          A     ^  
+
+    |a|b|c|y|y|y|a|
+          A     ^  
+
+    |a|b|c|a|y|y|y|
+            A     ^
+
+    |y|y|y|
+    A     ^
+
+    |y|y|y|y|
+    A     ^  
+
+    |y|y|y|a|
+    A     ^  
+
+    |a|y|y|y|
+      A     ^
