@@ -29,8 +29,8 @@ TEST                                                                 <no date>
                        iconv .........................................[OK]
                        icu ...........................................[OK]
     2001787 RE Problem with inverted whitespace
-        bug-2001787.sh iconv .......................................[FAIL]
-                       icu .........................................[FAIL]
+        bug-2001787.sh iconv .........................................[OK]
+                       icu ...........................................[OK]
     2002070 Output buffer overflow
         bug-2002070.sh iconv .........................................[OK]
                        icu ...........................................[OK]
@@ -71,7 +71,7 @@ TEST                                                                 <no date>
     3486388 0.61.2 Need better errmsg when incorrectly using 2 Lexers at once
         bug-3486388.sh ...............................................[OK]
     3495127 Event Handler on_after_match
-        feature-3495127.sh queue ...................................[FAIL]
+        feature-3495127.sh queue .....................................[OK]
     3503831 0.61.2 Missleading error message in anti-pattern A{foo$}
         bug-3503831.sh ...............................................[OK]
     3504730 0.61.2 Post condition with OR causes crash
@@ -88,13 +88,13 @@ TEST                                                                 <no date>
                        PathTemplateCompression .......................[OK]
                        TemplateCompression ...........................[OK]
     3392478 UTF-8 Backward Input Position Detection Error
-        bug-3392478.sh .............................................[FAIL]
+        bug-3392478.sh ...............................................[OK]
 
  * dlazesz:
 
     261 Track Analysis--dangerous paths.
-        bug-261.sh 1 ...............................................[FAIL]
-                   2 ...............................................[FAIL]
+        bug-261.sh 1 .................................................[OK]
+                   2 .................................................[OK]
     3510261 0.61.2 Failed ydd (0xFF) and begin of line pattern
         bug-3510261.sh ...............................................[OK]
 
@@ -138,7 +138,7 @@ TEST                                                                 <no date>
                        funny_comments ................................[OK]
                        shell_comments ................................[OK]
     2209142 0.33.1-pre-release: RE not suited for comment elimination
-        bug-2209142.sh error .......................................[FAIL]
+        bug-2209142.sh error .........................................[OK]
                        good ..........................................[OK]
     2277660 character count pre-determination
         bug-2277660.sh ...............................................[OK]
@@ -154,15 +154,15 @@ TEST                                                                 <no date>
     3038088 token_id = numeric value
         feature-3038088.sh ...........................................[OK]
     3039173 On Mismatch: abort()
-        feature-3039173.sh .........................................[FAIL]
+        feature-3039173.sh ...........................................[OK]
     3082041 0.52.4 Buffer Memory Size not Accepted
         bug-3082041.sh ...............................................[OK]
     3102035 0.55.1 Weird Setup causes Duplicate State Label
         bug-3102035.sh 1 .............................................[OK]
                        2 .............................................[OK]
                        3 .............................................[OK]
-                       4 ...........................................[FAIL]
-                       5 ...........................................[FAIL]
+                       4 .............................................[OK]
+                       5 .............................................[OK]
     3157923 Memory Leak by Components
         bug-3157923.sh ...............................................[OK]
     3513568 0.62.2 Memory Leak when using ICU
@@ -238,14 +238,14 @@ TEST                                                                 <no date>
  * nazim-can-bedir:
 
     2896732 0.46.2 - Memory leak
-        bug-2896732.sh .............................................[FAIL]
+        bug-2896732.sh ...............................................[OK]
 
  * nobody:
 
     2395200 assert  in QuexLexatomLoader_load_forward (The StrangeStream Issue)
         bug-2395200.sh lexer .........................................[OK]
     2841726 0.44.2 Unknown exception on unicode properties
-        bug-2841726.sh .............................................[FAIL]
+        bug-2841726.sh ...............................................[OK]
     2891125 0.45.1 bug in -- version
         bug-2891125.sh ...............................................[OK]
     2894648 0.46.2 Backslashed . is unknown to quex
@@ -373,7 +373,7 @@ TEST                                                                 <no date>
     1892227 accepted as identifiers in def
         bug-1892227.sh ...............................................[OK]
     1892809 0.20.4 \x, \X, \U accept too many digits
-        bug-1892809.sh .............................................[FAIL]
+        bug-1892809.sh ...............................................[OK]
     1893849 0.20.5 allows engine names that are not valid identifiers
         bug-1893849.sh ...............................................[OK]
     1893874 Missing colon in mode definition crashes 0.20.5
@@ -466,7 +466,7 @@ TEST                                                                 <no date>
                            Normal ....................................[OK]
                            NotExist ..................................[OK]
     2163753 0.32.1 Incorrect on_failure behavior
-        bug-2163753.sh .............................................[FAIL]
+        bug-2163753.sh ...............................................[OK]
 
  * yaroslavkrv:
 
@@ -491,25 +491,10 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] bug-2001787.sh _ iconv
-                        \__ icu
-    [FAIL] feature-3495127.sh _ queue
-    [FAIL] bug-3392478.sh
-    [FAIL] bug-261.sh _ 1
-                    \__ 2
-    [FAIL] bug-2209142.sh _ error
-    [FAIL] feature-3039173.sh
-    [FAIL] bug-3102035.sh _ 4
-                        \__ 5
-    [FAIL] bug-2896732.sh
-    [FAIL] bug-2841726.sh
-    [FAIL] bug-1892809.sh
-    [FAIL] bug-2163753.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -1077,6 +1062,10 @@ quex/TESTS/documentation/TEST                                        <no date>
  * Command Line Option Documentation
         command_line_options-verify-doc.py man .......................[OK]
                                            sphinx ....................[OK]
+ * Completeness of Event Handler description
+        event_handlers.py error-flags ................................[OK]
+                          existing ...................................[OK]
+                          mentioned ..................................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
@@ -1208,7 +1197,7 @@ quex/TESTS/event-handling/TEST                                       <no date>
  * Matching:
 
     on_failure, on_match, on_after_match
-        on_match.qx failure ........................................[FAIL]
+        on_match.qx failure ..........................................[OK]
                     match ............................................[OK]
 
  * Mode Transitions:
@@ -1223,12 +1212,10 @@ quex/TESTS/event-handling/TEST                                       <no date>
                       2 ..............................................[OK]
                       3 ..............................................[OK]
                       error ..........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] on_match.qx _ failure
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                  Include Stack                                 
@@ -1389,6 +1376,8 @@ quex/TESTS/misc/TEST                                                 <no date>
                                             PRE_X ....................[OK]
                                             PRE_X_DTC ................[OK]
                                             PRE_X_PC .................[OK]
+ * Command '\plot' in section 'define'
+        plot-command.sh ..............................................[OK]
  * Customized codec files (option --encoding-file)
         customized_codec.sh ..........................................[OK]
  * FSM DFA_State Tracer
@@ -1564,13 +1553,11 @@ quex/TESTS/token-policies/TEST                                       <no date>
     Pseudo Analysis
         queue.exe ....................................................[OK]
     Real Analysis
-        queue-real.exe .............................................[FAIL]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] queue-real.exe
+        queue-real.exe ...............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                  FSM Code Base                                 
@@ -2064,13 +2051,11 @@ quex/input/files/TEST                                                <no date>
     abridgement
         abridgement.py ...............................................[OK]
     keyword_list
-        keyword_list.py ............................................[FAIL]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] keyword_list.py
+        keyword_list.py ..............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                           Regular Expression Parsing                           
@@ -2084,6 +2069,9 @@ quex/input/regular_expression/TEST                                   <no date>
                           set ........................................[OK]
  * DFA Pattern Matching
         test-pattern-matching.py .....................................[OK]
+ * DNA/RNA Nomenclature for incompletely specified bases
+        test-DNA-RNA.py DNA ..........................................[OK]
+                        RNA ..........................................[OK]
  * Operations
         test-operations.py 0 .........................................[OK]
                            1 .........................................[OK]
@@ -3589,7 +3577,7 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-       14  240   [FAIL] TEST                                                          
+           240     [OK] TEST                                                          
            59      [OK] demo/C/TEST                                                   
            59      [OK] ..../Cpp/TEST                                                 
            4       [OK] ..../TEST                                                     
@@ -3597,20 +3585,20 @@ SUMMARY:
         2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../did-you-mean/TEST                                  
-           2       [OK] ........../documentation/TEST                                 
+           5       [OK] ........../documentation/TEST                                 
            6       [OK] ........../drop-outs/TEST                                     
         4  6     [FAIL] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-        1  48    [FAIL] ........../event-handling/TEST                                
+           48      [OK] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
            21      [OK] ........../indentation_count/TEST                             
            8       [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
-           33      [OK] ........../misc/TEST                                          
+           34      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            5       [OK] ........../token-class/TEST                                   
-        1  2     [FAIL] ........../token-policies/TEST                                
+           2       [OK] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
            11      [OK] ......................./struct/TEST                           
@@ -3644,19 +3632,19 @@ SUMMARY:
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
-        1  2     [FAIL] ........../files/TEST                                         
-           34      [OK] ........../regular_expression/TEST                            
+           2       [OK] ........../files/TEST                                         
+           36      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _____  _           
-    |  ___|_ _(_) |___     |___ / / |    __  __
-    | |_ / _` | | / __|      |_ \ | |    \ \/ /
-    |  _| (_| | | \__ \     ___) || |     >  < 
-    |_|  \__,_|_|_|___/    |____/ |_|    /_/\_\
-                                                                   (1808 tests)
+     _____     _ _          _  _  _            
+    |  ___|_ _(_) |___     / || || |     __  __
+    | |_ / _` | | / __|    | || || |_    \ \/ /
+    |  _| (_| | | \__ \    | ||__   _     >  < 
+    |_|  \__,_|_|_|___/    |_|   |_|     /_/\_\
+                                                                   (1814 tests)
 
 ===============================================================================
