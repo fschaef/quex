@@ -60,7 +60,7 @@ def DFA_from_SequenceList(SequenceList):
 
 def DFA_print_SequenceList(dfa, MaxLoopN, Indent="", SetF=False):
     def str_char(C):
-        if C > 0 and C < 0xFFFF: return unichr(C)
+        if C > 0 and C < 0xFFFF: return eval("u'\U%08X'" % C)
         else:           return "\\x%04X" % C
     def str_this(X):
         if X is None: 

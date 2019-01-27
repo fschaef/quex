@@ -28,7 +28,7 @@ if "--hwut-info" in sys.argv:
     sys.exit()
 
 
-doc_file_name   = "%s/doc/source/04-modes/01-event-handlers.rst" % os.environ["QUEX_PATH"] 
+doc_file_name   = "%s/doc/source/04-modes/event-handlers.rst" % os.environ["QUEX_PATH"] 
 
 ok_f = True
 count = 0
@@ -80,15 +80,20 @@ elif "error-flags" in sys.argv:
     txt = open(doc_file_name, "rb").read()
     begin_f   = False
     count_bar = 0
-    doc_db = {}
+    doc_db    = {}
     for line in txt.splitlines():
-        if   "event handler" in line and "error code" in line: begin_f = True; continue
-        elif begin_f and "=======" in line: count_bar += 1; continue
-        elif not count_bar: continue
-        elif count_bar > 1: break
-        elif not line: continue
+        if   "event handler" in line and "error code" in line: begin_f = True; count_bar = 0; continue
+        if begin_f and "=======" in line: count_bar += 1; continue
+        if not count_bar: continue
+        if count_bar > 1: break
+        if not line: continue
         fields = line.replace("``", "").strip().split()
         doc_db[fields[0]] = fields[1]
+
+    if not doc_db:
+        print "#No event-handler error-code table found in"
+        print "# file '%s'" % doc_file_name
+        assert False
 
     print "(*) All documented errors are in database"
     db = { True: "  [OK]", False: "[FAIL]" }

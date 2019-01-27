@@ -45,6 +45,11 @@ example_db = {
    "Stem":         "\Stem{a(b+)}",
    "Crown":        "\Crown{ab+}",
    #
+   "DNA":          "\DNA{GATNC}",
+   "RNA":          "\RNA{GAUC}",
+   #
+   "TNot":         "\TNot{abc}",
+   #
    "Begin":        "\Begin{123 12}",
    "End":          "\End{123 23}",
    "In":           "\In{123 2}",
@@ -87,7 +92,7 @@ def test(Cmd, TestString):
 
 
 # for cmd in ("X","x"):
-for cmd in core.CommandDB:
+for cmd in sorted(core.CommandDB):
     example_txt = example_db[cmd]
     assert (isinstance(example_txt, str) and example_txt.find(cmd) != -1) \
            or all(txt.find(cmd) != -1 for txt in example_txt)

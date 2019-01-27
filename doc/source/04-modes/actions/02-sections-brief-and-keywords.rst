@@ -159,9 +159,10 @@ reported as `QUEX_TKN_word`.
 
 The requirements on the DFAs in the keyword list is that they match only a
 single lexeme, that the first letter falls has the Unicode Property *ID_Start*
-and the second character has the Unicode Property *ID_Continue*.  Any means 
-syntactical means mentioned in the previous chapters may be used to describe
-them. For example,
+plus the ``_`` which is not included in *ID_Start*, at the time of this
+writing.  The second character has the Unicode Property *ID_Continue*.  Any
+means syntactical means mentioned in the previous chapters may be used to
+describe them. For example,
 
 .. code-block:: cpp
 

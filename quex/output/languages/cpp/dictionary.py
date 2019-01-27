@@ -1322,7 +1322,8 @@ class Language(dict):
         return self.RAISE_ERROR_FLAG(self.error_code_db[IncidenceId])
 
     def suspicious_RETURN_in_event_handler(self, IncidenceId, EventHandlerTxt):
-        if IncidenceId not in self.error_code_db: return False
+        if     IncidenceId not in self.error_code_db \
+           and IncidenceId != E_IncidenceIDs.END_OF_STREAM: return False
         return self.__re_FLUSH.search(EventHandlerTxt) is not None
 
     def EXIT_ON_TERMINATION(self):
