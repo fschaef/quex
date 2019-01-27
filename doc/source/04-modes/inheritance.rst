@@ -91,13 +91,12 @@ behavior to what is expected from the base mode.
 
 *Entry- and Exit-Permissions*
 
-The tags ``<entry: ...>`` and ``<exit: ...>`` are a feature to setup guarded
-promises about from where an to where mode transitions may happen. Their goal
-is to make mode transitions transparent and containable. The influence of
-inheritance is now investigated when it occurs at the mode of origin and the
-destination mode of a transition. In the following let ``BASE`` be a mode from
-which ``DERIVED`` is derived. Let ``X`` be a some mode unrelated to ``BASE``
-and ``DERIVED``.
+The tags ``<entry: ...>`` and ``<exit: ...>`` help to guard from where to where
+mode transitions may happen and support transparancy and containability of mode
+transitions. The following paragraphs show the influence of inheritance when it
+occurs at the start or the terminal of a transition. In the following let
+``BASE`` be a mode from which ``DERIVED`` is derived. Let ``X`` be a some mode
+unrelated to ``BASE`` and ``DERIVED``.
 
 Figure :ref:`fig_inheritance_in_starting_mode` shows a mode ``BASE`` and its
 derived mode ``DERIVED`` as starting modes to a destination mode ``X``.

@@ -1,16 +1,18 @@
 if [[ "$1" = "--hwut-info" ]]; then
     echo "Inheritance and transitions;"
-    echo "CHOICES: inheritance@start, inheritance@destination;"
+    echo "CHOICES: @start, @destination;"
     exit
 fi
 
 
 case $1 in 
-    inheritance@start)
+    @start)
+        quex -i inheritance-at-start.qx
+        quex -i inheritance-at-start2.qx
         ;;
-    inheritance@destination)
+    @destination)
+        quex -i inheritance-at-destination.qx
         ;;
 esac
 
-quex -i inheritance-at-destination.qx
 

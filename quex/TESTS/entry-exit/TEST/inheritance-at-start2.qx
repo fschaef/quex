@@ -1,0 +1,8 @@
+
+mode BASE    : <entry: X Y> { keyword_list { letter } } 
+mode DERIVED : BASE         { keyword_list { bretter } }  
+
+// RULE: derived mode does not inherit 'entry from X' from base mode. 
+mode Y       : <exit: DERIVED> { 
+    keyword_list { letter } "go" => GOTO(DERIVED); 
+} 
