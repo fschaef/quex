@@ -188,7 +188,7 @@ class OptionDB(dict):
 
         return result
 
-    def finalize(self):
+    def finalize(self, DerivedModeNameDb):
         """RETURNS: [0] "inheritable" --> "no", "yes", "only"
                     [1] "exit"    --> list of exit mode names
                     [2] "entry"   --> list of entry mode names
@@ -201,9 +201,14 @@ class OptionDB(dict):
                           self.value_list("skip_nested_range"),
                           self.value("indentation"))
         ca_map  = self.value("counter")
+
+        # Entry from base includes entry permission from derived.
+        entry_mode_name_list = list(set(flatten_list_of_lists(
+            DerivedModeNameDb[mode_name] for mode_name in self.value_list("entry")
+        )))
         return self.value("inheritable"), \
                self.value_list("exit"),   \
-               self.value_list("entry"),  \
+               entry_mode_name_list,      \
                loopers,                   \
                ca_map
 

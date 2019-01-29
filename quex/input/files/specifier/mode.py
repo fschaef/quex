@@ -14,7 +14,8 @@ from   quex.engine.incidence_db                          import IncidenceDB
 from   quex.engine.pattern                               import Pattern           
 from   quex.engine.mode                                  import Mode           
 import quex.engine.misc.error                            as     error
-from   quex.engine.misc.tools                            import typed
+from   quex.engine.misc.tools                            import typed, \
+                                                                flatten_list_of_lists
 
 import quex.blackboard as     blackboard
 
@@ -181,32 +182,27 @@ class Mode_PrepPrep:
                             SourceRef.from_FileHandle(fh, self.name))
         )
 
-    def finalize(self, ModePrepPrepDb):
+    def finalize(self, BaseModeSequence, DerivedModeNameDb):
         """REQUIRES: All Mode_PrepPrep-s have been defined.
            TASK:     Collect loopers, options, and incidence_db from base
                      mode list.
                      Finalize all patterns and loopers!
         """
-        self._check_inheritance_relationships(ModePrepPrepDb)
-        base_mode_name_sequence = \
-                self._determine_base_mode_name_sequence(ModePrepPrepDb) 
-
-        assert len(base_mode_name_sequence) >= 1 
-        assert base_mode_name_sequence[-1] == self.name
-        base_mode_sequence = [ ModePrepPrepDb[name] for name in base_mode_name_sequence]
+        assert BaseModeSequence
+        assert BaseModeSequence[-1].name == self.name
 
         # Collect Options
         # (A finalized Mode does not contain an option_db anymore).
-        collected_options_db   = OptionDB.from_BaseModeSequence(base_mode_sequence)
         inheritable,           \
         exit_mode_name_list,   \
         entry_mode_name_list,  \
         loopers,               \
-        ca_map                 = collected_options_db.finalize()
+        ca_map                 = OptionDB.from_BaseModeSequence(BaseModeSequence) \
+                                 .finalize(DerivedModeNameDb)
 
-        abstract_f = (inheritable == "only")
+        abstract_f             = (inheritable == "only")
 
-        collected_incidence_db = IncidenceDB.from_BaseModeSequence(base_mode_sequence)
+        collected_incidence_db = IncidenceDB.from_BaseModeSequence(BaseModeSequence)
 
         pap_list = [
             PatternActionPair(pap.pattern().finalize(ca_map), pap.action())
@@ -214,7 +210,8 @@ class Mode_PrepPrep:
         ]
 
         # At this stage, no information is aggregated from base types.
-        return Mode_Prep(self.name, self.sr, base_mode_name_sequence, 
+        return Mode_Prep(self.name, self.sr, 
+                         [m.name for m in BaseModeSequence], 
                          pap_list, loopers, abstract_f,
                          collected_incidence_db, ca_map, 
                          entry_mode_name_list, exit_mode_name_list,
@@ -267,17 +264,6 @@ class Mode_PrepPrep:
                             for name in mode.direct_base_mode_name_list)
 
         return result
-
-    def _check_inheritance_relationships(self, ModePrepPrepDb):
-        mode_name_set = set(ModePrepPrepDb.iterkeys())
-        for mode_name in self.direct_base_mode_name_list:
-            if mode_name not in mode_name_set:
-                error.verify_word_in_list(mode_name, mode_name_set,
-                          "mode '%s' inherits from a mode '%s'\nbut no such mode exists." % \
-                          (self.name, mode_name), self.sr)
-            if ModePrepPrepDb[mode_name].option_db.value("inheritable") == "no":
-                error.log("mode '%s' inherits mode '%s' which is not inheritable." % \
-                          (self.name, mode_name), self.sr)
 
 class Mode_Prep:
     focus = ("<skip>", "<skip_range open>", "<skip_nested_range open>", "<indentation newline>")

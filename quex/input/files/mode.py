@@ -19,12 +19,16 @@ from   quex.engine.misc.file_in           import EndOfStreamException, \
                                                  skip_whitespace, \
                                                  optional_flags
 from   quex.output.token.id_generator     import token_id_db_enter
+
 import quex.token_db   as token_db
 import quex.blackboard as     blackboard
 from   quex.blackboard import setup as Setup, \
                               Lng, \
                               standard_incidence_db
-from   StringIO import StringIO
+
+from   StringIO import    StringIO
+from   collections import namedtuple, \
+                          defaultdict
 
 def parse(fh, mode_prep_prep_db):
     """This function parses a mode description and enters it into the 
@@ -77,7 +81,9 @@ def __finalize_modes_prep(ModePrepPrepDb):
 
     assert all(isinstance(x, Mode_PrepPrep) for x in ModePrepPrepDb.itervalues())
 
-    # (BEFORE) Parsing --> Mode_PrepPrep
+    _check_inheritance_relationships(ModePrepPrepDb)
+    base_class_sequence_db = _determine_base_mode_db(ModePrepPrepDb)
+    derived_class_db       = _determine_derived_mode_name_db(ModePrepPrepDb)
 
     # (*) Mode_PrepPrep --> Mode_Prep
     #     * collection of options_db from base modes
@@ -85,8 +91,9 @@ def __finalize_modes_prep(ModePrepPrepDb):
     #     * finalize all mentioned patterns in a mode
     #       (patterns are not yet collected from base modes)
     mode_prep_db = dict(
-        (mode_prep_prep.name, mode_prep_prep.finalize(ModePrepPrepDb))
-        for mode_prep_prep in ModePrepPrepDb.itervalues()
+        (name, mode_prep_prep.finalize(base_class_sequence_db[name],
+                                       derived_class_db))
+        for name, mode_prep_prep in ModePrepPrepDb.iteritems()
     )
 
     # (*) Mode_Prep: pre finalize
@@ -443,3 +450,99 @@ def __general_validate(fh, Mode, Name, pos):
         if not code.is_whitespace():
             error_dedent_and_ndedent(code, "on_n_dedent", "on_dedent")
                       
+def _determine_derived_mode_name_db(ModePrepPrepDb):
+    """RETURNS: 'derived_db'
+
+           mode_name ---> list of all names of derived mode
+    """
+    derived_db = dict((name, set([name])) for name in ModePrepPrepDb)
+    for name in ModePrepPrepDb:
+        base_mode_list = ModePrepPrepDb[name].direct_base_mode_name_list
+        for base_name in base_mode_list:
+            derived_db[base_name].add(name)
+
+    for mode_name, derived_set in derived_db.iteritems():
+        worklist = set(derived_set)
+        done_set = set([mode_name])
+        while worklist:
+            cmode_name   = worklist.pop()
+            cderived_set = derived_db.get(cmode_name)
+            done_set.add(cmode_name)
+            if cderived_set is None: continue
+            new_etsi_set = cderived_set.difference(derived_set)
+            derived_set.update(new_etsi_set)
+            worklist.update(x for x in new_etsi_set if x not in done_set)
+        # 'derived_set' (a reference) of 'mode_name' has been updated.
+
+    return derived_db
+
+def _determine_base_mode_db(ModePrepPrepDb):
+    """RETURNS: 'base_mode_db'
+
+            mode_name --> list of base modes (according to sequentialization)
+    """
+    result = {}
+    for mode_name in ModePrepPrepDb:
+        base_mode_name_sequence = _determine_base_mode_db_core(mode_name, ModePrepPrepDb)
+        result[mode_name] = [ModePrepPrepDb[m] for m in base_mode_name_sequence]
+    return result
+
+def _determine_base_mode_db_core(ModeName, ModePrepPrepDb):
+    """Determine the sequence of base modes. The type of sequencing determines
+       also the pattern precedence. The 'deep first' scheme is chosen here. For
+       example a mode hierarchie of
+
+                                   A
+                                 /   \ 
+                                B     C
+                               / \   / \
+                              D  E  F   G
+
+       results in a sequence: (A, B, D, E, C, F, G).reverse()
+
+       => That is the mode itself is result[-1]
+
+       => Patterns and event handlers of 'E' have precedence over
+          'C' because they are the childs of a preceding base mode.
+
+       This function detects circular inheritance.
+    """
+    Node = namedtuple("Node", ("mode_name", "inheritance_path"))
+    global base_name_list_db
+    result   = [ ModeName ]
+    done     = set()
+    worklist = [ Node(ModeName, []) ]
+    while worklist:
+        node = worklist.pop(0)
+        if node.mode_name in done: continue
+        done.add(node.mode_name)
+
+        inheritance_path = node.inheritance_path + [node.mode_name]
+        
+        mode = ModePrepPrepDb[node.mode_name]
+        i    = result.index(node.mode_name)
+        for name in reversed(mode.direct_base_mode_name_list):
+            error.verify_word_in_list(name, ModePrepPrepDb.keys(),
+                                      "Mode '%s' inherits mode '%s' which does not exist." \
+                                      % (mode.name, name), mode.sr)
+            if name in inheritance_path: 
+                _error_circular_inheritance(inheritance_path, ModePrepPrepDb)
+            elif name not in result:
+                result.insert(i, name)
+        worklist.extend(Node(name, inheritance_path) 
+                        for name in mode.direct_base_mode_name_list)
+
+    return result
+
+def _check_inheritance_relationships(ModePrepPrepDb):
+    for mode in ModePrepPrepDb.itervalues():
+        mode_name_set = set(ModePrepPrepDb.iterkeys())
+        for mode_name in mode.direct_base_mode_name_list:
+            if mode_name not in mode_name_set:
+                error.verify_word_in_list(mode_name, mode_name_set,
+                          "mode '%s' inherits from a mode '%s'\nbut no such mode exists." % \
+                          (mode.name, mode_name), mode.sr)
+            if ModePrepPrepDb[mode_name].option_db.value("inheritable") == "no":
+                error.log("mode '%s' inherits mode '%s' which is not inheritable." % \
+                          (mode.name, mode_name), mode.sr)
+
