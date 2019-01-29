@@ -104,7 +104,12 @@ Actions from ``BASE`` may be active in ``DERIVED`` and cause a transit to mode
 ``X``. Thus, ``DERIVED`` *must inherit* the tag ``<exit: X>`` from its base.
 Otherwise, its actions received from ``BASE`` were dysfunctional.  On the other
 hand, the fact that ``X`` permits entries from ``BASE`` (say ``X : <entry:
-BASE>``) must *include the permission* for all derived modes.
+BASE>``) must *include the permission* for all derived modes. Briefly, it can
+be stated that:
+
+  #. ``BASE : <exit: X>`` permits ``DERIVED`` to exit towards ``X``.
+
+  #. ``X : <entry: BASE>`` permits ``X`` to be entered from ``DERIVED``.
 
 Figure :ref:`fig_inheritance_in_terminal_mode` shows a mode ``BASE`` and its
 derived mode ``DERIVED`` as terminals of a transition from mode ``X``.  The
@@ -114,15 +119,11 @@ derived from ``BASE``.  This has the convenient consequence, that a glance at a
 mode is enough to see from what modes it may be entered. The underlying
 inheritance hierarchy is irrelevant. ``X`` 's permission to leave towards
 ``BASE`` (say ``X : <exit: BASE>``) *must not imply* the exit permission for
-derived modes. Below is a short list of all aforementioned rules:
+derived modes. In short, this means:
 
-  1. ``X : <entry: BASE>`` permits ``X`` to be entered from ``DERIVED``.
+  #. ``X : <exit: BASE>`` does not permit ``X`` to exit towards ``DERIVED``.
 
-  2. ``BASE : <exit: X>`` permits ``DERIVED`` to exit towards ``X``.
-
-  3. ``X : <exit: BASE>`` does not permit ``X`` to exit towards ``DERIVED``.
-
-  4. ``BASE : <entry: X>`` does not permit ``DERIVED`` to be entered from ``X``.
+  #. ``BASE : <entry: X>`` does not permit ``DERIVED`` to be entered from ``X``.
 
 The intuitive nature of these rules makes it unlikely that they actually
 effects the user.  Notably, though, the tempting similarity of '*entering a

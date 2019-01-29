@@ -1,0 +1,9 @@
+
+// RULE: derived mode does not inherit 'entry from X' from base mode. 
+mode X       : <exit: DERIVED> { keyword_list (i) { letter } } 
+mode BASE    : <entry: X>      { keyword_list (i) { letter } } 
+mode DERIVED : BASE            { keyword_list (i) { bretter } }  
+mode SECOND_DERIVED : DERIVED  { keyword_list (i) { better } } 
+
+
+start = X;

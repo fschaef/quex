@@ -147,29 +147,17 @@ def get_implementation_of_mode_functions(mode, Modes):
         on_indentation_str = ""
 
     # (*) has base mode
-    base_mode_sequence = mode.implemented_base_mode_name_sequence() 
-    if len(base_mode_sequence) == 1:
-        assert base_mode_sequence[-1] == mode.name
-        has_base_mode_str = "    %s" % Lng.RETURN_THIS(Lng.FALSE)
-    else:
-        base_mode_list    = base_mode_sequence
-        has_base_mode_str = "\n    ".join(
-            get_IsOneOfThoseCode(base_mode_list, CheckBaseModeF=True)
-        )
+    base_mode_list    = mode.implemented_base_mode_name_sequence()[:-1]
+    has_base_mode_str = "\n    ".join(
+        get_TrueIfModeInList(base_mode_list)
+    )
         
-    # (*) has entry from
-    #     check whether the source mode is a permissible 'entry' mode
-    entry_list         = mode.entry_mode_name_list() # (only implemented ones are listed)
-    has_entry_from_str = "\n    ".join(
-        get_IsOneOfThoseCode(entry_list, ConsiderDerivedClassesF=True)
-    )
+    # (*) Entry/Exit permissions
+    entry_list = mode.entry_mode_name_list() # (only implemented ones are listed)
+    exit_list  = mode.exit_mode_name_list()  # (only implemented ones are listed)
 
-    # (*) has exit to
-    #     check whether the target mode is a permissible 'exit' mode
-    exit_list       = mode.exit_mode_name_list() # (only implemented ones are listed)
-    has_exit_to_str = "\n    ".join(
-        get_IsOneOfThoseCode(exit_list, ConsiderDerivedClassesF=True)
-    )
+    has_entry_from_str = "\n    ".join(get_TrueIfModeInList(entry_list))
+    has_exit_to_str    = "\n    ".join(get_TrueIfModeInList(exit_list))
     
     # (*) on buffer before change
     code_fragment = mode.incidence_db.get(E_IncidenceIDs.BUFFER_BEFORE_CHANGE)
@@ -207,25 +195,14 @@ def get_implementation_of_mode_functions(mode, Modes):
 
     return result
 
-def get_IsOneOfThoseCode(ModeNameList, CheckBaseModeF=False,
-                         ConsiderDerivedClassesF=False):
-    mode_pointer_list = [
-        "&QUEX_NAME(%s)" % mode_name for mode_name in ModeNameList
-    ]
+def get_TrueIfModeInList(ModeNameList):
+    def _mode_pointer(Name):
+        return "&QUEX_NAME(%s)" % Name
 
-    condition_list = [
-        ["Mode", "==", mp] for mp in mode_pointer_list
-    ]
-    if ConsiderDerivedClassesF:
-        condition_list.extend(
-            ["Mode->has_base(%s)" % mp] for mp in mode_pointer_list
-        )
-    if CheckBaseModeF:
-        condition_list.extend(
-            ["(%s)->has_base(Mode)" % mp] for mp in mode_pointer_list
-        )
-
-    if condition_list:
+    if ModeNameList:
+        condition_list = [
+            ["Mode", "==", _mode_pointer(m)] for m in ModeNameList
+        ]
         return Lng.CONDITION_SEQUENCE(condition_list,
                                       [Lng.RETURN_THIS(Lng.TRUE)] * len(condition_list),
                                       Lng.RETURN_THIS(Lng.FALSE))

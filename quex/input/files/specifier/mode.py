@@ -203,6 +203,7 @@ class Mode_PrepPrep:
         entry_mode_name_list,  \
         loopers,               \
         ca_map                 = collected_options_db.finalize()
+
         abstract_f = (inheritable == "only")
 
         collected_incidence_db = IncidenceDB.from_BaseModeSequence(base_mode_sequence)

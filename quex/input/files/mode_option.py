@@ -128,8 +128,8 @@ mode_option_info_db = {
    # -- a mode can be 'inheritable', 'not inheritable', or 'only inheritable'.
    "inheritable":       ModeOptionInfo(False, True, ["no", "yes", "only"], Default="yes", InheritedF=False),
    # -- entry/exit restrictions
-   "exit":              ModeOptionInfo(True, False, Default=__get_mode_name_list, ListF=True),
-   "entry":             ModeOptionInfo(True, True,  Default=__get_mode_name_list, ListF=True),
+   "exit":              ModeOptionInfo(True, False, Default=__get_mode_name_list, ListF=True, InheritedF=True),
+   "entry":             ModeOptionInfo(True, True,  Default=__get_mode_name_list, ListF=True, InheritedF=False),
    # -- 'skippers' that effectively skip ranges that are out of interest.
    "skip":              ModeOptionInfo(True, False), # "multiple: RE-character-set
    "skip_range":        ModeOptionInfo(True, False), # "multiple: RE-character-string RE-character-string
@@ -276,7 +276,7 @@ class OptionDB(dict):
 
     def value_list(self, Name):
         """The content of a value is a sequence, and the return value of this
-        function is a concantinated list of all listed option setting values.
+        function is a concatenated list of all listed option setting values.
         """
         setting_list = self.__get_setting_list(Name)
         if setting_list is None: return None

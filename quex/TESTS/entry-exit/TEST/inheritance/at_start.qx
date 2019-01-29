@@ -1,0 +1,11 @@
+// Inheritance in starting mode
+
+// RULE: derived mode inherits exit to X
+// RULE: entry from BASE permits entry of all derived modes
+mode X              : <entry: BASE>  { keyword_list (i) { a } }
+mode BASE           : <exit: X>      { keyword_list (i) { b } } 
+mode DERIVED        : BASE           { keyword_list (i) { c } } 
+mode SECOND_DERIVED : DERIVED        { keyword_list (i) { d } } 
+start = BASE;
+
+

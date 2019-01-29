@@ -43,6 +43,10 @@ $$-----------------------------------------------------------------------------
 $$<mode-on-exit-handler>-------------------------------------------------------
     me->__current_mode_p->on_exit(me, TargetMode);
 $$-----------------------------------------------------------------------------
+#   ifdef QUEX_OPTION_ASSERTS
+    __quex_assert(me->__current_mode_p->has_exit_to(TargetMode));
+    __quex_assert(TargetMode->has_entry_from(me->__current_mode_p));
+#   endif
 
     QUEX_NAME(MF_set_mode_brutally)(me, TargetMode);
 

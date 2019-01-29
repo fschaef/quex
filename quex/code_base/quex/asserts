@@ -11,7 +11,9 @@
 
 #ifdef QUEX_OPTION_ASSERTS
 $$<Cpp>--------------------------------------------------------------------------
-#   include <cassert>
+/*  Hint, in case of compile error: 
+ *  Has code base been generated with '--language C'?                         */
+#   include <cassert> 
 #   ifndef  __quex_assert_no_passage
 #   define  __quex_assert_no_passage()    do { self.error_code_set_if_first(E_Error_DFA_DropIntoOtherState); return; } while ( 0 )
 #   endif

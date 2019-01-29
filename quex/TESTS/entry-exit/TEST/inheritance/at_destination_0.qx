@@ -1,0 +1,11 @@
+// Inheritance in starting mode
+
+// ``BASE : <exit: X>`` permits ``DERIVED`` to exit towards ``X``.
+mode X              : <exit: BASE> { keyword_list (i) { a } } 
+mode BASE           : <entry: X>   { keyword_list (i) { b } } 
+mode DERIVED        : BASE         { keyword_list (i) { c } }  
+mode SECOND_DERIVED : DERIVED      { keyword_list (i) { d } } 
+
+start = X;
+
+
