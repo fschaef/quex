@@ -31,8 +31,8 @@ This, for example is suited to skip whitespace as in the following example.
 
 Skipper have the advantage that they are faster than equivalent implementations
 with patterns. Further, they reduce the requirements on the buffer size.
-During skipping, it is not required that the begin of the lexeme remains inside
-the buffer boundaries. 
+During skipping, it is not required that the begin of the current lexeme
+remains inside the buffer boundaries. 
 
 What happens behind the scenes is the following: The skipper enters the 
 race as all patterns with a higher priority than any other pattern in the
@@ -54,10 +54,11 @@ with a character from the skipped range. The aforementioned code will send the
 token ``QUEX_TKN_BACKLASHED_NEWLINE``.  If the skipper dominates a pattern
 definition inside the mode and error message is issued.
 
-.. data:: <skip_range: start-re end-re>
+.. data:: <skip_range: opener closer suppressor>
 
-   Skips text in between the regular expressions ``start-re`` and ``end-re``.
-
+   Skips text in between the regular expressions ``opener`` and ``closer``.
+   The ``closer``, though only closes the range if it is not preceeded by
+   ``supressor``.
 
 This option allows to define an optimized skipper for regions that are of no
 interest and which are determined by delimiters. In order to define a skipper
@@ -65,7 +66,7 @@ for C/C++ like comments one could write::
 
   mode MINE : 
   <skip_range:  "/*" "*/"> 
-  <skip_range:  "//" "\n"> {
+  <skip_range:  "//" "\n" "\\\\"*"\"> {
       ...
   }
 

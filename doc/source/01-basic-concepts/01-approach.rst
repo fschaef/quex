@@ -9,14 +9,14 @@ destination.  Thus, information only exists in the context of information
 transfer over space and time. 
 
 Non-ephemeral information transfer either relies on 'pictures' or 'scriptures'.
-Pictures convey information very efficiently relying on the recipients
+Pictures convey information very efficiently relying on the recipient's
 intuition [#f3]_.  This implies that source and drain must share a cultural
 context [#f4]_.  In the context of computer vision, pictures are a useful to
 describe configurations of objects :cite:`Szeliski2010computer`.  However, the
 space of describable things is restricted by the set of objects which are known
 to source and drain.
 
-A scriptures :cite:`Fischer2003`, a sequential symbol flow, requires knowledge
+A scripture :cite:`Fischer2003`, i.e. a sequential symbol flow, requires knowledge
 of the language being used.  However, the range of describable things extends
 beyond the set of known objects. New concepts may be associated with new words
 relying on known objects and their relations in a formal and distinct manner.
@@ -38,16 +38,16 @@ shows an approach to interpret sequential data streams.
 State Machines
 --------------
 
-This section discusses state machines. An graphical representation of an
+This section discusses state machines. A graphical representation of an
 example state machine is shown in :numref:`fig:state-machine-students-life`.
 It displays the slightly idealized daily life of a student. His states are
-'study', 'eat', and 'sleep' as they are shown as names framed by *circles*. The
-*arrows* between the states signify transitions between those states which are
-triggered by finite set of events. The events are specified as *annotations to
+'study', 'eat', and 'sleep' as they are shown as names framed by *circles*. 
+*Arrows* between the states signify transitions between those states which are
+triggered by finite set of events. Such events are specified as *annotations to
 the arrows*, namely: the student feeling *hunger*, *fatigue*, *satiety*, and an
-alarm clock that 'buzzes'. The interpretation goes as follows. Assume, the
+alarm clock that 'buzzes'. An interpretation goes as follows. Assume, the
 student is in state *sleep*. When the alarm clock *buzz*-es, he enters state
-*study*. He continues until *hunger* emerges or he experiences *fatigue*. The
+*study*. He continues until *hunger* emerges, or he experiences *fatigue*. The
 first event causes him to *eat* the latter causes him to *sleep*, etc.
 
 .. _fig:state-machine-students-life:
@@ -63,15 +63,15 @@ A state machine is defined by of a set of *states*, an explicit *initial
 state*, a finite set of *events*, *transition rules*, and *actions* that are
 applied upon transitions :cite:`Arbib1972`.  A state in the state machine can
 be either *active* or *inactive* indicating its ability to react to incoming
-events. A state machine exhibits behavior by activation and deactivation of
+events. State machine exhibit behavior by activation and deactivation of
 states as reaction to events specified as 'transition map'. 
 
 Transition Map:
    A transition map of an active state determines what event causes what
    subsequent states to become active in favor of the active state.
    
-A special state machine is the the *finite* state machine :cite:`Roche1997`, i.e.
-the FSM.  In a FSM there is only one state active at a time called the
+A special state machine is the *finite* state machine :cite:`Roche1997`, i.e.
+the FSM.  In an FSM there is only one state active at a time called the
 *current state*. This implies that there is no transition on the 'no event'
 (the so called ε-transition :cite:`Cooper2011`) and transition maps associate an event with a
 distinct successor state.  Quex generates FSMs [#f1]_. 
@@ -151,14 +151,14 @@ the longest match approach.
          it applies powerset construction :cite:`Rabin:1959:FAD` to generate 
          a state machine where only one state is active at a time.
 
-.. [#f2] The computer science expression 'lexeme' corresponds to a 'form of
+.. [#f2] In computer science, the expression 'lexeme' corresponds to a 'form of
          a lexeme' in linguistics.
 
-.. [#f3] The popularity of the phrase 'A picture is worth a thousand words' 
+.. [#f3] The popularity of the phrase *"A picture is worth a thousand words"*
          :cite:`TessFlanders1911` documents the human's comfort conveying 
          information in pictures.
 
-.. [#f4] The buttons in graphical user interfaces are a good example. At the
+.. [#f4] Buttons in graphical user interfaces are a good example. At the
          time of this writing, the 'save' button is often symbolized by a 
          storage diskette. The generation of our kids might not be able to
          associate this symbol with any meaning, simply because diskettes

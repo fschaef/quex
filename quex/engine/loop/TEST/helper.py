@@ -146,6 +146,7 @@ def create_range_skipper_code(Language, TestStr, CloserSequence, QuexBufferSize=
     run_time_counter_f     = range_skipper.do("MrUnitTest", 
                                               CaMap         = LineColumnCount_Default(), 
                                               CloserPattern = closer_pattern, 
+                                              SuppressedCloserPattern = None,
                                               DoorIdExit    = door_id_exit, 
                                               ReloadState   = FSM.reload_state, 
                                               dial_db       = dial_db)
@@ -192,6 +193,7 @@ def create_nested_range_skipper_code(Language, TestStr, OpenerSequence, CloserSe
     run_time_counter_f     = nested_range_skipper.do("MrUnitTest", ca_map, 
                                                      OpenerPattern = opener_pattern,
                                                      CloserPattern = closer_pattern, 
+                                                     SuppressedCloserPattern = None,
                                                      DoorIdExit    = door_id_exit, 
                                                      ReloadState   = FSM.reload_state, 
                                                      dial_db       = dial_db)

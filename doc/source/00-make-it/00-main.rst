@@ -118,19 +118,19 @@ It may be compiled with::
 
     > g++ lexer.cpp tiny/tiny.cpp -I. -o lexer 
 
-The same invocation as before causes the same results as before. Done. 
-
+This command line for C++ causes the same results as before for C. 
 The aforementioned examples for C and C++ were copy-pasted from the demos.
 Indeed, the demo subdirectories contain a variety of functional applications.
 Each one has its nitty-gritty problems solved.  They are perfect starting
 points for someone's own particular project. 
 
-The Demos
-=========
+Demo Applications
+=================
 
-The subdirectories of the distribution's directory ``demo/`` contains a set of
-example applications for each programming language. The following list associates
-the directory names with the subject on which the example elaborates.
+In the subdirectories of the distribution's directory ``demo/`` a set of
+example applications are located for each programming language. The following
+list associates the directory names with the subject on which the example
+elaborates.
 
 00-Minimalist/:
   The example explained in this section.
