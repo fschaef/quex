@@ -20,18 +20,18 @@ def __get_mode_name_list():
     return blackboard.mode_db.keys()
 
 class SkipRangeData: 
-    def __init__(self, OpenerPattern, CloserPattern, SuppressorPattern):
-        self.opener_pattern = OpenerPattern
-        self.closer_pattern = CloserPattern
-        self.closer_suppressor_pattern = SuppressorPattern
+    def __init__(self, OpenerPattern, CloserPattern, SuppressedCloserPattern):
+        self.opener_pattern            = OpenerPattern
+        self.closer_pattern            = CloserPattern
+        self.suppressed_closer_pattern = SuppressedCloserPattern
 
     def clone(self):
-        cloned_suppressor = None
-        if self.closer_suppressor_pattern is not None:
-            cloned_suppressor = self.closer_suppressor_pattern.clone()
+        cloned_suppressed_closer_pattern = None
+        if self.suppressed_closer_pattern is not None:
+            cloned_suppressed_closer_pattern = self.suppressed_closer_pattern.clone()
         return SkipRangeData(self.opener_pattern.clone(),
                              self.closer_pattern.clone(),
-                             cloned_suppressor)
+                             cloned_suppressed_closer_pattern)
 
 class Loopers:
     """Loopers -- loops that are integrated into the pattern state machine.
@@ -398,7 +398,22 @@ def __parse_range_skipper_option(fh, identifier, new_mode):
         if not check(fh, ">"):
             error.log("missing closing '>' for mode option '%s'" % identifier, fh)
 
-    return SkipRangeData(opener_pattern, closer_pattern, suppressor_pattern)
+        elif not intersection.do(closer_pattern.copy_sm(), suppressor_pattern.copy_sm()).is_Empty():
+            error.log("Skip range closer suppressor pattern matches some common\n"
+                      "lexemes with the skip range closer.", fh)
+        elif    identifier == "skip_nested_range" \
+            and not intersection.do(opener_pattern.copy_sm(), suppressor_pattern.copy_sm()):
+            error.log("Opener and closer of 'skip_nested_range' match common lexemes.\n")
+
+        suppressed_closer_sm = sequentialize.do([suppressor_pattern.copy_sm(), 
+                                              closer_pattern.copy_sm()])
+        suppressed_closer_pattern = Pattern_Prep(suppressed_closer_sm)
+
+    if      identifier == "skip_nested_range" \
+        and not intersection.do(opener_pattern.copy_sm(), closer_pattern.copy_sm()):
+        error.log("Opener and closer of 'skip_nested_range' match common lexemes.\n")
+
+    return SkipRangeData(opener_pattern, closer_pattern, suppressed_closer_pattern)
 
 def read_option_start(fh):
     skip_whitespace(fh)
