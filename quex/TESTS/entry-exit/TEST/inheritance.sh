@@ -16,14 +16,16 @@ case $1 in
         ./inheritance-lexer
         ;;
     @destination)
+        echo "RULE: ``X : <exit: BASE>`` does not permit ``X`` to exit towards ``DERIVED``."
         rm -f ./inheritance-lexer
-        quex -i inheritance-at-start.qx -o Lexer --cbm --language C
+        quex -i inheritance/at_destination_0.qx -o Lexer --cbm --language C
         gcc inheritance-lexer.c -I. -o inheritance-lexer Lexer/Lexer.c -DQUEX_OPTION_ASSERTS
         ./inheritance-lexer
 
         echo
-        echo "-- RULE: derived mode does not inherit 'entry from X' from base mode."
-        quex -i inheritance-at-start2.qx -o Lexer --cbm --language C
+        echo "RULE:  ``BASE : <entry: X>`` does not permit ``DERIVED`` to be entered from ``X``."
+        echo
+        quex -i inheritance/at_destination_1.qx -o Lexer --cbm --language C
         gcc inheritance-lexer.c -I. -o inheritance-lexer Lexer/Lexer.c -DQUEX_OPTION_ASSERTS
         ;;
 esac

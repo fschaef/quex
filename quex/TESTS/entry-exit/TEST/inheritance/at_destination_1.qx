@@ -1,5 +1,5 @@
 
-// RULE: derived mode does not inherit 'entry from X' from base mode. 
+// ``BASE : <entry: X>`` does not permit ``DERIVED`` to be entered from ``X``.
 mode X       : <exit: DERIVED> { keyword_list (i) { letter } } 
 mode BASE    : <entry: X>      { keyword_list (i) { letter } } 
 mode DERIVED : BASE            { keyword_list (i) { bretter } }  

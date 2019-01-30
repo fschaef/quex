@@ -1,6 +1,7 @@
 // Inheritance in starting mode
 
-// ``BASE : <exit: X>`` permits ``DERIVED`` to exit towards ``X``.
+// ``X : <exit: BASE>`` does not permit ``X`` to exit towards ``DERIVED``.
+// (./inheritance-lexer brings up the compiled rules)
 mode X              : <exit: BASE> { keyword_list (i) { a } } 
 mode BASE           : <entry: X>   { keyword_list (i) { b } } 
 mode DERIVED        : BASE         { keyword_list (i) { c } }  
