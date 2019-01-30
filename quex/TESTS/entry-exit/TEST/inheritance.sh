@@ -30,4 +30,4 @@ case $1 in
         ;;
 esac
 
-
+rm -rf inheritance-lexer

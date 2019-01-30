@@ -1,0 +1,11 @@
+RULE: "BASE : <exit: X> permits DERIVED to exit towards X."
+RULE: "X : <entry: BASE> permits X to be entered from DERIVED."
+
+<begin>
+    BASE           has EXIT to X             
+    DERIVED        has EXIT to X             
+    SECOND_DERIVED has EXIT to X             
+    X              has ENTRY from BASE          
+    X              has ENTRY from DERIVED       
+    X              has ENTRY from SECOND_DERIVED
+<terminated: 16>

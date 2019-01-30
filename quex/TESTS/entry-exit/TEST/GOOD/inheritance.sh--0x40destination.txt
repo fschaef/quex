@@ -1,0 +1,11 @@
+RULE: X : <exit: BASE> does not permit X to exit towards DERIVED.
+<begin>
+    BASE           has ENTRY from X             
+    X              has EXIT to BASE          
+<terminated: 16>
+
+RULE:  BASE : <entry: X> does not permit DERIVED to be entered from X.
+
+inheritance/at_destination_1.qx:3:error: Mode 'X' permits the exit to mode 'DERIVED' but mode 'DERIVED' does not
+inheritance/at_destination_1.qx:5:error: permit the entry from mode 'X' or any of its base modes.
+inheritance/at_destination_1.qx:3:error: May be, use explicitly mode tag '<exit: ...>' for restriction.
