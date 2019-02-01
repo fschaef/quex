@@ -81,6 +81,8 @@ def __finalize_modes_prep(ModePrepPrepDb):
 
     assert all(isinstance(x, Mode_PrepPrep) for x in ModePrepPrepDb.itervalues())
 
+    _add_entry_exit_permissions_to_all_if_none_is_set(ModePrepPrepDb)
+
     _check_inheritance_relationships(ModePrepPrepDb)
     base_class_sequence_db = _determine_base_mode_db(ModePrepPrepDb)
     derived_class_db       = _determine_derived_mode_name_db(ModePrepPrepDb)
@@ -487,6 +489,26 @@ def _determine_base_mode_db(ModePrepPrepDb):
         result[mode_name] = [ModePrepPrepDb[m] for m in base_mode_name_sequence]
     return result
 
+def _add_entry_exit_permissions_to_all_if_none_is_set(ModePrepPrepDb):
+    """Entry/Exit Default Behavior:
+
+    If no <entry: > or <exit: > tag is set, then every mode can enter every mode
+    except for itself.
+    """
+    entry_exit_f = any(
+        mode.option_db.has("entry", "exit") for mode in ModePrepPrepDb.itervalues()
+    )
+    if entry_exit_f: return
+
+    for mode in ModePrepPrepDb.itervalues():
+        all_but_this = [
+            name for name in ModePrepPrepDb if name != mode.name 
+        ]
+        mode.option_db.enter("exit", all_but_this, SourceReference=-1, ModeName=mode.name)
+        mode.option_db.enter("entry", all_but_this, SourceReference=-1, ModeName=mode.name)
+        
+    return
+
 def _determine_base_mode_db_core(ModeName, ModePrepPrepDb):
     """Determine the sequence of base modes. The type of sequencing determines
        also the pattern precedence. The 'deep first' scheme is chosen here. For
@@ -545,4 +567,16 @@ def _check_inheritance_relationships(ModePrepPrepDb):
             if ModePrepPrepDb[mode_name].option_db.value("inheritable") == "no":
                 error.log("mode '%s' inherits mode '%s' which is not inheritable." % \
                           (mode.name, mode_name), mode.sr)
+
+def _error_circular_inheritance(InheritancePath, ModePrepPrepDb):
+    def sr(ModeName): return ModePrepPrepDb[ModeName].sr
+    name0     = InheritancePath[-1]
+    msg       = "circular inheritance detected:\n"
+    msg      += "mode '%s'\n" % name0
+    prev_name = name0
+    error.log(msg, sr(name0), DontExitF=True)
+    for name in InheritancePath[:-1]:
+        error.log("   inherits mode '%s'\n" % name, sr(prev_name), DontExitF=True)
+        prev_name = name
+    error.log("   inherits mode '%s'\n" % name0, sr(prev_name))
 

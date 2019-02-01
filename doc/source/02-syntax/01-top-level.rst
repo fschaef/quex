@@ -178,6 +178,49 @@ does the exact same thing as the aforementioned example. The flags of the
    ``f``            plot to ``f``\ ile.
    ===============  ==============================================
 
+For investigation of a patterns matching behavior, the ``\run`` command
+may be used.
+
+.. data:: \run dfa test-seq-re
+    
+       Runs all test sequences derived from ``test-seq-re`` on the given
+       ``dfa`` and prints the termination state to the standard output.  An
+       ``A`` represents the position where acceptance occurred, the ``^``
+       denotes the furthest position that the analyzer went.
+
+Multiple test sequences can be specified conveniently in regular expression for
+as the second argument to the ``\run`` command. The set of test sequences
+consists of all paths that may be taken through the specified regular
+rexpresion's DFA. The following code fragment investigates a pattern that
+can carry an arbitrary repetition of letters and double-colons.
+
+.. code-block::cpp
+
+    define {
+       X        ([a-z]|::)+
+       \run {X} "foo:12"|"bar!"
+    }
+
+The ``\run`` command takes an expansion of ``X`` as first argument. This is
+the DFA on which the test sequences will be applied. The second argument is
+a regular expression of a DFA that contains two sequences, namely ``foo:12``
+and ``bar!``. Those are the sequences to be run on ``{X}``. The result to be
+seen on the screen is the following.
+
+    example.qx:4:: run on '{X}'
+    example.qx:4::
+    example.qx:4::   |b|a|r|!|
+    example.qx:4::         A   
+    example.qx:4::
+    example.qx:4::   |f|o|o|:|1|2|
+    example.qx:4::         A   ^
+    example.qx:4::
+    example.qx:4:: run <terminated>
+
+The matching of ``bar!`` ended right after the ``r`` since the ``!`` is not a
+repeatable element. However, with ``foo:12``, the lexer need to step until the
+``1`` to see that ``:`` is not followed by a second ``:``--which would be a
+repeatable element in ``([a-z]|::)+``.
 
 The ``define`` section can be used to an extend that modes describe
 patterns in terms of single shorthands or single macros.  As a consequence,

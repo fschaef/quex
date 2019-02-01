@@ -2,8 +2,10 @@ from   quex.engine.state_machine.core                   import DFA
 import quex.engine.state_machine.index                  as     state_index
 import quex.engine.state_machine.algebra.complement     as     complement
 import quex.engine.state_machine.algebra.reverse        as     reverse
-from   quex.engine.state_machine.state.target_map_ops   import get_intersection_line_up_2
+from   quex.engine.state_machine.state.target_map_ops   import get_intersection_line_up_2, \
+                                                               get_intersection_line_up
 import quex.engine.state_machine.algorithm.beautifier   as     beautifier
+from   quex.engine.misc.tree_walker                     import TreeWalker
 
 from   copy        import copy
 
@@ -58,10 +60,25 @@ def leave_begin(DfaA, DfaB):
               bbbbbbbbbbbyyyyyyyyyy        bbbbbbbbbbb
 
     """
-    return cut_begin(DfaA, complement.do(DfaB))
+    return __leave_begin_core(DfaA, DfaB)
 
 def leave_end(DfaA, DfaB):
-    return cut_end(DfaA, complement.do(DfaB))
+    """PURPOSE: Generate a modified DFA based on A:
+
+        * matches the 'tail' of lexemes of 'A' if they match 'B'. The tail 
+          of a lexeme the part of 'A' which matches 'B'.
+
+    SCHEME:   'LeaveTail xxxxxxxxxx'
+
+              lexemes before               lexemes after
+              aaaaaaaaaaaxxxxxxxxxx  --->  xxxxxxxxxxxxxxxx
+              bbbbbbbbbbbyyyyyyyyyy        
+
+    """
+    DfaAr  = reverse.do(DfaA)
+    DfaBr  = reverse.do(DfaB)
+    result = __cut_begin_core(DfaAr, DfaBr)
+    return reverse.do(result)
 
 class WorkList:
     def __init__(self):
@@ -232,4 +249,57 @@ def __implement_epsilon_transitions(result, A, epsilon_transition_set):
                 result.add_epsilon_transition(from_si, to_si, RaiseAcceptanceF=acceptance_f) 
         result.delete_hopeless_states()
         return beautifier.do(result), True
+
+def __leave_begin_core(A, B):
+    walker = LeaveBeginWalker(A, B)
+    walker.do((walker.dfa.init_state_index, 
+               walker.pruner.init_state_index, 
+               walker.result.init_state_index))
+
+    result = walker.result
+    result.clean_up()
+    return result
+
+class LeaveBeginWalker(TreeWalker):
+    def __init__(self, Dfa, DfaPruner):
+        self.dfa      = Dfa       # Dfa to be pruned
+        self.pruner   = DfaPruner # Dfa that prunes upon (last acceptance)
+        self.result   = DFA()
+        self.done_set = set()
+        TreeWalker.__init__(self)
+        self.correspondance_db = {}
+
+    def on_enter(self, Args):
+        dfa_si, pruner_si, result_si = Args
+        if (dfa_si, pruner_si) in self.correspondance_db:
+            return
+        self.correspondance_db[(dfa_si, pruner_si)] = result_si 
+
+        A_state = self.dfa.states[dfa_si]
+        B_state = self.pruner.states[pruner_si]
+        R_state = self.result.states[result_si]
+
+        if A_state.is_acceptance() or B_state.is_acceptance():
+            R_state.set_acceptance(True)
+        # If 'B' does not reach an acceptance state, the 'branch' is left hanging
+        # in 'result' until the function 'DFA.clean_up()' removes it.
+
+        # Follow the path of common trigger sets
+        sub_node_list = []
+        A_map         = A_state.target_map
+        B_map         = B_state.target_map
+        for si_pair, trigger_set in get_intersection_line_up((A_map, B_map)).iteritems():
+            R_target_si = self.correspondance_db.get(si_pair)
+            if R_target_si is not None: # Recursion in both DFAs (target state exits)
+                self.result.add_transition(result_si, trigger_set, R_target_si)
+            else:                       # Transit to new state in result.
+                R_target_si = self.result.add_transition(result_si, trigger_set)
+            A_target_si, B_target_si = si_pair
+
+            sub_node_list.append((A_target_si, B_target_si, R_target_si))
+
+        return sub_node_list
+
+    def on_finished(self, Args):
+        pass
 

@@ -26,12 +26,12 @@ The details of action definitions are shown immediately in the first section of
 this chapter. The list of event handlers to-be-defined in introduced in the
 second section.
 
-The third section deals with the derivation of complex modes from common base
-modes [#f1]_.  Further, mode tags (``<skip ...>``, ...) ...>``, ...) are
-explained for skipping, line and column counting. A larger subsection of mode
-tags deals with the *off-side rule*, i.e. indentation based scope lexical
-analysis.  Eventually, some light is shone on areas where vigilance is
-appropriate in order to avoid unexpected behavior.
+A third section deals with the derivation of complex modes from common base
+modes [#f1]_.  Another section deals with skipping of text and how such
+skipping is specified. Then, a section handles line and column counting. A
+larger subsection of mode tags deals with the *off-side rule*, i.e. indentation
+based scope lexical analysis.  Eventually, some light is shone on areas where
+vigilance is appropriate in order to avoid unexpected behavior.
 
 A mode determines a lexer's behavior,
 i.e. how it reacts on events in the input stream, mainly, in terms of *token
@@ -73,7 +73,7 @@ an input stream but also influences the *efficiency of interpretation*.
 
 .. rubric:: Footnotes
 
-.. [#f1] The *start conditions* in lex/flex :cite:`Paxson1995flex` are similar 
+.. [#f1] *Start conditions* in lex/flex :cite:`Paxson1995flex` are similar 
          to modes in a sense that they conditionally activate pattern matching 
          rules. However, lex does not provide a means to model inheritance 
          relationships between modes. The 'inclusiveness' of a mode in lex is 

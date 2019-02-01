@@ -1,3 +1,8 @@
+-- Default not <netry/exit> => every mode can enter every mode except for 
+   the mode itself. => avoid recursion.
+
+-- IDEA: Recursion Detection for GOSUB.
+
 -- three types of complement: \Not, \TNot (tersest not), \WNot (while not)
 
 -- explain all error codes.

@@ -1,3 +1,4 @@
+from   quex.engine.misc.tools                   import iterator_N_slots_with_setting_db
 import quex.engine.misc.error                   as     error
 from   quex.engine.misc.file_operations         import open_file_or_die
 from   quex.engine.misc.file_in                 import optional_flags, \
@@ -39,9 +40,10 @@ def parse(fh):
         
         skip_whitespace(fh)
         # Get the name of the pattern
-        if  check(fh, "\\macro"): name, value = _parse_macro(fh)
-        elif check(fh, "\\plot"): _parse_plot(fh); continue
-        else:                     name, value = _parse_shorthand(fh)
+        if   check(fh, "\\macro"): name, value = _parse_macro(fh)
+        elif check(fh, "\\plot"):  _parse_plot(fh); continue
+        elif check(fh, "\\run"):   _parse_run(fh);  continue
+        else:                      name, value = _parse_shorthand(fh)
         ## print "#DONE"
         blackboard.shorthand_db[name] = value
         ## print "#shorthand_db:", id(shorthand_db), shorthand_db
@@ -70,7 +72,7 @@ def _parse_plot(fh):
 
         skip_whitespace(fh)
         pattern = regular_expression.parse(fh, 
-                                           Name="\plot",
+                                           Name="\\plot",
                                            AllowAcceptanceOnNothingF = True,
                                            AllowPreContextF=False,
                                            AllowPostContextF=False) 
@@ -80,7 +82,7 @@ def _parse_plot(fh):
     else:
         identifier = read_identifier(fh)
         if not identifier:
-            error.log("Missing identifier following '\plot'.", sr)
+            error.log("Missing identifier following '\\plot'.", sr)
         file_name  = "%s.dot" % identifier
 
         reference = PatternDict.get(identifier)
@@ -129,7 +131,6 @@ def _parse_macro(fh):
         value         = MacroCall(signature.argument_list,
                                   function_body, 
                                   reference_sr)
-        print "#macro:", name, function_body
     except EndOfStreamException:
         fh.seek(pos)
         error.log("End of stream reached while parsing '%s' in 'define' section.",
@@ -137,6 +138,105 @@ def _parse_macro(fh):
 
     return name, PatternShorthand(name, value, SourceRef.from_FileHandle(fh), 
                                   signature.function_name)
+
+def _parse_run(fh):
+    sr = SourceRef.from_FileHandle(fh)
+    skip_whitespace(fh)
+    pattern = regular_expression.parse(fh, 
+                                       Name="\\run",
+                                       AllowAcceptanceOnNothingF = True,
+                                       AllowPreContextF=False,
+                                       AllowPostContextF=False) 
+    if not pattern: 
+        error.log("\\run command: first argument missing: the DFA (1st argument)", sr)
+
+    dfa        = pattern.extract_sm()
+    dfa_string = pattern.pattern_string()
+
+    # Let the sequences list be given by a DFA
+    skip_whitespace(fh)
+    pattern = regular_expression.parse(fh, 
+                                       Name="\\run",
+                                       AllowAcceptanceOnNothingF = True,
+                                       AllowPreContextF=False,
+                                       AllowPostContextF=False) 
+
+    if not pattern: 
+        error.log("\\run command: missing test sequence description (2nd argument).", sr)
+
+    tsql_dfa = pattern.extract_sm()
+    if tsql_dfa.has_cycles(): 
+        error.error("DFA to describe test sequence list contains loop.\n"
+                    "This would result in an infinite number of test sequences.",
+                    fh)
+
+    def _plug(PlugPositions, PlugSettings, Sequence):
+        result = [x for x in Sequence] # Clone 'Sequence'
+        for i in PlugPositions:
+            result[i] = PlugSettings[i]
+        return result
+
+    def _expand(RawTestSequence):
+        yielded_f = False
+        fine_raw_sequence = []
+        for step in RawTestSequence:
+            if step.has_size_one(): value = step.get_the_only_element()
+            else:                   value = None
+            fine_raw_sequence.append(value)
+
+        plug_positions = [
+            i for i, step in enumerate(fine_raw_sequence) if step is None
+        ]
+        if not plug_positions:
+            yield fine_raw_sequence
+            return
+
+        plug_setting_db = [
+            RawTestSequence[i].get_number_list() for i in plug_positions
+        ]
+        for plug_settings in iterator_N_slots_with_setting_db(plug_setting_db):
+            yield _plug(plug_positions, plug_settings, fine_raw_sequence)
+
+    test_sequence_list = []
+    for raw_sequence in [p for p in tsql_dfa.iterable_paths(1)]:
+        test_sequence_with_NumberSet = [step[1] for step in raw_sequence[1:]]
+        for test_sequence in _expand(test_sequence_with_NumberSet):
+            test_sequence_list.append(test_sequence)
+
+    error.note("run on '%s'" % dfa_string, sr)
+    error.note(" ", sr)
+    for test_sequence in sorted(test_sequence_list):
+        _perform_run(dfa, test_sequence, sr)
+    error.note(" ", sr)
+    error.note("run <terminated>", sr)
+
+def _perform_run(dfa, TestSeq, sr):
+    """Print test sequence, step along and show where acceptance
+       happened, and where the analysis stopped.
+    """
+    if not TestSeq: 
+       error.note("  <empty test sequence>", sr)
+       return
+
+    state = dfa.get_init_state()
+    last_acceptance_step_i = -1
+    if state.is_acceptance(): 
+        last_acceptance_step_i = 0
+    for i, x in enumerate(TestSeq, start=1):
+        next_si = state.target_map.get_resulting_target_state_index(x)
+        if not next_si: break
+        state = dfa.states[next_si]
+        if state.is_acceptance(): 
+            last_acceptance_step_i = i
+
+    def marker(k):
+        if k == last_acceptance_step_i: return "A"
+        elif k == i:                    return "^"
+        else:                           return " "
+
+    test_sequence_txt = "".join(eval("u'\\U%08X'" % c) for c in TestSeq)
+    error.note("  " + "|" + "|".join(x for x in test_sequence_txt) + "|", sr)
+    error.note("  " + " ".join("%s" % marker(k) for k in range(len(test_sequence_txt)+1)), sr)
 
 def _parse_shorthand(fh):
     skip_whitespace(fh)

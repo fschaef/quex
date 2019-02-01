@@ -1002,10 +1002,10 @@ class DFA(object):
         assert type(TargetStateIdx) == long or TargetStateIdx is None or TargetStateIdx in E_StateIndices
 
         # If target state is undefined (None) then a new one has to be created
-        if TargetStateIdx is None:                       TargetStateIdx = state_machine_index.get()
-        if self.states.has_key(StartStateIdx) == False:  self.states[StartStateIdx]  = DFA_State()        
-        if self.states.has_key(TargetStateIdx) == False: self.states[TargetStateIdx] = DFA_State()
-        if AcceptanceF:                                  self.states[TargetStateIdx].set_acceptance(True)
+        if not TargetStateIdx:                      TargetStateIdx = state_machine_index.get()
+        if not self.states.has_key(StartStateIdx):  self.states[StartStateIdx]  = DFA_State()        
+        if not self.states.has_key(TargetStateIdx): self.states[TargetStateIdx] = DFA_State()
+        if AcceptanceF:                             self.states[TargetStateIdx].set_acceptance(True)
 
         self.states[StartStateIdx].add_transition(TriggerSet, TargetStateIdx)
 

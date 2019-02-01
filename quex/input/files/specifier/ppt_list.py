@@ -450,7 +450,7 @@ class PPT_List(list):
             entry_pattern                 = data.opener_pattern.clone().finalize(CaMap)
             closer_pattern_raw            = data.closer_pattern.clone()
             suppressed_closer_pattern_raw = data.suppressed_closer_pattern
-            if suppressed_closer_pattern: suppressed_closer_pattern.clone()
+            if suppressed_closer_pattern_raw: suppressed_closer_pattern_raw.clone()
             door_id_exit = self._range_skipper_door_id_exit(Loopers.indentation_handler,
                                                             closer_pattern_raw,
                                                             dial_db) 
@@ -494,7 +494,7 @@ class PPT_List(list):
             entry_pattern      = data.opener_pattern.finalize(CaMap).clone_with_new_incidence_id()
             closer_pattern_raw = data.closer_pattern.clone()
             suppressed_closer_pattern_raw = data.suppressed_closer_pattern
-            if suppressed_closer_pattern: suppressed_closer_pattern.clone()
+            if suppressed_closer_pattern_raw: suppressed_closer_pattern_raw.clone()
 
             door_id_exit = self._range_skipper_door_id_exit(Loopers.indentation_handler,
                                                             closer_pattern_raw,

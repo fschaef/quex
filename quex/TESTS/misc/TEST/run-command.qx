@@ -1,0 +1,6 @@
+
+define {
+   X        ([a-z]|::)+
+   \run {X} "foo:12"|"bar!"|"go"
+}
+mode X { keyword_list (i) { X } }

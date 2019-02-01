@@ -70,6 +70,7 @@ typedef enum {
     E_Error_UserMementoPack_Failed,
     E_Error_UserReset_Failed,
     /*---------------------------------------------------*/
+    E_Error_ModeInadmissibleTransition,
     E_Error_ModeStack_PopOnTopLevel,
     E_Error_ModeStack_Overflow,
 } E_Error;
@@ -113,6 +114,7 @@ typedef enum {
      : (E) == E_Error_UserConstructor_Failed             ? "UserConstructor_Failed"             \
      : (E) == E_Error_UserMementoPack_Failed             ? "UserMementoPack_Failed"             \
      : (E) == E_Error_UserReset_Failed                   ? "UserReset_Failed"                   \
+     : (E) == E_Error_ModeInadmissibleTransition         ? "ModeInadmissibleTransition"         \
      : (E) == E_Error_ModeStack_PopOnTopLevel            ? "ModeStack_PopOnTopLevel"            \
      : (E) == E_Error_ModeStack_Overflow                 ? "ModeStack_Overflow"                 \
      :                                                     "<Error Void>")

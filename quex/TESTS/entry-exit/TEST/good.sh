@@ -35,7 +35,9 @@ echo "    A inheritable only; explicit permissions"
 test 4
 
 echo "(5) Derived mode inherits entry permissions from base"
-test 5
+echo "[ This test has been deleted to to refinement of rule processing ]"
+echo "[ See documentation on inheritance on entry/exit or the unit tests ]"
+echo "[ related to inheritance. ]"
 
 echo "(6) Derived mode inherits exit permissions from base"
 test 6

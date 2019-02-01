@@ -82,7 +82,7 @@ def _get_state_machine_vs_terminal_list(SuppressedCloserPattern, CloserPattern, 
     result.append((sm, mini_terminal))
 
     if SuppressedCloserPattern:
-        _add_pair(psml, 
+        _add_pair(result, 
                   SuppressedCloserPattern.get_cloned_sm(StateMachineId=dial.new_incidence_id()),
                   "<SUPPRESSES SKIP_RANGE CLOSER>", dial_db)
 

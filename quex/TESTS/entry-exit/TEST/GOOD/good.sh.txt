@@ -27,10 +27,9 @@
     }
 
 (5) Derived mode inherits entry permissions from base
-    File: 'good-5.qx': {
-        (No Output is Good Output)
-    }
-
+[ This test has been deleted to to refinement of rule processing ]
+[ See documentation on inheritance on entry/exit or the unit tests ]
+[ related to inheritance. ]
 (6) Derived mode inherits exit permissions from base
     File: 'good-6.qx': {
         (No Output is Good Output)

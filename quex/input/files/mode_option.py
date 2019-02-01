@@ -2,6 +2,7 @@ import quex.input.files.specifier.counter    as     counter
 from   quex.input.files.specifier.counter    import LineColumnCount_Default
 import quex.input.regular_expression.core    as     regular_expression
 from   quex.input.code.base                  import SourceRef
+import quex.engine.state_machine.algebra.intersection as intersection
 from   quex.engine.misc.tools                import all_isinstance
 from   quex.engine.misc.tools                import typed, \
                                                     flatten_list_of_lists
@@ -128,8 +129,8 @@ mode_option_info_db = {
    # -- a mode can be 'inheritable', 'not inheritable', or 'only inheritable'.
    "inheritable":       ModeOptionInfo(False, True, ["no", "yes", "only"], Default="yes", InheritedF=False),
    # -- entry/exit restrictions
-   "exit":              ModeOptionInfo(True, False, Default=__get_mode_name_list, ListF=True, InheritedF=True),
-   "entry":             ModeOptionInfo(True, True,  Default=__get_mode_name_list, ListF=True, InheritedF=False),
+   "exit":              ModeOptionInfo(True, False, Default=[], ListF=True, InheritedF=True),
+   "entry":             ModeOptionInfo(True, True,  Default=[], ListF=True, InheritedF=False),
    # -- 'skippers' that effectively skip ranges that are out of interest.
    "skip":              ModeOptionInfo(True, False), # "multiple: RE-character-set
    "skip_range":        ModeOptionInfo(True, False), # "multiple: RE-character-string RE-character-string
@@ -152,11 +153,9 @@ class OptionDB(dict):
 
     ---------------------------------------------------------------------------
     """
-    def get(self, Key):         
-        assert False, "Not to be used, but result would be '%s'" % dict.get(self, Key) 
-    def __getitem__(self, Key): 
-        assert False, "Not to be used, but result would be '%s'" % dict.__getitem__(self, Key)
-    def __setitem__(self, Key): assert False # Not to be used
+    def get(self, Key):         assert False
+    def __getitem__(self, Key): assert False
+    def __setitem__(self, Key): assert False 
 
     @classmethod
     def from_BaseModeSequence(cls, BaseModeSequence):
@@ -203,9 +202,13 @@ class OptionDB(dict):
         ca_map  = self.value("counter")
 
         # Entry from base includes entry permission from derived.
-        entry_mode_name_list = list(set(flatten_list_of_lists(
-            DerivedModeNameDb[mode_name] for mode_name in self.value_list("entry")
-        )))
+        entry_mode_name_list = list(set(
+              self.value_list("entry") 
+            + flatten_list_of_lists(
+                DerivedModeNameDb[mode_name] for mode_name in self.value_list("entry")
+                if mode_name in DerivedModeNameDb
+            )
+        ))
         return self.value("inheritable"), \
                self.value_list("exit"),   \
                entry_mode_name_list,      \
@@ -221,6 +224,10 @@ class OptionDB(dict):
         global mode_option_info_db
         # The 'verify_word_in_list()' call must have ensured that the following holds
         assert Name in mode_option_info_db
+
+        if self.has(Name) and mode_option_info_db[Name].single_setting_f():
+            error.log("Tag <%s: ...> has been defined more than once." % Name, 
+                      SourceReference)
 
         # Is the option of the appropriate value?
         info = mode_option_info_db[Name]
@@ -255,6 +262,9 @@ class OptionDB(dict):
         elif info.derived_overwrite_f:   dict.__setitem__(self, Name, SettingList)
         elif info.multiple_definition_f: dict.__getitem__(self, Name).extend(SettingList)
         else:                            self.__error_double_definition(Name, SettingList[0])
+
+    def has(self, *OptionNameList):
+        return any(dict.get(self, option_name) for option_name in OptionNameList)
 
     def __get_setting_list(self, Name):
         """RETURNS: [ OptionSetting ] for a given option's Name.
@@ -389,28 +399,32 @@ def __parse_range_skipper_option(fh, identifier, new_mode):
     # Pattern: opener 'white space' closer 'white space' '>'
     opener_pattern = _parse(identifier, "Skip range opener", "open", fh)
     closer_pattern = _parse(identifier, "Skip range closer", "closer", fh)
+    closer_sm     = closer_pattern.borrow_sm()
+    opener_sm     = closer_pattern.borrow_sm()
+    suppressed_closer_pattern = None
 
-    if check(fh, ">"):
-        suppressor_pattern = None
-    else:
+    if not check(fh, ">"):
         suppressor_pattern = _parse(identifier, "Skip range closer suppressor", 
                                    "closer suppressor", fh)
-        if not check(fh, ">"):
+        if not suppressor_pattern:
+            error.log("malformed regular expression for 'closer suppressor' in %s." %  identifier)
+        elif not check(fh, ">"):
             error.log("missing closing '>' for mode option '%s'" % identifier, fh)
 
-        elif not intersection.do(closer_pattern.copy_sm(), suppressor_pattern.copy_sm()).is_Empty():
+        suppressor_sm = suppressor_pattern.extract_sm()
+        
+        if not intersection.do([closer_sm, suppressor_sm]).is_Empty():
             error.log("Skip range closer suppressor pattern matches some common\n"
                       "lexemes with the skip range closer.", fh)
         elif    identifier == "skip_nested_range" \
-            and not intersection.do(opener_pattern.copy_sm(), suppressor_pattern.copy_sm()):
+            and not intersection.do([opener_sm, suppressor_sm]):
             error.log("Opener and closer of 'skip_nested_range' match common lexemes.\n")
 
-        suppressed_closer_sm = sequentialize.do([suppressor_pattern.copy_sm(), 
-                                              closer_pattern.copy_sm()])
+        suppressed_closer_sm      = sequentialize.do([suppressor_sm, closer_sm])
         suppressed_closer_pattern = Pattern_Prep(suppressed_closer_sm)
 
     if      identifier == "skip_nested_range" \
-        and not intersection.do(opener_pattern.copy_sm(), closer_pattern.copy_sm()):
+        and not intersection.do([opener_sm, closer_sm]):
         error.log("Opener and closer of 'skip_nested_range' match common lexemes.\n")
 
     return SkipRangeData(opener_pattern, closer_pattern, suppressed_closer_pattern)

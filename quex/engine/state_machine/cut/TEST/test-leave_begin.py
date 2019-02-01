@@ -1,6 +1,11 @@
 #! /usr/bin/env python
 """PURPOSE: Test the '\LeaveBegin' operations.
 
+Operations an tests have been implemented, But the UTS need more work
+on the details.
+
+Also the \LeaveEnd UTs must be setup!
+
 AUTHOR: Frank-Rene Schaefer
 """
 import sys
@@ -18,165 +23,43 @@ import quex.engine.state_machine.cut.operations_on_lexemes  as cut
 import quex.engine.state_machine.cut.operations_on_sets     as derived
 from   quex.engine.state_machine.cut.TEST.common            import more_DFAs, \
                                                                    unary_checks, \
-                                                                  parse_REs
-import quex.engine.state_machine.algebra.union              as union
-import quex.engine.state_machine.construction.sequentialize as sequentialize
-import quex.engine.state_machine.algebra.intersection       as intersection
-import quex.engine.state_machine.check.identity             as identity
-import quex.engine.state_machine.check.superset             as superset
-import quex.engine.state_machine.algorithm.beautifier       as beautifier
+                                                                   parse_REs
+import quex.engine.state_machine.algebra.union              as     union
+import quex.engine.state_machine.construction.sequentialize as     sequentialize
+import quex.engine.state_machine.algebra.intersection       as     intersection
+import quex.engine.state_machine.check.identity             as     identity
+import quex.engine.state_machine.check.superset             as     superset
+import quex.engine.state_machine.algorithm.beautifier       as     beautifier
+from   quex.engine.state_machine.edit_distance.TEST.helper  import DFA_print_SequenceList, \
+                                                                   DFA_from_SequenceList
 
 if "--hwut-info" in sys.argv:
-    print "Cut Begin: Cut P so that it does not start with Q."
-    print "CHOICES: 0, 0b, 1, 2, 3, 4, 5, wild;"
+    print "Leave Begin: Cut P so that it does start with Q."
     sys.exit(0)
 
-def __operation(P, Q):
-    result = cut.leave_begin(P, Q)
-    result = beautifier.do(result)
-    result.clean_up()
-    return result
+count = 0
+def test(RE0, RE1):
+	global count
+	count += 1
+	print "___________________________________________________________"
+	print "A:", RE0
+	print "B:", RE1
+	dfa0 = regex.do(RE0, {}, AllowNothingIsNecessaryF=True).extract_sm()
+	dfa1 = regex.do(RE1, {}, AllowNothingIsNecessaryF=True).extract_sm()
+	result = cut.leave_begin(dfa0, dfa1)
+	print
+	print "Result: "
+	DFA_print_SequenceList(result, 4, Indent="   ")
 
-def core(P, Q):
-    result = __operation(P, Q)
-    assert superset.do(Q, result)
-    Q_star, Q_plus = unary_checks(Q, __operation)
+test("abc",     "ab")
+test("123|abc", "ab")
+test("a*bc",    "ab")
+test("a*bc",    "ab*")
+test("ab*c",    "ab*")
+test("abc*",    "ab*")
+test("a*b*c*",  "ab")
+test("aaabc",   "a*b")
 
-    Q_star_P = beautifier.do(sequentialize.do([Q_star, P]))
-
-    return __binary_checks(P, Q, Q_plus, Q_star_P)
-
-def __binary_checks(P, Q, Q_plus, Q_star_P):
-    cut_P_Q   = __operation(P, Q)
-    cut_P_Qp  = __operation(P, Q_plus)
-    cut_QpP_Q = __operation(Q_star_P, Q)
-
-    # \Intersection{Q \CutBegin{P Q+}} == \Empty
-    assert intersection.do([Q, cut_P_Qp]).is_Empty()
-
-    # \NotBegin{\CutBegin{P Q+} Q} == \CutBegin{P Q+}
-    assert identity.do(derived.not_begin(cut_P_Qp, Q), cut_P_Qp)
-
-    # \IsBegin{\CutBegin{P Q+} Q} == \Empty
-    assert derived.is_begin(cut_P_Qp, Q).is_Empty()
-
-    return cut_P_Qp
-
-def test(A_txt, B_txt):
-    """Performs: \CutBegin{P Q} and prints the result!
-
-    """
-    print "---------------------------"
-
-    A, B   = parse_REs(A_txt, B_txt)
-    result = core(A, B)
-
-    print
-    print "result = ", result.get_string(NormalizeF=True)
-
-if False: # Selected Test
-    dfa = DFA()
-    dfa.add_transition(dfa.init_state_index, 1, AcceptanceF=True)
-    
-    set_unique_transition_f()
-
-    # for name in get_sm_shape_names_list():
-    if True:
-        name = "DEBUG"
-        Q = get_sm_shape_by_name_with_acceptance(name) 
-        print "# %s" % name, Q
-        cut_Q_Q = __operation(Q, Q)
-        # \CutBegin{Q          Q}          = \Empty
-        print "#cut_Q_Q:", cut_Q_Q
-        print "#verdict:", cut_Q_Q.is_Nothing()
-        try:    assert cut_Q_Q.is_Nothing()
-        except: print "#bad:", name
-
-
-    sys.exit(-1)
-
-if "0b" in sys.argv:
-    test('[1]',          '0')
-    test('[0]',          '0')
-    test('[01]',         '0')
-    test('[1][01]',      '0')
-    test('[0][01]',      '0')
-    test('[01][01]',     '0')
-    test('[1][01][01]',  '0')
-    test('[0][01][01]',  '0')
-    test('[01][01][01]', '0')
-    test('[01][1][01]',  '0')
-    test('[01][0][01]',  '0')
-
-if "0" in sys.argv:
-    test('otto_mueller', 'otto')
-    test('otto',         'otto')
-    test('otto|fritz',   'otto')
-    test('[01]{1,3}',    '0')
-    test('[01]+',        '0')
-    test('1[01]*',       '10')
-    test('[0-9]{2,}',    '01')
-    test('123',          '123(4?)')
-    test('12',           '1(2?)')
-    test('1',            '1(2?)')
-    test('"123"|"ABC"',  '"123"')
-    test('\\n',          '(\\r\\n)|\\n')
-    test('[ab]+',        '"b"')
-    test('[ab]+',        '"bb"')
-
-elif "1" in sys.argv:
-    test('[a-n]', '[m-z]')
-    test('"1234"|"ABC"', '"123"')
-    test('"12"|"A"', '"1"')
-    test('12', '1')
-    test('"1BAC"|"1BBC"', '"1ABC"')
-    test('alb|albertikus', 'albert')
-
-elif "2" in sys.argv:
-    test('"123"+',  '"123"')
-    test('X"123"?', 'X"123"')
-    test('"123"?X', '"123"X')
-    test('1*X',     '1X')
-    test('"123"*X', '"123"X')
-    test('X"123"*', 'X"123"')
-
-elif "3" in sys.argv:
-    test('ab("12"+)yz',      'abz')
-    test('a("12"|"AB")z',    'a1B3z')
-    test('ab("12"|"AB")yz',  'ab1B3yz')
-    test('ab("12"|"ABD")yz', 'abAByc')
-
-elif "4" in sys.argv:
-    test('"12"+yz',          '1212')
-    test('"12"+yz',          '1212yz')
-    test('ab("12"+)yz',      'ab1212yz')
-    test('ab("12"?)yz',      'abyz')
-    test('ab("12"*)yz',      'abyz')
-    test('ab("12"|"AB")?yz', 'abyz')
-    test('ab("12"|"AB")?yz', 'abAByz')
-    test('ab("12"|"AB")*yz', 'abyz')
-    test('ab("12"|"AB")*yz', 'abAB12yz')
-
-elif "5" in sys.argv:
-    test('X("a"|"x"?|"e"|"g")', 'X')
-    test('X("a"|"x"?|"e"|"g")', 'Xx')
-    test('"a"|"x"+|"e"|"g"',    'x{5}')
-    test('X("a"|"x"*|"e"|"g")', 'X')
-    test('X("a"|"x"*|"e"|"g")', 'Xx{5}')
-
-elif "wild" in sys.argv:
-    def iterable():
-        sm_list = get_sm_list()
-        for i, sm_0 in enumerate(sm_list):
-            for k, sm_1 in enumerate(sm_list):
-                if i == k: continue
-                yield sm_0, sm_1
-
-    count = 0
-    for a_sm, b_sm in iterable():
-        count += 1
-        core(a_sm, b_sm)
-
-    print "<terminated: %i>" % count
+print "<terminated: %i>" % count
 
 

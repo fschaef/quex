@@ -43,9 +43,20 @@ $$-----------------------------------------------------------------------------
 $$<mode-on-exit-handler>-------------------------------------------------------
     me->__current_mode_p->on_exit(me, TargetMode);
 $$-----------------------------------------------------------------------------
+
 #   ifdef QUEX_OPTION_ASSERTS
-    __quex_assert(me->__current_mode_p->has_exit_to(TargetMode));
-    __quex_assert(TargetMode->has_entry_from(me->__current_mode_p));
+    if( ! me->__current_mode_p->has_exit_to(TargetMode) ) {
+        QUEX_DEBUG_PRINT2("Mode '%s' has no exit to '%s'.\n", 
+                          me->__current_mode_p->name,
+                          TargetMode->name);
+        QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_ModeInadmissibleTransition);
+    }
+    if( ! TargetMode->has_entry_from(me->__current_mode_p) ) {
+        QUEX_DEBUG_PRINT2("Mode '%s' has no entry from '%s'.\n", 
+                          TargetMode->name,
+                          me->__current_mode_p->name);
+        QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_ModeInadmissibleTransition);
+    }
 #   endif
 
     QUEX_NAME(MF_set_mode_brutally)(me, TargetMode);

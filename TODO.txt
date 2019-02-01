@@ -1,6 +1,10 @@
 Next Release:
 (/) UTs on inheritance behavior of entry/exit
 (/)  \plot command in define section
+()  Check uniqueness of tag definitions
+()  Refinements in mode entry-exit handling.
+()  Entry/exit upon inheritance
+()  \run command + UTs
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.
      (/) Chapter: Make It!
@@ -17,6 +21,7 @@ Next Release:
         (/) Actions (send, goto, brief, keyword_list, source code)
         (w) Event handlers 
         ()  Documentation '\plot' in define section
+(w) suppressed closer for range skipping
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.
 ()  Pattern-Action Banks in Modes

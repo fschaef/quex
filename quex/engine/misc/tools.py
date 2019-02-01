@@ -333,6 +333,49 @@ def iterator_N_on_M_slots_multiple_occupancy(N,M):
     for cursor in combinations(range(M+(N-1)), N):
         yield tuple(cursor[i]-i for i in range(N))
 
+def iterator_N_slots_with_limit_indices(Limits):
+    """YIELDS: See example below:
+
+        Limits = [3,4,2] 
+
+        => 1st slot counts: 0, 1, 2
+           2nd slot counts: 0, 1, 2, 3
+           3rd slot counts: 0, 1
+
+    Delivers:
+
+        [0, 0, 0] [1, 0, 0] [2, 0, 0] [0, 1, 0] [1, 1, 0] [2, 1, 0]
+        [0, 2, 0] [1, 2, 0] [2, 2, 0] [0, 3, 0] [1, 3, 0] [2, 3, 0]
+        [0, 0, 1] [1, 0, 1] [2, 0, 1] [0, 1, 1] [1, 1, 1] [2, 1, 1]
+        [0, 2, 1] [1, 2, 1] [2, 2, 1] [0, 3, 1] [1, 3, 1] [2, 3, 1]
+    """
+    slot_n = len(Limits)
+    cursor = [0] * slot_n
+    i      = 0
+    while 1 + 1 == 2:
+        yield cursor
+        i = 0
+        print "#io:", i
+        cursor[i] += 1
+        while cursor[i] >= Limits[i]:
+            print "#iio:", i
+            cursor[i] = 0
+            i += 1
+            if i >= slot_n: return
+            cursor[i] += 1
+
+def iterator_N_slots_with_setting_db(SettingDb):
+    """Same as 'iterator_N_slots_with_limit_indices' only that indices
+    are directly interpreted by SettingsDb.
+    """
+    limit_indices = [ len(setting_list) for setting_list in SettingDb ]
+    print "#limit_indices:", limit_indices
+    for cursor in iterator_N_slots_with_limit_indices(limit_indices):
+        yield tuple(
+            setting_list[cursor[i]] for i, setting_list in enumerate(SettingDb)
+        )
+
+
 class TypedSet(set):
     def __init__(self, Cls):
         self.__element_class = Cls

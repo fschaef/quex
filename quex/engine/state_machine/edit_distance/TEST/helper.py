@@ -81,31 +81,6 @@ def DFA_print_SequenceList(dfa, MaxLoopN, Indent="", SetF=False):
     print "\n".join(txt)
     print
 
-def DFA_show_test_sequence(dfa, TestSeq):
-    """Print test sequence, step along and show where acceptance
-       happened, and where the analysis stopped.
-    """
-    print 
-    print "    " + "|" + "|".join(x for x in TestSeq) + "|"
-    state = dfa.get_init_state()
-    last_acceptance_step_i = -1
-    if state.is_acceptance(): 
-        last_acceptance_step_i = 0
-    for i, x in enumerate(TestSeq, start=1):
-        next_si = state.target_map.get_resulting_target_state_index(ord(x))
-        if not next_si: break
-        state = dfa.states[next_si]
-        if state.is_acceptance(): 
-            last_acceptance_step_i = i
-
-    def marker(k):
-        if k == last_acceptance_step_i: return "A"
-        elif k == i:                    return "^"
-        else:                           return " "
-
-    print "    " + " ".join("%s" % marker(k) for k, x in enumerate(TestSeq + " "))
-
-
 def test_EditDistance(Function, SqL, N, Cs, ExtraCs=None):
     global test_EditDistance_index
     test_EditDistance_index += 1

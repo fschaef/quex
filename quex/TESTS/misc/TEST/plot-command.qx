@@ -13,3 +13,4 @@ define {
     \plot(sd) Xd
     \plot(sc)Xc
 }
+mode X { keyword_list (i) { X } }

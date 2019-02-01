@@ -4,7 +4,6 @@
 """
 import quex.engine.misc.error              as     error
 from   quex.engine.misc.interval_handling  import NumberSet
-from   quex.engine.codec_db.unicode.parser import ucs_property_db
 
 from   StringIO import StringIO
 import os

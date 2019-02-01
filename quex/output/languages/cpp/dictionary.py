@@ -23,8 +23,7 @@ from   quex.DEFINITIONS  import QUEX_PATH
 import quex.token_db     as     token_db
 import quex.condition    as     condition
 from   quex.blackboard   import setup as Setup, \
-                                Lng, \
-                                standard_incidence_db_get_incidence_id
+                                Lng
 from   quex.constants    import E_Files, \
                                 E_StateIndices,  \
                                 E_IncidenceIDs, \
