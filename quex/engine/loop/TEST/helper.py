@@ -1,26 +1,27 @@
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
-import quex.output.analyzer.indentation_handler      as     indentation_handler
-from   quex.input.regular_expression.pattern         import Pattern_Prep
-from   quex.input.code.base                          import CodeFragment, SourceRef_VOID
-from   quex.input.files.specifier.counter            import LineColumnCount_Default
-import quex.engine.loop.skip_character_set           as     character_set_skipper
-import quex.engine.loop.skip_range                   as     range_skipper
-import quex.engine.loop.skip_nested_range            as     nested_range_skipper
-import quex.engine.loop.indentation_counter          as     indentation_counter
+from   quex.engine.analyzer.door_id_address_label    import get_plain_strings
 from   quex.engine.misc.interval_handling            import NumberSet
 from   quex.engine.state_machine.core                import DFA
-from   quex.engine.analyzer.door_id_address_label    import get_plain_strings
-import quex.engine.analyzer.engine_supply_factory    as     engine
-import quex.engine.state_machine.transformation.core as     bc_factory
-import quex.output.analyzer.adapt                    as     adapt
+from   quex.input.code.base                          import CodeFragment, SourceRef_VOID
+from   quex.input.files.specifier.counter            import LineColumnCount_Default
+import quex.input.regular_expression.engine          as     regex
+from   quex.input.regular_expression.pattern         import Pattern_Prep
 from   quex.output.core.TEST.generator_test          import *
 from   quex.output.core.TEST.generator_test          import __Setup_init_language_database
-from   quex.output.core.variable_db                  import variable_db
-import quex.output.counter.run_time                  as     run_time_counter
-import quex.output.core.base                         as     generator
 from   quex.output.core.base                         import do_state_router
+from   quex.output.core.variable_db                  import variable_db
+import quex.engine.analyzer.engine_supply_factory    as     engine
+import quex.engine.loop.indentation_counter          as     indentation_counter
+import quex.engine.loop.skip_character_set           as     character_set_skipper
+import quex.engine.loop.skip_nested_range            as     nested_range_skipper
+import quex.engine.loop.skip_range                   as     range_skipper
+import quex.engine.state_machine.transformation.core as     bc_factory
+import quex.output.analyzer.adapt                    as     adapt
+import quex.output.analyzer.indentation_handler      as     indentation_handler
+import quex.output.core.base                         as     generator
+import quex.output.counter.run_time                  as     run_time_counter
 
 class AuxMode:
     def __init__(self):
@@ -128,16 +129,12 @@ def create_character_set_skipper_code(Language, TestStr, TriggerSet, QuexBufferS
     result = result.replace("$$COMPUTED_GOTOS_CHECK$$", computed_gotos_check_str())
     return result
 
-def create_range_skipper_code(Language, TestStr, CloserSequence, QuexBufferSize=1024, 
-                              CommentTestStrF=False, ShowPositionF=False, CounterPrintF=True):
-    assert QuexBufferSize >= len(CloserSequence) + 2
-
+def create_range_skipper_code(Language, TestStr, CloserRE, QuexBufferSize=1024, 
+                              CommentTestStrF=False, ShowPositionF=False, CounterPrintF=True, 
+                              SuppressedCloserPattern=None):
     end_str        = __prepare(Language)
 
-    sm_close       = DFA.from_sequence(CloserSequence)  
-    closer_pattern = Pattern_Prep(sm_close,
-                                  PatternString="<skip range closer>",
-                                  Sr=SourceRef_VOID)
+    closer_pattern = regex.do(CloserRE, {}, AllowNothingIsNecessaryF=True)
     door_id_exit   = DoorID.continue_without_on_after_match(dial_db)
 
     analyzer_list,         \
@@ -146,7 +143,7 @@ def create_range_skipper_code(Language, TestStr, CloserSequence, QuexBufferSize=
     run_time_counter_f     = range_skipper.do("MrUnitTest", 
                                               CaMap         = LineColumnCount_Default(), 
                                               CloserPattern = closer_pattern, 
-                                              SuppressedCloserPattern = None,
+                                              SuppressedCloserPattern = SuppressedCloserPattern,
                                               DoorIdExit    = door_id_exit, 
                                               ReloadState   = FSM.reload_state, 
                                               dial_db       = dial_db)
