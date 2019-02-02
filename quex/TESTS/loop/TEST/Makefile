@@ -1,4 +1,5 @@
 TESTS := skip_range.exe \
+	     skip_range-with-suppressor.exe \
 	     skip_nested_range.exe \
 		 wild_mixture.exe
 
@@ -13,8 +14,7 @@ hwut-info:
 		  -DHWUT_INFO_MESSAGE=\"$*\" -DPRINT_TOKEN \
 		  -DQUEX_OPTION_ASSERTS_WARNING_MESSAGE_DISABLED_EXT \
 		  -DPRINT_LINE_COLUMN_NUMBER \
-		  -I. -I$(HWUT_PATH) -I$(QUEX_PATH) 
-		  # -DQUEX_OPTION_DEBUG_SHOW_EXT  -DUEX_SETTING_DEBUG_OUTPUT_CHANNEL=stdout \
+		  -I. -I$(HWUT_PATH) -I$(QUEX_PATH) -DQUEX_OPTION_DEBUG_SHOW_EXT  -DUEX_SETTING_DEBUG_OUTPUT_CHANNEL=stdout 
 
 clean:
 	rm -rf Simple*	

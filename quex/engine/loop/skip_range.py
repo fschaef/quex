@@ -7,7 +7,7 @@ from   quex.blackboard                             import Lng, E_IncidenceIDs
 
 
 @typed(CaMap=CountActionMap)
-def do(ModeName, CaMap, CloserPattern, SuppressedCloserPattern, DoorIdExit, ReloadState, dial_db):
+def do(ModeName, CaMap, CloserPattern, SuppressedCloserSm, DoorIdExit, ReloadState, dial_db):
     """
                                         .---<---+----------<------+
                                         |       |                 |        
@@ -36,7 +36,7 @@ def do(ModeName, CaMap, CloserPattern, SuppressedCloserPattern, DoorIdExit, Relo
                                                                   '---------------'                                                                   
 
     """
-    sm_terminal_list = _get_state_machine_vs_terminal_list(SuppressedCloserPattern,
+    sm_terminal_list = _get_state_machine_vs_terminal_list(SuppressedCloserSm,
                                                            CloserPattern, 
                                                            dial_db, 
                                                            DoorIdExit)
@@ -65,7 +65,7 @@ def do(ModeName, CaMap, CloserPattern, SuppressedCloserPattern, DoorIdExit, Relo
            required_register_set,        \
            run_time_counter_f
 
-def _get_state_machine_vs_terminal_list(SuppressedCloserPattern, CloserPattern, dial_db, DoorIdExit): 
+def _get_state_machine_vs_terminal_list(SuppressedCloserSm, CloserPattern, dial_db, DoorIdExit): 
     """Additionally to all characters, the loop shall walk along the 'closer'.
     If the closer matches, the range skipping exits. Characters need to be 
     counted properly.
@@ -81,9 +81,7 @@ def _get_state_machine_vs_terminal_list(SuppressedCloserPattern, CloserPattern, 
     mini_terminal = loop.MiniTerminal(code, "<SKIP RANGE TERMINATED>", sm.get_id())
     result.append((sm, mini_terminal))
 
-    if SuppressedCloserPattern:
-        _add_pair(result, 
-                  SuppressedCloserPattern.get_cloned_sm(StateMachineId=dial.new_incidence_id()),
-                  "<SUPPRESSES SKIP_RANGE CLOSER>", dial_db)
+    _add_pair(result, SuppressedCloserSm.clone(), 
+              "<SUPPRESSED SKIP_RANGE CLOSER>", dial_db)
 
     return result

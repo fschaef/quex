@@ -131,7 +131,7 @@ def create_character_set_skipper_code(Language, TestStr, TriggerSet, QuexBufferS
 
 def create_range_skipper_code(Language, TestStr, CloserRE, QuexBufferSize=1024, 
                               CommentTestStrF=False, ShowPositionF=False, CounterPrintF=True, 
-                              SuppressedCloserPattern=None):
+                              SuppressedCloserSm=DFA.Empty()):
     end_str        = __prepare(Language)
 
     closer_pattern = regex.do(CloserRE, {}, AllowNothingIsNecessaryF=True)
@@ -143,7 +143,7 @@ def create_range_skipper_code(Language, TestStr, CloserRE, QuexBufferSize=1024,
     run_time_counter_f     = range_skipper.do("MrUnitTest", 
                                               CaMap         = LineColumnCount_Default(), 
                                               CloserPattern = closer_pattern, 
-                                              SuppressedCloserPattern = SuppressedCloserPattern,
+                                              SuppressedCloserSm = SuppressedCloserSm,
                                               DoorIdExit    = door_id_exit, 
                                               ReloadState   = FSM.reload_state, 
                                               dial_db       = dial_db)
@@ -190,7 +190,8 @@ def create_nested_range_skipper_code(Language, TestStr, OpenerSequence, CloserSe
     run_time_counter_f     = nested_range_skipper.do("MrUnitTest", ca_map, 
                                                      OpenerPattern = opener_pattern,
                                                      CloserPattern = closer_pattern, 
-                                                     SuppressedCloserPattern = None,
+                                                     SuppressedCloserSm = DFA.Empty(),
+                                                     SuppressedOpenerSm = DFA.Empty(),
                                                      DoorIdExit    = door_id_exit, 
                                                      ReloadState   = FSM.reload_state, 
                                                      dial_db       = dial_db)

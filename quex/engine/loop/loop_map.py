@@ -42,6 +42,13 @@ class MiniTerminalCmd(MiniTerminal):
     def get_code(self, LoopStateMachineId):
         return Lng.COMMAND_LIST(self.__cmd_list)
 
+class MiniTerminalGotoLoopEntry(MiniTerminal):
+    def __init__(self, Name, IncidenceId, dial_db):
+        MiniTerminal.__init__(self, None, Name, IncidenceId)
+        self.dial_db = dial_db
+    def get_code(self, LoopStateMachineId):
+        return [ Lng.GOTO(DoorID.state_machine_entry(LoopStateMachineId, self.dial_db), self.dial_db) ]
+
 class LoopMapEntry:
     """
        character set --> * Terminal Iid, that implements the reaction on character set.

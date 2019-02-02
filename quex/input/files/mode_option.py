@@ -1,7 +1,11 @@
 import quex.input.files.specifier.counter    as     counter
 from   quex.input.files.specifier.counter    import LineColumnCount_Default
 import quex.input.regular_expression.core    as     regular_expression
+from   quex.input.regular_expression.pattern import Pattern_Prep
 from   quex.input.code.base                  import SourceRef
+from   quex.engine.state_machine.core        import DFA
+import quex.engine.state_machine.algorithm.beautifier as beautifier
+import quex.engine.state_machine.construction.sequentialize as sequentialize
 import quex.engine.state_machine.algebra.intersection as intersection
 from   quex.engine.misc.tools                import all_isinstance
 from   quex.engine.misc.tools                import typed, \
@@ -16,23 +20,27 @@ import quex.blackboard as     blackboard
 
 import types
 from   copy import copy
+from   itertools import combinations
 
 def __get_mode_name_list():
     return blackboard.mode_db.keys()
 
 class SkipRangeData: 
-    def __init__(self, OpenerPattern, CloserPattern, SuppressedCloserPattern):
+    def __init__(self, OpenerPattern, CloserPattern, 
+                 SuppressedCloserSm, SuppressedOpenerSm):
+        # Default: SuppressedCloserSm = \Empty
+        # Default: SuppressedOpenerSm = \Empty
+        # Suppressed opener is only for skip nested range.
         self.opener_pattern            = OpenerPattern
         self.closer_pattern            = CloserPattern
-        self.suppressed_closer_pattern = SuppressedCloserPattern
+        self.suppressed_closer_sm = SuppressedCloserSm
+        self.suppressed_opener_sm = SuppressedOpenerSm
 
     def clone(self):
-        cloned_suppressed_closer_pattern = None
-        if self.suppressed_closer_pattern is not None:
-            cloned_suppressed_closer_pattern = self.suppressed_closer_pattern.clone()
         return SkipRangeData(self.opener_pattern.clone(),
                              self.closer_pattern.clone(),
-                             cloned_suppressed_closer_pattern)
+                             self.suppressed_closer_sm.clone(),
+                             self.suppressed_opener_sm.clone())
 
 class Loopers:
     """Loopers -- loops that are integrated into the pattern state machine.
@@ -376,7 +384,10 @@ def __parse_skip_option(fh, new_mode, identifier):
     return pattern, trigger_set
 
 def _assert_pattern_constaints(P, Name, fh):
-    if P.has_post_context():
+    if not P:
+        error.log("malformed regular expression for 'closer suppressor' in %s." 
+                  % Name)
+    elif P.has_post_context():
         error.log("%s contains post context." % Name, fh)
     elif P.has_pre_context():
         error.log("%s contains pre context." % Name, fh)
@@ -385,49 +396,58 @@ def __parse_range_skipper_option(fh, identifier, new_mode):
     """A non-nesting skipper can contain a full fledged regular expression as opener,
     since it only effects the trigger. Not so the nested range skipper-see below.
     """
-    def _parse(Identifier, Name, ShortName, fh):
+    def _parse(Identifier, SubName, fh):
         skip_whitespace(fh)
         pattern = regular_expression.parse(fh, 
                                            Name=Identifier, Terminator=">", 
                                            AllowAcceptanceOnNothingF=False,
                                            AllowPreContextF=False)
-        _assert_pattern_constaints(pattern, Name, fh)
-        pattern.set_pattern_string("<%s %s>" % (identifier, ShortName))
+        _assert_pattern_constaints(pattern, Identifier, fh)
+        pattern.set_pattern_string("<%s %s>" % (Identifier, SubName))
         return pattern
 
-    # Range state machines only accept 'strings' not state machines
-    # Pattern: opener 'white space' closer 'white space' '>'
-    opener_pattern = _parse(identifier, "Skip range opener", "open", fh)
-    closer_pattern = _parse(identifier, "Skip range closer", "closer", fh)
-    closer_sm     = closer_pattern.borrow_sm()
-    opener_sm     = closer_pattern.borrow_sm()
-    suppressed_closer_pattern = None
+    if identifier == "skip_nested_range": 
+        arg_name_list = ("opener", "closer", "closer_suppressor", "opener_suppressor")
+        not_intersect = ("opener", "closer", "closer_suppressor", "opener_suppressor")
+    else:
+        arg_name_list = ("opener", "closer", "closer_suppressor")
+        not_intersect = (          "closer", "closer_suppressor")
 
-    if not check(fh, ">"):
-        suppressor_pattern = _parse(identifier, "Skip range closer suppressor", 
-                                   "closer suppressor", fh)
-        if not suppressor_pattern:
-            error.log("malformed regular expression for 'closer suppressor' in %s." %  identifier)
-        elif not check(fh, ">"):
-            error.log("missing closing '>' for mode option '%s'" % identifier, fh)
+    argument_db = {}
+    for arg_name in arg_name_list:
+        if check(fh, ">"): break
+        argument_db[arg_name] = _parse(identifier, arg_name, fh)
+    else:
+        if not check(fh, ">"):
+            error.log("missing closing '>' for '%s'" % identifier, fh)
 
-        suppressor_sm = suppressor_pattern.extract_sm()
-        
-        if not intersection.do([closer_sm, suppressor_sm]).is_Empty():
-            error.log("Skip range closer suppressor pattern matches some common\n"
-                      "lexemes with the skip range closer.", fh)
-        elif    identifier == "skip_nested_range" \
-            and not intersection.do([opener_sm, suppressor_sm]):
-            error.log("Opener and closer of 'skip_nested_range' match common lexemes.\n")
+    if len(argument_db) < 2:
+        error.log("missing argument %i for '%s'" % (len(argument_db), identifier), fh)
 
-        suppressed_closer_sm      = sequentialize.do([suppressor_sm, closer_sm])
-        suppressed_closer_pattern = Pattern_Prep(suppressed_closer_sm)
+    check_list = [name for name in not_intersect if name in argument_db]
+    for i_name, k_name in combinations(check_list, 2):
+        i_sm = argument_db[i_name].borrow_sm()
+        k_sm = argument_db[k_name].borrow_sm()
+        if not intersection.do([i_sm, k_sm]).is_Empty(): 
+            error.log("%s: '%s' and '%s' match on common lexemes."
+                      % (identifier, i_name, k_name), argument_db[i_name].sr)
 
-    if      identifier == "skip_nested_range" \
-        and not intersection.do([opener_sm, closer_sm]):
-        error.log("Opener and closer of 'skip_nested_range' match common lexemes.\n")
+    if "closer_suppressor" in argument_db:
+        suppressor_sm = argument_db["closer_suppressor"].extract_sm()
+        closer_sm     = argument_db["closer"].borrow_sm()
+        suppressed_closer_sm = beautifier.do(sequentialize.do([suppressor_sm, closer_sm]))
+    else:
+        suppressed_closer_sm = DFA.Empty()
 
-    return SkipRangeData(opener_pattern, closer_pattern, suppressed_closer_pattern)
+    if "opener_suppressor" in argument_db:
+        suppressor_sm = argument_db["opener_suppressor"].extract_sm()
+        opener_sm     = argument_db["opener"].borrow_sm()
+        suppressed_opener_sm = beautifier.do(sequentialize.do([suppressor_sm, opener_sm]))
+    else:
+        suppressed_opener_sm = DFA.Empty()
+
+    return SkipRangeData(argument_db["opener"], argument_db["closer"], 
+                         suppressed_closer_sm, suppressed_opener_sm)
 
 def read_option_start(fh):
     skip_whitespace(fh)

@@ -10,7 +10,8 @@ from   quex.blackboard                              import Lng
 from   quex.constants                               import E_R
 
 @typed(CaMap=CountActionMap)
-def do(ModeName, CaMap, OpenerPattern, CloserPattern, SuppressedCloserPattern, DoorIdExit, 
+def do(ModeName, CaMap, OpenerPattern, CloserPattern, 
+       SuppressedCloserSm, SuppressedOpenerSm, DoorIdExit, 
        ReloadState, dial_db):
     """
                                     .---<---+----------<------+------------------.
@@ -46,8 +47,8 @@ def do(ModeName, CaMap, OpenerPattern, CloserPattern, SuppressedCloserPattern, D
 
     """
     psml, \
-    iid_aux_reentry = _get_state_machine_vs_terminal_list(SuppressedCloserPattern, CloserPattern, 
-                                                          OpenerPattern, DoorIdExit, dial_db)
+    iid_aux_reentry = _get_state_machine_vs_terminal_list(SuppressedCloserSm, SuppressedOpenerSm,
+                                                          CloserPattern, OpenerPattern, DoorIdExit, dial_db)
 
     if ReloadState: engine_type = ReloadState.engine_type
     else:           engine_type = None
@@ -85,8 +86,8 @@ def do(ModeName, CaMap, OpenerPattern, CloserPattern, SuppressedCloserPattern, D
            required_register_set, \
            run_time_counter_f
 
-def _get_state_machine_vs_terminal_list(SuppressedCloserPattern, CloserPattern, 
-                                        OpenerPattern, DoorIdExit, dial_db): 
+def _get_state_machine_vs_terminal_list(SuppressedCloserSm, SuppressedOpenerSm, 
+                                        CloserPattern, OpenerPattern, DoorIdExit, dial_db): 
     """Additionally to all characters, the loop shall walk along the 'closer'.
     If the closer matches, the range skipping exits. Characters need to be 
     counted properly.
@@ -129,10 +130,11 @@ def _get_state_machine_vs_terminal_list(SuppressedCloserPattern, CloserPattern,
                          closer_op_list, dial_db)
     ]
 
-    if SuppressedCloserPattern:
-        _add_pair(smt_list, 
-                  SuppressedCloserPattern.get_cloned_sm(StateMachineId=dial.new_incidence_id()),
-                  "<SKIP RANGE SUPPRESSED CLOSER>", dial_db)
+    _add_pair(smt_list, SuppressedCloserSm.clone(),
+              "<SKIP RANGE SUPPRESSED CLOSER>", dial_db)
+
+    _add_pair(smt_list, SuppressedOpenerSm.clone(),
+              "<SKIP RANGE SUPPRESSED OPENER>", dial_db)
 
     return smt_list, iid_aux_reentry
 

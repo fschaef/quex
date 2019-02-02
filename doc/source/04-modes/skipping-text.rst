@@ -135,13 +135,13 @@ expression.
 
       mode EXAMPLE : <skip_nested_range:  "/*" "*/"> { ... }
 
-With the above definition, the aforementioned nested comment can be skipped. 
-This is so, since every opener adds a nesting level and the range only ends
-if an equivalent amount of closers appeared.
+With this definition, the aforementioned nested comment can be skipped. Now, 
+the opener ``/*`` opens a nested range, which closes with ``*/`` after ``bar``.
+The utmost range only closes with the second occurence of ``*/``. 
 
 .. warning:: 
 
-  Nested range skipping may be tempting. When developing a lexical analyzer for
+  Nested range skipping may be tempting. When developing a lexer for
   an already existing language, however, care has to be taken, that such a
   behavior is compliant to the language's standard.
 

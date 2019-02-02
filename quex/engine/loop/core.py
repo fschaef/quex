@@ -176,6 +176,7 @@ def do(CaMap, LoopCharacterSet=None, ParallelSmTerminalPairList=None,
 
     parallel_terminal_list, \
     parallel_sm_list        = _sm_terminal_pair_list_extract(ParallelSmTerminalPairList)
+    assert all(sm.is_DFA_compliant() for sm in parallel_sm_list)
 
     # LoopMap: Associate characters with the reactions on their occurrence _____
     #

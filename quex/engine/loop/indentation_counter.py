@@ -1,5 +1,6 @@
 from   quex.input.code.core                         import CodeTerminal
 from   quex.engine.state_machine.core               import DFA
+from   quex.engine.loop.loop_map                    import MiniTerminalGotoLoopEntry
 from   quex.engine.analyzer.door_id_address_label   import DoorID
 from   quex.engine.operations.operation_list        import Op
 import quex.engine.analyzer.door_id_address_label   as     dial
@@ -212,20 +213,8 @@ def _add_pair(psml, SmOriginal, Name, dial_db):
     which transits to 'INDENTATION_HANDLER'. The state machine is cloned
     for safety.
     """
-    class IC_MiniTerminal(loop.MiniTerminal):
-        def __init__(self, Name, IncidenceId):
-            loop.MiniTerminal.__init__(self, None, Name, IncidenceId)
-        def get_code(self, LoopStateMachineId):
-            return [ Lng.GOTO(DoorID.state_machine_entry(LoopStateMachineId, dial_db), dial_db) ]
+    if SmOriginal is None or SmOriginal.is_Empty(): return
 
-    if SmOriginal is None: return
-
-    # Disconnect from machines being used elsewhere.
     sm = SmOriginal.clone(StateMachineId=dial.new_incidence_id())
-
-    terminal = IC_MiniTerminal(Name, sm.get_id())
-    # TRY:     terminal.set_requires_goto_loop_entry_f()
-    # INSTEAD: GOTO 'INDENTATION_HANDLER'
-
-    psml.append((sm, terminal))
+    psml.append((sm, MiniTerminalGotoLoopEntry(Name, sm.get_id(), dial_db)))
 

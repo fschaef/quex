@@ -447,10 +447,9 @@ class PPT_List(list):
         extra_terminal_list = []
         extra_analyzer_list = []
         for i, data in enumerate(Loopers.skip_range):
-            entry_pattern                 = data.opener_pattern.clone().finalize(CaMap)
-            closer_pattern_raw            = data.closer_pattern.clone()
-            suppressed_closer_pattern_raw = data.suppressed_closer_pattern
-            if suppressed_closer_pattern_raw: suppressed_closer_pattern_raw.clone()
+            entry_pattern            = data.opener_pattern.clone().finalize(CaMap)
+            closer_pattern_raw       = data.closer_pattern.clone()
+            suppressed_closer_sm_raw = data.suppressed_closer_sm.clone()
             door_id_exit = self._range_skipper_door_id_exit(Loopers.indentation_handler,
                                                             closer_pattern_raw,
                                                             dial_db) 
@@ -459,8 +458,8 @@ class PPT_List(list):
             required_register_set, \
             run_time_counter_f     = skip_range.do(ModeName      = self.terminal_factory.mode_name, 
                                                    CaMap         = CaMap, 
-                                                   CloserPattern           = closer_pattern_raw, 
-                                                   SuppressedCloserPattern = suppressed_closer_pattern_raw,
+                                                   CloserPattern      = closer_pattern_raw, 
+                                                   SuppressedCloserSm = suppressed_closer_sm_raw,
                                                    DoorIdExit    = door_id_exit,
                                                    ReloadState   = ReloadState, 
                                                    dial_db       = dial_db)
@@ -490,11 +489,11 @@ class PPT_List(list):
         extra_terminal_list = []
         extra_analyzer_list = []
         for i, data in enumerate(Loopers.skip_nested_range):
-            opener_pattern_raw = data.opener_pattern.clone()
-            entry_pattern      = data.opener_pattern.finalize(CaMap).clone_with_new_incidence_id()
+            opener_pattern_raw = data.opener_pattern.clone() # must come before 'entry_pattern'!
             closer_pattern_raw = data.closer_pattern.clone()
-            suppressed_closer_pattern_raw = data.suppressed_closer_pattern
-            if suppressed_closer_pattern_raw: suppressed_closer_pattern_raw.clone()
+            entry_pattern      = data.opener_pattern.finalize(CaMap).clone_with_new_incidence_id()
+            suppressed_closer_sm_raw = data.suppressed_closer_sm.clone()
+            suppressed_opener_sm_raw = data.suppressed_opener_sm.clone()
 
             door_id_exit = self._range_skipper_door_id_exit(Loopers.indentation_handler,
                                                             closer_pattern_raw,
@@ -505,9 +504,10 @@ class PPT_List(list):
             required_register_set, \
             run_time_counter_f     = skip_nested_range.do(ModeName      = self.terminal_factory.mode_name, 
                                                           CaMap         = CaMap, 
-                                                          OpenerPattern           = opener_pattern_raw,
-                                                          CloserPattern           = closer_pattern_raw, 
-                                                          SuppressedCloserPattern = suppressed_closer_pattern_raw,
+                                                          OpenerPattern      = opener_pattern_raw,
+                                                          CloserPattern      = closer_pattern_raw, 
+                                                          SuppressedCloserSm = suppressed_closer_sm_raw,
+                                                          SuppressedOpenerSm = suppressed_opener_sm_raw,
                                                           DoorIdExit    = door_id_exit,
                                                           ReloadState   = ReloadState, 
                                                           dial_db       = dial_db)
