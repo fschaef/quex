@@ -36,12 +36,14 @@ code point 97, or with complete Unicode names. An example can be seen below.
     \x23       => UC NUMBER_SIGN;
 
 The way that plus and minus operators are passed comes handy in the context of
-parser generators such as yacc :cite:`Johnson1975yacc` or bison
-:cite:`Donnelly2000bison`.  A more explicit way to specify token ids is by
+parser generators such as Yacc :cite:`Johnson1975yacc`, Bison
+:cite:`Donnelly2000bison`, Lemon :cite:`HippSqLiteLemon:2019`, or ANTLR
+:cite:`parr2013definitive`.  A more explicit way to specify token ids is by
 named token-ids. Names to be used should be defined in a top-level ``token``
-section :ref:`sec_top_level_token` with their full name, i.e. including the
-token prefix. By default, the token prefix is ``QUEX_TKN_``, so some of the
-above pattern action pairs could be specified as::
+section :ref:`sec_top_level_token`. As a token sender their full name must be
+specified , i.e. including the token prefix. By default, the token prefix is
+``QUEX_TKN_``. So, some of the above pattern action pairs could be specified
+as::
 
 .. code-block:: cpp
     token{ PLUS; MINUS; EPSILON; INFINITY; }
@@ -53,8 +55,8 @@ above pattern action pairs could be specified as::
        ∞|infinity => QUEX_TKN_INFINITY;
     }
 
-Alongside the named token-id, content of the token object may be assigned. When
-the token-id name is followed by brackets ``(`` ... ``)`` a list of comma
+Alongside the named token-id, more content of the token object may be assigned.
+When the token-id name is followed by brackets ``(`` ... ``)`` a list of comma
 separated arguments act similar to constructor arguments.  For example,::
 
    [a-zA-Z_]+  => QUEX_TKN_VARIABLE(Lexeme);

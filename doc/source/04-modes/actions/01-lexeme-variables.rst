@@ -8,7 +8,7 @@ Lexeme Related Variables
 ========================
 
 Actions related to matches have access to set of variables that communicate the
-matched lexeme. Their meaning is shown in :ref:`fig_lexeme_variables`.  Their
+matched lexeme [#f1]_. Their meaning is shown in :ref:`fig_lexeme_variables`.  Their
 precise definitions are listed in :ref:`table_variables_implicit_lexemes`.
 
 .. _fig_lexeme_variables:
@@ -68,3 +68,17 @@ the according action explicitly by their name. The following code would be dysfu
 ``[a-z]+``. Assuming, that ``Lexeme`` is not required, there is no reason to
 pay the computational effort for zero termination. The aforementioned code is
 not safe to work.
+
+.. rubric:: Footnotes
+
+.. [#f1] In C and C++, they are actually defined as preprocessor macros and 
+         they are only active arround the generated code segments. If they 
+         are not used, no computation time is consumed.  
+
+.. [#f2] For performance reasons, token objects are not initialized before
+         new content is assigned. In cases, where only the token-id is set,
+         the content of the remaining token object member remain as they
+         were when the token has been used the last time. This potentially 
+         confusing behavior may be avoided by assigning some default values 
+         at every match--such as the ``LexemeNull`` to the member ``.text``.
+
