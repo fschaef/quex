@@ -1,26 +1,45 @@
+..
+Documentation for Quex; http://quex.sourceforge.net
+Documentation License: Creative Commons BY-NC-ND
+(C) 2005-2019 Frank-Rene Schaefer; 
+..
+
 Modes
 *****
 
-A lexer does everything it does in a mode which distinctly determines its
-behavior for a given point in time. A mode's behavior determines its way of
-interpreting the input stream and is described by *cause and effect*
-relationships. Causes to which a lexer reacts are 
-
-.. describe:: *pattern matches*, and
-.. describe:: *events* that occur in the input stream or the lexer itself.
-
-Patterns are specified by means of regular expressions and events by their
-names prefixed by ``on_``.  Inside a the curly brackets of a mode definition,
-*pattern-action pairs* and *event-action pairs* are simply listed one after
-another separated by whitespace as shown below.
+A lexer does everything it does in a mode. A mode distinctly determines its
+behavior for a given point in time. A mode's behavior is specified in terms of
+*cause and effect* relationships. Causes, or *events*, are matching patterns in
+the input stream and events that occur in the lexer itself. The main section of
+a mode is given in curly brackets. It contains pattern-action pairs to describe
+matching behavior and event handler code. The following is a trivial example of
+a mode matching on lowercase words of less than 65 letters, skipping
+whitespace, and reacting on the end-of-stream event.
 
 .. code-block:: cpp
 
-    mode EXAMPLE {
-       [a-z]{,64}       => QUEX_TKN_IDENTIFIER(Lexeme);
+    mode EXAMPLE : <skip: [ \t\n]> 
+    {
        on_end_of_stream => QUEX_TKN_TERMINATION();
-        "<"             { self.count_opening_tag++; }
+       [a-z]{,64}       => QUEX_TKN_IDENTIFIER(Lexeme);
     }
+
+The particularities of this definition are explained in the following
+subsections. Patter-action pairs are the first subject to be elaborated before
+the skipping of irrelevant content is explained. Then an explanation of line
+and column number counting lays down the groundwork for the discussion of
+indentation based parsing, i.e. the so called *off-side rule*
+:cite:`hutton1990parsing`. 
+
+The second major category of cause and effect relationships are events and
+their handlers. It is discussed what events may occur and how their handling
+may be customized. In this section, also the concept of the *error code* is
+introduced which allows for an immediate safe abortion of the lexing process.
+
+
+explaining the skipping of irrelevant content, the
+topic of indentation-based parsing, the so called off-set rule, is handled.
+Line and column number counter
 
 The details of action definitions are shown immediately in the first section of
 this chapter. The list of event handlers to-be-defined in introduced in the

@@ -27,8 +27,8 @@ class SkipRangeData:
         # Default: SuppressedCloserSm = \Empty
         # Default: SuppressedOpenerSm = \Empty
         # Suppressed opener is only for skip nested range.
-        self.opener_pattern            = OpenerPattern
-        self.closer_pattern            = CloserPattern
+        self.opener_pattern       = OpenerPattern
+        self.closer_pattern       = CloserPattern
         self.suppressed_closer_sm = SuppressedCloserSm
         self.suppressed_opener_sm = SuppressedOpenerSm
 

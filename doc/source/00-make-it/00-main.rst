@@ -1,3 +1,12 @@
+..
+Documentation for Quex; http://quex.sourceforge.net
+Documentation License: Creative Commons BY-NC-ND
+(C) 2005-2019 Frank-Rene Schaefer; 
+..
+
+..
+   This is a comment to be ignored.
+..
 Make It!
 ########
 

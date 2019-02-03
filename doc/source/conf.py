@@ -40,7 +40,7 @@ master_doc = 'main'
 
 # General information about the project.
 project   = u'Quex Lexical Analyzer Generator'
-copyright = u'2009-2017, Frank-Rene Schaefer; Licensing of Documentation: Creative Commons BY-NC-ND.'
+copyright = u'2005-2019, Frank-Rene Schaefer; Licensing of Documentation: Creative Commons BY-NC-ND.'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
