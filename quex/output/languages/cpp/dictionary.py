@@ -1325,11 +1325,6 @@ class Language(dict):
            and IncidenceId != E_IncidenceIDs.END_OF_STREAM: return False
         return self.__re_FLUSH.search(EventHandlerTxt) is not None
 
-    def EXIT_ON_TERMINATION(self):
-        # NOT: "self.PURE_RETURN" because the terminal end of stream 
-        #      exits anyway immediately--after 'on_after_match'.
-        return "%s\n" % self.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION")
-
     def ON_BUFFER_BEFORE_CHANGE_default(self):
         return ""
 

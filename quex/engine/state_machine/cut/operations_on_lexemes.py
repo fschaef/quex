@@ -1,6 +1,5 @@
 from   quex.engine.state_machine.core                   import DFA
 import quex.engine.state_machine.index                  as     state_index
-import quex.engine.state_machine.algebra.complement     as     complement
 import quex.engine.state_machine.algebra.reverse        as     reverse
 from   quex.engine.state_machine.state.target_map_ops   import get_intersection_line_up_2, \
                                                                get_intersection_line_up

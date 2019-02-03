@@ -177,7 +177,6 @@ def _parse_run(fh):
         return result
 
     def _expand(RawTestSequence):
-        yielded_f = False
         fine_raw_sequence = []
         for step in RawTestSequence:
             if step.has_size_one(): value = step.get_the_only_element()

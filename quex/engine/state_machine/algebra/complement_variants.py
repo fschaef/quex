@@ -10,11 +10,6 @@ ALGEBRAIC RELATIONS:
 
 (C) 2013-2016 Frank-Rene Schaefer
 """
-from   quex.engine.state_machine.core                   import DFA
-import quex.engine.state_machine.algorithm.beautifier   as beautifier
-import quex.engine.state_machine.algebra.difference     as difference
-import quex.engine.state_machine.construction.repeat    as repeat
-import quex.engine.state_machine.construction.sequentialize as sequentialize
 from   copy import deepcopy
 
 def do_tersest(SM):

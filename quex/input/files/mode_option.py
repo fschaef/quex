@@ -1,7 +1,6 @@
 import quex.input.files.specifier.counter    as     counter
 from   quex.input.files.specifier.counter    import LineColumnCount_Default
 import quex.input.regular_expression.core    as     regular_expression
-from   quex.input.regular_expression.pattern import Pattern_Prep
 from   quex.input.code.base                  import SourceRef
 from   quex.engine.state_machine.core        import DFA
 import quex.engine.state_machine.algorithm.beautifier as beautifier
@@ -21,9 +20,6 @@ import quex.blackboard as     blackboard
 import types
 from   copy import copy
 from   itertools import combinations
-
-def __get_mode_name_list():
-    return blackboard.mode_db.keys()
 
 class SkipRangeData: 
     def __init__(self, OpenerPattern, CloserPattern, 

@@ -97,12 +97,6 @@ def standard_incidence_db_get_terminal_type(IncidenceId):
     global incidence_id_to_terminal_type_db
     return incidence_id_to_terminal_type_db.get(IncidenceId)
 
-def standard_incidence_db_get_incidence_id(TerminalType):
-    for incidence_id, terminal_type in incidence_id_to_terminal_type_db.iteritems():
-        if terminal_type == TerminalType: return incidence_id
-    return None
-
-
 #-----------------------------------------------------------------------------------------
 # mode_db: storing the mode information into a dictionary:
 #            key  = mode name

@@ -186,9 +186,9 @@ class PPT_List(list):
             #      Those patterns are NOT SUPPOSED to match common lexemes
             #      with each other or other lexemes in the mode!
             # => They are not subject to repriorization!
-            if priority.mode_hierarchy_index < 0: continue
-
-            if pattern.incidence_id > prev_incidence_id:
+            if priority.mode_hierarchy_index < 0: 
+                continue
+            elif pattern.incidence_id > prev_incidence_id:
                 prev_incidence_id = pattern.incidence_id
                 continue
 

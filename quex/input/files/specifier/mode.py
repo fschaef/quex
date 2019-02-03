@@ -14,8 +14,7 @@ from   quex.engine.incidence_db                          import IncidenceDB
 from   quex.engine.pattern                               import Pattern           
 from   quex.engine.mode                                  import Mode           
 import quex.engine.misc.error                            as     error
-from   quex.engine.misc.tools                            import typed, \
-                                                                flatten_list_of_lists
+from   quex.engine.misc.tools                            import typed
 
 import quex.blackboard as     blackboard
 
@@ -220,7 +219,7 @@ class Mode_PrepPrep:
 
 
 class Mode_Prep:
-    focus = ("<skip>", "<skip_range open>", "<skip_nested_range open>", "<indentation newline>")
+    focus = ("<skip>", "<skip_range opener>", "<skip_nested_range opener>", "<indentation newline>")
 
     @typed(AbstractF=bool)
     def __init__(self, Name, Sr, BaseModeNameSequence, 
@@ -327,7 +326,6 @@ class Mode_Prep:
         ppt_list.collect_loopers(self.loopers, self.ca_map, 
                                  reload_state_forward) 
 
-
         self.doc_history_deletion,        \
         self.doc_history_reprioritization = \
                        ppt_list.delete_and_reprioritize(self.base_mode_sequence)
@@ -362,7 +360,8 @@ class Mode_Prep:
     def check_special_incidence_outrun(self, ErrorCode):
         for high, low in self.unique_pattern_pair_iterable():
             if     high.pattern_string() not in Mode_Prep.focus \
-               and low.pattern_string()  not in Mode_Prep.focus: continue
+               and low.pattern_string()  not in Mode_Prep.focus: 
+                continue
             
             elif not outrun_checker.do(high.sm, low.sm):                  
                 continue

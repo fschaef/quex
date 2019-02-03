@@ -1000,9 +1000,9 @@ quex/TESTS/code/TEST                                                 <no date>
         git-status.sh ................................................[OK]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .....................................[FAIL]
+                          real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ..........................................[FAIL]
+        pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1014,13 +1014,10 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] function-check.sh _ real
-    [FAIL] pyflakes-check.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1094,27 +1091,16 @@ quex/TESTS/drop-outs/TEST                                            <no date>
 quex/TESTS/entry-exit/TEST                                           <no date>
 -------------------------------------------------------------------------------
  * Inheritance and transitions
-        inheritance.sh inheritance@destination .............[NO GOOD FILE]
-                       inheritance@start ...................[NO GOOD FILE]
+        inheritance.sh @destination ..................................[OK]
+                       @start ........................................[OK]
  * With Errors
         bad.sh .......................................................[OK]
  * Without Errors
         good.sh ......................................................[OK]
-
- * Inheritance Rules for <entry:
-
-    ...>
-        exit-inheritance.qx inherit-exits ..................[NO GOOD FILE]
-                            inherit-right-to-exit ..........[NO GOOD FILE]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] inheritance.sh _ inheritance@destination
-                        \__ inheritance@start
-    [FAIL] exit-inheritance.qx _ inherit-exits
-                             \__ inherit-right-to-exit
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                               Errors and Warnings                              
@@ -1291,14 +1277,21 @@ quex/TESTS/loop/TEST                                                 <no date>
  * skip-range:
 
     Concurrent regular expressions
+        skip_range-with-suppressor.qx multi-length-end ...............[OK]
+                                      multi-length-end-2 ...[NO GOOD FILE]
+                                      multiple .......................[OK]
+                                      whitespace .....................[OK]
+    Concurrent regular expressions
         skip_range.qx multi-length-end ...............................[OK]
                       multi-length-end-2 .............................[OK]
                       multiple .......................................[OK]
                       whitespace .....................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] skip_range-with-suppressor.qx _ multi-length-end-2
 ===============================================================================
                                                                                
                                Match Precedence                                
@@ -1378,6 +1371,8 @@ quex/TESTS/misc/TEST                                                 <no date>
                                             PRE_X_PC .................[OK]
  * Command '\plot' in section 'define'
         plot-command.sh ..............................................[OK]
+ * Command '\run' in section 'define'
+        run-command.sh ...............................................[OK]
  * Customized codec files (option --encoding-file)
         customized_codec.sh ..........................................[OK]
  * FSM DFA_State Tracer
@@ -2081,7 +2076,7 @@ quex/input/regular_expression/TEST                                   <no date>
  * Transformations
         test-transformation.py .......................................[OK]
  * Very basic examples for all commands in CommandDB
-        test-CommandDB.py ............................................[OK]
+        test-CommandDB.py ..........................................[FAIL]
 
  * Backslashed Characters:
 
@@ -2145,10 +2140,12 @@ quex/input/regular_expression/TEST                                   <no date>
         test-properties-2.py .........................................[OK]
     Simple
         test-properties.py ...........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-CommandDB.py
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -2713,15 +2710,6 @@ quex/engine/state_machine/cut/TEST                                   <no date>
                           4 ..........................................[OK]
                           5 ..........................................[OK]
                           wild .......................................[OK]
-    Cut P so that it does not start with Q.
-        test-leave_begin.py 0 ..............................[NO GOOD FILE]
-                            0b .............................[NO GOOD FILE]
-                            1 ..............................[NO GOOD FILE]
-                            2 ..............................[NO GOOD FILE]
-                            3 ..............................[NO GOOD FILE]
-                            4 ..............................[NO GOOD FILE]
-                            5 ..............................[NO GOOD FILE]
-                            wild ...........................[NO GOOD FILE]
 
  * Cut End:
 
@@ -2733,6 +2721,11 @@ quex/engine/state_machine/cut/TEST                                   <no date>
                         4 ............................................[OK]
                         5 ............................................[OK]
                         wild .........................................[OK]
+
+ * Leave Begin:
+
+    Cut P so that it does start with Q.
+        test-leave_begin.py ................................[NO GOOD FILE]
 
  * NotBegin:
 
@@ -2748,14 +2741,7 @@ quex/engine/state_machine/cut/TEST                                   <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] test-leave_begin.py _ 0
-                             \__ 0b
-                             \__ 1
-                             \__ 2
-                             \__ 3
-                             \__ 4
-                             \__ 5
-                             \__ wild
+    [FAIL] test-leave_begin.py
 ===============================================================================
                                                                                
            Edit Distance -- Transform DFAs to match similar pattern            
@@ -3559,18 +3545,8 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
-    [NO GOOD FILE] inheritance.sh _ inheritance@destination
-                                \__ inheritance@start
-    [NO GOOD FILE] exit-inheritance.qx _ inherit-exits
-                                     \__ inherit-right-to-exit
-    [NO GOOD FILE] test-leave_begin.py _ 0
-                                     \__ 0b
-                                     \__ 1
-                                     \__ 2
-                                     \__ 3
-                                     \__ 4
-                                     \__ 5
-                                     \__ wild
+    [NO GOOD FILE] skip_range-with-suppressor.qx _ multi-length-end-2
+    [NO GOOD FILE] test-leave_begin.py
 ===============================================================================
 
 SUMMARY:
@@ -3582,19 +3558,19 @@ SUMMARY:
            59      [OK] ..../Cpp/TEST                                                 
            4       [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        2  10    [FAIL] ........../code/TEST                                          
+           10      [OK] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../did-you-mean/TEST                                  
            5       [OK] ........../documentation/TEST                                 
            6       [OK] ........../drop-outs/TEST                                     
-        4  6     [FAIL] ........../entry-exit/TEST                                    
+           4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
            48      [OK] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
            21      [OK] ........../indentation_count/TEST                             
-           8       [OK] ........../loop/TEST                                          
+        1  12    [FAIL] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
-           34      [OK] ........../misc/TEST                                          
+           35      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            5       [OK] ........../token-class/TEST                                   
@@ -3628,23 +3604,23 @@ SUMMARY:
            11      [OK] ........................./algorithm/TEST                      
            14      [OK] ........................./check/TEST                          
            9       [OK] ........................./construction/TEST                   
-        8  41    [FAIL] ........................./cut/TEST                            
+        1  34    [FAIL] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-           36      [OK] ........../regular_expression/TEST                            
+        1  36    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _  _            
-    |  ___|_ _(_) |___     / || || |     __  __
-    | |_ / _` | | / __|    | || || |_    \ \/ /
-    |  _| (_| | | \__ \    | ||__   _     >  < 
-    |_|  \__,_|_|_|___/    |_|   |_|     /_/\_\
-                                                                   (1814 tests)
+     _____     _ _       _____     _          
+    |  ___|_ _(_) |___  |_   _| __(_) ___ ___ 
+    | |_ / _` | | / __|   | || '__| |/ __/ _ \
+    |  _| (_| | | \__ \   | || |  | | (_|  __/
+    |_|  \__,_|_|_|___/   |_||_|  |_|\___\___|
+                                                                   (1810 tests)
 
 ===============================================================================

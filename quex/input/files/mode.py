@@ -26,9 +26,7 @@ from   quex.blackboard import setup as Setup, \
                               Lng, \
                               standard_incidence_db
 
-from   StringIO import    StringIO
-from   collections import namedtuple, \
-                          defaultdict
+from   collections import namedtuple
 
 def parse(fh, mode_prep_prep_db):
     """This function parses a mode description and enters it into the 
