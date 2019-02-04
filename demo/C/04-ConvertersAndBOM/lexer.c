@@ -31,7 +31,7 @@ self_print_token(Easy_Token* token_p)
     const size_t    BufferSize = 1024;
     char            buffer[1024];
 
-    printf("(%i, %i)  \t", (int)token_p->_line_n, (int)token_p->_column_n);
+    printf("(%i, %i)  \t", (int)token_p->line_n, (int)token_p->column_n);
 
     switch( token_p->id ) {
     case QUEX_TKN_INDENT: 

@@ -31,6 +31,16 @@ def prepare(command_line, argv):
         Setup.count_line_number_f   = False
         Setup.count_column_number_f = False
 
+    if Setup.__no_token_class_support_token_stamp_f:
+        Setup.token_class_support_token_stamp_line_n_f   = False  
+        Setup.token_class_support_token_stamp_column_n_f = False 
+
+    #   -- stamping of counts without counting is nonsense
+    if not Setup.count_line_number_f:
+        Setup.token_class_support_token_stamp_line_n_f   = False  
+    if not Setup.count_column_number_f:
+        Setup.token_class_support_token_stamp_column_n_f = False  
+
     # (*) Output programming language        
     Setup.language = Setup.language.upper()
     error.verify_word_in_list(Setup.language, output_language_db.keys(),

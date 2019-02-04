@@ -63,6 +63,11 @@ class Language(dict):
     Match_QUEX_INCLUDE_GUARD_QUEX             = re.compile(r"\bQUEX_INCLUDE_GUARD__QUEX__([a-zA-Z_0-9]+)\b")
     Match_QUEX_INCLUDE_GUARD                  = re.compile(r"\bQUEX_INCLUDE_GUARD__([a-zA-Z_0-9]+)\b")
 
+    # Detectors that give a hint, whether line and column number are defined!
+    # (This does not have to work 100%, since it only causes a note, if not found)
+    Match_line_n_detector   = re.compile("\\bline;\\b", re.UNICODE)
+    Match_column_n_detector = re.compile("\\bcolumn;\\b", re.UNICODE)
+
     CommentDelimiterList      = [["//", "\n"], ["/*", "*/"]]
     
     CODE_BASE                 = "quex/code_base/"

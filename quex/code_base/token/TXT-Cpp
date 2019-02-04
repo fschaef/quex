@@ -44,32 +44,17 @@ public:
     $$TOKEN_CLASS$$& operator=(const $$TOKEN_CLASS$$& That);
     $$VIRTUAL_DESTRUCTOR$$~$$TOKEN_CLASS$$();
 
+public:
+    QUEX_TYPE_TOKEN_ID                               id;
+    $$<token-stamp-line>   QUEX_TYPE_TOKEN_LINE_N    line_n;$$
+    $$<token-stamp-column> QUEX_TYPE_TOKEN_COLUMN_N  column_n;$$
+
 $$DISTINCT_MEMBERS$$
 $$UNION_MEMBERS$$
-public:
 $$SETTERS_GETTERS$$
     void set(const QUEX_TYPE_TOKEN_ID ID) { id = ID; }
 $$QUICK_SETTERS$$
 
-    public:
-        /* _line_n, _column_n, and id are public, so that the token policy 
-         * can access it. making it private would imply complications for 
-         * user customized token classes. The token policies should be the
-         * same for C and Cpp.                                               */
-        QUEX_TYPE_TOKEN_ID    id;
-
-$$<token-stamp-line>---------------------------------------------------------
-    public:
-        QUEX_TYPE_TOKEN_LINE_N    _line_n;
-        QUEX_TYPE_TOKEN_LINE_N    line_number() const                                 { return _line_n; }
-        void                      set_line_number(const QUEX_TYPE_TOKEN_LINE_N Value) { _line_n = Value; }
-$$-----------------------------------------------------------------------------
-$$<token-stamp-column>---------------------------------------------------------
-    public:
-        QUEX_TYPE_TOKEN_COLUMN_N  _column_n;
-        QUEX_TYPE_TOKEN_COLUMN_N  column_number() const                                   { return _column_n; }
-        void                      set_column_number(const QUEX_TYPE_TOKEN_COLUMN_N Value) { _column_n = Value; }
-$$-----------------------------------------------------------------------------
     public:
 #   define self (*this)
 $$BODY$$

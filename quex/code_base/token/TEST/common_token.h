@@ -26,8 +26,8 @@ typedef struct TestAnalyzer_Token_tag {
     int     id;
     char*   text;
     size_t  repetition_n;
-    size_t  _line_n;
-    size_t  _column_n;
+    size_t  line_n;
+    size_t  column_n;
 } TestAnalyzer_Token;
 
 typedef struct TestAnalyzer_tag {

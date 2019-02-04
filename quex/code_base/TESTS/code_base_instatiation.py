@@ -45,6 +45,8 @@ Setup.token_id_type           = "int"
 Setup.extern_token_class_file = "no-name"
 token_db.support_take_text    = lambda : True
 token_db.support_repetition   = lambda : True
+token_db.support_token_stamp_line_n   = lambda : True
+token_db.support_token_stamp_column_n = lambda : True
 
 token_db.token_type_definition = \
         TokenTypeDescriptorManual(Setup.extern_token_class_file,

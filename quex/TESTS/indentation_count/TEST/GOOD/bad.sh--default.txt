@@ -1,6 +1,6 @@
 src/bad-default.qx:8:warning: No '\else' defined in counter setup. Assume '\else => space 1;'
 src/bad-default.qx:8:warning: ('--suppress 12' to avoid this message)
-src/bad-default.qx:8:warning: Setup does not define 'newline'.
+src/bad-default.qx:8:warning: Setup does not define 'lines'.
 src/bad-default.qx:8:warning: ('--suppress 11' to avoid this message)
 ## Disable this message by compile option
 ##        '-DQUEX_OPTION_ASSERTS_WARNING_MESSAGE_DISABLED_EXT'
@@ -79,8 +79,6 @@ A 'n'
       end_p:               begin + 6, end - 1;
     }
   }
-
-
 _________________________________________________________________
    buffer front--------------------------->[0000] 0x0000
    lexeme start--------------------------->[0001] 0x003A
@@ -90,3 +88,5 @@ _________________________________________________________________
                                            [0005] 0x0068
    end of file, buffer back--------------->[0006] 0x0000
 _________________________________________________________________
+
+

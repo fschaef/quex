@@ -81,3 +81,33 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db):
            terminal_list, \
            loop_map, \
            required_register_set
+
+# COMMENT: The following might actually be part of code-generation.
+# Assumption: during repetition same characters are more likely to appear.
+#
+#                    .----------------------.
+#                    |   .----.             |
+#                    |   |    +--- 'a' --->-|
+#                    '-->|    +--- 'b' --->-|   
+#                        |    +--- 'c' --->-|
+#                        |    +--- 'd' --->-'
+#                        |    |
+#                        |    +--- drop-out -->
+#                        '----'
+#
+# Becomes transformed into:
+# 
+#     .----------------------------------------------------------.
+#     |                            .---------------------.       |
+#     |   .----.                   |   .----.            |       |
+#     |   |    +--- 'a' --->-------'-->|    +-- 'a' --->-'       |
+#     '-->|    +--- 'b' --->-...       |    +-- 'else' --->-- 'undo 1'
+#         |    +--- 'c' --->-...       '----'
+#         |    +--- 'd' --->-...
+#         |    |
+#         |    +--- drop-out -->
+#         '----'
+#
+# This way, a satelite state only compares against a single letter, which is 
+# much faster.
+# fschaef, Feb. 2019.

@@ -58,8 +58,8 @@ $$COPY$$
     /* If the user even misses to copy the token id, then there's
      * something seriously wrong.                                 */
     __quex_assert(__this->id == __That->id);
-    $$<token-stamp-line>   __quex_assert(__this->_line_n == __That->_line_n);$$
-    $$<token-stamp-column> __quex_assert(__this->_column_n == __That->_column_n);$$
+    $$<token-stamp-line>   __quex_assert(__this->line_n == __That->line_n);$$
+    $$<token-stamp-column> __quex_assert(__this->column_n == __That->column_n);$$
 }
 
 

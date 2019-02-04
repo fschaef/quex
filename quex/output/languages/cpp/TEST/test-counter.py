@@ -235,20 +235,20 @@ def determine_ca_map(without_reference_p_f, UsedCharacterSet):
     verdict_f = False
     if without_reference_p_f:
         spec_txt = """
-           [\\x0A] => newline 1;
+           [\\x0A] => lines 1;
            [\\t]   => grid    4;
-           [abcd]  => space   1;   // 10 column unit
-           [x]     => space 4711;  // => inhomogene counting
-           \\else  => space   1;>  // 
+           [abcd]  => columns   1;   // 10 column unit
+           [x]     => columns 4711;  // => inhomogene counting
+           \\else  => columns   1;>  // 
         """
         verdict_f = False
     else:
         all_character_str = u"".join(UsedCharacterSet).replace("\n", "").replace("\t", "")
         spec_txt = u"""
-           [\\n]   => newline 1;
+           [\\n]   => lines 1;
            [\\t]   => grid 4;
-           [%s]    => space 1;
-           \\else   => space 1;>
+           [%s]    => columns 1;
+           \\else   => columns 1;>
         """ % all_character_str
 
     fh      = StringIO(spec_txt.encode("utf8"))

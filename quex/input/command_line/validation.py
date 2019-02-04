@@ -93,9 +93,9 @@ def do(setup, command_line, argv):
     if setup.analyzer_derived_class_name != "": 
         __check_identifier(setup, "analyzer_derived_class_name", "Derived class name")
     
-    __check_file_name(setup, "extern_token_class_file",                 "file containing token class definition")
-    __check_file_name(setup, "analyzer_derived_class_file",      "file containing user derived lexer class")
-    __check_file_name(setup, "extern_token_id_file", "file containing user token ids", 0,
+    __check_file_name(setup, "extern_token_class_file",     "file containing token class definition")
+    __check_file_name(setup, "analyzer_derived_class_file", "file containing user derived lexer class")
+    __check_file_name(setup, "extern_token_id_file",        "file containing user token ids", 0,
                       CommandLineOption=SETUP_INFO["extern_token_id_file"])
     __check_file_name(setup, "input_mode_files", "quex source file")
 

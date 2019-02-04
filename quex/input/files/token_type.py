@@ -1,5 +1,6 @@
 import quex.engine.misc.error          as     error
 from   quex.engine.misc.tools          import typed
+from   quex.engine.misc.file_operations import open_file_or_die
 from   quex.engine.misc.file_in        import EndOfStreamException, \
                                               skip_whitespace, \
                                               check_or_die, \
@@ -246,13 +247,6 @@ class TokenTypeDescriptor(TokenTypeDescriptorCore):
                "Available: " + repr(self.__member_db.keys())
         return self.__member_db[MemberName][1]
 
-    def consistency_check(self):
-        # Is 'take_text' section defined
-        if self.take_text is not None: return
-
-        error.warning(_warning_msg, self.sr,
-                      SuppressCode=NotificationDB.warning_on_no_token_class_take_text)
-
 class TokenTypeDescriptorManual(TokenTypeDescriptorCore):
     """Class to mimik as 'real' TokenTypeDescriptor as defined in 
        quex.input.files.token_type.py. Names and functions must remain
@@ -260,6 +254,7 @@ class TokenTypeDescriptorManual(TokenTypeDescriptorCore):
     """
     def __init__(self, FileName, ClassName, NameSpace, ClassNameSafe, TokenIDType):
         TokenTypeDescriptorCore.__init__(self)
+
         self.__file_name       = FileName
         self.class_name        = ClassName
         self.name_space        = NameSpace
@@ -268,6 +263,17 @@ class TokenTypeDescriptorManual(TokenTypeDescriptorCore):
         self.column_number_type = CodeFragment("size_t")
         self.line_number_type   = CodeFragment("size_t")
         self.token_id_type      = TokenIDType
+
+        fh                   = open_file_or_die(self.__file_name)
+        sr                   = SourceRef.from_FileHandle(fh)
+        content              = fh.read()
+        found_line_n_def_f   = Lng.Match_column_n_detector.match(content) is not None
+        found_column_n_def_f = Lng.Match_line_n_detector.find(content) is not None
+
+        if not _validate_stamping(found_line_n_def_f, found_column_n_def_f,
+                                  ErrorF=False, sr=sr):
+            error.note("Line and column numbers must be specified with name 'line_n'\n"
+                       " and 'column_n' as class or struct members.", sr)
 
     def get_file_name(self):
         return self.__file_name
@@ -284,6 +290,7 @@ def data_name_index_counter_get():
     return __data_name_index_counter
 
 def parse(fh):
+    sr = SourceRef.from_FileHandle(fh)
     descriptor = TokenTypeDescriptorCore()
 
     if not check(fh, "{"):
@@ -299,7 +306,7 @@ def parse(fh):
             result = parse_section(fh, descriptor, already_defined_list)
         except EndOfStreamException:
             fh.seek(position)
-            error.error_eof("token_type", fh)
+            error.error_eof("token_type", sr)
 
         
     if not check(fh, "}"):
@@ -307,17 +314,45 @@ def parse(fh):
         error.log("Missing closing '}' at end of token_type definition.", fh);
 
     result = TokenTypeDescriptor(descriptor, sr_begin)
-    if     not result.get_member_db()             \
-       and not result.token_id_type_defined_f \
-       and result.column_number_type.sr.is_void() \
-       and result.line_number_type.sr.is_void():
+
+    _validate(result, sr)
+    Setup.token_class_name = result.class_name
+    return result
+
+def _validate(Descr, sr):
+    if     not Descr.get_member_db()             \
+       and not Descr.token_id_type_defined_f \
+       and Descr.column_number_type.sr.is_void() \
+       and Descr.line_number_type.sr.is_void():
         error.log("Section 'token_type' does not define any members, does not\n" + \
                   "modify any standard member types, nor does it define a class\n" + \
-                  "different from '%s'." % Setup.token_class_name, fh)
+                  "different from '%s'." % Setup.token_class_name, sr)
 
-    Setup.token_class_name = result.class_name
-    result.consistency_check()
-    return result
+    elif Descr.take_text is None: 
+        error.warning(_warning_msg, Descr.sr,
+                      SuppressCode=NotificationDB.warning_on_no_token_class_take_text)
+
+    _validate_stamping(not Descr.line_number_type.sr.is_void(),
+                       not Descr.column_number_type.sr.is_void(),
+                       ErrorF=True, sr=sr)
+
+def _validate_stamping(ColumnTypePresentF, LineTypePresentF, ErrorF, sr):
+    if ErrorF: notify = error.log
+    else:      notify = error.warning
+
+    if      Setup.token_class_support_token_stamp_column_n_f \
+        and not ColumnTypePresentF:
+        notify("Global configuration enables token stamping with column numbers.\n"
+               "But token type definition does not provide 'column_number'.", sr)
+
+        return False
+    elif    Setup.token_class_support_token_stamp_line_n_f \
+        and not LineTypePresentF:
+        notify("Global configuration enables token stamping with line numbers.\n"
+               "But token type definition does not provide 'line_number'.", sr)
+        return False
+    else:
+        return True
 
 def parse_section(fh, descriptor, already_defined_list):
     pos = fh.tell()

@@ -37,11 +37,11 @@ $$-----------------------------------------------------------------------------
 
  
 typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$TOKEN_CLASS$$_tag {
-    QUEX_TYPE_TOKEN_ID    id;
+    QUEX_TYPE_TOKEN_ID                               id;
+    $$<token-stamp-line>   QUEX_TYPE_TOKEN_LINE_N    line_n;$$
+    $$<token-stamp-column> QUEX_TYPE_TOKEN_COLUMN_N  column_n;$$
 $$DISTINCT_MEMBERS$$
 $$UNION_MEMBERS$$
-        $$<token-stamp-line>   QUEX_TYPE_TOKEN_LINE_N    _line_n;$$
-        $$<token-stamp-column> QUEX_TYPE_TOKEN_COLUMN_N  _column_n;$$
 $$BODY$$
 } $$TOKEN_CLASS$$;
 

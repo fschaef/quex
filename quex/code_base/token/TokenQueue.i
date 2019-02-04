@@ -158,8 +158,8 @@ QUEX_NAME(TokenQueue_push_core)(QUEX_NAME(TokenQueue)* me,
     }
     QUEX_NAME(TokenQueue_assert_before_sending)(me);  
 
-    $$<token-stamp-line>   me->write_iterator->_line_n   = me->the_lexer->counter._line_number_at_begin;$$
-    $$<token-stamp-column> me->write_iterator->_column_n = me->the_lexer->counter._column_number_at_begin;$$
+    $$<token-stamp-line>   me->write_iterator->line_n   = me->the_lexer->counter._line_number_at_begin;$$
+    $$<token-stamp-column> me->write_iterator->column_n = me->the_lexer->counter._column_number_at_begin;$$
 
     me->write_iterator->id = Id;              
     ++(me->write_iterator);       

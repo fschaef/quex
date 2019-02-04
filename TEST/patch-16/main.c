@@ -18,7 +18,7 @@ int main(int argc, char** argv) {
 		qlex.receive(&qlex, &token_p);
 		/* Print out token information            */
 #       ifdef PRINT_LINE_COLUMN_NUMBER
-		printf("(%i, %i)  \t", (int)token_p._line_n, (int)token_p._column_n);
+		printf("(%i, %i)  \t", (int)token_p.line_n, (int)token_p.column_n);
 #       endif
 #       ifdef PRINT_TOKEN
 		printf("%s \n", simple_Token_get_string(&token_p, buffer, BufferSize));

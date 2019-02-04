@@ -86,7 +86,7 @@ class LineColumnCount_Prep(CountBase_Prep):
         self.__fh = fh
         CountBase_Prep.__init__(self, sr, 
                                 "Line/column counter", 
-                                ("space", "grid", "newline")) 
+                                ("columns", "grid", "lines")) 
 
     def parse(self):
         self._base_parse(self.__fh, IndentationSetupF=False)

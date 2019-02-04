@@ -79,3 +79,11 @@ def support_take_text():
 
 def support_repetition():
     return token_repetition_token_id_list or Setup.token_class_support_repetition_f
+
+def support_token_stamp_line_n():
+    # Consistency with token type definition is checked in 'token_type.py'
+    return Setup.token_class_support_token_stamp_line_n_f
+
+def support_token_stamp_column_n():
+    # Consistency with token type definition is checked in 'token_type.py'
+    return Setup.token_class_support_token_stamp_column_n_f

@@ -23,9 +23,9 @@ def do(Condition):
     elif Condition == "count-column":
         return bool(Setup.count_column_number_f) or bool(required_support_indentation_count())
     elif Condition == "token-stamp-line":
-        return do("count-line")                      # NEEDS REWORK
+        return token_db.support_token_stamp_line_n()
     elif Condition == "token-stamp-column":
-        return do("count-column")                    # NEEDS REWORK
+        return token_db.support_token_stamp_column_n()
     elif Condition == "token-take-text":
         return token_db.support_take_text()
     elif Condition == "token-repetition":

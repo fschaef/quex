@@ -7,14 +7,16 @@ Documentation License: Creative Commons BY-NC-ND
 Modes
 *****
 
-A lexer does everything it does in a mode [#f1]_. A mode distinctly determines a
-lexer's behavior for a given point in time. A mode's behavior is specified in
-terms of *cause and effect* relationships. Causes, or *events*, are matching
-patterns in the input stream and events that occur in the lexer itself. Pattern
-matching, given in terms of pattern-action pairs, and event handlers are
-specified in a mode's main section surrounded by curly brackets.  The following
-is a trivial example of a mode matching on lowercase words of less than 65
-letters, skipping whitespace, and reacting on the end-of-stream event.
+Lexers does everything they do in a mode [#f1]_. A mode distinctly determines a
+lexer's behavior for a given point in time. Behavior can be understood as a
+specific relationship between *cause and effect*.  A *cause* consists of
+matching patterns in the input stream and events that occur in the lexer
+itself. An *effect* is defined by the customized reactions related to them.
+Cause and effect are associated in terms of *pattern-action pairs* and *event
+handlers*.  Both are specified in mode's main section surrounded by curly
+brackets.  The following is a trivial example of a mode matching on lowercase
+words of less than 65 letters, skipping whitespace, and reacting on the
+end-of-stream event.
 
 .. code-block:: cpp
 

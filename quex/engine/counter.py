@@ -32,7 +32,9 @@ from   operator        import itemgetter
 from   itertools       import izip
 
 cc_type_db = {
-    "space":                     E_CharacterCountType.COLUMN,
+    "columns":                   E_CharacterCountType.COLUMN,
+    "lines":                     E_CharacterCountType.LINE,
+    "space":                     E_CharacterCountType.COLUMN,  # still needed?
     "grid":                      E_CharacterCountType.GRID,
     "newline":                   E_CharacterCountType.LINE,
     "bad":                       E_CharacterCountType.BAD,

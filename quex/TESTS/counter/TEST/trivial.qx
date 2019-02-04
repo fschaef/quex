@@ -1,0 +1,67 @@
+// Sample counter definition;
+// CHOICES: SKIP_CHARACTER_SET, SKIP_RANGE, SKIP_NESTED_RANGE, MATCHER;
+
+token { X; }
+
+mode COUNTER_DEFINITION :
+<inheritable: only>
+<counter: 
+  [T]   => grid 8;
+  [t]   => grid 4;
+  [\n]  => lines 1;
+  [1]   => columns 1;
+  [2]   => columns 2;
+  [3]   => columns 3;
+  [4]   => columns 4;
+  [5]   => columns 5;
+  \else => columns 1;
+> 
+{}
+
+start = X;
+
+mode ENTRY : COUNTER_DEFINITION {
+    "SKIP_CHARACTER_SET" => GOTO(SKIP_CHARACTER_SET);
+    "SKIP_RANGE"         => GOTO(SKIP_RANGE);
+    "SKIP_NESTED_RANGE"  => GOTO(SKIP_NESTED_RANGE);
+    "MATCHER"            => GOTO(MATCHER);
+}
+
+mode SKIP_CHARACTER_SET : COUNTER_DEFINITION
+<skip: [ \t\n12345tT]> 
+{
+    . => QUEX_TKN_X;
+}
+
+mode SKIP_RANGE : COUNTER_DEFINITION
+<skip_range: "/*" "*/"> 
+{
+    . => QUEX_TKN_X;
+}
+
+mode SKIP_NESTED_RANGE : COUNTER_DEFINITION
+<skip_nested_range: "/*" "*/"> 
+{
+    . => QUEX_TKN_X;
+}
+
+mode MATCHER : COUNTER_DEFINITION
+{
+    [ \t\n]  {}
+    12345 => QUEX_TKN_12345;
+    [t]   => QUEX_TKN_SMALL_T;
+    [T]   => QUEX_TKN_BIG_T;
+    [1]   => QUEX_TKN_1;
+    [2]   => QUEX_TKN_2;
+    [3]   => QUEX_TKN_3;
+    [4]   => QUEX_TKN_4;
+    [5]   => QUEX_TKN_5;
+    [t]*     => QUEX_TKN_MULTIPLE_SMALL_T;
+    [T]*     => QUEX_TKN_MULTIPLE_BIG_T;
+    [1]*     => QUEX_TKN_MULTIPLE_1;
+    [2]*     => QUEX_TKN_MULTIPLE_2;
+    [3]*     => QUEX_TKN_MULTIPLE_3;
+    [4]*     => QUEX_TKN_MULTIPLE_4;
+    [5]*     => QUEX_TKN_MULTIPLE_5;
+    [12345]* => QUEX_TKN_SOME_NUMBERS;
+}

@@ -115,6 +115,10 @@ def do_token_class_info():
         info_list.append("  --token-class-support-repetition")
     if token_db.support_take_text():
         info_list.append("  --token-class-support-take-text")
+    if not token_db.support_token_stamp_line_n():
+        info_list.append("  --no-token-stamp-line-number")
+    if not token_db.support_token_stamp_column_n():
+        info_list.append("  --no-token-stamp-column-number")
 
     print "info: Analyzers using this token class must be generated with"
     print "info:"

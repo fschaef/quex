@@ -5,8 +5,8 @@ token {
 
 mode X :
 <counter: 
-    [\t]      => grid 4; 
-    [ ]       => space; 
+    [\t] => grid 4; 
+    [ ]  => columns; 
 >
 <indentation: 
     (\r\n)|\n => newline; 

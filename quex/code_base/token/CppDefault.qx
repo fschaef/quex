@@ -56,8 +56,8 @@ QUEX_NAMESPACE_MAIN_CLOSE
         }
         self.number = Other.number;
 
-        $$<token-stamp-line>   self._line_n     = Other._line_n;$$
-        $$<token-stamp-column> self._column_n = Other._column_n;$$
+        $$<token-stamp-line>   self.line_n   = Other.line_n;$$
+        $$<token-stamp-column> self.column_n = Other.column_n;$$
    }
 
    take_text {
