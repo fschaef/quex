@@ -1,12 +1,12 @@
-import quex.input.command_line.validation            as     validation
-from   quex.input.setup                              import global_character_type_db,  \
-                                                            command_line_args_defined, \
-                                                            command_line_arg_position
-from   quex.input.files.token_type                   import TokenTypeDescriptorManual
-from   quex.input.files.token_id_file                import parse as token_id_file_parse
-from   quex.output.languages.core                    import db as output_language_db
-from   quex.engine.misc.file_in                      import read_namespaced_name
-import quex.engine.misc.error                        as     error 
+import quex.input.command_line.validation  as     validation
+from   quex.input.setup                    import global_character_type_db,  \
+                                                  command_line_args_defined, \
+                                                  command_line_arg_position
+from   quex.input.files.token_type         import TokenTypeDescriptorManual
+from   quex.input.files.token_id_file      import parse as token_id_file_parse
+from   quex.output.languages.core          import db as output_language_db
+from   quex.engine.misc.file_in            import read_namespaced_name
+import quex.engine.misc.error              as     error 
 
 import quex.token_db   as     token_db
 from   quex.blackboard import setup as Setup
@@ -26,20 +26,7 @@ def prepare(command_line, argv):
     __setup_token_class(Setup)
     __setup_token_id_prefix(Setup)
 
-    # (*) Line and Column number counting
-    if Setup.__no_count_line_and_column_f:
-        Setup.count_line_number_f   = False
-        Setup.count_column_number_f = False
-
-    if Setup.__no_token_class_support_token_stamp_f:
-        Setup.token_class_support_token_stamp_line_n_f   = False  
-        Setup.token_class_support_token_stamp_column_n_f = False 
-
-    #   -- stamping of counts without counting is nonsense
-    if not Setup.count_line_number_f:
-        Setup.token_class_support_token_stamp_line_n_f   = False  
-    if not Setup.count_column_number_f:
-        Setup.token_class_support_token_stamp_column_n_f = False  
+    _line_and_column_counting_consistency(Setup)
 
     # (*) Output programming language        
     Setup.language = Setup.language.upper()
@@ -231,4 +218,20 @@ def __setup_token_id_prefix(Setup):
 
     if len(Setup.token_id_prefix_name_space) != 0 and Setup.language.upper() == "C":
          error.log("Token id prefix cannot contain a namespaces if '--language' is set to 'C'.")
+
+def _line_and_column_counting_consistency(Setup):
+    # (*) Line and Column number counting
+    if Setup.__no_count_line_and_column_f:
+        Setup.count_line_number_f   = False
+        Setup.count_column_number_f = False
+
+    if Setup.__no_token_class_support_token_stamp_f:
+        Setup.token_class_support_token_stamp_line_n_f   = False  
+        Setup.token_class_support_token_stamp_column_n_f = False 
+
+    #   -- stamping of counts without counting is nonsense
+    if not Setup.count_line_number_f:
+        Setup.token_class_support_token_stamp_line_n_f   = False  
+    if not Setup.count_column_number_f:
+        Setup.token_class_support_token_stamp_column_n_f = False  
 

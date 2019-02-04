@@ -58,3 +58,6 @@ according token class stamping.
    --no-token-stamp-column-count    no stamping of column counts
    =============================== ===================================================
 
+Indentation Counting / Off-Side Rule
+====================================
+

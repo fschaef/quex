@@ -61,46 +61,46 @@ if "basic" in sys.argv:
     test("[\\v\\a] => trid")
     test("[\\v\\a] => grid>")
     test("[\\v\\a] => grid 4;>")
-    test("[\\v\\a] => space;>")
-    test("[\\v\\a] => space 0rXVI;>")
-    test("[\\v\\a] => newline;>")
-    test("[\\v\\a] => space;\n[\\t] => grid 10;")
-    test("[\\v\\a] => space;\n[\\t] => grid 10;>")
-    test("[\\n]    => space;>")
-    test("x        => newline; [\\n]    => space 2;>")
+    test("[\\v\\a] => columns;>")
+    test("[\\v\\a] => columns 0rXVI;>")
+    test("[\\v\\a] => lines;>")
+    test("[\\v\\a] => columns;\n[\\t] => grid 10;")
+    test("[\\v\\a] => columns;\n[\\t] => grid 10;>")
+    test("[\\n]    => columns;>")
+    test("x        => lines; [\\n]    => columns 2;>")
 
 elif "twice" in sys.argv:
-    test("[\\v\\a] => space 10;\n[\\t] => space 10; \\else => space 66;>")
-    test("[\\v\\a] => grid 10;\n[\\t] => grid 10; \\else => space 66;>")
-    test("[\\v\\a] => newline;\n[\\t] => newline; \\else => space 66;>")
+    test("[\\v\\a] => columns 10;\n[\\t] => columns 10; \\else => columns 66;>")
+    test("[\\v\\a] => grid 10;\n[\\t] => grid 10; \\else => columns 66;>")
+    test("[\\v\\a] => lines;\n[\\t] => lines; \\else => columns 66;>")
 
 elif "intersection" in sys.argv:
-    test("[abc] => space 1;\n[cde] => space 2;>")
-    test("[abc] => space 1;\n[cde]  => grid  4;>")
-    test("[abc] => space 10;\n[cde] => newline;>")
+    test("[abc] => columns 1;\n[cde] => columns 2;>")
+    test("[abc] => columns 1;\n[cde]  => grid  4;>")
+    test("[abc] => columns 10;\n[cde] => lines;>")
 
     test("[abc] => grid 10;\n[cde] => grid 1;>")
-    test("[abc] => grid 10;\n[cde] => space 1;>")
-    test("[abc] => grid 10;\n[cde] => newline;>")
+    test("[abc] => grid 10;\n[cde] => columns 1;>")
+    test("[abc] => grid 10;\n[cde] => lines;>")
 
-    test("[abc] => newline 1;\n[cde] => newline 5;>")
-    test("[abc] => newline;\n[cde] => grid  10;>")
-    test("[abc] => newline;\n[cde] => space;>")
+    test("[abc] => lines 1;\n[cde] => lines 5;>")
+    test("[abc] => lines;\n[cde] => grid  10;>")
+    test("[abc] => lines;\n[cde] => columns;>")
 
 
 elif "intersection-2" in sys.argv:
 
-    test("c+ => newline;\n[ce] => space;>")
-    test("e+ => newline;\n[be] => space;>")
-    test("a? => newline;\n[ce] => space;>")
-    test("ae* => newline;\n[ce] => space;>")
-    test("a => newline;\nc => space;>")
+    test("c+ => lines;\n[ce] => columns;>")
+    test("e+ => lines;\n[be] => columns;>")
+    test("a? => lines;\n[ce] => columns;>")
+    test("ae* => lines;\n[ce] => columns;>")
+    test("a => lines;\nc => columns;>")
 
 elif "non-numeric" in sys.argv:
     test("[\\v\\a] => grid variable;>")
     test("[\\v\\a] => grid variable kongo;>")
-    test("[\\v\\a] => space variable2;>")
-    test("[\\v\\a] => space variable 2;>")
+    test("[\\v\\a] => columns variable2;>")
+    test("[\\v\\a] => columns variable 2;>")
     test(">")
     test("/* empty will do */>")
 
