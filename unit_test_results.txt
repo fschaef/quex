@@ -404,8 +404,8 @@ TEST                                                                 <no date>
     1908436 0.23.6 rule precedence reversed for identical patterns
         bug-1908436.sh ...............................................[OK]
     1935701 0.24.7 buffer handling size mismatch
-        bug-1935701.sh FILE ........................................[FAIL]
-                       fstream .....................................[FAIL]
+        bug-1935701.sh FILE ..........................................[OK]
+                       fstream .......................................[OK]
     1936707 0.24.10 --plot flag doesnt seem to work
         bug-1936707.sh ...............................................[OK]
     1969629 0.25.4 token list with just TERMINATION treated empty
@@ -502,8 +502,6 @@ TEST                                                                 <no date>
     [FAIL] feature-185.sh
     [FAIL] bug-265.sh
     [FAIL] bug-1908092.sh
-    [FAIL] bug-1935701.sh _ FILE
-                        \__ fstream
     [FAIL] bug-2796383.sh _ case-1
                         \__ case-2
                         \__ case-3
@@ -696,67 +694,67 @@ demo/Cpp/TEST                                                        <no date>
  * 01-Trivial:
 
     Single Mode Example
-        01-Trivial.sh asserts ......................................[FAIL]
-                      no-asserts ...................................[FAIL]
+        01-Trivial.sh asserts ........................................[OK]
+                      no-asserts .....................................[OK]
 
  * 02-ModesAndStuff:
 
     Multiple Modes, Mode Transitions
-        02-ModesAndStuff.sh asserts ................................[FAIL]
-                            no-asserts .............................[FAIL]
+        02-ModesAndStuff.sh asserts ..................................[OK]
+                            no-asserts ...............................[OK]
 
  * 03-Indentation:
 
     Off-side rule
-        03-Indentation.sh asserts ..................................[FAIL]
-                          no-asserts ...............................[FAIL]
+        03-Indentation.sh asserts ....................................[OK]
+                          no-asserts .................................[OK]
     Off-side rule (second case)
-        03-Indentation-2.sh asserts ................................[FAIL]
-                            no-asserts .............................[FAIL]
+        03-Indentation-2.sh asserts ..................................[OK]
+                            no-asserts ...............................[OK]
 
  * 04-ConvertersAndBOM:
 
     Analysis with GNU IConv Converter (asserts active)
-        04-ConvertersAndBOM.sh BPC=2 ...............................[FAIL]
-                               BPC=4 ...............................[FAIL]
-                               BPC=wchar_t .........................[FAIL]
+        04-ConvertersAndBOM.sh BPC=2 .................................[OK]
+                               BPC=4 .................................[OK]
+                               BPC=wchar_t ...........................[OK]
     Analysis with GNU IConv Converter (no asserts)
-        04-ConvertersAndBOM-no-asserts.sh BPC=2 ....................[FAIL]
-                                          BPC=4 ....................[FAIL]
-                                          BPC=wchar_t ..............[FAIL]
+        04-ConvertersAndBOM-no-asserts.sh BPC=2 ......................[OK]
+                                          BPC=4 ......................[OK]
+                                          BPC=wchar_t ................[OK]
     Analysis with IBM's ICU Converter (asserts)
-        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
-                                   BPC=4 ...........................[FAIL]
-                                   BPC=wchar_t .....................[FAIL]
+        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
+                                   BPC=4 .............................[OK]
+                                   BPC=wchar_t .......................[OK]
 
  * 04-ConvertersAndBOM-bom:
 
     Lexer with converter that detects BOM
-        04-ConvertersAndBOM-bom.sh EBCDIC ..........................[FAIL]
-                                   UTF16BE .........................[FAIL]
-                                   UTF7 ............................[FAIL]
-                                   UTF8 ............................[FAIL]
-                                   Without .........................[FAIL]
+        04-ConvertersAndBOM-bom.sh EBCDIC ............................[OK]
+                                   UTF16BE ...........................[OK]
+                                   UTF7 ..............................[OK]
+                                   UTF8 ..............................[OK]
+                                   Without ...........................[OK]
 
  * 05-LexerForC:
 
     A C-Lexical Analyser
-        05-LexerForC.sh DEBUG ......................................[FAIL]
-                        NDEBUG .....................................[FAIL]
+        05-LexerForC.sh DEBUG ........................................[OK]
+                        NDEBUG .......................................[OK]
 
  * 06-Include:
 
     From within reception lexer (very simple)
-        06-Include-2.sh deep .......................................[FAIL]
-                        shallow ....................................[FAIL]
+        06-Include-2.sh deep .........................................[OK]
+                        shallow ......................................[OK]
     From within reception loop (complicated)
-        06-Include.sh deep .........................................[FAIL]
-                      shallow ......................................[FAIL]
+        06-Include.sh deep ...........................................[OK]
+                      shallow ........................................[OK]
 
  * 08-DeletionAndPriorityMark:
 
     Priorization
-        08-DeletionAndPriorityMark.sh ..............................[FAIL]
+        08-DeletionAndPriorityMark.sh ................................[OK]
 
  * 09-WithBisonParser:
 
@@ -813,8 +811,8 @@ demo/Cpp/TEST                                                        <no date>
  * demo/006:
 
     Pseudo Ambiguous Post Conditions
-        07-TrailingPostContext.sh asserts ..........................[FAIL]
-                                  no-asserts .......................[FAIL]
+        07-TrailingPostContext.sh asserts ............................[OK]
+                                  no-asserts .........................[OK]
 
  * demo/011b:
 
@@ -826,39 +824,8 @@ demo/Cpp/TEST                                                        <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] 01-Trivial.sh _ asserts
-                       \__ no-asserts
-    [FAIL] 02-ModesAndStuff.sh _ asserts
-                             \__ no-asserts
-    [FAIL] 03-Indentation.sh _ asserts
-                           \__ no-asserts
-    [FAIL] 03-Indentation-2.sh _ asserts
-                             \__ no-asserts
-    [FAIL] 04-ConvertersAndBOM.sh _ BPC=2
-                                \__ BPC=4
-                                \__ BPC=wchar_t
-    [FAIL] 04-ConvertersAndBOM-no-asserts.sh _ BPC=2
-                                           \__ BPC=4
-                                           \__ BPC=wchar_t
-    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
-                                    \__ BPC=4
-                                    \__ BPC=wchar_t
-    [FAIL] 04-ConvertersAndBOM-bom.sh _ EBCDIC
-                                    \__ UTF16BE
-                                    \__ UTF7
-                                    \__ UTF8
-                                    \__ Without
-    [FAIL] 05-LexerForC.sh _ DEBUG
-                         \__ NDEBUG
-    [FAIL] 06-Include-2.sh _ deep
-                         \__ shallow
-    [FAIL] 06-Include.sh _ deep
-                       \__ shallow
-    [FAIL] 08-DeletionAndPriorityMark.sh
     [FAIL] 14-MultipleLexersSameToken.sh _ asserts
                                        \__ no-asserts
-    [FAIL] 07-TrailingPostContext.sh _ asserts
-                                   \__ no-asserts
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -2119,19 +2086,19 @@ quex/engine/state_machine/TEST                                       <no date>
  * Predetermined Character Count:
 
     Characters
-        test-count_character_n.py BeginOfLine ......................[FAIL]
-                                  Normal ...........................[FAIL]
+        test-count_character_n.py BeginOfLine ........................[OK]
+                                  Normal .............................[OK]
     Characters of different horizontal sizes.
-        test-count_character_n-2.py Different ......................[FAIL]
-                                    Grid ...........................[FAIL]
-                                    Grid-BOL .......................[FAIL]
-                                    Same ...........................[FAIL]
-                                    TwoSet .........................[FAIL]
+        test-count_character_n-2.py Different ........................[OK]
+                                    Grid .............................[OK]
+                                    Grid-BOL .........................[OK]
+                                    Same .............................[OK]
+                                    TwoSet ...........................[OK]
     Codec Engine
-        test-count_character_n-codec.py UTF16 ......................[FAIL]
-                                        UTF8 .......................[FAIL]
+        test-count_character_n-codec.py UTF16 ........................[OK]
+                                        UTF8 .........................[OK]
     Newlines
-        test-count_newline_n.py ....................................[FAIL]
+        test-count_newline_n.py ......................................[OK]
 
  * Pseudo Ambigous Post Condition:
 
@@ -2157,21 +2124,10 @@ quex/engine/state_machine/TEST                                       <no date>
 
     Has Trigger
         test-StateInfo-has_trigger.py ................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-count_character_n.py _ BeginOfLine
-                                   \__ Normal
-    [FAIL] test-count_character_n-2.py _ Different
-                                     \__ Grid
-                                     \__ Grid-BOL
-                                     \__ Same
-                                     \__ TwoSet
-    [FAIL] test-count_character_n-codec.py _ UTF16
-                                         \__ UTF8
-    [FAIL] test-count_newline_n.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                              Testing Mode Parsing                              
@@ -3498,52 +3454,39 @@ quex/code_base/buffer/lexatoms/converter/iconv/TEST                  <no date>
  * Convert all in one beat:
 
     uint16_t
-        one-beat-2.exe ......................................[MAKE FAILED]
+        one-beat-2.exe ...............................................[OK]
     uint32_t
-        one-beat-4.exe ......................................[MAKE FAILED]
+        one-beat-4.exe ...............................................[OK]
     uint8_t
-        one-beat-1.exe ......................................[MAKE FAILED]
+        one-beat-1.exe ...............................................[OK]
     wchar_t
-        one-beat-WC.exe .....................................[MAKE FAILED]
+        one-beat-WC.exe ..............................................[OK]
 
  * Convert drain character by drain character:
 
     uint16_t
-        stepwise-drain-2.exe ................................[MAKE FAILED]
+        stepwise-drain-2.exe .........................................[OK]
     uint32_t
-        stepwise-drain-4.exe ................................[MAKE FAILED]
+        stepwise-drain-4.exe .........................................[OK]
     uint8_t
-        stepwise-drain-1.exe ................................[MAKE FAILED]
+        stepwise-drain-1.exe .........................................[OK]
     wchar_t
-        stepwise-drain-WC.exe ...............................[MAKE FAILED]
+        stepwise-drain-WC.exe ........................................[OK]
 
  * Convert source byte by source byte:
 
     uint16_t
-        stepwise-source-2.exe ...............................[MAKE FAILED]
+        stepwise-source-2.exe ........................................[OK]
     uint32_t
-        stepwise-source-4.exe ...............................[MAKE FAILED]
+        stepwise-source-4.exe ........................................[OK]
     uint8_t
-        stepwise-source-1.exe ...............................[MAKE FAILED]
+        stepwise-source-1.exe ........................................[OK]
     wchar_t
-        stepwise-source-WC.exe ..............................[MAKE FAILED]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] one-beat-2.exe
-    [FAIL] one-beat-4.exe
-    [FAIL] one-beat-1.exe
-    [FAIL] one-beat-WC.exe
-    [FAIL] stepwise-drain-2.exe
-    [FAIL] stepwise-drain-4.exe
-    [FAIL] stepwise-drain-1.exe
-    [FAIL] stepwise-drain-WC.exe
-    [FAIL] stepwise-source-2.exe
-    [FAIL] stepwise-source-4.exe
-    [FAIL] stepwise-source-1.exe
-    [FAIL] stepwise-source-WC.exe
+        stepwise-source-WC.exe .......................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                             ICU Converter Interface                            
@@ -3554,52 +3497,39 @@ quex/code_base/buffer/lexatoms/converter/icu/TEST                    <no date>
  * Convert all in one beat:
 
     uint16_t
-        one-beat-2.exe ......................................[MAKE FAILED]
+        one-beat-2.exe ...............................................[OK]
     uint32_t
-        one-beat-4.exe ......................................[MAKE FAILED]
+        one-beat-4.exe ...............................................[OK]
     uint8_t
-        one-beat-1.exe ......................................[MAKE FAILED]
+        one-beat-1.exe ...............................................[OK]
     wchar_t
-        one-beat-WC.exe .....................................[MAKE FAILED]
+        one-beat-WC.exe ..............................................[OK]
 
  * Convert drain character by drain character:
 
     uint16_t
-        stepwise-drain-2.exe ................................[MAKE FAILED]
+        stepwise-drain-2.exe .........................................[OK]
     uint32_t
-        stepwise-drain-4.exe ................................[MAKE FAILED]
+        stepwise-drain-4.exe .........................................[OK]
     uint8_t
-        stepwise-drain-1.exe ................................[MAKE FAILED]
+        stepwise-drain-1.exe .........................................[OK]
     wchar_t
-        stepwise-drain-WC.exe ...............................[MAKE FAILED]
+        stepwise-drain-WC.exe ........................................[OK]
 
  * Convert source byte by source byte:
 
     uint16_t
-        stepwise-source-2.exe ...............................[MAKE FAILED]
+        stepwise-source-2.exe ........................................[OK]
     uint32_t
-        stepwise-source-4.exe ...............................[MAKE FAILED]
+        stepwise-source-4.exe ........................................[OK]
     uint8_t
-        stepwise-source-1.exe ...............................[MAKE FAILED]
+        stepwise-source-1.exe ........................................[OK]
     wchar_t
-        stepwise-source-WC.exe ..............................[MAKE FAILED]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] one-beat-2.exe
-    [FAIL] one-beat-4.exe
-    [FAIL] one-beat-1.exe
-    [FAIL] one-beat-WC.exe
-    [FAIL] stepwise-drain-2.exe
-    [FAIL] stepwise-drain-4.exe
-    [FAIL] stepwise-drain-1.exe
-    [FAIL] stepwise-drain-WC.exe
-    [FAIL] stepwise-source-2.exe
-    [FAIL] stepwise-source-4.exe
-    [FAIL] stepwise-source-1.exe
-    [FAIL] stepwise-source-WC.exe
+        stepwise-source-WC.exe .......................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   DFA Algebra                                  
@@ -3723,9 +3653,9 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-       17  240   [FAIL] TEST                                                          
+       15  240   [FAIL] TEST                                                          
         2  59    [FAIL] demo/C/TEST                                                   
-       33  59    [FAIL] ..../Cpp/TEST                                                 
+        2  59    [FAIL] ..../Cpp/TEST                                                 
         1  4     [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
            10      [OK] ........../code/TEST                                          
@@ -3754,8 +3684,8 @@ SUMMARY:
            26      [OK] .........................../move/TEST                         
            96      [OK] .........................../navigation/TEST                   
            12      [OK] ...................../bytes/TEST                              
-       12  12    [FAIL] ...................../lexatoms/converter/iconv/TEST           
-       12  12    [FAIL] ......................................../icu/TEST             
+           12      [OK] ...................../lexatoms/converter/iconv/TEST           
+           12      [OK] ......................................../icu/TEST             
            5       [OK] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
        10  10    [FAIL] ............../lexeme_converter/TEST                          
@@ -3767,7 +3697,7 @@ SUMMARY:
            40      [OK] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
-       10  58    [FAIL] .........../state_machine/TEST                                
+           58      [OK] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
            5       [OK] ......................................./fundamental_laws/TEST 
@@ -3787,11 +3717,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _____  ____            
-    |  ___|_ _(_) |___     / ||___ / |___ \     __  __
-    | |_ / _` | | / __|    | |  |_ \   __) |    \ \/ /
-    |  _| (_| | | \__ \    | | ___) | / __/      >  < 
-    |_|  \__,_|_|_|___/    |_||____/ |_____|    /_/\_\
+     _____     _ _           __    ____             
+    |  ___|_ _(_) |___      / /_  | ___|      __  __
+    | |_ / _` | | / __|    | '_ \ |___ \      \ \/ /
+    |  _| (_| | | \__ \    | (_) | ___) |      >  < 
+    |_|  \__,_|_|_|___/     \___/ |____/      /_/\_\
                                                                    (1814 tests)
 
 ===============================================================================
