@@ -1,12 +1,12 @@
 (1)
 ::
-[\v\a] => space 10;
-[\t] => space 10; \else => space 66;>
+[\v\a] => columns 10;
+[\t] => columns 10; \else => columns 66;>
 ::
 
-test_string:1:warning: Setup does not define 'newline'.
+test_string:1:warning: Setup does not define 'lines'.
 test_string:1:warning: ('--suppress 11' to avoid this message)
-space:
+columns:
      66 by [\0, \6], '\b', '\n', ['\f', 'ÿ']
      10 by '\a', '\v'
      10 by '\t'
@@ -15,12 +15,12 @@ space:
 (2)
 ::
 [\v\a] => grid 10;
-[\t] => grid 10; \else => space 66;>
+[\t] => grid 10; \else => columns 66;>
 ::
 
-test_string:1:warning: Setup does not define 'newline'.
+test_string:1:warning: Setup does not define 'lines'.
 test_string:1:warning: ('--suppress 11' to avoid this message)
-space:
+columns:
      66 by [\0, \6], '\b', '\n', ['\f', 'ÿ']
 grid:
      10 by '\a', '\v'
@@ -29,13 +29,13 @@ grid:
 
 (3)
 ::
-[\v\a] => newline;
-[\t] => newline; \else => space 66;>
+[\v\a] => lines;
+[\t] => lines; \else => columns 66;>
 ::
 
-space:
+columns:
      66 by [\0, \6], '\b', '\n', ['\f', 'ÿ']
-newline:
+lines:
       1 by '\a', '\v'
       1 by '\t'
 

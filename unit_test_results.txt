@@ -527,7 +527,7 @@ demo/TEST                                                            <no date>
     C and C++ Makefiles
         makefile-diff.sh .............................................[OK]
     Same build results Makefile vs. CMakeLists.txt
-        same-build-results.sh ......................................[FAIL]
+        same-build-results.sh ..................................[TIME_OUT]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
@@ -652,8 +652,8 @@ demo/C/TEST                                                          <no date>
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
-                                      no-asserts ...................[FAIL]
+        14-MultipleLexersSameToken.sh asserts ........................[OK]
+                                      no-asserts .....................[OK]
 
  * 15-FuzzyMatch:
 
@@ -673,13 +673,10 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
-                                       \__ no-asserts
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -798,8 +795,8 @@ demo/Cpp/TEST                                                        <no date>
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
-                                      no-asserts ...................[FAIL]
+        14-MultipleLexersSameToken.sh asserts ........................[OK]
+                                      no-asserts .....................[OK]
 
  * 15-FuzzyMatch:
 
@@ -819,13 +816,10 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
-                                       \__ no-asserts
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -918,11 +912,11 @@ quex/input/TEST                                                      <no date>
                      sm ..............................................[OK]
                      smt .............................................[OK]
  * Parse Counter Setup
-        counter_setup.py basic .....................................[FAIL]
-                         intersection ..............................[FAIL]
-                         intersection-2 ............................[FAIL]
-                         non-numeric ...............................[FAIL]
-                         twice .....................................[FAIL]
+        counter_setup.py basic .......................................[OK]
+                         intersection ................................[OK]
+                         intersection-2 ..............................[OK]
+                         non-numeric .................................[OK]
+                         twice .......................................[OK]
  * Parse Indentation Setup
         indentation_setup.py basic ...................................[OK]
                              intersection ............................[OK]
@@ -960,9 +954,9 @@ quex/input/TEST                                                      <no date>
                         1 ............................................[OK]
                         2 ............................................[OK]
                         3 ............................................[OK]
-                        4 ..........................................[FAIL]
+                        4 ............................................[OK]
                         5 ............................................[OK]
-                        6 ..........................................[FAIL]
+                        6 ............................................[OK]
     Constructor, Copy, Destructor
         token_type-4.py Constructor ..................................[OK]
                         Constructor-1 ................................[OK]
@@ -986,18 +980,10 @@ quex/input/TEST                                                      <no date>
                         Some-2 .......................................[OK]
                         Twice ........................................[OK]
                         Twice-2 ......................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] counter_setup.py _ basic
-                          \__ intersection
-                          \__ intersection-2
-                          \__ non-numeric
-                          \__ twice
-    [FAIL] token_type-5.py _ 4
-                         \__ 6
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                   Acceptance Conditions: Begin/End of Stream                   
@@ -1651,34 +1637,23 @@ quex/code_base/analyzer/TEST                                         <no date>
 quex/code_base/lexeme_converter/TEST                                 <no date>
 -------------------------------------------------------------------------------
  * Test of complete character set on base converters (utf8, utf16, utf32)
-        characters ..........................................[MAKE FAILED]
+        characters ...................................................[OK]
  * utf16 to utf8, utf16, and utf32
-        from-utf16 Drain_ToSmall ............................[MAKE FAILED]
-                   Source_Empty .............................[MAKE FAILED]
-                   Source_TestFile ..........................[MAKE FAILED]
+        from-utf16 Drain_ToSmall .....................................[OK]
+                   Source_Empty ......................................[OK]
+                   Source_TestFile ...................................[OK]
  * utf32 to utf8, utf16, and utf32
-        from-utf32 Drain_ToSmall ............................[MAKE FAILED]
-                   Source_Empty .............................[MAKE FAILED]
-                   Source_TestFile ..........................[MAKE FAILED]
+        from-utf32 Drain_ToSmall .....................................[OK]
+                   Source_Empty ......................................[OK]
+                   Source_TestFile ...................................[OK]
  * utf8 to utf8, utf16, and utf32
-        from-utf8 Drain_ToSmall .............................[MAKE FAILED]
-                  Source_Empty ..............................[MAKE FAILED]
-                  Source_TestFile ...........................[MAKE FAILED]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] characters
-    [FAIL] from-utf16 _ Drain_ToSmall
-                    \__ Source_Empty
-                    \__ Source_TestFile
-    [FAIL] from-utf32 _ Drain_ToSmall
-                    \__ Source_Empty
-                    \__ Source_TestFile
-    [FAIL] from-utf8 _ Drain_ToSmall
-                   \__ Source_Empty
-                   \__ Source_TestFile
+        from-utf8 Drain_ToSmall ......................................[OK]
+                  Source_Empty .......................................[OK]
+                  Source_TestFile ....................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                       <no file 'hwut-info.dat', no title>                      
@@ -3654,8 +3629,8 @@ SUMMARY:
     Fails: N:  Verdict: Directory:                                                    
 
        15  240   [FAIL] TEST                                                          
-        2  59    [FAIL] demo/C/TEST                                                   
-        2  59    [FAIL] ..../Cpp/TEST                                                 
+           59      [OK] demo/C/TEST                                                   
+           59      [OK] ..../Cpp/TEST                                                 
         1  4     [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
            10      [OK] ........../code/TEST                                          
@@ -3688,7 +3663,7 @@ SUMMARY:
            12      [OK] ......................................../icu/TEST             
            5       [OK] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
-       10  10    [FAIL] ............../lexeme_converter/TEST                          
+           10      [OK] ............../lexeme_converter/TEST                          
         3  3     [FAIL] ............../token/TEST                                     
            42      [OK] ..../engine/TEST                                              
            112     [OK] .........../analyzer/TEST                                     
@@ -3708,7 +3683,7 @@ SUMMARY:
         1  34    [FAIL] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
-        7  58    [FAIL] ..../input/TEST                                               
+           58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
         1  36    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
@@ -3717,11 +3692,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _           __    ____             
-    |  ___|_ _(_) |___      / /_  | ___|      __  __
-    | |_ / _` | | / __|    | '_ \ |___ \      \ \/ /
-    |  _| (_| | | \__ \    | (_) | ___) |      >  < 
-    |_|  \__,_|_|_|___/     \___/ |____/      /_/\_\
+     _____     _ _          _  _   _  _            
+    |  ___|_ _(_) |___     | || | | || |     __  __
+    | |_ / _` | | / __|    | || |_| || |_    \ \/ /
+    |  _| (_| | | \__ \    |__   _|__   _     >  < 
+    |_|  \__,_|_|_|___/       |_|    |_|     /_/\_\
                                                                    (1814 tests)
 
 ===============================================================================

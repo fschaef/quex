@@ -443,9 +443,9 @@ def parse_standard_members(fh, section_name, descriptor, already_defined_list):
         __validate_definition(type_code_fragment, name,
                               already_defined_list, StandardMembersF=True)
 
-        if   name == "id":            descriptor.token_id_type      = type_code_fragment.get_pure_text()
-        elif name == "column_number": descriptor.column_number_type = type_code_fragment
-        elif name == "line_number":   descriptor.line_number_type   = type_code_fragment
+        if   name == "id":       descriptor.token_id_type      = type_code_fragment.get_pure_text()
+        elif name == "column_n": descriptor.column_number_type = type_code_fragment
+        elif name == "line_n":   descriptor.line_number_type   = type_code_fragment
         else:
             assert False # This should have been caught by the variable parser function
 

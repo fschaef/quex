@@ -366,7 +366,7 @@ class CountActionMap_Prep(object):
         """
         if self.__else is None: 
             else_cmd = CountAction(E_CharacterCountType.COLUMN, 1, SourceRef_DEFAULT)
-            error.warning("No '\else' defined in counter setup. Assume '\else => space 1;'", SourceReference, 
+            error.warning("No '\else' defined in counter setup. Assume '\else => columns 1;'", SourceReference, 
                           SuppressCode=NotificationDB.warning_counter_setup_without_else)
         else:                   
             else_cmd = self.__else

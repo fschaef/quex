@@ -1,7 +1,7 @@
 ..
-Documentation for Quex; http://quex.sourceforge.net
-Documentation License: Creative Commons BY-NC-ND
-(C) 2005-2019 Frank-Rene Schaefer; 
+  Documentation for Quex; http://quex.sourceforge.net
+  Documentation License: Creative Commons BY-NC-ND
+  (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
 -- Default not <netry/exit> => every mode can enter every mode except for 

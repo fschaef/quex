@@ -13,6 +13,8 @@ quex.blackboard.setup.output_token_class_file = ""
 quex.blackboard.setup.token_class_name_space = ""
 quex.blackboard.setup.token_class_name_safe = ""
 quex.blackboard.setup.token_class_name = "Token"
+quex.blackboard.setup.token_class_support_token_stamp_line_n_f = False
+quex.blackboard.setup.token_class_support_token_stamp_column_n_f = False
 
 from quex.input.files.token_type import *
 from StringIO import StringIO
@@ -39,7 +41,6 @@ def test(Txt):
     except Exception, inst:
         print "Exception Caught: " + inst.__class__.__name__ 
     print TokenTypeDescriptor(descr)
-
 
 arg = sys.argv[1]
 test({ 

@@ -1,10 +1,10 @@
 (1) |[\v\a] => grid variable;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => space 1;'
+test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
 test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'newline'.
+test_string:1:warning: Setup does not define 'lines'.
 test_string:1:warning: ('--suppress 11' to avoid this message)
-space:
+columns:
       1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
 grid:
     variable by '\a', '\v'
@@ -15,39 +15,39 @@ grid:
 test_string:1:error: Missing ';' after 'grid' specification.
 Exception!
 
-(3) |[\v\a] => space variable2;>|
+(3) |[\v\a] => columns variable2;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => space 1;'
+test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
 test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'newline'.
+test_string:1:warning: Setup does not define 'lines'.
 test_string:1:warning: ('--suppress 11' to avoid this message)
-space:
+columns:
       1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
     variable2 by '\a', '\v'
 
 
-(4) |[\v\a] => space variable 2;>|
+(4) |[\v\a] => columns variable 2;>|
 
-test_string:1:error: Missing ';' after 'space' specification.
+test_string:1:error: Missing ';' after 'columns' specification.
 Exception!
 
 (5) |>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => space 1;'
+test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
 test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'newline'.
+test_string:1:warning: Setup does not define 'lines'.
 test_string:1:warning: ('--suppress 11' to avoid this message)
-space:
+columns:
       1 by [\0, 'ÿ']
 
 
 (6) |/* empty will do */>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => space 1;'
+test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
 test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'newline'.
+test_string:1:warning: Setup does not define 'lines'.
 test_string:1:warning: ('--suppress 11' to avoid this message)
-space:
+columns:
       1 by [\0, 'ÿ']
 
 

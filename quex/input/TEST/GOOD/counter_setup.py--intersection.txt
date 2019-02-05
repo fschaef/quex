@@ -1,31 +1,31 @@
 (1)
 ::
-[abc] => space 1;
-[cde] => space 2;>
+[abc] => columns 1;
+[cde] => columns 2;>
 ::
 
-test_string:2:error: The character set defined in 'space' intersects
-test_string:1:error: with 'space' at this place.
+test_string:2:error: The character set defined in 'columns' intersects
+test_string:1:error: with 'columns' at this place.
 Exception!
 
 (2)
 ::
-[abc] => space 1;
+[abc] => columns 1;
 [cde]  => grid  4;>
 ::
 
 test_string:2:error: The character set defined in 'grid' intersects
-test_string:1:error: with 'space' at this place.
+test_string:1:error: with 'columns' at this place.
 Exception!
 
 (3)
 ::
-[abc] => space 10;
-[cde] => newline;>
+[abc] => columns 10;
+[cde] => lines;>
 ::
 
-test_string:2:error: The character set defined in 'newline' intersects
-test_string:1:error: with 'space' at this place.
+test_string:2:error: The character set defined in 'lines' intersects
+test_string:1:error: with 'columns' at this place.
 Exception!
 
 (4)
@@ -43,50 +43,50 @@ Exception!
 (5)
 ::
 [abc] => grid 10;
-[cde] => space 1;>
+[cde] => columns 1;>
 ::
 
-test_string:2:error: The character set defined in 'space' intersects
+test_string:2:error: The character set defined in 'columns' intersects
 test_string:1:error: with 'grid' at this place.
 Exception!
 
 (6)
 ::
 [abc] => grid 10;
-[cde] => newline;>
+[cde] => lines;>
 ::
 
-test_string:2:error: The character set defined in 'newline' intersects
+test_string:2:error: The character set defined in 'lines' intersects
 test_string:1:error: with 'grid' at this place.
 Exception!
 
 (7)
 ::
-[abc] => newline 1;
-[cde] => newline 5;>
+[abc] => lines 1;
+[cde] => lines 5;>
 ::
 
-test_string:2:error: The character set defined in 'newline' intersects
-test_string:1:error: with 'newline' at this place.
+test_string:2:error: The character set defined in 'lines' intersects
+test_string:1:error: with 'lines' at this place.
 Exception!
 
 (8)
 ::
-[abc] => newline;
+[abc] => lines;
 [cde] => grid  10;>
 ::
 
 test_string:2:error: The character set defined in 'grid' intersects
-test_string:1:error: with 'newline' at this place.
+test_string:1:error: with 'lines' at this place.
 Exception!
 
 (9)
 ::
-[abc] => newline;
-[cde] => space;>
+[abc] => lines;
+[cde] => columns;>
 ::
 
-test_string:2:error: The character set defined in 'space' intersects
-test_string:1:error: with 'newline' at this place.
+test_string:2:error: The character set defined in 'columns' intersects
+test_string:1:error: with 'lines' at this place.
 Exception!
 
