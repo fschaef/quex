@@ -45,7 +45,7 @@ main(int argc, char** argv)
         qlex.receive(&token_p);
 
 #       ifdef PRINT_LINE_COLUMN
-        cout << "(" << qlex.line_number() << ", " << qlex.column_number() << ")  \t";
+        cout << "(" << qlex.line_n << ", " << qlex.column_n << ")  \t";
 #       endif
         if( token_p->id != QUEX_TKN_TERMINATION )
             cout << string(*token_p) << endl;

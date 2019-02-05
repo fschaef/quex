@@ -2,8 +2,8 @@ token_type {
 name = a;
 standard {
 id : unsigned;
-line_number : unsigned;
-column_number : unsigned;
+line_n : unsigned;
+column_n : unsigned;
 }
 }
 token {

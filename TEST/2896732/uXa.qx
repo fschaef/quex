@@ -161,8 +161,8 @@ token_type {
 		self.content = Other.content;
 */
 
-		self._line_n = Other._line_n;
-		self._column_n = Other._column_n;
+		self.line_n = Other.line_n;
+		self.column_n = Other.column_n;
 
 		self.integerValue = Other.integerValue;
 		self.stringValue  = Other.stringValue;

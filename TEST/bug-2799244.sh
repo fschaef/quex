@@ -11,11 +11,11 @@ tmp=`pwd`
 cd $bug/ 
 echo "(*) Full Error"
 echo
-quex --cbm -i $1.qx -o Simple
+quex --cbm -i $1.qx -o Simple --no-token-stamp
 if [[ $1 == "error" ]]; then
     echo "(*) No String Accumulator"
     echo
-    quex -i $1.qx -o Simple --debug-exception
+    quex -i $1.qx -o Simple --debug-exception --no-token-stamp
 else
     echo "(*) perform compilation"
     if [[ $1 == "good-2" ]]; then 

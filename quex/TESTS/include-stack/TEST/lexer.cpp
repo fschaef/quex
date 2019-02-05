@@ -61,7 +61,7 @@ string  space(int N)
 
 void  print(Simple& qlex, Simple_Token& Token, bool TextF /* = false */)
 { 
-    cout << space(qlex.include_depth) << Token.line_number() << ": (" << Token.column_number() << ")";
+    cout << space(qlex.include_depth) << Token.line_n << ": (" << Token.column_n << ")";
     cout << Token.id_name();
     if( TextF ) cout << "\t'" << Token.get_text() << "'";
     cout << endl;

@@ -343,13 +343,13 @@ def _validate_stamping(ColumnTypePresentF, LineTypePresentF, ErrorF, sr):
     if      Setup.token_class_support_token_stamp_column_n_f \
         and not ColumnTypePresentF:
         notify("Global configuration enables token stamping with column numbers.\n"
-               "But token type definition does not provide 'column_number'.", sr)
+               "But token type definition does not provide 'column_n'.", sr)
 
         return False
     elif    Setup.token_class_support_token_stamp_line_n_f \
         and not LineTypePresentF:
         notify("Global configuration enables token stamping with line numbers.\n"
-               "But token type definition does not provide 'line_number'.", sr)
+               "But token type definition does not provide 'line_n'.", sr)
         return False
     else:
         return True

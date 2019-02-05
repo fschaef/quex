@@ -3,8 +3,8 @@ token_type {
 
     standard {
         id : unsigned;
-        line_number : unsigned;
-        column_number : unsigned;
+        line_n : unsigned;
+        column_n : unsigned;
     }
     union {
         {
@@ -28,10 +28,10 @@ token_type {
         id = That.id;
     # ifdef QUEX_OPTION_TOKEN_STAMPING_WITH_LINE_AND_COLUMN
     # ifdef QUEX_OPTION_COUNTER_LINE
-        _line_n = That._line_n;
+        line_n = That.line_n;
     # endif
     # ifdef QUEX_OPTION_COUNTER_COLUMN
-        _column_n = That._column_n;
+        column_n = That.column_n;
     # endif
     # endif
         /* copy all members */
