@@ -7,9 +7,9 @@ function insert_header_text { original_file=$1;
 cat << \
 ________________________________________________________
 ..
-Documentation for Quex; http://quex.sourceforge.net
-Documentation License: Creative Commons BY-NC-ND
-(C) 2005-2019 Frank-Rene Schaefer; 
+  Documentation for Quex; http://quex.sourceforge.net
+  Documentation License: Creative Commons BY-NC-ND
+  (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
 ________________________________________________________
