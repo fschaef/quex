@@ -21,18 +21,18 @@ def prepare(command_line, argv):
                 False, if job is done.
     """
 
+    # (*) Output programming language        
+    Setup.language = Setup.language.upper()
+    error.verify_word_in_list(Setup.language, output_language_db.keys(),
+                              "Programming language '%s' is not supported." % Setup.language)
+    Setup.language_db  = output_language_db[Setup.language]()
+
     # (*) Classes and their namespace
     __setup_analyzer_class(Setup)
     __setup_token_class(Setup)
     __setup_token_id_prefix(Setup)
 
     _line_and_column_counting_consistency(Setup)
-
-    # (*) Output programming language        
-    Setup.language = Setup.language.upper()
-    error.verify_word_in_list(Setup.language, output_language_db.keys(),
-                              "Programming language '%s' is not supported." % Setup.language)
-    Setup.language_db  = output_language_db[Setup.language]()
 
     # Is the output file naming scheme provided by the extension database
     # (Validation must happen immediately)

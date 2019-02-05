@@ -267,13 +267,13 @@ class TokenTypeDescriptorManual(TokenTypeDescriptorCore):
         fh                   = open_file_or_die(self.__file_name)
         sr                   = SourceRef.from_FileHandle(fh)
         content              = fh.read()
-        found_line_n_def_f   = Lng.Match_column_n_detector.match(content) is not None
-        found_column_n_def_f = Lng.Match_line_n_detector.find(content) is not None
+        found_line_n_def_f   = Lng.Match_column_n_detector.search(content) is not None
+        found_column_n_def_f = Lng.Match_line_n_detector.search(content) is not None
 
         if not _validate_stamping(found_line_n_def_f, found_column_n_def_f,
                                   ErrorF=False, sr=sr):
-            error.note("Line and column numbers must be specified with name 'line_n'\n"
-                       " and 'column_n' as class or struct members.", sr)
+            error.note("In order to be detected, line and column numbers must be specified\n"
+                       "with as token class/struct members 'line_n' and 'column_n'.", sr)
 
     def get_file_name(self):
         return self.__file_name
@@ -281,7 +281,7 @@ class TokenTypeDescriptorManual(TokenTypeDescriptorCore):
     def manually_written(self):
         return True
 
-TokenType_StandardMemberList = ["column_number", "line_number", "id"]
+TokenType_StandardMemberList = ["column_n", "line_n", "id"]
 
 __data_name_index_counter = -1
 def data_name_index_counter_get():

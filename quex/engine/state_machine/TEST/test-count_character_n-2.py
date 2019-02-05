@@ -14,18 +14,18 @@ if "--hwut-info" in sys.argv:
     sys.exit(0)
 
 spec_txt = """
-   [\\x0A\\x0b\\x0c\\x85\\X2028\\X2029\\x0d] => newline 1;
+   [\\x0A\\x0b\\x0c\\x85\\X2028\\X2029\\x0d] => lines 1;
    [\\t]                                     => grid    4;
 """
 
 choice = sys.argv[1]
 if "TwoSet" in sys.argv:
-    spec_txt += "   [a-zA-Z] => space 5;\n"
-    spec_txt += "   [0-9]    => space 7;\n"
+    spec_txt += "   [a-zA-Z] => columns 5;\n"
+    spec_txt += "   [0-9]    => columns 7;\n"
 elif "Same" in sys.argv:
-    spec_txt  = "   [\\x00-\\xFF] => space 66;\n"
+    spec_txt  = "   [\\x00-\\xFF] => columns 66;\n"
 elif "Different" in sys.argv:
-    spec     = [ "    \\x%02X => space %i;\n" % (i, i) for i in xrange(2, 0x100)]
+    spec     = [ "    \\x%02X => columns %i;\n" % (i, i) for i in xrange(2, 0x100)]
     spec_txt = "".join(spec)
 elif choice in ["Grid", "Grid-BOL"]:
     spec_txt += "   [2byBY] => grid 5;\n"

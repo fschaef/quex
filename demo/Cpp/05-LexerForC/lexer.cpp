@@ -30,7 +30,7 @@ main(int argc, char** argv)
 static void
 print_token(LexerForC_Token* token_p)
 {
-    std::cout << "(" << token_p->line_number() << ", " << token_p->column_number() << ")  \t";
+    std::cout << "(" << token_p->line_n << ", " << token_p->column_n << ")  \t";
 
     switch( token_p->id ) {
     case QUEX_TKN_TERMINATION: 

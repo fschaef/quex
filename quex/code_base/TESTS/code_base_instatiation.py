@@ -24,6 +24,8 @@ from   quex.output.languages.core import db
 import quex.token_db              as     token_db
 from   quex.blackboard            import setup as Setup, \
                                          Lng
+from   tempfile import NamedTemporaryFile
+
 if "--lang-C" in sys.argv: 
     Setup.language             = "C"
     Setup.language_db          = db["C"]()
@@ -42,7 +44,14 @@ Setup.analyzer_class_name     = "TestAnalyzer"
 Setup.token_class_name        = "TestAnalyzer_Token"
 Setup.token_class_name_safe   = "TestAnalyzer_Token"
 Setup.token_id_type           = "int"
-Setup.extern_token_class_file = "<no-name>"
+
+# Generate a temporary file containing a dumb token class where Quex will not
+# complain about line and column numbers not being defined.
+fh = NamedTemporaryFile("r+w")
+fh.write("class Token { size_t line_n; size_t column_n; }")
+fh.seek(0)
+Setup.extern_token_class_file = fh.name
+
 token_db.support_take_text    = lambda : True
 token_db.support_repetition   = lambda : True
 token_db.support_token_stamp_line_n   = lambda : True

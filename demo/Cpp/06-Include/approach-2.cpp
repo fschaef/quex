@@ -37,7 +37,7 @@ print_token(Easy* qlex, Easy_Token* token_p)
 { 
 
     space(qlex->include_depth);
-    printf("(%02i, %02i) ", (int)token_p->line_number(), (int)token_p->column_number());
+    printf("(%02i, %02i) ", (int)token_p->line_n, (int)token_p->column_n);
 
     switch( token_p->id ) {
     case QUEX_TKN_TERMINATION: 

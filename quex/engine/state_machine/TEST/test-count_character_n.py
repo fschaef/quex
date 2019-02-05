@@ -13,7 +13,7 @@ if "--hwut-info" in sys.argv:
     sys.exit(0)
     
 spec_txt = """
-   [\\x0A\\x0b\\x0c\\x85\\X2028\\X2029\\x0d] => newline 1;
+   [\\x0A\\x0b\\x0c\\x85\\X2028\\X2029\\x0d] => lines 1;
    [\\t]                               => grid    4;
 >"""
 

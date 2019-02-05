@@ -65,8 +65,8 @@ class Language(dict):
 
     # Detectors that give a hint, whether line and column number are defined!
     # (This does not have to work 100%, since it only causes a note, if not found)
-    Match_line_n_detector   = re.compile("\\bline;\\b", re.UNICODE)
-    Match_column_n_detector = re.compile("\\bcolumn;\\b", re.UNICODE)
+    Match_line_n_detector   = re.compile(r"\bline_n\b", re.UNICODE)
+    Match_column_n_detector = re.compile(r"\bcolumn_n\b", re.UNICODE)
 
     CommentDelimiterList      = [["//", "\n"], ["/*", "*/"]]
     
