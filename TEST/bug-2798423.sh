@@ -7,7 +7,7 @@ fi
 
 tmp=`pwd`
 cd $bug/ 
-quex --cbm -i simple.qx -o Simple --suppress 15 >& tmp.txt
+quex --nts --cbm -i simple.qx -o Simple --suppress 15 >& tmp.txt
 cat tmp.txt
 rm -f tmp.txt
 

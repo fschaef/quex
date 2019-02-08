@@ -47,6 +47,8 @@ handlers.
 
    actions/00-main.rst 
    event-handlers.rst
+   event-handlers.rst
+   indentation-counting.rst
    tags.rst
    inheritance.rst
    pitfalls/main.rst

@@ -1,10 +1,13 @@
 Next Release:
+()  indentation counting: consistency no pattern contains lexemes matching newline
+()  remove 'on_n_dedent' => shall be 'on_dedent'
 ()  Check uniqueness of tag definitions
 (/) UTs on inheritance behavior of entry/exit
 (/)  \plot command in define section
 (/)  Refinements in mode entry-exit handling.
 (/)  Refactored Entry/exit upon inheritance
 ()  \run command + UTs
+(w)  DFA for whitespace and badspace in <indentation: ...>
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.
      (/) Chapter: Make It!
@@ -23,6 +26,8 @@ Next Release:
         (/) Actions (send, goto, brief, keyword_list, source code)
         (/) Intro rewrite
         (w) Event handlers 
+        (/) line column counting
+        (w) indentation count
 (w) suppressed closer for range skipping
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.

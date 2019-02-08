@@ -133,11 +133,12 @@ class Language(dict):
         #       stream exhaustion.
         #       E_IncidenceIDs.END_OF_STREAM:   "",                         
         self.error_code_db = {
-            E_IncidenceIDs.MATCH_FAILURE:   "E_Error_OnFailure",       
-            E_IncidenceIDs.SKIP_RANGE_OPEN: "E_Error_OnSkipRangeOpen",  
-            E_IncidenceIDs.INDENTATION_BAD: "E_Error_OnIndentationBad", 
-            E_IncidenceIDs.BAD_LEXATOM:     "E_Error_OnBadLexatom",     
-            E_IncidenceIDs.LOAD_FAILURE:    "E_Error_OnLoadFailure",    
+            E_IncidenceIDs.MATCH_FAILURE:     "E_Error_OnFailure",       
+            E_IncidenceIDs.SKIP_RANGE_OPEN:   "E_Error_OnSkipRangeOpen",  
+            E_IncidenceIDs.INDENTATION_MISFIT:"E_Error_OnIndentationMisfit", 
+            E_IncidenceIDs.INDENTATION_BAD:   "E_Error_OnIndentationBad", 
+            E_IncidenceIDs.BAD_LEXATOM:       "E_Error_OnBadLexatom",     
+            E_IncidenceIDs.LOAD_FAILURE:      "E_Error_OnLoadFailure",    
         }
             
     def ASSERT(self, Condition):
@@ -300,10 +301,17 @@ class Language(dict):
     def LEXEME_TERMINATING_ZERO_SET(self, RequiredF):
         if not RequiredF: return ""
         return "QUEX_LEXEME_TERMINATING_ZERO_SET(&me->buffer);\n"
+
     def INDENTATION_HANDLER_CALL(self, ModeName):
         name = self.NAME_IN_NAMESPACE_MAIN("%s_on_indentation" % ModeName)
         return "".join(["    if( QUEX_NAME(indentation_handler_is_active)(me) ) {\n",
                 "        %s(me, (QUEX_TYPE_INDENTATION)me->counter._column_number_at_end, LexemeNull);\n" % name,
+                "    }\n"])
+
+    def INDENTATION_BAD_HANDLER_CALL(self, ModeName):
+        name = self.NAME_IN_NAMESPACE_MAIN("%s_on_indentation_bad" % ModeName)
+        return "".join(["    if( QUEX_NAME(indentation_handler_is_active)(me) ) {\n",
+                "        %s(me);\n" % name,
                 "    }\n"])
 
     def STORE_LAST_CHARACTER(self, BeginOfLineSupportF):
@@ -559,6 +567,9 @@ class Language(dict):
 
         elif Op.id == E_Op.IndentationHandlerCall:
             return self.INDENTATION_HANDLER_CALL(Op.content.mode_name)
+
+        elif Op.id == E_Op.IndentationBadHandlerCall:
+            return self.INDENTATION_BAD_HANDLER_CALL(Op.content.mode_name)
 
         elif Op.id == E_Op.Assign:
             txt = "%s = %s" % (self.REGISTER_NAME(Op.content[0]), self.REGISTER_NAME(Op.content[1]))

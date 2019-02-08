@@ -10,7 +10,7 @@
 [OK]      on_indent
 [OK]      on_indentation
 [OK]      on_indentation_bad
-[OK]      on_indentation_error
+[OK]      on_indentation_misfit
 [OK]      on_load_failure
 [OK]      on_match
 [OK]      on_n_dedent

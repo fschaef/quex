@@ -16,7 +16,7 @@ union members {
 
 -----------------------------
 IN:
-    [{ column_number : uint8_t; }]
+    [{ column_n : uint8_t; }]
 
 OUT:
 
@@ -32,7 +32,7 @@ union members {
 
 -----------------------------
 IN:
-    [{ line_number : uint8_t; }]
+    [{ line_n : uint8_t; }]
 
 OUT:
 

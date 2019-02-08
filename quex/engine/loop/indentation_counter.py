@@ -1,59 +1,33 @@
-from   quex.input.code.core                         import CodeTerminal
-from   quex.engine.state_machine.core               import DFA
-from   quex.engine.loop.loop_map                    import MiniTerminalGotoLoopEntry
-from   quex.engine.analyzer.door_id_address_label   import DoorID
-from   quex.engine.operations.operation_list        import Op
-import quex.engine.analyzer.door_id_address_label   as     dial
-from   quex.engine.analyzer.terminal.core           import Terminal
-from   quex.engine.misc.tools                       import typed
-from   quex.engine.counter                          import IndentationCount_Pre, \
-                                                           CountActionMap
-import quex.engine.loop.core                        as     loop
-from   quex.blackboard                              import Lng, \
-                                                           E_IncidenceIDs
+from   quex.engine.analyzer.door_id_address_label           import DoorID
+from   quex.engine.analyzer.terminal.core                   import Terminal
+from   quex.engine.loop.loop_map                            import MiniTerminalGotoLoopEntry
+from   quex.engine.misc.interval_handling                   import NumberSet
+from   quex.engine.misc.tools                               import typed
+from   quex.engine.operations.operation_list                import Op
+from   quex.engine.state_machine.character_counter          import SmLineColumnCountInfo
+from   quex.engine.state_machine.core                       import DFA
+from   quex.input.code.core                                 import CodeTerminal
+import quex.engine.analyzer.door_id_address_label           as     dial
+from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
+from   quex.engine.state_machine.index                      import get_state_machine_id
+import quex.engine.state_machine.algebra.union              as     union
+import quex.engine.state_machine.algorithm.beautifier       as     beautifier
+import quex.engine.analyzer.engine_supply_factory           as     engine
+import quex.engine.analyzer.core                            as     analyzer_generator
+import quex.engine.state_machine.construction.sequentialize as     sequentialize
+from   quex.engine.counter                                  import IndentationCount_Pre, \
+                                                                   CountActionMap
+import quex.engine.loop.core                                as     loop
+from   quex.constants                                       import E_R
+from   quex.blackboard                                      import Lng, \
+                                                                   E_IncidenceIDs, \
+                                                                   setup as Setup
 
 @typed(CaMap=CountActionMap, IndentationSetup=IndentationCount_Pre)
 def do(ModeName, CaMap, IndentationSetup, IncidenceDb, ReloadState, dial_db):
     """________________________________________________________________________
     Counting whitespace at the beginning of a line.
 
-                   .-----<----+----------<--------------+--<----.
-                   |          | count                   |       | count = 0
-                   |          | whitespace              |       |
-                 .---------.  |                         |       |
-       --------->|         +--'                         |       |
-                 |         |                            |       |
-                 |         |                            |       |
-                 |         |          .------------.    |       |
-                 |         +----->----| suppressor |----'       |
-                 |         |          | + newline  |            | 
-                 | COUNTER |          '------------'            |
-                 |         |          .---------.               |
-                 |         +----->----| newline |---------------'
-                 |         |          '---------'
-                 |         |          .----------------.
-                 |         |----->----| on_indentation |---------> RESTART
-                 '---------'   else   '----------------'
-                                           
-
-    Generate an indentation counter. An indentation counter is entered upon 
-    the detection of a newline (which is not followed by a newline suppressor).
-    
-    Indentation Counter:
-
-                indentation = 0
-                column      = 0
-                       |
-                       |<------------------------.
-                .-------------.                  |
-                | INDENTATION |       indentation += count
-                | COUNTER     |       column      += count
-                '-------------'                  |
-                       |                         |
-                       +-------- whitspace -->---'
-                       |
-                   Re-Enter 
-                   FSM
                                             
     An indentation counter is a single state that iterates to itself as long
     as whitespace occurs. During that iteration the column counter is adapted.
@@ -73,140 +47,159 @@ def do(ModeName, CaMap, IndentationSetup, IncidenceDb, ReloadState, dial_db):
     def _get_finalized_sm(P, CaMap):
         if P is None: return
         else:         return P.finalize(CaMap).sm
-    def _get_sm(P):
-        if P is None: return
-        else:         return P.get_cloned_sm()
 
-    whitespace_set        = IndentationSetup.whitespace_character_set
-    bad_space_set         = IndentationSetup.bad_space_character_set
-    if True:
-        sm_newline            = _get_finalized_sm(IndentationSetup.pattern_newline, CaMap)
-        sm_suppressed_newline = _get_finalized_sm(IndentationSetup.pattern_suppressed_newline, CaMap)
-        sm_comment_list       = [ _get_finalized_sm(p, CaMap) for p in IndentationSetup.pattern_comment_list ]
-        sm_comment_list       = [ sm for sm in sm_comment_list if sm is not None ]
+    whitespace         = _get_finalized_sm(IndentationSetup.pattern_whitespace, CaMap)
+    comment_list       = [ _get_finalized_sm(p, CaMap) for p in IndentationSetup.pattern_comment_list ]
+    comment_list       = [ sm for sm in comment_list if sm is not None ]
+    newline            = _get_finalized_sm(IndentationSetup.pattern_newline, CaMap)
+    suppressed_newline = _get_finalized_sm(IndentationSetup.pattern_suppressed_newline, CaMap)
+    badspace           = _get_finalized_sm(IndentationSetup.pattern_badspace, CaMap)
+
+    # 'whitespace' must accept on empty
+    whitespace.get_init_state().set_acceptance(True)
+
+    # 'whitespace plus1':
+    #    DFA that matches whitespace plus one more character which cannot
+    #    be newline, suppressed newline, or comment.
+    whitespace_plus1 = whitespace.clone() 
+    if suppressed_newline:
+        suppressed_newline_beginning_character_set = suppressed_newline.get_beginning_character_set()
     else:
-        # BETTER, but then it seems to count badly => demo/C/03-Indentation.
-        sm_newline            = _get_sm(IndentationSetup.pattern_newline)
-        sm_suppressed_newline = _get_sm(IndentationSetup.pattern_suppressed_newline)
-        sm_comment_list       = [ _get_sm(p) for p in IndentationSetup.pattern_comment_list ]
-        sm_comment_list       = [ sm for sm in sm_comment_list if sm is not None ]
+        suppressed_newline_beginning_character_set = NumberSet()
+    mismatch = NumberSet.from_union_of_iterable(
+          [
+             newline.get_beginning_character_set(),
+             suppressed_newline_beginning_character_set
+          ] 
+        + [ 
+             dfa.get_beginning_character_set() for dfa in comment_list 
+          ]
+    )
 
+    # 'whitesplace newline plus' 
+    #    DFA that matches whitespace plus newline or suppressed newline.
+    #    in both cases, countin restarts at the beginning of the line.
+    if suppressed_newline:
+        newline_or_suppressed_nl = union.do([newline, suppressed_newline])
+    else:
+        newline_or_suppressed_nl = newline
 
-    assert sm_suppressed_newline  is None or sm_suppressed_newline.is_DFA_compliant()
-    assert sm_newline is None             or sm_newline.is_DFA_compliant()
-    assert all(sm_comment.is_DFA_compliant() for sm_comment in sm_comment_list)
+    whitespace_newline_plus  = beautifier.do(sequentialize.do([whitespace, 
+                                                               newline_or_suppressed_nl]))
+    # ENTRY:
+    #   indentation = 0
+    #   GOTO INDENTATION
+    #
+    # INDENTATION:
+    #   badspace                 -> CALL 'on_indentation_bad' handler
+    #                               EXIT
+    #   whitespace_plus1         -> SEEK 1 character backwards
+    #                               SET  indentation = column_number
+    #                               CALL indentation_handler(indentation)
+    #                               EXIT
+    #   whitespace_newline_plus     CONTINUE
+    #   whitespace suppressed_nl -> CONTINUE
+    #   whitespace               -> POSSIBLY_COMMENT
+    #
+    # POSSIBLY_COMMENT:
+    #   comment        -> SEEK before comment
+    #                     EXIT
+    #   accept_nothing -> SEEK before comment
+    #                     CALL indentation_handler(indenation)
+    #                     EXIT
+    INDENTATION_sm_idx       = get_state_machine_id()
+    POSSIBLY_COMMENT_sm_idx  = get_state_machine_id()
+    POSSIBLY_COMMENT_door_id = DoorID.state_machine_entry(POSSIBLY_COMMENT_sm_idx, dial_db)
 
-    # -- 'on_indentation' == 'on_beyond': 
-    #     A handler is called as soon as an indentation has been detected.
-    loop_exit_door_id, \
-    ih_call_terminal   = _get_indentation_handler_terminal(ModeName, dial_db)
-    sm_terminal_list   = _get_state_machine_vs_terminal_list(sm_suppressed_newline, 
-                                                             sm_newline,
-                                                             sm_comment_list, 
-                                                             bad_space_set,
-                                                             IncidenceDb, 
-                                                             dial_db) 
+    count_cmd_factory = CountCmdFactory(ModeName, CaMap)
 
-    # 'whitespace' --> normal counting
-    # 'bad'        --> goto bad character indentation handler
-    # else         --> non-whitespace detected => handle indentation
+    INDENTATION_dfa_code_list = [
+        (badspace, "<bad indentation_character>",
+             count_cmd_factory.get(badspace) + [ 
+             Op.Assign(E_R.InputP, E_R.LexemeStartP),
+             Op.IndentationBadHandlerCall(ModeName),
+             Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+         ]),
+        (whitespace_plus1, "<whitespace_plus1>", [ 
+             Op.Decrement(E_R.InputP) ] + 
+             count_cmd_factory.get(whitespace) + [
+             Op.IndentationHandlerCall(ModeName),
+             Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+         ]),
+        (whitespace_newline_plus, "<whitespace_newline_suppressed_newline>",
+             count_cmd_factory.get(whitespace_newline_plus) + [
+             Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+         ]),
+        (whitespace, "<whitespace>",
+             count_cmd_factory.get(whitespace) + [
+             Op.GotoDoorId(POSSIBLY_COMMENT_door_id),
+         ])
+    ]
 
-    engine_type = None # Default
-    if ReloadState: engine_type = ReloadState.engine_type
-
-    # (*) Generate Code
-    analyzer_list,         \
-    terminal_list,         \
-    loop_map,              \
-    door_id_loop,          \
-    required_register_set, \
-    run_time_counter_f     = loop.do(CaMap, 
-                                     OnLoopExitDoorId           = loop_exit_door_id,
-                                     EngineType                 = engine_type,
-                                     ReloadStateExtern          = ReloadState,
-                                     ParallelSmTerminalPairList = sm_terminal_list, 
-                                     dial_db                    = dial_db,
-                                     LoopCharacterSet           = whitespace_set,
-                                     ModeName                   = ModeName) 
-
-    terminal_list.append(ih_call_terminal)
-
-    return analyzer_list,         \
-           terminal_list,         \
-           required_register_set, \
-           run_time_counter_f
-
-def _get_indentation_handler_terminal(ModeName, dial_db):
-    code = Lng.COMMAND_LIST([
-        Op.IndentationHandlerCall(ModeName),
-        Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
-    ], dial_db)
-    incidence_id = dial.new_incidence_id()
-    terminal = Terminal(CodeTerminal(code), 
-                        "<CALL INDENTATION HANDLER>", 
-                        incidence_id,
-                        dial_db=dial_db)
-
-    return DoorID.incidence(incidence_id, dial_db), terminal
-
-def _get_state_machine_vs_terminal_list(SmSuppressedNewline, SmNewline, 
-                                        SmCommentList, BadSpaceCharacterSet, 
-                                        IncidenceDb, dial_db): 
-    """Get a list of pairs (state machine, terminal) for the newline, suppressed
-    newline and comment:
-
-    newline --> 'eat' newline state machine, then RESTART counting the
-                columns of whitespace.
-    newline_suppressor + newline --> 'eat' newline suppressor + newline
-                     then CONTNIUE with column count of whitespace.
-    comment --> 'eat' anything until the next newline, then RESTART
-                 counting columns of whitespace.
-
-    RETURNS: list of pairs: [0] state machine
-                            [1] terminal
-    """
-    result = []
-    # If nothing is to be done, nothing is appended
-    _add_pair(result, SmSuppressedNewline, "<INDENTATION SUPPRESSED NEWLINE>", dial_db)
-    _add_pair(result, SmNewline, "<INDENTATION NEWLINE>", dial_db)
-    for sm_comment in SmCommentList:
-        _add_pair(result, sm_comment, "<INDENTATION COMMENT>", dial_db)
-
-    if BadSpaceCharacterSet is not None:
-        result.append(
-            _get_state_machine_vs_terminal_bad_indentation(BadSpaceCharacterSet,
-                                                           IncidenceDb, dial_db)
+    accept_nothing = DFA.Nothing()
+    POSSIBLY_COMMENT_dfa_code_list = [
+        (accept_nothing, "<accept_on_nothing>", [
+            # No counting required; input pointer is reset.
+            Op.IndentationHandlerCall(ModeName),
+            Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+         ])
+    ]
+    if comment_list:
+        POSSIBLY_COMMENT_dfa_code_list.append(
+            (union.do(comment_list), "<union_of_comment_list>", [
+                # No counting required; input pointer is reset.
+                Op.Assign(E_R.InputP, E_R.LexemeStartP),
+                Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+             ]),
         )
 
-    return result
+    analyzer_list = [
+        _get_analyzer([ dfa for dfa, dummy, dummy in INDENTATION_dfa_code_list if dfa is not None] ,      
+                      INDENTATION_sm_idx, 
+                      ReloadState, dial_db),
+        _get_analyzer([ dfa for dfa, dummy, dummy in POSSIBLY_COMMENT_dfa_code_list if dfa is not None] ,     
+                      POSSIBLY_COMMENT_sm_idx, 
+                      ReloadState, dial_db),
+    ]
 
-def _get_state_machine_vs_terminal_bad_indentation(BadSpaceCharacterSet,
-                                                   IncidenceDb, dial_db):
-    """Generate state machine that detects the 'bad indentation character'.
-    Generate terminal that emboddies the defined 'bad indentation character
-    handler' from the incidence_dab.
+    terminal_list = [
+        TerminalCmdList(dfa.get_id(), code, name, Lng, dial_db)
+        for dfa, name, code in INDENTATION_dfa_code_list
+        if dfa is not None
+    ] + [
+        TerminalCmdList(dfa.get_id(), code, name, Lng, dial_db)
+        for dfa, name, code in POSSIBLY_COMMENT_dfa_code_list
+        if dfa is not None
+    ]
 
-    RETURNS: [0] state machine
-             [1] terminal
-    """
+    return analyzer_list, \
+           terminal_list, \
+           set(), \
+           count_cmd_factory.run_time_counter_f
+        
+def _get_analyzer(DfaList, SmIndex, ReloadState, dial_db):
+    return analyzer_generator.do(DfaList,
+                                 engine.Class_FORWARD(), 
+                                 ReloadStateExtern = ReloadState, 
+                                 dial_db           = dial_db,
+                                 StateMachineId    = SmIndex,
+                                 AlllowInitStateAcceptF= True)
 
-    sm = DFA.from_character_set(BadSpaceCharacterSet,
-                                E_IncidenceIDs.INDENTATION_BAD)
+class CountCmdFactory:
+    def __init__(self, ModeName, CaMap):
+        self.run_time_counter_f = False
+        self.mode_name          = ModeName
+        self.ca_map             = CaMap
 
-    on_bad_indentation_txt = "".join([ 
-        "%s\n" % Lng.RAISE_ERROR_FLAG_BY_INCIDENCE_ID(E_IncidenceIDs.INDENTATION_BAD),
-        Lng.SOURCE_REFERENCED(IncidenceDb[E_IncidenceIDs.INDENTATION_BAD])
-     ])
-
-    code = Lng.ON_BAD_INDENTATION(on_bad_indentation_txt, 
-                                  E_IncidenceIDs.INDENTATION_BAD,
-                                  dial_db)
-    
-    terminal = loop.MiniTerminal(code, 
-                                 "<INDENTATION BAD INDENTATION CHARACTER>", 
-                                 E_IncidenceIDs.INDENTATION_BAD)
-
-    return sm, terminal
+    def get(self, Dfa):
+        if Dfa is None: return []
+        lcci                = SmLineColumnCountInfo.from_DFA(self.ca_map, Dfa, False, 
+                                                             Setup.buffer_encoding)
+        run_time_counter_f, \
+        cmd_list            = SmLineColumnCountInfo.get_OpList(lcci, 
+                                                               ModeName=self.mode_name)
+        self.run_time_counter_f |= run_time_counter_f
+        return cmd_list
 
 def _add_pair(psml, SmOriginal, Name, dial_db):
     """Add a state machine-terminal pair to 'psml'. A terminal is generated

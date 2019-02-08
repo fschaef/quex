@@ -210,6 +210,10 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
         return Op(E_Op.IndentationHandlerCall, ModeName)
     
     @staticmethod
+    def IndentationBadHandlerCall(ModeName):
+        return Op(E_Op.IndentationBadHandlerCall, ModeName)
+    
+    @staticmethod
     @typed(AccConditionSet=tuple)
     def IfPreContextSetPositionAndGoto(AccConditionSet, RouterElement):
         #if AccConditionSet empty and RouterElement.positioning == 0:
@@ -522,6 +526,8 @@ def __configure():
                                              (E_R.LexemeStartP,r), (E_R.Buffer,w), (E_R.InputP,r), (E_R.Input,w))
     #
     c(E_Op.IndentationHandlerCall,           ("mode_name",),
+                                              (E_R.Column,r), (E_R.Indentation,r+w), (E_R.CountReferenceP,r))
+    c(E_Op.IndentationBadHandlerCall,        ("mode_name",),
                                               (E_R.Column,r), (E_R.Indentation,r+w), (E_R.CountReferenceP,r))
     #
     c(E_Op.ColumnCountAdd,                   ("value", "factor"),

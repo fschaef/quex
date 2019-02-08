@@ -24,7 +24,7 @@ talks about the *reader*, it actually addresses *you*.
 .. toctree::
 
    01-approach.rst
-   02-text.rst
+   02-data-stream.rst
    03-input.rst
    04-output.rst
    05-modes.rst

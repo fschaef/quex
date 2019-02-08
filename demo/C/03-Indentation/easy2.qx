@@ -22,9 +22,8 @@ mode END_OF_FILE : <inheritable: only>
 
 mode PROGRAM : END_OF_FILE
 <indentation: 
-  [.]                 => whitespace;
-  [ ]                 => bad;
-  [\t]                => bad;
+  [.]+                => whitespace;
+  [ \t]               => bad;
   "^"                 => suppressor;
   "%%"(\\\n|[^\n])+   => comment;
 >

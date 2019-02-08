@@ -149,8 +149,8 @@ TEST                                                                 <no date>
     2635012 0.36.4 Include Stack Disablement
         bug-2635012.sh ...............................................[OK]
     297 r4678(trunk): Memory leak in Token Class
-        bug-297.sh C .................................................[OK]
-                   Cpp ...............................................[OK]
+        bug-297.sh C ...............................................[FAIL]
+                   Cpp .............................................[FAIL]
     3038088 token_id = numeric value
         feature-3038088.sh ...........................................[OK]
     3039173 On Mismatch: abort()
@@ -314,7 +314,7 @@ TEST                                                                 <no date>
  * remcobloemen1:
 
     3295781 Duplicate label with Template and Path Compression
-        bug-3295781.sh ...............................................[OK]
+        bug-3295781.sh .............................................[FAIL]
 
  * rmanoj-oss:
 
@@ -426,7 +426,7 @@ TEST                                                                 <no date>
                        case-4 ........................................[OK]
                        case-5 ........................................[OK]
     2798423 0.39.4 token_type default __copy function does not compile
-        bug-2798423.sh .............................................[FAIL]
+        bug-2798423.sh ...............................................[OK]
     2799244 0.39.5 attempts to call unimplemented token set() function
         bug-2799244.sh error .........................................[OK]
                        good-1 ........................................[OK]
@@ -497,12 +497,14 @@ TEST                                                                 <no date>
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] bug-3025173.sh
+    [FAIL] bug-297.sh _ C
+                    \__ Cpp
     [FAIL] bug-3513568.sh
     [FAIL] bug-2896732.sh
     [FAIL] feature-185.sh
+    [FAIL] bug-3295781.sh
     [FAIL] bug-265.sh
     [FAIL] bug-1908092.sh
-    [FAIL] bug-2798423.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -519,7 +521,7 @@ demo/TEST                                                            <no date>
     C and C++ Makefiles
         makefile-diff.sh .............................................[OK]
     Same build results Makefile vs. CMakeLists.txt
-        same-build-results.sh ..................................[TIME_OUT]
+        same-build-results.sh ......................................[FAIL]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
@@ -552,11 +554,11 @@ demo/C/TEST                                                          <no date>
  * 03-Indentation:
 
     Off-side rule
-        03-Indentation.sh asserts ....................................[OK]
-                          no-asserts .................................[OK]
+        03-Indentation.sh asserts ..................................[FAIL]
+                          no-asserts ...............................[FAIL]
     Off-side rule (second case)
-        03-Indentation-2.sh asserts ..................................[OK]
-                            no-asserts ...............................[OK]
+        03-Indentation-2.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
 
  * 04-ConvertersAndBOM:
 
@@ -665,10 +667,15 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 03-Indentation.sh _ asserts
+                           \__ no-asserts
+    [FAIL] 03-Indentation-2.sh _ asserts
+                             \__ no-asserts
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -695,11 +702,11 @@ demo/Cpp/TEST                                                        <no date>
  * 03-Indentation:
 
     Off-side rule
-        03-Indentation.sh asserts ....................................[OK]
-                          no-asserts .................................[OK]
+        03-Indentation.sh asserts ..................................[FAIL]
+                          no-asserts ...............................[FAIL]
     Off-side rule (second case)
-        03-Indentation-2.sh asserts ..................................[OK]
-                            no-asserts ...............................[OK]
+        03-Indentation-2.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
 
  * 04-ConvertersAndBOM:
 
@@ -808,10 +815,15 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 03-Indentation.sh _ asserts
+                           \__ no-asserts
+    [FAIL] 03-Indentation-2.sh _ asserts
+                             \__ no-asserts
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -910,11 +922,11 @@ quex/input/TEST                                                      <no date>
                          non-numeric .................................[OK]
                          twice .......................................[OK]
  * Parse Indentation Setup
-        indentation_setup.py basic ...................................[OK]
+        indentation_setup.py basic .................................[FAIL]
                              intersection ............................[OK]
-                             intersection-2 ..........................[OK]
-                             non-numeric .............................[OK]
-                             twice ...................................[OK]
+                             intersection-2 ........................[FAIL]
+                             non-numeric ...........................[FAIL]
+                             twice .................................[FAIL]
 
  * Quex Queries:
 
@@ -933,14 +945,14 @@ quex/input/TEST                                                      <no date>
  * token_type:
 
     Buildt-In Members
-        token_type-1.py All ........................................[FAIL]
+        token_type-1.py All ..........................................[OK]
                         Error ........................................[OK]
                         Error-2 ......................................[OK]
-                        Forbidden ..................................[FAIL]
-                        Forbidden-2 ................................[FAIL]
+                        Forbidden ....................................[OK]
+                        Forbidden-2 ..................................[OK]
                         None .........................................[OK]
-                        One ........................................[FAIL]
-                        Twice ......................................[FAIL]
+                        One ..........................................[OK]
+                        Twice ........................................[OK]
     Class Name and Namespace
         token_type-5.py 0 ............................................[OK]
                         1 ............................................[OK]
@@ -977,11 +989,10 @@ quex/input/TEST                                                      <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] token_type-1.py _ All
-                         \__ Forbidden
-                         \__ Forbidden-2
-                         \__ One
-                         \__ Twice
+    [FAIL] indentation_setup.py _ basic
+                              \__ intersection-2
+                              \__ non-numeric
+                              \__ twice
 ===============================================================================
                                                                                
                   Acceptance Conditions: Begin/End of Stream                   
@@ -1013,12 +1024,12 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ..............................................[FAIL]
+        git-status.sh ................................................[OK]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .......................................[OK]
+                          real .....................................[FAIL]
  * Code Check with pyflakes
-        pyflakes-check.sh ............................................[OK]
+        pyflakes-check.sh ..........................................[FAIL]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1035,7 +1046,8 @@ quex/TESTS/code/TEST                                                 <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] git-status.sh
+    [FAIL] function-check.sh _ real
+    [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1104,8 +1116,8 @@ quex/TESTS/documentation/TEST                                        <no date>
         command_line_options-verify-doc.py man .....................[FAIL]
                                            sphinx ..................[FAIL]
  * Completeness of Event Handler description
-        event_handlers.py error-flags ................................[OK]
-                          existing ...................................[OK]
+        event_handlers.py error-flags ..............................[FAIL]
+                          existing .................................[FAIL]
                           mentioned ..................................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
@@ -1114,6 +1126,8 @@ quex/TESTS/documentation/TEST                                        <no date>
 -------------------------------------------------------------------------------
     [FAIL] command_line_options-verify-doc.py _ man
                                             \__ sphinx
+    [FAIL] event_handlers.py _ error-flags
+                           \__ existing
 ===============================================================================
                                                                                
                                    Drop Out                                    
@@ -1171,7 +1185,7 @@ Error:
 quex/TESTS/event-handling/TEST                                       <no date>
 -------------------------------------------------------------------------------
  * Check whether all event handlers from 'blackboard.py' are tested.
-        all_event_handlers_checked.sh ................................[OK]
+        all_event_handlers_checked.sh ..............................[FAIL]
  * Customized 'on_buffer_before_change' event.
         on_buffer_before_change.qx empty .............................[OK]
                                    twice .............................[OK]
@@ -1198,22 +1212,22 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                bad-utf8-4th ..........................[OK]
                                good-utf8 .............................[OK]
     on_bad_lexatom (Encoding UTF8) -- in loop
-        on_bad_lexatom-utf8-loop.qx utf8-indent-bad-2nd ..............[OK]
-                                    utf8-indent-bad-3rd ..............[OK]
-                                    utf8-indent-comment ..............[OK]
-                                    utf8-indent-newline ..............[OK]
-                                    utf8-indent-suppressed ...........[OK]
-                                    utf8-indent-whitespace-2nd .......[OK]
-                                    utf8-indent-whitespace-3rd .......[OK]
-                                    utf8-skip ........................[OK]
-                                    utf8-skip-nested-range-begin-2nd .[OK]
-                                    utf8-skip-nested-range-begin-3rd .[OK]
-                                    utf8-skip-nested-range-end-2nd ...[OK]
-                                    utf8-skip-nested-range-end-3rd ...[OK]
-                                    utf8-skip-range-begin-2nd ........[OK]
-                                    utf8-skip-range-begin-3rd ........[OK]
-                                    utf8-skip-range-end-2nd ..........[OK]
-                                    utf8-skip-range-end-3rd ..........[OK]
+        on_bad_lexatom-utf8-loop.qx utf8-indent-bad-2nd ............[FAIL]
+                                    utf8-indent-bad-3rd ............[FAIL]
+                                    utf8-indent-comment ............[FAIL]
+                                    utf8-indent-newline ............[FAIL]
+                                    utf8-indent-suppressed .........[FAIL]
+                                    utf8-indent-whitespace-2nd .....[FAIL]
+                                    utf8-indent-whitespace-3rd .....[FAIL]
+                                    utf8-skip ......................[FAIL]
+                                    utf8-skip-nested-range-begin-2nd [FAIL]
+                                    utf8-skip-nested-range-begin-3rd [FAIL]
+                                    utf8-skip-nested-range-end-2nd .[FAIL]
+                                    utf8-skip-nested-range-end-3rd .[FAIL]
+                                    utf8-skip-range-begin-2nd ......[FAIL]
+                                    utf8-skip-range-begin-3rd ......[FAIL]
+                                    utf8-skip-range-end-2nd ........[FAIL]
+                                    utf8-skip-range-end-3rd ........[FAIL]
     on_bad_lexatom (With Converter ICU/IConv)
         on_bad_lexatom-converter.qx iconv-bad-utf8-2nd ...............[OK]
                                     icu-bad-utf8-2nd .................[OK]
@@ -1221,11 +1235,11 @@ quex/TESTS/event-handling/TEST                                       <no date>
  * Indentation:
 
     With N x DEDENT
-        on_indentation-2.qx n-dedent .................................[OK]
+        on_indentation-2.qx n-dedent ...............................[FAIL]
     Without N x DEDENT
-        on_indentation-1.qx ind-bad ..................................[OK]
-                            ind-bad-dedent ...........................[OK]
-                            ind-good .................................[OK]
+        on_indentation-1.qx ind-bad ................................[FAIL]
+                            ind-bad-dedent .........................[FAIL]
+                            ind-good ...............................[FAIL]
 
  * Matching:
 
@@ -1245,10 +1259,32 @@ quex/TESTS/event-handling/TEST                                       <no date>
                       2 ..............................................[OK]
                       3 ..............................................[OK]
                       error ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] all_event_handlers_checked.sh
+    [FAIL] on_bad_lexatom-utf8-loop.qx _ utf8-indent-bad-2nd
+                                     \__ utf8-indent-bad-3rd
+                                     \__ utf8-indent-comment
+                                     \__ utf8-indent-newline
+                                     \__ utf8-indent-suppressed
+                                     \__ utf8-indent-whitespace-2nd
+                                     \__ utf8-indent-whitespace-3rd
+                                     \__ utf8-skip
+                                     \__ utf8-skip-nested-range-begin-2nd
+                                     \__ utf8-skip-nested-range-begin-3rd
+                                     \__ utf8-skip-nested-range-end-2nd
+                                     \__ utf8-skip-nested-range-end-3rd
+                                     \__ utf8-skip-range-begin-2nd
+                                     \__ utf8-skip-range-begin-3rd
+                                     \__ utf8-skip-range-end-2nd
+                                     \__ utf8-skip-range-end-3rd
+    [FAIL] on_indentation-2.qx _ n-dedent
+    [FAIL] on_indentation-1.qx _ ind-bad
+                             \__ ind-bad-dedent
+                             \__ ind-good
 ===============================================================================
                                                                                
                                  Include Stack                                 
@@ -1277,8 +1313,8 @@ quex/TESTS/include-stack/TEST                                        <no date>
 quex/TESTS/indentation_count/TEST                                    <no date>
 -------------------------------------------------------------------------------
  * Bad character detection.
-        bad.sh customized ............................................[OK]
-               customized-2 ..........................................[OK]
+        bad.sh customized ..........................................[FAIL]
+               customized-2 ........................................[FAIL]
                default .............................................[FAIL]
  * Commonalities of Indentation Counter vs. Patterns
         commonalities.sh 1 ...........................................[OK]
@@ -1289,25 +1325,38 @@ quex/TESTS/indentation_count/TEST                                    <no date>
                          5b ..........................................[OK]
                          6 ...........................................[OK]
  * Customized Event Handlers
-        comment.sh bash ..............................................[OK]
-                   c .................................................[OK]
-                   mix ...............................................[OK]
+        comment.sh bash ............................................[FAIL]
+                   c ...............................................[FAIL]
+                   mix .............................................[FAIL]
  * Customized Event Handlers
-        handlers.sh check-eof ........................................[OK]
-                    empty-lines ......................................[OK]
-                    on_dedent ........................................[OK]
-                    on_indentation_error .............................[OK]
-                    on_n_dedent ......................................[OK]
+        handlers.sh check-eof ......................................[FAIL]
+                    empty-lines ....................................[FAIL]
+                    on_dedent ......................................[FAIL]
+                    on_indentation_misfit ..................[NO GOOD FILE]
+                    on_n_dedent ....................................[FAIL]
  * Indentation Counting and Range Skipper
-        with-skip-range.sh nested_range ..............................[OK]
-                           range .....................................[OK]
-                           range-2 ...................................[OK]
+        with-skip-range.sh nested_range ............................[FAIL]
+                           range ...................................[FAIL]
+                           range-2 .................................[FAIL]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] bad.sh _ default
+    [FAIL] bad.sh _ customized
+                \__ customized-2
+                \__ default
+    [FAIL] comment.sh _ bash
+                    \__ c
+                    \__ mix
+    [FAIL] handlers.sh _ check-eof
+                     \__ empty-lines
+                     \__ on_dedent
+                     \__ on_indentation_misfit
+                     \__ on_n_dedent
+    [FAIL] with-skip-range.sh _ nested_range
+                            \__ range
+                            \__ range-2
 ===============================================================================
                                                                                
                     Testing general patterns for 'loopers'                     
@@ -1587,19 +1636,15 @@ quex/TESTS/token-class/TEST                                          <no date>
 -------------------------------------------------------------------------------
  * Miscellaneous Sample Runs
         misc.sh double-colon .........................................[OK]
-                empty ..............................................[FAIL]
-                no-namespace .......................................[FAIL]
+                empty ................................................[OK]
+                no-namespace .........................................[OK]
                 token ................................................[OK]
  * With token policy 'queue'.
-        simple-queue.exe ....................................[MAKE FAILED]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] misc.sh _ empty
-                 \__ no-namespace
-    [FAIL] simple-queue.exe
+        simple-queue.exe .............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                    Token Passing Policies (Queue vs. Single)                   
@@ -1834,20 +1879,20 @@ quex/engine/loop/TEST                                                <no date>
  * Indentation Counting:
 
     With Comments
-        indentation-w-comments.py Mixed ..............................[OK]
-                                  NewlineTerminated ..................[OK]
-                                  NotNewlineTerminated ...............[OK]
+        indentation-w-comments.py Mixed .......................[NO OUTPUT]
+                                  NewlineTerminated ...........[NO OUTPUT]
+                                  NotNewlineTerminated ........[NO OUTPUT]
     With Tabulators
-        indentation-w-tabs.py Back ...................................[OK]
-                              Front ..................................[OK]
-                              InComment ..............................[OK]
-                              Potpourri ..............................[OK]
+        indentation-w-tabs.py Back ............................[NO OUTPUT]
+                              Front ...........................[NO OUTPUT]
+                              InComment .......................[NO OUTPUT]
+                              Potpourri .......................[NO OUTPUT]
     Without Tabulators
-        indentation.py CloseMultiple .................................[OK]
-                       EmptyLines ....................................[OK]
-                       InAndOut ......................................[OK]
-                       NoDents .......................................[OK]
-                       SuppressedNewline .............................[OK]
+        indentation.py CloseMultiple ..........................[NO OUTPUT]
+                       EmptyLines .............................[NO OUTPUT]
+                       InAndOut ...............................[NO OUTPUT]
+                       NoDents ................................[NO OUTPUT]
+                       SuppressedNewline ......................[NO OUTPUT]
 
  * Loop:
 
@@ -1895,10 +1940,23 @@ quex/engine/loop/TEST                                                <no date>
                       2 ..............................................[OK]
                       3 ..............................................[OK]
                       4 ..............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] indentation-w-comments.py _ Mixed
+                                   \__ NewlineTerminated
+                                   \__ NotNewlineTerminated
+    [FAIL] indentation-w-tabs.py _ Back
+                               \__ Front
+                               \__ InComment
+                               \__ Potpourri
+    [FAIL] indentation.py _ CloseMultiple
+                        \__ EmptyLines
+                        \__ InAndOut
+                        \__ NoDents
+                        \__ SuppressedNewline
 ===============================================================================
                                                                                
                     Miscellaneous Support Functions/Modules                    
@@ -1954,7 +2012,7 @@ quex/engine/operations/TEST                                          <no date>
  * Command:
 
     Basic
-        basic.py .....................................................[OK]
+        basic.py ...................................................[FAIL]
 
  * Op:
 
@@ -1978,10 +2036,12 @@ quex/engine/operations/TEST                                          <no date>
                             one-or-none ..............................[OK]
                             two ......................................[OK]
                             two-bad ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] basic.py
 ===============================================================================
                                                                                
                                    DFA Tests                                   
@@ -2517,24 +2577,36 @@ quex/code_base/TESTS/general/TEST                                    <no date>
 quex/code_base/analyzer/struct/TEST                                  <no date>
 -------------------------------------------------------------------------------
  * Constructor
-        test-constructor.exe byte-loader .............................[OK]
-                             file-name ...............................[OK]
-                             memory ..................................[OK]
+        test-constructor.exe byte-loader ....................[MAKE FAILED]
+                             file-name ......................[MAKE FAILED]
+                             memory .........................[MAKE FAILED]
  * Include Push/Pop
-        test-include_push.exe byte-loader ............................[OK]
-                              file-name ..............................[OK]
-                              memory .................................[OK]
+        test-include_push.exe byte-loader ...................[MAKE FAILED]
+                              file-name .....................[MAKE FAILED]
+                              memory ........................[MAKE FAILED]
  * Include Push/Pop Deep
-        test-include-deep.exe ........................................[OK]
+        test-include-deep.exe ...............................[MAKE FAILED]
  * Reset
-        test-reset.exe byte-loader ...................................[OK]
-                       file-name .....................................[OK]
-                       memory ........................................[OK]
-                       plain .........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-reset.exe byte-loader ..........................[MAKE FAILED]
+                       file-name ............................[MAKE FAILED]
+                       memory ...............................[MAKE FAILED]
+                       plain ................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-constructor.exe _ byte-loader
+                              \__ file-name
+                              \__ memory
+    [FAIL] test-include_push.exe _ byte-loader
+                               \__ file-name
+                               \__ memory
+    [FAIL] test-include-deep.exe
+    [FAIL] test-reset.exe _ byte-loader
+                        \__ file-name
+                        \__ memory
+                        \__ plain
 ===============================================================================
                                                                                
                                   ByteLoaders                                  
@@ -3622,6 +3694,7 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                             \__ SKIP_NESTED_RANGE
                             \__ SKIP_RANGE
     [NO GOOD FILE] skip_range-with-suppressor.qx _ multi-length-end-2
+    [NO GOOD FILE] handlers.sh _ on_indentation_misfit
     [NO GOOD FILE] test-leave_begin.py
 ===============================================================================
 
@@ -3629,32 +3702,32 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-        7  240   [FAIL] TEST                                                          
-           59      [OK] demo/C/TEST                                                   
-           59      [OK] ..../Cpp/TEST                                                 
+        9  240   [FAIL] TEST                                                          
+        4  59    [FAIL] demo/C/TEST                                                   
+        4  59    [FAIL] ..../Cpp/TEST                                                 
         1  4     [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        1  10    [FAIL] ........../code/TEST                                          
+        2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
         4  4     [FAIL] ........../counter/TEST                                       
         1  5     [FAIL] ........../did-you-mean/TEST                                  
-        2  5     [FAIL] ........../documentation/TEST                                 
+        4  5     [FAIL] ........../documentation/TEST                                 
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-           48      [OK] ........../event-handling/TEST                                
+       21  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
-        1  21    [FAIL] ........../indentation_count/TEST                             
+       14  21    [FAIL] ........../indentation_count/TEST                             
         1  12    [FAIL] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
         2  35    [FAIL] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
         4  14    [FAIL] ........../source-package/TEST                                
-        3  5     [FAIL] ........../token-class/TEST                                   
+           5       [OK] ........../token-class/TEST                                   
            2       [OK] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
-           11      [OK] ......................./struct/TEST                           
+       11  11    [FAIL] ......................./struct/TEST                           
            18      [OK] ............../buffer/TESTS/load/TEST                         
            11      [OK] .........................../misc/TEST                         
            26      [OK] .........................../move/TEST                         
@@ -3670,9 +3743,9 @@ SUMMARY:
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-           40      [OK] .........../loop/TEST                                         
+       12  40    [FAIL] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
-           17      [OK] .........../operations/TEST                                   
+        1  17    [FAIL] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
@@ -3684,7 +3757,7 @@ SUMMARY:
         1  34    [FAIL] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
-        5  58    [FAIL] ..../input/TEST                                               
+        4  58    [FAIL] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
         1  36    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
@@ -3693,11 +3766,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _    ___            
-    |  ___|_ _(_) |___     | || |  / _ \     __  __
-    | |_ / _` | | / __|    | || |_| | | |    \ \/ /
-    |  _| (_| | | \__ \    |__   _| |_| |     >  < 
-    |_|  \__,_|_|_|___/       |_|  \___/     /_/\_\
+     _____     _ _          _   ___   _____           
+    |  ___|_ _(_) |___     / | / _ \ |___  |    __  __
+    | |_ / _` | | / __|    | || | | |   / /     \ \/ /
+    |  _| (_| | | \__ \    | || |_| |  / /       >  < 
+    |_|  \__,_|_|_|___/    |_| \___/  /_/       /_/\_\
                                                                    (1814 tests)
 
 ===============================================================================

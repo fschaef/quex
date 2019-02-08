@@ -33,22 +33,28 @@ def do(Mode, ModeNameList):
     else:
         on_n_dedent_str = Lng.TOKEN_SEND_N("ClosedN", "QUEX_SETTING_TOKEN_ID_DEDENT")
 
-    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_ERROR)
-    on_indentation_error = ""
+    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_MISFIT)
+    on_indentation_misfit = ""
     if code_fragment is not None:
-        on_indentation_error = Lng.SOURCE_REFERENCED(code_fragment) 
+        on_indentation_misfit = Lng.SOURCE_REFERENCED(code_fragment) 
+
+    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_BAD)
+    on_indentation_bad = ""
+    if code_fragment is not None:
+        on_indentation_bad = Lng.SOURCE_REFERENCED(code_fragment) 
 
     # Note: 'on_indentation_bad' is applied in code generation for 
     #       indentation counter in 'indentation_counter.py'.
     return blue_print(on_indentation_str, [
-        ["$$DEFINE_SELF$$",                 Lng.DEFINE_SELF("me")],
-        ["$$MODE_DEFINITION$$",             Lng.MODE_DEFINITION(ModeNameList)],
-        ["$$MODE_UNDEFINITION$$",           Lng.MODE_UNDEFINITION(ModeNameList)],
-        ["$$INDENT-PROCEDURE$$",            on_indent_str],
-        ["$$NODENT-PROCEDURE$$",            on_nodent_str],
-        ["$$DEDENT-PROCEDURE$$",            on_dedent_str],
-        ["$$N-DEDENT-PROCEDURE$$",          on_n_dedent_str],
-        ["$$INDENTATION-ERROR-PROCEDURE$$", on_indentation_error]
+        ["$$DEFINE_SELF$$",                         Lng.DEFINE_SELF("me")],
+        ["$$MODE_DEFINITION$$",                     Lng.MODE_DEFINITION(ModeNameList)],
+        ["$$MODE_UNDEFINITION$$",                   Lng.MODE_UNDEFINITION(ModeNameList)],
+        ["$$INDENT-PROCEDURE$$",                    on_indent_str],
+        ["$$NODENT-PROCEDURE$$",                    on_nodent_str],
+        ["$$DEDENT-PROCEDURE$$",                    on_dedent_str],
+        ["$$N-DEDENT-PROCEDURE$$",                  on_n_dedent_str],
+        ["$$EVENT_HANDLER-on_indentation_misfit$$", on_indentation_misfit],
+        ["$$EVENT_HANDLER-on_indentation_bad$$",    on_indentation_bad]
     ])
 
 on_indentation_str = """
@@ -115,8 +121,8 @@ $$-----------------------------------------------------------------------------
 #            define IndentationLower     ((stack->back == stack->front) ? *(stack->front) : *(stack->back - 1))
 #            define ClosedN              (start - stack->back)
              QUEX_NAME(MF_error_code_set_if_first)(me,  
-                                                E_Error_Indentation_DedentNotOnIndentationBorder);
-$$INDENTATION-ERROR-PROCEDURE$$
+                                                E_Error_OnIndentationMisfit);
+$$EVENT_HANDLER-on_indentation_misfit$$
 #            undef IndentationStackSize 
 #            undef IndentationStack  
 #            undef IndentationUpper     
@@ -128,6 +134,22 @@ $$INDENTATION-ERROR-PROCEDURE$$
 
 #   undef Lexeme    
 #   undef LexemeEnd 
+}
+
+void
+$on_bad_indentation(QUEX_TYPE_ANALYZER* me) 
+{
+$$DEFINE_SELF$$
+$$MODE_DEFINITION$$
+#define Lexeme        (me->buffer._lexeme_start_p)
+#define LexemeBegin   (me->buffer._lexeme_start_p)
+#define LexemeEnd     (me->buffer._read_p)
+#define LexemeL       (me->buffer._read_p - me->buffer._lexeme_start_p)
+$$EVENT_HANDLER-on_indentation_bad$$
+#undef  LexemeL
+#undef  Lexeme
+#undef  LexemeBegin    
+#undef  LexemeEnd 
 $$MODE_UNDEFINITION$$
 }
 """

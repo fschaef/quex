@@ -140,11 +140,11 @@ class IndentationCount_Prep(CountBase_Prep):
     def __init__(self, fh):
         sr        = SourceRef.from_FileHandle(fh)
         self.__fh = fh
-        self.whitespace_character_set = SourceRefObject("whitespace", None)
-        self.bad_space_character_set  = SourceRefObject("bad", None)
-        self.sm_newline               = SourceRefObject("newline", None)
-        self.sm_newline_suppressor    = SourceRefObject("suppressor", None)
-        self.sm_comment_list          = []
+        self.sm_whitespace         = SourceRefObject("whitespace", None)
+        self.sm_badspace           = SourceRefObject("bad", None)
+        self.sm_newline            = SourceRefObject("newline", None)
+        self.sm_newline_suppressor = SourceRefObject("suppressor", None)
+        self.sm_comment_list       = []
 
         # The base class defines the '._ca_map_specifier'.
         # However, in this class it is only used for error checking.
@@ -156,13 +156,10 @@ class IndentationCount_Prep(CountBase_Prep):
 
         # Finalize / Produce 'IndentationCount' object.
         # 
-        if self.whitespace_character_set.get() is None:
-            whitespace = self.__whitespace_default()
-            self.__specify_character_set(self.whitespace_character_set, 
-                                         "whitespace", whitespace, 
-                                         sr=SourceRef_DEFAULT)
+        if self.sm_whitespace.get() is None:
+            self.sm_whitespace.set(self.__sm_whitespace_default(), SourceRef.from_Nothing())
         if self.sm_newline.get() is None:
-            self.__specify_newline(self.__sm_newline_default(), SourceRef_DEFAULT)
+            self.sm_newline.set(self.__sm_newline_default(), SourceRef.from_Nothing())
 
         # -- consistency
         self._consistency_check()
@@ -171,12 +168,17 @@ class IndentationCount_Prep(CountBase_Prep):
             sm_suppressed_newline = sequentialize.do([self.sm_newline_suppressor.get(),
                                                       self.sm_newline.get()])
             sm_suppressed_newline = beautifier.do(sm_suppressed_newline)
+            pattern_suppressed_newline = Pattern_Prep(sm_suppressed_newline, 
+                                                      PatternString="<indentation suppressed newline>",
+                                                      Sr=self.sm_newline_suppressor.sr)
         else:
-            sm_suppressed_newline = None
+            pattern_suppressed_newline = None
 
-        def get_pattern(SM, PS, SR):
-            if SM is None: return None
-            return Pattern_Prep(SM, PatternString=PS, Sr=SR)
+        def get_pattern(SRO):
+            if SRO is None or SRO.get() is None: return None
+            return Pattern_Prep(SRO.get(), 
+                                PatternString="<indentation %s>" % SRO.name, 
+                                Sr=SRO.sr)
 
         pattern_comment_list = []
         for sm_comment in self.sm_comment_list:
@@ -186,83 +188,48 @@ class IndentationCount_Prep(CountBase_Prep):
             error_check.tail(only_common_f, common_f, 
                              "indentation handler's newline", self.sm_newline.sr, 
                              "comment", sm_comment.sr)
-            pattern = get_pattern(sm_comment.get(), 
-                                  "<indentation comment>", 
-                                  sm_comment.sr)
+            pattern = get_pattern(sm_comment) 
             pattern_comment_list.append(pattern)
 
         return IndentationCount_Pre(self.sr, 
-                                    self.whitespace_character_set.get(), 
-                                    self.bad_space_character_set.get(), 
-                                    get_pattern(self.sm_newline.get(), 
-                                                "<indentation newline>",
-                                                self.sm_newline.sr),
-                                    get_pattern(sm_suppressed_newline, 
-                                                "<indentation suppressed newline>", 
-                                                self.sm_newline_suppressor.sr),
+                                    get_pattern(self.sm_whitespace),
+                                    get_pattern(self.sm_badspace),
+                                    get_pattern(self.sm_newline),
+                                    pattern_suppressed_newline,
                                     pattern_comment_list)
 
     def requires_count(self):
         return False
 
     def specify(self, identifier, pattern, sr):
+        sm = pattern.extract_sm()
         if   identifier == "whitespace": 
-            self.__specify_character_set(self.whitespace_character_set, 
-                                         "whitespace", pattern, sr)
+            self.__specify(self.sm_whitespace, sm, E_CharacterCountType.WHITESPACE, sr)
         elif identifier == "bad":        
-            self.__specify_character_set(self.bad_space_character_set, 
-                                         "bad", pattern, sr)
+            self.__specify(self.sm_badspace, sm, E_CharacterCountType.BAD, sr)
         elif identifier == "newline":    
-            self.__specify_newline(pattern.extract_sm(), sr)
+            self.__specify(self.sm_newline, sm, E_CharacterCountType.X_BEGIN_NEWLINE, sr)
+            self._ca_map_specifier.add(sm.get_ending_character_set(), 
+                                       E_CharacterCountType.X_END_NEWLINE, None, sr)
         elif identifier == "suppressor": 
-            self.__specify_suppressor(pattern.extract_sm(), sr)
+            self.__specify(self.sm_newline_suppressor, sm, 
+                           E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR, sr)
         elif identifier == "comment":    
-            self.__specify_comment(pattern.extract_sm(), sr)
+            self.__specify_comment(sm, sr)
         else:                            
             return False
         return True
 
     @typed(sr=SourceRef)
-    def __specify_character_set(self, ref, Name, PatternOrNumberSet, sr):
-        cset = extract_trigger_set(sr, Name, PatternOrNumberSet)
-        self._ca_map_specifier.add(cset, cc_type_db[Name], None, sr)
-        prev_cset = ref.get()
-        if prev_cset is None: ref.set(cset, sr)
-        else:                 prev_cset.unite_with(cset)
-
-    @typed(sr=SourceRef)
-    def __specify_newline(self, Sm, sr):
+    def __specify(self, member_ref, Sm, CountType, sr):
         assert Sm is not None 
-        _error_if_defined_before(self.sm_newline, sr)
+        _error_if_defined_before(member_ref, sr)
 
         if not Sm.is_DFA_compliant(): Sm = beautifier.do(Sm)
 
-        beginning_char_set = Sm.get_beginning_character_set()
-        ending_char_set    = Sm.get_ending_character_set()
-
-        self._ca_map_specifier.add(beginning_char_set, 
-                                   E_CharacterCountType.X_BEGIN_NEWLINE, 
-                                   None, sr)
-
-        # Do not consider a character from newline twice
-        ending_char_set.subtract(beginning_char_set)
-        if not ending_char_set.is_empty():
-            self._ca_map_specifier.add(ending_char_set, 
-                                       E_CharacterCountType.X_END_NEWLINE, 
-                                       None, sr)
-
-        self.sm_newline.set(Sm, sr)
-
-    @typed(sr=SourceRef)
-    def __specify_suppressor(self, Sm, sr):
-        _error_if_defined_before(self.sm_newline_suppressor, sr)
-
-        if not Sm.is_DFA_compliant(): Sm = beautifier.do(Sm)
-
-        self._ca_map_specifier.add(Sm.get_beginning_character_set(), 
-                                   E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR,
-                                   None, sr)
-        self.sm_newline_suppressor.set(Sm, sr)
+        self._ca_map_specifier.add(Sm.get_beginning_character_set(),
+                                   CountType, None, sr)
+        member_ref.set(Sm, sr)
 
     @typed(sr=SourceRef)
     def __specify_comment(self, Sm, sr):
@@ -271,14 +238,8 @@ class IndentationCount_Prep(CountBase_Prep):
             error.log("'comment' has been defined before;", sr, DontExitF=True)
             error.log("at this place.", before.sr)
 
-        if not Sm.is_DFA_compliant(): Sm = beautifier.do(Sm)
-
-        self._ca_map_specifier.add(Sm.get_beginning_character_set(), 
-                                   E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE,
-                                   None, sr)
-
         sm_comment = SourceRefObject("comment", None)
-        sm_comment.set(Sm, sr)
+        self.__specify(sm_comment, Sm, E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE, sr)
         self.sm_comment_list.append(sm_comment)
 
     def __sm_newline_default(self):
@@ -312,7 +273,7 @@ class IndentationCount_Prep(CountBase_Prep):
 
         return sm
 
-    def __whitespace_default(self):
+    def __sm_whitespace_default(self):
         """Try to define default whitespace ' ' or '\t' if their positions
         are not yet occupied in the count_command_map.
         """
@@ -327,9 +288,21 @@ class IndentationCount_Prep(CountBase_Prep):
         if result.is_empty():
             error.log("Trying to implement default whitespace ' ' or '\\t' failed.\n"
                       "Characters are occupied by other elements.", self.sr)
-        return result
+        sm       = DFA()
+        first_si = sm.add_transition(sm.init_state_index, result, AcceptanceF=True)
+        sm.add_transition(first_si, result, first_si)
+        return sm
 
     def _consistency_check(self):
+        if not self.sm_whitespace.get().has_acceptance_on_every_transition():
+            error.log("'whitespace' must MATCH or FAIL immediately on an incoming character.\n"
+                      "Examples: \"a\"+    is FINE, because it matches as long as an 'a'\n"
+                      "                  comes in and fails immediately with the first\n"
+                      "                  character different fron 'a'.\n"
+                      "          \"abc\"+  is NOT FINE, because after an 'a' it remains\n"
+                      "                  unclear if it matches until either 'b' and 'c'\n"
+                      "                  or none of them occurs.\n",
+                      self.sm_whitespace.sr)
         if     self.sm_newline_suppressor.get() is not None \
            and self.sm_newline.get() is None:
             error.log("A newline 'suppressor' has been defined.\n"

@@ -67,6 +67,9 @@ example_db = {
         Op.IndentationHandlerCall("SLEEPY"),
         Op.IndentationHandlerCall("EXITED"),
     ],
+    E_Op.IndentationBadHandlerCall: [ 
+        Op.IndentationBadHandlerCall("MOODY"),
+    ],
     E_Op.QuexAssertNoPassage: [
         Op.QuexAssertNoPassage(),
     ],

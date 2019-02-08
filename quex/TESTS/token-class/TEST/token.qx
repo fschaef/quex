@@ -9,9 +9,9 @@ token_type {
    name = europa::deutschland::baden_wuertemberg::ispringen::MeinToken;
 
    standard {
-        id            :    unsigned;
-        line_number   :    unsigned;
-        column_number :    unsigned;
+        id       :    unsigned;
+        line_n   :    unsigned;
+        column_n :    unsigned;
    }
    distinct {
        name        :  std::basic_string<QUEX_TYPE_LEXATOM>;

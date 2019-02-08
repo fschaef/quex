@@ -12,7 +12,7 @@
  [DESCRIBED] on_indent
  [DESCRIBED] on_indentation
  [DESCRIBED] on_indentation_bad
- [DESCRIBED] on_indentation_error
+ [DESCRIBED] on_indentation_misfit
  [DESCRIBED] on_load_failure
  [DESCRIBED] on_match
  [DESCRIBED] on_n_dedent

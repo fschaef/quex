@@ -16,7 +16,7 @@ hwut-info:
 
 simple-queue.exe: lexer.cpp  token.qx send-via-name.qx
 	quex --cbm -i token.qx send-via-name.qx -o Simple \
-		 --suppress 15
+		 --suppress 15 --nts
 	$(CC) -I. lexer.cpp $(ENGINE) -o $@
 
 %.E: %.cpp

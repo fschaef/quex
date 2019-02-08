@@ -17,12 +17,13 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_name", "line_n", "mode_name
     _______________________________________________________________________________
     """
     def __new__(self, FileName="<default>", LineN=0, ModeName=""):
-        if LineN == 61 and ModeName == "BASE":
-            print "#FLN", FileName, LineN, ModeName
-            print_callstack()
         assert isinstance(FileName, (str, unicode))
         assert isinstance(LineN, (int, long))
         return super(SourceRef, self).__new__(self, FileName, LineN, ModeName)
+
+    @staticmethod
+    def from_Nothing():
+        return SourceRef.from_FileHandle(-1)
 
     @staticmethod
     def from_FileHandle(Fh, ModeName="", BeginPos=None):

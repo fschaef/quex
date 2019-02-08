@@ -64,15 +64,16 @@ immediately upon the occurence of an event are listed in
 
 .. table:: Event handlers and implicitly set error codes.
 
-    ====================    ===========================================
-     event handler           error code 
-    ====================    ===========================================
-     on_bad_lexatom          ``E_Error_OnBadLexatom``     
-     on_failure              ``E_Error_OnFailure``       
-     on_indentation_bad      ``E_Error_OnIndentationBad`` 
-     on_load_failure         ``E_Error_OnLoadFailure``    
-     on_skip_range_open      ``E_Error_OnSkipRangeOpen``  
-    ====================    ===========================================
+    ==============================  ===========================================
+     event handler                   error code 
+    ==============================  ===========================================
+     on_bad_lexatom                  ``E_Error_OnBadLexatom``     
+     on_failure                      ``E_Error_OnFailure``       
+     on_indentation_bad              ``E_Error_OnIndentationBad`` 
+     on_indentation_misfit           ``E_Error_OnIndentationMisfit``
+     on_load_failure                 ``E_Error_OnLoadFailure``    
+     on_skip_range_open              ``E_Error_OnSkipRangeOpen``  
+    ==============================  ===========================================
 
 Setting and releasing an error code is an essential part in event handling.
 Prefetching later explanations, two useful functions to operate on the current
@@ -418,18 +419,16 @@ following incidence handlers may be used.
    This handler is executed in case that the previous line had the same
    indentation as the current line.
 
-.. function:: on_indentation_error: (``IndentationStackSize``, ``IndentationStack(I)``, 
+.. function:: on_indentation_misfit: (``IndentationStackSize``, ``IndentationStack(I)``, 
                        ``IndentationUpper``, ``IndentationLower``, ``ClosedN``)
+
+   *raises:* ``E_Error_OnIndentationMisfit``
 
    Handler for the incidence that an indentation block was closed, but did not
    fit any open indentation domains. ``IndentationStackSize`` tells about
    the total size of the indentation stack. ``IndentationStack(I)`` delivers
    the indentation on level ``I``, ``IndentationUpper`` delivers the highest
    indentation and ``IndentationLower`` the lowest.
-
-   Before this handler is called, the error flag
-   'E_Error_Indentation_DedentNotOnIndentationBorder' is set.  If this is not
-   desired, it must be deliberately reset. 
 
 There is a general argument about spaces vs. tabulator spaces in particular when
 it comes to indentation based scopes (the *off-side rule*). It may be

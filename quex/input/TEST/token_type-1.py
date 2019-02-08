@@ -20,7 +20,7 @@ if "--hwut-info" in sys.argv:
     print "CHOICES: None, One, All, Forbidden, Forbidden-2, Error, Error-2, Twice;"
     sys.exit(0)
 
-OptionList = ["id", "column_number", "line_number"]
+OptionList = ["id", "column_n", "line_n"]
 
 def test(Txt):
     descr = TokenTypeDescriptorCore()

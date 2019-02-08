@@ -4,6 +4,13 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+-- mention possibility of 
+       token { 
+           ...
+           NODENT = STATEMENT_END;
+           ...
+       }
+
 -- Default not <netry/exit> => every mode can enter every mode except for 
    the mode itself. => avoid recursion.
 

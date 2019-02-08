@@ -53,7 +53,7 @@ standard_incidence_db = {
     "on_nodent":               (E_IncidenceIDs.INDENTATION_NODENT,  "On same indentation."),
     "on_dedent":               (E_IncidenceIDs.INDENTATION_DEDENT,  "On closing indentation'."),
     "on_n_dedent":             (E_IncidenceIDs.INDENTATION_N_DEDENT, "On closing indentation'."),
-    "on_indentation_error":    (E_IncidenceIDs.INDENTATION_ERROR,   "Closing indentation on non-border."),
+    "on_indentation_misfit":    (E_IncidenceIDs.INDENTATION_MISFIT,   "Closing indentation on non-border."),
     "on_indentation_bad":      (E_IncidenceIDs.INDENTATION_BAD,     "On bad character in indentation."),
     "on_indentation":          (E_IncidenceIDs.INDENTATION_HANDLER, "General Indentation Handler."),
     "on_match":                (E_IncidenceIDs.MATCH,               "On each match (before pattern action)."),

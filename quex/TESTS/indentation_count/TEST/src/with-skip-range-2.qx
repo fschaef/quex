@@ -12,7 +12,7 @@ mode X :
         printf("[[INDENT]] %i\n", (int)Indentation);
         self.send(&self, QUEX_TKN_INDENT);
     }
-    on_indentation_error {
+    on_indentation_misfit {
         int i = 0;
         printf("[[ERROR]] %i\n", (int)Indentation);
         printf("-- IndentationStackSize = %i\n", (int)IndentationStackSize); 

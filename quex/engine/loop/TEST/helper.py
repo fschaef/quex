@@ -233,8 +233,6 @@ def create_indentation_handler_code(Language, TestStr, ISetup, BufferSize):
     class MiniIncidenceDb(dict) :
         def __init__(self):
             self[E_IncidenceIDs.INDENTATION_BAD] = ""
-        def default_indentation_handler_f(self):
-            return True
     mini_incidence_db = MiniIncidenceDb()
 
     ca_map = LineColumnCount_Default()

@@ -295,7 +295,7 @@ def _get_loop_map(loop_config, CaMap, SmList, IidLoopExit, L_subset):
     combined_appendix_sm_list, \
     appendix_cmd_list_db       = parallel_state_machines.do(loop_config, CaMap, SmList)
 
-    assert L_couple.is_equal(NumberSet.from_union_of_iterable( lei.character_set for lei in couple_list))
+    assert L_couple.is_equal(NumberSet.from_union_of_iterable(lei.character_set for lei in couple_list))
 
     result = LoopMap(couple_list, # --> jump to appendix sm-s
                      plain_list,  # --> iterate to loop start

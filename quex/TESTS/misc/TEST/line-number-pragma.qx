@@ -51,7 +51,7 @@ mode BASE
     on_indent            { printf("((A)) 47"); }
     on_nodent            { printf("((A)) 48"); }
     on_n_dedent          { printf("((A)) 49"); }
-    on_indentation_error { printf("((A)) 50"); }
+    on_indentation_misfit { printf("((A)) 50"); }
     on_indentation_bad   { printf("((A)) 51"); }
     on_match             { printf("((A)) 52"); }
     on_after_match       { printf("((A)) 53"); }
@@ -86,7 +86,7 @@ mode DERIVED : BASE {
     on_exit              { printf("((A)) 32"); }
     on_indent            { printf("((A)) 33"); }
     on_nodent            { printf("((A)) 34"); }
-    on_indentation_error { printf("((A)) 35"); }
+    on_indentation_misfit { printf("((A)) 35"); }
     on_indentation_bad   { printf("((A)) 36"); }
     on_match             { printf("((A)) 37"); }
     on_after_match       { printf("((A)) 38"); }

@@ -21,6 +21,9 @@ $$<indentation>----------------------------------------------------------------
 QUEX_INLINE void
 QUEX_NAME(Mode_on_indentation_null_function)(QUEX_TYPE_ANALYZER* lexer, QUEX_TYPE_INDENTATION Indentation, QUEX_TYPE_LEXATOM* Begin)
 { (void)lexer; (void)Indentation; (void)Begin; }
+QUEX_INLINE void
+QUEX_NAME(Mode_on_indentation_bad_null_function)(QUEX_TYPE_ANALYZER* lexer)
+{ (void)lexer; }
 $$-----------------------------------------------------------------------------
 
 QUEX_INLINE void

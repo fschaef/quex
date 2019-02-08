@@ -5,7 +5,7 @@ if [[ $1 == "--hwut-info" ]]; then
     exit
 fi
 
-quex -i token_type-$1.qx -o Simple
+quex -i token_type-$1.qx -o Simple --nts
 
 if [[ $1 == "no-namespace" ]]; then
     grep -e QToken Simple/Simple-token

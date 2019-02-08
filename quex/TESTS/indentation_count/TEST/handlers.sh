@@ -1,7 +1,7 @@
 #! /usr/bin/env bash
 if [[ $1 == "--hwut-info" ]]; then
     echo "Customized Event Handlers;"
-    echo "CHOICES: check-eof, on_dedent, on_n_dedent, empty-lines, on_indentation_error;"
+    echo "CHOICES: check-eof, on_dedent, on_n_dedent, empty-lines, on_indentation_misfit;"
     exit
 fi
 
@@ -30,9 +30,9 @@ if [[ $1 == "empty-lines" ]]; then
     buffer_size=30
 fi
 
-if [[ $1 == "on_indentation_error" ]]; then
+if [[ $1 == "on_indentation_misfit" ]]; then
     qx_file=src/handlers.qx
-    txt_file=data/on_indentation_error.txt
+    txt_file=data/on_indentation_misfit.txt
     buffer_size=30
 fi
 quex --cbm -i $qx_file -o Simple --language C --debug-exception

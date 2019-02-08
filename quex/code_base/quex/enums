@@ -47,7 +47,7 @@ typedef enum {
     E_Error_StateRouter_UnkownStateIndex,
     /* --------------------------------------------------*/
     E_Error_Indentation_StackOverflow,
-    E_Error_Indentation_DedentNotOnIndentationBorder,
+    E_Error_OnIndentationMisfit,
     /* --------------------------------------------------*/
     E_Error_Accumulator_OutOfMemory,
     /* --------------------------------------------------*/
@@ -94,7 +94,7 @@ typedef enum {
      : (E) == E_Error_StateRouter_Empty                  ? "StateRouter_Empty"                  \
      : (E) == E_Error_StateRouter_UnkownStateIndex       ? "StateRouter_UnkownStateIndex"       \
      : (E) == E_Error_Indentation_StackOverflow          ? "Indentation_StackOverflow"                       \
-     : (E) == E_Error_Indentation_DedentNotOnIndentationBorder ? "Indentation_DedentNotOnIndentationBorder"  \
+     : (E) == E_Error_OnIndentationMisfit ? "Indentation_DedentNotOnIndentationBorder"  \
      : (E) == E_Error_InputName_Set_Failed               ? "InputName_Set_Failed"               \
      : (E) == E_Error_Accumulator_OutOfMemory            ? "Accumulator_OutOfMemory"            \
      : (E) == E_Error_OnBadLexatom                       ? "OnBadLexatom"                       \

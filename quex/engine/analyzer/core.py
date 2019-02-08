@@ -76,7 +76,7 @@ from   operator         import attrgetter, itemgetter
 def do(SmOrSmList, EngineType=engine.FORWARD, 
        ReloadStateExtern=None, OnBeforeReload=None, OnAfterReload=None, 
        OnBeforeEntry=None, 
-       dial_db=None, OnReloadFailureDoorId=None, CutF=True, ReverseF=False):
+       dial_db=None, OnReloadFailureDoorId=None, CutF=True, ReverseF=False, StateMachineId=None, AlllowInitStateAcceptF=False):
     assert dial_db is not None
 
     def treat(sm, ReverseF):
@@ -97,8 +97,12 @@ def do(SmOrSmList, EngineType=engine.FORWARD,
     else:
         assert SmOrSmList
         sm_list = [ treat(sm, ReverseF) for sm in SmOrSmList ]
-        SM = combination.do(sm_list, FilterDominatedOriginsF=False)
+        SM = combination.do(sm_list, FilterDominatedOriginsF=False, 
+                            AlllowInitStateAcceptF=AlllowInitStateAcceptF)
         SM.sr = sm_list[0].sr
+
+    if StateMachineId is not None:
+        sm.set_id(StateMachineId)
 
     if CutF:
         error_name = SM.delete_named_number_list(signal_lexatoms(Setup)) 

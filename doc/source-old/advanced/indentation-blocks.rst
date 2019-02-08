@@ -323,7 +323,7 @@ means of incidence handlers, as they are:
   * ``on_nodent`` on the incidence that the current line has the same indentation
                   as the previous.
 
-  * ``on_indentation_error`` on the incidence that a lesser indentation occured 
+  * ``on_indentation_misfit`` on the incidence that a lesser indentation occured 
                              which does not fit the indentation borders of 
                              previous indentation blocks.
 
@@ -396,7 +396,7 @@ the default behavior.
       on_nodent {
           self_send(QUEX_TKN_NODENT);
       }
-      on_indentation_error {
+      on_indentation_misfit {
           QUEX_ERROR_EXIT("Lexical analyzer mode 'MyMode': indentation error detected!\n");
       }
       on_indentation_bad {

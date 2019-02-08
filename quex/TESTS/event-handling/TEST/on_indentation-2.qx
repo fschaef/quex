@@ -12,7 +12,7 @@ mode X :
     on_indent            { printf("INDENT\n"); }
     on_nodent            { printf("NODENT\n"); }
     on_n_dedent          { printf("%i x DEDENT\n", (int)ClosedN); }
-    on_indentation_error { printf("INDENTATION ERROR\n"); }
+    on_indentation_misfit { printf("INDENTATION ERROR\n"); }
     on_indentation_bad   {
         printf("INDENTATION BAD (line starts with undesired whitespace)\n");
     }

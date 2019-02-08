@@ -185,6 +185,7 @@ class CountActionMap(list):
             if intersection.is_empty(): continue
             yield intersection, count_action
 
+    @typed(CharacterSet=NumberSet)
     def get_count_commands(self, CharacterSet):
         """Finds the count command for column, grid, and newline. This does NOT
         consider 'chunk number per character'. The consideration is on pure 
@@ -313,14 +314,14 @@ class CountActionMap(list):
 class IndentationCount_Pre:
     @typed(sr=SourceRef,PatternListComment=list)
     def __init__(self, SourceReference,  
-                 WhiteSpaceCharacterSet, BadSpaceCharacterSet,
+                 PatternWhitespace, PatternBadSpace,
                  PatternNewline, PatternSuppressedNewline, 
                  PatternListComment):
         """BadSpaceCharacterSet = None, if there is no definition of bad space.
         """
         self.sr                         = SourceReference
-        self.whitespace_character_set   = WhiteSpaceCharacterSet
-        self.bad_space_character_set    = BadSpaceCharacterSet
+        self.pattern_whitespace         = PatternWhitespace
+        self.pattern_badspace           = PatternBadSpace
         self.pattern_newline            = PatternNewline
         self.pattern_suppressed_newline = PatternSuppressedNewline
         self.pattern_comment_list       = PatternListComment
@@ -330,8 +331,8 @@ class IndentationCount_Pre:
             if X is None: return None
             else:         return X.clone()
         return IndentationCount_Pre(self.sr,
-                WhiteSpaceCharacterSet   = cloney(self.whitespace_character_set), 
-                BadSpaceCharacterSet     = cloney(self.bad_space_character_set),
+                PatternWhitespace        = cloney(self.pattern_whitespace), 
+                PatternBadSpace          = cloney(self.pattern_badspace),
                 PatternNewline           = cloney(self.pattern_newline), 
                 PatternSuppressedNewline = cloney(self.pattern_suppressed_newline), 
                 PatternListComment       = [cloney(x) for x in self.pattern_comment_list])

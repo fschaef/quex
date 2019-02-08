@@ -1170,6 +1170,27 @@ class DFA(object):
             for number_set in state.target_map.get_map().itervalues():
                 number_set.assert_range(Range.minimum(), Range.least_greater_bound())
            
+    def has_acceptance_on_every_transition(self):
+        """RETURNS: True, if every transition targets an acceptance state.
+                    False, if not.
+
+        By means of this function, it can be detected whether every incoming character
+        is decisive about MATCH or FAIL.
+        """
+        init_state_is_target_state_f = False
+        for si, state in self.states.iteritems():
+            if   si == self.init_state_index: 
+                continue
+            elif not state.is_acceptance():       
+                return False
+            elif si in state.target_map:
+                init_state_is_target_state_f = True
+
+        if not init_state_is_target_state_f:
+            return True
+        else:
+            return self.get_init_state().is_acceptance()
+
     def has_cycles(self):
         """Searches recursively for cycles.
 

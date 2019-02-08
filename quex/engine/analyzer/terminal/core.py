@@ -1,9 +1,9 @@
-from   quex.input.code.core             import CodeFragment
+from   quex.input.code.base                       import CodeFragment, CodeFragment_NULL
 from   quex.engine.analyzer.door_id_address_label import DoorID
-from   quex.engine.analyzer.state.core  import Processor
-from   quex.engine.analyzer.state.entry import Entry
-import quex.engine.state_machine.index  as     index
-from   quex.engine.misc.tools           import typed
+from   quex.engine.analyzer.state.core            import Processor
+from   quex.engine.analyzer.state.entry           import Entry
+import quex.engine.state_machine.index            as     index
+from   quex.engine.misc.tools                     import typed
 
 from   quex.constants import E_IncidenceIDs
 
@@ -46,9 +46,9 @@ class Terminal(Processor):
         else:                       
             self.__incidence_id = None
             self.__door_id      = None
-        self.__code         = Code
-        self.__name         = Name
-        self.__requires_goto_loop_entry_f = False
+
+        self.__code = Code
+        self.__name = Name
         if RequiredRegisterSet is not None:
             self.__required_register_set = RequiredRegisterSet
         else:
@@ -103,4 +103,14 @@ class Terminal(Processor):
 
     def required_register_set(self):
         return self.__required_register_set
+
+class TerminalCmdList(Terminal):
+    def __init__(self, IncidenceId, CmdList, Name, Lng, dial_db):
+        Terminal.__init__(self, CodeFragment_NULL, Name, IncidenceId=IncidenceId, 
+                          dial_db=dial_db) 
+        self.__cmd_list = CmdList
+        self.Lng        = Lng
+
+    def get_code(self, LoopStateMachineId):
+        return self.Lng.COMMAND_LIST(self.__cmd_list)
 
