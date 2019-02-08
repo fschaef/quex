@@ -116,9 +116,9 @@ def do_token_class_info():
     if token_db.support_take_text():
         info_list.append("  --token-class-support-take-text")
     if not token_db.support_token_stamp_line_n():
-        info_list.append("  --no-token-stamp-line-number")
+        info_list.append("  --no-token-stamp-line-count")
     if not token_db.support_token_stamp_column_n():
-        info_list.append("  --no-token-stamp-column-number")
+        info_list.append("  --no-token-stamp-column-count")
 
     print "info: Analyzers using this token class must be generated with"
     print "info:"

@@ -273,7 +273,8 @@ class TokenTypeDescriptorManual(TokenTypeDescriptorCore):
         if not _validate_stamping(found_line_n_def_f, found_column_n_def_f,
                                   ErrorF=False, sr=sr):
             error.note("In order to be detected, line and column numbers must be specified\n"
-                       "with as token class/struct members 'line_n' and 'column_n'.", sr)
+                       "with as token class/struct members 'line_n' and 'column_n'.\n"
+                       "Alternative, consider using '--no-token-stamp'.", sr)
 
     def get_file_name(self):
         return self.__file_name

@@ -15,8 +15,8 @@ struct Token {
     int                                    number_;
     std::basic_string<uint8_t> text_;
 
-    int _line_n;
-    int _column_n;
+    int line_n;
+    int column_n;
 
 
 public:

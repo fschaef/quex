@@ -4,8 +4,18 @@ command line: Acceptable: something.qx, simple.qx.
 (2) --token-class-file with --token-class
 command line: Cannot open file 'Otto'
 (3) --token-class-file without --token-class
+Otto-token:1:warning: Global configuration enables token stamping with column numbers.
+Otto-token:1:warning: But token type definition does not provide 'column_n'.
+Otto-token:1:: In order to be detected, line and column numbers must be specified
+Otto-token:1:: with as token class/struct members 'line_n' and 'column_n'.
+Otto-token:1:: Alternative, consider using '--no-token-stamp'.
 command line: The use of a manually written token class requires that the name of the class
 command line: is specified on the command line via the '--token-class' option.
 (4) --token-class-file without argument
 command line: Option '--token-class-file'
 command line: not followed by anything.
+
+
+
+
+

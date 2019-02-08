@@ -16,7 +16,6 @@ lexerle.E: Lexer/Lexer.c
 	 
 COMMON_TOKEN_OPTIONS = --token-class-file Common-token.h \
                        --suppress 5
-	   	 	           # --no-message-on-extra-options \
 
 Lexer/Lexer.c:  boeck.qx Common-token.c 
 	quex --cbm -i $< -o Lexer -b 4 $(COMMON_TOKEN_OPTIONS) \

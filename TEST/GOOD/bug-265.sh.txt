@@ -1,5 +1,10 @@
 token.h token_ids.h nonsense.qx derived.h codec.dat
 
+token.h:1:warning: Global configuration enables token stamping with column numbers.
+token.h:1:warning: But token type definition does not provide 'column_n'.
+token.h:1:: In order to be detected, line and column numbers must be specified
+token.h:1:: with as token class/struct members 'line_n' and 'column_n'.
+token.h:1:: Alternative, consider using '--no-token-stamp'.
 command line: Token ids found in file 'token_ids.h' {
 command line:      TKN_ADVERB____    => 'ADVERB____'
 command line:      TKN_ARTICLE___    => 'ARTICLE___'
@@ -25,13 +30,17 @@ nonsense.qx:1:warning: Detected implicit token identifier definitions.
 nonsense.qx:1:warning:      TKN_UK; /* did you mean 'TKN_OK'? */
 nonsense.qx:1:warning:      TKN_SIMULA; /* did you mean 'TKN_SIMILAR'? */
 nonsense.qx:1:warning: Above token ids must be defined in 'token_ids.h'
-
-
 Generated Files:
 EasyLexer
 EasyLexer-configuration
-
 EasyLexer.cpp
 lib
 
+
 Compare time stamps before and after (No Output is Good output)
+
+
+
+
+
+
