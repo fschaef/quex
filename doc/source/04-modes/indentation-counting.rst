@@ -39,20 +39,19 @@ indentation is such a crucial means for clarity, it does not come as a surprise
 that practically almost every statement block in any program is indented.
 
 Indentation:
-    *Indentation* is a measure of the amount of whitespace between the 
+    *Indentation* is a measure for the extend of whitespace between the 
     beginning of a line and its first non-white space character.
 
-Thought through to its logical conclusion, the lexical markers in the input
-stream become redundant once indentation can be detected and used by automated
-interpreters. This realization has influenced the design of a variety of
-programming languages such as Python :cite:`Rossum1995python` and Haskell
-:cite:`Hudak2007` (in some cases when braces are omitted), Occam
+Thought through to its logical conclusion, lexical markers for blocks in the
+input stream become redundant once indentation block boundaries can be
+automatically detected.  This realization has influenced the design of a
+variety of programming languages such as Python :cite:`Rossum1995python` and
+Haskell :cite:`Hudak2007` (in some cases when braces are omitted), Occam
 :cite:`May1984occam`, CoffeeScript :cite:`Bates2012programming`, F#
 :cite:`Syme2007expertFs`, Inform 6/7 :cite:`Nelson2006natural`,
 reStructuredText :cite:`Goodger7302restructuredtext`, and YAML
-:cite:`Ben2005yaml`.  With a language that treats indentation 
-as statement blocks, thus removing the lexical markers, allows to 
-express the aforementioned example code as follows.
+:cite:`Ben2005yaml`.  In a language designed with this approach, the
+aforementioned code might be rewritten as follows.
         
 .. code-block:: python
 
@@ -62,18 +61,17 @@ express the aforementioned example code as follows.
            break
        make()
 
-The removal of the redundant lexical markers ``{`` and ``}`` results,
-obviously, in less visual noise. To achieve this, however, the lexer must
-automatically produce block delimiters from indentation.
-
-The so-called *off-side rule* behavior :cite:`hutton1990parsing` is activated
-in a mode with the specification of a ``<indentation: ...>`` tag.  Once this
-is present, even if left empty, a ``INDENT``, ``DEDENT``, and ``NODENT`` tokens
-are sent depending on higher indentation, lower indentation, or the same
-indentation compared between to adjacent lines. This behavior can be
-overwritten by customization of the event handlers ``on_indent``,
-``on_dedent``, ``on_n_dedent``, and ``on_nodent``. The token-ids, the according
-event handlers and their meaning is shown in table :ref:`tab_indentation_events`.
+The removal of the redundant lexical markers ``{`` and ``}`` results in less
+visual noise. To achieve this, however, the lexer must automatically produce
+block delimiters from indentation.  The specification of an ``<indentation:>``
+tag activates this required so-called *off-side rule* behavior
+:cite:`hutton1990parsing`.  Once the tag is present, even if left empty, the
+lexer sends ``INDENT``, ``DEDENT``, and ``NODENT`` tokens depending on a
+detected higher indentation, lower indentation, or the same indentation
+compared to the indentation of the previous line. For a more fine-grained
+control, the event handlers ``on_indent``, ``on_dedent``, and ``on_nodent`` may
+be customized.  Table :ref:`tab_indentation_events` shows token-ids related to
+indentation counting, their correspondent event handlers and their meaning.
 
 .. _tab_indentation_events:
 
@@ -97,11 +95,13 @@ inside the tag by means of the syntax below.
 
 where ``name`` can be one of: ``whitespace``, ``comment``, ``newline``, 
 ``suppressor``, or ``bad`` as shown in table :ref:`tab_indentation_parameters`.
-These parameters open a wide space for the design of indentation based languages. It
-is possible to set up any philosophy of *tabs vs. spaces* (see section :ref:`sec_tabs_vs_spaces`) 
-may be applied.  Newline suppressors may be, for example, ``_``, ``^``, or an odd number of ``\``
-followed by whitespace. Comments may be design at will and if a character
-appears that is against the indentation philosophy, an error might be triggered.
+These parameters span the design space of possible indentation based languages. It
+is possible to set up any philosophy of *tabs vs. spaces* (see section :ref:`sec_tabs_vs_spaces`).
+Newline suppressors may be, for example, ``_``, ``^``, or an odd number of ``\``
+followed by whitespace, or none at all. Comments may be designed at will. 
+Depending on the definition of ``bad``, as soon as indentation character
+occurs which is contrary to the preferred philosophy, the lexer calls
+the ``on_indentation_bad`` event handler.
 
 .. _tab_indentation_parameters:
 
@@ -112,12 +112,12 @@ appears that is against the indentation philosophy, an error might be triggered.
    ================  ===========================================================
    ``newline``       Pattern after which whitespace counts as indentation.
    ``whitespace``    Definition of 'whitespace' at the beginning of a line.
-   ``supressor``     If ``newline`` is preceded by ``supressor``, no count. 
+   ``suppressor``    If ``newline`` is preceded by ``suppressor``, no count. 
    ``comment``       If whitespace is followed by comment, no count.
    ``bad``           If line begins with ``bad``, notify 'bad indentation'.
    ================  ===========================================================
 
-The following code fragment shows a mode setup for indentation handling. 
+The next code fragment shows a mode setup for indentation handling. 
 
 .. code-block:: cpp
 
@@ -134,8 +134,8 @@ The following code fragment shows a mode setup for indentation handling.
         ...
     }
 
-``whitespace`` is defined so that indentation can be either exclusively spaces or
-exclusively tabulators. Thus, zealots of *tabs* and zealots of *spaces* are both 
+``whitespace`` is defined so that indentation can be either spaces or
+tabulators exclusively. Thus, zealots of *tabs* and zealots of *spaces* are both 
 tolerated, as long as they consistently abide by their own paradigm.
 Whenever a line begins with a mix of spaces and tabs, it is considered ``bad``. 
 A ``newline`` can either consist of a sole *line feed* (``\n``, Unicode 0x0A), or 
@@ -149,7 +149,7 @@ prepared for this event with the ``<skip_range: ...>`` tag, which lets it
 ignore anything until newline.
 
 For the discussion of the following example, let ``⏎`` denote newline, ``→``
-denote tabulator, and ``␣`` for space. Further, let column counting
+denote tabulator, and ``␣`` denote space. Further, let column counting
 be setup, so that spaces count as 1 column and tabulators are aligned on a
 grid of 4 columns width (see :ref:`sec_linen_and_column_counting`). Consider 
 the lexer to starting an analysis step after the colon in the first line of 
@@ -453,7 +453,7 @@ contain a pattern like this.::
 
      "\n"+  => QUEX_TKN_VULTURE();
 
-Here, indentation counting can never trigger--obviously since the ``VULTURE``
+Here, indentation counting can never trigger--since the ``VULTURE``
 pattern eats it away. A newline at the end of a pattern, which is not put back
 also prevents indentation counting. This happens, for example, with a pattern
 designed to skip over a 'comment until newline'.::

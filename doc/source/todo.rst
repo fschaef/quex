@@ -11,6 +11,12 @@
            ...
        }
 
+-- entry exit explained
+
+   The tags ``<entry: ...>`` and ``<exit: ...>`` help to guard from where and to
+   where mode transitions may happen.  and support transparency and controllability
+   of mode transitions. 
+
 -- Default not <netry/exit> => every mode can enter every mode except for 
    the mode itself. => avoid recursion.
 

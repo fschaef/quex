@@ -7,13 +7,13 @@
 Modes
 *****
 
-Lexers does everything they do in a mode [#f1]_. A mode distinctly determines a
+Lexers does everything they do in a mode. A mode distinctly determines a
 lexer's behavior for a given point in time. Behavior can be understood as a
 specific relationship between *cause and effect*.  A *cause* consists of
 matching patterns in the input stream and events that occur in the lexer
 itself. An *effect* is defined by the customized reactions related to them.
 Cause and effect are associated in terms of *pattern-action pairs* and *event
-handlers*.  Both are specified in mode's main section surrounded by curly
+handlers*.  Both are specified in a mode's main section surrounded by curly
 brackets.  The following is a trivial example of a mode matching on lowercase
 words of less than 65 letters, skipping whitespace, and reacting on the
 end-of-stream event.
@@ -26,40 +26,33 @@ end-of-stream event.
        [a-z]{,64}       => QUEX_TKN_IDENTIFIER(Lexeme);
     }
 
-The particularities of this definition are explained in the following
-subsections. Patter-action pairs are the first subject to be elaborated before
-the skipping of irrelevant content is explained. Then an explanation of line
-and column number counting lays down the groundwork for the discussion of
-indentation based parsing, i.e. the so called *off-side rule*
-:cite:`hutton1990parsing`. 
+The following subsections explain the particularities of this definition.
+Preluding, the primary section is about 'patter-action pairs' to analyse
+relevant content.  It follows the presentation of 'skippers' which are designed
+to ignore irrelevant content. An explanation of line and column number counting
+lays down the groundwork for the discussion of indentation based parsing, i.e.
+the so called *off-side rule* :cite:`hutton1990parsing`. 
 
 The second major category of cause and effect relationships are events and
-their handlers. It is discussed what events may occur and how their handling
-may be customized. In this section, also the concept of an *error code* is
-introduced which allows for an immediate safe abortion of the lexing process.
-After all characteristics of a mode have been described, it is depicted how
-these characteristics may be inherited from one mode to another.  A section on
-pattern priorization completes the main discussion on modes. A final section
-pinpoints some pitfalls related to regular expression definitions and event
-handlers.
+their handlers. A dedicated section discusses what events may occur and how to
+customize their handling. This section also introduces the concept of an
+*error code* which enables an immediate abortion of the analysis process.
+After the description of all mode characteristics, a subsection depicts how
+modes may inherit these characteristics one mode from another.  With the
+awareness of inheritance relationships, it makes sense to discuss pattern
+re-prioritization.  A final section pinpoints some pitfalls related to regular
+expression definitions and event handlers.
 
 .. toctree::
 
-   actions/00-main.rst 
-   event-handlers.rst
-   event-handlers.rst
-   indentation-counting.rst
-   tags.rst
-   inheritance.rst
-   pitfalls/main.rst
-
-
-.. rubric:: Footnotes
-
-.. [#f1] *Start conditions* in lex/flex :cite:`Paxson1995flex` are similar 
-         to modes in a sense that they conditionally activate pattern matching 
-         rules. However, lex does not provide a means to model inheritance 
-         relationships between modes. The 'inclusiveness' of a mode in lex is 
-         only related to rules without any start condition. 
-
+    actions/00-main.rst 
+    skipping-text.rst
+    line-and-column-counting.rst
+    indentation-counting.rst
+    event-handlers.rst
+..
+    inheritance.rst
+    match-precedence.rst
+    pitfalls/main.rst
+..
 
