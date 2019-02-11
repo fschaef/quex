@@ -40,7 +40,7 @@ and base modes.
 
 From a practical prospective, a base mode implements things which are
 present in multiple derived modes to *reduce code duplication* and *prevent
-diversity of common features*.
+divergence of common features*.
 
 .. code-block:: cpp
 
@@ -58,9 +58,9 @@ diversity of common features*.
 
 Above, the work to implement the ``on_failure`` event handler is done in
 ``BASE``.  ``DERIVED_A``, ``DERIVED_B``, and ``DERIVED_C`` inherit from
-``BASE``. So, the ``on_failure`` event handler does not have to be implemented
-again trice. Also, if anything is adapted to the event handler, all three modes
-are adapted synchronously.
+``BASE``. This way, the ``on_failure`` event handler does not have to be
+implemented trice. Also, any modification of the event handler immediately
+affects all three modes. 
 
 Features which are present in a base mode are an expression of *commonality*
 between all derived modes. Features in a derived mode express a derived mode's
@@ -83,28 +83,25 @@ mode patterns have precedence over one's own patterns [#f4]_.
    }
 
 In the example above, ``BASE`` matches some keywords. ``DERIVED`` matches the
-same keywords, but also integer numbers.  This definition is equivalent to
-the one below where patterns are pasted manually.
+same keywords, but also integer numbers.  This definition of ``DERIVED`` is
+equivalent to the one below where patterns are pasted manually.
 
 .. code-block:: cpp
 
-   mode BASE { 
+   mode DERIVED {  
        keyword_list { for; while; if; else; } 
-   }
-   mode DERIVED {  // manually paste patterns from BASE into DERIVED
-       keyword_list { for; while; if; else; } 
-       [0-9]+ => QUEX_TKN_NUMBER(Lexeme); 
+       [0-9]+       => QUEX_TKN_NUMBER(Lexeme); 
    }
 
 *Event Handlers*
 
 Event handlers are *distinct*. They cannot be overwritten. They are not
-aggregated. Overwriting event handlers implies the possibility that derived
-mode behave differently from their base modes as reaction to the same event.
-This would be repugnant to the goal of inheritance as an *is-a* relationships.
-If code of an event handler was aggregated from shattered event handlers in the
-inheritance tree, it would hardly be assessable.  The only possible conclusion
-is to impose that event handlers are specified not more than once in a mode's
+aggregated. Overwriting event handlers involves the risk  that a derived mode
+may behaves differently from its base mode as reaction to the same event.  This
+would be repugnant to the ideal of *is-a* relationships between derived and
+base modes.  If code of an event handler was aggregated from shattered event
+handlers in the inheritance tree, it would hardly be assessable.  The 
+ultimate conclusion is to impose uniqueness of an event handler in a mode's
 inheritance tree.
 
 An emerging need to implement an event handler in a derived mode which has
@@ -135,8 +132,8 @@ is required by ``A`` and ``B``.
 *Counters*
 
 Counters are *distinct*, if they are defined explicitly. Again, it would be
-repugnant to an *is-a* relationships if a derived mode's counting behavior was
-different from a base mode. 
+repugnant to inheritance as an *is-a* relationship if a derived mode's counting
+behavior was different from its base mode. 
 
 *Indentation Handlers*
 
@@ -185,26 +182,27 @@ derived modes. In short, this means:
   #. ``BASE : <entry: X>`` does not imply, that ``DERIVED`` may be entered 
      from ``X``.
 
-Observably, an analogy of *processing* and *transiting* with respect to
-substitutability cannot be drawn. With subtyping, the ability to process an
-instance of a base class implies the ability to process an instance of a
-derived class. The permission to enter a base mode, however, does not imply the
-permission to enter any derived mode.
+This shows, that an analogy of '*processing and object*' and '*entering a mode*'
+with respect to substitutability cannot be drawn. With subtyping, the ability
+to process an instance of a base class implies the ability to process an
+instance of any derived class. The permission to enter a base mode, however, does
+not imply the permission to enter any derived mode.
 
 *Multiple Inheritance*
 
-Multiple inheritance, i.e. the derivation from more than one base at the same
-time, is disputed in the community of computer science :cite:`Waldo1991`
-:cite:`Cargill1991`. Quex permits the derivation from more than one base mode.
-With single inheritance, the sequence of inheritance is always linear.
-Multiple inheritance, however, implies the possibility of inheritance trees
-with forks in it.  To control the implications, the sequence of collecting mode
-characteristics is organized by the rules below:
+The value of multiple inheritance, i.e. the derivation from more than one base
+at the same time, is disputed in the computer science community
+:cite:`Waldo1991`, :cite:`Cargill1991`. Quex permits the derivation from more
+than one base mode.  With single inheritance, the sequence of inheritance is
+always linear.  Multiple inheritance, however, implies the possibility of
+inheritance trees with forks in it. The sequence of collecting mode
+characteristics in these trees is subject to the *linearization rules* [#f5]_
+below:
 
     #. A base mode has precedence over its derived mode. 
        
-    #. The precedence of base modes depends on the sequence that
-       they are specified.
+    #. The precedence of multiple base modes follows the sequence of
+       specification.
 
     #. No mode is treated twice.
 
@@ -304,3 +302,9 @@ accepts three possible settings for ``arg``, as they are namely.
             significantly.
 
    .. [#f4] See also the discussion on match precedence :ref:`sec_match_precedence`.
+
+   .. [#f5] These rules are contrary to the so popular C3 linearization for multiple
+            inheritance :cite:`Barrett1996AMS` used in Python, Perl, Solidity, and Tcl. 
+            C3 linearization implies a breadth-first search. Applying a depth-first search
+            algorithm has the advantage, that precedence follows the lines of inheritance,
+            without interruption.  
