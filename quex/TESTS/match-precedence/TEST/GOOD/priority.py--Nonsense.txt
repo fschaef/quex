@@ -1,11 +1,11 @@
 #---------------------------------------------------------------------------
-mode X { A {a} Nonsense PRIORITY-MARK; }
+mode X { A {a} Nonsense DEMOTION; }
 
 <string>:1:warning: PRIORITY mark does not have any effect.
 Mode: 'X'
 (0) A {a}
 #---------------------------------------------------------------------------
-mode X {       Nonsense PRIORITY-MARK; A {a} }
+mode X {       Nonsense DEMOTION; A {a} }
 
 <string>:1:warning: PRIORITY mark does not have any effect.
 Mode: 'X'

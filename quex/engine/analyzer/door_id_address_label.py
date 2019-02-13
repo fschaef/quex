@@ -69,16 +69,16 @@ class DoorID(namedtuple("DoorID_tuple", ("state_index", "door_index", "related_a
         return result
 
     @staticmethod
-    def drop_out(StateIndex, dial_db):              return DoorID(E_StateIndices.DROP_OUT, StateIndex, dial_db=dial_db)
+    def drop_out(StateIndex, dial_db):            return DoorID(E_StateIndices.DROP_OUT, StateIndex, dial_db=dial_db)
     @staticmethod                        
-    def transition_block(StateIndex, dial_db):      return DoorID(StateIndex, E_DoorIdIndex.TRANSITION_BLOCK, dial_db=dial_db)
+    def transition_block(StateIndex, dial_db):    return DoorID(StateIndex, E_DoorIdIndex.TRANSITION_BLOCK, dial_db=dial_db)
     @staticmethod                        
-    def incidence(IncidenceId, dial_db):            return DoorID(dial_db.map_incidence_id_to_state_index(IncidenceId), 
-                                                                  E_DoorIdIndex.ACCEPTANCE, dial_db=dial_db)
+    def incidence(IncidenceId, dial_db):          return DoorID(dial_db.map_incidence_id_to_state_index(IncidenceId), 
+                                                                E_DoorIdIndex.ACCEPTANCE, dial_db=dial_db)
     @staticmethod                        
-    def bipd_return(IncidenceId, dial_db):     return DoorID(dial_db.map_incidence_id_to_state_index(IncidenceId), E_DoorIdIndex.BIPD_RETURN, dial_db=dial_db)
+    def bipd_return(IncidenceId, dial_db):        return DoorID(dial_db.map_incidence_id_to_state_index(IncidenceId), E_DoorIdIndex.BIPD_RETURN, dial_db=dial_db)
     @staticmethod                        
-    def state_machine_entry(SM_Id, dial_db):        return DoorID(SM_Id,      E_DoorIdIndex.STATE_MACHINE_ENTRY, dial_db=dial_db)
+    def state_machine_entry(SM_Id, dial_db):      return DoorID(SM_Id,      E_DoorIdIndex.STATE_MACHINE_ENTRY, dial_db=dial_db)
     @staticmethod                        
     def global_state_router(dial_db):             return DoorID(0L,         E_DoorIdIndex.GLOBAL_STATE_ROUTER, dial_db=dial_db)
     @staticmethod                         
@@ -208,7 +208,7 @@ class DialDB(object):
 
     def register_door_id(self, DoorId):
         if False: # True/False activates debug messages
-            self.__debug_address_generation(DoorId, DoorId.related_address, 326)
+            self.__debug_address_generation(DoorId, DoorId.related_address, 1)
 
         sub_db = self.__door_id_db.get(DoorId.state_index)
         if sub_db is None:
@@ -230,7 +230,7 @@ class DialDB(object):
 
     def mark_address_as_gotoed(self, Address):
         if False:
-            self.__debug_gotoed_address(Address, 39)
+            self.__debug_gotoed_address(Address, 1)
         self.__gotoed_address_set.add(Address)
 
     def mark_address_as_routed(self, Address):
@@ -268,7 +268,7 @@ class DoorID_Scheme(tuple):
         door_id_list.extend(list(That))
         return DoorID_Scheme(door_id_list)
 
-__routed_address_set = set([])
+__routed_address_set = set([]) # TODO: Delete and test
 
 class IfDoorIdReferencedCode:
     def __init__(self, DoorId, Code=None, dial_db=None):

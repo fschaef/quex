@@ -6,7 +6,7 @@ Next Release:
 (/)  \plot command in define section
 (/)  Refinements in mode entry-exit handling.
 (/)  Refactored Entry/exit upon inheritance
-()  \run command + UTs
+(/)  \run command + UTs
 (w)  DFA for whitespace and badspace in <indentation: ...>
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.
@@ -25,9 +25,11 @@ Next Release:
      (w) Modes
         (/) Actions (send, goto, brief, keyword_list, source code)
         (/) Intro rewrite
-        (w) Event handlers 
+        (/) Event handlers 
         (/) line column counting
-        (w) indentation count
+        (/) indentation count
+        (/) precedence
+        (w) pitfalls
 (w) suppressed closer for range skipping
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.

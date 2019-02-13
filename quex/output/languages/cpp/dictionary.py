@@ -722,7 +722,7 @@ class Language(dict):
 
             t_txt = ["%s\n    __quex_debug(\"* TERMINAL %s\\n\");\n" % \
                      (self.LABEL(terminal.door_id), self.SAFE_STRING(terminal.name()))]
-            code  = terminal.code(TheAnalyzer)
+            code  = terminal.code(dial_db)
             assert none_isinstance(code, list)
             t_txt.extend(code)
             t_txt.append("\n")

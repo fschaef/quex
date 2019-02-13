@@ -50,9 +50,9 @@ expression definitions and event handlers.
     line-and-column-counting.rst
     indentation-counting.rst
     event-handlers.rst
-..
     inheritance.rst
     match-precedence.rst
+..
     pitfalls/main.rst
 ..
 

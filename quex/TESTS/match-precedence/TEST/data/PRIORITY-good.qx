@@ -22,5 +22,5 @@ mode Y : X {
 
 mode Z : Y {
     z => QUEX_TKN_THING;
-    c    PRIORITY-MARK;
+    c    DEMOTION;
 }

@@ -190,7 +190,7 @@ feature of Quex:
 .. data:: demo/007
 
           Lexical analyzer specifications showing pattern prioritization between
-          base and derived modes as well as applications of ``PRIORITY-MARK``
+          base and derived modes as well as applications of ``DEMOTION``
           and ``DELETION``.
 
 .. data:: demo/008

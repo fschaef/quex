@@ -18,7 +18,8 @@ import quex.engine.state_machine.check.tail         as     tail
 import quex.engine.state_machine.check.superset     as     superset_check
 import quex.engine.state_machine.check.identity     as     identity_checker
 from   quex.engine.operations.operation_list        import Op
-from   quex.engine.analyzer.terminal.core           import Terminal
+from   quex.engine.analyzer.terminal.core           import Terminal, \
+                                                           TerminalGotoDoorId
 from   quex.engine.analyzer.door_id_address_label   import DoorID
 import quex.engine.analyzer.door_id_address_label   as     dial
 import quex.engine.misc.error_check                 as     error_check
@@ -137,7 +138,7 @@ class PPT_List(list):
         self[:0] = new_ppt_list
 
     def delete_and_reprioritize(self, BaseModeSequence):
-        """Performs the deletion and repriorization according the DELETE and PRIORITY-MARK
+        """Performs the deletion and repriorization according the DELETE and DEMOTION
         commands in the mode. This may change the order and the incidence ids of the 
         mode's patterns. Thus, the ppt_list needs to be resorted and new incidence_id-s
         need to be assigned.
@@ -350,10 +351,7 @@ class PPT_List(list):
         new_terminal_list,     \
         required_register_set, \
         run_time_counter_f     = indentation_counter.do(self.terminal_factory.mode_name, 
-                                                        CaMap, 
-                                                        ISetup, 
-                                                        self.terminal_factory.incidence_db, 
-                                                        ReloadState, 
+                                                        CaMap, ISetup, ReloadState, 
                                                         self.terminal_factory.dial_db)
 
         self.terminal_factory.run_time_counter_required_f |= run_time_counter_f
@@ -363,8 +361,13 @@ class PPT_List(list):
         # 'newline' triggers --> indentation counter
         pattern  = pattern_newline.finalize(CaMap)
         pattern  = pattern.clone_with_new_incidence_id(E_IncidenceIDs.INDENTATION_HANDLER)
-        terminal = self._terminal_goto_to_looper(new_analyzer_list, None, "<indentation handler>", 
-                                                 required_register_set, Pattern=pattern)
+        terminal = TerminalGotoDoorId(DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
+                                                                 self.terminal_factory.dial_db),
+                                      IncidenceId         = pattern.incidence_id, 
+                                      LCCI                = pattern.lcci,
+                                      Name                =  "<indentation handler>", 
+                                      RequiredRegisterSet = required_register_set, 
+                                      terminal_factory    = self.terminal_factory) 
         new_ppt_list = [
             PPT(PatternPriority(MHI, 0), pattern, terminal)
         ]
@@ -372,15 +375,15 @@ class PPT_List(list):
         if pattern_suppressed_newline is not None:
             # 'newline-suppressor' causes following 'newline' to be ignored.
             # => next line not subject to new indentation counting.
-            new_incidence_id = dial.new_incidence_id()
-            pattern = pattern_suppressed_newline.finalize(CaMap)
-            pattern = pattern.clone_with_new_incidence_id(new_incidence_id)
-            door_id = DoorID.global_reentry(self.terminal_factory.dial_db)
-            code    = CodeTerminal([Lng.GOTO(door_id, self.terminal_factory.dial_db)])
+            pattern  = pattern_suppressed_newline.finalize(CaMap)
+            terminal = TerminalGotoDoorId(DoorID.global_reentry(self.terminal_factory.dial_db),
+                                          IncidenceId         = pattern.incidence_id, 
+                                          LCCI                = pattern.lcci,
+                                          Name                =  "<indentation handler suppressed newline>", 
+                                          RequiredRegisterSet = None, 
+                                          terminal_factory    = self.terminal_factory) 
             new_ppt_list.append(
-                PPT(PatternPriority(MHI, 1), pattern,
-                    self.terminal_factory.do_plain(code, pattern, 
-                                                   "INDENTATION COUNTER SUPPRESSED_NEWLINE: "))
+                PPT(PatternPriority(MHI, 1), pattern, terminal)
             )
 
         return new_ppt_list, new_analyzer_list, new_terminal_list
@@ -402,14 +405,16 @@ class PPT_List(list):
                                                       self.terminal_factory.dial_db)
 
         self.required_register_set.update(required_register_set)
-        
-        extra_terminal_list = [ 
-            self._terminal_goto_to_looper(new_analyzer_list, E_IncidenceIDs.SKIP, "<skip>", 
-                                          required_register_set)
-        ]
-        extra_terminal_list.extend(
-            t for t in new_terminal_list
-        )
+
+        terminal = TerminalGotoDoorId(DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
+                                                                 self.terminal_factory.dial_db), 
+                                      IncidenceId         = E_IncidenceIDs.SKIP,
+                                      LCCI                = None,
+                                      Name                = "<skip range>", 
+                                      RequiredRegisterSet = required_register_set, 
+                                      terminal_factory    = self.terminal_factory) 
+        extra_terminal_list = [ terminal ]
+        extra_terminal_list.extend(new_terminal_list)
 
         # Any skipped character must enter the skipper entry.
         goto_code = [ Op.GotoDoorId(DoorID.incidence(E_IncidenceIDs.SKIP, 
@@ -471,10 +476,13 @@ class PPT_List(list):
             extra_analyzer_list.extend(new_analyzer_list)
             extra_terminal_list.extend(new_terminal_list)
 
-            terminal = self._terminal_goto_to_looper(new_analyzer_list, None, 
-                                                     "<skip range>", required_register_set, 
-                                                     Pattern=entry_pattern)
-
+            terminal = TerminalGotoDoorId(DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
+                                                                     self.terminal_factory.dial_db),
+                                          IncidenceId         = entry_pattern.incidence_id, 
+                                          LCCI                = entry_pattern.lcci,
+                                          Name                = "<skip range>", 
+                                          RequiredRegisterSet = required_register_set, 
+                                          terminal_factory    = self.terminal_factory) 
             new_ppt_list.append(
                 PPT(PatternPriority(MHI, i), entry_pattern, terminal)
             )
@@ -513,16 +521,17 @@ class PPT_List(list):
                                                           dial_db       = dial_db)
     
             self.terminal_factory.run_time_counter_required_f |= run_time_counter_f
-
             self.required_register_set.update(required_register_set)
-
             extra_analyzer_list.extend(new_analyzer_list)
             extra_terminal_list.extend(new_terminal_list)
 
-            terminal = self._terminal_goto_to_looper(new_analyzer_list, None, "<skip nested range>", 
-                                                     required_register_set, 
-                                                     Pattern=entry_pattern)
-
+            terminal = TerminalGotoDoorId(DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
+                                                                     self.terminal_factory.dial_db),
+                                          IncidenceId         = entry_pattern.incidence_id, 
+                                          LCCI                = entry_pattern.lcci,
+                                          Name                =  "<skip nested range>", 
+                                          RequiredRegisterSet = required_register_set, 
+                                          terminal_factory    = self.terminal_factory) 
             new_ppt_list.append(
                 PPT(PatternPriority(MHI, i), entry_pattern, terminal)
             )
@@ -552,24 +561,6 @@ class PPT_List(list):
                         "range skipper", CloserPattern.sr)
 
         return only_common_f
-
-    def _terminal_goto_to_looper(self, analyzer_list, IncidenceId, Name, required_register_set, 
-                                 Pattern=None):
-        """Generate terminal that jumps to a 'looper'.
-        """
-        door_id = DoorID.state_machine_entry(analyzer_list[0].state_machine_id, 
-                                             self.terminal_factory.dial_db)
-        goto_op   = Op.GotoDoorId(door_id) 
-        goto_code = [ Lng.COMMAND(goto_op, self.terminal_factory.dial_db) ]
-
-        if Pattern is None:
-            return Terminal(CodeTerminal(goto_code), Name, IncidenceId,
-                            RequiredRegisterSet=required_register_set, 
-                            dial_db=self.terminal_factory.dial_db) 
-        else:
-            return self.terminal_factory.do_plain(CodeTerminal(goto_code), Pattern, Name,
-                                                  RequiredRegisterSet=required_register_set)
-
 
 def check_indentation_setup(isetup):
     """None of the elements 'comment', 'newline', 'newline_suppressor' should 

@@ -4,6 +4,9 @@ from   quex.engine.analyzer.state.core            import Processor
 from   quex.engine.analyzer.state.entry           import Entry
 import quex.engine.state_machine.index            as     index
 from   quex.engine.misc.tools                     import typed
+from   quex.engine.state_machine.character_counter import SmLineColumnCountInfo
+from   quex.engine.operations.operation_list      import Op
+from   quex.blackboard import Lng
 
 from   quex.constants import E_IncidenceIDs
 
@@ -89,7 +92,7 @@ class Terminal(Processor):
     def name(self):
         return self.__name
 
-    def code(self, TheAnalyzer):
+    def code(self, dial_db):
         return self.__code.get_code()
 
     def pure_code(self):
@@ -105,12 +108,30 @@ class Terminal(Processor):
         return self.__required_register_set
 
 class TerminalCmdList(Terminal):
-    def __init__(self, IncidenceId, CmdList, Name, Lng, dial_db):
+    def __init__(self, IncidenceId, CmdList, Name, dial_db, RequiredRegisterSet=None):
         Terminal.__init__(self, CodeFragment_NULL, Name, IncidenceId=IncidenceId, 
-                          dial_db=dial_db) 
+                          dial_db=dial_db, RequiredRegisterSet=RequiredRegisterSet) 
         self.__cmd_list = CmdList
-        self.Lng        = Lng
 
-    def get_code(self, LoopStateMachineId):
-        return self.Lng.COMMAND_LIST(self.__cmd_list)
+    def code(self, dial_db):
+        return Lng.COMMAND_LIST(self.__cmd_list, dial_db)
+
+class TerminalGotoDoorId(TerminalCmdList):
+    def __init__(self, DoorId, IncidenceId, LCCI, Name, RequiredRegisterSet, terminal_factory):
+        if LCCI:
+            run_time_counter_f, \
+            cmd_list            = SmLineColumnCountInfo.get_OpList(LCCI, 
+                                                                   ModeName=terminal_factory.mode_name)
+            terminal_factory.run_time_counter_required_f |= run_time_counter_f
+        else:
+            cmd_list                = []
+
+        cmd_list.append(
+            Op.GotoDoorId(DoorId)
+        ) 
+
+        TerminalCmdList.__init__(self, IncidenceId, cmd_list, Name, 
+                                 terminal_factory.dial_db, 
+                                 RequiredRegisterSet=RequiredRegisterSet)
+
 

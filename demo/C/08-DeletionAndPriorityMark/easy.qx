@@ -44,12 +44,12 @@ mode DERIVED : BASE
     "grabs"             => QUEX_TKN_GRABS(Lexeme);
     "Swordfish"         => QUEX_TKN_SWORDFISH(Lexeme);
 
-    [a-z]+              PRIORITY-MARK;
+    [a-z]+              DEMOTION;
 
     "hunts"(777)?       => QUEX_TKN_FOOLS_AROUND;
     "Trouts"            => QUEX_TKN_TROUTS(Lexeme);
 
-    [A-Z][a-z]+         PRIORITY-MARK;
+    [A-Z][a-z]+         DEMOTION;
 
     "catches"(777)?     => QUEX_TKN_FOOLS_AROUND;
     "Sharks"(777)?      => QUEX_TKN_SOMETHING_IMPOSSIBLE;

@@ -248,13 +248,15 @@ def __parse_action(new_mode, fh, pattern_str, pattern):
         fh.seek(position)
         word = read_until_letter(fh, [";"])
         if word == "PRIORITY-MARK":
+            error.log("PRIORITY-MARK is has been renamed to 'DEMOTION'.", fh)
+        elif word == "DEMOTION":
             # This mark 'lowers' the priority of a pattern to the priority of the current
             # pattern index (important for inherited patterns, that have higher precedence).
             # The parser already constructed a state machine for the pattern that is to
             # be assigned a new priority. Since, this machine is not used, let us just
             # use its id.
             fh.seek(-1, 1)
-            check_or_die(fh, ";", ". Since quex version 0.33.5 this is required.")
+            check_or_die(fh, ";")
             new_mode.add_match_priority(pattern, fh)
 
         elif word == "DELETION":
@@ -264,9 +266,9 @@ def __parse_action(new_mode, fh, pattern_str, pattern):
             new_mode.add_match_deletion(pattern, fh)
             
         else:
-            error.log("Missing token '{', 'PRIORITY-MARK', 'DELETION', or '=>' after '%s'.\n" % pattern_str + \
+            error.log("Missing token '{', 'DEMOTION', 'DELETION', or '=>' after '%s'.\n" % pattern_str + \
                       "found: '%s'. Note, that since quex version 0.33.5 it is required to add a ';'\n" % word + \
-                      "to the commands PRIORITY-MARK and DELETION.", fh)
+                      "to the commands DEMOTION and DELETION.", fh)
 
 
     except EndOfStreamException:

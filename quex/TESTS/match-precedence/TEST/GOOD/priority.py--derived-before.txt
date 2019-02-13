@@ -1,5 +1,5 @@
 #---------------------------------------------------------------------------
-mode X { A {a} B {b} C PRIORITY-MARK; }
+mode X { A {a} B {b} C DEMOTION; }
 mode Y : X { C {c} }
 
 <string>:1:warning: PRIORITY mark does not have any effect.

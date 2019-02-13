@@ -357,8 +357,8 @@ class IndentationCount_Pre:
             return msg
 
         txt = [ 
-            cs_str("Whitespace",    self.whitespace_character_set),
-            cs_str("Bad",           self.bad_space_character_set),
+            sm_str("Whitespace",    self.pattern_whitespace),
+            sm_str("Bad",           self.pattern_badspace),
             sm_str("Newline",       self.pattern_newline),
             sm_str("Suppressed Nl", self.pattern_suppressed_newline)
         ]

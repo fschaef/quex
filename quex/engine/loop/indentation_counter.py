@@ -1,19 +1,20 @@
 from   quex.engine.analyzer.door_id_address_label           import DoorID
+from   quex.engine.analyzer.terminal.factory                import CountCmdFactory
 from   quex.engine.analyzer.terminal.core                   import Terminal
+from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
 from   quex.engine.loop.loop_map                            import MiniTerminalGotoLoopEntry
 from   quex.engine.misc.interval_handling                   import NumberSet
 from   quex.engine.misc.tools                               import typed
 from   quex.engine.operations.operation_list                import Op
 from   quex.engine.state_machine.character_counter          import SmLineColumnCountInfo
 from   quex.engine.state_machine.core                       import DFA
-from   quex.input.code.core                                 import CodeTerminal
-import quex.engine.analyzer.door_id_address_label           as     dial
-from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
 from   quex.engine.state_machine.index                      import get_state_machine_id
+from   quex.input.code.core                                 import CodeTerminal
+import quex.engine.analyzer.core                            as     analyzer_generator
+import quex.engine.analyzer.door_id_address_label           as     dial
+import quex.engine.analyzer.engine_supply_factory           as     engine
 import quex.engine.state_machine.algebra.union              as     union
 import quex.engine.state_machine.algorithm.beautifier       as     beautifier
-import quex.engine.analyzer.engine_supply_factory           as     engine
-import quex.engine.analyzer.core                            as     analyzer_generator
 import quex.engine.state_machine.construction.sequentialize as     sequentialize
 from   quex.engine.counter                                  import IndentationCount_Pre, \
                                                                    CountActionMap
@@ -24,11 +25,12 @@ from   quex.blackboard                                      import Lng, \
                                                                    setup as Setup
 
 @typed(CaMap=CountActionMap, IndentationSetup=IndentationCount_Pre)
-def do(ModeName, CaMap, IndentationSetup, IncidenceDb, ReloadState, dial_db):
+def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     """________________________________________________________________________
     Counting whitespace at the beginning of a line.
 
-                                            
+    TODO: Rewrite --------------------
+
     An indentation counter is a single state that iterates to itself as long
     as whitespace occurs. During that iteration the column counter is adapted.
     There are two types of adaption:
@@ -66,6 +68,7 @@ def do(ModeName, CaMap, IndentationSetup, IncidenceDb, ReloadState, dial_db):
         suppressed_newline_beginning_character_set = suppressed_newline.get_beginning_character_set()
     else:
         suppressed_newline_beginning_character_set = NumberSet()
+
     mismatch = NumberSet.from_union_of_iterable(
           [
              newline.get_beginning_character_set(),
@@ -135,6 +138,7 @@ def do(ModeName, CaMap, IndentationSetup, IncidenceDb, ReloadState, dial_db):
              Op.GotoDoorId(POSSIBLY_COMMENT_door_id),
          ])
     ]
+    dial_db.mark_address_as_gotoed(POSSIBLY_COMMENT_door_id.related_address)
 
     accept_nothing = DFA.Nothing()
     POSSIBLY_COMMENT_dfa_code_list = [
@@ -153,53 +157,51 @@ def do(ModeName, CaMap, IndentationSetup, IncidenceDb, ReloadState, dial_db):
              ]),
         )
 
+    def _beautify(DfaCodeList):
+        return [ 
+            (beautifier.do(dfa), name, code) 
+            for dfa, name, code in DfaCodeList if dfa is not None 
+        ]
+
+    INDENTATION_dfa_code_list      = _beautify(INDENTATION_dfa_code_list)
+    POSSIBLY_COMMENT_dfa_code_list = _beautify(POSSIBLY_COMMENT_dfa_code_list)
+
+    def _dfa_list(DfaCodeList):
+        result = [ dfa for dfa, name, code in DfaCodeList ]
+        assert not any(dfa.has_orphaned_states() for dfa in result)
+        return result
+
+    INDENTATION_dfa_list      = _dfa_list(INDENTATION_dfa_code_list)
+    POSSIBLY_COMMENT_dfa_list = _dfa_list(POSSIBLY_COMMENT_dfa_code_list)
+
     analyzer_list = [
-        _get_analyzer([ dfa for dfa, dummy, dummy in INDENTATION_dfa_code_list if dfa is not None] ,      
-                      INDENTATION_sm_idx, 
-                      ReloadState, dial_db),
-        _get_analyzer([ dfa for dfa, dummy, dummy in POSSIBLY_COMMENT_dfa_code_list if dfa is not None] ,     
-                      POSSIBLY_COMMENT_sm_idx, 
-                      ReloadState, dial_db),
+        _get_analyzer(INDENTATION_dfa_list,
+                      INDENTATION_sm_idx, ReloadState, dial_db),
+        _get_analyzer(POSSIBLY_COMMENT_dfa_list, 
+                      POSSIBLY_COMMENT_sm_idx, ReloadState, dial_db),
     ]
+
 
     terminal_list = [
-        TerminalCmdList(dfa.get_id(), code, name, Lng, dial_db)
+        TerminalCmdList(dfa.get_id(), code, name, dial_db)
         for dfa, name, code in INDENTATION_dfa_code_list
-        if dfa is not None
     ] + [
-        TerminalCmdList(dfa.get_id(), code, name, Lng, dial_db)
+        TerminalCmdList(dfa.get_id(), code, name, dial_db) 
         for dfa, name, code in POSSIBLY_COMMENT_dfa_code_list
-        if dfa is not None
     ]
 
-    return analyzer_list, \
-           terminal_list, \
-           set(), \
-           count_cmd_factory.run_time_counter_f
+    return analyzer_list, terminal_list, \
+           set(), count_cmd_factory.run_time_counter_f
         
-def _get_analyzer(DfaList, SmIndex, ReloadState, dial_db):
-    return analyzer_generator.do(DfaList,
-                                 engine.Class_FORWARD(), 
-                                 ReloadStateExtern = ReloadState, 
-                                 dial_db           = dial_db,
-                                 StateMachineId    = SmIndex,
-                                 AlllowInitStateAcceptF= True)
-
-class CountCmdFactory:
-    def __init__(self, ModeName, CaMap):
-        self.run_time_counter_f = False
-        self.mode_name          = ModeName
-        self.ca_map             = CaMap
-
-    def get(self, Dfa):
-        if Dfa is None: return []
-        lcci                = SmLineColumnCountInfo.from_DFA(self.ca_map, Dfa, False, 
-                                                             Setup.buffer_encoding)
-        run_time_counter_f, \
-        cmd_list            = SmLineColumnCountInfo.get_OpList(lcci, 
-                                                               ModeName=self.mode_name)
-        self.run_time_counter_f |= run_time_counter_f
-        return cmd_list
+def _get_analyzer(DfaList, DfaIndex, ReloadState, dial_db):
+    analyzer = analyzer_generator.do(DfaList,
+                                     engine.Class_FORWARD(), 
+                                     ReloadStateExtern      = ReloadState, 
+                                     dial_db                = dial_db,
+                                     StateMachineId         = DfaIndex,
+                                     AlllowInitStateAcceptF = True)
+    assert analyzer.state_machine_id == DfaIndex
+    return analyzer
 
 def _add_pair(psml, SmOriginal, Name, dial_db):
     """Add a state machine-terminal pair to 'psml'. A terminal is generated

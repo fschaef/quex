@@ -1,10 +1,10 @@
 #---------------------------------------------------------------------------
-mode X { A {a} A PRIORITY-MARK; }
+mode X { A {a} A DEMOTION; }
 
 Mode: 'X'
 (0) A {a}
 #---------------------------------------------------------------------------
-mode X {       A PRIORITY-MARK; B {b} }
+mode X {       A DEMOTION; B {b} }
 
 <string>:1:warning: PRIORITY mark does not have any effect.
 Mode: 'X'

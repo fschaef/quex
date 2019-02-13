@@ -1412,7 +1412,7 @@ quex/TESTS/match-precedence/TEST                                     <no date>
                     derived-deeply ...................................[OK]
                     subset ...........................................[OK]
                     superset .........................................[OK]
- * Checking PRIORITY-MARK internally.
+ * Checking DEMOTION internally.
         priority.py 1 ................................................[OK]
                     2-begin ..........................................[OK]
                     2-end ............................................[OK]
@@ -1434,7 +1434,7 @@ quex/TESTS/match-precedence/TEST                                     <no date>
                     superset .........................................[OK]
  * Local variables.
         local-variables.sh ...........................................[OK]
- * PRIORITY-MARK or DELETION on not existing pattern.
+ * DEMOTION or DELETION on not existing pattern.
         unvalid-marks.sh DELETION-fail ...............................[OK]
                          DELETION-good ...............................[OK]
                          PRIORITY-fail ...............................[OK]

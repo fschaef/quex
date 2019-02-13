@@ -57,7 +57,7 @@ class ModeDocumentation:
             txt.append("\n")
 
         if self.history_reprioritization:
-            txt.append("    PRIORITY-MARK ACTIONS:\n")
+            txt.append("    DEMOTION ACTIONS:\n")
             self.history_reprioritization.sort(lambda x, y: cmp(x[4], y[4]))
             txt.extend("      %s: %s%s  (from mode %s)  (%i) --> (%i)\n" % \
                 (entry[0], " " * (L - len(ModeName)), entry[1], entry[2], entry[3], entry[4])

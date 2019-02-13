@@ -1,6 +1,6 @@
 #---------------------------------------------------------------------------
 mode X { A {a} B {b} C {c} }
-mode Y : X {       C PRIORITY-MARK; }
+mode Y : X {       C DEMOTION; }
 
 Mode: 'X'
 (0) A {a}
@@ -12,7 +12,7 @@ Mode: 'Y'
 (2) C {c}
 #---------------------------------------------------------------------------
 mode X { A {a} B {b} C {c} }
-mode Y : X { D {d} C PRIORITY-MARK; }
+mode Y : X { D {d} C DEMOTION; }
 
 Mode: 'X'
 (0) A {a}
@@ -25,7 +25,7 @@ Mode: 'Y'
 (3) C {c}
 #---------------------------------------------------------------------------
 mode X { A {a} B {b} C {c} }
-mode Y : X {       C PRIORITY-MARK; D {d} }
+mode Y : X {       C DEMOTION; D {d} }
 
 Mode: 'X'
 (0) A {a}
@@ -38,7 +38,7 @@ Mode: 'Y'
 (3) D {d}
 #---------------------------------------------------------------------------
 mode X { A {a} B {b} C {c} }
-mode Y : X { D {d} C PRIORITY-MARK; E {e} }
+mode Y : X { D {d} C DEMOTION; E {e} }
 
 Mode: 'X'
 (0) A {a}

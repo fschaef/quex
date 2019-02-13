@@ -9,6 +9,126 @@
 Pattern Matching
 -----------------
 
+Surprises related to pattern matching may occur due to the following phenomena.
+
+.. describe:: Matching interference.
+
+   Patterns may match common lexemes unnoticed. Then, surprisingly multiple 
+   patterns compete during matching.
+
+.. describe:: Suppressed matches for *begin-of-line* and *end-of-line*.
+
+   When other patterns consume line borders, patterns conditioned by line
+   borders might actually be prevented from matching.
+
+.. describe:: Matching length of the post-context.
+
+   Despite that the post-context is reset after match, the length of a matching
+   post-context is included in the precedence criteria *matching length*. As a
+   consequence, a post-contexted pattern may outrule other patterns that
+   would progress further in the input stream.
+   
+.. describe:: Buffer sentinels.
+
+   An input stream containing a buffer sentinel is dysfunctional.
+
+     "Not"     => QUEX_TKN_NEGATION();
+     [A-Za-z]+ => QUEX_TKN_IDENTIFIER(Lexeme);
+
+The definition above properly produces a ``NEGATION`` token when ``Not`` occurs
+and an ``IDENTIFIER`` when other words occur. However, it produces also only an
+``IDENTIFIER`` for ``NotSomething`` instead of what may have been expected,
+namely ``NEGATION`` followed by ``IDENTIFIER`` carrying ``Something``. The
+problem that one should be aware of is, that a pattern match may *eat* into
+a lexeme which is the concern of another pattern. One way to deal with that
+is by *delimiters*, such as space and punctuation in human scriptures.
+Another way of dealing with it is by means of ``\NotBegin{}`` and
+``\NotEnd{}`` to cut interfering patterns.
+
+Below, the macro ``FILTER`` generates lexemes that match all lexemes which
+are matched by ``X`` but do not start or end with ``OUT``. On that account,
+``{IDENTIFIER}`` will never eat something at the beginning or the end
+that is matched by one of the keywords in ``{KEYWORDS}``.
+
+.. code-block:: cpp
+   :emphasize: 2,3
+
+   define {
+       \macro FILTER(dfa X, dfa OUT):
+              \NotBegin{\NotEnd{{X} {OUT}} {OUT}}
+
+       KEYWORDS    "Not"|"Except"|"With"
+       IDENTIFIER  {FILTER [A-Za-z0-9_]+ {KEYWORDS}
+   }
+
+   mode EXAMPLE {
+       {KEYWORDS}   => QUEX_TKN_NEGATION();
+       {IDENTIFIER} => QUEX_TKN_IDENTIFIER(Lexeme);
+   }
+
+It is particularly a bad idea to incorporate delimiters inside a pattern, as
+the pattern for ``COMPOSITE`` below. It matches any number of words
+separated by whitespace. The keyword ``"fish"`` would be detected as
+``FISH`` if only single words were concerned. However, since the
+``COMPOSITE`` can match multiple words, a lexeme ``fish`` might actually
+slip through and end up inside a match of ``COMPOSITE``.
+
+     mode EXAMPLE <skip: [ \t]+> {
+         "fish"                => QUEX_TKN_FISH();
+         [a-z]+([ \t]+[a-z]+)* => QUEX_TKN_COMPOSITE(Lexeme);
+     }
+
+Delimiters separate elementary chunks of meaning. The according tokens are
+produced by a lexer, one by one. It is rather the task of syntactic
+analysis to interprete token sequences. Delimiters inside patterns are an
+indication of lack of separation between lexical analysis and parsing.
+
+The 'begin-of-line' and 'end-of-line' have the air of absoluteness. Such
+a whenever a begin-of-line appears plus some pattern, the pattern *must*
+match. This is not the case, if another pattern eats newline and steps over it.
+
+Another unexpected behavior may occurr if characters appear as normal text
+elements and at the same time as range delimiters. This resulted once in a
+bug report which is shown in the following example. A pattern ``P_XML`` had
+to match XML tags in arrow brackets and was defined as below. 
+
+.. code-block:: cpp
+
+   define {
+       P_XML   <\/?[A-Za-z!][^>]*>
+   }
+
+It now happened, that the following text fragment inside an XML tag contained a
+lesser sign.::
+
+   La funzione di probabilità è data da ove "k" e "r" sono interi non
+   negativi e "p" una probabilità (0<p<1) La funzione generatrice dei 
+   momenti è: A confronto con le due ...
+
+The occurence of ``<`` in "(0<p<1)" opens the ``P_XML`` pattern and lets the
+analyzer search for the closing ``>``. Anything between the lesser sign and the
+next greater sign would be interpreted as XML tag title--nonsense.  To cope
+with this situations such text regions must be protected from a lurking
+``P_XML`` pattern. It is appropriate to to parse such text content in a
+separate mode. Alternatively, assuming that that XML files are well-formed
+documents :cite:`Bray1998extensible`, the begin-of-line delimiter ``^`` might
+restrict the match domain sufficiently, such that ``P_XML`` is defined as. 
+
+.. code-block:: cpp
+
+   define {
+       P_XML   ^[ \t]*<\/?[A-Za-z!][^>]*>
+   }
+
+
+-- precedence
+-- intransparent matching interference
+-- buffer sentinels
+-- bracketting delimiters in text
+-- outruling of begin-of-line and end-of-line
+-- matching length of post-context
+
+
 Predence has been defined in terms of *match length* and *pattern position*
 (see :ref:`sec:match-precendence`). Length decides first. Then, if two pattern
 match the same lexeme, the pattern that is defined *before* the other
@@ -74,13 +194,13 @@ Greedy matching can be tricked, by the usage of anti-patterns (see section
 :ref:`sec:anti-patterns`). For this, the IDENTIFIER should be expressed in
 terms of anti-patterns, i.e.::
 
-      key           => TKN_KEYWORD;
-      \A{key}[a-z]+ => TKN_IDENTIFIER;
+      key              => TKN_KEYWORD;
+      \TNot{key}[a-z]+ => TKN_IDENTIFIER;
 
 If more than one KEYWORD are involved, e.g. 'key', 'password', and 'secret', 
 the IDENTIFIER would have to look like::
 
-      \A{key|password|secret}[a-z]+ => TKN_IDENTIFIER;
+      \TNot{key|password|secret}[a-z]+ => TKN_IDENTIFIER;
     
 Another pitfall is related to character codes that the lexical analyser uses to
 indicate the *buffer-limit*. The values for those codes are chosen to be out of
@@ -89,39 +209,6 @@ buffer-limit). If it is intended to parse binary files, and this value is
 supposed to occur in patterns, then its code need to be changed.  Section
 :ref:`sec:command-line` mentions how to specify the buffer limit
 code on the command line.
-
-Another unexpected behavior may occurr if characters appear as normal text
-elements and at the same time as range delimiters. This resulted once in a
-bug report which is shown in the following example. A pattern ``P_XML`` had
-to match XML tags in arrow brackets and was defined as below. 
-
-.. code-block:: cpp
-
-   define {
-       P_XML   <\/?[A-Za-z!][^>]*>
-   }
-
-It now happened, that the following text fragment inside an XML tag contained a
-lesser sign.::
-
-   La funzione di probabilità è data da ove "k" e "r" sono interi non
-   negativi e "p" una probabilità (0<p<1) La funzione generatrice dei 
-   momenti è: A confronto con le due ...
-
-The occurence of ``<`` in "(0<p<1)" opens the ``P_XML`` pattern and lets the
-analyzer search for the closing ``>``. Anything between the lesser sign and the
-next greater sign would be interpreted as XML tag title--nonsense.  To cope
-with this situations such text regions must be protected from a lurking
-``P_XML`` pattern. It is appropriate to to parse such text content in a
-separate mode. Alternatively, assuming that that XML files are well-formed
-documents :cite:`Bray1998extensible`, the begin-of-line delimiter ``^`` might
-restrict the match domain sufficiently, such that ``P_XML`` is defined as. 
-
-.. code-block:: cpp
-
-   define {
-       P_XML   ^[ \t]*<\/?[A-Za-z!][^>]*>
-   }
 
 Another pitfall is related to this begin-of-line pre-condition ``^``: *It does
 not always match the begin of a line!* It only matches the begin of a line if
