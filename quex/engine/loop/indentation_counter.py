@@ -111,6 +111,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     #                     CALL indentation_handler(indenation)
     #                     EXIT
     INDENTATION_sm_idx       = get_state_machine_id()
+    INDENTATION_door_id      = DoorID.state_machine_entry(INDENTATION_sm_idx, dial_db)
     POSSIBLY_COMMENT_sm_idx  = get_state_machine_id()
     POSSIBLY_COMMENT_door_id = DoorID.state_machine_entry(POSSIBLY_COMMENT_sm_idx, dial_db)
 
@@ -132,8 +133,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
          ]),
         (whitespace_newline_plus, "<whitespace_newline_suppressed_newline>",
              count_cmd_factory.get(whitespace_newline_plus) + [
-             Op.Assign(E_R.LexemeStartP, E_R.InputP),
-             Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+             Op.GotoDoorId(INDENTATION_door_id)
          ]),
         (whitespace, "<whitespace>",
              count_cmd_factory.get(whitespace) + [

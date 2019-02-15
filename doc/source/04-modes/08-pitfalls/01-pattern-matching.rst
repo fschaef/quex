@@ -14,17 +14,18 @@ issue is subdivided into three possible origins of confusion.
 
 .. describe:: Wrong assumptions matching lexemes.
 
-.. describe:: Difference between matching length and progress of input position.
+.. describe:: Confusion of matching length and progress of input position.
    
-.. describe:: Buffer sentinels.
+.. describe:: Usage of buffer sentinels.
 
-For the display of matching runs, the format of the output of the ``\run``
-command in the ``define`` section is used. That is, an ``A`` indicates the position
-of acceptance, and therefore the position of the subsequent analysis step.
-``^`` indicates the furthersest position of treated input.  The symbol ``␣``
-is occasionally used to indicate 'space' when it supports clarity. Let the code
-below be an attempt to define a lexer, that produces a ``NEGATION`` token when
-``Not`` occurs and an ``IDENTIFIER`` when other words occur. 
+In the following discussion, matching runs are displayed in the same format as
+produced by the ``\run`` command in the ``define``. That is, an ``A`` indicates
+the position of acceptance, and therefore the position of the subsequent
+analysis step.  ``^`` indicates the furthersest position of treated input.  The
+symbol ``␣`` is occasionally used to indicate 'space' when it supports clarity.
+Let the code below be an attempt to define a lexer, that produces a
+``NEGATION`` token when ``Not`` occurs and an ``IDENTIFIER`` when other words
+occur. 
 
 .. code-block:: cpp
 
@@ -33,9 +34,9 @@ below be an attempt to define a lexer, that produces a ``NEGATION`` token when
          [A-Za-z]+ => QUEX_TKN_IDENTIFIER(Lexeme);
      }
 
-A potential problem might be, that one is not ware that the analysis step does
-not stop necessarily at ``Not``. Given the input ``NotSomething␣`` the 
-pattern ``[A-Za-z]+`` runs::
+A potential problem might be unawareness that the analysis step does not
+necessarily stop after ``Not``. Given the input ``NotSomething␣`` the pattern
+``[A-Za-z]+`` runs::
 
      |N|o|t|S|o|m|e|t|h|i|n|g|␣|
                              A ^
@@ -50,7 +51,7 @@ the lexer produces the single token ``IDENTIFIER("NotSomething")``.  In an
 inadvert design, a pattern may 'eat' into a lexeme which is the concern of
 another pattern.  One way to deal with that is by incorporating
 *delimiters* in a language design, such as space and punctuation in human
-scriptures.  If this is no option, ``\NotBegin{}`` and ``\NotEnd{}`` may be
+scriptures.  If this is not an option, ``\NotBegin{}`` and ``\NotEnd{}`` may be
 applied. 
 
 Below, the macro ``FILTER`` generates lexemes that match all lexemes which
@@ -111,11 +112,12 @@ as an issue, when the generated lexer choked on a text that contained
 
 The occurence of ``<`` in ``(0<p<1)`` was considered as opening of an XML tag
 from where the lexer searched for the closing ``>``. Anything between the
-lesser sign and the next greater sign was erroneously interpreted as XML tag.
-To cope with this situations such plain text regions must be protected from a
-lurking ``P_XML_TAG`` patterns by interpreting them in a dedicated mode.  Alternatively,
-assuming that XML files are well-formed documents :cite:`Bray1998extensible`
-and do not contain newline, the following definition might already do better. 
+lesser sign and the next following greater sign was erroneously interpreted as
+XML tag.  To cope with this situations such plain text regions must be
+protected from a lurking ``P_XML_TAG`` patterns by interpreting them in a
+dedicated mode.  Alternatively, assuming that XML files are well-formed
+documents :cite:`Bray1998extensible` and do not contain newline, the following
+definition might already do better. 
 
 .. code-block:: cpp
 
@@ -147,7 +149,7 @@ line that starts with whitespace, the ``HELLO`` token is produced and not
 never in a position to do so.
 
 The second cause of confusion raises from the fact that *matching length* is
-not the same as *input position progress*. It only occurs with regards to
+not the same as *input position progress*. It only occurs regarding
 post-contexts, since the length of the post-context adds to matching length.
 Let the pattern ``"sun"/[a-z]+`` match anytime where ``sun`` appears in
 sun-related words such as ``sunset``, ``sunburn``, or ``sunray``. Words

@@ -45,14 +45,12 @@ expression definitions and event handlers.
 
 .. toctree::
 
-    actions/00-main.rst 
-    skipping-text.rst
-    line-and-column-counting.rst
-    indentation-counting.rst
-    event-handlers.rst
-    inheritance.rst
-    match-precedence.rst
-..
-    pitfalls/main.rst
-..
+    01-actions/00-main.rst 
+    02-skipping-text.rst
+    03-line-and-column-counting.rst
+    04-indentation-counting.rst
+    05-event-handlers.rst
+    06-inheritance.rst
+    07-match-precedence.rst
+    08-pitfalls/00-main.rst
 
