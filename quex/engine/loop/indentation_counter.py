@@ -5,7 +5,7 @@ from   quex.engine.analyzer.terminal.core                   import TerminalCmdLi
 from   quex.engine.loop.loop_map                            import MiniTerminalGotoLoopEntry
 from   quex.engine.misc.interval_handling                   import NumberSet
 from   quex.engine.misc.tools                               import typed
-from   quex.engine.operations.operation_list                import Op
+from   quex.engine.operations.operation_list                import Op, OpList
 from   quex.engine.state_machine.character_counter          import SmLineColumnCountInfo
 from   quex.engine.state_machine.core                       import DFA
 from   quex.engine.state_machine.index                      import get_state_machine_id
@@ -123,14 +123,16 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
              Op.IndentationBadHandlerCall(ModeName),
              Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
          ]),
-        (whitespace_plus1, "<whitespace_plus1>", [ 
-             Op.Decrement(E_R.InputP) ] + 
+        (whitespace_plus1, "<whitespace_plus1>", 
+             # Read pointer still stands on first non-whitespace character.
              count_cmd_factory.get(whitespace) + [
              Op.IndentationHandlerCall(ModeName),
+             Op.Assign(E_R.LexemeStartP, E_R.InputP),
              Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
          ]),
         (whitespace_newline_plus, "<whitespace_newline_suppressed_newline>",
              count_cmd_factory.get(whitespace_newline_plus) + [
+             Op.Assign(E_R.LexemeStartP, E_R.InputP),
              Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
          ]),
         (whitespace, "<whitespace>",
@@ -145,6 +147,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
         (accept_nothing, "<accept_on_nothing>", [
             # No counting required; input pointer is reset.
             Op.IndentationHandlerCall(ModeName),
+            Op.Assign(E_R.LexemeStartP, E_R.InputP),
             Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
          ])
     ]
@@ -176,11 +179,11 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
 
     analyzer_list = [
         _get_analyzer(INDENTATION_dfa_list,
-                      INDENTATION_sm_idx, ReloadState, dial_db),
+                      INDENTATION_sm_idx, ReloadState, dial_db, 
+                      OnBeforeEntry=OpList(Op.Assign(E_R.LexemeStartP, E_R.InputP))),
         _get_analyzer(POSSIBLY_COMMENT_dfa_list, 
                       POSSIBLY_COMMENT_sm_idx, ReloadState, dial_db),
     ]
-
 
     terminal_list = [
         TerminalCmdList(dfa.get_id(), code, name, dial_db)
@@ -193,12 +196,13 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     return analyzer_list, terminal_list, \
            set(), count_cmd_factory.run_time_counter_f
         
-def _get_analyzer(DfaList, DfaIndex, ReloadState, dial_db):
+def _get_analyzer(DfaList, DfaIndex, ReloadState, dial_db, OnBeforeEntry=None):
     analyzer = analyzer_generator.do(DfaList,
                                      engine.Class_FORWARD(), 
                                      ReloadStateExtern      = ReloadState, 
                                      dial_db                = dial_db,
                                      StateMachineId         = DfaIndex,
+                                     OnBeforeEntry          = OnBeforeEntry,
                                      AlllowInitStateAcceptF = True)
     assert analyzer.state_machine_id == DfaIndex
     return analyzer

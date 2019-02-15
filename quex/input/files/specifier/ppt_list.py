@@ -361,11 +361,12 @@ class PPT_List(list):
         # 'newline' triggers --> indentation counter
         pattern  = pattern_newline.finalize(CaMap)
         pattern  = pattern.clone_with_new_incidence_id(E_IncidenceIDs.INDENTATION_HANDLER)
+        print "#lcci:", pattern.lcci
         terminal = TerminalGotoDoorId(DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
                                                                  self.terminal_factory.dial_db),
                                       IncidenceId         = pattern.incidence_id, 
                                       LCCI                = pattern.lcci,
-                                      Name                =  "<indentation handler>", 
+                                      Name                = "<indentation handler>", 
                                       RequiredRegisterSet = required_register_set, 
                                       terminal_factory    = self.terminal_factory) 
         new_ppt_list = [

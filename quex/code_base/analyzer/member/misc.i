@@ -11,16 +11,6 @@ $$INC: lexeme/basics$$
 
 QUEX_NAMESPACE_MAIN_OPEN
 
-$$<indentation>----------------------------------------------------------------
-QUEX_INLINE void 
-QUEX_NAME(indentation_handler_switch)(QUEX_TYPE_ANALYZER* me, bool ActiveF)
-{ me->_indentation_handler_active_f = ActiveF; }
-
-QUEX_INLINE bool 
-QUEX_NAME(indentation_handler_is_active)(QUEX_TYPE_ANALYZER* me)
-{ return me->_indentation_handler_active_f; }
-$$-----------------------------------------------------------------------------
-
 QUEX_INLINE void 
 QUEX_NAME(MF_error_code_clear)(QUEX_TYPE_ANALYZER* me)
 { me->error_code = E_Error_None; }
@@ -134,10 +124,6 @@ QUEX_NAME(MF_print_this)(QUEX_TYPE_ANALYZER* me)
     QUEX_DEBUG_PRINT1("  error_code: %s;\n", E_Error_NAME(me->error_code));
 
     $$<count> QUEX_NAME(Counter_print_this)(&me->counter);$$
-    $$<indentation>------------------------------------------------------------
-    QUEX_DEBUG_PRINT1("  _indentation_handler_active_f: %s;\n" , 
-                      me->_indentation_handler_active_f ? "true" : "false");
-    $$-------------------------------------------------------------------------
 
     QUEX_DEBUG_PRINT("  _mode_stack: ");
     QUEX_NAME(ModeStack_print)(&me->_mode_stack);

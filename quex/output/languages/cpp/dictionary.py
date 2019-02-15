@@ -304,15 +304,11 @@ class Language(dict):
 
     def INDENTATION_HANDLER_CALL(self, ModeName):
         name = self.NAME_IN_NAMESPACE_MAIN("%s_on_indentation" % ModeName)
-        return "".join(["    if( QUEX_NAME(indentation_handler_is_active)(me) ) {\n",
-                "        %s(me, (QUEX_TYPE_INDENTATION)me->counter._column_number_at_end, LexemeNull);\n" % name,
-                "    }\n"])
+        return "    %s(me, (QUEX_TYPE_INDENTATION)me->counter._column_number_at_end, LexemeNull);\n" % name
 
     def INDENTATION_BAD_HANDLER_CALL(self, ModeName):
         name = self.NAME_IN_NAMESPACE_MAIN("%s_on_indentation_bad" % ModeName)
-        return "".join(["    if( QUEX_NAME(indentation_handler_is_active)(me) ) {\n",
-                "        %s(me);\n" % name,
-                "    }\n"])
+        return "    %s(me);\n" % name
 
     def STORE_LAST_CHARACTER(self, BeginOfLineSupportF):
         if not BeginOfLineSupportF: return ""
@@ -816,27 +812,27 @@ class Language(dict):
         return self.COUNTER_SHIFT_COLUMN_COUNT() + self.COUNTER_SHIFT_LINE_COUNT()
 
     def COUNTER_SHIFT_COLUMN_COUNT(self):
-        if condition.do("count-column"): return "    me->counter._column_number_at_begin = me->counter._column_number_at_end;\n"
+        if condition.do("count-column"): return "    me->counter._column_number_at_begin = me->counter._column_number_at_end;"
         else:                            return "" 
 
     def COUNTER_SHIFT_LINE_COUNT(self):
-        if condition.do("count-line"): return "    me->counter._line_number_at_begin = me->counter._line_number_at_end;\n"
+        if condition.do("count-line"): return "    me->counter._line_number_at_begin = me->counter._line_number_at_end;"
         else:                          return "" 
 
     def COUNTER_LINE_ADD(self, Arg, Factor=1):
         arg = Arg
         if Factor != 1: arg = self.MULTIPLY_WITH(arg, Factor)
-        if condition.do("count-line"): return "me->counter._line_number_at_end += (%s); __quex_debug_counter();" % arg
+        if condition.do("count-line"): return "    me->counter._line_number_at_end += (%s); __quex_debug_counter();" % arg
         else:                          return ""
 
     def COUNTER_COLUM_ADD(self, Arg, Factor=1):
         arg = Arg
         if Factor != 1: arg = self.MULTIPLY_WITH(arg, Factor)
-        if condition.do("count-column"): return "me->counter._column_number_at_end += (%s); __quex_debug_counter();" % arg
+        if condition.do("count-column"): return "    me->counter._column_number_at_end += (%s); __quex_debug_counter();" % arg
         else:                            return ""
 
     def COUNTER_COLUM_SET(self, Arg):
-        if condition.do("count-column"): return "me->counter._column_number_at_end = (%s); __quex_debug_counter();" % Arg
+        if condition.do("count-column"): return "    me->counter._column_number_at_end = (%s); __quex_debug_counter();" % Arg
         else:                            return ""
 
     def COUNTER_COLUMN_GRID_STEP(self, GridWidth, StepN=1):

@@ -247,8 +247,7 @@ QUEX_NAME(Memento_construct)(QUEX_TYPE_MEMENTO* memento,
 #   if defined(QUEX_OPTION_ASSERTS)
     memento->DEBUG_analyzer_function_at_entry = me->DEBUG_analyzer_function_at_entry;
 #   endif
-    $$<count>       memento->counter                       = me->counter;$$ /* Plain copy is ok.  */ 
-    $$<indentation> memento->_indentation_handler_active_f = me->_indentation_handler_active_f;$$
+    $$<count> memento->counter         = me->counter;$$ /* Plain copy is ok.  */ 
 
     /* Deriberately not subject to include handling:
      *    -- Mode stack.
@@ -314,8 +313,7 @@ QUEX_NAME(MF_include_pop)(QUEX_TYPE_ANALYZER* me)
 #   if defined(QUEX_OPTION_ASSERTS)
     me->DEBUG_analyzer_function_at_entry = memento->DEBUG_analyzer_function_at_entry;
 #   endif
-    $$<count>       me->counter                       = memento->counter;$$
-    $$<indentation> me->_indentation_handler_active_f = memento->_indentation_handler_active_f;$$
+    $$<count> me->counter                = memento->counter;$$
 
     QUEX_NAME(user_memento_unpack)(me, memento);
 

@@ -61,7 +61,11 @@ here.
     
 For prioritization, first rule 1 is applied. If more than one pattern match the
 same length, then rule 2 is applied. Since every pattern has a unique
-precedence position, the result is a distinct winning pattern.
+precedence position, the result is a distinct winning pattern. Applying rule 1
+before rule 2 supports the *greedy match* approach as ruling principle.
+However, it implies that a derived mode's pattern may outrun a base mode's 
+pattern with its higher precedence by the length of the match. This,
+again, opposes the ideal of inheritance as *is-a* relationship.
 
 Precedence Modifications
 ^^^^^^^^^^^^^^^^^^^^^^^^

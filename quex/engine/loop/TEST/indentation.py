@@ -31,16 +31,18 @@ def build(ISetup):
     Language = "ANSI-C"
     txt = create_indentation_handler_code(Language, "<by command line>", 
                                           ISetup, BufferSize=3)
+    txt = "const unsigned char* count_reference_p = 0;\n" + txt
     executable_name, \
     source           = compile(Language, txt, AssertsActionvation_str = "") 
     return executable_name, source
 
 pattern_newline            = get_Pattern_Prep(DFA.from_character_set(NumberSet(ord('\n'))))
 pattern_suppressed_newline = get_Pattern_Prep(DFA.from_sequence([ord(x) for x in "\\\n"]))
+pattern_whitespace         = get_Pattern_Prep(DFA.from_character_set(NumberSet([Interval(ord(x)) for x in " :"])))
 
 indent_setup = IndentationCount_Pre(SourceRef_VOID,  
-                                WhiteSpaceCharacterSet   = NumberSet([Interval(ord(x)) for x in " :"]), 
-                                BadSpaceCharacterSet     = None,
+                                PatternWhitespace        = pattern_whitespace, 
+                                PatternBadSpace          = None,
                                 PatternNewline           = pattern_newline, 
                                 PatternSuppressedNewline = pattern_suppressed_newline, 
                                 PatternListComment       = [])

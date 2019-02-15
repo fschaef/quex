@@ -245,8 +245,7 @@ def create_indentation_handler_code(Language, TestStr, ISetup, BufferSize):
     analyzer_list,         \
     terminal_list,         \
     required_register_set, \
-    run_time_counter_f     = indentation_counter.do("M", ca_map, ISetup, 
-                                                    mini_incidence_db, FSM.reload_state, 
+    run_time_counter_f     = indentation_counter.do("M", ca_map, ISetup, FSM.reload_state, 
                                                     dial_db)
     loop_code = generator.do_analyzer_list(analyzer_list)
 

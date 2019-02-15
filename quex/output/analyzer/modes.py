@@ -324,7 +324,7 @@ def __replace_function_names(txt, mode, NullFunctionsF=True):
     if NullFunctionsF and not mode.incidence_db.has_key(E_IncidenceIDs.INDENTATION_HANDLER):
         on_bad_indentation = Lng.NAME_IN_NAMESPACE_MAIN("Mode_on_indentation_bad_null_function")
     else:
-        on_bad_indentation = name("on_bad_indentation", mode.name)
+        on_bad_indentation = name("on_indentation_bad", mode.name)
 
     return blue_print(txt, [
         ["$$MN$$",                   mode.name],
@@ -345,7 +345,6 @@ mode_setup_str = \
     /* name               */ "$$MN$$",
 $$<indentation>----------------------------------------------------------------
     /* on_indentation     */ $on_indentation,
-    /* on_indentation_bad */ $on_bad_indentation,
 $$-----------------------------------------------------------------------------
     /* on_entry           */ $on_entry,
     /* on_exit            */ $on_exit,

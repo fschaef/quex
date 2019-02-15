@@ -209,7 +209,6 @@ QUEX_NAME(construct_all_but_buffer)(QUEX_TYPE_ANALYZER* me,
         goto ERROR_2;
     }
     $$-----------------------------------------------------------------------------
-    $$<indentation> me->_indentation_handler_active_f = true;$$
 
     /* A user's mode change callbacks may be called as a consequence of the 
      * call to 'set_mode_brutally_by_id()'. The current mode must be set to '0'

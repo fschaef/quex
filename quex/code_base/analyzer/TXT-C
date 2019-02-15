@@ -68,7 +68,6 @@ typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Memento_
     QUEX_NAME(AnalyzerFunctionP)        DEBUG_analyzer_function_at_entry;
 #   endif
     $$<count>       QUEX_NAME(Counter)  counter;$$
-    $$<indentation> bool                _indentation_handler_active_f;$$
     struct QUEX_NAME(Memento_tag)*      _parent_memento;
 
 /* START: User's memento extentions __________________________________________*/
@@ -94,7 +93,6 @@ typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$LEXER_CLASS_NAME
     QUEX_NAME(AnalyzerFunctionP)    DEBUG_analyzer_function_at_entry;
 #   endif
     $$<count>       QUEX_NAME(Counter) counter;$$
-    $$<indentation> bool               _indentation_handler_active_f;$$
     QUEX_NAME(Memento)*                _parent_memento;
     /*__( Reset )_______________________________________________________________
      *                                                                        */

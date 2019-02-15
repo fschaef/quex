@@ -66,11 +66,10 @@ public:
     char*                             __input_name;
     QUEX_NAME(Buffer)                 buffer;
 
-    const struct QUEX_NAME(Mode_tag)* __current_mode_p; 
-    QUEX_NAME(AnalyzerFunctionP)      current_analyzer_function;
+    const struct QUEX_NAME(Mode_tag)*   __current_mode_p; 
+    QUEX_NAME(AnalyzerFunctionP)        current_analyzer_function;
     $$<count>       QUEX_NAME(Counter)  counter;$$
-    $$<indentation> bool              _indentation_handler_active_f;$$
-    QUEX_NAME(Memento)*               _parent_memento;
+    QUEX_NAME(Memento)*                 _parent_memento;
 
 /* START: User's memento extentions __________________________________________*/
 $$MEMENTO_EXTENSIONS$$
@@ -100,7 +99,6 @@ public:
     QUEX_NAME(AnalyzerFunctionP)    DEBUG_analyzer_function_at_entry;
 #   endif
     $$<count>       QUEX_NAME(Counter)  counter;$$
-    $$<indentation> bool                _indentation_handler_active_f;$$
     QUEX_NAME(Memento)*                 _parent_memento;
 
 public:

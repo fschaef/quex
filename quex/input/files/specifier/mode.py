@@ -366,8 +366,8 @@ class Mode_Prep:
             elif not outrun_checker.do(high.sm, low.sm):                  
                 continue
 
-            error.log_consistency_issue(high, low, ExitF=True, 
-                            ThisComment  = "has lower priority but",
+            error.log_consistency_issue(high, low, ExitF=False, 
+                            ThisComment  = "has higher precedence but",
                             ThatComment  = "may outrun it",
                             SuppressCode = ErrorCode)
                                  
@@ -385,7 +385,7 @@ class Mode_Prep:
                 continue
 
             error.log_consistency_issue(high, low, ExitF=True, 
-                            ThisComment  = "has higher priority and",
+                            ThisComment  = "has higher precedence and",
                             ThatComment  = "matches a subset of",
                             SuppressCode = ErrorCode)
 

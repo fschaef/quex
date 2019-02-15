@@ -12,7 +12,6 @@ TOKEN: <TERMINATION> ''
     _column_number_at_end:   2;
     _indentation_stack: [1, 2, ]
   }
-  _indentation_handler_active_f: true;
   _mode_stack: {
     size:    64;
     content: []
@@ -69,6 +68,8 @@ _________________________________________________________________
                                            [FFFC] 0x00FF
                                            [FFFD] 0x00FF
                                            [FFFE] 0x00FF
+
+
    buffer back---------------------------->[FFFF] 0x0000
 _________________________________________________________________
 
