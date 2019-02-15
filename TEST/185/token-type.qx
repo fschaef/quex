@@ -2,7 +2,7 @@ token_type {
 take_text {}
 constructor {}
 destructor {}
-standard { id: uint32_t; }
+standard { id: uint32_t; column_n: int; line_n: int; }
 distinct {
    HBG_position_001 : uint8_t;
    ACI_position_002 : uint32_t;

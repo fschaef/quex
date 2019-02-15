@@ -32,8 +32,25 @@ behavior may be implemented as follows.::
    mode STRING { "\"" => RETURN(); }
 
 The advantage of ``GOSUB``/``RETURN`` is that ``STRING`` may be entered also
-from other modes and returns automatically to the calling mode without actually
-knowing it.
+from other modes and returns automatically to the *caller mode* without actually
+knowing it. The ``GOSUB``/``RETURN`` approach supports the definition of
+sub-languages that may be entered from an unspecific caller mode to which the
+lexer returns once the sub-language interpretation has terminated. However,
+with this approach, there is a potential of mode-stack exhaustion. 
+
+.. code-block:: cpp
+
+   mode ONE   { ... "x" => GOSUB(TWO);  ... }
+   mode TWO   { ... "y" => GOTO(THREE); ... }
+   mode THREE { ... "z" => GOTO(ONE);   ... }
+
+Above, starting from mode ``ONE``, the lexer pushes the current mode on the
+stack as soon as the pattern ``"x"`` matches. It dives into ``TWO``, from where
+it may transit via ``THREE`` to ``ONE`` again. If another ``x`` occurs another
+mode is put on the stack.  As long as the sequence ``xyz`` repeats, the mode
+stack level grows. Modes which are subject to ``GOSUB`` transitions, better do
+not transit via ``GOTO`` to other modes. If necessary, the mode stack size
+can be adapted with the command line option ``--mode-stack-size``.
 
 ``GOTO``, ``GOSUB`` and ``RETURN`` may actually also *send* tokens alongside. A
 token to-be-sent is specified as additional argument in the same manner as in

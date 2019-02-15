@@ -6,6 +6,8 @@ token_type {
    }
    standard {
         id   : uint32_t;
+column_n : int;
+line_n : int;
    }
    distinct {
        number :  size_t;

@@ -279,6 +279,8 @@ SETUP_INFO = {
     "implement_lib_quex_f":           [["--no-lib-quex", "--nlq"],           SetupParTypes.NEGATED_FLAG],
     "implement_lib_lexeme_f":         [["--no-lib-lexeme", "--nll"],         SetupParTypes.NEGATED_FLAG],
     "unit_test_f":                    [["--unit-test"],                      SetupParTypes.NEGATED_FLAG],
+    "mode_stack_size":                [["--mode-stack-size",        "--mss" ],   64],
+    "indentation_stack_size":         [["--indentation-stack-size", "--indss" ], 1024],
     #
     "warning_on_outrun_f":            [["--warning-on-outrun", "--woo"],   SetupParTypes.FLAG],
     #

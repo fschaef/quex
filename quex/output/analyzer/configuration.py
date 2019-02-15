@@ -16,11 +16,11 @@ def do(ModeDb):
     txt = Lng.open_template(Lng.analyzer_configuration_file())
 
     lexatom_loader_seek_buffer_size = 512
-    indentation_stack_size          = 64
+    indentation_stack_size          = Setup.indentation_stack_size
     buffer_size                     = 131072
     buffer_size_min                 = 32768
     converter_buffer_size           = 65536
-    mode_stack_size                 = 64
+    mode_stack_size                 = Setup.mode_stack_size
     if   buffer_size_min >= 1024: fallback_n = 256
     elif buffer_size_min >= 16:   fallback_n = buffer_size >> 4
     else:                         fallback_n = 0

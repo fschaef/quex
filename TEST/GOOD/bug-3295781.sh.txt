@@ -10,5 +10,4 @@ __quex_debug_path_walker_state("Core:X", 384, path_walker_384_path_base, path_it
 __quex_debug_path_walker_state("Core:X", 385, path_walker_385_path_base, path_iterator);
 __quex_debug_path_walker_state("Core:X", 386, path_walker_386_path_base, path_iterator);
 __quex_debug_template_state("Core:X", 387, state_key);
-__quex_debug_template_state("Core:X", 388, state_key);
 ## Compile: No output is good output

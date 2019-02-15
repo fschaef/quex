@@ -129,6 +129,11 @@ token {
 token_type {
 	name = quex::Token;
 
+    standard {
+id: int;
+column_n: int;
+line_n: int;
+    }
 	distinct {
 		integerValue: float;
 		stringValue : uXa_String;

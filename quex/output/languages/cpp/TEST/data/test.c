@@ -11,9 +11,7 @@ Lexer_TEST_MODE_counter_on_arbitrary_lexeme(struct Lexer_tag* me, Lexer_lexatom_
     Lexer_goto_label_t target_state_index      = (Lexer_goto_label_t)-1;
     Lexer_lexatom_t*   loop_restart_p          = (Lexer_lexatom_t*)0x0;
     (void)me;
-    me->counter._column_number_at_begin = me->counter._column_number_at_end;
-    me->counter._line_number_at_begin = me->counter._line_number_at_end;
-    /* Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)
+    me->counter._column_number_at_begin = me->counter._column_number_at_end;    me->counter._line_number_at_begin = me->counter._line_number_at_end;    /* Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)
      * => Caller does not need to check
      * BUT, if so quit immediately after 'shift values'.
      */
@@ -289,7 +287,7 @@ goto _0;
 
 _22:
     __quex_debug("* TERMINAL <LOOP TERMINAL 11>\n");
-me->counter._line_number_at_end += ((size_t)1); __quex_debug_counter();
+    me->counter._line_number_at_end += ((size_t)1); __quex_debug_counter();
 
      (me->counter._column_number_at_end) = (size_t)1;
 
@@ -311,7 +309,7 @@ goto _0;
 
 _24:
     __quex_debug("* TERMINAL <LOOP TERMINAL 13>\n");
-me->counter._column_number_at_end += ((size_t)1); __quex_debug_counter();
+    me->counter._column_number_at_end += ((size_t)1); __quex_debug_counter();
 
 if( me->buffer._read_p != LexemeEnd ) goto _21;
 
@@ -319,7 +317,7 @@ goto _0;
 
 _25:
     __quex_debug("* TERMINAL <LOOP TERMINAL 14>\n");
-me->counter._column_number_at_end += ((size_t)4711); __quex_debug_counter();
+    me->counter._column_number_at_end += ((size_t)4711); __quex_debug_counter();
 
 if( me->buffer._read_p != LexemeEnd ) goto _21;
 
@@ -327,7 +325,7 @@ goto _0;
 
 _26:
     __quex_debug("* TERMINAL <LOOP TERMINAL 15>\n");
-me->counter._column_number_at_end += ((size_t)1); __quex_debug_counter();
+    me->counter._column_number_at_end += ((size_t)1); __quex_debug_counter();
 
 if( me->buffer._read_p != LexemeEnd ) goto _21;
 
