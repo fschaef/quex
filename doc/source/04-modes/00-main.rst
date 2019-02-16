@@ -7,7 +7,7 @@
 Modes
 *****
 
-Lexers does everything they do in a mode. A mode distinctly determines a
+Lexers do everything they do in a mode. A mode distinctly determines a
 lexer's behavior for a given point in time. Behavior can be understood as a
 specific relationship between *cause and effect*.  A *cause* consists of
 matching patterns in the input stream and events that occur in the lexer
@@ -50,7 +50,8 @@ expression definitions and event handlers.
     03-line-and-column-counting.rst
     04-indentation-counting.rst
     05-event-handlers.rst
+    05-entry-exit.rst
     06-inheritance.rst
     07-match-precedence.rst
     08-pitfalls/00-main.rst
-
+    99-summary.rst

@@ -16,7 +16,7 @@ mode X :
               デ => bad;         // digraph C-K De 
               λ => newline;      // digraph C-K l*  
               σ => suppressor;   // digraph C-K l*  
-              ξ+ => comment;>    // digraph C-K c*
+              ξ+ => suspend;>    // digraph C-K c*
 {
     [A-Z \n]+ => TK_X(Lexeme);
 

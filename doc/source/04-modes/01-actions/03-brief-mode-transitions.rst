@@ -67,8 +67,30 @@ all members as they are. The ``GOSUB`` sends a token with the id ``QUEX_TKN_KEY`
 but sets the text to ``LexemeNull``. The ``RETURN`` sends a token with id
 ``QUEX_TKN_KEY`` and sets the member ``number`` to zero.
 
+Two mode tags streamline mode transitions, namely ``<entry:>`` and ``<exit:>``.
+Mode names are listed inside those tags are separated by whitespace. When the
+``<entry:>`` tag is specified, only those modes may enter which are mentioned
+in its list. Respectively, tag ``<exit:>`` restricts the modes towards the mode
+may exit. Entry and exit conditions support firmness and clarity of possible
+mode transitions--a feature that comes particulary handy when modes become
+rather large constructs.
+
+.. code-block:: cpp
+
+   mode X : <entry: Y>   <exit: Y>   { ... }
+   mode Y : <entry: X Z> <exit: X Z> { ... }
+   mode Z : <entry: Y>   <exit: Y>   { ... }
+
+The specification above restricts mode transitions, so that ``X`` may only
+transit to ``Y``, but not directly to ``Z``. Also, ``X`` may only be entered
+from ``Y``. ``Y`` may be entered from ``X`` and exit towards ``X``. But also,
+it may enter ``Z`` and permits the the return from ``Z``. In other words,
+``Z`` can only be entered via ``Y``. No matter how many transitions
+are specified inside each mode, the entry/exit guards make it possible to
+view mode transition from a bird's eye perspective.
+
 .. rubric:: Footnotes
 
 .. [#f4] The commands ``GOTO``, ``GOSUB``, and ``RETURN`` were actually 
-         designated due to the Quex's author's childhood memories of *Atari Basic* 
-         :cite:`Albrecht1985atari`.
+         designated due to the Quex's author's childhood memories of 
+         *Atari Basic* :cite:`Albrecht1985atari`.

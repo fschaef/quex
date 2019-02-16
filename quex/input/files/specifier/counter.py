@@ -144,12 +144,12 @@ class IndentationCount_Prep(CountBase_Prep):
         self.sm_badspace           = SourceRefObject("bad", None)
         self.sm_newline            = SourceRefObject("newline", None)
         self.sm_newline_suppressor = SourceRefObject("suppressor", None)
-        self.sm_comment_list       = []
+        self.sm_suspend_list       = []
 
         # The base class defines the '._ca_map_specifier'.
         # However, in this class it is only used for error checking.
         CountBase_Prep.__init__(self, sr, "Indentation counter", 
-                                ("whitespace", "comment", "newline", "suppressor", "bad"))
+                                ("whitespace", "suspend", "newline", "suppressor", "bad"))
 
     def parse(self):
         self._base_parse(self.__fh, IndentationSetupF=True)
@@ -180,23 +180,23 @@ class IndentationCount_Prep(CountBase_Prep):
                                 PatternString="<indentation %s>" % SRO.name, 
                                 Sr=SRO.sr)
 
-        pattern_comment_list = []
-        for sm_comment in self.sm_comment_list:
+        pattern_suspend_list = []
+        for sm_suspend in self.sm_suspend_list:
             only_common_f, \
-            common_f       = tail.do(self.sm_newline.get(), sm_comment.get())
+            common_f       = tail.do(self.sm_newline.get(), sm_suspend.get())
 
             error_check.tail(only_common_f, common_f, 
                              "indentation handler's newline", self.sm_newline.sr, 
-                             "comment", sm_comment.sr)
-            pattern = get_pattern(sm_comment) 
-            pattern_comment_list.append(pattern)
+                             "suspend", sm_suspend.sr)
+            pattern = get_pattern(sm_suspend) 
+            pattern_suspend_list.append(pattern)
 
         return IndentationCount_Pre(self.sr, 
                                     get_pattern(self.sm_whitespace),
                                     get_pattern(self.sm_badspace),
                                     get_pattern(self.sm_newline),
                                     pattern_suppressed_newline,
-                                    pattern_comment_list)
+                                    pattern_suspend_list)
 
     def requires_count(self):
         return False
@@ -214,8 +214,8 @@ class IndentationCount_Prep(CountBase_Prep):
         elif identifier == "suppressor": 
             self.__specify(self.sm_newline_suppressor, sm, 
                            E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR, sr)
-        elif identifier == "comment":    
-            self.__specify_comment(sm, sr)
+        elif identifier == "suspend":    
+            self.__specify_suspend(sm, sr)
         else:                            
             return False
         return True
@@ -232,15 +232,15 @@ class IndentationCount_Prep(CountBase_Prep):
         member_ref.set(Sm, sr)
 
     @typed(sr=SourceRef)
-    def __specify_comment(self, Sm, sr):
-        for before in self.sm_comment_list:
+    def __specify_suspend(self, Sm, sr):
+        for before in self.sm_suspend_list:
             if not identity.do(before.get(), Sm): continue
-            error.log("'comment' has been defined before;", sr, DontExitF=True)
+            error.log("'suspend' has been defined before;", sr, DontExitF=True)
             error.log("at this place.", before.sr)
 
-        sm_comment = SourceRefObject("comment", None)
-        self.__specify(sm_comment, Sm, E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE, sr)
-        self.sm_comment_list.append(sm_comment)
+        sm_suspend = SourceRefObject("suspend", None)
+        self.__specify(sm_suspend, Sm, E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE, sr)
+        self.sm_suspend_list.append(sm_suspend)
 
     def __sm_newline_default(self):
         """Default newline: '(\n)|(\r\n)'

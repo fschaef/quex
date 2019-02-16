@@ -51,8 +51,8 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
         else:         return P.finalize(CaMap).sm
 
     whitespace         = _get_finalized_sm(IndentationSetup.pattern_whitespace, CaMap)
-    comment_list       = [ _get_finalized_sm(p, CaMap) for p in IndentationSetup.pattern_comment_list ]
-    comment_list       = [ sm for sm in comment_list if sm is not None ]
+    suspend_list       = [ _get_finalized_sm(p, CaMap) for p in IndentationSetup.pattern_suspend_list ]
+    suspend_list       = [ sm for sm in suspend_list if sm is not None ]
     newline            = _get_finalized_sm(IndentationSetup.pattern_newline, CaMap)
     suppressed_newline = _get_finalized_sm(IndentationSetup.pattern_suppressed_newline, CaMap)
     badspace           = _get_finalized_sm(IndentationSetup.pattern_badspace, CaMap)
@@ -62,7 +62,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
 
     # 'whitespace plus1':
     #    DFA that matches whitespace plus one more character which cannot
-    #    be newline, suppressed newline, or comment.
+    #    be newline, suppressed newline, or suspend.
     whitespace_plus1 = whitespace.clone() 
     if suppressed_newline:
         suppressed_newline_beginning_character_set = suppressed_newline.get_beginning_character_set()
@@ -75,7 +75,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
              suppressed_newline_beginning_character_set
           ] 
         + [ 
-             dfa.get_beginning_character_set() for dfa in comment_list 
+             dfa.get_beginning_character_set() for dfa in suspend_list 
           ]
     )
 
@@ -105,9 +105,9 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     #   whitespace               -> POSSIBLY_COMMENT
     #
     # POSSIBLY_COMMENT:
-    #   comment        -> SEEK before comment
+    #   suspend        -> SEEK before suspend
     #                     EXIT
-    #   accept_nothing -> SEEK before comment
+    #   accept_nothing -> SEEK before suspend
     #                     CALL indentation_handler(indenation)
     #                     EXIT
     INDENTATION_sm_idx       = get_state_machine_id()
@@ -151,9 +151,9 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
             Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
          ])
     ]
-    if comment_list:
+    if suspend_list:
         POSSIBLY_COMMENT_dfa_code_list.append(
-            (union.do(comment_list), "<union_of_comment_list>", [
+            (union.do(suspend_list), "<union_of_suspend_list>", [
                 # No counting required; input pointer is reset.
                 Op.Assign(E_R.InputP, E_R.LexemeStartP),
                 Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))

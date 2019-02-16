@@ -12,7 +12,7 @@
 #        | + bad_space_character_set                           |
 #        | + sm_newline                                        |
 #        | + sm_newline_suppressor                             |
-#        | + sm_comment                                        |
+#        | + sm_suspend_list                                   |
 #        '-----------------------------------------------------'
 #
 # (C) Frank-Rene Schaefer
@@ -312,11 +312,11 @@ class CountActionMap(list):
         return "".join(txt)
 
 class IndentationCount_Pre:
-    @typed(sr=SourceRef,PatternListComment=list)
+    @typed(sr=SourceRef,PatternListSuspend=list)
     def __init__(self, SourceReference,  
                  PatternWhitespace, PatternBadSpace,
                  PatternNewline, PatternSuppressedNewline, 
-                 PatternListComment):
+                 PatternListSuspend):
         """BadSpaceCharacterSet = None, if there is no definition of bad space.
         """
         self.sr                         = SourceReference
@@ -324,7 +324,7 @@ class IndentationCount_Pre:
         self.pattern_badspace           = PatternBadSpace
         self.pattern_newline            = PatternNewline
         self.pattern_suppressed_newline = PatternSuppressedNewline
-        self.pattern_comment_list       = PatternListComment
+        self.pattern_suspend_list       = PatternListSuspend
 
     def clone(self):
         def cloney(X):
@@ -335,7 +335,7 @@ class IndentationCount_Pre:
                 PatternBadSpace          = cloney(self.pattern_badspace),
                 PatternNewline           = cloney(self.pattern_newline), 
                 PatternSuppressedNewline = cloney(self.pattern_suppressed_newline), 
-                PatternListComment       = [cloney(x) for x in self.pattern_comment_list])
+                PatternListSuspend       = [cloney(x) for x in self.pattern_suspend_list])
 
     def __str__(self):
         def cs_str(Name, Cs):
@@ -363,10 +363,10 @@ class IndentationCount_Pre:
             sm_str("Suppressed Nl", self.pattern_suppressed_newline)
         ]
 
-        if self.pattern_comment_list is not None:
+        if self.pattern_suspend_list is not None:
             txt.extend(
                 sm_str("Comment", p)
-                for p in self.pattern_comment_list
+                for p in self.pattern_suspend_list
             )
 
         return "".join(txt)

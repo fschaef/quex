@@ -7,19 +7,6 @@
 Indentation Counting / Off-Side Rule
 ====================================
 
-   TODO: mention, that 'comment' may be defined more than once.
-   TODO: mention, that comments mentioned in 'indentation' are considered
-         'indenting whitespace'. Comments outside (skippers, mode patterns)
-         trigger an indentation at the moment they occur.
-   TODO: comments that are indentating whitespace are subject to buffer 
-         handling, i.e. the buffer must be large enough to hold them.
-         (normal indentation is not subject, it is completely skipped).
-
-   TODO: skippers, indentation, etc. can now use arbitrary REs
-   TODO: comments require skip_range and the like to be defined 
-         additionally.
-
-
 With the rise of structured programming :cite:`Knuth1980early`,
 :cite:`Campbell1980programming`, the concept of nested *statement blocks*
 emerged as a means to express control flow.  For automated interpretation of

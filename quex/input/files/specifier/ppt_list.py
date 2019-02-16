@@ -574,9 +574,9 @@ def check_indentation_setup(isetup):
         candidates.append(
             isetup.pattern_suppressed_newline.get_cloned_sm()
         )
-    if isetup.pattern_comment_list:
+    if isetup.pattern_suspend_list:
         candidates.extend([
-            p.get_cloned_sm() for p in isetup.pattern_comment_list
+            p.get_cloned_sm() for p in isetup.pattern_suspend_list
         ])
     candidates = tuple(x for x in candidates if x is not None)
 

@@ -25,7 +25,7 @@ mode PROGRAM : END_OF_FILE
   [.]+   => whitespace;
   [ \t]  => bad;
   "^"    => suppressor;
-  "%%"   => comment;
+  "%%"   => suspend;
 >
 <skip: {P_WHITESPACE}>
 {
