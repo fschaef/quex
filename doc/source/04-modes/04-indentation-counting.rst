@@ -7,6 +7,19 @@
 Indentation Counting / Off-Side Rule
 ====================================
 
+   TODO: mention, that 'comment' may be defined more than once.
+   TODO: mention, that comments mentioned in 'indentation' are considered
+         'indenting whitespace'. Comments outside (skippers, mode patterns)
+         trigger an indentation at the moment they occur.
+   TODO: comments that are indentating whitespace are subject to buffer 
+         handling, i.e. the buffer must be large enough to hold them.
+         (normal indentation is not subject, it is completely skipped).
+
+   TODO: skippers, indentation, etc. can now use arbitrary REs
+   TODO: comments require skip_range and the like to be defined 
+         additionally.
+
+
 With the rise of structured programming :cite:`Knuth1980early`,
 :cite:`Campbell1980programming`, the concept of nested *statement blocks*
 emerged as a means to express control flow.  For automated interpretation of
@@ -91,29 +104,32 @@ to customize the indentation detection procedure by a set of parameters.
 Following the scheme for line and column counting, parameters can be specified
 inside the tag by means of the syntax below.
 
-        <regular expression> '=>' <name> ';'
+        <regex> '=>' <name> ';'
 
-where ``name`` can be one of: ``whitespace``, ``comment``, ``newline``, 
-``suppressor``, or ``bad`` as shown in table :ref:`tab_indentation_parameters`.
-These parameters span the design space of possible indentation based languages. It
-is possible to set up any philosophy of *tabs vs. spaces* (see section :ref:`sec_tabs_vs_spaces`).
-Newline suppressors may be, for example, ``_``, ``^``, or an odd number of ``\``
-followed by whitespace, or none at all. Comments may be designed at will. 
-Depending on the definition of ``bad``, as soon as indentation character
-occurs which is contrary to the preferred philosophy, the lexer calls
-the ``on_indentation_bad`` event handler.
+where ``name`` can be one of: ``whitespace``, ``comment``, ``newline``,
+``suppressor``, or ``bad`` as shown in table
+:ref:`tab_indentation_parameters`.  The ``<regex>`` may be any regular
+expression that results in a DFA without pre- or post-context.  These
+parameters span the design space of possible indentation based languages.
+It is possible to set up any philosophy of *tabs vs. spaces* (see section
+:ref:`sec_tabs_vs_spaces`).  Newline suppressors may be, for example, 
+``_``, ``^``, or an odd number of ``\`` followed by whitespace, or none 
+at all. Comments may be designed at will.  Depending on the definition 
+of ``bad``, as soon as indentation character occurs which is contrary 
+to the preferred philosophy, the lexer calls the ``on_indentation_bad`` 
+event handler.
 
 .. _tab_indentation_parameters:
 
-.. table:: Configuration of the ``<indentation: ...>`` tag.
+.. table:: Parameters of the ``<indentation: ...>`` tag.
 
    ================  ===========================================================
    Parameter         Meaning
    ================  ===========================================================
    ``newline``       Pattern after which whitespace counts as indentation.
    ``whitespace``    Definition of 'whitespace' at the beginning of a line.
-   ``suppressor``    If ``newline`` is preceded by ``suppressor``, no count. 
    ``comment``       If whitespace is followed by comment, no count.
+   ``suppressor``    If ``newline`` is preceded by ``suppressor``, no counting. 
    ``bad``           If line begins with ``bad``, notify 'bad indentation'.
    ================  ===========================================================
 
@@ -121,13 +137,20 @@ The next code fragment shows a mode setup for indentation handling.
 
 .. code-block:: cpp
 
+    define {
+        NL_SUPPRESSOR  "\\\\"*"\\"[ \t]*
+        MIXED_WS       ([ ]+"\t")|([\t]+" ")
+        CLEAN_WS       [ ]*|[\t]*
+    }
+
     mode EXAMPLE :
     <indentation:
-        \r?\n                 => newline;
-        "\\\\"*"\\"[ \t]*     => suppressor;
-        [ ]*|[\t]*            => whitespace;
-        ([ ]+"\t")|([\t]+" ") => bad;
-        "#"                   => comment;
+        \r?\n           => newline;
+        {NL_SUPPRESSOR} => suppressor;
+        {CLEAN_WS}      => whitespace;
+        {MIXED_WS}      => bad;
+        "#"             => comment;
+        "//"            => comment;
     >
     <skip_range: "#" "\n">
     {
@@ -142,18 +165,47 @@ A ``newline`` can either consist of a sole *line feed* (``\n``, Unicode 0x0A), o
 *carriage return* followed by *line feed* (``\r\n``, Unicode 0x0D, 0x0A). ``suppressor`` 
 is defined, so that an odd number of backslashes followed by any or none space 
 character prevents ``newline`` from triggering indentation counting. 
+
+The first non-whitespace of a line may be of two kinds. If it starts with
+a something that matches ``comment``, then indentation handling is suspended
+for this line. Else, the indentation is considered and according indentation
+events trigger.
+
 The ``comment`` ensures that indentation is ignored, if a line starts with ``#``
 after whitespace.  Upon occurrence, the input stream is reset before
 the ``#`` and the next analysis step is applied. The mode ``EXAMPLE`` is
 prepared for this event with the ``<skip_range: ...>`` tag, which lets it
 ignore anything until newline.
 
-For the discussion of the following example, let ``⏎`` denote newline, ``→``
-denote tabulator, and ``␣`` denote space. Further, let column counting
-be setup, so that spaces count as 1 column and tabulators are aligned on a
-grid of 4 columns width (see :ref:`sec_linen_and_column_counting`). Consider 
-the lexer to starting an analysis step after the colon in the first line of 
-the following code.
+For the further discussion, let ``⏎`` denote newline, ``→`` denote tabulator,
+and ``␣`` denote space. Let column counting be setup, so that
+spaces count as 1 column and tabulators are aligned on a grid of 4 columns
+width (see :ref:`sec_linen_and_column_counting`). 
+
+.. note::
+
+   Ignored regions that may appear inside the indentation space and must be
+   webbed into the ``whitespace`` definition. For example, the definition
+   allows one to specify comments in between two colons, but still counts it as
+   indentation space.
+   
+   .. code-block:: cpp
+   
+      <indentation: ([ ]*(":"[^\n:]+":"))* => whitespace; >
+
+   Thus, the following input still produces an ``INDENT`` in the second line,
+   because anything before ``print`` is ignored. Its indentation is the same as
+   in the third line, so there only ``NODENT`` is sent.
+
+   .. code-block:: literal
+       :linenos:
+       :emphasize-lines: 2,3
+   
+       if True:⏎
+       ␣␣:german:␣␣print "hallo welt"⏎
+       ␣␣␣␣␣␣␣␣␣␣␣␣print "ich bin wie du"⏎
+
+The first example explains basic indentation counting mechanisms.
 
 .. code-block:: literal
     :linenos:
@@ -164,20 +216,20 @@ the following code.
     →   print "bonjour, le monde"⏎
     exit
 
-When the lexer detects ``⏎``, it starts indentation counting. It walks along the
-four spaces ``␣`` until it reaches ``p``. It then resets the input pointer to
-the position right before it and notifies the indentation handler that an
-indentation of 4 has occurred. The indentation handler recognizes an indented
-block and sends the ``INDENT`` token. After greeting the world, the next
-newline ``⏎`` lets the lexer re-enter indentation counting. However, since
-the line contains nothing but spaces and newline, no indentation is detected. Only,
-line 4, indentation counting walks along
-the tabulator ``→`` until it reaches the second print
+When the lexer detects ``⏎`` after the colon in the first line, it starts
+indentation counting. It walks along the four spaces ``␣`` of the second line
+until it reaches ``p``. It then resets the input pointer to the position right
+before it and notifies the indentation handler that an indentation of 4 has
+occurred. The indentation handler recognizes an indented block and sends the
+``INDENT`` token. After greeting the world, the next newline ``⏎`` lets the
+lexer re-enter indentation counting. However, since the line contains nothing
+but spaces and newline, no indentation is detected. Only, line 4, indentation
+counting walks along the tabulator ``→`` until it reaches the second print
 command. The indentation handler is notified about an indentation of 4. It
 recognizes no difference to the last line and sends ``NODENT``. The last line
 directly begins with non-whitespace.  The indentation handler is notified, it
-recognizes lesser indentation and sends ``DEDENT``.
-Let the input now be as follows.
+recognizes lesser indentation and sends ``DEDENT``.  Let the input now be as
+follows.
 
 .. code-block:: literal
     :linenos:

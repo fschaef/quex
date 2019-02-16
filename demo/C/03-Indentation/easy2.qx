@@ -22,10 +22,10 @@ mode END_OF_FILE : <inheritable: only>
 
 mode PROGRAM : END_OF_FILE
 <indentation: 
-  [.]+                => whitespace;
-  [ \t]               => bad;
-  "^"                 => suppressor;
-  "%%"(\\\n|[^\n])+   => comment;
+  [.]+   => whitespace;
+  [ \t]  => bad;
+  "^"    => suppressor;
+  "%%"   => comment;
 >
 <skip: {P_WHITESPACE}>
 {
