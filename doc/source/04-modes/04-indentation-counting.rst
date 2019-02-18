@@ -93,7 +93,7 @@ inside the tag by means of the syntax below.
 
         <regex> '=>' <name> ';'
 
-where ``name`` can be one of: ``whitespace``, ``comment``, ``newline``,
+where ``name`` can be one of: ``whitespace``, ``suspend``, ``newline``,
 ``suppressor``, or ``bad`` as shown in table
 :ref:`tab_indentation_parameters`.  The ``<regex>`` may be any regular
 expression that results in a DFA without pre- or post-context.  These
@@ -115,7 +115,7 @@ event handler.
    ================  ===========================================================
    ``newline``       Pattern after which whitespace counts as indentation.
    ``whitespace``    Definition of 'whitespace' at the beginning of a line.
-   ``comment``       If whitespace is followed by comment, no count.
+   ``suspend``       If whitespace is followed by suspend, no count.
    ``suppressor``    If ``newline`` is preceded by ``suppressor``, no counting. 
    ``bad``           If line begins with ``bad``, notify 'bad indentation'.
    ================  ===========================================================
@@ -136,8 +136,8 @@ The next code fragment shows a mode setup for indentation handling.
         {NL_SUPPRESSOR} => suppressor;
         {CLEAN_WS}      => whitespace;
         {MIXED_WS}      => bad;
-        "#"             => comment;
-        "//"            => comment;
+        "#"             => suspend;
+        "//"            => suspend;
     >
     <skip_range: "#" "\n">
     {
@@ -154,11 +154,11 @@ is defined, so that an odd number of backslashes followed by any or none space
 character prevents ``newline`` from triggering indentation counting. 
 
 The first non-whitespace of a line may be of two kinds. If it starts with
-a something that matches ``comment``, then indentation handling is suspended
+a something that matches ``suspend``, then indentation handling is suspended
 for this line. Else, the indentation is considered and according indentation
 events trigger.
 
-The ``comment`` ensures that indentation is ignored, if a line starts with ``#``
+The ``suspend`` ensures that indentation is ignored, if a line starts with ``#``
 after whitespace.  Upon occurrence, the input stream is reset before
 the ``#`` and the next analysis step is applied. The mode ``EXAMPLE`` is
 prepared for this event with the ``<skip_range: ...>`` tag, which lets it
@@ -240,7 +240,7 @@ which does not disable newline. Indentation counting is activated for line
 in that line. Since, the newline there is preceded by a backslash, line 7
 is not subject to indentation counting. Only, the last line, which starts
 with non-whitespace, triggers the sending of a ``DEDENT`` token.  The 
-effect of a ``comment`` definition is explained alongside the following
+effect of a ``suspend`` definition is explained alongside the following
 example.
 
 .. code-block:: literal
@@ -548,7 +548,7 @@ configured to support the translation of tabulators into spaces or spaces into
 tabulators. Then, the difference only exists underneath the hood and the urge
 of discussion may dissolve. After all this pacifying talk, the following script
 '``subdue.sh``' is intended to cater the needs of the not so peaceable fanatic,
-    who wants to focus on actions and not on debates.
+who wants to focus on actions and not on debates.
 
 .. code-block:: bash
     :caption: subdue.sh

@@ -38,14 +38,15 @@ def build(ISetup):
 
 pattern_newline            = get_Pattern_Prep(DFA.from_character_set(NumberSet(ord('\n'))))
 pattern_suppressed_newline = get_Pattern_Prep(DFA.from_sequence([ord(x) for x in "\\\n"]))
-pattern_whitespace         = get_Pattern_Prep(DFA.from_character_set(NumberSet([Interval(ord(x)) for x in " :"])))
+pattern_whitespace         = get_Pattern_Prep(DFA.from_character_set(NumberSet([Interval(ord(x)) for x in " :"])),
+                                              RepeatF=True)
 
 indent_setup = IndentationCount_Pre(SourceRef_VOID,  
                                 PatternWhitespace        = pattern_whitespace, 
                                 PatternBadSpace          = None,
                                 PatternNewline           = pattern_newline, 
                                 PatternSuppressedNewline = pattern_suppressed_newline, 
-                                PatternListComment       = [])
+                                PatternListSuspend       = [])
 
 if "FIRST" in sys.argv or len(sys.argv) <= 2:
     exe, tmp_file = build(indent_setup)

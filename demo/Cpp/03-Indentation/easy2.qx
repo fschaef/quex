@@ -21,13 +21,13 @@ mode END_OF_FILE : <inheritable: only>
 
 mode PROGRAM : END_OF_FILE
 <indentation: 
-  [.]                 => whitespace;
-  [ ]                 => bad;
-  [\t]                => bad;
-  "^"                 => suppressor;
-  "%%"(\\\n|[^\n])+   => suspend;
+  [.]+   => whitespace;
+  [ \t]  => bad;
+  "^"    => suppressor;
+  "%%"   => suspend;
 >
-<skip: {P_WHITESPACE}>
+<skip:       {P_WHITESPACE}>
+<skip_range: "%%" "\n">
 {
     {P_CURLY_BRACKET_O} => QUEX_TKN_CURLY_BRACKET_O(Lexeme); 
     {P_CURLY_BRACKET_C} => QUEX_TKN_CURLY_BRACKET_C(Lexeme); 

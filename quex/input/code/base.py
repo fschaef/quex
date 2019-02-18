@@ -161,15 +161,17 @@ class SourceRefObject:
     def __init__(self, Name, Default, FH=-1):
         self.name    = Name
         self.__value = Default
-        self.__set_f = False
         # Reference place, where it was set
         self.sr      = SourceRef.from_FileHandle(FH)
+        if hasattr(self.__value, "sr"): self.__value.sr = self.sr
+        self.__set_f = False
 
     @typed(sr=SourceRef)
     def set(self, Value, sr):
-        self.__value = Value
-        self.sr      = sr
-        self.__set_f = True
+        self.__value    = Value
+        self.sr         = sr
+        if hasattr(self.__value, "sr"): self.__value.sr = self.sr
+        self.__set_f    = True
 
     def get(self):
         return self.__value

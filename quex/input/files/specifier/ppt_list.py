@@ -113,10 +113,12 @@ class PPT_List(list):
         skippers and indentation counters.
         """
         new_ppt_list = []
-        for i, func in enumerate([self._prepare_skip_character_set, 
+        self.indentation_handler_door_id    = None
+        self.indentation_handler_newline_sm = None
+        for i, func in enumerate([self._prepare_indentation_counter,
+                                  self._prepare_skip_character_set, 
                                   self._prepare_skip_range,         
-                                  self._prepare_skip_nested_range,  
-                                  self._prepare_indentation_counter]):
+                                  self._prepare_skip_nested_range]):
             # Mode hierarchie index = before all: -4 to -1
             # => skippers and indentation handlers have precendence over all others.
             mode_hierarchy_index = -4 + i
@@ -354,6 +356,10 @@ class PPT_List(list):
                                                         CaMap, ISetup, ReloadState, 
                                                         self.terminal_factory.dial_db)
 
+        self.indentation_handler_newline_sm = pattern_newline.get_cloned_sm()
+        self.indentation_handler_door_id    = DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
+                                                                         self.terminal_factory.dial_db)
+
         self.terminal_factory.run_time_counter_required_f |= run_time_counter_f
 
         self.required_register_set.update(required_register_set)
@@ -455,9 +461,8 @@ class PPT_List(list):
             entry_pattern            = data.opener_pattern.clone().finalize(CaMap)
             closer_pattern_raw       = data.closer_pattern.clone()
             suppressed_closer_sm_raw = data.suppressed_closer_sm.clone()
-            door_id_exit = self._range_skipper_door_id_exit(Loopers.indentation_handler,
-                                                            closer_pattern_raw,
-                                                            dial_db) 
+            door_id_exit             = self._exit_to_indentation_handler_if_same_end(closer_pattern_raw)
+
             new_analyzer_list,     \
             new_terminal_list,     \
             required_register_set, \
@@ -503,9 +508,7 @@ class PPT_List(list):
             suppressed_closer_sm_raw = data.suppressed_closer_sm.clone()
             suppressed_opener_sm_raw = data.suppressed_opener_sm.clone()
 
-            door_id_exit = self._range_skipper_door_id_exit(Loopers.indentation_handler,
-                                                            closer_pattern_raw,
-                                                            dial_db)
+            door_id_exit = self._exit_to_indentation_handler_if_same_end(closer_pattern_raw)
 
             new_analyzer_list,     \
             new_terminal_list,     \
@@ -538,26 +541,27 @@ class PPT_List(list):
 
         return new_ppt_list, extra_analyzer_list, extra_terminal_list
 
-    def _range_skipper_door_id_exit(self, IndentationHandler, CloserPattern, dial_db):
-        if self._match_indentation_counter_newline_pattern(IndentationHandler,
-                                                           CloserPattern): 
-            return DoorID.incidence(E_IncidenceIDs.INDENTATION_HANDLER, dial_db)
+    def _exit_to_indentation_handler_if_same_end(self, CloserPattern):
+        if self._match_indentation_counter_newline_pattern(CloserPattern): 
+            return self.indentation_handler_door_id
         else:
-            return DoorID.continue_without_on_after_match(dial_db)
+            return DoorID.continue_without_on_after_match(self.terminal_factory.dial_db)
             
-    def _match_indentation_counter_newline_pattern(self, indentation_handler, CloserPattern):
+    def _match_indentation_counter_newline_pattern(self, CloserPattern):
 
-        if indentation_handler is None or CloserPattern is None: return False
+        if CloserPattern is None: return False
 
-        inewline_sm = indentation_handler.pattern_newline.get_cloned_sm()
+
+        inewline_sm = self.indentation_handler_newline_sm
         closer_sm   = CloserPattern.get_cloned_sm()
         if inewline_sm is None or closer_sm is None: return False
+
 
         only_common_f, \
         common_f       = tail.do(inewline_sm, closer_sm)
 
         error_check.tail(only_common_f, common_f, 
-                        "indentation handler's newline", indentation_handler.pattern_newline.sr, 
+                        "indentation handler's newline", inewline_sm.sr, 
                         "range skipper", CloserPattern.sr)
 
         return only_common_f

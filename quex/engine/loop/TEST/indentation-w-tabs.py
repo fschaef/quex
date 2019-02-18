@@ -41,14 +41,14 @@ pattern_suppressed_newline = get_Pattern_Prep(DFA.from_sequence([ord(x) for x in
 pattern_comment_w_newline  = regex.do("#[^\\n]*\\n", {})
 pattern_comment_wo_newline = regex.do("\\([^\\)]*\\)", {})
 whitespace                 = NumberSet([Interval(ord(x)) for x in " :\t"]) 
-pattern_whitespace         = get_Pattern_Prep(DFA.from_character_set(whitespace))
+pattern_whitespace         = get_Pattern_Prep(DFA.from_character_set(whitespace), RepeatF=True)
 
 indent_setup = IndentationCount_Pre(SourceRef_VOID,  
                                 PatternWhitespace        = pattern_whitespace,
                                 PatternBadSpace          = None,
                                 PatternNewline           = pattern_newline, 
                                 PatternSuppressedNewline = pattern_suppressed_newline, 
-                                PatternListComment       = [pattern_comment_w_newline,
+                                PatternListSuspend       = [pattern_comment_w_newline,
                                                             pattern_comment_wo_newline])
 
 if "FIRST" in sys.argv or len(sys.argv) <= 2:

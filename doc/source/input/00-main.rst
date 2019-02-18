@@ -4,8 +4,14 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
--- byte loaders
--- converters
--- stream navigation
--- include stacks
--- raw memory
+Input
+=====
+
+
+.. toctree::
+
+   byte-loaders.rst
+   lexatom-loaders.rst
+   stream-navigation.rst
+   include-stacks.rst
+   raw-memory.rst

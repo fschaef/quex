@@ -7,16 +7,15 @@
 Modes
 *****
 
-Lexers do everything they do in a mode. A mode distinctly determines a
-lexer's behavior for a given point in time. Behavior can be understood as a
-specific relationship between *cause and effect*.  A *cause* consists of
-matching patterns in the input stream and events that occur in the lexer
-itself. An *effect* is defined by the customized reactions related to them.
-Cause and effect are associated in terms of *pattern-action pairs* and *event
-handlers*.  Both are specified in a mode's main section surrounded by curly
-brackets.  The following is a trivial example of a mode matching on lowercase
-words of less than 65 letters, skipping whitespace, and reacting on the
-end-of-stream event.
+Lexers do everything they do in a mode. A mode determines a lexer's behavior
+for a given point in time. Behavior can be understood as a particular
+relationship between *cause and effect*.  A *cause* consists of matching
+patterns in the input stream and events that occur in the lexer itself. An
+*effect* is defined by the customized reactions related to them.  Cause and
+effect are associated in terms of *pattern-action pairs* and *event handlers*.
+Both are specified in a mode's main section surrounded by curly brackets.  The
+following is a trivial example of a mode matching on lowercase words of less
+than 65 letters, skipping whitespace, and reacting on the end-of-stream event.
 
 .. code-block:: cpp
 
@@ -26,22 +25,20 @@ end-of-stream event.
        [a-z]{,64}       => QUEX_TKN_IDENTIFIER(Lexeme);
     }
 
-The following subsections explain the particularities of this definition.
-Preluding, the primary section is about 'patter-action pairs' to analyse
-relevant content.  It follows the presentation of 'skippers' which are designed
-to ignore irrelevant content. An explanation of line and column number counting
-lays down the groundwork for the discussion of indentation based parsing, i.e.
-the so called *off-side rule* :cite:`hutton1990parsing`. 
+The following subsections elaborate on this structure.  Preluding, the primary
+section is about 'patter-action pairs' to analyse relevant content.  It follows
+the presentation of 'skippers' which are designed to ignore irrelevant content.
+An explanation of line and column number counting lays down the groundwork for
+the discussion of indentation based parsing, i.e.  the so called *off-side
+rule* :cite:`hutton1990parsing`. 
 
 The second major category of cause and effect relationships are events and
-their handlers. A dedicated section discusses what events may occur and how to
-customize their handling. This section also introduces the concept of an
-*error code* which enables an immediate abortion of the analysis process.
-After the description of all mode characteristics, a subsection depicts how
-modes may inherit these characteristics one mode from another.  With the
-awareness of inheritance relationships, it makes sense to discuss pattern
-re-prioritization.  A final section pinpoints some pitfalls related to regular
-expression definitions and event handlers.
+their handlers. It introduces the events that may occur and how to customize
+their handling. After the description of all mode characteristics, a subsection
+depicts a mode may inherit characteristics from another.  After the explanation
+of the mechanisms of inheritance, a discussion of pattern re-prioritization
+follows.  A final section pinpoints some pitfalls and indicates methods to
+avoid them.
 
 .. toctree::
 

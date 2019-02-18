@@ -7,6 +7,8 @@ from   quex.input.code.base                           import SourceRef, \
 from   quex.engine.state_machine.core                 import DFA  
 import quex.engine.state_machine.construction.sequentialize as sequentialize
 import quex.engine.state_machine.algorithm.beautifier as     beautifier    
+import quex.engine.state_machine.check.swallow        as     swallow
+import quex.engine.state_machine.check.outrun         as     outrun
 import quex.engine.state_machine.check.identity       as     identity
 import quex.engine.state_machine.check.tail           as     tail
 from   quex.engine.misc.tools                         import typed
@@ -277,23 +279,23 @@ class IndentationCount_Prep(CountBase_Prep):
         """Try to define default whitespace ' ' or '\t' if their positions
         are not yet occupied in the count_command_map.
         """
-        cs0 = NumberSet(ord(" "))
-        cs1 = NumberSet(ord("\t"))
-        result = NumberSet()
-        if not self._ca_map_specifier.find_occupier(cs0, set()):
-            result.unite_with(cs0)
-        if not self._ca_map_specifier.find_occupier(cs1, set()):
-            result.unite_with(cs1)
-
-        if result.is_empty():
-            error.log("Trying to implement default whitespace ' ' or '\\t' failed.\n"
-                      "Characters are occupied by other elements.", self.sr)
-        sm       = DFA()
-        first_si = sm.add_transition(sm.init_state_index, result, AcceptanceF=True)
-        sm.add_transition(first_si, result, first_si)
-        return sm
+        return DFA.from_character_set(NumberSet.from_integer_list([ord(' '), ord('\t')]))
 
     def _consistency_check(self):
+        assert self.sm_whitespace.set_f()
+        sm_whitespace = self.sm_whitespace.get()
+        if self.sm_badspace.set_f() and outrun.do(self.sm_badspace.get(), sm_whitespace):
+            error.log("'whitespace' may outrun 'bad'.", sm_whitespace.sr, DontExitF=True)
+            error.log("as defined here.", self.sm_badspace.sr)
+
+        cmp_list = [ self.sm_badspace, self.sm_newline_suppressor, self.sm_newline ] \
+                   + self.sm_suspend_list
+        for descr in cmp_list:
+            if descr.set_f() and swallow.do(sm_whitespace, descr.get()):
+                error.log("'whitespace' may swallow what is matched by '%s'." % descr.name, sm_whitespace.sr, 
+                          DontExitF=True)
+                error.log("as defined here.", descr.sr)
+
         if not self.sm_whitespace.get().has_acceptance_on_every_transition():
             error.log("'whitespace' must MATCH or FAIL immediately on an incoming character.\n"
                       "Examples: \"a\"+    is FINE, because it matches as long as an 'a'\n"

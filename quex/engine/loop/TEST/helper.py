@@ -6,7 +6,6 @@ from   quex.engine.misc.interval_handling            import NumberSet
 from   quex.engine.state_machine.core                import DFA
 from   quex.input.code.base                          import CodeFragment, SourceRef_VOID
 from   quex.input.files.specifier.counter            import LineColumnCount_Default
-import quex.input.regular_expression.engine          as     regex
 from   quex.input.regular_expression.pattern         import Pattern_Prep
 from   quex.output.core.TEST.generator_test          import *
 from   quex.output.core.TEST.generator_test          import __Setup_init_language_database
@@ -17,7 +16,10 @@ import quex.engine.loop.indentation_counter          as     indentation_counter
 import quex.engine.loop.skip_character_set           as     character_set_skipper
 import quex.engine.loop.skip_nested_range            as     nested_range_skipper
 import quex.engine.loop.skip_range                   as     range_skipper
+import quex.engine.state_machine.construction.repeat as     repeat
+import quex.engine.state_machine.algorithm.beautifier as    beautifier
 import quex.engine.state_machine.transformation.core as     bc_factory
+import quex.input.regular_expression.engine          as     regex
 import quex.output.analyzer.adapt                    as     adapt
 import quex.output.analyzer.indentation_handler      as     indentation_handler
 import quex.output.core.base                         as     generator
@@ -521,6 +523,8 @@ $$MARKER_LIST$$
 }
 """
 
-def get_Pattern_Prep(SM):
+def get_Pattern_Prep(SM, RepeatF=False):
+    if RepeatF: SM = beautifier.do(repeat.do(SM, 1))
+    print "#SM:", SM
     return Pattern_Prep(SM, Sr=SourceRef_VOID)
 

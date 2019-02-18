@@ -3,7 +3,7 @@ from   quex.engine.analyzer.terminal.factory                import CountCmdFacto
 from   quex.engine.analyzer.terminal.core                   import Terminal
 from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
 from   quex.engine.loop.loop_map                            import MiniTerminalGotoLoopEntry
-from   quex.engine.misc.interval_handling                   import NumberSet
+from   quex.engine.misc.interval_handling                   import NumberSet, NumberSet_All
 from   quex.engine.misc.tools                               import typed
 from   quex.engine.operations.operation_list                import Op, OpList
 from   quex.engine.state_machine.character_counter          import SmLineColumnCountInfo
@@ -63,21 +63,10 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     # 'whitespace plus1':
     #    DFA that matches whitespace plus one more character which cannot
     #    be newline, suppressed newline, or suspend.
-    whitespace_plus1 = whitespace.clone() 
     if suppressed_newline:
         suppressed_newline_beginning_character_set = suppressed_newline.get_beginning_character_set()
     else:
         suppressed_newline_beginning_character_set = NumberSet()
-
-    mismatch = NumberSet.from_union_of_iterable(
-          [
-             newline.get_beginning_character_set(),
-             suppressed_newline_beginning_character_set
-          ] 
-        + [ 
-             dfa.get_beginning_character_set() for dfa in suspend_list 
-          ]
-    )
 
     # 'whitesplace newline plus' 
     #    DFA that matches whitespace plus newline or suppressed newline.
@@ -95,11 +84,6 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     #
     # INDENTATION:
     #   badspace                 -> CALL 'on_indentation_bad' handler
-    #                               EXIT
-    #   whitespace_plus1         -> SEEK 1 character backwards
-    #                               SET  indentation = column_number
-    #                               CALL indentation_handler(indentation)
-    #                               EXIT
     #   whitespace_newline_plus     CONTINUE
     #   whitespace suppressed_nl -> CONTINUE
     #   whitespace               -> POSSIBLY_COMMENT
@@ -120,14 +104,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     INDENTATION_dfa_code_list = [
         (badspace, "<bad indentation_character>",
              count_cmd_factory.get(badspace) + [ 
-             Op.Assign(E_R.InputP, E_R.LexemeStartP),
              Op.IndentationBadHandlerCall(ModeName),
-             Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
-         ]),
-        (whitespace_plus1, "<whitespace_plus1>", 
-             # Read pointer still stands on first non-whitespace character.
-             count_cmd_factory.get(whitespace) + [
-             Op.IndentationHandlerCall(ModeName),
              Op.Assign(E_R.LexemeStartP, E_R.InputP),
              Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
          ]),
@@ -137,6 +114,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
          ]),
         (whitespace, "<whitespace>",
              count_cmd_factory.get(whitespace) + [
+             Op.Assign(E_R.LexemeStartP, E_R.InputP),
              Op.GotoDoorId(POSSIBLY_COMMENT_door_id),
          ])
     ]

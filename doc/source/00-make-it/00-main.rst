@@ -15,7 +15,8 @@ Make It!
     -- Mephisto, the devil, in "Faust", J. W. von Geothe (1748-1832)
 
 While tolerating an arbitrary level of ignorance, this section demonstrates how
-to make things work.  Here is a minimalist analyzer description for Quex.
+to come up quickly with a functional lexical analyzer. Here is a minimalist
+analyzer description.
 
     .. code-block:: cpp 
        :caption: tiny.qx
@@ -36,11 +37,12 @@ contains a list of pattern-action pairs. Upon 'end-of-file' the token
 ``QUEX_TKN_TERMINATION`` is sent. Nothing happens upon the occurrence of white
 space. ``QUEX_TKN_NUMBER`` is sent, when a number occurs
 ``QUEX_TKN_IDENTIFIER`` signalizes a bunch of letters.  Let the aforementioned
-content be stored in a file ``tiny.qx``. With the command line::
+content be stored in a file ``tiny.qx``. With the command line Quex generates
+a lexical analyzer.::
 
   > quex -i tiny.qx -o tiny --language C
 
-a lexical analyzer is generated in the subdirectory ``tiny``. Here is some code
+The result is located in the subdirectory ``tiny``. Here is some code
 that uses it. 
 
   .. code-block:: cpp
@@ -203,10 +205,11 @@ generates a build environment for Visual Studio™ for ARM™ devices.
 Summary
 =======
 
-The goal of this chapter was to enable the reader to quickly draw benefit from
-Quex.  However, what we have learned from "Faust" is that the temptations of
-functional ignorance are evil in nature. The following chapters shall pave the
-way of virtue providing insights to safely contain lexical analyzer generation.
+The goal of this tiny chapter was to make it possible to quickly benefit from
+Quex.  However, recalling the quote from "Faust", it was the devil who brings
+up the temptations of functional ignorance. For the sake of virtue and to avoid
+the dangers of deficient expertise, the following chapters shall provide
+insights to safely contain lexical analyzer generation.
  
 .. epigraph::
 

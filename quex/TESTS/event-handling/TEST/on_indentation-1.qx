@@ -3,7 +3,7 @@
 token { X; NEWLINE; }
 
 mode X :
-<indentation: ":" => bad; >
+<indentation: [ \t]*":" => bad; >
 {
     .+  => TK_X(Lexeme);
 
