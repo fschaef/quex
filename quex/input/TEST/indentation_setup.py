@@ -61,7 +61,7 @@ if "basic" in sys.argv:
     test("[\\v\\a] => newline;>")
     test("[\\v\\a] => suppressor;>")
     test("[\\v\\a] => bad;>")
-    test("[\\v\\a] => comment;>")
+    test("[\\v\\a] => suspend;>")
     test(">")
     test("[\\v\\a] =>")
     test("[\\v\\a] =>>")
@@ -70,34 +70,34 @@ elif "twice" in sys.argv:
     test("[\\v\\a] => whitespace;\n[\\t] => whitespace;>")
     test("[\\v\\a] => newline;\n[\\t] => newline;>")
     test("[\\v\\a] => suppressor;\n[\\t] => suppressor;>")
-    test("[\\v\\a] => comment;\n[\\t] => comment;>")
+    test("[\\v\\a] => suspend;\n[\\t] => suspend;>")
     test("[\\v\\a] => bad;\n[\\t] => bad;>")
 
 elif "intersection" in sys.argv:
     test("[abc] => whitespace;\n[cde] => newline;>")
     test("[abc] => whitespace;\n[cde] => suppressor;>")
     test("[abc] => whitespace;\n[cde] => bad;>")
-    test("[abc] => whitespace;\n[cde] => comment;>")
+    test("[abc] => whitespace;\n[cde] => suspend;>")
 
     test("[abc] => bad;\n[cde] => newline;>")
     test("[abc] => bad;\n[cde] => suppressor;>")
     test("[abc] => bad;\n[cde] => whitespace;>")
-    test("[abc] => bad;\n[cde] => comment;>")
+    test("[abc] => bad;\n[cde] => suspend;>")
 
     test("[abc] => newline;\n[cde] => bad;>")
     test("[abc] => newline;\n[cde] => suppressor;>")
     test("[abc] => newline;\n[cde] => whitespace;>")
-    test("[abc] => newline;\n[cde] => comment;>")
+    test("[abc] => newline;\n[cde] => suspend;>")
 
     test("[abc] => suppressor;\n[cde] => bad;>")
     test("[abc] => suppressor;\n[cde] => whitespace;>")
     test("[abc] => suppressor;\n[cde] => newline;>")
-    test("[abc] => suppressor;\n[cde] => comment;>")
+    test("[abc] => suppressor;\n[cde] => suspend;>")
 
-    test("[abc] => comment;\n[cde] => bad;>")
-    test("[abc] => comment;\n[cde] => whitespace;>")
-    test("[abc] => comment;\n[cde] => newline;>")
-    test("[abc] => comment;\n[cde] => suppressor;>")
+    test("[abc] => suspend;\n[cde] => bad;>")
+    test("[abc] => suspend;\n[cde] => whitespace;>")
+    test("[abc] => suspend;\n[cde] => newline;>")
+    test("[abc] => suspend;\n[cde] => suppressor;>")
 
 elif "intersection-2" in sys.argv:
 

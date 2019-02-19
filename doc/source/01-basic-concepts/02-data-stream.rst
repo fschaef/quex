@@ -9,9 +9,8 @@ Sequential Data Streams
 
 This section delivers precise definitions to be used in this text for the terms
 grapheme, glyph, character, letter, code point, code unit, and buffer element
-type. The reason for that is to provide a solid basis of discussion, since
-those terms often have slightly different meanings in different fields of
-science.
+type. This shall provide a solid basis of discussion, since those terms often
+have slightly different meanings in different fields of science.
 
 Grapheme:
     A minimally distinctive unit of writing in the context of a particular 

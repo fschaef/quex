@@ -31,7 +31,7 @@ Exception!
 (4)
 ::
 [abc] => whitespace;
-[cde] => comment;>
+[cde] => suspend;>
 ::
 
 test_string:2:error: The beginning character set defined in 'begin(comment to newline)' intersects
@@ -71,7 +71,7 @@ Exception!
 (8)
 ::
 [abc] => bad;
-[cde] => comment;>
+[cde] => suspend;>
 ::
 
 test_string:2:error: The beginning character set defined in 'begin(comment to newline)' intersects
@@ -111,7 +111,7 @@ Exception!
 (12)
 ::
 [abc] => newline;
-[cde] => comment;>
+[cde] => suspend;>
 ::
 
 test_string:2:error: The beginning character set defined in 'begin(comment to newline)' intersects
@@ -151,7 +151,7 @@ Exception!
 (16)
 ::
 [abc] => suppressor;
-[cde] => comment;>
+[cde] => suspend;>
 ::
 
 test_string:2:error: The beginning character set defined in 'begin(comment to newline)' intersects
@@ -160,7 +160,7 @@ Exception!
 
 (17)
 ::
-[abc] => comment;
+[abc] => suspend;
 [cde] => bad;>
 ::
 
@@ -170,7 +170,7 @@ Exception!
 
 (18)
 ::
-[abc] => comment;
+[abc] => suspend;
 [cde] => whitespace;>
 ::
 
@@ -180,7 +180,7 @@ Exception!
 
 (19)
 ::
-[abc] => comment;
+[abc] => suspend;
 [cde] => newline;>
 ::
 
@@ -190,7 +190,7 @@ Exception!
 
 (20)
 ::
-[abc] => comment;
+[abc] => suspend;
 [cde] => suppressor;>
 ::
 

@@ -178,7 +178,8 @@ width (see :ref:`sec_linen_and_column_counting`).
    
    .. code-block:: cpp
    
-      <indentation: ([ ]*(":"[^\n:]+":"))* => whitespace; >
+      <indentation: 
+       ([ \t]|"/*"([^*]|\*+[^*/])*\*+"/")+ => whitespace; >
 
    Thus, the following input still produces an ``INDENT`` in the second line,
    because anything before ``print`` is ignored. Its indentation is the same as
@@ -189,7 +190,7 @@ width (see :ref:`sec_linen_and_column_counting`).
        :emphasize-lines: 2,3
    
        if True:⏎
-       ␣␣:german:␣␣print "hallo welt"⏎
+       ␣/*german*/␣print "hallo welt"⏎
        ␣␣␣␣␣␣␣␣␣␣␣␣print "ich bin wie du"⏎
 
 The first example explains basic indentation counting mechanisms.

@@ -8,12 +8,12 @@ namespace Test {
     public:
         uint32_t              id;
 
-        int   _line_n;
-        int   line_number() const              { return _line_n; }
-        void  set_line_number(const int Value) { _line_n = Value; }
-        int  _column_n;
-        int  column_number() const              { return _column_n; }
-        void set_column_number(const int Value) { _column_n = Value; }
+        int   line_n;
+        int   line_number() const              { return line_n; }
+        void  set_line_number(const int Value) { line_n = Value; }
+        int  column_n;
+        int  column_number() const              { return column_n; }
+        void set_column_number(const int Value) { column_n = Value; }
 
     };
 

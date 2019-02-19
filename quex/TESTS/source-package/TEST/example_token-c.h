@@ -4,8 +4,8 @@
 typedef struct MyToken_tag {
     uint32_t    id;
 
-    size_t _line_n;
-    size_t _column_n;
+    size_t line_n;
+    size_t column_n;
 } MyToken;
 
 extern void MyToken_copy(MyToken* me, const MyToken* Other);

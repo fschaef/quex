@@ -41,17 +41,18 @@ ac*b  => newline;
 ::
 
 Whitespace:
-    'c', 'e'
+    init-state = 0L
+    00000 
+         == 'c', 'e' ==> 00001
+        
+    00001 A
 Newline:
     init-state = 0L
-        
     00000 
          == 'a' ==> 00001
-    00001 
         
+    00001 
          == 'b' ==> 00002
-
-
          == 'c' ==> 00001
         
     00002 A

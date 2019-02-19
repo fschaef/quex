@@ -6,7 +6,7 @@ token {
 mode X :
 <indentation: 
     (\r\n)|\n"Newline" => newline; 
-    [ \t] => whitespace; 
+    [ \t]* => whitespace; 
 >
 {
     \n => QUEX_TKN_A;

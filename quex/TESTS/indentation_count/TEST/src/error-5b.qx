@@ -7,7 +7,7 @@ mode X :
 <indentation: 
     \n        => suppressor; 
     (\r\n)|\n => newline; 
-    [ \t]     => whitespace; 
+    [ \t]+     => whitespace; 
 >
 {
     _ => QUEX_TKN_A;

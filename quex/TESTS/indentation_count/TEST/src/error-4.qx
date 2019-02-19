@@ -6,7 +6,7 @@ token {
 mode X :
 <indentation: 
     \\|_  => suppressor; 
-    [ \t] => whitespace; 
+    [ \t]+ => whitespace; 
 >
 {
     _ => QUEX_TKN_A;

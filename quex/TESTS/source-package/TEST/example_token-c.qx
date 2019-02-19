@@ -23,9 +23,9 @@ token_type {
 #include <pkg/lib/lexeme/converter-from-lexeme>
    }
    standard {
-        id            : uint32_t;
-        line_number   : size_t;
-        column_number : size_t;
+        id       : uint32_t;
+        line_n   : size_t;
+        column_n : size_t;
    }
    distinct {
        text   :  const EasyLexer_lexatom_t*;
@@ -64,8 +64,8 @@ token_type {
                               * (QUEX_NAME(lexeme_length)(Other.text) + 1));
         }
         self.number = Other.number;
-        self._line_n     = Other._line_n;
-        self._column_n = Other._column_n;
+        self.line_n     = Other.line_n;
+        self.column_n = Other.column_n;
    }
 
    take_text {

@@ -15,13 +15,17 @@ test_string:1:error: End of file reached while parsing 'indentation' section.
 (4) |[\v\a] => bytespace|
 
 test_string:1:error: Unrecognized specifier 'bytespace'.
-test_string:1:error: Acceptable: whitespace, comment, newline, suppressor, bad.
+test_string:1:error: Acceptable: whitespace, suspend, newline, suppressor, bad.
 Exception!
 
 (5) |[\v\a] => newline;>|
 
 Whitespace:
-    '\t', ' '
+    init-state = 0L
+    00000 
+         == '\t', ' ' ==> 00001
+        
+    00001 A
 Newline:
     init-state = 0L
     00000 
@@ -33,7 +37,11 @@ Newline:
 (6) |[\v\a] => suppressor;>|
 
 Whitespace:
-    '\t', ' '
+    init-state = 0L
+    00000 
+         == '\t', ' ' ==> 00001
+        
+    00001 A
 Newline:
     init-state = 0L
     00000 
@@ -64,9 +72,17 @@ Suppressed Nl:
 (7) |[\v\a] => bad;>|
 
 Whitespace:
-    '\t', ' '
+    init-state = 0L
+    00000 
+         == '\t', ' ' ==> 00001
+        
+    00001 A
 Bad:
-    '\a', '\v'
+    init-state = 0L
+    00000 
+         == '\a', '\v' ==> 00001
+        
+    00001 A
 Newline:
     init-state = 0L
     00000 
@@ -81,10 +97,14 @@ Newline:
     00003 A
 
 
-(8) |[\v\a] => comment;>|
+(8) |[\v\a] => suspend;>|
 
 Whitespace:
-    '\t', ' '
+    init-state = 0L
+    00000 
+         == '\t', ' ' ==> 00001
+        
+    00001 A
 Newline:
     init-state = 0L
     00000 
@@ -108,7 +128,11 @@ Comment:
 (9) |>|
 
 Whitespace:
-    '\t', ' '
+    init-state = 0L
+    00000 
+         == '\t', ' ' ==> 00001
+        
+    00001 A
 Newline:
     init-state = 0L
     00000 

@@ -4,42 +4,76 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-Lexical Analyzers
-=================
+Lexical Analysis
+================
 
-Information is that what informs :cite:`wiki:Information`. It contains
+What is lexical analysis? It has something to do with *information*,
+*information storage*, *knowledge*, *communication*, and it requires some
+type of *encoding*.  This section explores the role of *lexical analysis*
+and briefly displays its foundations.
+
+Information is what informs :cite:`wiki:Information`. It contains
 knowledge, to be observed by a conscious observer, or data to be processed.
 The information content, i.e. the entropy :cite:`Shannon1951`, is only
 different from zero, if it is present in its source and lacks at its
 destination.  Thus, information only exists in the context of information
-transfer over space and time. 
+transfer over space and time. Effective information transfer is the basis for
+any kind of cooperation. This is true for a beehive, an ant colony, human
+civilization, or autonomous robots.
 
 Non-ephemeral information transfer either relies on 'pictures' or 'scriptures'.
 Pictures convey information very efficiently relying on the recipient's
 intuition [#f3]_.  This implies that source and drain must share a cultural
-context [#f4]_.  In the context of computer vision, pictures are a useful to
-describe configurations of objects :cite:`Szeliski2010computer`.  However, the
-space of describable things is restricted by the set of objects which are known
-to source and drain.
+context [#f4]_.  However, the space of describable things is restricted by the
+set of objects which are known to source and drain. Early writing systems, so
+called 'proto-writings', evolved around the 7th millennium BCE from mnemonic
+graphs :cite:`Robinson2009writing`.
 
-A scripture :cite:`Fischer2003`, i.e. a sequential symbol flow, requires knowledge
-of the language being used.  However, the range of describable things extends
-beyond the set of known objects. New concepts may be associated with new words
-relying on known objects and their relations in a formal and distinct manner.
-The range of possible statements  even exceeds what is imaginable. The distinct
-and precise nature of a formal sequential language makes it the prime candidate
-for information transfer over space and time. Quex supports this type of
-communication by the generation of interpreters of sequential data streams.
+A writing system in general :cite:`Fischer2003` requires
+knowledge of the language being used.  However, the range of describable things
+extends beyond the set of known objects. New concepts may be associated with
+new words relying on known objects and their relations in a formal and distinct
+manner.  The range of possible statements  even exceeds what is imaginable.
+With its distinct and precise nature, a formal sequential language becomes the
+prime candidate for information transfer over space and time. Its applications
+range from conservation of early human thought and history to the programming
+languages of our days.
 
-Sequential data streams are traditionally associated with a stream of letters.
-In phonemic writing systems :cite:`CoulmanFlorian1989`, such as Latin, Arabic,
-Hebrew, etc. letters correspond to graphemes representing sounds. The
-letters of DNA are the four nucleotide bases A (adenine), C (cytosine), G
+Information transfer based on sequential data streams, however, not only exist
+in man made constructs. With the discovery of *nuclein* in the 1860's by
+Friedrich Miescher :cite:`Dahm2005FriedrichMA`, and the discovery of the double
+helical structure of DNA molecules by Rosalind Franklin, James Watson, and
+Francis Crick in the 1950's :cite:`ridley2006francis`, it has become evident
+that the genetic code with all the instructions for protein construction in
+living organisms, is indeed encoded in a sequential data stream.  Understanding
+the genetic code has become a field of its own, namely *bioinformatics*.
+
+Human writing systems developed out of idiographs, over proto-writing systems,
+towards phonetic oriented writings systems such as Hebrew, Arabic and
+Latin :cite:`CoulmanFlorian1989`.  At the beginning was the concept of a
+limited set of symbols as something that could be comprised by a learner.
+At the beginning, the symbols were rather large in number and developed
+more and more into smaller sets, so called alphabets. In nature, the genetic code
+uses an alphabet of for nucleotide basis, namely A (adenine), C (cytosine), G
 (guanine), and T (thymine) :cite:`pevsner2015bioinformatics`
-:cite:`searls1992linguistics`.  Letters in digital transmission frames are
-bytes or bits. In general terms, lexical analysis detects configurations of
-letters and reports accordingly atomic meanings.  The subsequent section
-shows an approach to interpret sequential data streams. 
+:cite:`searls1992linguistics`.  Computers of these days apply a minimal 
+alphabet of two letters: 0 and 1. 
+                            
+Flexibility and efficiency of writing systems increased as alphabets became
+smaller. Accordingly, new writing systems enacted dramatic turning points in 
+cultural development.  Phonetic writing systems and resulted in achievements 
+such as medicine, philosophy, a legal code, and early mathematics. 
+With the reduction of an alphabet to 0 and 1 an unprecedented volume of 
+knowledge is exchanged world-wide resulting in technologies that were
+unthinkable in the early 20th century.
+
+Sending of information requires to imprint letters into physical substance, for
+example, by engraving letters in a stone, by magnetizing ferromagnetic material
+on a hard-drive, or by shaping electromagnetic waves.  Letters exist then as
+physical patterns which need to be recognized where information is
+to be received. The process of deriving atomic chunks of meaning, such as words
+and numbers, from a stream of letters is *lexical analysis*. It is the very
+first step where information emerges from physical substance.
 
 State Machines
 --------------
@@ -152,19 +186,23 @@ the longest match approach.
 
 .. rubric:: Footnotes
 
-.. [#f1] Indeed, Quex first produces a so called NFA that combines all
+
+   [#f1] Indeed, Quex first produces a so called NFA that combines all
          concurrent pattern matches in one single state machine. Then, 
          it applies powerset construction :cite:`Rabin:1959:FAD` to generate 
          a state machine where only one state is active at a time.
 
-.. [#f2] In computer science, the expression 'lexeme' corresponds to a 'form of
+   [#f2] In computer science, the expression 'lexeme' corresponds to a 'form of
          a lexeme' in linguistics.
 
-.. [#f3] The popularity of the phrase *"A picture is worth a thousand words"*
+   [#f3] The popularity of the phrase *"A picture is worth a thousand words"*
          :cite:`TessFlanders1911` documents the human's comfort conveying 
-         information in pictures.
+         information in pictures.  *Computer vision* :cite:`Szeliski2010computer` 
+         in contrast to *lexical analysis* derives information from pictures. 
+         Here, the image processor becomes the interface between the physical world 
+         and the world of information. 
 
-.. [#f4] Buttons in graphical user interfaces are a good example. At the
+   [#f4] Buttons in graphical user interfaces are a good example. At the
          time of this writing, the 'save' button is often symbolized by a 
          storage diskette. The generation of our kids might not be able to
          associate this symbol with any meaning, simply because diskettes

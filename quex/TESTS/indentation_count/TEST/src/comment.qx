@@ -10,12 +10,11 @@ repeated_token {
 
 mode X :
 <indentation: 
-   "^"                        => suppressor;
-   "#"([^\n]|"\\\n")+"\n"     => suspend;
-   "/*"([^*]|\*+[^*/])*\*+"/" => suspend;
-   [ :\t]                     => whitespace;  /* Grid of '\t' is determined by counter. */
+   "^"     => suppressor;
+   "#"     => suspend;
+   ([ :\t]|("/*"[^*]*"*/"))+ => whitespace;  /* Grid of '\t' is determined by counter. */
 >
-<skip: [ \t] >
+<skip:       [ \t] >
 <skip_range: "/*" "*/">
 <skip_range: "#"  "\n">
 {
