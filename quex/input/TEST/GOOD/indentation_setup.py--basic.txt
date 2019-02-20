@@ -26,6 +26,7 @@ Whitespace:
          == '\t', ' ' ==> 00001
         
     00001 A
+         == '\t', ' ' ==> 00001
 Newline:
     init-state = 0L
     00000 
@@ -42,6 +43,7 @@ Whitespace:
          == '\t', ' ' ==> 00001
         
     00001 A
+         == '\t', ' ' ==> 00001
 Newline:
     init-state = 0L
     00000 
@@ -77,6 +79,7 @@ Whitespace:
          == '\t', ' ' ==> 00001
         
     00001 A
+         == '\t', ' ' ==> 00001
 Bad:
     init-state = 0L
     00000 
@@ -105,6 +108,7 @@ Whitespace:
          == '\t', ' ' ==> 00001
         
     00001 A
+         == '\t', ' ' ==> 00001
 Newline:
     init-state = 0L
     00000 
@@ -133,6 +137,7 @@ Whitespace:
          == '\t', ' ' ==> 00001
         
     00001 A
+         == '\t', ' ' ==> 00001
 Newline:
     init-state = 0L
     00000 

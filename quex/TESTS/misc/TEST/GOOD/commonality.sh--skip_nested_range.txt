@@ -1,3 +1,3 @@
-interfere/skip_nested_range.qx:2:error: The pattern '<skip_nested_range opener>' has lower priority but
-interfere/skip_nested_range.qx:3:error: pattern '"/*-"' may outrun it.
-interfere/skip_nested_range.qx:3:error: ('--suppress 4' to avoid this message)
+interfere/skip_nested_range.qx:2:warning: The pattern '<skip_nested_range opener>' has higher precedence but
+interfere/skip_nested_range.qx:3:warning: pattern '"/*-"' may outrun it.
+interfere/skip_nested_range.qx:3:warning: ('--suppress 4' to avoid this message)

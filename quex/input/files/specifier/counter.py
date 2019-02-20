@@ -7,6 +7,7 @@ from   quex.input.code.base                           import SourceRef, \
 from   quex.engine.state_machine.core                 import DFA  
 import quex.engine.state_machine.construction.sequentialize as sequentialize
 import quex.engine.state_machine.construction.repeat        as repeat
+import quex.engine.state_machine.algebra.difference   as     difference    
 import quex.engine.state_machine.algorithm.beautifier as     beautifier    
 import quex.engine.state_machine.check.swallow        as     swallow
 import quex.engine.state_machine.check.outrun         as     outrun
@@ -280,8 +281,15 @@ class IndentationCount_Prep(CountBase_Prep):
         """Try to define default whitespace ' ' or '\t' if their positions
         are not yet occupied in the count_command_map.
         """
-        sm = DFA.from_character_set(NumberSet.from_integer_list([ord(' '), ord('\t')]))
-        return beautifier.do(repeat.do(sm, 1))
+        sm_whitespace = DFA.from_character_set(NumberSet.from_integer_list([ord(' '), ord('\t')]))
+        sm_whitespace = beautifier.do(repeat.do(sm_whitespace, 1))
+        if self.sm_badspace.get() is not None:
+            sm_whitespace = difference.do(sm_whitespace, self.sm_badspace.get())
+            if    sm_whitespace.is_Empty() \
+               or outrun.do(self.sm_badspace.get(), sm_whitespace):
+                error.log("Cannot define default 'whitespace' in the frame of the given\n"
+                          "definition of 'bad'.", self.sm_badspace.sr)
+        return sm_whitespace
 
     def _consistency_check(self):
         assert self.sm_whitespace.set_f()

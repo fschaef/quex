@@ -20,9 +20,9 @@ memento_unpack { printf("((A)) 7"); }
 
 token_type {
    standard {
-        id            : uint32_t;
-        line_number   : size_t;
-        column_number : size_t;
+        id       : uint32_t;
+        line_n   : size_t;
+        column_n : size_t;
    }
     constructor    { printf("((A)) 23"); }
     destructor     { printf("((A)) 24"); }
@@ -45,7 +45,7 @@ token_type {
 }
 
 mode BASE 
-: <skip_range:"/*" "*/"> <indentation: [\t] => bad; > {
+: <skip_range:"/*" "*/"> <indentation: [ ]+ => whitespace; [\t] => bad; > {
     on_entry             { printf("((A)) 45"); }
     on_exit              { printf("((A)) 46"); }
     on_indent            { printf("((A)) 47"); }

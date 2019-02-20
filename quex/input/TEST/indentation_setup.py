@@ -48,8 +48,8 @@ def test(Text):
     if descr is not None: print descr
     print
 
-if 0:
-    test("[abc] => bad;\n[cde] => newline;>")
+if False:
+    test("[\\v\\a] => whitespace")
     sys.exit()
 
 if "basic" in sys.argv:

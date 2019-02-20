@@ -4,5 +4,5 @@ if [[ $1 == "--hwut-info" ]]; then
     exit
 fi
 
-quex -i token_type-member-name.qx --suppress 15 # --debug-exception
+quex --nts -i token_type-member-name.qx --suppress 15 # --debug-exception
 rm -rf Lexer

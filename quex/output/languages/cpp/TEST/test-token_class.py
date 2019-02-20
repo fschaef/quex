@@ -16,6 +16,9 @@ blackboard.setup.output_token_id_file_ref = "token-ids.h"
 blackboard.setup.token_class_name        = ""
 blackboard.setup.token_class_name_space  = ""
 blackboard.setup.token_class_name_safe   = ""
+blackboard.setup.token_class_support_token_stamp_line_n_f = False
+blackboard.setup.token_class_support_token_stamp_column_n_f = False
+blackboard.setup.__no_token_class_support_token_stamp_f = True
 blackboard.setup.language_db             = languages.db["C++"]()
 blackboard.setup.language_db.extension_db = blackboard.setup.language_db.all_extension_db[""]
 

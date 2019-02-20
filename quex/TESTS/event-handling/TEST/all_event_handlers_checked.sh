@@ -4,7 +4,7 @@ if [[ $1 == "--hwut-info" ]]; then
     exit
 fi
 # Extract the names of all event handlers available in Quex.
-handlers=$(cat /home/fschaef/prj/quex/trunk/quex/blackboard.py \
+handlers=$(cat $QUEX_PATH/quex/blackboard.py \
            | awk 'BEGIN { show_f=0; } /standard_incidence_db *=/ { show_f = 1; } /^}/ { if( show_f ) show_f=0; } { if( show_f ) print; }' \
            | grep E_IncidenceIDs \
            | awk '{ a = $1; gsub(":", "", a); gsub("\"", "", a); print a; }' \

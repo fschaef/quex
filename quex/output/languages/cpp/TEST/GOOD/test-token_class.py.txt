@@ -44,6 +44,11 @@ public:
     MeinToken& operator=(const MeinToken& That);
     virtual ~MeinToken();
 
+public:
+    QUEX_TYPE_TOKEN_ID                               id;
+    $$<token-stamp-line>   QUEX_TYPE_TOKEN_LINE_N    line_n;$$
+    $$<token-stamp-column> QUEX_TYPE_TOKEN_COLUMN_N  column_n;$$
+
 
 #   line 5 "a string"
     std::string      my_name;
@@ -88,7 +93,6 @@ public:
 
     } content;
 
-public:
 
 #   line 11 "a string"
     short            get_index() const                           { return content.data_0.index; }
@@ -137,25 +141,6 @@ public:
     { id = ID; content.who_is_that = Value0; }
 
 
-    public:
-        /* _line_n, _column_n, and id are public, so that the token policy 
-         * can access it. making it private would imply complications for 
-         * user customized token classes. The token policies should be the
-         * same for C and Cpp.                                               */
-        QUEX_TYPE_TOKEN_ID    id;
-
-$$<token-stamp-line>---------------------------------------------------------
-    public:
-        QUEX_TYPE_TOKEN_LINE_N    _line_n;
-        QUEX_TYPE_TOKEN_LINE_N    line_number() const                                 { return _line_n; }
-        void                      set_line_number(const QUEX_TYPE_TOKEN_LINE_N Value) { _line_n = Value; }
-$$-----------------------------------------------------------------------------
-$$<token-stamp-column>---------------------------------------------------------
-    public:
-        QUEX_TYPE_TOKEN_COLUMN_N  _column_n;
-        QUEX_TYPE_TOKEN_COLUMN_N  column_number() const                                   { return _column_n; }
-        void                      set_column_number(const QUEX_TYPE_TOKEN_COLUMN_N Value) { _column_n = Value; }
-$$-----------------------------------------------------------------------------
     public:
 #   define self (*this)
 
@@ -278,8 +263,8 @@ QUEX_NAME_TOKEN(copy)(MeinToken* __this, const MeinToken* __That)
    /* If the user even misses to copy the token id, then there's
     * something seriously wrong.                                 */
    __quex_assert(__this->id == __That->id);
-   $$<token-stamp-line>   __quex_assert(__this->_line_n == __That->_line_n);$$
-   $$<token-stamp-column> __quex_assert(__this->_column_n == __That->_column_n);$$
+   $$<token-stamp-line>   __quex_assert(__this->line_n   == __That->line_n);$$
+   $$<token-stamp-column> __quex_assert(__this->column_n == __That->column_n);$$
 }
 
 $$<token-take-text>------------------------------------------------------------

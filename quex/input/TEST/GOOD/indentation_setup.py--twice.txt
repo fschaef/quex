@@ -4,21 +4,9 @@
 [\t] => whitespace;>
 ::
 
-Whitespace:
-    '\a', '\t', '\v'
-Newline:
-    init-state = 0L
-    00000 
-         == '\n' ==> 00001
-         == '\r' ==> 00002
-        
-    00001 A
-        
-    00002 
-         == '\n' ==> 00003
-        
-    00003 A
-
+test_string:2:error: 'whitespace' has been defined before;
+test_string:1:error: at this place.
+Exception!
 
 (2)
 ::
@@ -42,79 +30,54 @@ Exception!
 
 (4)
 ::
-[\v\a] => comment;
-[\t] => comment;>
+[\v\a] => suspend;
+[\t] => suspend;>
 ::
 
+<command line>:-1:warning: 'whitespace' may swallow what is matched by 'suspend'.
+test_string:2:warning: as defined here.
 Whitespace:
-    ' '
+    init-state = 0L
+    00000 
+         == '\t', ' ' ==> 00001
+        
+    00001 A
+         == '\t', ' ' ==> 00001
 Newline:
     init-state = 0L
     00000 
          == '\n' ==> 00001
+        
          == '\r' ==> 00002
-        
     00001 A
-        
     00002 
          == '\n' ==> 00003
-        
     00003 A
 Comment:
     init-state = 0L
-    00000 
-         == '\a', '\v' ==> 00001
         
+    00000 
+        
+         == '\a', '\v' ==> 00001
     00001 A
+        
 Comment:
     init-state = 0L
     00000 
          == '\t' ==> 00001
-        
     00001 A
-
-
+        
 (5)
 ::
 [\v\a] => bad;
 [\t] => bad;>
-        
 ::
         
-Whitespace:
-    ' '
-        
-Bad:
-    '\a', '\t', '\v'
-Newline:
-    init-state = 0L
-    00000 
-        
-         == '\n' ==> 00001
-         == '\r' ==> 00002
-    00001 A
-    00002 
-         == '\n' ==> 00003
-        
-    00003 A
+test_string:2:error: 'bad' has been defined before;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+test_string:1:error: at this place.
+Exception!
 
 
 
