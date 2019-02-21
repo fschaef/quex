@@ -906,7 +906,7 @@ quex/input/TEST                                                      <no date>
                              intersection ............................[OK]
                              intersection-2 ..........................[OK]
                              non-numeric .............................[OK]
-                             twice .................................[FAIL]
+                             twice ...................................[OK]
 
  * Quex Queries:
 
@@ -964,12 +964,10 @@ quex/input/TEST                                                      <no date>
                         Some-2 .......................................[OK]
                         Twice ........................................[OK]
                         Twice-2 ......................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] indentation_setup.py _ twice
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                   Acceptance Conditions: Begin/End of Stream                   
@@ -1073,17 +1071,15 @@ quex/TESTS/did-you-mean/TEST                                         <no date>
  * Command line arguments
         command-line-args.sh .........................................[OK]
  * Explicit Token Type Member Assignment
-        token_type-member-name.sh ..................................[FAIL]
+        token_type-member-name.sh ....................................[OK]
  * UCS Character Code Names
         ucs-character-name.sh 1 ......................................[OK]
                               2 ......................................[OK]
                               3 ......................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] token_type-member-name.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                              Documentation Checks                              
@@ -1091,22 +1087,16 @@ quex/TESTS/did-you-mean/TEST                                         <no date>
 quex/TESTS/documentation/TEST                                        <no date>
 -------------------------------------------------------------------------------
  * Command Line Option Documentation
-        command_line_options-verify-doc.py man .....................[FAIL]
-                                           sphinx ..................[FAIL]
+        command_line_options-verify-doc.py man .......................[OK]
+                                           sphinx ....................[OK]
  * Completeness of Event Handler description
-        event_handlers.py error-flags .........................[NO OUTPUT]
-                          existing .................................[FAIL]
-                          mentioned ...........................[NO OUTPUT]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] command_line_options-verify-doc.py _ man
-                                            \__ sphinx
-    [FAIL] event_handlers.py _ error-flags
-                           \__ existing
-                           \__ mentioned
+        event_handlers.py error-flags ................................[OK]
+                          existing ...................................[OK]
+                          mentioned ..................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                    Drop Out                                    
@@ -1164,7 +1154,7 @@ Error:
 quex/TESTS/event-handling/TEST                                       <no date>
 -------------------------------------------------------------------------------
  * Check whether all event handlers from 'blackboard.py' are tested.
-        all_event_handlers_checked.sh ..............................[FAIL]
+        all_event_handlers_checked.sh ................................[OK]
  * Customized 'on_buffer_before_change' event.
         on_buffer_before_change.qx empty .............................[OK]
                                    twice .............................[OK]
@@ -1217,7 +1207,7 @@ quex/TESTS/event-handling/TEST                                       <no date>
         on_indentation-2.qx n-dedent .................................[OK]
     Without N x DEDENT
         on_indentation-1.qx ind-bad ..................................[OK]
-                            ind-bad-dedent .........................[FAIL]
+                            ind-bad-dedent ...........................[OK]
                             ind-good .................................[OK]
 
  * Matching:
@@ -1243,7 +1233,6 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] all_event_handlers_checked.sh
     [FAIL] on_bad_lexatom-utf8-loop.qx _ utf8-indent-bad-2nd
                                      \__ utf8-indent-bad-3rd
                                      \__ utf8-indent-comment
@@ -1251,7 +1240,6 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                      \__ utf8-indent-suppressed
                                      \__ utf8-indent-whitespace-2nd
                                      \__ utf8-indent-whitespace-3rd
-    [FAIL] on_indentation-1.qx _ ind-bad-dedent
 ===============================================================================
                                                                                
                                  Include Stack                                 
@@ -1290,7 +1278,7 @@ quex/TESTS/indentation_count/TEST                                    <no date>
                          4 ...........................................[OK]
                          5 ...........................................[OK]
                          5b ..........................................[OK]
-                         6 ...........................................[OK]
+                         6 .........................................[FAIL]
  * Customized Event Handlers
         comment.sh bash ..............................................[OK]
                    c .................................................[OK]
@@ -1313,6 +1301,7 @@ quex/TESTS/indentation_count/TEST                                    <no date>
     [FAIL] bad.sh _ customized
                 \__ customized-2
                 \__ default
+    [FAIL] commonalities.sh _ 6
 ===============================================================================
                                                                                
                     Testing general patterns for 'loopers'                     
@@ -1433,11 +1422,11 @@ quex/TESTS/misc/TEST                                                 <no date>
         debug_show.sh ................................................[OK]
  * Inadmissible commonalities
         commonality.sh indentation-newline ...........................[OK]
-                       mix .........................................[FAIL]
+                       mix ...........................................[OK]
                        mix2 ..........................................[OK]
                        skip ..........................................[OK]
-                       skip_nested_range ...........................[FAIL]
-                       skip_range ..................................[FAIL]
+                       skip_nested_range .............................[OK]
+                       skip_range ....................................[OK]
  * Provoque overflow and automatic buffer resize
         overflow-and-reallocate.sh included ..........................[OK]
                                    plain .............................[OK]
@@ -1447,6 +1436,9 @@ quex/TESTS/misc/TEST                                                 <no date>
         cmake-example.sh .............................................[OK]
  * Test code comments
         comment.sh ...................................................[OK]
+ * Testing the implementation of line number pragmas
+        line-number-pragma.sh qx .....................................[OK]
+                              source .................................[OK]
 
  * Challenges with Buffer Size 5:
 
@@ -1464,22 +1456,10 @@ quex/TESTS/misc/TEST                                                 <no date>
                                                      PRE_X ...........[OK]
                                                      PRE_X_DTC .......[OK]
                                                      PRE_X_PC ........[OK]
-
- * line-number-pragma.qx:
-
-    24:error: Member name 'line_number' not allowed in token_type section 'standard'.
-        line-number-pragma.sh qx ...................................[FAIL]
-                              source ...............................[FAIL]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] commonality.sh _ mix
-                        \__ skip_nested_range
-                        \__ skip_range
-    [FAIL] line-number-pragma.sh _ qx
-                               \__ source
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                      Reset                                     
@@ -2975,7 +2955,7 @@ quex/output/languages/cpp/TEST                                       <no date>
         name_replacement.py C ........................................[OK]
                             C++ ......................................[OK]
  * Token Class Template
-        test-token_class.py ........................................[FAIL]
+        test-token_class.py ..........................................[OK]
 
  * Character Counter:
 
@@ -3015,12 +2995,10 @@ quex/output/languages/cpp/TEST                                       <no date>
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-token_class.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                        Code Generation for Graphviz/Dot                        
@@ -3647,17 +3625,17 @@ SUMMARY:
         3  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
         4  4     [FAIL] ........../counter/TEST                                       
-        1  5     [FAIL] ........../did-you-mean/TEST                                  
-        5  5     [FAIL] ........../documentation/TEST                                 
+           5       [OK] ........../did-you-mean/TEST                                  
+           5       [OK] ........../documentation/TEST                                 
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-        9  48    [FAIL] ........../event-handling/TEST                                
+        7  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
-        3  21    [FAIL] ........../indentation_count/TEST                             
+        4  21    [FAIL] ........../indentation_count/TEST                             
         1  12    [FAIL] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
-        5  35    [FAIL] ........../misc/TEST                                          
+           35      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            5       [OK] ........../token-class/TEST                                   
@@ -3694,20 +3672,20 @@ SUMMARY:
         1  34    [FAIL] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
-        1  58    [FAIL] ..../input/TEST                                               
+           58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
         1  36    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
-        1  33    [FAIL] .........../languages/cpp/TEST                                
+           33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _    ___            
-    |  ___|_ _(_) |___     | || |  / _ \     __  __
-    | |_ / _` | | / __|    | || |_| (_) |    \ \/ /
-    |  _| (_| | | \__ \    |__   _ \__, |     >  < 
-    |_|  \__,_|_|_|___/       |_|    /_/     /_/\_\
+     _____     _ _          _____  ____             
+    |  ___|_ _(_) |___     |___ / | ___|      __  __
+    | |_ / _` | | / __|      |_ \ |___ \      \ \/ /
+    |  _| (_| | | \__ \     ___) | ___) |      >  < 
+    |_|  \__,_|_|_|___/    |____/ |____/      /_/\_\
                                                                    (1815 tests)
 
 ===============================================================================

@@ -1,9 +1,3 @@
-..
-  Documentation for Quex; http://quex.sourceforge.net
-  Documentation License: Creative Commons BY-NC-ND
-  (C) 2005-2019 Frank-Rene Schaefer; 
-..
-
 Command Line Options
 ====================
 
@@ -222,7 +216,24 @@ Default: 0.0.0-pre-release
 
 Default: true (not disabled)
 
-.. cmdoption:: --no-count-lines 
+.. cmdoption:: --mode-stack-size, --mss 64
+
+    Size of the mode stack required for GOSUB/RETURN mode transitions.  
+
+    
+
+Default: 64
+
+.. cmdoption:: --indentation-stack-size, --indss 1024
+
+    Size of the indentation stack required for the off-side rule, i.e. indentation based block 
+    delimiters.  
+
+    
+
+Default: 1024
+
+.. cmdoption:: --no-count-lines, --ncl 
 
     Lets quex generate an analyzer without internal line counting.  
 
@@ -230,7 +241,7 @@ Default: true (not disabled)
 
 Default: true (not disabled)
 
-.. cmdoption:: --no-count-columns 
+.. cmdoption:: --no-count-columns, --ncc 
 
     Lets quex generate an analyzer without internal column counting.  
 
@@ -387,6 +398,31 @@ Default: false (disabled)
     
 
 Default: uint32_t
+
+.. cmdoption:: --no-token-stamp-line-count, --ntslc 
+
+    When supplied, tokens are not stamped with the *line* number of their occurence.  
+
+    
+
+Default: true (not disabled)
+
+.. cmdoption:: --no-token-stamp-column-count, --ntscc 
+
+    When supplied, tokens are not stamped with the *column* number of their occurence.  
+
+    
+
+Default: true (not disabled)
+
+.. cmdoption:: --no-token-stamp, --nts 
+
+    When supplied, tokens are neither stamped with *line* nor *column* number of their occurence. 
+     
+
+    
+
+Default: false (disabled)
 
 .. cmdoption:: --token-class-only, --tco 
 

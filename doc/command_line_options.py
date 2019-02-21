@@ -151,6 +151,15 @@ Option("mode_transition_check_f", None,
     During development this option should not be used. But the final lexical
     analyzer should be created with this option set. 
     """),
+Option("mode_stack_size", 64,
+    """
+    Size of the mode stack required for GOSUB/RETURN mode transitions.
+    """),
+Option("indentation_stack_size", 1024,
+    """
+    Size of the indentation stack required for the off-side rule, i.e.
+    indentation based block delimiters.
+    """),
 Option("count_line_number_f", None,
      """
      Lets quex generate an analyzer without internal line counting.
@@ -278,6 +287,21 @@ Option("token_id_type", "type name",
      macro \\v{QUEX_TYPE_TOKEN_ID}. This macro is to be used when a customized
      token class is defined. The types of Standard C99 'stdint.h' are encouraged.
      """),
+Option("token_class_support_token_stamp_line_n_f", None,
+       """
+       When supplied, tokens are not stamped with the *line* number of their 
+       occurence.
+       """),
+Option("token_class_support_token_stamp_column_n_f", None,
+       """
+       When supplied, tokens are not stamped with the *column* number of their 
+       occurence.
+       """),
+Option("__no_token_class_support_token_stamp_f", None,
+       """
+       When supplied, tokens are neither stamped with *line* nor *column* number 
+       of their occurence.
+       """),
 Option("token_class_only_f", None,
      """
      When specified, quex only creates a token class. This token class differs

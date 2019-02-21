@@ -28,7 +28,7 @@ if "--hwut-info" in sys.argv:
     sys.exit()
 
 
-doc_file_name   = "%s/doc/source/04-modes/event-handlers.rst" % os.environ["QUEX_PATH"] 
+doc_file_name   = "%s/doc/source/04-modes/05-event-handlers.rst" % os.environ["QUEX_PATH"] 
 
 ok_f = True
 count = 0
@@ -54,6 +54,8 @@ if "existing" in sys.argv:
             if name not in standard_incidence_db:
                 ok_f = False
                 print "%s: '%s' not a valid handler." % (file_name, name)
+    if not ok_f:
+        print "valid: handlers: ", sorted(standard_incidence_db.keys())
     print
 
 elif "mentioned" in sys.argv:

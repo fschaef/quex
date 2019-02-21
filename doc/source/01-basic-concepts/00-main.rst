@@ -26,7 +26,7 @@ talks about the *reader*, it actually addresses *you*.
 
    01-approach.rst
    02-data-stream.rst
-   the-process.rst
-   the-work.rst
+   03-the-process.rst
+   04-the-work.rst
    06-glossary.rst
    06-summary.rst

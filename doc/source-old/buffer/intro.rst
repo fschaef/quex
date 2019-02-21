@@ -62,11 +62,6 @@ following happens:
          occupies one byte. However, there are other codings with two
          or four bytes per character.
 
-.. [#f2] The iteration step basically consists then of an addition
-         of a constant integer to the input pointer and a dereferencing.
-         The addition of a constant integer is accomplished very 
-         efficiently by most modern CPUs.
-
 .. [#f3] If the end of file pointer is located inside the buffer region, this
          means that the last buffer load already took all content out of 
          the file under analysis. Since there is no more data left in the file,

@@ -386,7 +386,35 @@ Default: true (not disabled)
 
 
 .TP
-.BI "--no-count-lines "
+.BI "--mode-stack-size, --mss 64"
+
+.RS
+Size of the mode stack required for GOSUB/RETURN mode transitions. 
+
+
+.RE
+
+\.RS
+Default: 64
+.RE
+
+
+.TP
+.BI "--indentation-stack-size, --indss 1024"
+
+.RS
+Size of the indentation stack required for the off-side rule, i.e. indentation based block delimiters. 
+
+
+.RE
+
+\.RS
+Default: 1024
+.RE
+
+
+.TP
+.BI "--no-count-lines, --ncl "
 
 .RS
 Lets quex generate an analyzer without internal line counting. 
@@ -400,7 +428,7 @@ Default: true (not disabled)
 
 
 .TP
-.BI "--no-count-columns "
+.BI "--no-count-columns, --ncc "
 
 .RS
 Lets quex generate an analyzer without internal column counting. 
@@ -645,6 +673,48 @@ This macro is to be used when a customized token class is defined. The types of 
 
 \.RS
 Default: uint32_t
+.RE
+
+
+.TP
+.BI "--no-token-stamp-line-count, --ntslc "
+
+.RS
+When supplied, tokens are not stamped with the *line* number of their occurence. 
+
+
+.RE
+
+\.RS
+Default: true (not disabled)
+.RE
+
+
+.TP
+.BI "--no-token-stamp-column-count, --ntscc "
+
+.RS
+When supplied, tokens are not stamped with the *column* number of their occurence. 
+
+
+.RE
+
+\.RS
+Default: true (not disabled)
+.RE
+
+
+.TP
+.BI "--no-token-stamp, --nts "
+
+.RS
+When supplied, tokens are neither stamped with *line* nor *column* number of their occurence. 
+
+
+.RE
+
+\.RS
+Default: false (disabled)
 .RE
 
 
