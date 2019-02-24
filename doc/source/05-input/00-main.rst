@@ -36,6 +36,19 @@ subject to be explored in this chapter is *stream navigation*. It is shown how
 to easily maneuver the lexer's input position in the context of arbitrary
 configurations of byte loaders and lexatom loaders. 
 
+While this chapter explores the opportunities of the flexible input process
+design, the default application relying the the standard library remains
+trivial. In C, the initialization of the lexer follows the scheme below.
+
+.. code-block:: cpp
+
+     Lexer_from_file_name(&tlex, "example.txt", /* Converter */NULL);
+
+and in C++ by means of the constructor.
+
+.. code-block:: cpp
+
+     Lexer tlex("example.txt", /* Converter */NULL);
 
 .. toctree::
 

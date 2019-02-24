@@ -15,14 +15,11 @@ Contents:
    :maxdepth: 4
 
    00-make-it/00-main.rst
-
    01-basic-concepts/00-main.rst
-
    02-syntax/00-main.rst
-
    03-regular-expressions/00-main.rst
-
    04-modes/00-main.rst
+   05-input/00-main.rst
 
    algebra-and-arithmetic/main.rst
 
