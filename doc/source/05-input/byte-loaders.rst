@@ -1,9 +1,9 @@
 Byte Loaders
 ============
 
-Loading of new data happens, by default [#f1]_, without user interaction.  When the
-lexer runs out of data, it requests more from the lexatom loader. The lexatom
-loader, then requests more input from the byte loader. The byte loader
+Loading of new data happens, by default [#f1]_, without user interaction.  When
+the lexer runs out of data, it requests more from the lexatom loader. The
+lexatom loader, then requests more input from the byte loader. The byte loader
 interacts with the input source to get new data. This is shown in figure
 :ref:`fig_loading_process`. The raw data is passed to the lexatom loader who
 prepares it for the lexer and stores it in the buffer. 
@@ -36,6 +36,7 @@ trivial. The set of prepared byte loaders is shown in table
    ======================== ============================================
     ``ByteLoader_FILE``      C Standard I/O.
     ``ByteLoader_POSIX``     POSIX file I/O.
+    ``ByteLoader_OSAL``      OSAL file I/O.
     ``ByteLoader_stream``    C++ Standard I/O for type ``char``.
     ``ByteLoader_wstream``   C++ Standard I/O for type ``wchar_t``.
     ``ByteLoader_Memory``    Fast loading from plain memory.
@@ -77,7 +78,46 @@ allocated object, or ``NULL`` in case of failure.
 .. function:: LEXER_ByteLoader_POSIX_new(int fd);
 .. function:: LEXER_ByteLoader_POSIX_new_from_file_name(const char*);
 
-               
+    Low-level interaction for the POSIX Portable Operating System Interface
+    :cite:`ISO1993posix`.  This interface can be used on a large variety of
+    operating systems. Fully compliant operating systems are AIX, HP-UX, IRIX,
+    EulerOS, MacOS (since 10.5 Leopard), Solaris, Tru64, UnixWare, QNX
+    Neutrino, Inspur K-UX, and INTEGRITY. Mostly compliant are Android, BeOS
+    and Haiku, Contiki, Darwin, FreeBSD, illumos, Linux, LynxOS, MINIX, MPE/iX,
+    NetBSD, Nucleus RTOS, NuttX, OpenBSD, OpenSolaris, PikeOS RTOS, Redox,
+    RTEMS, SkyOS, Syllable, VSTa, VMware ESXi, VxWorks, and Xenix.
+
+    For operating system such as Windows, DOS, and others there are
+    adaptation layers available which mimic the POSIX APIs.
+
+.. describe:: OSAL file access layer.
+
+.. function:: LEXER_ByteLoader_OSAL_construct(me, OS_HandleFile fd);
+.. function:: LEXER_ByteLoader_OSAL_new(OS_HandleFile fd);
+.. function:: LEXER_ByteLoader_OSAL_new_from_file_name(const char*);
+
+   The OS Abstraction Layer (OSAL) is a minimalist library for embedded systems, 
+   developed originally by NASA :cite:``. The goal is to provide a set of function
+   wrappers that support the development of OS and platform independent software
+   components. Adaptations for many operating system exist from OpenSource as
+   well as commerical sources.
+
+.. describe:: C++ ``std::stream`` API.
+
+.. function:: LEXER_ByteLoader_stream_construct(me, std::istream* sh);
+.. function:: LEXER_ByteLoader_stream_new(std::istream* sh);
+.. function:: LEXER_ByteLoader_stream_new_from_file_name(const char* FileName);
+
+   Adaptations for the standard C++ API of ``char`` streams.
+
+.. describe:: C++ ``std::wstream`` API.
+
+.. function:: LEXER_ByteLoader_wstream_construct(me, std::wistream* sh);
+.. function:: LEXER_ByteLoader_wstream_new(std::wistream* sh);
+.. function:: LEXER_ByteLoader_wstream_new_from_file_name(const char* FileName);
+
+   Adaptations for the standard C++ API of ``wchar_t`` streams. 
+
 .. describe:: Plain memory (fast access for massive test runs). 
 
 .. function:: LEXER_ByteLoader_Memory_construct(me, const uint8_t* BeginP, const uint8_t* EndP);
@@ -89,6 +129,17 @@ allocated object, or ``NULL`` in case of failure.
    of content will be satisfied from the given memory chunk. For convenience,
    there is an allocator, that reads content from a file, allocates memory
    for it and fills it the file's content.
+
+The presented byte loaders provide an interface to connect a lexer with
+an operating system's ecosystem. In an environment where none of the listed
+byte loaders is applicable, one needs to implement a customized one. Given that
+the existing imlementations are delivered in a few dozen code lines, this task
+is likely to be trivial.
+
+One byte loader has not been mentioned, yet: the ``ByteLoader_Probe``.  It does
+not really abstract an API. It rather monitors the byte loading process, as
+shown in the next section.
+
 
 ``ByteLoader_Probe``
 ====================
@@ -114,7 +165,7 @@ the scenes.
 
 The configurable member function pointers are the following.
 
-.. function:: STREAM_POSITION (*on_tell)(me, STREAM_POSITION Position);
+.. function:: STREAM_POSITION on_tell(me, STREAM_POSITION Position);
 
    If set, this function is called upon a call to ``tell()``. 
    ``Position`` carries the value source's ``tell()`` function returned.
@@ -122,20 +173,20 @@ The configurable member function pointers are the following.
    returned. This might be different from ``Position`` if one desires to
    simulate deviating behavior.
 
-.. function:: STREAM_POSITION (*on_seek)(me, STREAM_POSITION Position);
+.. function:: STREAM_POSITION on_seek(me, STREAM_POSITION Position);
 
    This function is called upon a call to ``seek()``. ``Position`` is 
    the position that was requested from the caller of ``seek()``. The
    return value of this function tells what actual position is to be
    seeked in the input stream.
    
-.. function:: size_t   (*on_before_load)(me, const size_t ByteN);
+.. function:: size_t   on_before_load(me, const size_t ByteN);
    
    When ``load()`` function is called, before the actual load happens. ``ByteN``
    the requested number of bytes. The return value determines the number of
    bytes that will be actually requested.
    
-.. function:: size_t  (*on_after_load)(me, void* buffer, const size_t LoadedN, bool* end_of_stream_f);
+.. function:: size_t  on_after_load(me, void* buffer, const size_t LoadedN, bool* end_of_stream_f);
 
    When ``load()`` finished, this function is called. ``buffer`` is a pointer
    to the memory region to fill. ``LoadedN`` is the number of bytes which the
@@ -149,33 +200,65 @@ tracing callbacks need to be defined.
 
 .. code-block::cpp
 
-        STREAM_POSITION MyTracer_on_tell(me, STREAM_POSITION Position);
-        { 
-          FIILE fh = (FILE*)me->reference_object;
-          fprintf(fh, "%s: tell() -> %li\n", asciitime(), Position);
-          return Position;
-        }
-        STREAM_POSITION MyTracer_on_seek(me, STREAM_POSITION Position);
-        { 
-          FIILE fh = (FILE*)me->reference_object;
-          fprintf(fh, "%s: seek() %li\n", asciitime(), Position);
-          return Position;
-        }
-        size_t   MyTracer_on_before_load(me, const size_t ByteN);
-        { 
-          FIILE fh = (FILE*)me->reference_object;
-          fprintf(fh, "%s: load() request %li [bytes]\n", asciitime(), ByteN);
-          return ByteN;
-        }
-        size_t  MyTracer_on_after_load(me, void* buffer, const size_t LoadedN, 
-                                       bool* end_of_stream_f);
-        { 
-          FIILE fh = (FILE*)me->reference_object;
-          fprintf(fh, "%s: load() loaded %li [bytes]%s\n", asciitime(), LoadedN, 
-                  *end_of_stream_f ? " (eof)" : "");
-          return ByteN;
-        }
+   STREAM_POSITION MyTracer_on_tell(me, STREAM_POSITION Position);
+   { 
+     FIILE fh = (FILE*)me->reference_object;
+     fprintf(fh, "%s: tell() -> %li\n", asciitime(), Position);
+     return Position;
+   }
+   STREAM_POSITION MyTracer_on_seek(me, STREAM_POSITION Position);
+   { 
+     FIILE fh = (FILE*)me->reference_object;
+     fprintf(fh, "%s: seek() %li\n", asciitime(), Position);
+     return Position;
+   }
+   size_t   MyTracer_on_before_load(me, const size_t ByteN);
+   { 
+     FIILE fh = (FILE*)me->reference_object;
+     fprintf(fh, "%s: load() request %li [bytes]\n", asciitime(), ByteN);
+     return ByteN;
+   }
+   size_t  MyTracer_on_after_load(me, void* buffer, const size_t LoadedN, 
+                                  bool* end_of_stream_f);
+   { 
+     FIILE fh = (FILE*)me->reference_object;
+     fprintf(fh, "%s: load() loaded %li [bytes]%s\n", asciitime(), LoadedN, 
+             *end_of_stream_f ? " (eof)" : "");
+     return ByteN;
+   }
 
+Let the byte loader to be traced be of type ``ByteLoader_FILE`` reading
+from a file ``"example.txt". With the following code, such a byte loader
+is created and a byte loading prober is initialized to trace it. 
+
+.. code-block:: cpp
+
+   LEXER_ByteLoader* subject = LEXER_ByteLoader_FILE_new("example.txt", true);
+   FILE*             trace_fh = fopen("trace.log", "wb");
+   LEXER_ByteLoader* tracer  = LEXER_ByteLoader_Probe_new(subject, trace_fh);
+
+All that remains now is to set the member function callbacks to the
+aforementioned functions.
+
+.. code-block:: cpp
+
+   tracer->on_tell        = MyTracer_on_tell;
+   tracer->on_seek        = MyTracer_on_seek;
+   tracer->on_before_load = MyTracer_on_before_load;
+   tracer->on_after_load  = MyTracer_on_after_load;
+
+This probing byte loader can be plugged into the lexical analyzer's
+input chain.
+
+.. code-block:: cpp
+
+   LEXER_from_ByteLoader(&myLexer, tracer, NULL);
+
+The only interaction that the client has with the lexer is to call the
+``.receiver()`` member function. All stream navigation, loading and converting
+happens in the background. With the given setup, though, the file ``"trace.log"``
+will contain detailed information about the low-level interaction with
+the input source.
 
 .. rubric:: Footnotes
 
