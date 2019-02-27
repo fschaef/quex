@@ -7,7 +7,7 @@
 #include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
 #include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU>
 #include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>
-#include "Simple/lib/buffer/bytes/ByteLoader_FILE.i"
+#include "Simple/lib/quex/byte_loader/ByteLoader_FILE.i"
 
 using namespace std;
 
@@ -28,7 +28,7 @@ main(int argc, char** argv)
 #   else
 #   define             converter NULL
 #   endif
-    Simple_ByteLoader* byte_loader = Simple_ByteLoader_FILE_new_from_file_name(file_name);
+    quex::ByteLoader* byte_loader = quex::ByteLoader_FILE_new_from_file_name(file_name);
     Simple             qlex(byte_loader, converter);
 
     if( argc < 2 ) {

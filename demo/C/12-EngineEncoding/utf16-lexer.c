@@ -8,7 +8,7 @@ main(int argc, char** argv)
 {        
     bool                 BigEndianF  = (argc < 2 || (strcmp(argv[1], "BE") == 0)); 
     const char*          file_name   = BigEndianF ? "example-utf16be.txt" : "example-utf16le.txt";
-    UTF16Lex_ByteLoader* byte_loader = UTF16Lex_ByteLoader_FILE_new_from_file_name(file_name);
+    quex_ByteLoader*     byte_loader = quex_ByteLoader_FILE_new_from_file_name(file_name);
     UTF16Lex             qlex;
     UTF16Lex_Token*      token_p     = 0x0;
     size_t               BufferSize = 1024;

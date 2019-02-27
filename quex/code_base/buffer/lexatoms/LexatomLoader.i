@@ -10,7 +10,7 @@ $$INC: quex/MemoryManager$$
 
 QUEX_NAMESPACE_MAIN_OPEN
 
-QUEX_INLINE bool       QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_NAME(ByteLoader)*  byte_loader, 
+QUEX_INLINE bool       QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
                                                                                  QUEX_NAME(Converter)*   converter);
 QUEX_INLINE bool       QUEX_NAME(LexatomLoader_lexatom_index_seek)(QUEX_NAME(LexatomLoader)*         me, 
                                                                     const QUEX_TYPE_STREAM_POSITION  LexatomIndex);
@@ -25,7 +25,7 @@ QUEX_INLINE void       QUEX_NAME(LexatomLoader_delete_self)(QUEX_NAME(LexatomLoa
 
                        
 QUEX_INLINE QUEX_NAME(LexatomLoader)*
-QUEX_NAME(LexatomLoader_new)(QUEX_NAME(ByteLoader)*  byte_loader, 
+QUEX_NAME(LexatomLoader_new)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
                              QUEX_NAME(Converter)*   converter)
 {
     QUEX_NAME(LexatomLoader)* filler;
@@ -45,7 +45,7 @@ QUEX_NAME(LexatomLoader_new)(QUEX_NAME(ByteLoader)*  byte_loader,
 }
 
 QUEX_INLINE bool
-QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_NAME(ByteLoader)*  byte_loader, 
+QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
                                                           QUEX_NAME(Converter)*   converter)
 {
     if( ! byte_loader ) {
@@ -75,7 +75,7 @@ QUEX_NAME(LexatomLoader_delete_self)(QUEX_NAME(LexatomLoader)* me)
     if( ! me ) return;
 
     if( me->byte_loader ) {
-        QUEX_NAME(ByteLoader_delete)(&me->byte_loader);
+        QUEX_GNAME_LIB(ByteLoader_delete)(&me->byte_loader);
     }
 
     /* destruct_self: Free resources occupied by 'me' BUT NOT 'myself'.
@@ -109,7 +109,7 @@ QUEX_NAME(LexatomLoader_setup)(QUEX_NAME(LexatomLoader)*   me,
                                                                            void**                     begin_p, 
                                                                            const void**               end_p),
                                void         (*derived_print_this)(QUEX_NAME(LexatomLoader)*  alter_ego),
-                               QUEX_NAME(ByteLoader)*  byte_loader,
+                               QUEX_GNAME_LIB(ByteLoader)*  byte_loader,
                                ptrdiff_t    ByteNPerCharacter)
 {
     __quex_assert(0 != me);
@@ -248,10 +248,10 @@ QUEX_NAME(LexatomLoader_print_this)(QUEX_NAME(LexatomLoader)* me)
 QUEX_NAMESPACE_MAIN_CLOSE
 
 $$INC: buffer/Buffer.i$$
-$$INC: buffer/bytes/ByteLoader.i$$
 $$INC: buffer/lexatoms/LexatomLoader_navigation.i$$
 $$INC: buffer/lexatoms/LexatomLoader_Converter.i$$
 $$INC: buffer/lexatoms/LexatomLoader_Plain.i$$
+$$INC: quex/byte_loader/ByteLoader.i$$
 
 #endif /* QUEX_INCLUDE_GUARD__BUFFER__BUFFERFILLER_I */
 

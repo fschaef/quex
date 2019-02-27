@@ -37,8 +37,8 @@
 #include "test_cpp/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
 #include "test_cpp/lib/buffer/lexatoms/converter/icu/Converter_ICU"
 #include "test_cpp/lib/buffer/lexatoms/converter/icu/Converter_ICU.i"
-#include "test_cpp/lib/buffer/bytes/ByteLoader_Memory"
-#include "test_cpp/lib/buffer/bytes/ByteLoader_Memory.i"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_Memory"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_Memory.i"
 #include <fstream>
 // #include "test_cpp/lib/MemoryManager.i"
 
@@ -115,9 +115,9 @@ test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLes
     const size_t                  MemorySize    = true ? 5 : 16;
     QUEX_TYPE_LEXATOM_EXT             memory[MemorySize];
     QUEX_NAME(LexatomLoader)*     filler;  
-    QUEX_NAME(ByteLoader)*        byte_loader;
+    QUEX_GNAME_LIB(ByteLoader)*        byte_loader;
 
-    byte_loader = QUEX_NAME(ByteLoader_stream_new)(&sh);
+    byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(&sh);
     byte_loader->binary_mode_f = false;
 
     switch( CTT ) {

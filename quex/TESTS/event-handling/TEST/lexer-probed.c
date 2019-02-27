@@ -84,7 +84,7 @@ main(int argc, char** argv)
 }
 
 size_t
-self_on_after_load_forward(struct QUEX_NAME(ByteLoader_Probe_tag)* me, 
+self_on_after_load_forward(struct QUEX_NAME_LIB(ByteLoader_Probe_tag)* me, 
                            void*        buffer, 
                            const size_t LoadedN, 
                            bool*        end_of_stream_f)
@@ -97,10 +97,10 @@ self_on_after_load_forward(struct QUEX_NAME(ByteLoader_Probe_tag)* me,
 }
 
 QUEX_TYPE_STREAM_POSITION
-self_on_seek_backward(struct QUEX_NAME(ByteLoader_Probe_tag)* me,
+self_on_seek_backward(struct QUEX_NAME_LIB(ByteLoader_Probe_tag)* me,
                       QUEX_TYPE_STREAM_POSITION               Position)
 {
-    QUEX_TYPE_STREAM_POSITION current_position = me->source->tell((QUEX_NAME(ByteLoader)*)me);
+    QUEX_TYPE_STREAM_POSITION current_position = me->source->tell((QUEX_NAME_LIB(ByteLoader)*)me);
     extra_t*                  x = (extra_t*)(me->reference_object);
 
     if( Position < current_position ) {
@@ -110,7 +110,7 @@ self_on_seek_backward(struct QUEX_NAME(ByteLoader_Probe_tag)* me,
 }
 
 size_t
-self_on_after_load_backward(struct QUEX_NAME(ByteLoader_Probe_tag)* me, 
+self_on_after_load_backward(struct QUEX_NAME_LIB(ByteLoader_Probe_tag)* me, 
                             void*        buffer, 
                             const size_t LoadedN, 
                             bool*        end_of_stream_f)

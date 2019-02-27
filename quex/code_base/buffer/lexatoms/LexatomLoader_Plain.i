@@ -17,7 +17,7 @@ $$INC: quex/MemoryManager$$
 QUEX_NAMESPACE_MAIN_OPEN
 
 QUEX_INLINE void
-QUEX_NAME(LexatomLoader_Plain_construct)(QUEX_NAME(LexatomLoader_Plain)*, QUEX_NAME(ByteLoader)* byte_loader);
+QUEX_NAME(LexatomLoader_Plain_construct)(QUEX_NAME(LexatomLoader_Plain)*, QUEX_GNAME_LIB(ByteLoader)* byte_loader);
 
 QUEX_INLINE ptrdiff_t 
 QUEX_NAME(LexatomLoader_Plain_stomach_byte_n)(QUEX_NAME(LexatomLoader)* alter_ego);
@@ -57,7 +57,7 @@ QUEX_INLINE void
 QUEX_NAME(LexatomLoader_Plain_print_this)(QUEX_NAME(LexatomLoader)* alter_ego);
 
 QUEX_INLINE QUEX_NAME(LexatomLoader)*
-QUEX_NAME(LexatomLoader_Plain_new)(QUEX_NAME(ByteLoader)* byte_loader)
+QUEX_NAME(LexatomLoader_Plain_new)(QUEX_GNAME_LIB(ByteLoader)* byte_loader)
 {
     QUEX_NAME(LexatomLoader_Plain)*  me = \
          (QUEX_NAME(LexatomLoader_Plain)*) \
@@ -75,7 +75,7 @@ QUEX_NAME(LexatomLoader_Plain_new)(QUEX_NAME(ByteLoader)* byte_loader)
 
 QUEX_INLINE void
 QUEX_NAME(LexatomLoader_Plain_construct)(QUEX_NAME(LexatomLoader_Plain)* me, 
-                                         QUEX_NAME(ByteLoader)*          byte_loader)
+                                         QUEX_GNAME_LIB(ByteLoader)*     byte_loader)
 {
     /* A linear relationship between stream position and lexatom index 
      * requires that the input stream is in 'binary mode'. That is, the 

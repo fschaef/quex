@@ -12,7 +12,7 @@ QUEX_NAMESPACE_MAIN_OPEN
 
 QUEX_INLINE void
 QUEX_NAME(LexatomLoader_Converter_construct)(QUEX_NAME(LexatomLoader_Converter)* me, 
-                                             QUEX_NAME(ByteLoader)*              byte_loader,
+                                             QUEX_GNAME_LIB(ByteLoader)*              byte_loader,
                                              QUEX_NAME(Converter)*               converter,
                                              size_t                              RawMemorySize);
 
@@ -70,11 +70,11 @@ QUEX_NAME(RawBuffer_move_away_passed_content)(QUEX_NAME(RawBuffer)*  me);
 
 QUEX_INLINE bool 
 QUEX_NAME(RawBuffer_load)(QUEX_NAME(RawBuffer)*   me,
-                          QUEX_NAME(ByteLoader)*  byte_loader, 
+                          QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
                           bool*                   end_of_stream_f);
 
 QUEX_INLINE QUEX_NAME(LexatomLoader)*
-QUEX_NAME(LexatomLoader_Converter_new)(QUEX_NAME(ByteLoader)* byte_loader,
+QUEX_NAME(LexatomLoader_Converter_new)(QUEX_GNAME_LIB(ByteLoader)* byte_loader,
                                        QUEX_NAME(Converter)*  converter)
 { 
     QUEX_NAME(LexatomLoader_Converter)*  me;
@@ -88,7 +88,7 @@ QUEX_NAME(LexatomLoader_Converter_new)(QUEX_NAME(ByteLoader)* byte_loader,
     else if( byte_loader && ! byte_loader->binary_mode_f ) {
         /* Binary mode is ABSOLUTELY REQUIRED for converters, otherwise the 
          * positioning with respect to the raw buffer becomes unreliable.    */
-        QUEX_DEBUG_PRINT("! LexatomLoader_Converter_new: QUEX_NAME(ByteLoader )is not in binary mode. !\n");
+        QUEX_DEBUG_PRINT("! LexatomLoader_Converter_new: QUEX_GNAME_LIB(ByteLoader )is not in binary mode. !\n");
         QUEX_DEBUG_PRINT("! Has file been opened in binary mode?                          !\n");
         return (QUEX_NAME(LexatomLoader)*)0;
     }
@@ -112,7 +112,7 @@ QUEX_NAME(LexatomLoader_Converter_new)(QUEX_NAME(ByteLoader)* byte_loader,
 
 QUEX_INLINE void
 QUEX_NAME(LexatomLoader_Converter_construct)(QUEX_NAME(LexatomLoader_Converter)* me, 
-                                             QUEX_NAME(ByteLoader)*              byte_loader,
+                                             QUEX_GNAME_LIB(ByteLoader)*              byte_loader,
                                              QUEX_NAME(Converter)*               converter,
                                              size_t                              RawMemorySize)
 {

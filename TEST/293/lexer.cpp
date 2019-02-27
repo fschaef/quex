@@ -22,14 +22,14 @@ int main(int argc, char** argv)
     wstringstream* istr = new std::wstringstream(str);
 
     if( argc > 1 && strcmp(argv[1], "bad") == 0 ) {
-        IConv::Lexer_ByteLoader*  byte_loader = IConv::Lexer_ByteLoader_wstream_new(istr);
-        IConv::Lexer_Converter*   converter   = IConv::Lexer_Converter_IConv_new("UTF8", NULL);
+        quex::ByteLoader*         byte_loader = quex::ByteLoader_wstream_new(istr);
+        IConv::Lexer_Converter*   converter = IConv::Lexer_Converter_IConv_new("UTF8", NULL);
         IConv::Lexer lex(byte_loader, converter); // Should break HERE!
     }
     else /* 'good' */ {
-        Codec::Lexer_ByteLoader*  byte_loader = Codec::Lexer_ByteLoader_wstream_new(istr);
-        Codec::Lexer              lex(byte_loader, NULL); 
-        Codec::Lexer_Token*       token;
+        quex::ByteLoader*   byte_loader = quex::ByteLoader_wstream_new(istr);
+        Codec::Lexer        lex(byte_loader, NULL); 
+        Codec::Lexer_Token* token;
 
         do {
             (void)lex.receive(&token);

@@ -1,0 +1,26 @@
+#ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_STREAM
+#define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_STREAM
+#ifdef __cplusplus
+
+$$INC: quex/byte_loader/ByteLoader$$
+
+QUEX_NAMESPACE_QUEX_OPEN
+
+template <class StreamType>
+class QUEX_NAME_LIB(ByteLoader_stream) { 
+public:
+    QUEX_GNAME_LIB(ByteLoader)  base;
+    StreamType*                 input_handle;
+};
+
+template <class StreamType> QUEX_INLINE void
+QUEX_NAME_LIB(ByteLoader_stream_construct)(QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>* me, StreamType* sh);
+template <class StreamType> QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*
+QUEX_NAME_LIB(ByteLoader_stream_new)(StreamType* sh);
+QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    
+QUEX_NAME_LIB(ByteLoader_stream_new_from_file_name)(const char* FileName);
+
+QUEX_NAMESPACE_QUEX_CLOSE
+
+#endif /* __cplusplus                           */
+#endif /*  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_STREAM */

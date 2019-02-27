@@ -38,7 +38,7 @@ main(int argc, char** argv)
     Simple        qlex;
     const char*   file_name = argc > 1 ? argv[1] : "example.txt";
 
-    Simple_ByteLoader*   byte_loader = Simple_ByteLoader_FILE_new_from_file_name(file_name);
+    quex_ByteLoader*   byte_loader = quex_ByteLoader_FILE_new_from_file_name(file_name);
 
 #   if   defined(QUEX_OPTION_CONVERTER_ICONV)
     Simple_Converter*    converter = Simple_Converter_IConv_new("UTF8", NULL);

@@ -3,41 +3,41 @@
 #ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_I
 #define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_I
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
 QUEX_INLINE QUEX_TYPE_STREAM_POSITION
-QUEX_NAME(ByteLoader_tell)(QUEX_NAME(ByteLoader)* me);
+QUEX_NAME_LIB(ByteLoader_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
 
 QUEX_INLINE void
-QUEX_NAME(ByteLoader_seek)(QUEX_NAME(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Position);
+QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Position);
 
 QUEX_INLINE size_t                    
-QUEX_NAME(ByteLoader_load)(QUEX_NAME(ByteLoader)* me, void* begin_p, const size_t N, bool* end_of_stream_f);
+QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, const size_t N, bool* end_of_stream_f);
 
 QUEX_INLINE void                    
-QUEX_NAME(ByteLoader_print_this)(QUEX_NAME(ByteLoader)* me);
+QUEX_NAME_LIB(ByteLoader_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
 
 QUEX_INLINE void
-QUEX_NAME(ByteLoader_construct)(QUEX_NAME(ByteLoader)* me, 
-                     QUEX_TYPE_STREAM_POSITION  (*tell)(QUEX_NAME(ByteLoader)* me),
-                     void                       (*seek)(QUEX_NAME(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos),
-                     size_t                     (*load)(QUEX_NAME(ByteLoader)*, void*, const size_t, bool*),
-                     void                       (*delete_self)(QUEX_NAME(ByteLoader)*),
-                     void                       (*print_this)(QUEX_NAME(ByteLoader)*),
-                     bool                       (*compare_handle)(const QUEX_NAME(ByteLoader)*, 
-                                                                  const QUEX_NAME(ByteLoader)*))
+QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me, 
+                     QUEX_TYPE_STREAM_POSITION  (*tell)(QUEX_GNAME_LIB(ByteLoader)* me),
+                     void                       (*seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos),
+                     size_t                     (*load)(QUEX_GNAME_LIB(ByteLoader)*, void*, const size_t, bool*),
+                     void                       (*delete_self)(QUEX_GNAME_LIB(ByteLoader)*),
+                     void                       (*print_this)(QUEX_GNAME_LIB(ByteLoader)*),
+                     bool                       (*compare_handle)(const QUEX_GNAME_LIB(ByteLoader)*, 
+                                                                  const QUEX_GNAME_LIB(ByteLoader)*))
 {
-    me->tell               = QUEX_NAME(ByteLoader_tell);
-    me->seek               = QUEX_NAME(ByteLoader_seek);
-    me->load               = QUEX_NAME(ByteLoader_load);
-    me->print_this         = QUEX_NAME(ByteLoader_print_this);
+    me->tell               = QUEX_GNAME_LIB(ByteLoader_tell);
+    me->seek               = QUEX_GNAME_LIB(ByteLoader_seek);
+    me->load               = QUEX_GNAME_LIB(ByteLoader_load);
+    me->print_this         = QUEX_GNAME_LIB(ByteLoader_print_this);
     me->derived.tell       = tell;
     me->derived.seek       = seek;
     me->derived.load       = load;
     me->derived.print_this = print_this;
     me->delete_self        = delete_self;
     me->compare_handle     = compare_handle;
-    me->on_nothing         = (bool  (*)(struct QUEX_NAME(ByteLoader_tag)*, size_t, size_t))0;
+    me->on_nothing         = (bool  (*)(struct QUEX_GNAME_LIB(ByteLoader_tag)*, size_t, size_t))0;
 
     me->handle_ownership = E_Ownership_EXTERNAL; /* Default                  */
 
@@ -48,25 +48,25 @@ QUEX_NAME(ByteLoader_construct)(QUEX_NAME(ByteLoader)* me,
 }
 
 QUEX_INLINE QUEX_TYPE_STREAM_POSITION
-QUEX_NAME(ByteLoader_tell)(QUEX_NAME(ByteLoader)* me)
+QUEX_NAME_LIB(ByteLoader_tell)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
     return me->derived.tell(me);
 }
 
 QUEX_INLINE void
-QUEX_NAME(ByteLoader_seek_disable)(QUEX_NAME(ByteLoader)* me)
+QUEX_NAME_LIB(ByteLoader_seek_disable)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
-    me->derived.seek = (void (*)(QUEX_NAME(ByteLoader)*, QUEX_TYPE_STREAM_POSITION))0;
+    me->derived.seek = (void (*)(QUEX_GNAME_LIB(ByteLoader)*, QUEX_TYPE_STREAM_POSITION))0;
 }
 
 QUEX_INLINE bool
-QUEX_NAME(ByteLoader_seek_is_enabled)(QUEX_NAME(ByteLoader)* me)
+QUEX_NAME_LIB(ByteLoader_seek_is_enabled)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
     return me->derived.seek ? true : false;
 }
 
 QUEX_INLINE void
-QUEX_NAME(ByteLoader_seek)(QUEX_NAME(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Position)
+QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Position)
 {
     if     ( Position < me->initial_position ) return;
     else if( ! me->derived.seek )              return;
@@ -74,7 +74,7 @@ QUEX_NAME(ByteLoader_seek)(QUEX_NAME(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION 
 }
 
 QUEX_INLINE size_t                    
-QUEX_NAME(ByteLoader_load)(QUEX_NAME(ByteLoader)* me, void* begin_p, const size_t N, bool* end_of_stream_f)
+QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, const size_t N, bool* end_of_stream_f)
 /* RETURNS: != 0, if something could be loaded
  *          == 0, if nothing could be loaded further. End of stream (EOS).   
  *
@@ -116,12 +116,12 @@ QUEX_NAME(ByteLoader_load)(QUEX_NAME(ByteLoader)* me, void* begin_p, const size_
 }
 
 QUEX_INLINE bool
-QUEX_NAME(ByteLoader_is_equivalent)(const QUEX_NAME(ByteLoader)* A, 
-                                    const QUEX_NAME(ByteLoader)* B)
+QUEX_NAME_LIB(ByteLoader_is_equivalent)(const QUEX_GNAME_LIB(ByteLoader)* A, 
+                                    const QUEX_GNAME_LIB(ByteLoader)* B)
 /* RETURNS: true -- if A and B are equivalent.
  *          false -- else.                                                   */
 {
-    /* If two QUEX_NAME(ByteLoader )classes use the same 'load()' function, then they 
+    /* If two QUEX_GNAME_LIB(ByteLoader )classes use the same 'load()' function, then they 
      * should not be different. For example, it does not make sense to have
      * two loaders implementing stdandard libraries 'fread()' interface.     
      *
@@ -143,15 +143,15 @@ QUEX_NAME(ByteLoader_is_equivalent)(const QUEX_NAME(ByteLoader)* A,
 }
 
 QUEX_INLINE void  
-QUEX_NAME(ByteLoader_delete)(QUEX_NAME(ByteLoader)** me)
+QUEX_NAME_LIB(ByteLoader_delete)(QUEX_GNAME_LIB(ByteLoader)** me)
 {
     if( ! *me )                   return;
     else if( (*me)->delete_self ) (*me)->delete_self(*me);
-    (*me) = (QUEX_NAME(ByteLoader)*)0;
+    (*me) = (QUEX_GNAME_LIB(ByteLoader)*)0;
 }
 
 QUEX_INLINE void                    
-QUEX_NAME(ByteLoader_print_this)(QUEX_NAME(ByteLoader)* me)
+QUEX_NAME_LIB(ByteLoader_print_this)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
     QUEX_DEBUG_PRINT("      byte_loader: {\n");
     QUEX_DEBUG_PRINT1("        handle_ownership: %s;\n", E_Ownership_NAME(me->handle_ownership));
@@ -165,10 +165,10 @@ QUEX_NAME(ByteLoader_print_this)(QUEX_NAME(ByteLoader)* me)
     QUEX_DEBUG_PRINT("      }\n");
 }
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE
 
-$$INC: <std-lib> buffer/bytes/ByteLoader_FILE.i$$
-$$INC: <std-lib> buffer/bytes/ByteLoader_stream.i$$
-$$INC: <std-lib> buffer/bytes/ByteLoader_wstream.i$$
+$$INC: <std-lib> quex/byte_loader/ByteLoader_FILE.i$$
+$$INC: <std-lib> quex/byte_loader/ByteLoader_stream.i$$
+$$INC: <std-lib> quex/byte_loader/ByteLoader_wstream.i$$
 
 #endif /*  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_I */

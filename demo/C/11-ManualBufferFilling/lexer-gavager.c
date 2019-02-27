@@ -37,7 +37,7 @@ main(int argc, char** argv)
     char            buffer[256];
     (void)argc; (void)argv;
 
-    Lexer_from_ByteLoader(&lexer, (Lexer_ByteLoader*)0, converter);
+    Lexer_from_ByteLoader(&lexer, (quex_ByteLoader*)0, converter);
     Lexer_Gavager_construct(&gavager, &lexer, QUEX_TKN_BYE);
 
     token = (Lexer_Token*)0;

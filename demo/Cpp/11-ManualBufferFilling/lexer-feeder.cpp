@@ -26,7 +26,7 @@ main(int argc, char** argv)
 #   else
 #   define              converter NULL
 #   endif
-    Lexer          lexer((Lexer_ByteLoader*)0, converter);
+    Lexer          lexer((quex::ByteLoader*)0, converter);
     Lexer_Feeder   feeder(&lexer, QUEX_TKN_BYE);
     size_t         received_n;
     uint8_t*       rx_content_p;

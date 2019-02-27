@@ -10,7 +10,7 @@ extern "C" {
 
 // (*) include lexical analyser header
 #include "Simple/Simple"
-#include "Simple/lib/buffer/bytes/ByteLoader_FILE.i"
+#include "Simple/lib/quex/byte_loader/ByteLoader_FILE.i"
 #include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
 #include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
 #include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU>

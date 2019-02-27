@@ -88,10 +88,10 @@ QUEX_NAME(MF_reset_file_name)(QUEX_TYPE_ANALYZER*   me,
  * RETURNS: true, in case of success.
  *          false, in case of failure.                                        */
 {
-    QUEX_NAME(ByteLoader)*   new_byte_loader;
+    QUEX_GNAME_LIB(ByteLoader)*   new_byte_loader;
 
     /* NEW: ByteLoader.                                                       */
-    new_byte_loader = QUEX_NAME(ByteLoader_FILE_new_from_file_name)(FileName);
+    new_byte_loader = QUEX_GNAME_LIB(ByteLoader_FILE_new_from_file_name)(FileName);
     if( ! new_byte_loader ) {
         QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_File_OpenFailed);
         goto ERROR_0;
@@ -115,15 +115,15 @@ ERROR_0:
     return false;
 }
 
-/* USE: byte_loader = QUEX_NAME(ByteLoader_FILE_new)(fh, BinaryModeF);
- *      byte_loader = QUEX_NAME(ByteLoader_stream_new)(istream_p, BinaryModeF);
- *      byte_loader = QUEX_NAME(ByteLoader_wstream_new)(wistream_p, BinaryModeF);
+/* USE: byte_loader = QUEX_GNAME_LIB(ByteLoader_FILE_new)(fh, BinaryModeF);
+ *      byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(istream_p, BinaryModeF);
+ *      byte_loader = QUEX_GNAME_LIB(ByteLoader_wstream_new)(wistream_p, BinaryModeF);
  *      ...
  *      Unit Test's StrangeStreams:
- *      byte_loader = QUEX_NAME(ByteLoader_stream_new)(strangestr_p, false);  */
+ *      byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(strangestr_p, false);  */
 QUEX_INLINE bool
 QUEX_NAME(MF_reset_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
-                            QUEX_NAME(ByteLoader)*  new_byte_loader,
+                            QUEX_GNAME_LIB(ByteLoader)*  new_byte_loader,
                             QUEX_NAME(Converter)*   new_converter /* = 0 */)
 /* Resets the 'filler' to a new 'new_byte_loader' and 'new_converter'. If it fails
  * the 'filler' is freed and set to NULL. '.error_code' contains the code of

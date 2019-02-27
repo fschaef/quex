@@ -23,13 +23,13 @@ $$INC: analyzer/struct/reset.i$$
 
 $$INC: buffer/Buffer.i$$
 $$INC: buffer/lexatoms/LexatomLoader.i$$
-$$INC: buffer/bytes/ByteLoader.i$$
 
 $$INC: analyzer/Mode.i$$
 
 $$INC: lexeme/basics.i$$
 $$INC: <count> analyzer/Counter.i$$
 
+$$INC: quex/byte_loader/ByteLoader.i$$
 #endif
 
 #endif /* QUEX_INCLUDE_GUARD__ANALYZER__HEADERS_I */

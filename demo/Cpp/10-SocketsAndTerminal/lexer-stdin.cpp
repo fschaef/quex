@@ -25,14 +25,14 @@
 #include <stdio.h>
 #if ! defined(WITH_UTF8)
 #   include <lex_ascii/Lexer>
-#   include <lex_ascii/lib/buffer/bytes/ByteLoader_POSIX>
-#   include <lex_ascii/lib/buffer/bytes/ByteLoader_POSIX.i>
+#   include <lex_ascii/lib/quex/byte_loader/ByteLoader_POSIX>
+#   include <lex_ascii/lib/quex/byte_loader/ByteLoader_POSIX.i>
 #else
 #   include <lex_utf8/Lexer>
 #   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
 #   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
-#   include <lex_utf8/lib/buffer/bytes/ByteLoader_POSIX>
-#   include <lex_utf8/lib/buffer/bytes/ByteLoader_POSIX.i>
+#   include <lex_utf8/lib/quex/byte_loader/ByteLoader_POSIX>
+#   include <lex_utf8/lib/quex/byte_loader/ByteLoader_POSIX.i>
 #endif
 
 
@@ -48,10 +48,10 @@ main(int argc, char** argv)
 #   else
 #   define              converter NULL
 #endif
-    Lexer_ByteLoader*   loader = Lexer_ByteLoader_POSIX_new(0); /* 0 = stdin */
+    quex::ByteLoader*   loader = quex::ByteLoader_POSIX_new(0); /* 0 = stdin */
     (void)argc; (void)argv;
 
-    Lexer_ByteLoader_seek_disable(loader);
+    quex::ByteLoader_seek_disable(loader);
 
     qlex = Lexer::from_ByteLoader(loader, converter);
 

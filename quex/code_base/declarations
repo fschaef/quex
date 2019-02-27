@@ -33,7 +33,6 @@ $$INC: analyzer/struct/reset$$
 
 $$INC: buffer/Buffer$$
 $$INC: buffer/lexatoms/LexatomLoader$$
-$$INC: buffer/bytes/ByteLoader$$
 
 $$INC: analyzer/Mode$$
 
@@ -41,5 +40,6 @@ $$INC: <count> analyzer/Counter$$
 $$INC: lexeme/basics$$
 
 $$INC: quex/MemoryManager$$
+$$INC: quex/byte_loader/ByteLoader$$
 
 #endif /* QUEX_INCLUDE_GUARD__DECLARATIONS */

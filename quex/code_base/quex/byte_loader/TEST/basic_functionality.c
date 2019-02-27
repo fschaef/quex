@@ -1,4 +1,4 @@
-/* PURPOSE: This tests checks on the basic member functions of a QUEX_NAME(ByteLoader)
+/* PURPOSE: This tests checks on the basic member functions of a quex_ByteLoader
  *          implementation:
  *
  *                  .tell()
@@ -11,7 +11,7 @@
  * consideration of valgrind's output.
  *
  * The code of this file is general, because it relies on the base class 
- * 'QUEX_NAME(ByteLoader)'. The only macro that needs to be defined in 'TEST_FILE_SIZE'.
+ * 'quex_ByteLoader'. The only macro that needs to be defined in 'TEST_FILE_SIZE'.
  * A test application needs to construct the derived class' object and call
  * 'verify_basic_functionality()' of this file. The test does not produce any
  * output and relies solely on 'hwut_verify()' macros.
@@ -20,9 +20,13 @@
 #include <basic_functionality.h>
 #include <hwut_unit.h>
 
-static bool  verify_load(QUEX_NAME(ByteLoader)* me, int Offset, int N, 
+#ifdef __cplusplus
+#define quex_ByteLoader quex::ByteLoader
+#endif
+
+static bool  verify_load(quex_ByteLoader* me, int Offset, int N, 
                          QUEX_TYPE_STREAM_POSITION position_limit);
-static bool  test(QUEX_NAME(ByteLoader)* me, int LoadN);
+static bool  test(quex_ByteLoader* me, int LoadN);
 static void  print_difference(const uint8_t* content, int Offset, int N, 
                               QUEX_TYPE_STREAM_POSITION position_limit);
 
@@ -31,7 +35,7 @@ static void  print_difference(const uint8_t* content, int Offset, int N,
 static uint8_t reference[TEST_FILE_SIZE];
 
 void
-verify_basic_functionality(QUEX_NAME(ByteLoader)* me)
+verify_basic_functionality(quex_ByteLoader* me)
 {
     if( ! test(me, 0) ) return;
     if( ! test(me, 1) ) return;
@@ -42,7 +46,7 @@ verify_basic_functionality(QUEX_NAME(ByteLoader)* me)
 }
 
 static bool
-test(QUEX_NAME(ByteLoader)* me, int LoadN)
+test(quex_ByteLoader* me, int LoadN)
 {
     int  i;
     QUEX_TYPE_STREAM_POSITION position = 0;
@@ -58,7 +62,7 @@ test(QUEX_NAME(ByteLoader)* me, int LoadN)
         /* Choose a position from 0 to size + 3. Choose a position beyond the
          * possible maximum, so that the error handling check is included.   */
         previous = position;
-        position = ((position + i) * 997) % (position_limit + 3);
+        position = ((position + (QUEX_TYPE_STREAM_POSITION)i) * 997) % (position_limit + (QUEX_TYPE_STREAM_POSITION)3);
 
         /* printf("%i %i\n", (int)position, (int)(position - previous));     */
         /* Investigate with gnuplot:
@@ -85,7 +89,7 @@ test(QUEX_NAME(ByteLoader)* me, int LoadN)
 }
 
 static bool
-verify_load(QUEX_NAME(ByteLoader)* me, int Offset, int N, QUEX_TYPE_STREAM_POSITION position_limit)
+verify_load(quex_ByteLoader* me, int Offset, int N, QUEX_TYPE_STREAM_POSITION position_limit)
 /* Loads 'N' bytes and compares the loaded content with what is stored 
  * in the reference storage.                                                 */
 {                                                                            
@@ -112,11 +116,11 @@ verify_load(QUEX_NAME(ByteLoader)* me, int Offset, int N, QUEX_TYPE_STREAM_POSIT
     loaded_n = me->load(me, content, N, &end_of_stream_f);
     /* (i)  The 'end_of_stream_f' does not have to be set. 
      * (ii) But it MUST NOT be set if there is no end of stream!             */
-    if( Offset + N < position_limit ) {
+    if( (QUEX_TYPE_STREAM_POSITION)(Offset + N) < position_limit ) {
         hwut_verify(! end_of_stream_f);
     }
 
-    hwut_verify(loaded_n <= QUEX_MIN(position_limit, N));
+    hwut_verify(loaded_n <= QUEX_MIN(position_limit, (QUEX_TYPE_STREAM_POSITION)N));
     if( me->binary_mode_f ) {
         hwut_verify(Offset + loaded_n == me->tell(me));
     }
@@ -150,7 +154,7 @@ print_difference(const uint8_t* content, int Offset, int loaded_n, QUEX_TYPE_STR
     for(i=0; i <loaded_n; ++i) printf("%02X.", reference[Offset+i]);
     printf("\n");
     printf("complete reference:\n");
-    for(i=0; i <= position_limit; ++i) {
+    for(i=0; (QUEX_TYPE_STREAM_POSITION)i <= position_limit; ++i) {
         printf("%02X.", reference[i]);
         if( i % 10 == 9 ) printf("\n");
     }

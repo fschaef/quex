@@ -12,7 +12,7 @@
  *
  *    -- LexatomLoader's seek sets the input position of the next 
  *       lexatom to be loaded into the buffer.
- *    -- QUEX_NAME(ByteLoader)'s seek sets the position in the low level input
+ *    -- QUEX_GNAME_LIB(ByteLoader)'s seek sets the position in the low level input
  *       stream.
  *
  * A 'seek' always implies that the following happens:

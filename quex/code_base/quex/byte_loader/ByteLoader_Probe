@@ -45,9 +45,9 @@
 #ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_PROBE
 #define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_PROBE
 
-$$INC: buffer/bytes/ByteLoader$$
+$$INC: quex/byte_loader/ByteLoader$$
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
 #ifdef __cplusplus
 extern "C" {
@@ -58,9 +58,9 @@ $$INC: quex/MemoryManager$$
 }
 #endif
 
-typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(ByteLoader_Probe_tag) { 
-    QUEX_NAME(ByteLoader)  base;
-    QUEX_NAME(ByteLoader)* source;
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LIB(ByteLoader_Probe_tag) { 
+    QUEX_GNAME_LIB(ByteLoader)  base;
+    QUEX_GNAME_LIB(ByteLoader)* source;
 
     ptrdiff_t                   load_n;
     ptrdiff_t                   seek_n;
@@ -73,26 +73,26 @@ typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(ByteLoad
     void*     reference_object; /* User specified reference object.           */
     
     /* User callbacks:                                                        */
-    QUEX_TYPE_STREAM_POSITION (*on_tell)(struct QUEX_NAME(ByteLoader_Probe_tag)*  me,
+    QUEX_TYPE_STREAM_POSITION (*on_tell)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*  me,
                                          QUEX_TYPE_STREAM_POSITION                Position);
 
-    QUEX_TYPE_STREAM_POSITION (*on_seek)(struct QUEX_NAME(ByteLoader_Probe_tag)* me, 
+    QUEX_TYPE_STREAM_POSITION (*on_seek)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)* me, 
                                          QUEX_TYPE_STREAM_POSITION Pos);
 
-    size_t                    (*on_before_load)(struct QUEX_NAME(ByteLoader_Probe_tag)*, 
+    size_t                    (*on_before_load)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*, 
                                                 const size_t ByteN);
 
-    size_t                    (*on_after_load)(struct QUEX_NAME(ByteLoader_Probe_tag)*, 
+    size_t                    (*on_after_load)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*, 
                                                void*        buffer, 
                                                const size_t LoadedN, 
                                                bool*        end_of_stream_f);
-    void                      (*on_delete_self)(struct QUEX_NAME(ByteLoader_Probe_tag)*);
+    void                      (*on_delete_self)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*);
 
-} QUEX_NAME(ByteLoader_Probe);
+} QUEX_NAME_LIB(ByteLoader_Probe);
 
-QUEX_INLINE QUEX_NAME(ByteLoader)*    QUEX_NAME(ByteLoader_Probe_new)(QUEX_NAME(ByteLoader)* source,
-                                                                      void*                  reference_object);
+QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Probe_new)(QUEX_GNAME_LIB(ByteLoader)* source,
+                                                                               void*                  reference_object);
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE
 
 #endif /*  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_PROBE */

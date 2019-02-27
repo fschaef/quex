@@ -54,19 +54,19 @@
 
 #if ! defined(WITH_UTF8)
 #   include <lex_ascii/Lexer>
-#   include <lex_ascii/lib/buffer/bytes/ByteLoader_POSIX>
-#   include <lex_ascii/lib/buffer/bytes/ByteLoader_POSIX.i>
+#   include <lex_ascii/lib/quex/byte_loader/ByteLoader_POSIX>
+#   include <lex_ascii/lib/quex/byte_loader/ByteLoader_POSIX.i>
 #else
 #   include <lex_utf8/Lexer>
 #   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
 #   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
-#   include <lex_utf8/lib/buffer/bytes/ByteLoader_POSIX>
-#   include <lex_utf8/lib/buffer/bytes/ByteLoader_POSIX.i>
+#   include <lex_utf8/lib/quex/byte_loader/ByteLoader_POSIX>
+#   include <lex_utf8/lib/quex/byte_loader/ByteLoader_POSIX.i>
 #endif
 
 static int  setup_socket_server(void);
 static bool accept_and_lex(int listen_fd);
-static bool self_on_nothing(Lexer_ByteLoader*  me, size_t TryN, size_t LoadedN);
+static bool self_on_nothing(quex::ByteLoader*  me, size_t TryN, size_t LoadedN);
  
 int main(void)
 {
@@ -99,7 +99,7 @@ accept_and_lex(int listen_fd)
 #   define            converter NULL
 #endif
 
-    Lexer_ByteLoader* loader = Lexer_ByteLoader_POSIX_new(connected_fd);
+    quex::ByteLoader* loader = quex::ByteLoader_POSIX_new(connected_fd);
 
     if( connected_fd == -1 ) {
         printf("server: accept() terminates with failure.\n");
@@ -107,7 +107,7 @@ accept_and_lex(int listen_fd)
         return true;
     }
 
-    Lexer_ByteLoader_seek_disable(loader);
+    quex::ByteLoader_seek_disable(loader);
 
     /* A handler for the case that nothing is received over the line. */
     loader->on_nothing = self_on_nothing; 
@@ -168,7 +168,7 @@ setup_socket_server(void)
 }
 
 static bool  
-self_on_nothing(Lexer_ByteLoader*  me, size_t TryN, size_t RequiredToLoad)
+self_on_nothing(quex::ByteLoader*  me, size_t TryN, size_t RequiredToLoad)
 /* ByteLoader's handler to treat the case that nothing has been received. Note,
  * that with the current setup the socket receiver blocks until something comes
  * in. If nothing is received, the socket is closed.
@@ -180,7 +180,7 @@ self_on_nothing(Lexer_ByteLoader*  me, size_t TryN, size_t RequiredToLoad)
 
     int       error  = 0;
     socklen_t len    = sizeof (error);
-    int       retval = getsockopt(((Lexer_ByteLoader_POSIX*)me)->fd, SOL_SOCKET, SO_ERROR, &error, &len);
+    int       retval = getsockopt(((quex::ByteLoader_POSIX*)me)->fd, SOL_SOCKET, SO_ERROR, &error, &len);
     (void)TryN; (void)RequiredToLoad;
 
     if( retval ) {

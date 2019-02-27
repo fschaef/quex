@@ -48,7 +48,7 @@ TEST                                                                 <no date>
     2619679 QUEX_BUFFER_ASSERT_CONTENT_CONSISTENCY redefined
         bug-2619679.sh ...............................................[OK]
     286 Maintaining character index during manual buffer filling.
-        bug-286.sh ...................................................[OK]
+        bug-286.sh ............................................[NO OUTPUT]
     2937342 0.47.3 Regular expression parsing -- closing bracket.
         bug-2937342.sh 1 .............................................[OK]
                        2 .............................................[OK]
@@ -69,7 +69,7 @@ TEST                                                                 <no date>
     3485516 0.60.1 0.60.1 Exception Handling Disorder
         bug-3485516.sh ...............................................[OK]
     3486388 0.61.2 Need better errmsg when incorrectly using 2 Lexers at once
-        bug-3486388.sh ...............................................[OK]
+        bug-3486388.sh .............................................[FAIL]
     3495127 Event Handler on_after_match
         feature-3495127.sh queue .....................................[OK]
     3503831 0.61.2 Missleading error message in anti-pattern A{foo$}
@@ -147,7 +147,7 @@ TEST                                                                 <no date>
                        newline-skipper-utf8 ..........................[OK]
                        non-newline-skipper ...........................[OK]
     2635012 0.36.4 Include Stack Disablement
-        bug-2635012.sh ...............................................[OK]
+        bug-2635012.sh .............................................[FAIL]
     297 r4678(trunk): Memory leak in Token Class
         bug-297.sh C .................................................[OK]
                    Cpp ...............................................[OK]
@@ -166,7 +166,7 @@ TEST                                                                 <no date>
     3157923 Memory Leak by Components
         bug-3157923.sh ...............................................[OK]
     3513568 0.62.2 Memory Leak when using ICU
-        bug-3513568.sh ...............................................[OK]
+        bug-3513568.sh .............................................[FAIL]
 
  * inhenriksen:
 
@@ -491,10 +491,15 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-286.sh
+    [FAIL] bug-3486388.sh
+    [FAIL] bug-2635012.sh
+    [FAIL] bug-3513568.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -511,13 +516,14 @@ demo/TEST                                                            <no date>
     C and C++ Makefiles
         makefile-diff.sh ...........................................[FAIL]
     Same build results Makefile vs. CMakeLists.txt
-        same-build-results.sh ........................................[OK]
+        same-build-results.sh ........................[KEYBOARD_INTERRUPT]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] makefile-diff.sh
+    [FAIL] same-build-results.sh
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -630,14 +636,14 @@ demo/C/TEST                                                          <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
-                             no-asserts ..............................[OK]
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ............................[FAIL]
 
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -657,10 +663,15 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 13-MultipleLexers.sh _ asserts
+                              \__ no-asserts
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -779,8 +790,8 @@ demo/Cpp/TEST                                                        <no date>
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -800,10 +811,13 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1004,11 +1018,11 @@ quex/TESTS/code/TEST                                                 <no date>
         function-check.sh example ....................................[OK]
                           real .....................................[FAIL]
  * Code Check with pyflakes
-        pyflakes-check.sh ..........................................[FAIL]
+        pyflakes-check.sh ............................[KEYBOARD_INTERRUPT]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
-        include_guard.py convention ..................................[OK]
+        include_guard.py convention ................................[FAIL]
  * Main data member consistency for C and C++
         class-data-member-consistency.sh .............................[OK]
 
@@ -1024,6 +1038,7 @@ quex/TESTS/code/TEST                                                 <no date>
     [FAIL] git-status.sh
     [FAIL] function-check.sh _ real
     [FAIL] pyflakes-check.sh
+    [FAIL] include_guard.py _ convention
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1091,12 +1106,14 @@ quex/TESTS/documentation/TEST                                        <no date>
                                            sphinx ....................[OK]
  * Completeness of Event Handler description
         event_handlers.py error-flags ................................[OK]
-                          existing ...................................[OK]
+                          existing .................................[FAIL]
                           mentioned ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] event_handlers.py _ existing
 ===============================================================================
                                                                                
                                    Drop Out                                    
@@ -2511,55 +2528,36 @@ quex/code_base/TESTS/general/TEST                                    <no date>
 quex/code_base/analyzer/struct/TEST                                  <no date>
 -------------------------------------------------------------------------------
  * Constructor
-        test-constructor.exe byte-loader .............................[OK]
-                             file-name ...............................[OK]
-                             memory ..................................[OK]
+        test-constructor.exe byte-loader ....................[MAKE FAILED]
+                             file-name ......................[MAKE FAILED]
+                             memory .........................[MAKE FAILED]
  * Include Push/Pop
-        test-include_push.exe byte-loader ............................[OK]
-                              file-name ..............................[OK]
-                              memory .................................[OK]
+        test-include_push.exe byte-loader ...................[MAKE FAILED]
+                              file-name .....................[MAKE FAILED]
+                              memory ........................[MAKE FAILED]
  * Include Push/Pop Deep
-        test-include-deep.exe ........................................[OK]
+        test-include-deep.exe ...............................[MAKE FAILED]
  * Reset
-        test-reset.exe byte-loader ...................................[OK]
-                       file-name .....................................[OK]
-                       memory ........................................[OK]
-                       plain .........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
-===============================================================================
-                                                                               
-                                  ByteLoaders                                  
-                                                                               
-quex/code_base/buffer/bytes/TEST                                     <no date>
+        test-reset.exe byte-loader ..........................[MAKE FAILED]
+                       file-name ............................[MAKE FAILED]
+                       memory ...............................[MAKE FAILED]
+                       plain ................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
- * Segmented Input
-        segmented-input.exe Handler ..................................[OK]
-                            Normal ...................................[OK]
-
- * QUEX_NAME(ByteLoader):
-
-    FILE
-        test-FILE.exe basic ..........................................[OK]
-                      init-pos .......................................[OK]
-    Memory
-        test-Memory.exe basic ........................................[OK]
-                        init-pos .....................................[OK]
-    POSIX
-        test-POSIX.exe basic .........................................[OK]
-                       init-pos ......................................[OK]
-    std::fstream
-        test-fstream.exe basic .......................................[OK]
-                         init-pos ....................................[OK]
-    std::stringstream
-        test-stringstream.exe basic ..................................[OK]
-                              init-pos ...............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+    [FAIL] test-constructor.exe _ byte-loader
+                              \__ file-name
+                              \__ memory
+    [FAIL] test-include_push.exe _ byte-loader
+                               \__ file-name
+                               \__ memory
+    [FAIL] test-include-deep.exe
+    [FAIL] test-reset.exe _ byte-loader
+                        \__ file-name
+                        \__ memory
+                        \__ plain
 ===============================================================================
                                                                                
                       <no file 'hwut-info.dat', no title>                      
@@ -2567,15 +2565,21 @@ quex/code_base/buffer/bytes/TEST                                     <no date>
 quex/code_base/extra/accumulator/TEST                                <no date>
 -------------------------------------------------------------------------------
  * Accumulator
-        accumulator.exe Character ....................................[OK]
-                        Mix ..........................................[OK]
-                        N-Character ..................................[OK]
-                        N-String .....................................[OK]
-                        String .......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        accumulator.exe Character ...........................[MAKE FAILED]
+                        Mix .................................[MAKE FAILED]
+                        N-Character .........................[MAKE FAILED]
+                        N-String ............................[MAKE FAILED]
+                        String ..............................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] accumulator.exe _ Character
+                         \__ Mix
+                         \__ N-Character
+                         \__ N-String
+                         \__ String
 ===============================================================================
                                                                                
                       <no file 'hwut-info.dat', no title>                      
@@ -2626,6 +2630,43 @@ quex/code_base/extra/post_categorizer/TEST                           <no date>
                                           5 ..........................[OK]
                                           6 ..........................[OK]
                                           7 ..........................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                                  ByteLoaders                                  
+                                                                               
+quex/code_base/quex/byte_loader/TEST                                 <no date>
+-------------------------------------------------------------------------------
+ * Segmented Input
+        segmented-input.exe Handler ..................................[OK]
+                            Normal ...................................[OK]
+
+ * QUEX_GNAME_LIB(ByteLoader):
+
+    std::stringstream
+        test-stringstream.exe basic ..................................[OK]
+                              init-pos ...............................[OK]
+
+ * quex_ByteLoader:
+
+    FILE
+        test-FILE.exe basic ..........................................[OK]
+                      init-pos .......................................[OK]
+
+ * quex_ByteLoader):
+
+    Memory
+        test-Memory.exe basic ........................................[OK]
+                        init-pos .....................................[OK]
+    POSIX
+        test-POSIX.exe basic .........................................[OK]
+                       init-pos ......................................[OK]
+    std::fstream
+        test-fstream.exe basic .......................................[OK]
+                         init-pos ....................................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
@@ -3617,16 +3658,16 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           240     [OK] TEST                                                          
-           59      [OK] demo/C/TEST                                                   
-           59      [OK] ..../Cpp/TEST                                                 
-        1  4     [FAIL] ..../TEST                                                     
+        4  240   [FAIL] TEST                                                          
+        4  59    [FAIL] demo/C/TEST                                                   
+        2  59    [FAIL] ..../Cpp/TEST                                                 
+        2  4     [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        3  10    [FAIL] ........../code/TEST                                          
+        4  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
         4  4     [FAIL] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
-           5       [OK] ........../documentation/TEST                                 
+        1  5     [FAIL] ........../documentation/TEST                                 
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
@@ -3642,17 +3683,17 @@ SUMMARY:
            2       [OK] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
-           11      [OK] ......................./struct/TEST                           
+       11  11    [FAIL] ......................./struct/TEST                           
            18      [OK] ............../buffer/TESTS/load/TEST                         
            11      [OK] .........................../misc/TEST                         
            26      [OK] .........................../move/TEST                         
            96      [OK] .........................../navigation/TEST                   
-           12      [OK] ...................../bytes/TEST                              
            12      [OK] ...................../lexatoms/converter/iconv/TEST           
            12      [OK] ......................................../icu/TEST             
-           5       [OK] ............../extra/accumulator/TEST                         
+        5  5     [FAIL] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
            10      [OK] ............../lexeme_converter/TEST                          
+           12      [OK] ............../quex/byte_loader/TEST                          
            3       [OK] ............../token/TEST                                     
            42      [OK] ..../engine/TEST                                              
            112     [OK] .........../analyzer/TEST                                     
@@ -3681,11 +3722,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _____  ____             
-    |  ___|_ _(_) |___     |___ / | ___|      __  __
-    | |_ / _` | | / __|      |_ \ |___ \      \ \/ /
-    |  _| (_| | | \__ \     ___) | ___) |      >  < 
-    |_|  \__,_|_|_|___/    |____/ |____/      /_/\_\
+     _____     _ _           __    _  _            
+    |  ___|_ _(_) |___      / /_  | || |     __  __
+    | |_ / _` | | / __|    | '_ \ | || |_    \ \/ /
+    |  _| (_| | | \__ \    | (_) ||__   _     >  < 
+    |_|  \__,_|_|_|___/     \___/    |_|     /_/\_\
                                                                    (1815 tests)
 
 ===============================================================================

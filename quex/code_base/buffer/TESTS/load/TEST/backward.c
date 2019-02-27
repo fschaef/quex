@@ -80,7 +80,7 @@ walk_backward(ptrdiff_t LexemeStartPDelta, size_t BufferElementN)
  * to 'read_p' given by 'LexemeStartPDelta'.                                 */
 {
     QUEX_NAME(Buffer)             buffer;
-    QUEX_NAME(ByteLoader_Memory)  loader;
+    QUEX_GNAME_LIB(ByteLoader_Memory)  loader;
     QUEX_NAME(LexatomLoader)*     filler;
     int                           count = 0;
     QUEX_TYPE_LEXATOM_EXT*            memory = (QUEX_TYPE_LEXATOM_EXT*)malloc((size_t)BufferElementN*sizeof(QUEX_TYPE_LEXATOM_EXT));
@@ -88,7 +88,7 @@ walk_backward(ptrdiff_t LexemeStartPDelta, size_t BufferElementN)
     SomethingContainingABuffer_t  theAux;
     theAux.buffer = &buffer;
 
-    QUEX_NAME(ByteLoader_Memory_construct)(&loader, 
+    QUEX_GNAME_LIB(ByteLoader_Memory_construct)(&loader, 
                                            (const uint8_t*)&PseudoFile[0], 
                                            (const uint8_t*)&PseudoFile[PSEUDO_FILE_ELEMENT_N]);
     filler = QUEX_NAME(LexatomLoader_new)(&loader.base, 

@@ -116,12 +116,12 @@ typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
 
 typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
     /* LexatomLoader_Converter:
-     *               *---------------------> QUEX_NAME(ByteLoader
+     *               *---------------------> QUEX_GNAME_LIB(ByteLoader
      )*               *---------------------> Converter                 
      *                                                                   */
     QUEX_NAME(LexatomLoader)  base;
 
-    /* in base QUEX_NAME(ByteLoader)*    byte_loader; */
+    /* in base QUEX_GNAME_LIB(ByteLoader)*    byte_loader; */
     QUEX_NAME(Converter)*     converter;
     QUEX_NAME(RawBuffer)      raw_buffer;
 
@@ -129,7 +129,7 @@ typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
 
 
 QUEX_INLINE QUEX_NAME(LexatomLoader)*
-QUEX_NAME(LexatomLoader_Converter_new)(QUEX_NAME(ByteLoader)* byte_loader,
+QUEX_NAME(LexatomLoader_Converter_new)(QUEX_GNAME_LIB(ByteLoader)* byte_loader,
                                        QUEX_NAME(Converter)*  converter);
 
 QUEX_INLINE void    QUEX_NAME(LexatomLoader_Converter_move_away_passed_content)(QUEX_NAME(LexatomLoader_Converter)*);

@@ -18,9 +18,9 @@ main(int argc, char** argv)
     FILE*        fh               = fopen(argc > 1 ? argv[1] : "example.txt", "rb");
 
     /* The lexer must be constructed AFTER the BOM-cut                        */
-    Easy_ByteLoader*    byte_loader = Easy_ByteLoader_FILE_new(fh, true);
+    quex::ByteLoader*   byte_loader = quex::ByteLoader_FILE_new(fh, true);
     Easy_Converter*     converter   = Easy_Converter_IConv_new(NULL, NULL);
-    E_ByteOrderMark       bom_id    = quex::bom_snap(fh);
+    E_ByteOrderMark     bom_id      = quex::bom_snap(fh);
 
     printf("Found BOM: %s\n", quex::bom_name(bom_id));
 

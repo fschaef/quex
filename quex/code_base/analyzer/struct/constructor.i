@@ -47,11 +47,11 @@ QUEX_NAME(from_file_name)(QUEX_TYPE_ANALYZER*     me,
                           const char*             FileName, 
                           QUEX_NAME(Converter)*   converter /* = 0 */)
 {
-    QUEX_NAME(ByteLoader)*   new_byte_loader;
+    QUEX_GNAME_LIB(ByteLoader)*   new_byte_loader;
 
     QUEX_NAME(MF_error_code_clear)(me);
 
-    new_byte_loader = QUEX_NAME(ByteLoader_FILE_new_from_file_name)(FileName);
+    new_byte_loader = QUEX_GNAME_LIB(ByteLoader_FILE_new_from_file_name)(FileName);
 
     if( ! new_byte_loader ) {
         QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_File_OpenFailed);
@@ -81,16 +81,16 @@ ERROR_0:
     QUEX_NAME(destruct)(me);
 }
 
-/* USE: byte_loader = QUEX_NAME(ByteLoader_FILE_new)(fh, BinaryModeF);
- *      byte_loader = QUEX_NAME(ByteLoader_stream_new)(istream_p, BinaryModeF);
- *      byte_loader = QUEX_NAME(ByteLoader_wstream_new)(wistream_p, BinaryModeF);
+/* USE: byte_loader = QUEX_GNAME_LIB(ByteLoader_FILE_new)(fh, BinaryModeF);
+ *      byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(istream_p, BinaryModeF);
+ *      byte_loader = QUEX_GNAME_LIB(ByteLoader_wstream_new)(wistream_p, BinaryModeF);
  *      ...
  *      Unit Test's StrangeStreams:
- *      byte_loader = QUEX_NAME(ByteLoader_stream_new)(strangestr_p, false);  */
+ *      byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(strangestr_p, false);  */
 
 QUEX_INLINE void
 QUEX_NAME(from_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
-                           QUEX_NAME(ByteLoader)*  byte_loader,
+                           QUEX_GNAME_LIB(ByteLoader)*  byte_loader,
                            QUEX_NAME(Converter)*   converter /* = 0 */)
 {
     QUEX_NAME(LexatomLoader)* new_filler;

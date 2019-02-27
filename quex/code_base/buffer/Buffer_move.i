@@ -198,7 +198,7 @@ QUEX_NAME(Buffer_move_get_max_distance_towards_end)(QUEX_NAME(Buffer)* me)
 
     /* Move distance restrict by: -- begin of stream (lexatom_index_begin == 0)
      *                            -- '_read_p' must remain in buffer.         */
-    move_distance_max = QUEX_MIN(me->input.lexatom_index_begin, 
+    move_distance_max = QUEX_MIN((ptrdiff_t)me->input.lexatom_index_begin, 
                                  me->content_space_end(me) - me->_read_p - 1);
 
     if( me->_backup_lexatom_index_of_lexeme_start_p == (QUEX_TYPE_STREAM_POSITION)-1 ) {
@@ -276,12 +276,14 @@ QUEX_NAME(Buffer_move_get_distance_forward_to_contain)(QUEX_NAME(Buffer)*       
             } 
             else {
                 /* seek for lexatom before 'lexatom_index_to_be_contained'.   */
-                *lexatom_index_to_be_contained = QUEX_MAX(0, *lexatom_index_to_be_contained - 1);
+                *lexatom_index_to_be_contained = QUEX_MAX((ptrdiff_t)0, 
+                                                          (ptrdiff_t)(*lexatom_index_to_be_contained - (QUEX_TYPE_STREAM_POSITION)1));
             }
         }
     }
 
-    new_lexatom_index_begin = QUEX_MAX(0, *lexatom_index_to_be_contained - FallBackN);
+    new_lexatom_index_begin = QUEX_MAX((ptrdiff_t)0, 
+                                       (ptrdiff_t)(*lexatom_index_to_be_contained - (QUEX_TYPE_STREAM_POSITION)FallBackN));
     __quex_assert(me->input.lexatom_index_begin         <= new_lexatom_index_begin);
     __quex_assert(new_lexatom_index_begin               <= *lexatom_index_to_be_contained);
     /* __quex_assert(new_lexatom_index_begin + ContentSpaceSize >= *lexatom_index_to_be_contained ); */

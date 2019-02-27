@@ -1635,7 +1635,6 @@ class Language(dict):
              ("QUEX_TYPE_TOKEN_COLUMN_N",  type_token_column_n),
              ("QUEX_TYPE_ACCEPTANCE_ID",   type_acceptance_id),
              ("QUEX_TYPE_INDENTATION",     type_indentation),
-             ("QUEX_TYPE_STREAM_POSITION", type_stream_position),
              ("QUEX_TYPE_GOTO_LABEL",      type_goto_label),
         ]
 

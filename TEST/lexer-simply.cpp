@@ -2,12 +2,12 @@
 #include<iostream> 
 
 #include <Simple/Simple>
-#include "Simple/lib/buffer/bytes/ByteLoader_FILE.i"
-#include <Simple/lib/quex/StrangeStream>
 #include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
 #include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
 #include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU>
 #include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>
+#include "Simple/lib/quex/byte_loader/ByteLoader_FILE.i"
+#include <Simple/lib/quex/StrangeStream>
 
 #ifndef    CONVERTER
 #   define CONVERTER 0
@@ -20,25 +20,25 @@ main(int argc, char** argv)
 {        
 
     // we want to have error outputs in stdout, so that the unit test could see it.
-    const char*              file_name = argc < 2 ? "example.txt" : argv[1];
+    const char*             file_name = argc < 2 ? "example.txt" : argv[1];
 
 #   ifdef STRANGE_STREAM
-    ifstream                 istr(file_name);
-    StrangeStream<ifstream>  strange_stream(&istr);
-    Simple_ByteLoader*       byte_loader = Simple_ByteLoader_stream_new(&strange_stream);
+    ifstream                istr(file_name);
+    StrangeStream<ifstream> strange_stream(&istr);
+    quex::ByteLoader*       byte_loader = quex::ByteLoader_stream_new(&strange_stream);
 #   else
-    Simple_ByteLoader*       byte_loader = Simple_ByteLoader_FILE_new_from_file_name(file_name);
+    quex::ByteLoader*       byte_loader = quex::ByteLoader_FILE_new_from_file_name(file_name);
 #   endif
 
 #   if   defined(QUEX_OPTION_CONVERTER_ICONV)
-    Simple_Converter*        converter = Simple_Converter_IConv_new("UTF8", NULL);
+    Simple_Converter*       converter = Simple_Converter_IConv_new("UTF8", NULL);
 #   elif defined(QUEX_OPTION_CONVERTER_ICU)
-    Simple_Converter*        converter = Simple_Converter_ICU_new("UTF8", NULL);
+    Simple_Converter*       converter = Simple_Converter_ICU_new("UTF8", NULL);
 #   else
-#   define                   converter NULL
+#   define                  converter NULL
 #   endif
-    Simple                   qlex(byte_loader, converter); 
-    Simple_Token*            token_p;
+    Simple                  qlex(byte_loader, converter); 
+    Simple_Token*           token_p;
 
     cout << "## An Assert-Abortion might be an intended element of the experiment.\n";
     do {

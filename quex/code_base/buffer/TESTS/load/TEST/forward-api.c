@@ -48,7 +48,7 @@ typedef enum {
 
 static struct {
     QUEX_NAME(Buffer)             buffer;
-    QUEX_NAME(ByteLoader_Memory)  byte_loader;
+    QUEX_GNAME_LIB(ByteLoader_Memory)  byte_loader;
     QUEX_NAME(LexatomLoader)*     lexatom_loader;
     QUEX_NAME(Converter)*         converter;
     QUEX_TYPE_LEXATOM_EXT             memory[BufferElementN + 2]; 
@@ -100,16 +100,16 @@ self_setup(ptrdiff_t       LexemePOffset,  /* = LexemeP - Buffer's Front */
     /* Byte Loader on Pseudo File ______________________________________________
      *                                                                        */
     if( EmptyFileF ) {
-        QUEX_NAME(ByteLoader_Memory_construct)(&self.byte_loader, (const uint8_t*)NULL, 0);
+        QUEX_GNAME_LIB(ByteLoader_Memory_construct)(&self.byte_loader, (const uint8_t*)NULL, 0);
     }
     else if(    LexatomLoaderType == E_LexatomLoader_IConv 
              || LexatomLoaderType == E_LexatomLoader_ICU ) {
-        QUEX_NAME(ByteLoader_Memory_construct)(&self.byte_loader, 
+        QUEX_GNAME_LIB(ByteLoader_Memory_construct)(&self.byte_loader, 
                                                &PseudoFileUTF8[0],
                                                &PseudoFileUTF8[PSEUDO_FILE_UTF8_ELEMENT_N]);
     }
     else {
-        QUEX_NAME(ByteLoader_Memory_construct)(&self.byte_loader, 
+        QUEX_GNAME_LIB(ByteLoader_Memory_construct)(&self.byte_loader, 
                                                (const uint8_t*)&PseudoFile[0],
                                                (const uint8_t*)&PseudoFile[PSEUDO_FILE_ELEMENT_N]);
     }
@@ -139,7 +139,7 @@ self_setup(ptrdiff_t       LexemePOffset,  /* = LexemeP - Buffer's Front */
         self.converter      = (QUEX_NAME(Converter)*)0; 
         self.lexatom_loader = QUEX_NAME(LexatomLoader_new)(&self.byte_loader.base, 
                                                            self.converter);
-        self.lexatom_loader->byte_loader = (QUEX_NAME(ByteLoader)*)0;
+        self.lexatom_loader->byte_loader = (QUEX_GNAME_LIB(ByteLoader)*)0;
         break;
 
     case E_LexatomLoader_None:

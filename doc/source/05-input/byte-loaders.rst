@@ -37,6 +37,7 @@ trivial. The set of prepared byte loaders is shown in table
     ``ByteLoader_FILE``      C Standard I/O.
     ``ByteLoader_POSIX``     POSIX file I/O.
     ``ByteLoader_OSAL``      OSAL file I/O.
+    ``ByteLoader_LinuxVFS``  Linux Kernel Modulel file I/O.
     ``ByteLoader_stream``    C++ Standard I/O for type ``char``.
     ``ByteLoader_wstream``   C++ Standard I/O for type ``wchar_t``.
     ``ByteLoader_Memory``    Fast loading from plain memory.
@@ -101,6 +102,16 @@ allocated object, or ``NULL`` in case of failure.
    wrappers that support the development of OS and platform independent software
    components. Adaptations for many operating system exist from OpenSource as
    well as commerical sources.
+
+.. describe:: Linux VFS virtual file system.
+
+.. function:: LEXER_ByteLoader_LinuxVFS_construct(me, OS_HandleFile fd);
+.. function:: LEXER_ByteLoader_LinuxVFS_new(OS_HandleFile fd);
+.. function:: LEXER_ByteLoader_LinuxVFS_new_from_file_name(const char*);
+
+   When programming Linux kernel modules many standard elements of C are
+   unavailable. To access files from a kernel module, the
+   ``ByteLoader_LinuxVFS`` directly accesses the virtual file system interface.
 
 .. describe:: C++ ``std::stream`` API.
 

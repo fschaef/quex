@@ -92,7 +92,6 @@ class Language(LanguageCpp):
              ("QUEX_TYPE_TOKEN_COLUMN_N",  "%s_token_column_n_t" % acn),
              ("QUEX_TYPE_ACCEPTANCE_ID",   "%s_acceptance_id_t" % acn),
              ("QUEX_TYPE_INDENTATION",     "%s_indentation_t" % acn),
-             ("QUEX_TYPE_STREAM_POSITION", "%s_stream_position_t" % acn),
              ("QUEX_TYPE_GOTO_LABEL",      "%s_goto_label_t" % acn)
         ]
 

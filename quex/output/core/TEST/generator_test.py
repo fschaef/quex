@@ -668,7 +668,7 @@ test_program_db = {
         FILE*  fh;
         int    n;
         TestAnalyzer      object;
-        QUEX_NAME(ByteLoader)* byte_loader;
+        quex_ByteLoader* byte_loader;
 
         lexer_state = &object;
     
@@ -688,7 +688,7 @@ test_program_db = {
         fseek(fh, 0, SEEK_SET); /* start reading from the beginning */
 
         $$COMPUTED_GOTOS_CHECK$$;
-        byte_loader = QUEX_NAME(ByteLoader_FILE_new)(fh, true);
+        byte_loader = quex_ByteLoader_FILE_new(fh, true);
         QUEX_NAME(from_ByteLoader)(lexer_state, byte_loader, NULL);
         /**/
         (void)run_test(test_string, "$$COMMENT$$");
@@ -706,8 +706,8 @@ test_program_db = {
     {
         using namespace std;
 
-        istringstream*          istr = new istringstream("$$TEST_STRING$$");
-        QUEX_NAME(ByteLoader)*  byte_loader = QUEX_NAME(ByteLoader_stream_new)(istr);
+        istringstream*     istr = new istringstream("$$TEST_STRING$$");
+        quex::ByteLoader*  byte_loader = quex::ByteLoader_stream_new(istr);
 
         $$COMPUTED_GOTOS_CHECK$$;
         lexer_state = TestAnalyzer::from_ByteLoader(byte_loader, NULL);
@@ -728,7 +728,7 @@ test_program_db = {
 
         istringstream                  istr("$$TEST_STRING$$");
         StrangeStream<istringstream>*  strange_stream = new StrangeStream<istringstream>(&istr);
-        QUEX_NAME(ByteLoader)*         byte_loader = QUEX_NAME(ByteLoader_stream_new)(strange_stream);
+        quex::ByteLoader*              byte_loader = quex::ByteLoader_stream_new(strange_stream);
 
         $$COMPUTED_GOTOS_CHECK$$;
         lexer_state = TestAnalyzer::from_ByteLoader(byte_loader, 0x0);
@@ -751,7 +751,7 @@ test_program_db = {
         fseek(fh, 0, SEEK_SET); /* start reading from the beginning */
 
         $$COMPUTED_GOTOS_CHECK$$;
-        QUEX_NAME(ByteLoader)* byte_loader = QUEX_NAME(ByteLoader_FILE_new)(fh, true);
+        quex_ByteLoader* byte_loader = quex_ByteLoader_FILE_new(fh, true);
         QUEX_NAME(from_ByteLoader)(lexer_state, byte_loader, NULL); 
 
         (void)run_test(test_string, "$$COMMENT$$");

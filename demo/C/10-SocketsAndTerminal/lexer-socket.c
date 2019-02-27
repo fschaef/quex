@@ -56,20 +56,20 @@
 
 #if ! defined(WITH_UTF8)
 #   include <lex_ascii/Lexer.h>
-#   include <lex_ascii/lib/buffer/bytes/ByteLoader_POSIX>
-#   include <lex_ascii/lib/buffer/bytes/ByteLoader_POSIX.i>
+#   include <lex_ascii/lib/quex/byte_loader/ByteLoader_POSIX>
+#   include <lex_ascii/lib/quex/byte_loader/ByteLoader_POSIX.i>
 #else
 #   include <lex_utf8/Lexer.h>
 #   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
 #   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
-#   include <lex_utf8/lib/buffer/bytes/ByteLoader_POSIX>
-#   include <lex_utf8/lib/buffer/bytes/ByteLoader_POSIX.i>
+#   include <lex_utf8/lib/quex/byte_loader/ByteLoader_POSIX>
+#   include <lex_utf8/lib/quex/byte_loader/ByteLoader_POSIX.i>
 #endif
 
 static int  setup_socket_server(void);
 static bool accept_and_lex(int listen_fd);
 static void print_token(Lexer_Token*  token);
-static bool self_on_nothing(Lexer_ByteLoader*  me, size_t TryN, size_t LoadedN);
+static bool self_on_nothing(quex_ByteLoader*  me, size_t TryN, size_t LoadedN);
  
 int main(void)
 {
@@ -90,16 +90,16 @@ accept_and_lex(int listen_fd)
  * RETURNS: True, lexing successful.
  *          False, if an error occured or the 'BYE' token requests to stop.  */
 {
-    int                    connected_fd = accept(listen_fd, (struct sockaddr*)NULL ,NULL); 
-    Lexer_Token*           token;
-    Lexer                  qlex;
-    bool                   continue_f;
+    int              connected_fd = accept(listen_fd, (struct sockaddr*)NULL ,NULL); 
+    Lexer_Token*     token;
+    Lexer            qlex;
+    bool             continue_f;
 #if defined(WITH_UTF8)
-    Lexer_Converter*       converter = Lexer_Converter_IConv_new("UTF8", NULL);
+    Lexer_Converter* converter = Lexer_Converter_IConv_new("UTF8", NULL);
 #   else
 #   define                 converter NULL
 #endif
-    Lexer_ByteLoader* loader = Lexer_ByteLoader_POSIX_new(connected_fd);
+    quex_ByteLoader* loader = quex_ByteLoader_POSIX_new(connected_fd);
 
     if( connected_fd == -1 ) {
         printf("server: accept() terminates with failure.\n");
@@ -107,7 +107,7 @@ accept_and_lex(int listen_fd)
         return true;
     }
 
-    Lexer_ByteLoader_seek_disable(loader);
+    quex_ByteLoader_seek_disable(loader);
 
     /* A handler for the case that nothing is received over the line. */
     loader->on_nothing = self_on_nothing; 
@@ -169,7 +169,7 @@ setup_socket_server(void)
 }
 
 static bool  
-self_on_nothing(Lexer_ByteLoader*  me, size_t TryN, size_t RequiredToLoad)
+self_on_nothing(quex_ByteLoader*  me, size_t TryN, size_t RequiredToLoad)
 /* ByteLoader's handler to treat the case that nothing has been received. Note,
  * that with the current setup the socket receiver blocks until something comes
  * in. If nothing is received, the socket is closed.
@@ -179,7 +179,7 @@ self_on_nothing(Lexer_ByteLoader*  me, size_t TryN, size_t RequiredToLoad)
 { 
     int       error  = 0;
     socklen_t len    = sizeof (error);
-    int       retval = getsockopt(((Lexer_ByteLoader_POSIX*)me)->fd, SOL_SOCKET, SO_ERROR, &error, &len);
+    int       retval = getsockopt(((quex_ByteLoader_POSIX*)me)->fd, SOL_SOCKET, SO_ERROR, &error, &len);
     (void)TryN; (void)RequiredToLoad;
 
     if( retval ) {

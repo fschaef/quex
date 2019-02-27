@@ -85,6 +85,12 @@ typedef long TestAnalyzer_stream_position_t;
 typedef QUEX_TYPE_LEXATOM_EXT  TestAnalyzer_lexatom_t;
 typedef QUEX_TYPE_TOKEN_ID     TestAnalyzer_token_id_t;
 
+#if defined(__cplusplus)
+#   define QUEX_GNAME_LIB(X) quex::X
+#else
+#   define QUEX_GNAME_LIB(X) quex_ ## X
+#endif
+
 #ifdef QUEX_SETTING_BUFFER_LEXATOM_LOADER_CONVERTER_BUFFER_SIZE_EXT
 #  define QUEX_SETTING_BUFFER_LEXATOM_LOADER_CONVERTER_BUFFER_SIZE QUEX_SETTING_BUFFER_LEXATOM_LOADER_CONVERTER_BUFFER_SIZE_EXT
 #else

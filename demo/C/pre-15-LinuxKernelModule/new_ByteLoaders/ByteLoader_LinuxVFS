@@ -17,12 +17,12 @@ extern "C" {
 #endif
 
 typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT { 
-    QUEX_NAME(ByteLoader)  base;
+    QUEX_NAME_LIB(ByteLoader)  base;
     int                    fd;
-} QUEX_NAME(ByteLoader_SysCall);
+} QUEX_NAME_LIB(ByteLoader_SysCall);
 
-QUEX_INLINE QUEX_NAME(ByteLoader)*    QUEX_NAME(ByteLoader_SysCall_new)(int fd);
-QUEX_INLINE QUEX_NAME(ByteLoader)*    QUEX_NAME(ByteLoader_SysCall_new_from_file_name)(const char*);
+QUEX_INLINE QUEX_NAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_SysCall_new)(int fd);
+QUEX_INLINE QUEX_NAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_SysCall_new_from_file_name)(const char*);
 
 QUEX_NAMESPACE_MAIN_CLOSE
 

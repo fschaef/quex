@@ -3,9 +3,9 @@
 #ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_FILE
 #define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_FILE
 
-$$INC: buffer/bytes/ByteLoader$$
+$$INC: quex/byte_loader/ByteLoader$$
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
 #ifdef __cplusplus
 extern "C" {
@@ -16,13 +16,13 @@ extern "C" {
 #endif
 
 typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT { 
-    QUEX_NAME(ByteLoader)  base;
+    QUEX_GNAME_LIB(ByteLoader)  base;
     FILE*                  input_handle;
-} QUEX_NAME(ByteLoader_FILE);
+} QUEX_NAME_LIB(ByteLoader_FILE);
 
-QUEX_INLINE QUEX_NAME(ByteLoader)*    QUEX_NAME(ByteLoader_FILE_new)(FILE* fh, bool BinaryModeF);
-QUEX_INLINE QUEX_NAME(ByteLoader)*    QUEX_NAME(ByteLoader_FILE_new_from_file_name)(const char*);
+QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_FILE_new)(FILE* fh, bool BinaryModeF);
+QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_FILE_new_from_file_name)(const char*);
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE
 
 #endif /*  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_FILE */

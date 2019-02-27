@@ -215,7 +215,7 @@ QUEX_NAME(Converter_IConv_convert)(QUEX_NAME(Converter)*     alter_ego,
      * => define "QUEX_OPTION_ICONV_2ND_ARG_CONST_CHARPP_EXT"                */
     report = iconv(me->handle, 
                    QUEX_ADAPTER_ICONV_2ND_ARG(source), &source_bytes_left_n,
-                   (char**)drain,                        &drain_bytes_left_n);
+                   (char**)drain,                      &drain_bytes_left_n);
     /* Avoid strange error reports from 'iconv' in case that the source 
      * buffer is empty.                                                      */
 

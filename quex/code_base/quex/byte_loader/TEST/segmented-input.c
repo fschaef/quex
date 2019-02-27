@@ -1,8 +1,8 @@
-/* PURPOSE: QUEX_NAME(ByteLoader )under the influence of segmented input.
+/* PURPOSE: quex_ByteLoader under the influence of segmented input.
  *
  * In contrast to 'file input', not the whole input is completely available 
  * from the beginning. Instead, the input arrives in chunks, and the 
- * QUEX_NAME(ByteLoader )needs to cope with the timely segmented incoming chunks.
+ * quex_ByteLoader needs to cope with the timely segmented incoming chunks.
  *
  * Practical applications of these scenario are pipes, socket connections,
  * or specifically scanning of the standard input. 
@@ -32,20 +32,20 @@
 #include <string.h>
 #include <sys/types.h>
 #include <basic_functionality.h>
-#include "test_c/lib/buffer/bytes/ByteLoader_POSIX"
-#include "test_c/lib/buffer/bytes/ByteLoader.i"
-#include "test_c/lib/buffer/bytes/ByteLoader_POSIX.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader_POSIX"
+#include "test_c/lib/quex/byte_loader/ByteLoader.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader_POSIX.i"
 #include "test_c/lib/quex/MemoryManager.i"
 
 #include <hwut_unit.h>
 
 static void   writer_process(int fd, int WriteChunkSize);
 static void   reader_process(int fd, int ReadChunkSize,
-                             bool (*on_nothing)(QUEX_NAME(ByteLoader)*, size_t, size_t));
+                             bool (*on_nothing)(quex_ByteLoader*, size_t, size_t));
 static void   test(int WriteChunkSize, int ReadChunkSize,
-                   bool (*on_nothing)(QUEX_NAME(ByteLoader)*, size_t, size_t));
+                   bool (*on_nothing)(quex_ByteLoader*, size_t, size_t));
               
-static bool   self_on_nothing(QUEX_NAME(ByteLoader)* me, size_t TryN, size_t RequestN);
+static bool   self_on_nothing(quex_ByteLoader* me, size_t TryN, size_t RequestN);
 
 int  sum_loaded_n;
 char send_data[] = "A MESSAGE OF A KILO BYTE BEGINS WITH A BIT";
@@ -56,7 +56,7 @@ main(int argc, char** argv)
     int  w_chunk;
     int  r_chunk;
     int  experiment_n = 0;
-    bool (*on_nothing)(QUEX_NAME(ByteLoader)* me, size_t TryN, size_t RequestN);
+    bool (*on_nothing)(quex_ByteLoader* me, size_t TryN, size_t RequestN);
 
     hwut_info("Segmented Input;\n"
               "CHOICES: Normal, Handler;\n"
@@ -78,7 +78,7 @@ main(int argc, char** argv)
 
 static void 
 test(int WriteChunkSize, int ReadChunkSize,
-     bool (*on_nothing)(QUEX_NAME(ByteLoader)*, size_t, size_t))
+     bool (*on_nothing)(quex_ByteLoader*, size_t, size_t))
 {
     int     fd[2]; 
     pid_t   child_pid;
@@ -122,10 +122,10 @@ writer_process(int fd, int WriteChunkSize)
 
 static void
 reader_process(int fd, int ReadChunkSize,
-               bool (*on_nothing)(QUEX_NAME(ByteLoader)*, size_t, size_t))
+               bool (*on_nothing)(quex_ByteLoader*, size_t, size_t))
 {
     char        buffer[64];
-    QUEX_NAME(ByteLoader)* loader = QUEX_NAME(ByteLoader_POSIX_new)(fd);
+    quex_ByteLoader* loader = quex_ByteLoader_POSIX_new(fd);
     int         cmp_n=0;
     int         loaded_n=0;
     bool        end_of_stream_f;
@@ -156,8 +156,8 @@ reader_process(int fd, int ReadChunkSize,
 }
 
 static bool 
-self_on_nothing(QUEX_NAME(ByteLoader)* me, size_t TryN, size_t RequestN)
-/* A handler on missing input. If the handler returns 'false', the QUEX_NAME(ByteLoader
+self_on_nothing(quex_ByteLoader* me, size_t TryN, size_t RequestN)
+/* A handler on missing input. If the handler returns 'false', the quex_ByteLoader
    )* must break up the reception.                                              */
 {
     if( TryN > 1000) {

@@ -1,8 +1,8 @@
 /* PURPOSE: See comment in file 'basic_functionality.c'                      */
 #include <basic_functionality.h>
-#include "test_c/lib/buffer/bytes/ByteLoader_Memory"
-#include "test_c/lib/buffer/bytes/ByteLoader_Memory.i"
-#include "test_c/lib/buffer/bytes/ByteLoader.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader_Memory"
+#include "test_c/lib/quex/byte_loader/ByteLoader_Memory.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader.i"
 #include "test_c/lib/quex/MemoryManager.i"
 #include <hwut_unit.h>
 
@@ -20,12 +20,12 @@ const uint8_t  ByteArray[] = {
 int
 main(int argc, char** argv)
 {
-    QUEX_NAME(ByteLoader)*  me;
-    hwut_info("QUEX_NAME(ByteLoader): Memory;\n"
+    quex_ByteLoader*  me;
+    hwut_info("quex_ByteLoader): Memory;\n"
               "CHOICES: basic, init-pos;");
 
-    hwut_verify(QUEX_NAME(ByteLoader_Memory_new)(NULL, false) == (QUEX_NAME(ByteLoader)*)0);
-    me = QUEX_NAME(ByteLoader_Memory_new)(&ByteArray[0], &ByteArray[sizeof(ByteArray)]); 
+    hwut_verify(quex_ByteLoader_Memory_new(NULL, false) == (quex_ByteLoader*)0);
+    me = quex_ByteLoader_Memory_new(&ByteArray[0], &ByteArray[sizeof(ByteArray)]); 
 
     hwut_if_choice("basic")    verify_basic_functionality(me);
     hwut_if_choice("init-pos") initial_position(me);

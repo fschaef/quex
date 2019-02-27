@@ -36,8 +36,8 @@
 #include "test_c/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
 #include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU"
 #include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU.i"
-#include "test_c/lib/buffer/bytes/ByteLoader_Memory"
-#include "test_c/lib/buffer/bytes/ByteLoader_Memory.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader_Memory"
+#include "test_c/lib/quex/byte_loader/ByteLoader_Memory.i"
 // #include "test_c/lib/MemoryManager.i"
 
 QUEX_NAMESPACE_MAIN_OPEN
@@ -106,9 +106,9 @@ test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLes
      * containing the REFERENCE data and the INPUT file are the SAME.        */
     const char*               ref_file_name = find_reference(FileStem); 
 #   if 0
-    QUEX_NAME(ByteLoader)*    byte_loader   = QUEX_NAME(ByteLoader_FILE_new_from_file_name)(FileName);
+    QUEX_GNAME_LIB(ByteLoader)*    byte_loader   = QUEX_GNAME_LIB(ByteLoader_FILE_new_from_file_name)(FileName);
 #   else
-    QUEX_NAME(ByteLoader)*    byte_loader   = QUEX_NAME(ByteLoader_Memory_new_from_file_name)(FileName);
+    QUEX_GNAME_LIB(ByteLoader)*    byte_loader   = QUEX_GNAME_LIB(ByteLoader_Memory_new_from_file_name)(FileName);
 #   endif
     const size_t              MemorySize    = true ? 5 : 16;
     QUEX_TYPE_LEXATOM_EXT         memory[MemorySize];

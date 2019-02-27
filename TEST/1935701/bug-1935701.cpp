@@ -41,7 +41,7 @@ main(int argc, char** argv)
             return 0;
         }
 
-        QUEX_NAME(ByteLoader)*     byte_loader = QUEX_NAME(ByteLoader_FILE_new)(fh, true);
+        quex::ByteLoader*     byte_loader = quex::ByteLoader_FILE_new(fh, true);
         QUEX_NAME(LexatomLoader)*   is = QUEX_NAME(LexatomLoader_Plain_new)(byte_loader);
 
         loaded_character_n = is->derived.load_lexatoms(is, buffer, BufferSize, 
@@ -58,7 +58,7 @@ main(int argc, char** argv)
             return 0;
         }
         
-        QUEX_NAME(ByteLoader)*   byte_loader = QUEX_NAME(ByteLoader_stream_new)(&fh);
+        quex::ByteLoader*         byte_loader = quex::ByteLoader_stream_new(&fh);
         QUEX_NAME(LexatomLoader)* is          = QUEX_NAME(LexatomLoader_Plain_new)(byte_loader);
         loaded_character_n = is->derived.load_lexatoms(is, buffer, BufferSize, 
                                                        &end_of_stream_f, &encoding_error_f);
