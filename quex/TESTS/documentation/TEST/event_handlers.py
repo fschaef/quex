@@ -25,6 +25,7 @@ from quex.output.languages.cpp.dictionary import Language
 if "--hwut-info" in sys.argv:
     print "Completeness of Event Handler description;"
     print "CHOICES: existing, mentioned, error-flags;"
+    print "HAPPY: [0-9]+;"
     sys.exit()
 
 
@@ -39,6 +40,9 @@ if "existing" in sys.argv:
         for root, dir_list, file_list in os.walk(os.environ["QUEX_PATH"] + "/doc/source")
         for file in fnmatch.filter(file_list, "*.rst")
     ]
+    exception_db = {
+        "byte-loaders.rst": ["on_tell", "on_seek", "on_before_load", "on_after_load"],
+    }
 
     print "(*) Handlers referred in documentation which are not in 'standard_incidence_db'"
     print "    (no output is good output)"
@@ -50,8 +54,13 @@ if "existing" in sys.argv:
         handler_list = set(mexpr.findall(txt))
         for name in handler_list:
             count += 1
-            if name == "on_event": continue
-            if name not in standard_incidence_db:
+            if   name == "on_event": 
+                continue
+            elif name in standard_incidence_db: 
+                continue
+            for candidate, exceptions in exception_db.iteritems():
+                if file_name.endswith(candidate): break
+            else:
                 ok_f = False
                 print "%s: '%s' not a valid handler." % (file_name, name)
     if not ok_f:

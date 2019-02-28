@@ -1,7 +1,7 @@
 #include<fstream>    
 #include<fstream> 
 #include <Simple/Simple>
-#include <Simple/lib/buffer/bytes/ByteLoader_stream.i>
+#include <Simple/lib/quex/byte_loader/ByteLoader_stream>
 
 using namespace std;
 
@@ -10,7 +10,7 @@ main(int argc, char** argv)
 {        
     // we want to have error outputs in stdout, so that the unit test could see it.
     ifstream      istr("example.txt");
-    Simple        qlex(Simple_ByteLoader_stream_new(&istr), (Simple_Converter*)0);
+    Simple        qlex(quex::ByteLoader_stream_new(&istr), (Simple_Converter*)0);
     Simple_Token  Token;
 
     qlex._parent_memento = 0;

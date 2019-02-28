@@ -15,7 +15,7 @@ all:   lexer lexer2
 
 lexer: easy.qx 
 	quex -i patterns.qx tokens.qx common.qx easy.qx -o Easy --language C
-	$(LD) lexer.c Easy/Easy.c -o $@  # -DQUEX_OPTION_DEBUG_SHOW_EXT
+	$(LD) lexer.c Easy/Easy.c -o $@ 
          
 lexer2: easy2.qx 
 	quex -i patterns.qx tokens.qx common.qx easy2.qx -o Easy2 --language C

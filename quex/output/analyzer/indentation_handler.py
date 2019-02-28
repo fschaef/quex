@@ -141,11 +141,13 @@ $on_bad_indentation(QUEX_TYPE_ANALYZER* me)
 {
 $$DEFINE_SELF$$
 $$MODE_DEFINITION$$
+#define BadCharacter  (me->buffer._read_p[-1])
 #define Lexeme        (me->buffer._lexeme_start_p)
 #define LexemeBegin   (me->buffer._lexeme_start_p)
 #define LexemeEnd     (me->buffer._read_p)
 #define LexemeL       (me->buffer._read_p - me->buffer._lexeme_start_p)
 $$EVENT_HANDLER-on_indentation_bad$$
+#undef  BadCharacter
 #undef  LexemeL
 #undef  Lexeme
 #undef  LexemeBegin    

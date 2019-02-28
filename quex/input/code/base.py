@@ -1,7 +1,6 @@
 from   quex.engine.misc.tools   import typed, \
                                        all_isinstance, \
-                                       none_isinstance, \
-                                       print_callstack
+                                       none_isinstance
 
 from   collections import namedtuple
 

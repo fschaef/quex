@@ -1041,14 +1041,6 @@ class Language(dict):
             for acceptance_condition_id in PreConditionIDList
         ])
 
-    def ON_BAD_INDENTATION(self, OnBadIndentationTxt, BadIndentationIid, dial_db):
-        return [
-            "#define BadCharacter (me->buffer._read_p[-1])\n",
-            "%s\n" % OnBadIndentationTxt,
-            "#undef  BadCharacter\n",
-            "%s\n" % self.GOTO(DoorID.global_reentry(dial_db), dial_db)
-        ]
-
     def TRANSITION_MAP_TARGET(self, Interval, Target):
         assert isinstance(Target, str)
         if not Setup.comment_transitions_f or Interval is None:
@@ -1328,10 +1320,6 @@ class Language(dict):
     def RAISE_ERROR_FLAG(self, Name):
         return "self.error_code_set_if_first(%s);\n" % Name
 
-    def RAISE_ERROR_FLAG_BY_INCIDENCE_ID(self, IncidenceId):
-        if not IncidenceId: return ""
-        return self.RAISE_ERROR_FLAG(self.error_code_db[IncidenceId])
-
     def suspicious_RETURN_in_event_handler(self, IncidenceId, EventHandlerTxt):
         if     IncidenceId not in self.error_code_db \
            and IncidenceId != E_IncidenceIDs.END_OF_STREAM: return False
@@ -1605,7 +1593,6 @@ class Language(dict):
             type_token_column_n  = token_descr.column_number_type.get_pure_text()
             type_acceptance_id   = "int"
             type_indentation     = "int"
-            type_stream_position = "intmax_t"
             if Setup.computed_gotos_f: type_goto_label  = "void*"
             else:                      type_goto_label  = "int32_t"
         else:
@@ -1619,7 +1606,6 @@ class Language(dict):
             type_token_column_n  = namespaced("token_column_n_t")
             type_acceptance_id   = namespaced("acceptance_id_t")
             type_indentation     = namespaced("indentation_t")
-            type_stream_position = namespaced("stream_position_t")
             type_goto_label      = namespaced("goto_label_t")
 
         return [

@@ -37,8 +37,6 @@ $$<Cpp>------------------------------------------------------------------------
 #define __QUEX_STD_realloc  std::realloc
 #define __QUEX_STD_free     std::free  
 
-typedef std::streampos QUEX_TYPE_STREAM_POSITION;
-
 $$-----------------------------------------------------------------------------
 $$<C>--------------------------------------------------------------------------
 #include <stddef.h>
@@ -68,9 +66,12 @@ $$<C>--------------------------------------------------------------------------
 #define __QUEX_STD_realloc  realloc
 #define __QUEX_STD_free     free  
 
-typedef long QUEX_TYPE_STREAM_POSITION;
 
 $$-----------------------------------------------------------------------------
+
+$$<std-lib && Cpp> typedef std::streampos QUEX_TYPE_STREAM_POSITION;$$
+$$<std-lib && C>   typedef long           QUEX_TYPE_STREAM_POSITION;$$
+$$<not-std-lib>    typedef intmax_t       QUEX_TYPE_STREAM_POSITION;$$
 
 #ifndef QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT 
 #define QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT 

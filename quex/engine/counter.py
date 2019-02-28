@@ -338,13 +338,6 @@ class IndentationCount_Pre:
                 PatternListSuspend       = [cloney(x) for x in self.pattern_suspend_list])
 
     def __str__(self):
-        def cs_str(Name, Cs):
-            if Cs is None: return ""
-            msg  = "%s:\n" % Name
-            if Cs is None: msg += "    <none>\n" 
-            else:          msg += "    %s\n" % Cs.get_utf8_string()
-            return msg
-
         def sm_str(Name, Pattern):
             if Pattern is None: return ""
             Sm = Pattern.get_cloned_sm()

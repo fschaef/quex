@@ -1,15 +1,11 @@
 from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.analyzer.terminal.factory                import CountCmdFactory
-from   quex.engine.analyzer.terminal.core                   import Terminal
 from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
 from   quex.engine.loop.loop_map                            import MiniTerminalGotoLoopEntry
-from   quex.engine.misc.interval_handling                   import NumberSet, NumberSet_All
 from   quex.engine.misc.tools                               import typed
 from   quex.engine.operations.operation_list                import Op, OpList
-from   quex.engine.state_machine.character_counter          import SmLineColumnCountInfo
 from   quex.engine.state_machine.core                       import DFA
 from   quex.engine.state_machine.index                      import get_state_machine_id
-from   quex.input.code.core                                 import CodeTerminal
 import quex.engine.analyzer.core                            as     analyzer_generator
 import quex.engine.analyzer.door_id_address_label           as     dial
 import quex.engine.analyzer.engine_supply_factory           as     engine
@@ -18,11 +14,7 @@ import quex.engine.state_machine.algorithm.beautifier       as     beautifier
 import quex.engine.state_machine.construction.sequentialize as     sequentialize
 from   quex.engine.counter                                  import IndentationCount_Pre, \
                                                                    CountActionMap
-import quex.engine.loop.core                                as     loop
 from   quex.constants                                       import E_R
-from   quex.blackboard                                      import Lng, \
-                                                                   E_IncidenceIDs, \
-                                                                   setup as Setup
 
 @typed(CaMap=CountActionMap, IndentationSetup=IndentationCount_Pre)
 def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
@@ -59,14 +51,6 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
 
     # 'whitespace' must accept on empty
     whitespace.get_init_state().set_acceptance(True)
-
-    # 'whitespace plus1':
-    #    DFA that matches whitespace plus one more character which cannot
-    #    be newline, suppressed newline, or suspend.
-    if suppressed_newline:
-        suppressed_newline_beginning_character_set = suppressed_newline.get_beginning_character_set()
-    else:
-        suppressed_newline_beginning_character_set = NumberSet()
 
     # 'whitesplace newline plus' 
     #    DFA that matches whitespace plus newline or suppressed newline.

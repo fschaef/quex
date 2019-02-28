@@ -26,7 +26,7 @@ main(int argc, char** argv)
         printf("CHOICES: String, Character, N-Character, N-String, Mix;\n");
         return 0;
     }
-    TestAnalyzer              analyzer((TestAnalyzer_ByteLoader*)0, NULL);
+    TestAnalyzer              analyzer((quex::ByteLoader*)0, NULL);
     TestAnalyzer_Accumulator  accumulator;
 
 #   define self analyzer
