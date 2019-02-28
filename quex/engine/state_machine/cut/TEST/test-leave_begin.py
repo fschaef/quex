@@ -35,6 +35,7 @@ from   quex.engine.state_machine.edit_distance.TEST.helper  import DFA_print_Seq
 
 if "--hwut-info" in sys.argv:
     print "Leave Begin: Cut P so that it does start with Q."
+    print "CHOICES: single, two, repetition;"
     sys.exit(0)
 
 count = 0
@@ -51,14 +52,38 @@ def test(RE0, RE1):
 	print "Result: "
 	DFA_print_SequenceList(result, 4, Indent="   ")
 
-test("abc",     "ab")
-test("123|abc", "ab")
-test("a*bc",    "ab")
-test("a*bc",    "ab*")
-test("ab*c",    "ab*")
-test("abc*",    "ab*")
-test("a*b*c*",  "ab")
-test("aaabc",   "a*b")
+def test_sequence(Leaver):
+    test("a",       Leaver)
+    test("ab",      Leaver)
+    test("ax",      Leaver)
+    test("abx",     Leaver)
+    test("x",       Leaver)
+    test("xb",      Leaver)
+
+    test("1|a",     Leaver)
+    test("12|ab",   Leaver)
+    test("12|ax",   Leaver)
+    test("123|abx", Leaver)
+    test("1|x",     Leaver)
+    test("a2|xb",   Leaver)
+
+    test("a+",      Leaver)
+    test("a+b",     Leaver)
+    test("ab+",     Leaver)
+    test("a+x",     Leaver)
+    test("a+bx",    Leaver)
+    test("ab+x",    Leaver)
+    test("x+",      Leaver)
+    test("x+b",     Leaver)
+    test("xb+",     Leaver)
+
+# single straight path
+if "single" in sys.argv:
+   test_sequence("a")
+elif "two" in sys.argv:
+   test_sequence("ab")
+elif "repetition" in sys.argv:
+   test_sequence("a*b")
 
 print "<terminated: %i>" % count
 

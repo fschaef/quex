@@ -76,7 +76,7 @@ def leave_end(DfaA, DfaB):
     """
     DfaAr  = reverse.do(DfaA)
     DfaBr  = reverse.do(DfaB)
-    result = __cut_begin_core(DfaAr, DfaBr)
+    result = __leave_begin_core(DfaAr, DfaBr)
     return reverse.do(result)
 
 class WorkList:
