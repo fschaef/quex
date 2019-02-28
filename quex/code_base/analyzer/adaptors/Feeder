@@ -17,8 +17,8 @@ typedef struct {
     QUEX_TYPE_TOKEN_ID  stream_terminating_token_id;
 } QUEX_NAME(FeederBase);
 
-$$<Cpp> struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Feeder) {$$
-$$<C>   typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Feeder_tag) {$$
+$$<Cpp> struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Feeder) {$$
+$$<C>   typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Feeder_tag) {$$
     QUEX_NAME(FeederBase)  base;
 
     struct {

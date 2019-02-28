@@ -29,11 +29,11 @@ $$INC: analyzer/Mode.i$$
 $$INC: <lib-lexeme> lexeme/basics.i$$
 $$INC: <count>      analyzer/Counter.i$$
 
-$$INC: quex/byte_loader/ByteLoader.i$$
 
 #endif
 
 $$INC: <lib-quex && not-memory-management-extern> quex/MemoryManager.i$$
+$$INC: <lib-quex>                                 quex/byte_loader/ByteLoader.i$$
 $$INC: <lib-lexeme> lexeme/converter-from-lexeme.i$$
 
 $$<not-token-class-only && lexeme-null>----------------------------------------

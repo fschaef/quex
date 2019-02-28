@@ -36,7 +36,7 @@ QUEX_INLINE void     QUEX_NAME_TOKEN(repetition_n_set)(struct $$TOKEN_CLASS$$_ta
 $$-----------------------------------------------------------------------------
 
  
-typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$TOKEN_CLASS$$_tag {
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$TOKEN_CLASS$$_tag {
     QUEX_TYPE_TOKEN_ID                               id;
     $$<token-stamp-line>   QUEX_TYPE_TOKEN_LINE_N    line_n;$$
     $$<token-stamp-column> QUEX_TYPE_TOKEN_COLUMN_N  column_n;$$

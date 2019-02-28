@@ -1,7 +1,7 @@
 /* vim: set ft=c:
  * (C) Frank-Rene Schaefer */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_STREAM_I
-#define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_STREAM_I
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_STREAM_I
+#define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_STREAM_I
 #ifdef __cplusplus
 
 #include <fstream>
@@ -10,16 +10,16 @@ $$INC: quex/byte_loader/ByteLoader_stream$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-template <class StreamType> QUEX_INLINE QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_stream_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
-template <class StreamType> QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_stream_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
+template <class StreamType> extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_stream_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
+template <class StreamType> extern void                       QUEX_NAME_LIB(ByteLoader_stream_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                                          QUEX_TYPE_STREAM_POSITION Pos);
-template <class StreamType> QUEX_INLINE size_t                     QUEX_NAME_LIB(ByteLoader_stream_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* buffer, const size_t ByteN, bool*);
-template <class StreamType> QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_stream_delete_self)(QUEX_GNAME_LIB(ByteLoader)* me);
-template <class StreamType> QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_stream_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_ego);
-template <class StreamType> QUEX_INLINE bool                       QUEX_NAME_LIB(ByteLoader_stream_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
+template <class StreamType> extern size_t                     QUEX_NAME_LIB(ByteLoader_stream_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* buffer, const size_t ByteN, bool*);
+template <class StreamType> extern void                       QUEX_NAME_LIB(ByteLoader_stream_delete_self)(QUEX_GNAME_LIB(ByteLoader)* me);
+template <class StreamType> extern void                       QUEX_NAME_LIB(ByteLoader_stream_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_ego);
+template <class StreamType> extern bool                       QUEX_NAME_LIB(ByteLoader_stream_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                                                                                                const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B);
 
-template <class StreamType> QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*
+template <class StreamType> extern QUEX_GNAME_LIB(ByteLoader)*
 QUEX_NAME_LIB(ByteLoader_stream_new)(StreamType* sh)
 {
     QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>* me;
@@ -35,7 +35,7 @@ QUEX_NAME_LIB(ByteLoader_stream_new)(StreamType* sh)
     return &me->base;
 }
 
-QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    
+QUEX_GNAME_LIB(ByteLoader)*    
 QUEX_NAME_LIB(ByteLoader_stream_new_from_file_name)(const char* FileName)
 {
     std::ifstream*         sh = new std::ifstream(FileName, std::ios_base::binary | std::ios::in);
@@ -54,7 +54,7 @@ QUEX_NAME_LIB(ByteLoader_stream_new_from_file_name)(const char* FileName)
     return alter_ego;
 }
 
-template <class StreamType> QUEX_INLINE void
+template <class StreamType>  void
 QUEX_NAME_LIB(ByteLoader_stream_construct)(QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>* me, 
                                        StreamType*                               sh)
 {
@@ -72,7 +72,7 @@ QUEX_NAME_LIB(ByteLoader_stream_construct)(QUEX_GNAME_LIB(ByteLoader_stream)<Str
     me->base.element_size = sizeof(typename StreamType::char_type);
 }
 
-template <class StreamType> QUEX_INLINE void
+template <class StreamType>  void
 QUEX_NAME_LIB(ByteLoader_stream_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>* me = (QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>*)alter_ego;
@@ -86,7 +86,7 @@ QUEX_NAME_LIB(ByteLoader_stream_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_e
 /* The 'char_type' of a stream determines the atomic size of elements which are
  * read from the stream. It is unrelated to QUEX_TYPE_LEXATOM which
  * determines the size of a buffer element.                                  */
-template <class StreamType> QUEX_INLINE QUEX_TYPE_STREAM_POSITION    
+template <class StreamType>  QUEX_TYPE_STREAM_POSITION    
 QUEX_NAME_LIB(ByteLoader_stream_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)            
 { 
     QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>*       me = (QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>*)alter_ego;
@@ -97,7 +97,7 @@ QUEX_NAME_LIB(ByteLoader_stream_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     return (QUEX_TYPE_STREAM_POSITION)(Position * CharSize); 
 }
 
-template <class StreamType> QUEX_INLINE void    
+template <class StreamType>  void    
 QUEX_NAME_LIB(ByteLoader_stream_seek)(QUEX_GNAME_LIB(ByteLoader)*    alter_ego, 
                                   QUEX_TYPE_STREAM_POSITION Pos) 
 { 
@@ -110,7 +110,7 @@ QUEX_NAME_LIB(ByteLoader_stream_seek)(QUEX_GNAME_LIB(ByteLoader)*    alter_ego,
     me->input_handle->seekg(Target); 
 }
 
-template <class StreamType> QUEX_INLINE size_t  
+template <class StreamType>  size_t  
 QUEX_NAME_LIB(ByteLoader_stream_load)(QUEX_GNAME_LIB(ByteLoader)*  alter_ego, 
                                   void*        buffer, 
                                   const size_t ByteN, 
@@ -137,7 +137,7 @@ QUEX_NAME_LIB(ByteLoader_stream_load)(QUEX_GNAME_LIB(ByteLoader)*  alter_ego,
     return (size_t)(loaded_char_n * CharSize);
 }
 
-template <class StreamType> QUEX_INLINE bool  
+template <class StreamType>  bool  
 QUEX_NAME_LIB(ByteLoader_stream_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                             const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B) 
 /* RETURNS: true  -- if A and B point to the same StreamType object.
@@ -164,5 +164,5 @@ QUEX_NAME_LIB(ByteLoader_stream_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_eg
 QUEX_NAMESPACE_QUEX_CLOSE
 
 #endif /* __cplusplus                                             */
-#endif /* QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_STREAM_I */
+#endif /* QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_STREAM_I */
 

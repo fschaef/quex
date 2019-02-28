@@ -1,7 +1,7 @@
 /* vim: set ft=c:
  * (C) Frank-Rene Schaefer */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_PROBE_I
-#define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_PROBE_I
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE_I
+#define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE_I
 
 $$INC: quex/MemoryManager$$
 #include "quex/byte_loader/ByteLoader_Probe"
@@ -9,22 +9,22 @@ $$INC: quex/MemoryManager$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_Probe_construct)(QUEX_GNAME_LIB(ByteLoader_Probe)* me,
+extern void                       QUEX_NAME_LIB(ByteLoader_Probe_construct)(QUEX_GNAME_LIB(ByteLoader_Probe)* me,
                                                                             QUEX_GNAME_LIB(ByteLoader)*       source,
                                                                             void*                        reference_object);
-QUEX_INLINE QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Probe_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
-QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)*     me, 
+extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Probe_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
+extern void                       QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)*     me, 
                                                                        QUEX_TYPE_STREAM_POSITION  Pos);
-QUEX_INLINE size_t                     QUEX_NAME_LIB(ByteLoader_Probe_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
+extern size_t                     QUEX_NAME_LIB(ByteLoader_Probe_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        void*                  buffer, 
                                                                        const size_t           ByteN, 
                                                                        bool*                  end_of_stream_f);
-QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_Probe_delete_self)(QUEX_GNAME_LIB(ByteLoader)* me);
-QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_Probe_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
-QUEX_INLINE bool                       QUEX_NAME_LIB(ByteLoader_Probe_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
+extern void                       QUEX_NAME_LIB(ByteLoader_Probe_delete_self)(QUEX_GNAME_LIB(ByteLoader)* me);
+extern void                       QUEX_NAME_LIB(ByteLoader_Probe_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
+extern bool                       QUEX_NAME_LIB(ByteLoader_Probe_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                                                                   const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B);
 
-QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    
+QUEX_GNAME_LIB(ByteLoader)*    
 QUEX_NAME_LIB(ByteLoader_Probe_new)(QUEX_GNAME_LIB(ByteLoader)* source,
                                 void*                  reference_object)
     /* ByteLoader takes over ownership over 'source' */
@@ -42,7 +42,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_new)(QUEX_GNAME_LIB(ByteLoader)* source,
     return &me->base;
 }
 
-QUEX_INLINE void
+void
 QUEX_NAME_LIB(ByteLoader_Probe_construct)(QUEX_GNAME_LIB(ByteLoader_Probe)* me, 
                                       QUEX_GNAME_LIB(ByteLoader)*       source,
                                       void*                        reference_object)
@@ -59,7 +59,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_construct)(QUEX_GNAME_LIB(ByteLoader_Probe)* me,
                          QUEX_GNAME_LIB(ByteLoader_Probe_compare_handle));
 }
 
-QUEX_INLINE void    
+void    
 QUEX_NAME_LIB(ByteLoader_Probe_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_Probe)* me = (QUEX_GNAME_LIB(ByteLoader_Probe)*)(alter_ego);
@@ -74,7 +74,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_eg
 
 }
 
-QUEX_INLINE QUEX_TYPE_STREAM_POSITION    
+QUEX_TYPE_STREAM_POSITION    
 QUEX_NAME_LIB(ByteLoader_Probe_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)            
 { 
     QUEX_GNAME_LIB(ByteLoader_Probe)* me = (QUEX_GNAME_LIB(ByteLoader_Probe)*)(alter_ego);
@@ -92,7 +92,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     return position;
 }
 
-QUEX_INLINE void    
+void    
 QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_Probe)* me = (QUEX_GNAME_LIB(ByteLoader_Probe)*)(alter_ego);
@@ -111,7 +111,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX
     me->position_last_seek = position;
 }
 
-QUEX_INLINE size_t  
+size_t  
 QUEX_NAME_LIB(ByteLoader_Probe_load)(QUEX_GNAME_LIB(ByteLoader)*   alter_ego, 
                                  void*                    buffer, 
                                  const size_t             ByteN, 
@@ -140,7 +140,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_load)(QUEX_GNAME_LIB(ByteLoader)*   alter_ego,
     return loaded_byte_n;
 }
 
-QUEX_INLINE bool  
+bool  
 QUEX_NAME_LIB(ByteLoader_Probe_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                                       const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B) 
 /* RETURNS: true  -- if A and B point to the same Memory object.
@@ -154,7 +154,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)*
     return result;
 }
 
-QUEX_INLINE void                       
+void                       
 QUEX_NAME_LIB(ByteLoader_Probe_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_Probe)* me = (QUEX_GNAME_LIB(ByteLoader_Probe)*)(alter_ego);
@@ -166,4 +166,4 @@ QUEX_NAME_LIB(ByteLoader_Probe_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_ego
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-#endif /* QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_PROBE_I */
+#endif /* QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE_I */

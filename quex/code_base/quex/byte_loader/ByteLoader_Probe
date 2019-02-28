@@ -42,8 +42,8 @@
  * inconsistent data.
  *
  * (C) Frank-Rene Schaefer                                                   */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_PROBE
-#define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_PROBE
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE
+#define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE
 
 $$INC: quex/byte_loader/ByteLoader$$
 
@@ -58,7 +58,7 @@ $$INC: quex/MemoryManager$$
 }
 #endif
 
-typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LIB(ByteLoader_Probe_tag) { 
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LIB(ByteLoader_Probe_tag) { 
     QUEX_GNAME_LIB(ByteLoader)  base;
     QUEX_GNAME_LIB(ByteLoader)* source;
 
@@ -90,9 +90,9 @@ typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LIB(Byte
 
 } QUEX_NAME_LIB(ByteLoader_Probe);
 
-QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Probe_new)(QUEX_GNAME_LIB(ByteLoader)* source,
+extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Probe_new)(QUEX_GNAME_LIB(ByteLoader)* source,
                                                                                void*                  reference_object);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-#endif /*  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_PROBE */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE */

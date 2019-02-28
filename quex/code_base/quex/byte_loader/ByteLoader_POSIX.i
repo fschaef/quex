@@ -1,7 +1,7 @@
 /* vim: ft=c:
  * (C) Frank-Rene Schaefer */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_POSIX_I
-#define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_POSIX_I
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_POSIX_I
+#define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_POSIX_I
 
 $$INC: quex/byte_loader/ByteLoader_POSIX$$
 $$INC: quex/MemoryManager$$
@@ -9,19 +9,19 @@ $$INC: definitions$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, int fd);
-QUEX_INLINE QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
-QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
+extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, int fd);
+extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
+extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        QUEX_TYPE_STREAM_POSITION Pos);
-QUEX_INLINE size_t                     QUEX_NAME_LIB(ByteLoader_POSIX_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
+extern size_t                     QUEX_NAME_LIB(ByteLoader_POSIX_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        void* buffer, const size_t ByteN, 
                                                                        bool*);
-QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_POSIX_delete_self)(QUEX_GNAME_LIB(ByteLoader)* me);
-QUEX_INLINE void                       QUEX_NAME_LIB(ByteLoader_POSIX_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
-QUEX_INLINE bool                       QUEX_NAME_LIB(ByteLoader_POSIX_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
+extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_delete_self)(QUEX_GNAME_LIB(ByteLoader)* me);
+extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
+extern bool                       QUEX_NAME_LIB(ByteLoader_POSIX_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                                                        const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B);
 
-QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    
+QUEX_GNAME_LIB(ByteLoader)*    
 QUEX_NAME_LIB(ByteLoader_POSIX_new)(int fd)
 {
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me;
@@ -34,7 +34,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_new)(int fd)
     return &me->base;
 }
 
-QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    
+QUEX_GNAME_LIB(ByteLoader)*    
 QUEX_NAME_LIB(ByteLoader_POSIX_new_from_file_name)(const char* FileName)
 {
     QUEX_GNAME_LIB(ByteLoader)*  alter_ego;
@@ -54,7 +54,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_new_from_file_name)(const char* FileName)
     return alter_ego;
 }
 
-QUEX_INLINE void
+void
 QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, int fd)
 {
     /* IMPORTANT: fd must be set BEFORE call to constructor!
@@ -73,7 +73,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, 
     me->base.binary_mode_f = true;
 }
 
-QUEX_INLINE void    
+void    
 QUEX_NAME_LIB(ByteLoader_POSIX_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
@@ -84,7 +84,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_eg
     QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
 }
 
-QUEX_INLINE QUEX_TYPE_STREAM_POSITION    
+QUEX_TYPE_STREAM_POSITION    
 QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)            
 { 
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
@@ -92,7 +92,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     return (QUEX_TYPE_STREAM_POSITION)lseek(me->fd, 0, SEEK_CUR); 
 }
 
-QUEX_INLINE void    
+void    
 QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)*    alter_ego, 
                                  QUEX_TYPE_STREAM_POSITION Pos) 
 { 
@@ -100,7 +100,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)*    alter_ego,
     lseek(me->fd, (long)Pos, SEEK_SET); 
 }
 
-QUEX_INLINE size_t  
+size_t  
 QUEX_NAME_LIB(ByteLoader_POSIX_load)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, 
                                  void*                  buffer, 
                                  const size_t           ByteN, 
@@ -119,7 +119,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_load)(QUEX_GNAME_LIB(ByteLoader)* alter_ego,
     return (size_t)n;
 }
 
-QUEX_INLINE bool  
+bool  
 QUEX_NAME_LIB(ByteLoader_POSIX_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                            const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B) 
 /* RETURNS: true  -- if A and B point to the same POSIX object.
@@ -131,7 +131,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)*
     return A->fd == B->fd;
 }
 
-QUEX_INLINE void                       
+void                       
 QUEX_NAME_LIB(ByteLoader_POSIX_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
@@ -143,5 +143,5 @@ QUEX_NAME_LIB(ByteLoader_POSIX_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_ego
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-#endif /*  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_POSIX_I */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_POSIX_I */
 

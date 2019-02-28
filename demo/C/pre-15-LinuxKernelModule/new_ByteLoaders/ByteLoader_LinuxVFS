@@ -16,7 +16,7 @@ extern "C" {
 }
 #endif
 
-typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT { 
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT { 
     QUEX_NAME_LIB(ByteLoader)  base;
     int                    fd;
 } QUEX_NAME_LIB(ByteLoader_SysCall);

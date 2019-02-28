@@ -138,6 +138,7 @@ extra_lib_implementations_txt = """
 $$INC: <token-class-only && lib-lexeme> lexeme/basics.i$$
 $$INC: <token-class-only && lib-lexeme> lexeme/converter-from-lexeme.i$$
 $$INC: <token-class-only && lib-quex>   quex/MemoryManager.i$$
+$$INC: <token-class-only && lib-quex>   quex/byte_loader/ByteLoader.i$$
 $$INC: <token-class-only && lib-quex>   quex/bom.i$$
 
 $$<token-class-only && lexeme-null>--------------------------------------------
@@ -314,8 +315,8 @@ helper_definitions_common = """
 /* In cases, such as DLL compilation for some dedicated compilers, 
  * the classes need some epilog. If the user does not specify such
  * a thing, it must be empty.                                                */
-#ifndef    QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT
-#   define QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT
+#ifndef    QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT
+#   define QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT
 #endif
 
 #ifdef QUEX_OPTION_ASSERTS

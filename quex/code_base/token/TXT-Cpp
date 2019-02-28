@@ -35,7 +35,7 @@ QUEX_INLINE void         QUEX_NAME_TOKEN(repetition_n_set)($$TOKEN_CLASS$$*, siz
 $$-----------------------------------------------------------------------------
 
 
-class QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$TOKEN_CLASS$$ {
+class QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$TOKEN_CLASS$$ {
 public:
     $$TOKEN_CLASS$$();
     $$TOKEN_CLASS$$(const $$TOKEN_CLASS$$& That);

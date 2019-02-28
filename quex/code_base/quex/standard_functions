@@ -72,6 +72,10 @@ typedef long QUEX_TYPE_STREAM_POSITION;
 
 $$-----------------------------------------------------------------------------
 
+#ifndef QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT 
+#define QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT 
+#endif
+
 #define __QUEX_STD_strlcpy(DEST, SRC, MAX) QUEX_GNAME_LIB(strlcpy)((DEST), (SRC), (size_t)(MAX))
 
 #ifndef    QUEX_SETTING_DEBUG_OUTPUT_CHANNEL
@@ -82,5 +86,7 @@ $$-----------------------------------------------------------------------------
 #define QUEX_DEBUG_PRINT1(STR, X)       __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL, (STR), (X))
 #define QUEX_DEBUG_PRINT2(STR, X, Y)    __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL, (STR), (X), (Y))
 #define QUEX_DEBUG_PRINT3(STR, X, Y, Z) __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL, (STR), (X), (Y), (Z))
+
+
 
 #endif /* QUEX_INCLUDE_GUARD__QUEX__STANDARD_FUNCTIONS */

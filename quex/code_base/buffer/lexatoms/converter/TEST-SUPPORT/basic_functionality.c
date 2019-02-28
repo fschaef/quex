@@ -10,7 +10,7 @@
 
 QUEX_NAMESPACE_MAIN_OPEN
 
-typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
    const char* reference_file; 
    int         character_n;
    int         total_converter_call_n;

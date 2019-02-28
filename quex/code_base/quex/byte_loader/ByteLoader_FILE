@@ -1,7 +1,7 @@
 /* vim: ft=c: 
  * (C) Frank-Rene Schaefer */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_FILE
-#define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_FILE
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_FILE
+#define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_FILE
 
 $$INC: quex/byte_loader/ByteLoader$$
 
@@ -15,14 +15,14 @@ extern "C" {
 }
 #endif
 
-typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT { 
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT { 
     QUEX_GNAME_LIB(ByteLoader)  base;
     FILE*                  input_handle;
 } QUEX_NAME_LIB(ByteLoader_FILE);
 
-QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_FILE_new)(FILE* fh, bool BinaryModeF);
-QUEX_INLINE QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_FILE_new_from_file_name)(const char*);
+extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_FILE_new)(FILE* fh, bool BinaryModeF);
+extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_FILE_new_from_file_name)(const char*);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-#endif /*  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_FILE */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_FILE */

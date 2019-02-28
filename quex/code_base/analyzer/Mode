@@ -13,7 +13,7 @@ QUEX_NAMESPACE_MAIN_OPEN
 $$<Cpp> class QUEX_TYPE0_ANALYZER;$$
 $$<C>   QUEX_TYPE0_ANALYZER;$$
 
-typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Mode_tag) {  
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Mode_tag) {  
     const char* name;
 
 $$<indentation>----------------------------------------------------------------
@@ -52,7 +52,7 @@ $$-----------------------------------------------------------------------------
 QUEX_INLINE void
 QUEX_NAME(Mode_on_entry_exit_null_function)(QUEX_TYPE_ANALYZER*, const QUEX_NAME(Mode)*);
 
-typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
     const QUEX_NAME(Mode)** begin;
     const QUEX_NAME(Mode)** end;
     const QUEX_NAME(Mode)** memory_end;

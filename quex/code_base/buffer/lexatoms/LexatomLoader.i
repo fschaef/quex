@@ -251,7 +251,6 @@ $$INC: buffer/Buffer.i$$
 $$INC: buffer/lexatoms/LexatomLoader_navigation.i$$
 $$INC: buffer/lexatoms/LexatomLoader_Converter.i$$
 $$INC: buffer/lexatoms/LexatomLoader_Plain.i$$
-$$INC: quex/byte_loader/ByteLoader.i$$
 
 #endif /* QUEX_INCLUDE_GUARD__BUFFER__BUFFERFILLER_I */
 

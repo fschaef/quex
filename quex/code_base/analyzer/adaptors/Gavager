@@ -14,7 +14,7 @@ $$INC: analyzer/adaptors/Feeder$$
 QUEX_NAMESPACE_MAIN_OPEN
 
 $$<Cpp>------------------------------------------------------------------------
-struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Gavager) {
+struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Gavager) {
     QUEX_NAME(FeederBase)  base;
 
 public:
@@ -27,7 +27,7 @@ public:
 $$-----------------------------------------------------------------------------
 
 $$<C>--------------------------------------------------------------------------
-typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Gavager_tag) {
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Gavager_tag) {
     QUEX_NAME(FeederBase)  base;
 
     bool              (*access)(struct QUEX_NAME(Gavager_tag)* me,

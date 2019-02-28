@@ -9,7 +9,7 @@ int main(int argc, char** argv)
 
 	tokenizer_it_Token*   token_p;
     tokenizer_it_Converter* converter = tokenizer_it_Converter_IConv_new("UTF8", NULL);
-	tokenizer_it          qlex((tokenizer_it_ByteLoader*)NULL, converter); 
+	tokenizer_it          qlex((quex::ByteLoader*)NULL, converter); 
     uint8_t*              begin_p;
     const uint8_t*        end_p;
     size_t                received_n;

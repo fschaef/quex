@@ -1,23 +1,23 @@
 /* vim: set ft=c:
  * (C) Frank-Rene Schaefer */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_I
-#define  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_I
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_I
+#define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_I
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-QUEX_INLINE QUEX_TYPE_STREAM_POSITION
+extern QUEX_TYPE_STREAM_POSITION
 QUEX_NAME_LIB(ByteLoader_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
 
-QUEX_INLINE void
+extern void
 QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Position);
 
-QUEX_INLINE size_t                    
+extern size_t                    
 QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, const size_t N, bool* end_of_stream_f);
 
-QUEX_INLINE void                    
+extern void                    
 QUEX_NAME_LIB(ByteLoader_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
 
-QUEX_INLINE void
+void
 QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me, 
                      QUEX_TYPE_STREAM_POSITION  (*tell)(QUEX_GNAME_LIB(ByteLoader)* me),
                      void                       (*seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos),
@@ -47,25 +47,25 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
     me->element_size     = 1;                    /* Default: 1 [byte]        */
 }
 
-QUEX_INLINE QUEX_TYPE_STREAM_POSITION
+QUEX_TYPE_STREAM_POSITION
 QUEX_NAME_LIB(ByteLoader_tell)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
     return me->derived.tell(me);
 }
 
-QUEX_INLINE void
+void
 QUEX_NAME_LIB(ByteLoader_seek_disable)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
     me->derived.seek = (void (*)(QUEX_GNAME_LIB(ByteLoader)*, QUEX_TYPE_STREAM_POSITION))0;
 }
 
-QUEX_INLINE bool
+bool
 QUEX_NAME_LIB(ByteLoader_seek_is_enabled)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
     return me->derived.seek ? true : false;
 }
 
-QUEX_INLINE void
+void
 QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Position)
 {
     if     ( Position < me->initial_position ) return;
@@ -73,7 +73,7 @@ QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_
     me->derived.seek(me, Position);
 }
 
-QUEX_INLINE size_t                    
+size_t                    
 QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, const size_t N, bool* end_of_stream_f)
 /* RETURNS: != 0, if something could be loaded
  *          == 0, if nothing could be loaded further. End of stream (EOS).   
@@ -115,7 +115,7 @@ QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, co
     return 0;
 }
 
-QUEX_INLINE bool
+bool
 QUEX_NAME_LIB(ByteLoader_is_equivalent)(const QUEX_GNAME_LIB(ByteLoader)* A, 
                                     const QUEX_GNAME_LIB(ByteLoader)* B)
 /* RETURNS: true -- if A and B are equivalent.
@@ -142,7 +142,7 @@ QUEX_NAME_LIB(ByteLoader_is_equivalent)(const QUEX_GNAME_LIB(ByteLoader)* A,
     return A->compare_handle(A, B);
 }
 
-QUEX_INLINE void  
+void  
 QUEX_NAME_LIB(ByteLoader_delete)(QUEX_GNAME_LIB(ByteLoader)** me)
 {
     if( ! *me )                   return;
@@ -150,7 +150,7 @@ QUEX_NAME_LIB(ByteLoader_delete)(QUEX_GNAME_LIB(ByteLoader)** me)
     (*me) = (QUEX_GNAME_LIB(ByteLoader)*)0;
 }
 
-QUEX_INLINE void                    
+void                    
 QUEX_NAME_LIB(ByteLoader_print_this)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
     QUEX_DEBUG_PRINT("      byte_loader: {\n");
@@ -171,4 +171,4 @@ $$INC: <std-lib> quex/byte_loader/ByteLoader_FILE.i$$
 $$INC: <std-lib> quex/byte_loader/ByteLoader_stream.i$$
 $$INC: <std-lib> quex/byte_loader/ByteLoader_wstream.i$$
 
-#endif /*  QUEX_INCLUDE_GUARD__BUFFER__BYTES__BYTE_LOADER_I */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_I */
