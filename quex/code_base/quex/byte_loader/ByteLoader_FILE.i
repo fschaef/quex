@@ -4,6 +4,7 @@
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_FILE_I
 
 $$INC: quex/MemoryManager$$
+$$INC: quex/byte_loader/ByteLoader_FILE$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 

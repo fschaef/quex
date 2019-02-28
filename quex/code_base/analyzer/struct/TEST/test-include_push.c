@@ -226,7 +226,7 @@ self_byte_loader()
 static void
 self_byte_loader_core(E_Error ExpectedError)
 {
-    TestAnalyzer_ByteLoader* byte_loader;
+    quex_ByteLoader* byte_loader;
     TestAnalyzer_Converter*  converter;
 
     switch( ExpectedError ) {
@@ -255,7 +255,7 @@ self_byte_loader_core(E_Error ExpectedError)
 
     backup = *lx;
     {
-        byte_loader = TestAnalyzer_ByteLoader_FILE_new_from_file_name("file-that-exists.txt");
+        byte_loader = quex_ByteLoader_FILE_new_from_file_name("file-that-exists.txt");
         converter   = TestAnalyzer_Converter_IConv_new("UTF8", NULL);
         lx->include_push_ByteLoader(lx, "UT Input0", byte_loader, converter);
         self_assert(lx, ExpectedError);
@@ -263,7 +263,7 @@ self_byte_loader_core(E_Error ExpectedError)
     ++lx;
     backup = *lx;
     {
-        byte_loader = TestAnalyzer_ByteLoader_FILE_new_from_file_name("file-that-exists.txt");
+        byte_loader = quex_ByteLoader_FILE_new_from_file_name("file-that-exists.txt");
         converter   = NULL;
         lx->include_push_ByteLoader(lx, "UT Input1", byte_loader, converter);
         self_assert(lx, ExpectedError);

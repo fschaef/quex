@@ -7,6 +7,7 @@
 
 #include <fstream>
 #include <sstream>
+$$INC: quex/byte_loader/ByteLoader_wstream$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 

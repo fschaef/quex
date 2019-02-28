@@ -123,7 +123,7 @@ self_test(ptrdiff_t MaxDepth, ptrdiff_t PopN)
 static bool 
 self_include_push(uint32_t n)
 {
-    TestAnalyzer_ByteLoader* byte_loader;
+    quex_ByteLoader* byte_loader;
     TestAnalyzer_Converter*  converter;
     TestAnalyzer_Buffer_event_callbacks backup_callbacks = lx->buffer.event; 
     TestAnalyzer_lexatom_t*     new_memory = (TestAnalyzer_lexatom_t*)0;
@@ -146,8 +146,8 @@ self_include_push(uint32_t n)
         break;
     case 1:
         n = hwut_random_next(n);
-        byte_loader = n % 2 ? TestAnalyzer_ByteLoader_FILE_new_from_file_name("file-that-exists.txt")
-                            : (TestAnalyzer_ByteLoader*)0;
+        byte_loader = n % 2 ? quex_ByteLoader_FILE_new_from_file_name("file-that-exists.txt")
+                            : (quex_ByteLoader*)0;
         n = hwut_random_next(n);
         converter   = n % 2 ? TestAnalyzer_Converter_IConv_new("UTF8", NULL)
                             : (TestAnalyzer_Converter*)0;

@@ -3,8 +3,8 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_POSIX_I
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_POSIX_I
 
-$$INC: quex/byte_loader/ByteLoader_POSIX$$
 $$INC: quex/MemoryManager$$
+$$INC: quex/byte_loader/ByteLoader_POSIX$$
 $$INC: definitions$$
 
 QUEX_NAMESPACE_QUEX_OPEN

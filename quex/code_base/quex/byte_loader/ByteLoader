@@ -20,7 +20,6 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER
 
-$$INC: definitions$$
 $$INC: quex/MemoryManager$$
 $$INC: quex/compatibility/stdbool.h$$
 $$INC: quex/standard_functions$$
