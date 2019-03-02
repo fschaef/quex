@@ -1,7 +1,14 @@
 // Sample counter definition;
 // CHOICES: SKIP_CHARACTER_SET, SKIP_RANGE, SKIP_NESTED_RANGE, MATCHER;
 
-token { X; }
+token {
+  X; 123; SMALL_T; BIG_T;
+  0; 1; 2; 3; 4; 5;
+  MULTIPLE_SMALL_T; MULTIPLE_BIG_T;
+  MULTIPLE_0; MULTIPLE_1; MULTIPLE_2; MULTIPLE_3; MULTIPLE_4; MULTIPLE_5; 
+  MULTIPLE_OF_123;
+  MULTIPLE_SEQ_123;
+}
 
 mode COUNTER_DEFINITION :
 <inheritable: only>
@@ -9,6 +16,7 @@ mode COUNTER_DEFINITION :
   [T]   => grid 8;
   [t]   => grid 4;
   [\n]  => lines 1;
+  [0]   => columns 0;
   [1]   => columns 1;
   [2]   => columns 2;
   [3]   => columns 3;
@@ -18,14 +26,7 @@ mode COUNTER_DEFINITION :
 > 
 {}
 
-start = X;
-
-mode ENTRY : COUNTER_DEFINITION {
-    "SKIP_CHARACTER_SET" => GOTO(SKIP_CHARACTER_SET);
-    "SKIP_RANGE"         => GOTO(SKIP_RANGE);
-    "SKIP_NESTED_RANGE"  => GOTO(SKIP_NESTED_RANGE);
-    "MATCHER"            => GOTO(MATCHER);
-}
+start = MATCHER;
 
 mode SKIP_CHARACTER_SET : COUNTER_DEFINITION
 <skip: [ \t\n12345tT]> 
@@ -48,20 +49,24 @@ mode SKIP_NESTED_RANGE : COUNTER_DEFINITION
 mode MATCHER : COUNTER_DEFINITION
 {
     [ \t\n]  {}
-    12345 => QUEX_TKN_12345;
-    [t]   => QUEX_TKN_SMALL_T;
-    [T]   => QUEX_TKN_BIG_T;
-    [1]   => QUEX_TKN_1;
-    [2]   => QUEX_TKN_2;
-    [3]   => QUEX_TKN_3;
-    [4]   => QUEX_TKN_4;
-    [5]   => QUEX_TKN_5;
-    [t]*     => QUEX_TKN_MULTIPLE_SMALL_T;
-    [T]*     => QUEX_TKN_MULTIPLE_BIG_T;
-    [1]*     => QUEX_TKN_MULTIPLE_1;
-    [2]*     => QUEX_TKN_MULTIPLE_2;
-    [3]*     => QUEX_TKN_MULTIPLE_3;
-    [4]*     => QUEX_TKN_MULTIPLE_4;
-    [5]*     => QUEX_TKN_MULTIPLE_5;
-    [12345]* => QUEX_TKN_SOME_NUMBERS;
+    123      => QUEX_TKN_123;
+    [t]      => QUEX_TKN_SMALL_T;
+    [T]      => QUEX_TKN_BIG_T;
+    [0]      => QUEX_TKN_0;
+    [1]      => QUEX_TKN_1;
+    [2]      => QUEX_TKN_2;
+    [3]      => QUEX_TKN_3;
+    [4]      => QUEX_TKN_4;
+    [5]      => QUEX_TKN_5;
+    [t]+     => QUEX_TKN_MULTIPLE_SMALL_T;
+    [T]+     => QUEX_TKN_MULTIPLE_BIG_T;
+    [0]+     => QUEX_TKN_MULTIPLE_0;
+    [1]+     => QUEX_TKN_MULTIPLE_1;
+    [2]+     => QUEX_TKN_MULTIPLE_2;
+    [3]+     => QUEX_TKN_MULTIPLE_3;
+    [4]+     => QUEX_TKN_MULTIPLE_4;
+    [5]+     => QUEX_TKN_MULTIPLE_5;
+    "123"+   => QUEX_TKN_MULTIPLE_SEQ_123;
+    [123]+   => QUEX_TKN_MULTIPLE_OF_123;
+    .        => QUEX_TKN_X;
 }

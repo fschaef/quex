@@ -58,45 +58,8 @@ class SmLineColumnCountInfo(object):
         "grid_step_size_by_lexeme_length",
         "run_time_counter_required_f"
     )
-    def __init__(self, Result=None, CodecTrafoInfo=None, SM=None):
-        if Result is None: 
-            self.column_n_increment                  = 0
-            self.line_n_increment                    = 0
-            self.column_index                        = 0
-            self.grid_step_n                         = 0
-            self.column_n_increment_by_lexeme_length = 0
-            self.line_n_increment_by_lexeme_length   = 0
-            self.grid_step_size_by_lexeme_length     = 0
-        else:
-            self.column_n_increment                  = SmLineColumnCountInfo.get_real(Result.column_n_increment)
-            self.line_n_increment                    = SmLineColumnCountInfo.get_real(Result.line_n_increment)
-            self.column_index                        = SmLineColumnCountInfo.get_real(Result.column_index, 
-                                                                          ValueOfVirginity=E_Count.VOID)
-            self.grid_step_n                         = SmLineColumnCountInfo.get_real(Result.grid_step_n)
-            self.column_n_increment_by_lexeme_length = SmLineColumnCountInfo.get_real(Count.column_n_increment_by_lexeme_length)
-            self.line_n_increment_by_lexeme_length   = SmLineColumnCountInfo.get_real(Count.line_n_increment_by_lexeme_length)
-            self.grid_step_size_by_lexeme_length     = SmLineColumnCountInfo.get_real(Count.grid_step_size_by_lexeme_length)
-
-            if CodecTrafoInfo is not None and CodecTrafoInfo.variable_character_sizes_f():
-                self._consider_variable_character_sizes(SM, CodecTrafoInfo)
-
-        self.run_time_counter_required_f = self.__run_time_counter_required_f()
-
-    def __run_time_counter_required_f(self):
-        if (    self.line_n_increment_by_lexeme_length     == E_Count.VOID \
-            and self.line_n_increment                      == E_Count.VOID):
-            return True
-        elif (    self.column_n_increment_by_lexeme_length == E_Count.VOID \
-              and self.column_n_increment                  == E_Count.VOID \
-              and self.column_index                        == E_Count.VOID \
-              and self.grid_step_size_by_lexeme_length     == E_Count.VOID):
-            return True
-        else:
-            return False
-
-    @staticmethod
     @typed(CaMap=CountActionMap)
-    def from_DFA(CaMap, SM, BeginOfLineF=False, CodecTrafoInfo=None):
+    def __init__(self, CaMap, SM, BeginOfLineF=False, CodecTrafoInfo=None):
         """LINE AND COLUMN NUMBER ANALYSIS ________________________________________
         
         Given a pattern as a state machine 'SM' this function analyses the 
@@ -143,45 +106,39 @@ class SmLineColumnCountInfo(object):
 
         ___________________________________________________________________________
         """
-        tracer     = CharacterCountTracer(SM)
-        init_state = SM.get_init_state()
-
-        init_state_target_map = init_state.target_map.get_map()
-        if not init_state_target_map:
-            return None # Do not count anything
-
-        if BeginOfLineF: column_index = 0
-        else:            column_index = E_Count.VOID
-        count = Count(0, 0, ColumnIndex=column_index, GridStepN=E_Count.VIRGIN)
-        # Next Node: [0] state index of target state
-        #            [1] character set that triggers to it
-        #            [2] count information (initialized to 'virgin')
-        initial = [ 
-            (target_state_index, character_set, count.clone()) \
-            for target_state_index, character_set in init_state_target_map.iteritems() 
-        ]
-
         Count.init(CaMap)
-        tracer.do(initial)
+        result = _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo)
 
-        # If there was an acceptance state, the result cannot be None
-        assert tracer.result is not None
+        def _real(Object, ValueOfVirginity=0):
+            if   Object.value == E_Count.VIRGIN: return ValueOfVirginity
+            elif Object.value == E_Count.NONE:   return 0
+            return Object.value
 
-        # (*) Determine detailed count information
-        if tracer.abort_f and Count.grid_step_size_by_lexeme_length.value == E_Count.VIRGIN:
-            # If the count procedure was aborted, possibly NOT all character
-            # transitions have been investigated. So the value for 'grid' must
-            # determined now, independently of the 'tracer.do()'.
-            Count.grid_step_size_by_lexeme_length <<= \
-                    _get_grid_step_size_by_lexeme_length(SM, CaMap)
+        self.line_n_increment                    = _real(result.line_n_increment)
+        self.line_n_increment_by_lexeme_length   = _real(Count.line_n_increment_by_lexeme_length)
+        self.column_index                        = _real(result.column_index, 
+                                                         ValueOfVirginity=E_Count.VOID)
+        self.column_n_increment                  = _real(result.column_n_increment)
+        self.column_n_increment_by_lexeme_length = _real(Count.column_n_increment_by_lexeme_length)
+        self.grid_step_n                         = _real(result.grid_step_n)
+        self.grid_step_size_by_lexeme_length     = _real(Count.grid_step_size_by_lexeme_length,
+                                                         ValueOfVirginity=E_Count.VOID)
 
-        return SmLineColumnCountInfo(tracer.result, CodecTrafoInfo, SM)
+        if CodecTrafoInfo is not None and CodecTrafoInfo.variable_character_sizes_f():
+            self._consider_variable_character_sizes(SM, CodecTrafoInfo)
 
-    @staticmethod
-    def get_real(Object, ValueOfVirginity=0):
-        if   Object.value == E_Count.VIRGIN: return ValueOfVirginity
-        elif Object.value == E_Count.NONE:   return 0
-        return Object.value
+        self.run_time_counter_required_f = self.__run_time_counter_required_f()
+
+    def __run_time_counter_required_f(self):
+        if (    self.line_n_increment_by_lexeme_length     == E_Count.VOID \
+            and self.line_n_increment                      == E_Count.VOID):
+            return True
+        elif (    self.column_n_increment_by_lexeme_length == E_Count.VOID \
+              and self.column_n_increment                  == E_Count.VOID \
+              and self.column_index                        == E_Count.VOID):
+            return True
+        else:
+            return False
 
     @classmethod
     def get_OpList(cls, LCCI, ModeName):
@@ -233,13 +190,7 @@ class SmLineColumnCountInfo(object):
         if  LCCI.column_index != E_Count.VOID:
             cmd_list.append(Op.ColumnCountSet(LCCI.column_index + 1))
 
-        elif LCCI.column_n_increment_by_lexeme_length != E_Count.VOID:
-            offset, factor = get_offset(LCCI.column_n_increment, 
-                                        LCCI.column_n_increment_by_lexeme_length) 
-            if offset is not None:
-                cmd_list.append(Op.ColumnCountAdd(offset, factor))
-
-        else:
+        elif LCCI.grid_step_n != 0:
             # Following assert results from entry check against 'VOID'
             assert LCCI.grid_step_size_by_lexeme_length != E_Count.VOID
 
@@ -250,6 +201,11 @@ class SmLineColumnCountInfo(object):
             if grid_step_n is not None:
                 cmd_list.append(Op.ColumnCountGridAdd(LCCI.grid_step_size_by_lexeme_length, 
                                                       grid_step_n)) 
+        else:
+            offset, factor = get_offset(LCCI.column_n_increment, 
+                                        LCCI.column_n_increment_by_lexeme_length) 
+            if offset is not None:
+                cmd_list.append(Op.ColumnCountAdd(offset, factor))
 
         return False, cmd_list
 
@@ -697,4 +653,38 @@ class Count(object):
                   self.column_index,
                   self.column_n_increment, 
                   self.line_n_increment)
+
+def _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo):
+    tracer     = CharacterCountTracer(SM)
+    init_state = SM.get_init_state()
+
+    init_state_target_map = init_state.target_map.get_map()
+    if not init_state_target_map:
+        return None # Do not count anything
+
+    if BeginOfLineF: column_index = 0
+    else:            column_index = E_Count.VOID
+    count = Count(0, 0, ColumnIndex=column_index, GridStepN=E_Count.VIRGIN)
+    # Next Node: [0] state index of target state
+    #            [1] character set that triggers to it
+    #            [2] count information (initialized to 'virgin')
+    initial = [ 
+        (target_state_index, character_set, count.clone()) \
+        for target_state_index, character_set in init_state_target_map.iteritems() 
+    ]
+
+    tracer.do(initial)
+
+    # If there was an acceptance state, the result cannot be None
+    assert tracer.result is not None
+
+    # (*) Determine detailed count information
+    if tracer.abort_f and Count.grid_step_size_by_lexeme_length.value == E_Count.VIRGIN:
+        # If the count procedure was aborted, possibly NOT all character
+        # transitions have been investigated. So the value for 'grid' must
+        # determined now, independently of the 'tracer.do()'.
+        Count.grid_step_size_by_lexeme_length <<= \
+                _get_grid_step_size_by_lexeme_length(SM, CaMap)
+
+    return tracer.result
 

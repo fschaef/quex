@@ -29,6 +29,7 @@ from   quex.constants    import E_Files, \
                                 E_IncidenceIDs, \
                                 E_TransitionN,   \
                                 E_AcceptanceCondition, \
+                                E_Count, \
                                 E_Op
 
 from   itertools import islice, izip
@@ -617,7 +618,6 @@ class Language(dict):
             return self.COUNTER_SHIFT_COLUMN_COUNT()
 
         elif Op.id == E_Op.ColumnCountAdd:
-            # if "%s" % Op.content.value == "LoopRestartP": print_callstack()
             if not Op.content.value or Op.content.factor == 0:
                 return ""
             else:
@@ -625,7 +625,7 @@ class Language(dict):
                                                        Op.content.factor)
 
         elif Op.id == E_Op.ColumnCountGridAdd:
-            return "".join(self.COUNTER_COLUMN_GRID_STEP(Op.content.grid_size))
+            return "".join(self.COUNTER_COLUMN_GRID_STEP(Op.content.grid_size, Op.content.step_n))
 
         elif Op.id == E_Op.ColumnCountReferencePSet:
             pointer_name = self.REGISTER_NAME(Op.content.pointer)
@@ -827,7 +827,8 @@ class Language(dict):
 
     def COUNTER_COLUM_ADD(self, Arg, Factor=1):
         arg = Arg
-        if Factor != 1: arg = self.MULTIPLY_WITH(arg, Factor)
+        if Factor != 1 and Factor != E_Count.VOID: arg = self.MULTIPLY_WITH(arg, Factor)
+
         if condition.do("count-column"): return "    me->counter._column_number_at_end += (%s); __quex_debug_counter();" % arg
         else:                            return ""
 

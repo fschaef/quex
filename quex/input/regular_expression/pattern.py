@@ -276,9 +276,9 @@ class Pattern_Prep(object):
 
         # Count information must be determined BEFORE transformation!
         if CaMap is not None:
-            lcci = SmLineColumnCountInfo.from_DFA(CaMap, self.__sm, 
-                                                  self.pre_context_trivial_begin_of_line_f, 
-                                                  Setup.buffer_encoding)
+            lcci = SmLineColumnCountInfo(CaMap, self.__sm, 
+                                         self.pre_context_trivial_begin_of_line_f, 
+                                         Setup.buffer_encoding)
         else: 
             lcci = None
 

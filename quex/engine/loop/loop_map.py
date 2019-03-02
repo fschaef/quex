@@ -395,7 +395,7 @@ class LoopConfig:
 
     def get_appendix_terminal_cmd_list_db(self, CaMap, AppendixSmList, OriginalIidDb):
         def prepare(AppendixSm, OriginalIidDb):
-            lcci     = SmLineColumnCountInfo.from_DFA(CaMap, AppendixSm, False, Setup.buffer_encoding)
+            lcci     = SmLineColumnCountInfo(CaMap, AppendixSm, False, Setup.buffer_encoding)
             cmd_list = self.get_count_code(lcci)
             target_door_id = DoorID.incidence(OriginalIidDb[AppendixSm.get_id()], self.dial_db)
             cmd_list.append(Op.GotoDoorId(target_door_id))

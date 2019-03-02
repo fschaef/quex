@@ -63,8 +63,8 @@ class CountCmdFactory:
 
     def get(self, Dfa):
         if Dfa is None: return []
-        lcci                = SmLineColumnCountInfo.from_DFA(self.ca_map, Dfa, False, 
-                                                             Setup.buffer_encoding)
+        lcci                = SmLineColumnCountInfo(self.ca_map, Dfa, False, 
+                                                    Setup.buffer_encoding)
         run_time_counter_f, \
         cmd_list            = SmLineColumnCountInfo.get_OpList(lcci, 
                                                                ModeName=self.mode_name)
@@ -131,7 +131,6 @@ class TerminalFactory:
     @typed(ThePattern=Pattern)
     def do_match_pattern(self, Code, ThePattern):
         """A pattern has matched."""
-
         lexeme_begin_f,     \
         terminating_zero_f, \
         adorned_code        = self.__adorn_user_code(Code, MatchF=True)
