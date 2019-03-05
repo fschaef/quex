@@ -1,7 +1,8 @@
 // Sample counter definition;
-// CHOICES: SKIP_CHARACTER_SET, SKIP_RANGE, SKIP_NESTED_RANGE, MATCHER;
+// CHOICES: SKIP, SKIP_RANGE, SKIP_NESTED_RANGE, MATCHER, INDENTATION;
 
 token {
+  FAILURE;
   X; 123; SMALL_T; BIG_T;
   0; 1; 2; 3; 4; 5;
   MULTIPLE_SMALL_T; MULTIPLE_BIG_T;
@@ -24,49 +25,63 @@ mode COUNTER_DEFINITION :
   [5]   => columns 5;
   \else => columns 1;
 > 
-{}
+{
+    on_failure { self.send_string(&self, QUEX_TKN_FAILURE, Lexeme); self.error_code_clear_this(&self, E_Error_OnFailure); }
+}
 
 start = MATCHER;
 
-mode SKIP_CHARACTER_SET : COUNTER_DEFINITION
-<skip: [ \t\n12345tT]> 
+mode SKIP : COUNTER_DEFINITION
+<skip: [ \t\n012345tT]> 
 {
-    . => QUEX_TKN_X;
+    . => QUEX_TKN_X(Lexeme);
 }
 
 mode SKIP_RANGE : COUNTER_DEFINITION
 <skip_range: "/*" "*/"> 
+<skip: [\n]> 
 {
-    . => QUEX_TKN_X;
+    . => QUEX_TKN_X(Lexeme);
 }
 
 mode SKIP_NESTED_RANGE : COUNTER_DEFINITION
 <skip_nested_range: "/*" "*/"> 
+<skip: [\n]> 
 {
-    . => QUEX_TKN_X;
+    . => QUEX_TKN_X(Lexeme);
 }
 
 mode MATCHER : COUNTER_DEFINITION
 {
     [ \t\n]  {}
-    123      => QUEX_TKN_123;
-    [t]      => QUEX_TKN_SMALL_T;
-    [T]      => QUEX_TKN_BIG_T;
-    [0]      => QUEX_TKN_0;
-    [1]      => QUEX_TKN_1;
-    [2]      => QUEX_TKN_2;
-    [3]      => QUEX_TKN_3;
-    [4]      => QUEX_TKN_4;
-    [5]      => QUEX_TKN_5;
-    [t]+     => QUEX_TKN_MULTIPLE_SMALL_T;
-    [T]+     => QUEX_TKN_MULTIPLE_BIG_T;
-    [0]+     => QUEX_TKN_MULTIPLE_0;
-    [1]+     => QUEX_TKN_MULTIPLE_1;
-    [2]+     => QUEX_TKN_MULTIPLE_2;
-    [3]+     => QUEX_TKN_MULTIPLE_3;
-    [4]+     => QUEX_TKN_MULTIPLE_4;
-    [5]+     => QUEX_TKN_MULTIPLE_5;
-    "123"+   => QUEX_TKN_MULTIPLE_SEQ_123;
-    [123]+   => QUEX_TKN_MULTIPLE_OF_123;
-    .        => QUEX_TKN_X;
+    123      => QUEX_TKN_123(Lexeme);
+    [t]      => QUEX_TKN_SMALL_T(Lexeme);
+    [T]      => QUEX_TKN_BIG_T(Lexeme);
+    [0]      => QUEX_TKN_0(Lexeme);
+    [1]      => QUEX_TKN_1(Lexeme);
+    [2]      => QUEX_TKN_2(Lexeme);
+    [3]      => QUEX_TKN_3(Lexeme);
+    [4]      => QUEX_TKN_4(Lexeme);
+    [5]      => QUEX_TKN_5(Lexeme);
+    [t]+     => QUEX_TKN_MULTIPLE_SMALL_T(Lexeme);
+    [T]+     => QUEX_TKN_MULTIPLE_BIG_T(Lexeme);
+    [0]+     => QUEX_TKN_MULTIPLE_0(Lexeme);
+    [1]+     => QUEX_TKN_MULTIPLE_1(Lexeme);
+    [2]+     => QUEX_TKN_MULTIPLE_2(Lexeme);
+    [3]+     => QUEX_TKN_MULTIPLE_3(Lexeme);
+    [4]+     => QUEX_TKN_MULTIPLE_4(Lexeme);
+    [5]+     => QUEX_TKN_MULTIPLE_5(Lexeme);
+    "123"+   => QUEX_TKN_MULTIPLE_SEQ_123(Lexeme);
+    [123]+   => QUEX_TKN_MULTIPLE_OF_123(Lexeme);
+    .        => QUEX_TKN_X(Lexeme);
 }
+
+mode INDENTATION : COUNTER_DEFINITION 
+<indentation: [01234tT]+ => whitespace; >
+{
+    on_indent { printf("   %i INDENT;\n", (int)Indentation); } 
+    on_dedent { printf("   %i DEDENT;\n", (int)Indentation); } 
+    on_nodent { printf("   %i NODENT;\n", (int)Indentation); } 
+    .+        => QUEX_TKN_X(Lexeme);
+}
+

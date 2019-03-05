@@ -1,0 +1,68 @@
+##MADE
+./trivial.exe INDENTATION
+## Disable this message by compile option
+##        '-DQUEX_OPTION_ASSERTS_WARNING_MESSAGE_DISABLED_EXT'
+##
+## Asserts activated! Lexical analyzer is 'paranoid'!
+## => Even smallest misbehavior causes program exit.
+##    This helps to find subtle errors.
+##
+## Note however: the paranoia is a heavy load on performance!
+##
+## Disable asserts by '-DQUEX_OPTION_ASSERTS_DISABLED_EXT'
+##
+## Report any bug at
+##        http://sourceforge.net/tracker/?group_id=168259&atid=846112
+| [START] INDENTATION
+Parsing file: './data/trivial-INDENTATION.txt'
+(1,1) TOKEN: X '_'
+   5 INDENT;
+(2,5) TOKEN: X '_'
+   9 INDENT;
+(3,9) TOKEN: X '_'
+   1 DEDENT;
+   1 DEDENT;
+(4,1) TOKEN: X '_'
+   2 INDENT;
+(5,2) TOKEN: X '_'
+   3 INDENT;
+(6,3) TOKEN: X '_'
+   4 INDENT;
+(7,4) TOKEN: X '_'
+   9 INDENT;
+(8,9) TOKEN: X '_'
+   17 INDENT;
+(9,17) TOKEN: X '_'
+   1 DEDENT;
+   1 DEDENT;
+   1 DEDENT;
+   1 DEDENT;
+   1 DEDENT;
+(10,1) TOKEN: X '_'
+   3 INDENT;
+(11,3) TOKEN: X '_'
+   5 INDENT;
+(12,5) TOKEN: X '_'
+   7 INDENT;
+(13,7) TOKEN: X '_'
+   7 NODENT;
+(14,7) TOKEN: X '_'
+   7 NODENT;
+(15,7) TOKEN: X '_'
+   13 INDENT;
+(16,13) TOKEN: X '_'
+   19 INDENT;
+(17,19) TOKEN: X '_'
+   25 INDENT;
+(18,25) TOKEN: X '_'
+   31 INDENT;
+(19,31) TOKEN: X '_'
+   1 DEDENT;
+   1 DEDENT;
+   1 DEDENT;
+   1 DEDENT;
+   1 DEDENT;
+   1 DEDENT;
+   1 DEDENT;
+(20,1) TOKEN: <TERMINATION> '_'
+| [END]
