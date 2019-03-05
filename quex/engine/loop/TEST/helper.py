@@ -525,6 +525,5 @@ $$MARKER_LIST$$
 
 def get_Pattern_Prep(SM, RepeatF=False):
     if RepeatF: SM = beautifier.do(repeat.do(SM, 1))
-    print "#SM:", SM
     return Pattern_Prep(SM, Sr=SourceRef_VOID)
 
