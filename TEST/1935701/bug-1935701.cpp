@@ -7,6 +7,12 @@
 #include<test_cpp/lib/buffer/lexatoms/LexatomLoader>
 #include<test_cpp/lib/buffer/lexatoms/LexatomLoader_Plain>
 #include<test_cpp/lib/buffer/lexatoms/LexatomLoader_Plain.i>
+#include<test_cpp/lib/quex/byte_loader/ByteLoader>
+#include<test_cpp/lib/quex/byte_loader/ByteLoader_FILE>
+#include<test_cpp/lib/quex/byte_loader/ByteLoader_stream>
+#include<test_cpp/lib/quex/byte_loader/ByteLoader.i>
+#include<test_cpp/lib/quex/byte_loader/ByteLoader_FILE.i>
+#include<test_cpp/lib/quex/byte_loader/ByteLoader_stream.i>
 #include"test_cpp/lib/quex/MemoryManager.i"
 
 using namespace std;

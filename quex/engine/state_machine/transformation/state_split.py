@@ -212,9 +212,7 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
                     if replacement_si is not None: target_si = replacement_si
                     new_tm[target_si].add_interval(interval)
 
-                if any(number_set.is_empty() for si, number_set in new_tm.items()):
-                    for si, number_set in new_tm.iteritems():
-                        print "#sim", si, number_set
+                assert not any(number_set.is_empty() for si, number_set in new_tm.items())
 
                 if from_si in tm_end_inv:
                     for interval in tm_end_inv[from_si]:
@@ -296,7 +294,7 @@ def __bunch_iterable(IntervalSequenceList, Index):
     prev_last_f   = False
     for i, sequence in enumerate(IntervalSequenceList):
         interval = sequence[Index]
-        if interval.is_empty(): print "#bu:", interval; assert False
+        assert not interval.is_empty()
         L        = len(sequence)
         last_f   = L == Index + 1
         if interval != prev_interval or last_f != prev_last_f:

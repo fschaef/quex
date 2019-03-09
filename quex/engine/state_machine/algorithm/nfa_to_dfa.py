@@ -4,7 +4,7 @@
 # (C) Frank-Rene Schaefer
 #from   quex.engine.state_machine.core                 import DFA
 from   quex.engine.state_machine.state.target_map     import TargetMap
-from   quex.engine.state_machine.state.target_map_ops import NEW_get_elementary_trigger_sets
+from   quex.engine.state_machine.state.target_map_ops import get_elementary_trigger_sets
 
 def do(SM, CloneF=True):
     """Creates a deterministic finite automaton (DFA) from a state machine 
@@ -44,7 +44,7 @@ def do(SM, CloneF=True):
         #            [61:123] --> [ State2, State10 ]
         #
         new_target_map = TargetMap()
-        elementary_trigger_set_infos = NEW_get_elementary_trigger_sets(state.target_map)
+        elementary_trigger_set_infos = get_elementary_trigger_sets(state.target_map)
         for target_si_closure, trigger_set in elementary_trigger_set_infos.iteritems():
             assert type(target_si_closure) == tuple
             if trigger_set.is_empty(): continue

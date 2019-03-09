@@ -11,7 +11,7 @@ CFLAGS = \
 
 lexer:
 	quex --cbm -i simple.qx -o Simple --debug-exception --no-count-lines no-count-columns
-	$(LDCPP) $(CFLAGS) ../lexer-simply.cpp Simple/Simple.cpp -o lexer
+	$(LDCPP) $(CFLAGS) ../lexer-simply.cpp Simple/Simple.cpp -o lexer -Wall
 
 clean:
 	rm -rf Simple* *.o lexer error-lexer

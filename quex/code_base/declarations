@@ -40,6 +40,10 @@ $$INC: <count> analyzer/Counter$$
 $$INC: lexeme/basics$$
 
 $$INC: quex/MemoryManager$$
-$$INC: quex/byte_loader/ByteLoader$$
+$$INC:                  quex/byte_loader/ByteLoader$$
+$$INC: <std-lib>        quex/byte_loader/ByteLoader_FILE$$
+$$INC: <std-lib && Cpp> quex/byte_loader/ByteLoader_stream$$
+$$INC: <std-lib && Cpp> quex/byte_loader/ByteLoader_wstream$$
+
 
 #endif /* QUEX_INCLUDE_GUARD__DECLARATIONS */

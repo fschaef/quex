@@ -1,5 +1,6 @@
-from   quex.input.code.base                               import SourceRef
-from   quex.engine.misc.tools                             import typed
+from   quex.input.code.base   import SourceRef
+from   quex.engine.counter    import CountActionMap
+from   quex.engine.misc.tools import typed
 
 class BasicMode:
     """Very basic information about a 'Mode'. Basically, only use the 
@@ -71,10 +72,10 @@ class Mode(BasicMode):
     """
     __mode_id_counter = 0
 
-    @typed(Name=(str,unicode), Sr=SourceRef)
+    @typed(Name=(str,unicode), Sr=SourceRef, CaMap4RunTimeCounter=(None, CountActionMap))
     def __init__(self, Name, Sr, 
                  PatternList, TerminalDb, ExtraAnalyzerList, IncidenceDb,
-                 RunTimeCounterDb, ReloadStateForward, RequiredRegisterSet,
+                 CaMap4RunTimeCounter, ReloadStateForward, RequiredRegisterSet,
                  dial_db, Documentation):
         """Information about a lexical analyzer mode:
         
@@ -92,8 +93,8 @@ class Mode(BasicMode):
 
         Data to generate auxiliary helper function:
 
-           RunTimeCounterDb: If not 'None' contains information to generate a 
-                             run-time character counter.
+           CaMap4RunTimeCounter: If not 'None' contains information to generate a 
+                                 run-time character counter.
 
         Data passed on from previous code generation stages. That code
         generation relied on object that are supposed to be common with later
@@ -116,7 +117,7 @@ class Mode(BasicMode):
         self.extra_analyzer_list = ExtraAnalyzerList
         self.incidence_db        = IncidenceDb
 
-        self.run_time_counter_db  = RunTimeCounterDb # None, if not counter required.
+        self.ca_map_for_run_time_counter = CaMap4RunTimeCounter # None, if not counter required.
 
         self.reload_state_forward  = ReloadStateForward
         self.required_register_set = RequiredRegisterSet

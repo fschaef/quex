@@ -5,12 +5,23 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 from operator import itemgetter
 
 
+from quex.engine.state_machine.algorithm.nfa_to_dfa import _combine_all_epsilon_closures
+from quex.engine.state_machine.state.target_map     import TargetMap
 from quex.engine.state_machine.state.target_map_ops import get_elementary_trigger_sets
 from quex.engine.state_machine.core import *
 
 if "--hwut-info" in sys.argv:
     print "NFA: Get elementary trigger sets (target index --> trigger sets)"
     sys.exit(0)
+
+def call_NEW_API(SiList, SM):
+    # Adapt the configuration to fit the new function call
+    # (previously the 'epsilon_closure_db' has been passed to 'get_elementary_trigger_sets')
+    _combine_all_epsilon_closures(SM)
+    tm = TargetMap()
+    for si in SiList:
+        tm.absorb_target_map(sm.states[si].target_map.get_map())
+    return get_elementary_trigger_sets(tm)
 
 # (*) create a couple of number sets and put them as triggers to four 
 #     different target states
@@ -40,7 +51,7 @@ for key, trigger_set in sm.states[10].target_map.get_map().items():
 
 # (*) compute the elementary trigger set
 epsilon_closure_db = sm.get_epsilon_closure_db()
-ets = get_elementary_trigger_sets([10], sm, epsilon_closure_db).items()
+ets = call_NEW_API([10], sm).items()
 i = 10
 for target_indices, trigger_set in sorted(ets, key=itemgetter(0)):
     i += 1

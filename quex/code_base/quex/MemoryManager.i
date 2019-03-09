@@ -13,6 +13,7 @@ $$-----------------------------------------------------------------------------
 $$INC: quex/MemoryManager$$
 $$INC: quex/debug_print$$
 $$INC: quex/standard_functions$$
+$$INC: quex/asserts$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 

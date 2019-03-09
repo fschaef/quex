@@ -86,7 +86,7 @@ class TreeWalker:
        ________________________________________________________________________
        HINT: 
 
-       print "# %s ..." % (self.depth * " ", ...)
+       print "%s ..." % (self.depth * " ", ...)
 
        provides nicely indented print-outs for debugging
 

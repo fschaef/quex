@@ -7,6 +7,7 @@
  *
  * (C) Frank-Rene Schaefer                                                    */
 #include <cstdio> 
+#include <sstream> 
 #include "IConv/Lexer"
 /* Include after 'IConv_Lexer' to ensure they 'land' in  correct namespace.   */
 #include <IConv/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
@@ -18,8 +19,8 @@ using namespace std;
 
 int main(int argc, char** argv) 
 {        
-    wstring        str(L"max und moritz");
-    wstringstream* istr = new std::wstringstream(str);
+    std::wstring        str(L"max und moritz");
+    std::wstringstream* istr = new std::wstringstream(str);
 
     if( argc > 1 && strcmp(argv[1], "bad") == 0 ) {
         quex::ByteLoader*         byte_loader = quex::ByteLoader_wstream_new(istr);

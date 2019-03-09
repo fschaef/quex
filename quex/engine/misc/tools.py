@@ -172,9 +172,7 @@ def _report_failed_assertion(i, thing, last_things, iterable_next_things):
         print "[%i](after) \"%s\"" % (i + k + 1, thing)
 
 def _check_all(Iterable, Condition):
-    if isinstance(Iterable, (int, long, str, unicode)):
-        print "#Iterable is not really an iterable"
-        return False
+    assert not isinstance(Iterable, (int, long, str, unicode))
 
     last_things = deque()
     if isinstance(Iterable, (tuple, list)): iterable = iter(Iterable)
@@ -355,10 +353,8 @@ def iterator_N_slots_with_limit_indices(Limits):
     while 1 + 1 == 2:
         yield cursor
         i = 0
-        print "#io:", i
         cursor[i] += 1
         while cursor[i] >= Limits[i]:
-            print "#iio:", i
             cursor[i] = 0
             i += 1
             if i >= slot_n: return
@@ -369,7 +365,6 @@ def iterator_N_slots_with_setting_db(SettingDb):
     are directly interpreted by SettingsDb.
     """
     limit_indices = [ len(setting_list) for setting_list in SettingDb ]
-    print "#limit_indices:", limit_indices
     for cursor in iterator_N_slots_with_limit_indices(limit_indices):
         yield tuple(
             setting_list[cursor[i]] for i, setting_list in enumerate(SettingDb)

@@ -109,25 +109,36 @@ class SmLineColumnCountInfo(object):
         Count.init(CaMap)
         result = _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo)
 
-        def _real(Object, ValueOfVirginity=0):
-            if   Object.value == E_Count.VIRGIN: return ValueOfVirginity
-            elif Object.value == E_Count.NONE:   return 0
-            return Object.value
+        if result is None:
+            # Do not count at all
+            self.line_n_increment                    = 0
+            self.line_n_increment_by_lexeme_length   = 0
+            self.column_index                        = 0
+            self.column_n_increment                  = 0
+            self.column_n_increment_by_lexeme_length = 0
+            self.grid_step_n                         = 0
+            self.grid_step_size_by_lexeme_length     = 0
+            self.run_time_counter_required_f         = False
+        else:
+            def _real(Object, ValueOfVirginity=0):
+                if   Object.value == E_Count.VIRGIN: return ValueOfVirginity
+                elif Object.value == E_Count.NONE:   return 0
+                return Object.value
 
-        self.line_n_increment                    = _real(result.line_n_increment)
-        self.line_n_increment_by_lexeme_length   = _real(Count.line_n_increment_by_lexeme_length)
-        self.column_index                        = _real(result.column_index, 
-                                                         ValueOfVirginity=E_Count.VOID)
-        self.column_n_increment                  = _real(result.column_n_increment)
-        self.column_n_increment_by_lexeme_length = _real(Count.column_n_increment_by_lexeme_length)
-        self.grid_step_n                         = _real(result.grid_step_n)
-        self.grid_step_size_by_lexeme_length     = _real(Count.grid_step_size_by_lexeme_length,
-                                                         ValueOfVirginity=E_Count.VOID)
+            self.line_n_increment                    = _real(result.line_n_increment)
+            self.line_n_increment_by_lexeme_length   = _real(Count.line_n_increment_by_lexeme_length)
+            self.column_index                        = _real(result.column_index, 
+                                                             ValueOfVirginity=E_Count.VOID)
+            self.column_n_increment                  = _real(result.column_n_increment)
+            self.column_n_increment_by_lexeme_length = _real(Count.column_n_increment_by_lexeme_length)
+            self.grid_step_n                         = _real(result.grid_step_n)
+            self.grid_step_size_by_lexeme_length     = _real(Count.grid_step_size_by_lexeme_length,
+                                                             ValueOfVirginity=E_Count.VOID)
 
-        if CodecTrafoInfo is not None and CodecTrafoInfo.variable_character_sizes_f():
-            self._consider_variable_character_sizes(SM, CodecTrafoInfo)
+            if CodecTrafoInfo is not None and CodecTrafoInfo.variable_character_sizes_f():
+                self._consider_variable_character_sizes(SM, CodecTrafoInfo)
 
-        self.run_time_counter_required_f = self.__run_time_counter_required_f()
+            self.run_time_counter_required_f = self.__run_time_counter_required_f()
 
     def __run_time_counter_required_f(self):
         if (    self.line_n_increment_by_lexeme_length     == E_Count.VOID \

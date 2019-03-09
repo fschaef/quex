@@ -5,6 +5,7 @@
 
 $$INC: quex/MemoryManager$$
 $$INC: quex/byte_loader/ByteLoader_Memory$$
+$$INC: quex/asserts$$
 #include <malloc.h> // DEBUG
 
 QUEX_NAMESPACE_QUEX_OPEN

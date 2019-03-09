@@ -50,7 +50,6 @@ def __create_database_file(TargetEncoding, TargetEncodingName):
         if bytes_per_char == -1: 
             bytes_per_char = n
         elif n != -1 and bytes_per_char != n:
-            print "# not a constant size byte format."
             return False
 
         # Detect discontinuity in the mapping

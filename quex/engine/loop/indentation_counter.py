@@ -52,36 +52,24 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     # 'whitespace' must accept on empty
     whitespace.get_init_state().set_acceptance(True)
 
-    # 'whitesplace newline plus' 
-    #    DFA that matches whitespace plus newline or suppressed newline.
-    #    in both cases, countin restarts at the beginning of the line.
-    if suppressed_newline:
-        newline_or_suppressed_nl = union.do([newline, suppressed_newline])
-    else:
-        newline_or_suppressed_nl = newline
-
-    whitespace_newline_plus  = beautifier.do(sequentialize.do([whitespace, 
-                                                               newline_or_suppressed_nl]))
     # ENTRY:
     #   indentation = 0
     #   GOTO INDENTATION
     #
     # INDENTATION:
-    #   badspace                 -> CALL 'on_indentation_bad' handler
-    #   whitespace_newline_plus     CONTINUE
-    #   whitespace suppressed_nl -> CONTINUE
-    #   whitespace               -> POSSIBLY_COMMENT
+    #   badspace   -> CALL 'on_indentation_bad' handler
+    #   whitespace -> AFTER_INDENTATION
     #
-    # POSSIBLY_COMMENT:
+    # AFTER_INDENTATION:
     #   suspend        -> SEEK before suspend
     #                     EXIT
     #   accept_nothing -> SEEK before suspend
     #                     CALL indentation_handler(indenation)
     #                     EXIT
-    INDENTATION_sm_idx       = get_state_machine_id()
-    INDENTATION_door_id      = DoorID.state_machine_entry(INDENTATION_sm_idx, dial_db)
-    POSSIBLY_COMMENT_sm_idx  = get_state_machine_id()
-    POSSIBLY_COMMENT_door_id = DoorID.state_machine_entry(POSSIBLY_COMMENT_sm_idx, dial_db)
+    INDENTATION_sm_idx        = get_state_machine_id()
+    INDENTATION_door_id       = DoorID.state_machine_entry(INDENTATION_sm_idx, dial_db)
+    AFTER_INDENTATION_sm_idx  = get_state_machine_id()
+    AFTER_INDENTATION_door_id = DoorID.state_machine_entry(AFTER_INDENTATION_sm_idx, dial_db)
 
     count_cmd_factory = CountCmdFactory(ModeName, CaMap)
 
@@ -92,34 +80,43 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
              Op.Assign(E_R.LexemeStartP, E_R.InputP),
              Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
          ]),
-        (whitespace_newline_plus, "<whitespace_newline_suppressed_newline>",
-             count_cmd_factory.get(whitespace_newline_plus) + [
-             Op.GotoDoorId(INDENTATION_door_id)
-         ]),
         (whitespace, "<whitespace>",
              count_cmd_factory.get(whitespace) + [
              Op.Assign(E_R.LexemeStartP, E_R.InputP),
-             Op.GotoDoorId(POSSIBLY_COMMENT_door_id),
+             Op.GotoDoorId(AFTER_INDENTATION_door_id),
          ])
     ]
-    dial_db.mark_address_as_gotoed(POSSIBLY_COMMENT_door_id.related_address)
+    dial_db.mark_address_as_gotoed(AFTER_INDENTATION_door_id.related_address)
 
     accept_nothing = DFA.Nothing()
-    POSSIBLY_COMMENT_dfa_code_list = [
+    AFTER_INDENTATION_dfa_code_list = [
         (accept_nothing, "<accept_on_nothing>", [
             # No counting required; input pointer is reset.
             Op.IndentationHandlerCall(ModeName),
             Op.Assign(E_R.LexemeStartP, E_R.InputP),
             Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+         ]),
+        (newline, "<newline>",
+             count_cmd_factory.get(newline) + [
+             Op.GotoDoorId(INDENTATION_door_id)
          ])
     ]
+
+    if suppressed_newline:
+        AFTER_INDENTATION_dfa_code_list.append(
+            (suppressed_newline, "<suppressed_newline>",
+                 count_cmd_factory.get(suppressed_newline) + [
+                 Op.GotoDoorId(INDENTATION_door_id)
+            ])
+        )
+    
     if suspend_list:
-        POSSIBLY_COMMENT_dfa_code_list.append(
+        AFTER_INDENTATION_dfa_code_list.append(
             (union.do(suspend_list), "<union_of_suspend_list>", [
                 # No counting required; input pointer is reset.
                 Op.Assign(E_R.InputP, E_R.LexemeStartP),
                 Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
-             ]),
+             ])
         )
 
     def _beautify(DfaCodeList):
@@ -128,8 +125,8 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
             for dfa, name, code in DfaCodeList if dfa is not None 
         ]
 
-    INDENTATION_dfa_code_list      = _beautify(INDENTATION_dfa_code_list)
-    POSSIBLY_COMMENT_dfa_code_list = _beautify(POSSIBLY_COMMENT_dfa_code_list)
+    INDENTATION_dfa_code_list       = _beautify(INDENTATION_dfa_code_list)
+    AFTER_INDENTATION_dfa_code_list = _beautify(AFTER_INDENTATION_dfa_code_list)
 
     def _dfa_list(DfaCodeList):
         result = [ dfa for dfa, name, code in DfaCodeList ]
@@ -137,14 +134,28 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
         return result
 
     INDENTATION_dfa_list      = _dfa_list(INDENTATION_dfa_code_list)
-    POSSIBLY_COMMENT_dfa_list = _dfa_list(POSSIBLY_COMMENT_dfa_code_list)
+    AFTER_INDENTATION_dfa_list = _dfa_list(AFTER_INDENTATION_dfa_code_list)
+
+    on_before_reload = OpList(
+        # Count from '_lexeme_start_p' to where reload is going to happen
+        # Temporarily set 'InputP' to the end position).
+        # Set '_lexeme_start_p' to position where new content is to be filled.
+        # Reset InputP to its old position.
+        Op.Assign(E_R.LoopRestartP, E_R.InputP),
+        Op.Assign(E_R.InputP,       E_R.MinRequiredBufferPositionWithoutLexemeStartP),
+        Op.PasspartoutCounterCall(ModeName),
+        Op.Assign(E_R.LexemeStartP, E_R.InputP),
+        Op.Assign(E_R.InputP,       E_R.LoopRestartP)
+    )
+    count_cmd_factory.run_time_counter_f = True # See PasspartoutCounterCall
 
     analyzer_list = [
         _get_analyzer(INDENTATION_dfa_list,
                       INDENTATION_sm_idx, ReloadState, dial_db, 
-                      OnBeforeEntry=OpList(Op.Assign(E_R.LexemeStartP, E_R.InputP))),
-        _get_analyzer(POSSIBLY_COMMENT_dfa_list, 
-                      POSSIBLY_COMMENT_sm_idx, ReloadState, dial_db),
+                      OnBeforeEntry  = OpList(Op.Assign(E_R.LexemeStartP, E_R.InputP)),
+                      OnBeforeReload = on_before_reload),
+        _get_analyzer(AFTER_INDENTATION_dfa_list, 
+                      AFTER_INDENTATION_sm_idx, ReloadState, dial_db),
     ]
 
     terminal_list = [
@@ -152,19 +163,21 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
         for dfa, name, code in INDENTATION_dfa_code_list
     ] + [
         TerminalCmdList(dfa.get_id(), code, name, dial_db) 
-        for dfa, name, code in POSSIBLY_COMMENT_dfa_code_list
+        for dfa, name, code in AFTER_INDENTATION_dfa_code_list
     ]
 
     return analyzer_list, terminal_list, \
-           set(), count_cmd_factory.run_time_counter_f
+           set([E_R.LoopRestartP]), \
+           count_cmd_factory.run_time_counter_f
         
-def _get_analyzer(DfaList, DfaIndex, ReloadState, dial_db, OnBeforeEntry=None):
+def _get_analyzer(DfaList, DfaIndex, ReloadState, dial_db, OnBeforeEntry=None, OnBeforeReload=None):
     analyzer = analyzer_generator.do(DfaList,
                                      engine.Class_FORWARD(), 
                                      ReloadStateExtern      = ReloadState, 
                                      dial_db                = dial_db,
                                      StateMachineId         = DfaIndex,
                                      OnBeforeEntry          = OnBeforeEntry,
+                                     OnBeforeReload         = OnBeforeReload,
                                      AlllowInitStateAcceptF = True)
     assert analyzer.state_machine_id == DfaIndex
     return analyzer

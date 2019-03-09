@@ -4,9 +4,10 @@
 #include "test_c/lib/quex/byte_loader/ByteLoader_Memory.i"
 #include "test_c/lib/buffer/Buffer_print.i"
 #include "test_c/lib/buffer/Buffer.i"
+#include "test_c/lib/lexeme/converter-from-lexeme.i"
 #include "test_c/lib/quex/MemoryManager"
 #include "test_c/lib/quex/MemoryManager.i"
-#include "test_c/lib/lexeme/converter-from-lexeme.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader.i"
 #include <hwut_unit.h>
 
 typedef struct {

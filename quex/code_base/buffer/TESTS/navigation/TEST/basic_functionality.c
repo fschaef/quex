@@ -30,10 +30,16 @@
 #ifdef   __cplusplus
 #   include "test_cpp/lib/quex/MemoryManager.i"
 #   include "test_cpp/lib/lexeme/converter-from-lexeme.i"
+#   include "test_cpp/lib/quex/byte_loader/ByteLoader.i"
+#   include "test_cpp/lib/quex/byte_loader/ByteLoader_FILE.i"
+#   include "test_cpp/lib/quex/byte_loader/ByteLoader_stream.i"
 #else
 #   include "test_c/lib/quex/MemoryManager.i"
 #   include "test_c/lib/lexeme/converter-from-lexeme.i"
+#   include "test_c/lib/quex/byte_loader/ByteLoader.i"
+#   include "test_c/lib/quex/byte_loader/ByteLoader_FILE.i"
 #endif
+
 //#include "test_c/lib/buffer/asserts.i"
 
 /* Number of positionings defines the duration of the test! For analysis,

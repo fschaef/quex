@@ -8,9 +8,13 @@
 #include "test_cpp/lib/buffer/Buffer"
 #include "test_cpp/lib/quex/MemoryManager"
 #include "test_cpp/lib/buffer/Buffer.i"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_FILE"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_stream"
 #else
 #include "test_c/lib/definitions"
 #include "test_c/lib/buffer/Buffer"
+#include "test_c/lib/quex/byte_loader/ByteLoader"
+#include "test_c/lib/quex/byte_loader/ByteLoader_FILE"
 #include "test_c/lib/quex/MemoryManager"
 #endif
 

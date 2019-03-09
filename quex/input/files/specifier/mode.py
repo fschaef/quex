@@ -12,6 +12,7 @@ import quex.engine.analyzer.engine_supply_factory        as     engine
 from   quex.engine.analyzer.state.core                   import ReloadState
 from   quex.engine.incidence_db                          import IncidenceDB
 from   quex.engine.pattern                               import Pattern           
+from   quex.engine.counter                               import CountActionMap
 from   quex.engine.mode                                  import Mode           
 import quex.engine.misc.error                            as     error
 from   quex.engine.misc.tools                            import typed
@@ -198,6 +199,7 @@ class Mode_PrepPrep:
         loopers,               \
         ca_map                 = OptionDB.from_BaseModeSequence(BaseModeSequence) \
                                  .finalize(DerivedModeNameDb)
+        assert isinstance(ca_map, CountActionMap)
 
         abstract_f             = (inheritable == "only")
 
@@ -284,18 +286,18 @@ class Mode_Prep:
                                      filter_implemented(self.base_mode_name_sequence))
 
         if not self.run_time_counter_required_f:
-            run_time_counter_db = None
+            ca_map_for_run_time_counter = None
         else:
-            run_time_counter_db = self.ca_map
+            ca_map_for_run_time_counter = self.ca_map
 
         return Mode(self.name, self.sr, 
                     self.pattern_list, self.terminal_db, self.extra_analyzer_list, 
                     self.incidence_db,
-                    RunTimeCounterDb    = run_time_counter_db,
-                    ReloadStateForward  = self.reload_state_forward,
-                    RequiredRegisterSet = self.required_register_set,
-                    Documentation       = self.doc, 
-                    dial_db             = self.dial_db)
+                    CaMap4RunTimeCounter = ca_map_for_run_time_counter,
+                    ReloadStateForward   = self.reload_state_forward,
+                    RequiredRegisterSet  = self.required_register_set,
+                    Documentation        = self.doc, 
+                    dial_db              = self.dial_db)
 
     def __setup_matching_configuration(self):
         """Collect all pattern-action pairs and 'loopers' and align it in a list

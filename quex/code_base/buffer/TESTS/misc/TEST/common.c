@@ -1,6 +1,11 @@
 #include <common.h>
 
 #include "test_c/lib/buffer/Buffer.i"
+#include "test_c/lib/buffer/Buffer_load.i"
+#include "test_c/lib/buffer/Buffer_move.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader"
+#include "test_c/lib/quex/byte_loader/ByteLoader.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader_FILE.i"
 
 int common_recursion_count_n = 0;
 

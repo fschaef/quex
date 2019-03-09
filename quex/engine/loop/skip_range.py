@@ -81,7 +81,8 @@ def _get_state_machine_vs_terminal_list(SuppressedCloserSm, CloserPattern, dial_
     mini_terminal = loop.MiniTerminal(code, "<SKIP RANGE TERMINATED>", sm.get_id())
     result.append((sm, mini_terminal))
 
-    _add_pair(result, SuppressedCloserSm.clone(), 
-              "<SUPPRESSED SKIP_RANGE CLOSER>", dial_db)
+    if not SuppressedCloserSm.is_Empty():
+        _add_pair(result, SuppressedCloserSm.clone(), 
+                  "<SUPPRESSED SKIP_RANGE CLOSER>", dial_db)
 
     return result

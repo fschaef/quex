@@ -17,7 +17,6 @@ def do():
 
     assert token_db.token_type_definition is not None
 
-
     if token_db.token_type_definition.manually_written():
         # User has specified a manually written token class
         # (LexemeNull must be declared in global header)
@@ -135,11 +134,14 @@ def _do_core(Descr):
     return txt, txt_i
 
 extra_lib_implementations_txt = """
-$$INC: <token-class-only && lib-lexeme> lexeme/basics.i$$
-$$INC: <token-class-only && lib-lexeme> lexeme/converter-from-lexeme.i$$
-$$INC: <token-class-only && lib-quex>   quex/MemoryManager.i$$
-$$INC: <token-class-only && lib-quex>   quex/byte_loader/ByteLoader.i$$
-$$INC: <token-class-only && lib-quex>   quex/bom.i$$
+$$INC: <token-class-only && lib-lexeme>                 lexeme/basics.i$$
+$$INC: <token-class-only && lib-lexeme>                 lexeme/converter-from-lexeme.i$$
+$$INC: <token-class-only && lib-quex>                   quex/MemoryManager.i$$
+$$INC: <token-class-only && lib-quex>                   quex/byte_loader/ByteLoader.i$$
+$$INC: <token-class-only && lib-quex && std-lib>        quex/byte_loader/ByteLoader_FILE.i$$
+$$INC: <token-class-only && lib-quex && std-lib && Cpp> quex/byte_loader/ByteLoader_stream.i$$
+$$INC: <token-class-only && lib-quex && std-lib && Cpp> quex/byte_loader/ByteLoader_wstream.i$$
+$$INC: <token-class-only && lib-quex>                   quex/bom.i$$
 
 $$<token-class-only && lexeme-null>--------------------------------------------
 QUEX_TYPE_LEXATOM QUEX_GNAME(LexemeNull) = (QUEX_TYPE_LEXATOM)0;

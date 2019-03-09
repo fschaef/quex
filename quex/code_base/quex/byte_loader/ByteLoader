@@ -108,8 +108,4 @@ extern void  QUEX_NAME_LIB(ByteLoader_delete)(QUEX_GNAME_LIB(ByteLoader)** me);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-$$INC: <std-lib> quex/byte_loader/ByteLoader_FILE$$
-$$INC: <std-lib> quex/byte_loader/ByteLoader_stream$$
-$$INC: <std-lib> quex/byte_loader/ByteLoader_wstream$$
-
 #endif /*  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER */

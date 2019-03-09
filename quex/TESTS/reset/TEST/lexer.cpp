@@ -7,7 +7,6 @@
 #include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
 #include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU>
 #include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>
-#include "Simple/lib/quex/byte_loader/ByteLoader_FILE.i"
 
 using namespace std;
 

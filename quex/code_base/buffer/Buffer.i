@@ -490,6 +490,43 @@ QUEX_NAME(Buffer_pointers_add_offset)(QUEX_NAME(Buffer)*  me,
 #   undef QUEX_BUFFER_POINTER_SUBTRACT
 }
 
+QUEX_INLINE QUEX_TYPE_LEXATOM*
+QUEX_NAME(Buffer_get_min_position_without_lexeme_start_p)(QUEX_NAME(Buffer)* me, 
+                                                          QUEX_TYPE_LEXATOM** position_register, 
+                                                          const size_t PositionRegisterN)
+/* Determines the earliest position in the buffer that needs to be maintained
+ * for acceptance position / post context recovery. That is,
+ *
+ *         IT IS ASSUMED THAT THE LEXEME DOES NOT HAVE TO BE MAINTAINED!
+ *
+ * If an input position is set, it must lie in between the lexeme start pointer
+ * and the current input pointer. Only those are considered. The 'smallest' one
+ * is then returned.
+ *
+ * This function is useful for reload procedures in cases where there is no
+ * need for the lexatom itself. As a result more data may be loaded into the
+ * buffer.
+ *
+ * RETURNS: Min position in buffer that needs to be maintained in order to 
+ *          recover position of last acceptance or begining of post context.  */
+{
+    QUEX_TYPE_LEXATOM** pit              = (QUEX_TYPE_LEXATOM**)0x0;
+    QUEX_TYPE_LEXATOM*  min_position     = (QUEX_TYPE_LEXATOM*)0x0;
+    QUEX_TYPE_LEXATOM** Begin            = &position_register[0];
+    QUEX_TYPE_LEXATOM** End              = &position_register[PositionRegisterN];
+    QUEX_TYPE_LEXATOM*  relevant_begin_p = me->_lexeme_start_p ? me->_lexeme_start_p 
+                                           : QUEX_NAME(Buffer_memory_content_begin)(me);
+    QUEX_TYPE_LEXATOM*  relevant_end_p   = me->_read_p;
+
+    QUEX_NAME(Buffer_assert_pointers_in_range)(me);
+
+    for(pit = Begin; pit != End; ++pit) {
+        if( *pit < relevant_begin_p || *pit >= relevant_end_p ) continue;
+        if( min_position > *pit ) min_position = *pit;
+    }
+    return min_position ? min_position : relevant_end_p;
+}
+
 QUEX_NAMESPACE_MAIN_CLOSE
 
 $$INC: buffer/lexatoms/LexatomLoader.i$$

@@ -997,12 +997,12 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ................................................[OK]
+        git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ............................................[OK]
+        pyflakes-check.sh ..........................................[FAIL]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1014,10 +1014,13 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] git-status.sh
+    [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1043,19 +1046,15 @@ Error:
 quex/TESTS/counter/TEST                                              <no date>
 -------------------------------------------------------------------------------
  * Sample counter definition
-        trivial.qx MATCHER .................................[NO GOOD FILE]
-                   SKIP_CHARACTER_SET ......................[NO GOOD FILE]
-                   SKIP_NESTED_RANGE .......................[NO GOOD FILE]
-                   SKIP_RANGE ..............................[NO GOOD FILE]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] trivial.qx _ MATCHER
-                    \__ SKIP_CHARACTER_SET
-                    \__ SKIP_NESTED_RANGE
-                    \__ SKIP_RANGE
+        trivial.qx INDENTATION .......................................[OK]
+                   MATCHER ...........................................[OK]
+                   SKIP ..............................................[OK]
+                   SKIP_NESTED_RANGE .................................[OK]
+                   SKIP_RANGE ........................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                          Check Lexical Similarity FSM                          
@@ -1306,7 +1305,7 @@ quex/TESTS/loop/TEST                                                 <no date>
  * skip-nested-range:
 
     Concurrent regular expressions
-        skip_nested_range.qx multi-length-end ........................[OK]
+        skip_nested_range.qx multi-length-end ......................[FAIL]
                              multi-length-end-2 ......................[OK]
                              multiple ................................[OK]
                              whitespace ..............................[OK]
@@ -1328,6 +1327,7 @@ quex/TESTS/loop/TEST                                                 <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
+    [FAIL] skip_nested_range.qx _ multi-length-end
     [FAIL] skip_range-with-suppressor.qx _ multi-length-end-2
 ===============================================================================
                                                                                
@@ -1808,19 +1808,19 @@ quex/engine/loop/TEST                                                <no date>
 
     With Comments
         indentation-w-comments.py Mixed ............................[FAIL]
-                                  NewlineTerminated ................[FAIL]
-                                  NotNewlineTerminated .............[FAIL]
+                                  NewlineTerminated ...........[NO OUTPUT]
+                                  NotNewlineTerminated ........[NO OUTPUT]
     With Tabulators
         indentation-w-tabs.py Back .................................[FAIL]
-                              Front ................................[FAIL]
-                              InComment ............................[FAIL]
-                              Potpourri ............................[FAIL]
+                              Front ...........................[NO OUTPUT]
+                              InComment .......................[NO OUTPUT]
+                              Potpourri .......................[NO OUTPUT]
     Without Tabulators
         indentation.py CloseMultiple ...............................[FAIL]
-                       EmptyLines ..................................[FAIL]
-                       InAndOut ....................................[FAIL]
-                       NoDents .....................................[FAIL]
-                       SuppressedNewline ...........................[FAIL]
+                       EmptyLines .............................[NO OUTPUT]
+                       InAndOut ...............................[NO OUTPUT]
+                       NoDents ................................[NO OUTPUT]
+                       SuppressedNewline ......................[NO OUTPUT]
 
  * Loop:
 
@@ -3605,10 +3605,6 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
-    [NO GOOD FILE] trivial.qx _ MATCHER
-                            \__ SKIP_CHARACTER_SET
-                            \__ SKIP_NESTED_RANGE
-                            \__ SKIP_RANGE
     [NO GOOD FILE] skip_range-with-suppressor.qx _ multi-length-end-2
 ===============================================================================
 
@@ -3621,9 +3617,9 @@ SUMMARY:
            59      [OK] ..../Cpp/TEST                                                 
            4       [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-           10      [OK] ........../code/TEST                                          
+        2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
-        4  4     [FAIL] ........../counter/TEST                                       
+           5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
            5       [OK] ........../documentation/TEST                                 
            6       [OK] ........../drop-outs/TEST                                     
@@ -3632,7 +3628,7 @@ SUMMARY:
         7  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
         4  21    [FAIL] ........../indentation_count/TEST                             
-        1  12    [FAIL] ........../loop/TEST                                          
+        2  12    [FAIL] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
            35      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
@@ -3680,11 +3676,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          ____    ___            
-    |  ___|_ _(_) |___     |___ \  ( _ )     __  __
-    | |_ / _` | | / __|      __) | / _ \     \ \/ /
-    |  _| (_| | | \__ \     / __/ | (_) |     >  < 
-    |_|  \__,_|_|_|___/    |_____| \___/     /_/\_\
-                                                                   (1820 tests)
+     _____     _ _          ____   _____           
+    |  ___|_ _(_) |___     |___ \ |___  |    __  __
+    | |_ / _` | | / __|      __) |   / /     \ \/ /
+    |  _| (_| | | \__ \     / __/   / /       >  < 
+    |_|  \__,_|_|_|___/    |_____| /_/       /_/\_\
+                                                                   (1821 tests)
 
 ===============================================================================

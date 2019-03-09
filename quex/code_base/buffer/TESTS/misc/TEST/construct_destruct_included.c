@@ -22,6 +22,7 @@
 #include "test_c/lib/quex/MemoryManager"
 #include "test_c/lib/quex/MemoryManager_UnitTest.i"
 #include "test_c/lib/lexeme/converter-from-lexeme.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader.i"
 
 #include <hwut_unit.h>
 

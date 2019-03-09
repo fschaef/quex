@@ -169,8 +169,4 @@ QUEX_NAME_LIB(ByteLoader_print_this)(QUEX_GNAME_LIB(ByteLoader)* me)
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-$$INC: <std-lib> quex/byte_loader/ByteLoader_FILE.i$$
-$$INC: <std-lib> quex/byte_loader/ByteLoader_stream.i$$
-$$INC: <std-lib> quex/byte_loader/ByteLoader_wstream.i$$
-
 #endif /*  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_I */

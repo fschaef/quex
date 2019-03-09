@@ -32,10 +32,10 @@ def do(Mode, ModeNameList):
 def do_with_counter(Mode, ModeNameList):
     txt = []
     Lng.debug_unit_name_set("Counter:%s" % Mode.name)
-    if Mode.run_time_counter_db is not None:
+    if Mode.ca_map_for_run_time_counter is not None:
         variable_db.init()
         txt.append(
-            run_time_counter.get(Mode.run_time_counter_db, Mode.name)
+            run_time_counter.get(Mode.ca_map_for_run_time_counter, Mode.name)
         )
 
     analyzer_txt = do(Mode, ModeNameList)

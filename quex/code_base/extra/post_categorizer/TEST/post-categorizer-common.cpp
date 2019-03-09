@@ -1,6 +1,9 @@
 #include "post-categorizer-common.h"
 #include "test_cpp/lib/quex/MemoryManager.i"
 #include "test_cpp/lib/lexeme/converter-from-lexeme.i"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader.i"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_FILE.i"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_stream.i"
 
 
 void post_categorizer_setup(QUEX_NAME(Dictionary)* me, int Seed)

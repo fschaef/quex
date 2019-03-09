@@ -252,7 +252,7 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
     @staticmethod
     def PointerAssignMin(RegisterResult, PointerA, PointerB, Condition=None):
         return Op(E_Op.PointerAssignMin, RegisterResult, PointerA, PointerB, Condition)
-    
+
     @staticmethod
     def PointerAdd(RegisterResult, RegisterDelta, Condition=None):
         return Op(E_Op.PointerAdd, RegisterResult, RegisterDelta, Condition)

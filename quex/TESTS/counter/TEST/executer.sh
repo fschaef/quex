@@ -16,7 +16,6 @@ fi
 
 # Not 'valgrind', used '-fsanitize=address'
 # export LSAN_OPTIONS=verbosity=1:log_threads=1
-echo $application $choice
 ./$application $choice &> tmp.txt
 
 if [[ "$(basename $application) $choice" = "trivial.exe MATCHER" ]]; then

@@ -491,7 +491,7 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
 
     mode = Mode(sm_name, SourceRef_VOID, 
                 pattern_list, terminal_db, [], incidence_db,
-                RunTimeCounterDb=None, 
+                CaMap4RunTimeCounter=None, 
                 ReloadStateForward=None, 
                 RequiredRegisterSet=set(),
                 dial_db=dial_db,
