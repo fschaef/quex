@@ -398,28 +398,13 @@ class DFA(object):
 
         return db
 
-    def get_epsilon_closure_of_state_set(self, TargetStateIndiceDb, EC_DB):
-        """Returns the epsilon closure of a set of states, i.e. the union
-           of the epsilon closures of the single states.
-           
-           StateIdxList: List of states to be considered.
-           EC_DB:        Epsilon closure database, as computed once by
-                         'get_epsilon_closure_db()'.
-        """
-        result = set()
-        for index in TargetStateIndiceDb.iterkeys():
-            result.update(EC_DB[index])
-        return result
-
     def get_epsilon_closure(self, StateIdx):
         """Return all states that can be reached from 'StateIdx' via epsilon
            transition."""
         assert self.states.has_key(StateIdx)
 
         result = set([StateIdx])
-
         self.__dive_for_epsilon_closure(StateIdx, result)
-
         return result
  
     def acceptance_state_iterable(self):

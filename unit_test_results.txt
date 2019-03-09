@@ -997,12 +997,12 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ..............................................[FAIL]
+        git-status.sh ................................................[OK]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ..........................................[FAIL]
+        pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1014,13 +1014,10 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] git-status.sh
-    [FAIL] pyflakes-check.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1974,6 +1971,8 @@ quex/engine/operations/TEST                                          <no date>
                                                                                
 quex/engine/state_machine/TEST                                       <no date>
 -------------------------------------------------------------------------------
+ * 
+        test-StateMachine-elementary_trigger_sets-2.py ...............[OK]
  * Detect cycles in DFA
         test-has_cycles.py ...........................................[OK]
  * Find iterable of paths
@@ -2030,8 +2029,6 @@ quex/engine/state_machine/TEST                                       <no date>
         test-StateMachine-epsilon-closure.py .........................[OK]
     Get elementary trigger sets (target index --> trigger sets)
         test-StateMachine-elementary_trigger_sets.py .................[OK]
-    Get elementary trigger sets II
-        test-StateMachine-elementary_trigger_sets-2.py ...............[OK]
 
  * Plot:
 
@@ -3617,7 +3614,7 @@ SUMMARY:
            59      [OK] ..../Cpp/TEST                                                 
            4       [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        2  10    [FAIL] ........../code/TEST                                          
+           10      [OK] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3676,11 +3673,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          ____   _____           
-    |  ___|_ _(_) |___     |___ \ |___  |    __  __
-    | |_ / _` | | / __|      __) |   / /     \ \/ /
-    |  _| (_| | | \__ \     / __/   / /       >  < 
-    |_|  \__,_|_|_|___/    |_____| /_/       /_/\_\
+     _____     _ _          ____   ____             
+    |  ___|_ _(_) |___     |___ \ | ___|      __  __
+    | |_ / _` | | / __|      __) ||___ \      \ \/ /
+    |  _| (_| | | \__ \     / __/  ___) |      >  < 
+    |_|  \__,_|_|_|___/    |_____||____/      /_/\_\
                                                                    (1821 tests)
 
 ===============================================================================

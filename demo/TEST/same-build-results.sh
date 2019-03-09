@@ -56,8 +56,8 @@ function iterate { base_dir=$1
     echo "-- $base_dir -----------------------------------------------------"
     echo
     pushd ../$base_dir >& /dev/null
-    # demo_directories=$(ls 04* -d | sort)
     demo_directories=$(ls [0-9][0-9]* -d | sort)
+    # demo_directories=$(ls 15* -d | sort)
     for subdir in $demo_directories; do 
         compare_build_results $(basename $subdir); 
     done

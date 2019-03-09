@@ -1,5 +1,4 @@
 ##MADE
-./trivial.exe INDENTATION
 ## Disable this message by compile option
 ##        '-DQUEX_OPTION_ASSERTS_WARNING_MESSAGE_DISABLED_EXT'
 ##

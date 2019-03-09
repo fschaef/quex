@@ -1057,9 +1057,6 @@ class Language(dict):
         return "%s = %s;" % (X, Y)
 
     def ASSIGN_MIN_REQUIRED_POSITION_TO_LEXEME_START_P(self):
-        txt = [
-            "me->_lexeme_start_p = last_acceptance"
-        ]
         return self.ASSIGN_MIN_REQUIRED_POSITION_TO_LEXEME_START_P()
 
     def SIGNATURE(self, Prolog, FunctionName, ReturnType, ArgList):

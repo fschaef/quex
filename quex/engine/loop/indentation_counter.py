@@ -11,7 +11,6 @@ import quex.engine.analyzer.door_id_address_label           as     dial
 import quex.engine.analyzer.engine_supply_factory           as     engine
 import quex.engine.state_machine.algebra.union              as     union
 import quex.engine.state_machine.algorithm.beautifier       as     beautifier
-import quex.engine.state_machine.construction.sequentialize as     sequentialize
 from   quex.engine.counter                                  import IndentationCount_Pre, \
                                                                    CountActionMap
 from   quex.constants                                       import E_R

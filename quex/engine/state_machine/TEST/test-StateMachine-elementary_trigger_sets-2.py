@@ -8,7 +8,7 @@ from quex.engine.misc.interval_handling import *
 from quex.engine.state_machine.core import *
 from quex.engine.state_machine.algorithm.nfa_to_dfa import _combine_all_epsilon_closures
 from quex.engine.state_machine.state.target_map     import TargetMap
-from quex.engine.state_machine.state.target_map_ops import NEW_get_elementary_trigger_sets
+from quex.engine.state_machine.state.target_map_ops import get_elementary_trigger_sets
 
 if "--hwut-info" in sys.argv:
     print "NFA: Get elementary trigger sets II"
@@ -36,7 +36,7 @@ def call_NEW_API(SiList, SM):
     tm = TargetMap()
     for si in SiList:
         tm.absorb_target_map(sm.states[si].target_map.get_map())
-    return NEW_get_elementary_trigger_sets(tm)
+    return get_elementary_trigger_sets(tm)
 
 # (*) compute the elementary trigger set
 ets = call_NEW_API([36, 37], sm).items()
