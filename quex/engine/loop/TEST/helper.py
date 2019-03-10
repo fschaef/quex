@@ -8,6 +8,7 @@ from   quex.input.code.base                          import CodeFragment, Source
 from   quex.input.files.specifier.counter            import LineColumnCount_Default
 from   quex.input.regular_expression.pattern         import Pattern_Prep
 from   quex.output.core.TEST.generator_test          import *
+from   quex.output.core.TEST.generator_test          import dial_db
 from   quex.output.core.TEST.generator_test          import __Setup_init_language_database
 from   quex.output.core.base                         import do_state_router
 from   quex.output.core.variable_db                  import variable_db
@@ -71,7 +72,6 @@ class MiniAnalyzer:
 FSM = MiniAnalyzer()
 
 def __prepare(Language):
-    global dial_db
     end_str  = '    printf("end\\n");\n'
     end_str += "#   define self (*me)\n"
     end_str += "    self.send(&self, QUEX_TKN_TERMINATION);\n"
@@ -79,7 +79,6 @@ def __prepare(Language):
     end_str += "#   undef self\n"
 
     __Setup_init_language_database(Language)
-    dial_db = DialDB()
     variable_db.init()
 
     return end_str
@@ -206,7 +205,7 @@ def create_nested_range_skipper_code(Language, TestStr, OpenerSequence, CloserSe
 
     code = []
     if run_time_counter_f:
-        counter_code = run_time_counter.get(ca_map, "M")
+        counter_code = run_time_counter.get(ca_map, "M", dial_db)
         code.extend(counter_code)                       
 
     code.extend(
@@ -239,7 +238,7 @@ def create_indentation_handler_code(Language, TestStr, ISetup, BufferSize):
 
     ca_map = LineColumnCount_Default()
     
-    counter_code   = run_time_counter.get(ca_map, "M")
+    counter_code   = run_time_counter.get(ca_map, "M", dial_db)
 
     code = [] # [ "%s\n" % Lng.LABEL(DoorID.incidence(E_IncidenceIDs.INDENTATION_HANDLER, dial_db)) ]
 

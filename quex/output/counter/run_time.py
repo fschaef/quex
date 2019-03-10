@@ -17,7 +17,7 @@ from   quex.blackboard import setup as Setup, Lng, \
                               E_IncidenceIDs
 
 @typed(CaMap=CountActionMap)
-def get(CaMap, ModeName):
+def get(CaMap, ModeName, dial_db):
     """Implement the default counter for a given Counter Database. 
 
     In case the line and column number increment cannot be determined before-
@@ -47,8 +47,6 @@ def get(CaMap, ModeName):
         and not Setup.count_column_number_f \
         and not required_support_indentation_count():
         return ""
-
-    dial_db = DialDB()
 
     mode_with_same_counter = DefaultCounterFunctionDB.get_mode_name(CaMap)
     if mode_with_same_counter is not None:

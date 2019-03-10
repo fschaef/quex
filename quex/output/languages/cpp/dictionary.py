@@ -1081,7 +1081,7 @@ class Language(dict):
             return "    __quex_debug_init_state(\"%s\", %i);\n" \
                    % (name, TheState.index)
         elif TheState.index == E_StateIndices.DROP_OUT:
-            return "    __quex_debug(\"%s\" \" Drop-Out Catcher\\n\");\n"
+            return "    __quex_debug(\" Drop-Out Catcher\\n\");\n"
         elif isinstance(TheState.index, (int, long)):
             return "    __quex_debug_state(%i);\n" % TheState.index
         else:

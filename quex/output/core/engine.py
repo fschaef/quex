@@ -35,7 +35,7 @@ def do_with_counter(Mode, ModeNameList):
     if Mode.ca_map_for_run_time_counter is not None:
         variable_db.init()
         txt.append(
-            run_time_counter.get(Mode.ca_map_for_run_time_counter, Mode.name)
+            run_time_counter.get(Mode.ca_map_for_run_time_counter, Mode.name, Mode.dial_db)
         )
 
     analyzer_txt = do(Mode, ModeNameList)

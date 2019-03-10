@@ -153,28 +153,8 @@ class DialDB(object):
         # Mapping from incidence_id to terminal state index
         self.__map_incidence_id_to_state_index = {}
 
-    def __debug_address_generation(self, DoorId, Address, *SuspectAdrList):
-        """Prints the callstack if an address of SuspectAdrList is generated.
-        """
-        if Address not in SuspectAdrList:
-            return
-        print "#DoorID %s <-> Address %s" % (DoorId, Address)
-        print_callstack()
-
-    def __debug_incidence_generation(self, IncidenceId, StateIndex):
-        print "#Generated: %s -> state: %s" % (IncidenceId, StateIndex)
-        print_callstack()
-
-    def __debug_gotoed_address(self, Address, *SuspectAdrList):
-        if Address not in SuspectAdrList:
-            return
-        print "#Gotoed Address: %s" % Address
-        print_callstack()
-
-    def routed_address_set(self):
-        return self.__routed_address_set
-
     def address_is_gotoed(self, Adr):
+        if False: self.__debug_call_address_is_gotoed(Adr)
         return Adr in self.__gotoed_address_set
 
     def new_door_id(self, StateIndex=None):
@@ -207,8 +187,7 @@ class DialDB(object):
         return result
 
     def register_door_id(self, DoorId):
-        if False: # True/False activates debug messages
-            self.__debug_address_generation(DoorId, DoorId.related_address, 1)
+        if False: self.__debug_address_generation(DoorId, DoorId.related_address)
 
         sub_db = self.__door_id_db.get(DoorId.state_index)
         if sub_db is None:
@@ -230,7 +209,7 @@ class DialDB(object):
 
     def mark_address_as_gotoed(self, Address):
         if False:
-            self.__debug_gotoed_address(Address, 1)
+            self.__debug_gotoed_address(Address, 37)
         self.__gotoed_address_set.add(Address)
 
     def mark_address_as_routed(self, Address):
@@ -249,10 +228,35 @@ class DialDB(object):
             index = sm_index.get()
             self.__map_incidence_id_to_state_index[IncidenceId] = index
 
-        if False:
-            self.__debug_incidence_generation(IncidenceId, index)
-
         return index
+
+    _debug_suspect_address_list = [37,]
+
+    def __debug_address_generation(self, DoorId, Address):
+        """Prints the callstack if an address of SuspectAdrList is generated.
+        """
+        if Address not in self._debug_suspect_address_list:
+            return
+        print "#DoorID %s <-> Address %s" % (DoorId, Address)
+        print_callstack()
+
+    def __debug_call_address_is_gotoed(self, Address):
+        """Prints the callstack if an address of SuspectAdrList is generated.
+        """
+        if Address not in self._debug_suspect_address_list:
+            return
+        print "#address_is_gotoed: Address %s" % Address
+        print_callstack()
+
+    def __debug_gotoed_address(self, Address, *SuspectAdrList):
+        if Address not in self._debug_suspect_address_list:
+            return
+        print "#Gotoed Address: %s" % Address
+        print_callstack()
+
+    def routed_address_set(self):
+        return self.__routed_address_set
+
     
 class DoorID_Scheme(tuple):
     """A TargetByStateKey maps from a index, i.e. a state_key to a particular

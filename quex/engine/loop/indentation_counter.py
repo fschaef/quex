@@ -15,6 +15,8 @@ from   quex.engine.counter                                  import IndentationCo
                                                                    CountActionMap
 from   quex.constants                                       import E_R
 
+from   itertools import chain
+
 @typed(CaMap=CountActionMap, IndentationSetup=IndentationCount_Pre)
 def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     """________________________________________________________________________
@@ -146,23 +148,26 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
         Op.Assign(E_R.LexemeStartP, E_R.InputP),
         Op.Assign(E_R.InputP,       E_R.LoopRestartP)
     )
+    on_before_entry = OpList(Op.Assign(E_R.LexemeStartP, E_R.InputP))
     count_cmd_factory.run_time_counter_f = True # See PasspartoutCounterCall
 
-    analyzer_list = [
-        _get_analyzer(INDENTATION_dfa_list,
-                      INDENTATION_sm_idx, ReloadState, dial_db, 
-                      OnBeforeEntry  = OpList(Op.Assign(E_R.LexemeStartP, E_R.InputP)),
-                      OnBeforeReload = on_before_reload),
-        _get_analyzer(AFTER_INDENTATION_dfa_list, 
-                      AFTER_INDENTATION_sm_idx, ReloadState, dial_db),
-    ]
+    reload_state = ReloadState
+    # If the reload state is created, all analyzers shall use the same
+    INDENTATION_analyzer = _get_analyzer(INDENTATION_dfa_list, INDENTATION_sm_idx, 
+                                         reload_state, dial_db, 
+                                         OnBeforeEntry  = on_before_entry,
+                                         OnBeforeReload = on_before_reload)
+    reload_state = INDENTATION_analyzer.reload_state
+    AFTER_INDENTATION_analyzer = _get_analyzer(AFTER_INDENTATION_dfa_list, AFTER_INDENTATION_sm_idx, 
+                                               reload_state, dial_db)
 
+    analyzer_list = [
+        INDENTATION_analyzer, AFTER_INDENTATION_analyzer
+    ]
+    
     terminal_list = [
         TerminalCmdList(dfa.get_id(), code, name, dial_db)
-        for dfa, name, code in INDENTATION_dfa_code_list
-    ] + [
-        TerminalCmdList(dfa.get_id(), code, name, dial_db) 
-        for dfa, name, code in AFTER_INDENTATION_dfa_code_list
+        for dfa, name, code in chain(INDENTATION_dfa_code_list, AFTER_INDENTATION_dfa_code_list)
     ]
 
     return analyzer_list, terminal_list, \

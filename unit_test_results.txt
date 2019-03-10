@@ -1808,16 +1808,16 @@ quex/engine/loop/TEST                                                <no date>
                                   NewlineTerminated ...........[NO OUTPUT]
                                   NotNewlineTerminated ........[NO OUTPUT]
     With Tabulators
-        indentation-w-tabs.py Back .................................[FAIL]
-                              Front ...........................[NO OUTPUT]
-                              InComment .......................[NO OUTPUT]
+        indentation-w-tabs.py Back ...................................[OK]
+                              Front ..................................[OK]
+                              InComment ............................[FAIL]
                               Potpourri .......................[NO OUTPUT]
     Without Tabulators
-        indentation.py CloseMultiple ...............................[FAIL]
-                       EmptyLines .............................[NO OUTPUT]
-                       InAndOut ...............................[NO OUTPUT]
-                       NoDents ................................[NO OUTPUT]
-                       SuppressedNewline ......................[NO OUTPUT]
+        indentation.py CloseMultiple .................................[OK]
+                       EmptyLines ....................................[OK]
+                       InAndOut ......................................[OK]
+                       NoDents .......................................[OK]
+                       SuppressedNewline ...........................[FAIL]
 
  * Loop:
 
@@ -1873,15 +1873,9 @@ quex/engine/loop/TEST                                                <no date>
     [FAIL] indentation-w-comments.py _ Mixed
                                    \__ NewlineTerminated
                                    \__ NotNewlineTerminated
-    [FAIL] indentation-w-tabs.py _ Back
-                               \__ Front
-                               \__ InComment
+    [FAIL] indentation-w-tabs.py _ InComment
                                \__ Potpourri
-    [FAIL] indentation.py _ CloseMultiple
-                        \__ EmptyLines
-                        \__ InAndOut
-                        \__ NoDents
-                        \__ SuppressedNewline
+    [FAIL] indentation.py _ SuppressedNewline
 ===============================================================================
                                                                                
                     Miscellaneous Support Functions/Modules                    
@@ -3650,7 +3644,7 @@ SUMMARY:
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-       12  40    [FAIL] .........../loop/TEST                                         
+        6  40    [FAIL] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
@@ -3673,11 +3667,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          ____   ____             
-    |  ___|_ _(_) |___     |___ \ | ___|      __  __
-    | |_ / _` | | / __|      __) ||___ \      \ \/ /
-    |  _| (_| | | \__ \     / __/  ___) |      >  < 
-    |_|  \__,_|_|_|___/    |_____||____/      /_/\_\
+     _____     _ _          _   ___            
+    |  ___|_ _(_) |___     / | / _ \     __  __
+    | |_ / _` | | / __|    | || (_) |    \ \/ /
+    |  _| (_| | | \__ \    | | \__, |     >  < 
+    |_|  \__,_|_|_|___/    |_|   /_/     /_/\_\
                                                                    (1821 tests)
 
 ===============================================================================
