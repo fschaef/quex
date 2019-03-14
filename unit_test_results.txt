@@ -1258,9 +1258,9 @@ quex/TESTS/include-stack/TEST                                        <no date>
 quex/TESTS/indentation_count/TEST                                    <no date>
 -------------------------------------------------------------------------------
  * Bad character detection.
-        bad.sh customized ..........................................[FAIL]
-               customized-2 ........................................[FAIL]
-               default .............................................[FAIL]
+        bad.sh customized ............................................[OK]
+               customized-2 ..........................................[OK]
+               default ...............................................[OK]
  * Commonalities of Indentation Counter vs. Patterns
         commonalities.sh 1 ...........................................[OK]
                          2 ...........................................[OK]
@@ -1268,11 +1268,7 @@ quex/TESTS/indentation_count/TEST                                    <no date>
                          4 ...........................................[OK]
                          5 ...........................................[OK]
                          5b ..........................................[OK]
-                         6 .........................................[FAIL]
- * Customized Event Handlers
-        comment.sh bash ..............................................[OK]
-                   c .................................................[OK]
-                   mix ...............................................[OK]
+                         6 ...........................................[OK]
  * Customized Event Handlers
         handlers.sh check-eof ........................................[OK]
                     empty-lines ......................................[OK]
@@ -1283,15 +1279,27 @@ quex/TESTS/indentation_count/TEST                                    <no date>
         with-skip-range.sh nested_range ..............................[OK]
                            range .....................................[OK]
                            range-2 ...................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] bad.sh _ customized
-                \__ customized-2
-                \__ default
-    [FAIL] commonalities.sh _ 6
+ * Indentation counting with comments
+        comment.sh bash ..............................................[OK]
+                   c .................................................[OK]
+                   mix ...............................................[OK]
+ * Indentation counting with comments (2nd)
+        comment-2nd.sh CloseMultiple .................................[OK]
+                       Comments ......................................[OK]
+                       Mixed .........................................[OK]
+                       NewlineTerminted ..............................[OK]
+                       NoDents .......................................[OK]
+                       NotNewlineTerminated ..........................[OK]
+                       SuppressedNewline .............................[OK]
+ * Indentation counting with comments and tabulator
+        comment-w-tabs.sh Back .......................................[OK]
+                          Front ......................................[OK]
+                          InComment ..................................[OK]
+                          Potpourri ..................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                     Testing general patterns for 'loopers'                     
@@ -1803,21 +1811,11 @@ quex/engine/loop/TEST                                                <no date>
 
  * Indentation Counting:
 
-    With Comments
-        indentation-w-comments.py Mixed ............................[FAIL]
-                                  NewlineTerminated ...........[NO OUTPUT]
-                                  NotNewlineTerminated ........[NO OUTPUT]
-    With Tabulators
-        indentation-w-tabs.py Back ...................................[OK]
-                              Front ..................................[OK]
-                              InComment ............................[FAIL]
-                              Potpourri .......................[NO OUTPUT]
     Without Tabulators
         indentation.py CloseMultiple .................................[OK]
                        EmptyLines ....................................[OK]
                        InAndOut ......................................[OK]
                        NoDents .......................................[OK]
-                       SuppressedNewline ...........................[FAIL]
 
  * Loop:
 
@@ -1865,17 +1863,10 @@ quex/engine/loop/TEST                                                <no date>
                       2 ..............................................[OK]
                       3 ..............................................[OK]
                       4 ..............................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] indentation-w-comments.py _ Mixed
-                                   \__ NewlineTerminated
-                                   \__ NotNewlineTerminated
-    [FAIL] indentation-w-tabs.py _ InComment
-                               \__ Potpourri
-    [FAIL] indentation.py _ SuppressedNewline
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                     Miscellaneous Support Functions/Modules                    
@@ -3618,7 +3609,7 @@ SUMMARY:
            1       [OK] ........../errors-warnings/TEST                               
         7  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
-        4  21    [FAIL] ........../indentation_count/TEST                             
+           32      [OK] ........../indentation_count/TEST                             
         2  12    [FAIL] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
            35      [OK] ........../misc/TEST                                          
@@ -3644,7 +3635,7 @@ SUMMARY:
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-        6  40    [FAIL] .........../loop/TEST                                         
+           32      [OK] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
@@ -3667,11 +3658,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _   ___            
-    |  ___|_ _(_) |___     / | / _ \     __  __
-    | |_ / _` | | / __|    | || (_) |    \ \/ /
-    |  _| (_| | | \__ \    | | \__, |     >  < 
-    |_|  \__,_|_|_|___/    |_|   /_/     /_/\_\
-                                                                   (1821 tests)
+     _____     _ _           ___            
+    |  ___|_ _(_) |___      / _ \     __  __
+    | |_ / _` | | / __|    | (_) |    \ \/ /
+    |  _| (_| | | \__ \     \__, |     >  < 
+    |_|  \__,_|_|_|___/       /_/     /_/\_\
+                                                                   (1824 tests)
 
 ===============================================================================

@@ -161,7 +161,8 @@ class SourceRefObject:
         self.name    = Name
         self.__value = Default
         # Reference place, where it was set
-        self.sr      = SourceRef.from_FileHandle(FH)
+        if FH == -1: self.sr = SourceRef_DEFAULT
+        else:        self.sr = SourceRef.from_FileHandle(FH)
         if hasattr(self.__value, "sr"): self.__value.sr = self.sr
         self.__set_f = False
 

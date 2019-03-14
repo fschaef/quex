@@ -38,15 +38,21 @@ def do(Mode, ModeNameList):
     if code_fragment is not None:
         on_indentation_misfit = Lng.SOURCE_REFERENCED(code_fragment) 
 
-    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_BAD)
     on_indentation_bad = ""
+    code_fragment      = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_BAD)
     if code_fragment is not None:
         on_indentation_bad = Lng.SOURCE_REFERENCED(code_fragment) 
 
     # Note: 'on_indentation_bad' is applied in code generation for 
     #       indentation counter in 'indentation_counter.py'.
+    counter_define_str, counter_undefine_str = Lng.DEFINE_COUNTER_VARIABLES()
+
     return blue_print(on_indentation_str, [
         ["$$DEFINE_SELF$$",                         Lng.DEFINE_SELF("me")],
+        ["$$LEXEME_DEFINITIONS$$",                  Lng.DEFINE_LEXEME_VARIABLES()],
+        ["$$LEXEME_UNDEFINITIONS$$",                Lng.UNDEFINE_LEXEME_VARIABLES()],
+        ["$$COUNTER_DEFINITIONS$$",                 counter_define_str],
+        ["$$COUNTER_UNDEFINITIONS$$",               counter_undefine_str],
         ["$$MODE_DEFINITION$$",                     Lng.MODE_DEFINITION(ModeNameList)],
         ["$$MODE_UNDEFINITION$$",                   Lng.MODE_UNDEFINITION(ModeNameList)],
         ["$$INDENT-PROCEDURE$$",                    on_indent_str],
@@ -68,8 +74,8 @@ $on_indentation(QUEX_TYPE_ANALYZER*    me,
     (void)Begin;
 $$DEFINE_SELF$$
 $$MODE_DEFINITION$$
-#   define Lexeme        Begin
-#   define LexemeEnd     (me->buffer._read_p)
+$$LEXEME_DEFINITIONS$$
+$$COUNTER_DEFINITIONS$$
 
     QUEX_NAME(IndentationStack)*  stack = &me->counter._indentation_stack;
     QUEX_TYPE_INDENTATION*        start = 0x0;
@@ -132,8 +138,8 @@ $$EVENT_HANDLER-on_indentation_misfit$$
         }
     }
 
-#   undef Lexeme    
-#   undef LexemeEnd 
+$$LEXEME_UNDEFINITIONS$$
+$$COUNTER_UNDEFINITIONS$$
 }
 
 void
@@ -142,16 +148,14 @@ $on_bad_indentation(QUEX_TYPE_ANALYZER* me)
 $$DEFINE_SELF$$
 $$MODE_DEFINITION$$
 #define BadCharacter  (me->buffer._read_p[-1])
-#define Lexeme        (me->buffer._lexeme_start_p)
-#define LexemeBegin   (me->buffer._lexeme_start_p)
-#define LexemeEnd     (me->buffer._read_p)
-#define LexemeL       (me->buffer._read_p - me->buffer._lexeme_start_p)
+$$LEXEME_DEFINITIONS$$
+$$COUNTER_DEFINITIONS$$
+
 $$EVENT_HANDLER-on_indentation_bad$$
+
 #undef  BadCharacter
-#undef  LexemeL
-#undef  Lexeme
-#undef  LexemeBegin    
-#undef  LexemeEnd 
+$$LEXEME_UNDEFINITIONS$$
+$$COUNTER_UNDEFINITIONS$$
 $$MODE_UNDEFINITION$$
 }
 """

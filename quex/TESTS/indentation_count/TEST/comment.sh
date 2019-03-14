@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 if [[ $1 == "--hwut-info" ]]; then
-    echo "Customized Event Handlers;"
+    echo "Indentation counting with comments;"
     echo "CHOICES: bash, c, mix;"
     exit
 fi

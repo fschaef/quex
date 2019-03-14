@@ -171,17 +171,33 @@ width (see :ref:`sec_linen_and_column_counting`).
 
 .. note::
 
-   Ignored regions that may appear inside the indentation space and must be
-   webbed into the ``whitespace`` definition. For example, the definition
-   allows one to specify comments in between two colons, but still counts it as
-   indentation space.
+   Ignored regions which may appear inside the indentation space and must be
+   webbed into the ``whitespace`` definition. For example, the regular expression
+   ``\"[^\"]\"`` added to the possible repeated whitespace characters permitts
+   the usage of comments inside quotes at the beginning of a line, while still
+   counting it as indentation whitespace. However, the following does not work!
    
    .. code-block:: cpp
    
       <indentation: 
-       ([ \t]|"/*"([^*]|\*+[^*/])*\*+"/")+ => whitespace; >
+       ([ \t]|\"[^\"]*\")+ => whitespace; > // BAD!
 
-   Thus, the following input still produces an ``INDENT`` in the second line,
+   The problem with this definition is, that set of *everything but a quote*
+   defined as ``[^\"]``, swallows newline which is by default ``\n``.
+   Whitespace may not eat neither one of the DFAs for ``newline``,
+   ``suppressor`` or ``suspend``.  Assuming the definition of ``suppressor`` as
+   ``\\``, the *everything but a quote* expression should become ``[^\"\n\\]``.
+   The following is an example of a functional indentation specification that
+   skips quoted comments while treating them as indentation space.
+
+   .. code-block:: cpp
+   
+      <indentation: 
+        "\\"                    => suppressor;
+        ([ \t]|\"[^\"\n\\]*\")+ => whitespace;  // GOOD!
+      > 
+
+   The following input produces an ``INDENT`` in the second line,
    because anything before ``print`` is ignored. Its indentation is the same as
    in the third line, so there only ``NODENT`` is sent.
 
@@ -190,8 +206,8 @@ width (see :ref:`sec_linen_and_column_counting`).
        :emphasize-lines: 2,3
    
        if True:⏎
-       ␣/*german*/␣print "hallo welt"⏎
-       ␣␣␣␣␣␣␣␣␣␣␣␣print "ich bin wie du"⏎
+       ␣"german"␣etwas()⏎
+       ␣␣␣␣␣␣␣␣␣␣something()⏎
 
 The first example explains basic indentation counting mechanisms.
 
@@ -335,7 +351,7 @@ event handlers has already been given in table :ref:`tab_indentation_events`.
 Below, they are discussed in detail.
 
 
-.. describe:: on_indent: 
+.. describe:: on_indent: (Indentation, ColumnN, LineN)
 
     This event handler is called whenever an indentation is occurred, right before
     the first non-whitespace character is treated. The default behavior is
@@ -344,7 +360,7 @@ Below, they are discussed in detail.
 
     That is, it sends a token ``QUEX_TKN_INDENT``.
 
-.. describe:: on_dedent: (CloseN)
+.. describe:: on_dedent: (CloseN, Indentation, ColumnN, LineN)
 
     Whenever a lower indentation closes one or more nested indentation 
     block, this event handler is called. The default behavior is to send
@@ -392,7 +408,7 @@ allow ``DEDENT`` to carry the repetition count.::
 Then, automatically the default ``on_dedent`` handler will be set it up 
 accordingly.
 
-.. describe:: on_nodent
+.. describe:: on_nodent: (Indentation, ColumnN, LineN)
 
    This handler is called on the incidence that the current line does 
    neither close nor open an indentation block, nor is there a newline, nor

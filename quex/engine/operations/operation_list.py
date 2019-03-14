@@ -234,6 +234,10 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
         return Op(E_Op.GotoDoorId, DoorId)
     
     @staticmethod
+    def ReturnFromLexicalAnalysis():
+        return Op(E_Op.ReturnFromLexicalAnalysis)
+    
+    @staticmethod
     def GotoDoorIdIfCounterEqualZero(DoorId):
         return Op(E_Op.GotoDoorIdIfCounterEqualZero, DoorId)
 
@@ -506,6 +510,8 @@ def __configure():
     c(E_Op.PreContextOK,                     ("acceptance_condition_id",), 
                                               (E_R.PreContextFlags,w))
     #
+    c(E_Op.ReturnFromLexicalAnalysis,         None,
+                                               (E_R.ThreadOfControl,w))
     c(E_Op.GotoDoorId,                        ("door_id",), 
                                                (E_R.ThreadOfControl,w))
     c(E_Op.GotoDoorIdIfInputPNotEqualPointer, ("door_id",                              "pointer"),

@@ -29,5 +29,5 @@ fi
 
 cat out.txt err.txt
 
-# echo "DEBUG: no deletion"
+## echo "DEBUG: no deletion"
 rm -rf ./EasyLexer* ./lexer out.txt err.txt

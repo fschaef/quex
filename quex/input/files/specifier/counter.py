@@ -8,6 +8,7 @@ from   quex.engine.state_machine.core                 import DFA
 import quex.engine.state_machine.construction.sequentialize as sequentialize
 import quex.engine.state_machine.construction.repeat        as repeat
 import quex.engine.state_machine.algebra.difference   as     difference    
+import quex.engine.state_machine.algebra.intersection as     intersection    
 import quex.engine.state_machine.algorithm.beautifier as     beautifier    
 import quex.engine.state_machine.check.swallow        as     swallow
 import quex.engine.state_machine.check.outrun         as     outrun
@@ -39,7 +40,6 @@ class CountBase_Prep:
         self.sr                = sr
         self.name              = Name
         self.identifier_list   = IdentifierList
-        self._ca_map_specifier = CountActionMap_Prep()
 
     def _base_parse(self, fh, IndentationSetupF=False):
         """Parses pattern definitions of the form:
@@ -86,8 +86,9 @@ class LineColumnCount_Prep(CountBase_Prep):
     """
     @typed(sr=SourceRef)
     def __init__(self, fh):
-        sr        = SourceRef.from_FileHandle(fh)
-        self.__fh = fh
+        sr                     = SourceRef.from_FileHandle(fh)
+        self.__fh              = fh
+        self._ca_map_specifier = CountActionMap_Prep()
         CountBase_Prep.__init__(self, sr, 
                                 "Line/column counter", 
                                 ("columns", "grid", "lines")) 
@@ -142,7 +143,6 @@ class IndentationCount_Prep(CountBase_Prep):
     """
     @typed(sr=SourceRef)
     def __init__(self, fh):
-        sr        = SourceRef.from_FileHandle(fh)
         self.__fh = fh
         self.sm_whitespace         = SourceRefObject("whitespace", None)
         self.sm_badspace           = SourceRefObject("bad", None)
@@ -150,8 +150,8 @@ class IndentationCount_Prep(CountBase_Prep):
         self.sm_newline_suppressor = SourceRefObject("suppressor", None)
         self.sm_suspend_list       = []
 
-        # The base class defines the '._ca_map_specifier'.
-        # However, in this class it is only used for error checking.
+        if fh == -1: sr = SourceRef_DEFAULT
+        else:        sr = SourceRef.from_FileHandle(self.__fh)
         CountBase_Prep.__init__(self, sr, "Indentation counter", 
                                 ("whitespace", "suspend", "newline", "suppressor", "bad"))
 
@@ -161,12 +161,21 @@ class IndentationCount_Prep(CountBase_Prep):
         # Finalize / Produce 'IndentationCount' object.
         # 
         if self.sm_whitespace.get() is None:
-            self.sm_whitespace.set(self.__sm_whitespace_default(), SourceRef.from_Nothing())
+            self.sm_whitespace.set(self.__sm_whitespace_default(), SourceRef_DEFAULT)
         if self.sm_newline.get() is None:
-            self.sm_newline.set(self.__sm_newline_default(), SourceRef.from_Nothing())
+            self.sm_newline.set(self.__sm_newline_default(), SourceRef_DEFAULT)
 
         # -- consistency
         self._consistency_check()
+
+        # Transform 'SourceRefObject' into 'Pattern_Prep' objects
+        # (TODO: Why not use it in the first place?)
+        def get_pattern(SRO):
+            if SRO is None or SRO.get() is None: return None
+            return Pattern_Prep(SRO.get(), PatternString="<indentation %s>" % SRO.name, Sr=SRO.sr)
+
+        pattern_suspend_list = [ get_pattern(sro) for sro in self.sm_suspend_list ]
+        pattern_suspend_list = [ x for x in pattern_suspend_list if x is not None ]
 
         if self.sm_newline_suppressor.set_f():
             sm_suppressed_newline = sequentialize.do([self.sm_newline_suppressor.get(),
@@ -177,23 +186,6 @@ class IndentationCount_Prep(CountBase_Prep):
                                                       Sr=self.sm_newline_suppressor.sr)
         else:
             pattern_suppressed_newline = None
-
-        def get_pattern(SRO):
-            if SRO is None or SRO.get() is None: return None
-            return Pattern_Prep(SRO.get(), 
-                                PatternString="<indentation %s>" % SRO.name, 
-                                Sr=SRO.sr)
-
-        pattern_suspend_list = []
-        for sm_suspend in self.sm_suspend_list:
-            only_common_f, \
-            common_f       = tail.do(self.sm_newline.get(), sm_suspend.get())
-
-            error_check.tail(only_common_f, common_f, 
-                             "indentation handler's newline", self.sm_newline.sr, 
-                             "suspend", sm_suspend.sr)
-            pattern = get_pattern(sm_suspend) 
-            pattern_suspend_list.append(pattern)
 
         return IndentationCount_Pre(self.sr, 
                                     get_pattern(self.sm_whitespace),
@@ -213,8 +205,6 @@ class IndentationCount_Prep(CountBase_Prep):
             self.__specify(self.sm_badspace, sm, E_CharacterCountType.BAD, sr)
         elif identifier == "newline":    
             self.__specify(self.sm_newline, sm, E_CharacterCountType.X_BEGIN_NEWLINE, sr)
-            self._ca_map_specifier.add(sm.get_ending_character_set(), 
-                                       E_CharacterCountType.X_END_NEWLINE, None, sr)
         elif identifier == "suppressor": 
             self.__specify(self.sm_newline_suppressor, sm, 
                            E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR, sr)
@@ -231,8 +221,6 @@ class IndentationCount_Prep(CountBase_Prep):
 
         if not Sm.is_DFA_compliant(): Sm = beautifier.do(Sm)
 
-        self._ca_map_specifier.add(Sm.get_beginning_character_set(),
-                                   CountType, None, sr)
         member_ref.set(Sm, sr)
 
     @typed(sr=SourceRef)
@@ -249,32 +237,9 @@ class IndentationCount_Prep(CountBase_Prep):
     def __sm_newline_default(self):
         """Default newline: '(\n)|(\r\n)'
         """
-        global cc_type_name_db
-
-        newline_set = NumberSet(ord('\n'))
-        retour_set  = NumberSet(ord('\r'))
-
-        before = self._ca_map_specifier.find_occupier(newline_set, set())
-        if before is not None:
-            error.log("Trying to implement default newline: '\\n' or '\\r\\n'.\n" 
-                      "The '\\n' option is not possible, since it has been occupied by '%s'.\n" \
-                      "No newline can be defined by default. " \
-                      "Indentation handlers without newline are unfeasible."
-                      % cc_type_name_db[before.cc_type], before.sr) 
-
-        sm = DFA.from_character_set(newline_set)
-
+        sm = DFA.from_character_set(NumberSet(ord('\n')))
         if Setup.dos_carriage_return_newline_f:
-            before = self._ca_map_specifier.find_occupier(retour_set, set())
-            if before is not None:
-                error.warning("Trying to implement default newline: '\\n' or '\\r\\n'.\n" 
-                              "The '\\r\\n' option is not possible, since '\\r' has been occupied by '%s'." \
-                              % cc_type_name_db[before.cc_type],
-                              before.sr, 
-                              SuppressCode=NotificationDB.warning_default_newline_0D_impossible)
-            else:
-                sm.add_transition_sequence(sm.init_state_index, [retour_set, newline_set])
-
+            sm.add_transition_sequence(sm.init_state_index, [ord('\r'), ord('\n')])
         return sm
 
     def __sm_whitespace_default(self):
@@ -292,34 +257,86 @@ class IndentationCount_Prep(CountBase_Prep):
         return sm_whitespace
 
     def _consistency_check(self):
+        """
+        Required defintions:
+           -- WHITESPACE (Default done automatically) => Assert.
+           -- NEWLINE (Default done automatically)    => Assert.
+
+        Inadmissible 'eat-into'.
+           -- SUPPRESSOR shall not eat into [NEWLINE]
+           -- WHITESPACE shall not eat into [SUPPRESSOR, NEWLINE, SUSPEND].
+           -- BADSPACE   shall not eat into [SUPPRESSOR, NEWLINE, SUSPEND].
+
+        No common lexemes:
+           -- WHITESPACE and BADSPACE may not have common lexemes.
+
+        Outrun:
+           -- NEWLINE    may not start with SUSPEND and vice versa
+           -- NEWLINE    may not start with SUPPRESSOR and vice versa
+           -- SUPPRESSOR may not start with SUSPEND and vice versa
+           -- WHITESPACE shall not outrun BADSPACE, but the contrary is ok.
+              (BADSPACE  may outrun WHITESPACE (e.g: lexeme with 'tab' after whitespace')
+        """
+        # (1) Required definitions _____________________________________________
         assert self.sm_whitespace.set_f()
-        sm_whitespace = self.sm_whitespace.get()
-        if self.sm_badspace.set_f() and outrun.do(self.sm_badspace.get(), sm_whitespace):
-            error.log("'whitespace' may outrun 'bad'.", sm_whitespace.sr)
-            error.log("as defined here.", self.sm_badspace.sr)
+        assert self.sm_newline.set_f()
 
-        cmp_list = [ self.sm_badspace, self.sm_newline_suppressor, self.sm_newline ] \
-                   + self.sm_suspend_list
-        for descr in cmp_list:
-            if descr.set_f() and swallow.do(sm_whitespace, descr.get()):
-                error.warning("'whitespace' may swallow what is matched by '%s'." % descr.name, 
-                              sm_whitespace.sr)
-                error.warning("as defined here.", descr.sr)
+        whitespace   = self.sm_whitespace
+        newline      = self.sm_newline
+        badspace     = self.sm_badspace
+        suppressor   = self.sm_newline_suppressor
+        suspend_list = self.sm_suspend_list
 
-        if False and not self.sm_whitespace.get().has_acceptance_on_every_transition():
-            error.log("'whitespace' must MATCH or FAIL immediately on an incoming character.\n"
-                      "Examples: \"a\"+    is FINE, because it matches as long as an 'a'\n"
-                      "                  comes in and fails immediately with the first\n"
-                      "                  character different fron 'a'.\n"
-                      "          \"abc\"+  is NOT FINE, because after an 'a' it remains\n"
-                      "                  unclear if it matches until either 'b' and 'c'\n"
-                      "                  or none of them occurs.\n",
-                      self.sm_whitespace.sr)
-        if     self.sm_newline_suppressor.get() is not None \
-           and self.sm_newline.get() is None:
-            error.log("A newline 'suppressor' has been defined.\n"
-                      "But there is no 'newline' in indentation defintion.", 
-                      self.sm_newline_suppressor.sr)
+        # (2) Inadmissible 'eat-into' __________________________________________
+        #
+        cmp_list = [
+            (suppressor, newline),
+            (whitespace, newline), (whitespace, suppressor),
+        ] + [
+            (whitespace, x) for x in suspend_list
+        ]
+
+        def _error(FormatStr, Sro0, Sro1):
+            error.log(FormatStr % (Sro0.name, Sro1.name), Sro0.sr, DontExitF=True)
+            error.log("'%s' defined here." % Sro1.name, Sro1.sr)
+
+        def _iterate(SroPairList):
+            for first_sro, second_sro in cmp_list:
+                first, second = first_sro.get(), second_sro.get()
+                if first is None or second is None: continue
+                yield first_sro, first, second_sro, second
+
+        for first_sro, first, second_sro, second in _iterate(cmp_list):
+            if swallow.ending_A_beginning_B(first, second):
+                _error("'%s' may eat into beginning of '%s'.", first_sro, second_sro)
+            elif swallow.inside_A_match_B(first, second):
+                _error("'%s' may swallow something matched by '%s'.", first_sro, second_sro)
+            
+        for sm_suspend in self.sm_suspend_list:
+            only_common_f, \
+            common_f       = tail.do(self.sm_newline.get(), sm_suspend.get())
+
+            error_check.tail(only_common_f, common_f, 
+                             "indentation handler's newline", self.sm_newline.sr, 
+                             "suspend", sm_suspend.sr)
+
+        # (3) Inadmissible common lexemes _____________________________________
+        #
+        if badspace.get() and not intersection.do([badspace.get(), whitespace.get()]).is_Empty():
+            _error("'whitespace' and 'badspace' match on common lexemes.", whitespace, badspace)
+
+        # (3) Inadmissible outruns ____________________________________________
+        #
+        cmp_list = [ (newline, suppressor), (suppressor, newline), (whitespace, badspace) ]
+        for x in suspend_list:
+            cmp_list.extend([
+                (newline,    x), (x, newline), 
+                (suppressor, x), (x, suppressor)
+            ])
+
+        for first_sro, first, second_sro, second in _iterate(cmp_list):
+            if outrun.do(second, first):
+                _error("'%s' may outrun '%s'.", first_sro, second_sro)
 
 
 class CountActionMap_Prep(object):

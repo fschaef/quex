@@ -6,4 +6,4 @@ if [[ "$1" == "--hwut-info" ]]; then
 fi
 echo "## commonalities of the suppressor are no longer forbidden."
 quex -i src/error-$1.qx -o Simple   # --debug-exception
-rm -f Simple*
+rm -rf Simple*

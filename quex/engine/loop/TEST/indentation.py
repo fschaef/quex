@@ -20,7 +20,7 @@ from   copy import deepcopy
 
 if "--hwut-info" in sys.argv:
     print "Indentation Counting: Without Tabulators;"
-    print "CHOICES: InAndOut, EmptyLines, NoDents, SuppressedNewline, CloseMultiple;"
+    print "CHOICES: InAndOut, EmptyLines, NoDents, CloseMultiple;"
     sys.exit(0)
 
 if len(sys.argv) < 2: 
@@ -114,22 +114,6 @@ if "CloseMultiple" in sys.argv:
         "   3\n"
         "    4\n"
         "0\n")
-
-if "SuppressedNewline" in sys.argv:
-    run(exe, 
-        "a\n"
-        " : b\n"   
-        "\\\n"
-        " : c\n"   
-        " \\\n"
-        " : d\n"   
-        " :\\\n"
-        " : e\n"     
-        " : \\\n"
-        " : f\n"      
-        " : :\\\n"
-        " : g\n"   # 3 columns
-        "h\n")
 
 if "Comments" in sys.argv:
     run(exe, 

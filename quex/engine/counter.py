@@ -42,7 +42,7 @@ cc_type_db = {
     # Following are only webbed into the 'CA_Map' to detect overlaps:
     "begin(newline suppressor)": E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR,
     "begin(newline)":            E_CharacterCountType.X_BEGIN_NEWLINE,
-    "begin(comment to newline)": E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE,
+    "suspend trigger":           E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE,
     "end(newline)":              E_CharacterCountType.X_END_NEWLINE,
 }
 
@@ -364,34 +364,4 @@ class IndentationCount_Pre:
 
         return "".join(txt)
 
-
-def _error_set_intersection(CcType, Before, sr):
-    global cc_type_name_db
-
-    note_f = False
-    if    CcType         == E_CharacterCountType.X_END_NEWLINE \
-       or Before.cc_type == E_CharacterCountType.X_END_NEWLINE:
-        note_f = True
-
-    prefix = {
-        E_CharacterCountType.COLUMN:                   "",
-        E_CharacterCountType.GRID:                     "",
-        E_CharacterCountType.LINE:                     "",
-        E_CharacterCountType.BAD:                      "",
-        E_CharacterCountType.WHITESPACE:               "",
-        # Interference detection only
-        E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR: "beginning ",
-        E_CharacterCountType.X_BEGIN_NEWLINE:            "beginning ",
-        E_CharacterCountType.X_END_NEWLINE:              "ending ",
-        E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE: "beginning ",
-    }[CcType]
-
-    error.log("The %scharacter set defined in '%s' intersects" % (prefix, cc_type_name_db[CcType]),
-              sr, DontExitF=True)
-    error.log("with '%s' at this place." % cc_type_name_db[Before.cc_type], 
-              Before.sr, DontExitF=note_f)
-
-    if note_f:
-        error.log("Note, for example, 'newline' cannot end with a character which is subject\n"
-                  "to indentation counting (i.e. 'space' or 'grid').", sr)
 

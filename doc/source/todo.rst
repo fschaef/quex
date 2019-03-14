@@ -4,6 +4,8 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+-- ColumnN, LineN, ColumnNEnd, LineNEnd as implicit variables in matches.
+
 -- mention possibility of 
        token { 
            ...

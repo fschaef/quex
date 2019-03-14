@@ -3,13 +3,13 @@
       Given two state machines A and T, determine whether A ends with T.
 
 """
-import quex.engine.state_machine.check.outrun         as outrun
-import quex.engine.state_machine.algebra.reverse      as reverse
-from   quex.engine.misc.tree_walker                   import TreeWalker
+import quex.engine.state_machine.check.outrun    as     outrun
+import quex.engine.state_machine.algebra.reverse as     reverse
+from   quex.engine.misc.tree_walker              import TreeWalker
 
 def do(A, T):
-    """Checks: (1) whether there are sequence that match 'T' and the end of 'A'.
-               (2) whether there are sequences that do not match 'T' and still
+    """Checks: (1) whether there is a sequence that matches 'T' and the end of 'A'.
+               (2) whether there is a sequence that does not match 'T' and still
                    match the end of 'A'.
 
     RETURNS: [0] True, ALL ending sequences of 'A' match 'T'.

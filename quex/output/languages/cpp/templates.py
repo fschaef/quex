@@ -53,6 +53,9 @@ def _analyzer_function(StateMachineName, Setup, variable_definitions,
     function_signature_str = __function_signature.replace("$$STATE_MACHINE_NAME$$", 
                                                           StateMachineName)
 
+    define_count_variables, \
+    undefine_count_variables = Lng.DEFINE_COUNTER_VARIABLES()
+
     state_router_adr = DoorID.global_state_router(dial_db).related_address
     txt = [
         function_signature_str,
@@ -63,6 +66,7 @@ def _analyzer_function(StateMachineName, Setup, variable_definitions,
         "/*  'QUEX_GOTO_STATE' requires 'QUEX_LABEL_STATE_ROUTER' */\n",
         "#   define QUEX_LABEL_STATE_ROUTER %s\n" % Lng.LABEL_STR_BY_ADR(state_router_adr),
         Lng.DEFINE_LEXEME_VARIABLES(),
+        define_count_variables,
         #
         variable_definitions,
         #
@@ -105,6 +109,7 @@ def _analyzer_function(StateMachineName, Setup, variable_definitions,
         # Macro undefinitions
         # 
         Lng.UNDEFINE_LEXEME_VARIABLES(),
+        undefine_count_variables,
         Lng.MODE_UNDEFINITION(ModeNameList),
         "#   undef self\n",
         "#   undef QUEX_LABEL_STATE_ROUTER\n",

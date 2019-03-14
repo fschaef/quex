@@ -1,12 +1,8 @@
 Next Release:
+()  n-dedent => if not token repetition, token-queue size >= indentation stack size
 ()  indentation counting: consistency no pattern contains lexemes matching newline
 ()  remove 'on_n_dedent' => shall be 'on_dedent'
 ()  Check uniqueness of tag definitions
-(/) UTs on inheritance behavior of entry/exit
-(/)  \plot command in define section
-(/)  Refinements in mode entry-exit handling.
-(/)  Refactored Entry/exit upon inheritance
-(/)  \run command + UTs
 (w)  DFA for whitespace and badspace in <indentation: ...>
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.
@@ -31,6 +27,13 @@ Next Release:
         (/) precedence
         (w) pitfalls
 (w) suppressed closer for range skipping
+(/) more sophisticated consistency checks on indentation counting setup
+(/) more UTs on indentation counting
+(/) UTs on inheritance behavior of entry/exit
+(/)  \plot command in define section
+(/)  Refinements in mode entry-exit handling.
+(/)  Refactored Entry/exit upon inheritance
+(/)  \run command + UTs
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.
 ()  Pattern-Action Banks in Modes

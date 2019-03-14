@@ -23,8 +23,18 @@ main(int argc, char** argv)
 #   endif
     Simple_from_file_name(&qlex, FileName, converter); 
 
+#   ifdef QUEX_SETTING_BUFFER_SIZE_EXT
+    if(qlex.buffer.size(&qlex.buffer) != QUEX_SETTING_BUFFER_SIZE_EXT) {
+        printf("ERROR: Buffer size has not been set according to QUEX_SETTING_BUFFER_SIZE_EXT!\n");
+        printf("ERROR: actual size: '%i'; expected size: '%i';\n", (int)qlex.buffer.size(&qlex.buffer), (int)(QUEX_SETTING_BUFFER_SIZE_EXT));
+        abort();
+    }
+#   endif
+
+#   ifndef QUEX_OPTION_UT_NO_BLAH_BLAH_EXT
     printf(",-----------------------------------------------------------------\n");
     printf("| [START]\n");
+#   endif
 
     while( qlex.error_code == E_Error_None ) {
         qlex.receive(&qlex, &token_p);
@@ -37,8 +47,10 @@ main(int argc, char** argv)
         if( token_p->id == QUEX_TKN_TERMINATION ) break;
     } 
 
+#   ifndef QUEX_OPTION_UT_NO_BLAH_BLAH_EXT
     printf("| [END] number of token = %i\n", (int)number_of_tokens);
     printf("`-----------------------------------------------------------------\n");
+#   endif
 
     if( qlex.error_code != E_Error_None ) {
         qlex.print_this(&qlex);
@@ -65,7 +77,12 @@ print_token(Simple_Token* token_p)
     case QUEX_TKN_INDENT: 
     case QUEX_TKN_DEDENT: 
     case QUEX_TKN_NODENT: 
+#ifdef QUEX_OPTION_UT_NO_BLAH_BLAH_EXT
     case QUEX_TKN_TERMINATION: 
+        break;
+#else
+    case QUEX_TKN_TERMINATION: 
+#endif
         /* In this case, the token still carries an old lexeme; Printing it
          * would be confusing.                                               */
         printf("%s\n", Simple_map_token_id_to_name(token_p->id));

@@ -6,13 +6,13 @@ token {
 
 mode X :
 <indentation: 
-    (\r\n)|\n => newline; 
-    [ \t]+    => whitespace; 
-    [ \t]*[:] => bad;
+    (\r\n)|\n  => newline; 
+    [ \t]+     => whitespace; 
+    [ \t]*[\:] => bad;
 >
 <skip: [ \t] >
 {
     on_indentation_bad { self.error_code_clear(&self); self.send_string(&self, QUEX_TKN_BAD, LexemeNull); }
     [a-z]+  => QUEX_TKN_WORD(Lexeme);
-    [:]     => QUEX_TKN_COLON(LexemeNull);
+    [\:]     => QUEX_TKN_COLON(LexemeNull);
 }

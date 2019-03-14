@@ -51,5 +51,5 @@ gcc \
 
 cat tmp.txt
 
-rm -f ./Simple* ./lexer tmp.txt
+rm -rf ./Simple* ./lexer tmp.txt
 

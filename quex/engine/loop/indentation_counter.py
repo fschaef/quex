@@ -79,7 +79,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
              count_cmd_factory.get(badspace) + [ 
              Op.IndentationBadHandlerCall(ModeName),
              Op.Assign(E_R.LexemeStartP, E_R.InputP),
-             Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+             Op.ReturnFromLexicalAnalysis()
          ]),
         (whitespace, "<whitespace>",
              count_cmd_factory.get(whitespace) + [

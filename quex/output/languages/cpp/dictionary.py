@@ -281,6 +281,27 @@ class Language(dict):
     def LEXEME_NULL(self):                         return "LexemeNull"
     def LEXEME_LENGTH(self):                       return "((size_t)(me->buffer._read_p - me->buffer._lexeme_start_p))"
 
+                                                    
+    DEFINE_COUNT_COLUMN_NUMBER   = ["#define LineNEnd   me->counter._line_number_at_end",
+                                    "#define LineN      me->counter._line_number_at_begin"]
+    DEFINE_COUNT_LINE_NUMBER     = ["#define ColumnNEnd me->counter._column_number_at_end",
+                                    "#define ColumnN    me->counter._column_number_at_begin"]
+    UNDEFINE_COUNT_COLUMN_NUMBER = ["#undef ColumnN", "#undef ColumnNEnd"]
+    UNDEFINE_COUNT_LINE_NUMBER   = ["#undef LineN",   "#undef LineNEnd"]
+
+    def DEFINE_COUNTER_VARIABLES(self):
+        define_txt = []
+        undefine_txt = []
+        if Setup.count_column_number_f:
+            define_txt.extend(self.DEFINE_COUNT_COLUMN_NUMBER)
+            undefine_txt.extend(self.UNDEFINE_COUNT_COLUMN_NUMBER)
+        if Setup.count_line_number_f:
+            define_txt.extend(self.DEFINE_COUNT_LINE_NUMBER)
+            undefine_txt.extend(self.UNDEFINE_COUNT_LINE_NUMBER)
+
+        return "\n".join(define_txt) + "\n", \
+               "\n".join(undefine_txt) + "\n"
+
     def DEFINE_LEXEME_VARIABLES(self):
         return blue_print(cpp_lexeme_macro_setup, [
             ["$$LEXEME_LENGTH$$",  self.LEXEME_LENGTH()],
@@ -501,6 +522,9 @@ class Language(dict):
 
     @typed(dial_db=(None, DialDB))
     def COMMAND(self, Op, dial_db=None):
+        if Op.id == E_Op.ReturnFromLexicalAnalysis:
+            return self.PURE_RETURN
+
         if Op.id == E_Op.Accepter:
             txt = []
             for i, element in enumerate(Op.content):

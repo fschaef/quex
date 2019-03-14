@@ -17,7 +17,7 @@ def test(A, B):
         print ("Pattern B = " + Pattern1).replace("\n", "\\n").replace("\t", "\\t")
         sm0 = regex.do(Pattern0, {}).extract_sm()
         sm1 = regex.do(Pattern1, {}).extract_sm()
-        print "A swallows B = ", swallow.do(sm0, sm1)
+        print "A swallows B = ", swallow.inside_A_matches_B(sm0, sm1)
 
     print "---------------------------"
     __core(A, B)

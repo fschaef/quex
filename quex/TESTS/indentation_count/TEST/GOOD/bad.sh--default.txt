@@ -1,4 +1,4 @@
-src/bad-default.qx:8:warning: No '\else' defined in counter setup. Assume '\else => space 1;'
+src/bad-default.qx:8:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
 src/bad-default.qx:8:warning: ('--suppress 12' to avoid this message)
 src/bad-default.qx:8:warning: Setup does not define 'lines'.
 src/bad-default.qx:8:warning: ('--suppress 11' to avoid this message)
@@ -39,11 +39,10 @@ A 'n'
   counter: {
     _line_number_at_begin:   1;
     _line_number_at_end:     1;
-    _column_number_at_begin: 55;
+    _column_number_at_begin: 59;
     _column_number_at_end:   60;
     _indentation_stack: [1, 24, 43, ]
   }
-  _indentation_handler_active_f: true;
   _mode_stack: {
     size:    64;
     content: []
@@ -51,11 +50,11 @@ A 'n'
   buffer: {
     memory: {
       ownership: LEXICAL_ANALYZER;
-      begin:     ((0x563ba3db7350)) (== _front);
+      begin:     ((0x556c6740c5a0)) (== _front);
       end:       begin + 7 (== _back + 1);
     }
     _read_p:                      begin + 2, end - 5;
-    _lexeme_start_p:              begin + 1, end - 6;
+    _lexeme_start_p:              begin + 2, end - 5;
     _lexatom_at_lexeme_start:     0x0;
     filler: {
       lexatom_index_next_to_fill:     63;
@@ -69,7 +68,7 @@ A 'n'
         initial_position: 0;
         current_position: 63;
         type:             FILE;
-        file_handle:      ((0x563ba3db7010));
+        file_handle:      ((0x556c6740c260));
         end_of_stream:    false;
       }
     }
@@ -81,8 +80,8 @@ A 'n'
   }
 _________________________________________________________________
    buffer front--------------------------->[0000] 0x0000
-   lexeme start--------------------------->[0001] 0x003A
-   input---------------------------------->[0002] 0x0020
+                                           [0001] 0x003A
+   lexeme start, input-------------------->[0002] 0x0020
                                            [0003] 0x0068
                                            [0004] 0x006F
                                            [0005] 0x0068
