@@ -1,0 +1,10 @@
+'a' @ 1; 
+INDENT 4 @ column 4; 'b   ' @ 4; 
+NODENT 4 @ column 4; 'c   ' @ 4; 
+NODENT 4 @ column 4; 'd   ' @ 4; 
+NODENT 4 @ column 4; 'e     ' @ 4; 
+NODENT 4 @ column 4; 'f      ' @ 4; 
+NODENT 4 @ column 4; 'g   ' @ 4; 
+NODENT 4 @ column 4; 'h   ' @ 4; 
+DEDENT 1 @ column 1; 'i' @ 1; 
+NODENT 1 @ column 1; 

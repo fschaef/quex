@@ -1,0 +1,27 @@
+token { X; }
+mode X : 
+<indentation:
+   [\n] => newline;
+   "\\" => suppressor;
+   "#"  => suspend;
+   ([ :\t]|("("[^\)\n\\#]*")"))+ => whitespace;
+>
+<skip_range: "#"  "\n">
+<skip_range: "(" ")">
+{ 
+    on_indent { 
+        printf("\nINDENT %i @ column %i; ", (int)ColumnNEnd, (int)Indentation); 
+    }                                                  
+    on_dedent {                                        
+        printf("\nDEDENT %i @ column %i; ", (int)ColumnNEnd, (int)Indentation); 
+    }                                                  
+    on_nodent {                                        
+        printf("\nNODENT %i @ column %i; ", (int)ColumnNEnd, (int)Indentation); 
+    }
+    [^\n\\#() :]+  { 
+        printf("'%s' @ %i; ", (const char*)Lexeme, (int)ColumnN); 
+    }
+    on_failure {
+        printf("on_failure: '%s'\n", Lexeme);
+    }
+}
