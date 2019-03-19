@@ -32,7 +32,7 @@ class Pattern_Prep(object):
                  BeginOfLineF=False, BeginOfStreamF=False, 
                  EndOfLineF=False, EndOfStreamF=False, Sr=SourceRef_VOID, 
                  PatternString="",
-                 AllowNothingIsNecessaryF=False):
+                 AllowNothingIsNecessaryF=False, AllowEmptyF=False):
         def assert_sm(sm):
             if sm is None: return
             assert isinstance(sm, DFA)
@@ -47,7 +47,7 @@ class Pattern_Prep(object):
         self.check_initial(CoreSM, 
                            BeginOfLineF, PreContextSM, 
                            EndOfLineF, PostContextSM, 
-                           Sr, AllowNothingIsNecessaryF)
+                           Sr, AllowNothingIsNecessaryF, AllowEmptyF)
 
         if PatternString is None: self.__pattern_string = ""
         else:                     self.__pattern_string = PatternString
@@ -71,7 +71,7 @@ class Pattern_Prep(object):
         self.__pre_context_begin_of_line_f   = BeginOfLineF
         self.__pre_context_begin_of_stream_f = BeginOfStreamF
         
-        self.__validate(Sr)
+        self.__validate(Sr, AllowEmptyF)
         self.__finalized_f = False
 
 
@@ -90,7 +90,8 @@ class Pattern_Prep(object):
                             EndOfStreamF             = cloney(self.__post_context_end_of_stream_f),
                             Sr                       = self.__sr,
                             PatternString            = self.__pattern_string,
-                            AllowNothingIsNecessaryF = True)
+                            AllowNothingIsNecessaryF = True,
+                            AllowEmptyF              = True)
 
     @property
     def sr(self):             return self.__sr
@@ -153,21 +154,14 @@ class Pattern_Prep(object):
     def has_pre_or_post_context(self):
         return self.has_pre_context() or self.has_post_context()
 
-    def __validate(self, Sr):
-        # (*) Acceptance states shall not store the input position when they are 'normally'
-        #     post-conditioned. Post-conditioning via the backward search is a different 
-        #     ball-game.
-        acceptance_f = False
-        for state in self.__sm.states.values():
-            if state.is_acceptance(): 
-                acceptance_f = True
-            if     state.input_position_store_f() \
-               and state.is_acceptance():
-                error.log("Pattern with post-context: An irregularity occurred.\n" + \
-                          "(end of normal post-contexted core pattern is an acceptance state)\n" 
-                          "Please, log a defect at the projects website quex.sourceforge.net.", Sr)
+    def __validate(self, Sr, AllowEmptyF):
+        # Acceptance states shall not store the input position when they are 'normally'
+        # post-conditioned. Post-conditioning via the backward search is a different 
+        # ball-game.
+        assert not any(state.input_position_store_f() and state.is_acceptance()
+                       for state in self.__sm.states.values())
 
-        if not acceptance_f:
+        if not self.__sm.has_acceptance_state() and not AllowEmptyF:
             error.log("Pattern has no acceptance state and can never match.\n" + \
                       "Aborting generation process.", Sr)
 
@@ -202,7 +196,7 @@ class Pattern_Prep(object):
                       begin_of_line_f, pre_context, 
                       end_of_line_f,   post_context, 
                       Sr, 
-                      AllowNothingIsNecessaryF):
+                      AllowNothingIsNecessaryF, AllowEmptyF):
 
         def check(Name, Sm, Sr):
             if Sm is None: 
@@ -213,7 +207,7 @@ class Pattern_Prep(object):
                           "Please, log a defect at the projects website quex.sourceforge.net.\n"    + \
                           "Orphan state(s) = " + repr(Sm.get_orphaned_state_index_list()), 
                           Sr, DontExitF=True)
-            elif Sm.is_Empty():
+            elif Sm.is_Empty() and not AllowEmptyF:
                 error.log("Empty %spattern." % Name, Sr)
 
             elif not AllowNothingIsNecessaryF:
@@ -291,10 +285,13 @@ class Pattern_Prep(object):
                                                                         self.__post_context_end_of_line_f, 
                                                                         self.__post_context_end_of_stream_f, 
                                                                         self.__sr)
-        sm_pre_context_to_be_reversed = setup_pre_context.do(sm_main, 
-                                                             self.__pre_context_sm_to_be_reversed, 
-                                                             self.__pre_context_begin_of_line_f, 
-                                                             self.__pre_context_begin_of_stream_f)
+        if sm_main.is_Empty():
+            sm_pre_context_to_be_reversed = None
+        else:
+            sm_pre_context_to_be_reversed = setup_pre_context.do(sm_main, 
+                                                                 self.__pre_context_sm_to_be_reversed, 
+                                                                 self.__pre_context_begin_of_line_f, 
+                                                                 self.__pre_context_begin_of_stream_f)
 
         sm_main = sm_main.clone()
         sm_main.set_id(original_incidence_id)
@@ -323,6 +320,9 @@ def _finalize_mount_post_context_sm(Sm, SmPostContext, PostEOL_f, PostEOS_f, Sr)
     # In case of a 'trailing post context' a 'bipd_sm' may be provided
     # to detect the input position after match in backward direction.
     # BIPD = backward input position detection.
+    if Sm.is_Empty():
+        return Sm, None
+
     sm,                    \
     bipd_sm_to_be_reversed = setup_post_context.do(Sm, SmPostContext, 
                                                    PostEOL_f, PostEOS_f, Sr)

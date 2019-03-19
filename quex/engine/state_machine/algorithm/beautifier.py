@@ -12,5 +12,4 @@ def do(SM, NfaToDfaF=True, CloneF=True):
     else:         result = SM
     hopcroft.do(result, CreateNewStateMachineF=False)
 
-    ## assert result.is_DFA_compliant()
     return result

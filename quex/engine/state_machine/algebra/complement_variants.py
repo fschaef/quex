@@ -1,27 +1,26 @@
-"""PURPOSE: Complement of pattern: '\Not{P}'
-
-   => Matches every lexeme that P does not match.
-
-ALGEBRAIC RELATIONS:
-
-    union(complement(P), P)        == All
-    intersection(complement(P), P) == Empty
-    complement(complement(P))      == P
-
-(C) 2013-2016 Frank-Rene Schaefer
-"""
+import quex.engine.state_machine.algorithm.beautifier       as beautifier
+import quex.engine.state_machine.algebra.difference         as difference
+import quex.engine.state_machine.algebra.intersection       as intersection
+import quex.engine.state_machine.algebra.complement         as complement
+import quex.engine.state_machine.construction.sequentialize as sequentialize
+from   quex.engine.state_machine.core                       import DFA      
 from   copy import deepcopy
 
-def do_tersest(SM):
-    """
-    """
-    assert SM.is_DFA_compliant()
+def tersest_not(Dfa):
+    """RETURNS: Matches as soon as lexeme deviates from Dfa.
 
-    result = deepcopy(SM)
+    Contrary to the algebraic 'not', this not does not eat until infinity
+    upon deviation. 
+
+    If 'Dfa' does not end with 'Any+', so the result won't.
+    """
+    assert Dfa.is_DFA_compliant()
+
+    result = deepcopy(Dfa)
 
     accept_on_drop_out_si = result.create_new_state(AcceptanceF=True) 
 
-    for state_index, state in SM.states.iteritems():
+    for state_index, state in Dfa.states.iteritems():
         result_state = result.states[state_index]
 
         # drop-out --> transition to 'Accept-All' state.
@@ -33,13 +32,31 @@ def do_tersest(SM):
 
         # All other transitions are forgotten in result
 
-
     # acceptance state --> non-acceptance state.
-    for si in SM.acceptance_state_index_list():
+    for si in Dfa.acceptance_state_index_list():
         del result.states[si]
 
     # 'result.delete_hopeless_states()' is not enough.
     # There might be an acceptance state pending in the void.
     result.clean_up()
     return result.clone()
+
+def prolix(Dfa):
+    """RETURNS: Matches as long as lexeme stays on path of Dfa.
+        
+    The result is state machine equal to 'Dfa', only that all states but the
+    initial state are acceptance states.
+
+    The state machine matches any lexeme that may lie on a path to an
+    acceptance state. In other words, if 'L' matches 'Dfa', then 'L[i]' matches
+    the resulting state machine for all i=1...length(L).
+
+    If 'Dfa' does not end with 'Any+', so the result won't.
+    """
+    result = Dfa.clone()
+    for si, state in result.states.iteritems():
+        if si == result.init_state_index: continue
+        state.set_acceptance(True)
+    result.clean_up()
+    return beautifier.do(result)
 

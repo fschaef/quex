@@ -1,7 +1,6 @@
 import quex.output.analyzer.indentation_handler as     indentation_handler
 from   quex.engine.misc.string_handling         import blue_print
 from   quex.blackboard                          import setup as Setup, \
-                                                       required_support_indentation_count, \
                                                        Lng, \
                                                        E_IncidenceIDs
 from   operator import attrgetter
@@ -139,7 +138,7 @@ def get_implementation_of_mode_functions(mode, Modes):
 
     # (*) on indentation
     mode_name_list     = [m.name for m in Modes]
-    if required_support_indentation_count():
+    if mode.incidence_db.indentation_handling_f():
         on_indentation_str = indentation_handler.do(mode, mode_name_list)
         on_indentation_str = __replace_function_names(on_indentation_str, mode, 
                                                       NullFunctionsF=False)

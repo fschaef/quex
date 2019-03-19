@@ -182,19 +182,18 @@ width (see :ref:`sec_linen_and_column_counting`).
       <indentation: 
        ([ \t]|\"[^\"]*\")+ => whitespace; > // BAD!
 
-   The problem with this definition is, that set of *everything but a quote*
-   defined as ``[^\"]``, swallows newline which is by default ``\n``.
+   The problem with this definition is, that set of 'everything but a double
+   quote' defined as ``[^\"]``, swallows newline which is by default ``\n``.
    Whitespace may not eat neither one of the DFAs for ``newline``,
-   ``suppressor`` or ``suspend``.  Assuming the definition of ``suppressor`` as
-   ``\\``, the *everything but a quote* expression should become ``[^\"\n\\]``.
-   The following is an example of a functional indentation specification that
-   skips quoted comments while treating them as indentation space.
+   ``suppressor`` or ``suspend``.  To exclude newline, the 'everything but a
+   double quote' expression should become ``[^\"\n]``.  The following is an
+   example of a functional indentation specification that skips quoted comments
+   while treating them as indentation space.
 
    .. code-block:: cpp
    
       <indentation: 
-        "\\"                    => suppressor;
-        ([ \t]|\"[^\"\n\\]*\")+ => whitespace;  // GOOD!
+        ([ \t]|\"[^\"\n]*\")+ => whitespace;  // GOOD!
       > 
 
    The following input produces an ``INDENT`` in the second line,

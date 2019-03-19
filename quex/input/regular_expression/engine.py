@@ -595,7 +595,13 @@ def snap_tersest_complement(stream, PatternDict):
     pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "tersest complement operator", "TNot")
     if len(pattern_list) == 1: tmp = pattern_list[0]
     else:                      tmp = union.do(pattern_list)
-    return complement_variants.do_tersest(tmp)
+    return complement_variants.tersest_not(tmp)
+
+def snap_prolix(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "allpath complement operator", "Prolix")
+    if len(pattern_list) == 1: tmp = pattern_list[0]
+    else:                      tmp = union.do(pattern_list)
+    return complement_variants.all_path(tmp)
 
 def snap_begin(stream, PatternDict):
     return snap_two_or_union_of_more_state_machines(derived.is_begin, 
@@ -916,6 +922,7 @@ CommandDB = {
    "LeaveEnd":     snap_leave_end,
    #
    "TNot":         snap_tersest_complement,
+   "Prolix":       snap_prolix,
    #
    # Edit Distance / Levenstein Distance
    "EdInsert":        snap_ed_insertion,

@@ -1,6 +1,7 @@
 import quex.input.files.specifier.counter    as     counter
 from   quex.input.files.specifier.counter    import LineColumnCount_Default
 import quex.input.regular_expression.core    as     regular_expression
+from   quex.input.regular_expression.pattern import Pattern_Prep
 from   quex.input.code.base                  import SourceRef
 from   quex.engine.state_machine.core        import DFA
 import quex.engine.state_machine.algorithm.beautifier as beautifier
@@ -23,20 +24,20 @@ from   itertools import combinations
 
 class SkipRangeData: 
     def __init__(self, OpenerPattern, CloserPattern, 
-                 SuppressedCloserSm, SuppressedOpenerSm):
+                 OpenerSuppressorPattern, CloserSuppressorPattern):
         # Default: SuppressedCloserSm = \Empty
         # Default: SuppressedOpenerSm = \Empty
         # Suppressed opener is only for skip nested range.
         self.opener_pattern       = OpenerPattern
         self.closer_pattern       = CloserPattern
-        self.suppressed_closer_sm = SuppressedCloserSm
-        self.suppressed_opener_sm = SuppressedOpenerSm
+        self.closer_suppressor_pattern = CloserSuppressorPattern
+        self.opener_suppressor_pattern = OpenerSuppressorPattern
 
     def clone(self):
         return SkipRangeData(self.opener_pattern.clone(),
                              self.closer_pattern.clone(),
-                             self.suppressed_closer_sm.clone(),
-                             self.suppressed_opener_sm.clone())
+                             self.closer_suppressor_pattern.clone(),
+                             self.opener_suppressor_pattern.clone())
 
 class Loopers:
     """Loopers -- loops that are integrated into the pattern state machine.
@@ -428,22 +429,14 @@ def __parse_range_skipper_option(fh, identifier, new_mode):
             error.log("%s: '%s' and '%s' match on common lexemes."
                       % (identifier, i_name, k_name), argument_db[i_name].sr)
 
-    if "closer_suppressor" in argument_db:
-        suppressor_sm = argument_db["closer_suppressor"].extract_sm()
-        closer_sm     = argument_db["closer"].borrow_sm()
-        suppressed_closer_sm = beautifier.do(sequentialize.do([suppressor_sm, closer_sm]))
-    else:
-        suppressed_closer_sm = DFA.Empty()
+    if "opener_suppressor" not in argument_db:
+        argument_db["opener_suppressor"] = Pattern_Prep(DFA.Empty(), AllowEmptyF=True)
 
-    if "opener_suppressor" in argument_db:
-        suppressor_sm = argument_db["opener_suppressor"].extract_sm()
-        opener_sm     = argument_db["opener"].borrow_sm()
-        suppressed_opener_sm = beautifier.do(sequentialize.do([suppressor_sm, opener_sm]))
-    else:
-        suppressed_opener_sm = DFA.Empty()
+    if "closer_suppressor" not in argument_db:
+        argument_db["closer_suppressor"] = Pattern_Prep(DFA.Empty(), AllowEmptyF=True)
 
-    return SkipRangeData(argument_db["opener"], argument_db["closer"], 
-                         suppressed_closer_sm, suppressed_opener_sm)
+    return SkipRangeData(argument_db["opener"],            argument_db["closer"], 
+                         argument_db["opener_suppressor"], argument_db["closer_suppressor"])
 
 def read_option_start(fh):
     skip_whitespace(fh)

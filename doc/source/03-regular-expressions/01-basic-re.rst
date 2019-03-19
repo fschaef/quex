@@ -459,7 +459,6 @@ for patterns and *s* (i.e. ``\C{R}`` ≡ ``\C(s){R}``) for character sets.
 Characters that are beyond the scope of the current encoding or input
 character byte width are cut out. 
 
-
 Some case mappings may be supprising and trigger unexpected notifications.  For
 example the case mapping for '\C{s}' consists not only of the letters 's'
 (0x53) and 'S' (0x73) but also of 'ſ' (0x17F for Unicode 'LATIN SMALL LETTER
@@ -468,14 +467,24 @@ the result will exceed the numerical boundaries.
 
 .. describe:: \\TNot{R}
 
-   Matches the *tersest complement* of ``R`` (``TNot`` is short for *tersest
-   not*). This expression accepts when the first character appears that
-   lets wards off ``R`` from matching. 
+   Matches the *tersest deviation* of ``R``.  This expression accepts when the
+   first character appears that lets wards off ``R`` from matching. 
 
 For example, `\TNot{abc}`` matches on an incoming ``z`` immediately, because a
 lexeme starting with ``z`` may never match ``abc``. When a sequence starts with
 ``ab``, then ``\TNot{abc}`` matches only, if ``ab`` is followed by something
-different from ``c``. So, ``abz`` is a lexeme matched by ``\TNot{abc}``.
+different from ``c``. So, ``abz`` is a lexeme matched by ``\TNot{abc}``. The
+symmetric equivalent to the tersest deviation operator is the *prolix*
+operator.
+
+.. describe:: \\Prolix{R}
+
+   Matches the set of all paths that can be walked inside ``R`` starting
+   from its initial state.
+
+For example, if ``R`` is ``"abc"``, then ``\\Prolix{R}`` matches ``a``, ``ab``,
+and ``abc``, because they are all paths that can be walked inside ``R``
+from its initial state without deviating from its graph.
 
 
 Shorthand and Macro Expansion

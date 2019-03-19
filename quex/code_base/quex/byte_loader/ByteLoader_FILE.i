@@ -8,7 +8,7 @@ $$INC: quex/byte_loader/ByteLoader_FILE$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-extern void                       QUEX_NAME_LIB(ByteLoader_FILE_construct)(QUEX_GNAME_LIB(ByteLoader_FILE)* me, __QUEX_STD_FILE* fh);
+extern void                       QUEX_NAME_LIB(ByteLoader_FILE_construct)(QUEX_GNAME_LIB(ByteLoader_FILE)* me, FILE* fh);
 extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_FILE_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern void                       QUEX_NAME_LIB(ByteLoader_FILE_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos);
 extern size_t                     QUEX_NAME_LIB(ByteLoader_FILE_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* buffer, const size_t ByteN, bool*);
@@ -37,7 +37,7 @@ QUEX_NAME_LIB(ByteLoader_FILE_new)(FILE* fh, bool BinaryModeF)
 QUEX_GNAME_LIB(ByteLoader)*    
 QUEX_NAME_LIB(ByteLoader_FILE_new_from_file_name)(const char* FileName)
 {
-    __QUEX_STD_FILE*        fh = fopen(FileName, "rb");
+    FILE*        fh = fopen(FileName, "rb");
     QUEX_GNAME_LIB(ByteLoader)*  alter_ego;
 
     if( ! fh ) {
@@ -56,7 +56,7 @@ QUEX_NAME_LIB(ByteLoader_FILE_new_from_file_name)(const char* FileName)
 }
 
 void
-QUEX_NAME_LIB(ByteLoader_FILE_construct)(QUEX_GNAME_LIB(ByteLoader_FILE)* me, __QUEX_STD_FILE* fh)
+QUEX_NAME_LIB(ByteLoader_FILE_construct)(QUEX_GNAME_LIB(ByteLoader_FILE)* me, FILE* fh)
 {
     /* IMPORTANT: input_handle must be set BEFORE call to base constructor!
      *            Constructor does call 'tell()'                             */

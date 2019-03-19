@@ -86,6 +86,8 @@ class DFA(object):
                                                  .===.                |
                                                  | A |--- any char ---'
                                                  '==='                 
+
+        Difference to 'AnyPlus': match even on empty lexeme.
         """
         result = DFA(AcceptanceF=True)
         result.add_transition(result.init_state_index, NumberSet_All(), 
@@ -125,6 +127,22 @@ class DFA(object):
         """
         result = DFA()
         result.add_transition(result.init_state_index, NumberSet_All(), AcceptanceF=True)
+        return result
+
+    @staticmethod
+    def AnyPlus():
+        """'Any' <=> matches any character repeated at least once.
+
+                                                .------<-----------. 
+                        .---.                 .===.                |
+                        |   |--- any char --->| A |--- any char ---'
+                        '---'                 '==='                 
+
+        Difference to 'Universal': match at least once.
+        """
+        result = DFA()
+        si = result.add_transition(result.init_state_index, NumberSet_All(), AcceptanceF=True)
+        result.add_transition(si, NumberSet_All())
         return result
 
     @staticmethod
@@ -1155,6 +1173,9 @@ class DFA(object):
             for number_set in state.target_map.get_map().itervalues():
                 number_set.assert_range(Range.minimum(), Range.least_greater_bound())
            
+    def has_acceptance_state(self):
+        return any(state.is_acceptance() for state in self.states.values())
+
     def has_acceptance_on_every_transition(self):
         """RETURNS: True, if every transition targets an acceptance state.
                     False, if not.

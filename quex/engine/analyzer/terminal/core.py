@@ -117,18 +117,17 @@ class TerminalCmdList(Terminal):
         return Lng.COMMAND_LIST(self.__cmd_list, dial_db)
 
 class TerminalGotoDoorId(TerminalCmdList):
-    def __init__(self, DoorId, IncidenceId, LCCI, Name, RequiredRegisterSet, terminal_factory):
+    def __init__(self, DoorId, IncidenceId, LCCI, Name, RequiredRegisterSet, terminal_factory, ExtraCmdList=None):
         if LCCI:
             run_time_counter_f, \
             cmd_list            = SmLineColumnCountInfo.get_OpList(LCCI, 
                                                                    ModeName=terminal_factory.mode_name)
             terminal_factory.run_time_counter_required_f |= run_time_counter_f
         else:
-            cmd_list                = []
+            cmd_list            = []
 
-        cmd_list.append(
-            Op.GotoDoorId(DoorId)
-        ) 
+        if ExtraCmdList: cmd_list.extend(ExtraCmdList)
+        cmd_list.append(Op.GotoDoorId(DoorId)) 
 
         TerminalCmdList.__init__(self, IncidenceId, cmd_list, Name, 
                                  terminal_factory.dial_db, 

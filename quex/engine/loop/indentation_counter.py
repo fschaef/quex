@@ -2,13 +2,13 @@ from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.analyzer.terminal.factory                import CountCmdFactory
 from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
 from   quex.engine.loop.loop_map                            import MiniTerminalGotoLoopEntry
+from   quex.engine.loop.common                              import OpList_on_before_reload_if_lexeme_is_not_maintained, \
+                                                                   dfa_code_list_to_analyzer
 from   quex.engine.misc.tools                               import typed
 from   quex.engine.operations.operation_list                import Op, OpList
 from   quex.engine.state_machine.core                       import DFA
 from   quex.engine.state_machine.index                      import get_state_machine_id
-import quex.engine.analyzer.core                            as     analyzer_generator
 import quex.engine.analyzer.door_id_address_label           as     dial
-import quex.engine.analyzer.engine_supply_factory           as     engine
 import quex.engine.state_machine.algebra.union              as     union
 import quex.engine.state_machine.algorithm.beautifier       as     beautifier
 from   quex.engine.counter                                  import IndentationCount_Pre, \
@@ -129,37 +129,18 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     INDENTATION_dfa_code_list       = _beautify(INDENTATION_dfa_code_list)
     AFTER_INDENTATION_dfa_code_list = _beautify(AFTER_INDENTATION_dfa_code_list)
 
-    def _dfa_list(DfaCodeList):
-        result = [ dfa for dfa, name, code in DfaCodeList ]
-        assert not any(dfa.has_orphaned_states() for dfa in result)
-        return result
-
-    INDENTATION_dfa_list      = _dfa_list(INDENTATION_dfa_code_list)
-    AFTER_INDENTATION_dfa_list = _dfa_list(AFTER_INDENTATION_dfa_code_list)
-
-    on_before_reload = OpList(
-        # Count from '_lexeme_start_p' to where reload is going to happen
-        # Temporarily set 'InputP' to the end position).
-        # Set '_lexeme_start_p' to position where new content is to be filled.
-        # Reset InputP to its old position.
-        Op.Assign(E_R.LoopRestartP, E_R.InputP),
-        Op.Assign(E_R.InputP,       E_R.MinRequiredBufferPositionWithoutLexemeStartP),
-        Op.PasspartoutCounterCall(ModeName),
-        Op.Assign(E_R.LexemeStartP, E_R.InputP),
-        Op.Assign(E_R.InputP,       E_R.LoopRestartP)
-    )
     on_before_entry = OpList(Op.Assign(E_R.LexemeStartP, E_R.InputP))
     count_cmd_factory.run_time_counter_f = True # See PasspartoutCounterCall
 
     reload_state = ReloadState
     # If the reload state is created, all analyzers shall use the same
-    INDENTATION_analyzer = _get_analyzer(INDENTATION_dfa_list, INDENTATION_sm_idx, 
-                                         reload_state, dial_db, 
-                                         OnBeforeEntry  = on_before_entry,
-                                         OnBeforeReload = on_before_reload)
-    reload_state = INDENTATION_analyzer.reload_state
-    AFTER_INDENTATION_analyzer = _get_analyzer(AFTER_INDENTATION_dfa_list, AFTER_INDENTATION_sm_idx, 
-                                               reload_state, dial_db)
+    INDENTATION_analyzer       = dfa_code_list_to_analyzer(INDENTATION_dfa_code_list, INDENTATION_sm_idx, 
+                                                           reload_state, dial_db, 
+                                                           OnBeforeEntry  = on_before_entry,
+                                                           OnBeforeReload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName))
+    reload_state               = INDENTATION_analyzer.reload_state
+    AFTER_INDENTATION_analyzer = dfa_code_list_to_analyzer(AFTER_INDENTATION_dfa_code_list, AFTER_INDENTATION_sm_idx, 
+                                                           reload_state, dial_db)
 
     analyzer_list = [
         INDENTATION_analyzer, AFTER_INDENTATION_analyzer
@@ -174,18 +155,6 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
            set([E_R.LoopRestartP]), \
            count_cmd_factory.run_time_counter_f
         
-def _get_analyzer(DfaList, DfaIndex, ReloadState, dial_db, OnBeforeEntry=None, OnBeforeReload=None):
-    analyzer = analyzer_generator.do(DfaList,
-                                     engine.Class_FORWARD(), 
-                                     ReloadStateExtern      = ReloadState, 
-                                     dial_db                = dial_db,
-                                     StateMachineId         = DfaIndex,
-                                     OnBeforeEntry          = OnBeforeEntry,
-                                     OnBeforeReload         = OnBeforeReload,
-                                     AlllowInitStateAcceptF = True)
-    assert analyzer.state_machine_id == DfaIndex
-    return analyzer
-
 def _add_pair(psml, SmOriginal, Name, dial_db):
     """Add a state machine-terminal pair to 'psml'. A terminal is generated
     which transits to 'INDENTATION_HANDLER'. The state machine is cloned

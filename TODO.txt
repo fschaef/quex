@@ -1,4 +1,6 @@
 Next Release:
+()  UT that '_on_indentation()' is only generated for Mode with indentation handling.
+()  reconsider 'required_support_indentation_count()
 ()  n-dedent => if not token repetition, token-queue size >= indentation stack size
 ()  indentation counting: consistency no pattern contains lexemes matching newline
 ()  remove 'on_n_dedent' => shall be 'on_dedent'

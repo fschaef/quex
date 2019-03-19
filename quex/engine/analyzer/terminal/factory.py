@@ -92,7 +92,7 @@ class TerminalFactory:
         self.incidence_db = IncidenceDb
         self.dial_db      = dial_db
 
-        if blackboard.required_support_indentation_count(): 
+        if IncidenceDb.indentation_handling_f(): 
             self.txt_indentation_handler_call = Lng.INDENTATION_HANDLER_CALL(ModeName) 
         else:
             self.txt_indentation_handler_call = ""

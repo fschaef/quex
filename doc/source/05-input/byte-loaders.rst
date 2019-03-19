@@ -244,9 +244,9 @@ is created and a byte loading prober is initialized to trace it.
 
 .. code-block:: cpp
 
-   LEXER_ByteLoader* subject = LEXER_ByteLoader_FILE_new("example.txt", true);
+   LEXER_ByteLoader* subject  = LEXER_ByteLoader_FILE_new("example.txt", true);
    FILE*             trace_fh = fopen("trace.log", "wb");
-   LEXER_ByteLoader* tracer  = LEXER_ByteLoader_Probe_new(subject, trace_fh);
+   LEXER_ByteLoader* tracer   = LEXER_ByteLoader_Probe_new(subject, trace_fh);
 
 All that remains now is to set the member function callbacks to the
 aforementioned functions.
@@ -270,6 +270,60 @@ The only interaction that the client has with the lexer is to call the
 happens in the background. With the given setup, though, the file ``"trace.log"``
 will contain detailed information about the low-level interaction with
 the input source.
+
+The byte loader's API
+####################
+
+The byte loader's API towards its input source is indeterminate, so that it may
+be adapted to a large variety of input sources. A byte loader's client is the
+lexatom loader. It interacts with the byte loader throug a specific interface.
+The discussion of ``ByteLoader_Probe`` already revealed the core mechanisms,
+namely the mandatory procedure of *loading data*, and the optional
+procedure of *input stream navigation*, i.e. reading and setting the
+stream's input position. 
+
+Input stream navigation only becomes necessary in two cases. First, when the
+pre-context of a pattern requires an investigation of stream content backwards
+which has already been removed from the buffer in order to free space for
+loading new content.  Second, it becomes necessary when the user requires to
+deliberately point the input position of the lexer to a specific position.
+
+The API used by the lexatom loader is given by the set of the following functions.
+All are implemented as function pointers in a ``ByteLoader`` struct.
+
+.. function:: size_t load(ByteLoader* me, void* adr, const size_t, bool* eos_f);
+
+   Loads ``N`` bytes into a buffer starting at adress ``adr``, if the end-of-stream
+   is detected the flag ``*eos_f`` is set to true. The return value is the number
+   of bytes that have been loaded.
+
+.. function:: STREAM_POSITION tell(ByteLoader* me);
+
+   Returns an integer value indicating the position in the stream from where the
+   next loading will happen.
+
+.. function:: void seek(ByteLoader* me, STREAM_POSITION position);
+
+   Sets the input position in the stream from where the next loading will 
+   happen.
+
+Each byte loader implementation must further provide a means to construct
+and destruct it. For example, the byte loader for C standard I/O provides
+the following interface for construction.
+
+.. code-block:: C
+
+    extern ByteLoader*  ByteLoader_FILE_new(FILE* fh, bool BinaryModeF);
+    extern ByteLoader*  ByteLoader_FILE_new_from_file_name(const char*);
+
+The ``new`` functions allocated and construct a byte loader.  The allocation is
+done by the ``MemoryManager``. It is the ``MemoryManager`` that needs to be
+customized, if allocation needs to be adapted. Internally the byte loader keeps
+a function pointer ``delete_self`` which is called upon deletion. 
+
+This API handles the complete life cycle of a byte loader. The three functions
+for reading and stream navigation are sufficient to provide the lexatom loader 
+with content, as explained in the upcoming section.
 
 .. rubric:: Footnotes
 

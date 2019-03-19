@@ -24,7 +24,7 @@
 
 -- IDEA: Recursion Detection for GOSUB.
 
--- three types of complement: \Not, \TNot (tersest not), \WNot (while not)
+-- three types of complement: \Not, \TNot (tersest not), \Prolix
 
 -- explain all error codes.
    undefined handler => error code and tkn termination
