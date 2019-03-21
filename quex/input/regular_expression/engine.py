@@ -601,7 +601,7 @@ def snap_prolix(stream, PatternDict):
     pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "allpath complement operator", "Prolix")
     if len(pattern_list) == 1: tmp = pattern_list[0]
     else:                      tmp = union.do(pattern_list)
-    return complement_variants.all_path(tmp)
+    return complement_variants.prolix(tmp)
 
 def snap_begin(stream, PatternDict):
     return snap_two_or_union_of_more_state_machines(derived.is_begin, 

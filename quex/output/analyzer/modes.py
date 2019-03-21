@@ -138,7 +138,7 @@ def get_implementation_of_mode_functions(mode, Modes):
 
     # (*) on indentation
     mode_name_list     = [m.name for m in Modes]
-    if mode.incidence_db.indentation_handling_f():
+    if mode.indentation_handling_f():
         on_indentation_str = indentation_handler.do(mode, mode_name_list)
         on_indentation_str = __replace_function_names(on_indentation_str, mode, 
                                                       NullFunctionsF=False)

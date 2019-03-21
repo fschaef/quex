@@ -129,10 +129,6 @@ class IncidenceDB(dict):
 
         return result
 
-    def indentation_handling_f(self):
-        return     E_IncidenceIDs.INDENTATION_INDENT in self \
-               and E_IncidenceIDs.INDENTATION_DEDENT in self
-
     def get_CodeTerminal(self, IncidenceId):
         """TODO: RETURN [0] code
                         [1] LexemeBeginF required

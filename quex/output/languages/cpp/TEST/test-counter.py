@@ -51,7 +51,6 @@ from   StringIO  import StringIO
 
 Setup.language_db = languages.db["C"]()
 
-
 if "--hwut-info" in sys.argv:
     # Information for HWUT
     #

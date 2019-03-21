@@ -83,7 +83,7 @@ class TerminalFactory:
     and the necessity of a default counter for line and column number.
     ___________________________________________________________________________
     """
-    def __init__(self, ModeName, IncidenceDb, dial_db): 
+    def __init__(self, ModeName, IncidenceDb, dial_db, IndentationHandlingF): 
         """Sets up the terminal factory, i.e. specifies all members required
         in the process of Terminal construction. 
         """
@@ -92,7 +92,7 @@ class TerminalFactory:
         self.incidence_db = IncidenceDb
         self.dial_db      = dial_db
 
-        if IncidenceDb.indentation_handling_f(): 
+        if IndentationHandlingF: 
             self.txt_indentation_handler_call = Lng.INDENTATION_HANDLER_CALL(ModeName) 
         else:
             self.txt_indentation_handler_call = ""

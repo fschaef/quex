@@ -82,7 +82,7 @@ def _get_state_machine_vs_terminal_list(CloserSuppressorPattern, CloserPattern, 
     result.append((sm, mini_terminal))
 
     if not CloserSuppressorPattern.borrow_sm().is_Empty():
-        _add_pair(result, SuppressedCloserSm.clone(), 
+        _add_pair(result, CloserSuppressorPattern.clone(), 
                   "<SUPPRESSED SKIP_RANGE CLOSER>", dial_db)
 
     return result

@@ -426,7 +426,7 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
     dial_db = DialDB()     # BEFORE constructor of generator; 
     variable_db.variable_db.init()  # because constructor creates some addresses.
     blackboard.required_support_begin_of_line_set()
-    terminal_factory = TerminalFactory(sm_name, incidence_db, dial_db)
+    terminal_factory = TerminalFactory(sm_name, incidence_db, dial_db, IndentationHandlingF=False)
 
     # -- Display Setup: Patterns and the related Actions
     print "(*) Lexical Analyser Patterns:"
@@ -495,7 +495,8 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
                 ReloadStateForward=None, 
                 RequiredRegisterSet=set(),
                 dial_db=dial_db,
-                Documentation=ModeDocumentation([],[],[],[],[]))
+                Documentation=ModeDocumentation([],[],[],[],[]),
+                IndentationHandlingF=False)
 
     print "## (1) code generation"    
 

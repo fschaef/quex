@@ -629,18 +629,6 @@ class DFA(object):
         """
         return self.get_init_state().target_map.get_trigger_set_union()
 
-    def get_ending_character_set(self):
-        """Returns the union of all characters that trigger to an acceptance
-           state in the given state machine. This is to detect whether the
-           newline or suppressor end with an indentation character (grid or space).
-        """
-        result = NumberSet()
-        for end_state_index in self.acceptance_state_index_list():
-            for state in self.states.itervalues():
-                if state.target_map.has_target(end_state_index) == False: continue
-                result.unite_with(state.target_map.get_trigger_set_to_target(end_state_index))
-        return result
-
     def get_state_index_normalization(self, NormalizeF=True):
         index_map         = {}
         inverse_index_map = {}
@@ -1175,27 +1163,6 @@ class DFA(object):
            
     def has_acceptance_state(self):
         return any(state.is_acceptance() for state in self.states.values())
-
-    def has_acceptance_on_every_transition(self):
-        """RETURNS: True, if every transition targets an acceptance state.
-                    False, if not.
-
-        By means of this function, it can be detected whether every incoming character
-        is decisive about MATCH or FAIL.
-        """
-        init_state_is_target_state_f = False
-        for si, state in self.states.iteritems():
-            if   si == self.init_state_index: 
-                continue
-            elif not state.is_acceptance():       
-                return False
-            elif si in state.target_map:
-                init_state_is_target_state_f = True
-
-        if not init_state_is_target_state_f:
-            return True
-        else:
-            return self.get_init_state().is_acceptance()
 
     def has_cycles(self):
         """Searches recursively for cycles.

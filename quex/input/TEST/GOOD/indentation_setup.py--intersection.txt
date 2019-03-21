@@ -4,8 +4,8 @@
 [cde] => newline;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(newline)' intersects
-test_string:1:error: with 'whitespace' at this place.
+test_string:2:error: 'newline' may eat into beginning of 'whitespace'.
+test_string:1:error: 'whitespace' defined here.
 Exception!
 
 (2)
@@ -14,8 +14,8 @@ Exception!
 [cde] => suppressor;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(newline suppressor)' intersects
-test_string:1:error: with 'whitespace' at this place.
+test_string:1:error: 'whitespace' may eat into beginning of 'suppressor'.
+test_string:2:error: 'suppressor' defined here.
 Exception!
 
 (3)
@@ -24,8 +24,8 @@ Exception!
 [cde] => bad;>
 ::
 
-test_string:2:error: The character set defined in 'bad' intersects
-test_string:1:error: with 'whitespace' at this place.
+test_string:1:error: 'whitespace' and 'bad' match on common lexemes.
+test_string:2:error: 'bad' defined here.
 Exception!
 
 (4)
@@ -34,8 +34,8 @@ Exception!
 [cde] => suspend;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(comment to newline)' intersects
-test_string:1:error: with 'whitespace' at this place.
+test_string:1:error: 'whitespace' may eat into beginning of 'suspend'.
+test_string:2:error: 'suspend' defined here.
 Exception!
 
 (5)
@@ -44,8 +44,8 @@ Exception!
 [cde] => newline;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(newline)' intersects
-test_string:1:error: with 'bad' at this place.
+test_string:2:error: 'newline' may eat into beginning of 'bad'.
+test_string:1:error: 'bad' defined here.
 Exception!
 
 (6)
@@ -54,8 +54,8 @@ Exception!
 [cde] => suppressor;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(newline suppressor)' intersects
-test_string:1:error: with 'bad' at this place.
+test_string:1:error: 'bad' may eat into beginning of 'suppressor'.
+test_string:2:error: 'suppressor' defined here.
 Exception!
 
 (7)
@@ -64,8 +64,8 @@ Exception!
 [cde] => whitespace;>
 ::
 
-test_string:2:error: The character set defined in 'whitespace' intersects
-test_string:1:error: with 'bad' at this place.
+test_string:2:error: 'whitespace' and 'bad' match on common lexemes.
+test_string:1:error: 'bad' defined here.
 Exception!
 
 (8)
@@ -74,8 +74,8 @@ Exception!
 [cde] => suspend;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(comment to newline)' intersects
-test_string:1:error: with 'bad' at this place.
+test_string:1:error: 'bad' may eat into beginning of 'suspend'.
+test_string:2:error: 'suspend' defined here.
 Exception!
 
 (9)
@@ -84,8 +84,8 @@ Exception!
 [cde] => bad;>
 ::
 
-test_string:2:error: The character set defined in 'bad' intersects
-test_string:1:error: with 'begin(newline)' at this place.
+test_string:1:error: 'newline' may eat into beginning of 'bad'.
+test_string:2:error: 'bad' defined here.
 Exception!
 
 (10)
@@ -94,8 +94,8 @@ Exception!
 [cde] => suppressor;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(newline suppressor)' intersects
-test_string:1:error: with 'begin(newline)' at this place.
+test_string:1:error: 'newline' may eat into beginning of 'suppressor'.
+test_string:2:error: 'suppressor' defined here.
 Exception!
 
 (11)
@@ -104,8 +104,8 @@ Exception!
 [cde] => whitespace;>
 ::
 
-test_string:2:error: The character set defined in 'whitespace' intersects
-test_string:1:error: with 'begin(newline)' at this place.
+test_string:1:error: 'newline' may eat into beginning of 'whitespace'.
+test_string:2:error: 'whitespace' defined here.
 Exception!
 
 (12)
@@ -114,8 +114,8 @@ Exception!
 [cde] => suspend;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(comment to newline)' intersects
-test_string:1:error: with 'begin(newline)' at this place.
+test_string:1:error: 'newline' may eat into beginning of 'suspend'.
+test_string:2:error: 'suspend' defined here.
 Exception!
 
 (13)
@@ -124,8 +124,8 @@ Exception!
 [cde] => bad;>
 ::
 
-test_string:2:error: The character set defined in 'bad' intersects
-test_string:1:error: with 'begin(newline suppressor)' at this place.
+test_string:2:error: 'bad' may eat into beginning of 'suppressor'.
+test_string:1:error: 'suppressor' defined here.
 Exception!
 
 (14)
@@ -134,8 +134,8 @@ Exception!
 [cde] => whitespace;>
 ::
 
-test_string:2:error: The character set defined in 'whitespace' intersects
-test_string:1:error: with 'begin(newline suppressor)' at this place.
+test_string:2:error: 'whitespace' may eat into beginning of 'suppressor'.
+test_string:1:error: 'suppressor' defined here.
 Exception!
 
 (15)
@@ -144,8 +144,8 @@ Exception!
 [cde] => newline;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(newline)' intersects
-test_string:1:error: with 'begin(newline suppressor)' at this place.
+test_string:2:error: 'newline' may eat into beginning of 'suppressor'.
+test_string:1:error: 'suppressor' defined here.
 Exception!
 
 (16)
@@ -154,9 +154,45 @@ Exception!
 [cde] => suspend;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(comment to newline)' intersects
-test_string:1:error: with 'begin(newline suppressor)' at this place.
-Exception!
+Whitespace:
+    init-state = 0L
+    00000 
+         == '\t', ' ' ==> 00001
+        
+    00001 A
+         == '\t', ' ' ==> 00001
+Newline:
+    init-state = 0L
+    00000 
+         == '\n' ==> 00001
+         == '\r' ==> 00002
+        
+    00001 A
+        
+    00002 
+         == '\n' ==> 00003
+        
+    00003 A
+Suppressed Nl:
+    init-state = 0L
+    00000 
+         == ['a', 'c'] ==> 00001
+        
+    00001 
+         == '\n' ==> 00002
+         == '\r' ==> 00003
+        
+    00002 A
+        
+    00003 
+         == '\n' ==> 00002
+Comment:
+    init-state = 0L
+    00000 
+         == ['c', 'e'] ==> 00001
+        
+    00001 A
+
 
 (17)
 ::
@@ -164,8 +200,8 @@ Exception!
 [cde] => bad;>
 ::
 
-test_string:2:error: The character set defined in 'bad' intersects
-test_string:1:error: with 'begin(comment to newline)' at this place.
+test_string:2:error: 'bad' may eat into beginning of 'suspend'.
+test_string:1:error: 'suspend' defined here.
 Exception!
 
 (18)
@@ -174,8 +210,8 @@ Exception!
 [cde] => whitespace;>
 ::
 
-test_string:2:error: The character set defined in 'whitespace' intersects
-test_string:1:error: with 'begin(comment to newline)' at this place.
+test_string:2:error: 'whitespace' may eat into beginning of 'suspend'.
+test_string:1:error: 'suspend' defined here.
 Exception!
 
 (19)
@@ -184,8 +220,8 @@ Exception!
 [cde] => newline;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(newline)' intersects
-test_string:1:error: with 'begin(comment to newline)' at this place.
+test_string:2:error: 'newline' may eat into beginning of 'suspend'.
+test_string:1:error: 'suspend' defined here.
 Exception!
 
 (20)
@@ -194,7 +230,43 @@ Exception!
 [cde] => suppressor;>
 ::
 
-test_string:2:error: The beginning character set defined in 'begin(newline suppressor)' intersects
-test_string:1:error: with 'begin(comment to newline)' at this place.
-Exception!
+Whitespace:
+    init-state = 0L
+    00000 
+         == '\t', ' ' ==> 00001
+        
+    00001 A
+         == '\t', ' ' ==> 00001
+Newline:
+    init-state = 0L
+    00000 
+         == '\n' ==> 00001
+         == '\r' ==> 00002
+        
+    00001 A
+        
+    00002 
+         == '\n' ==> 00003
+        
+    00003 A
+Suppressed Nl:
+    init-state = 0L
+    00000 
+         == ['c', 'e'] ==> 00001
+        
+    00001 
+         == '\n' ==> 00002
+         == '\r' ==> 00003
+        
+    00002 A
+        
+    00003 
+         == '\n' ==> 00002
+Comment:
+    init-state = 0L
+    00000 
+         == ['a', 'c'] ==> 00001
+        
+    00001 A
+
 

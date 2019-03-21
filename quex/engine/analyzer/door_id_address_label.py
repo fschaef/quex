@@ -131,7 +131,11 @@ def new_incidence_id():
     return sm_index.get_state_machine_id()
 
 class DialDB(object):
-    __slots__ = ("__door_id_db", "__gotoed_address_set", "__routed_address_set", "__address_i", "__map_incidence_id_to_state_index" )
+    __slots__ = ("__door_id_db", "__gotoed_address_set", "__routed_address_set", "__address_i", "__map_incidence_id_to_state_index", "__debug")
+
+    # Address counter to generate globally unique address
+    __address_i = itertools.count(start=0)
+
     def __init__(self):
         # Track all generated DoorID objects with 2d-dictionary that maps:
         #
@@ -147,14 +151,15 @@ class DialDB(object):
         self.__gotoed_address_set = TypedSet(long)
         self.__routed_address_set = TypedSet(long)
 
-        # Address counter to generate unique addresses
-        self.__address_i = itertools.count(start=0)
-
         # Mapping from incidence_id to terminal state index
         self.__map_incidence_id_to_state_index = {}
 
+        # Monitoring the address generation for debug purposes
+        # self.__debug = DialDb_DebugOutput(self, [2L, 27L, 28L])
+        self.__debug = None
+
     def address_is_gotoed(self, Adr):
-        if False: self.__debug_call_address_is_gotoed(Adr)
+        if self.__debug: self.__debug.query_if_address_is_gotoed(Adr, Adr in self.__gotoed_address_set)
         return Adr in self.__gotoed_address_set
 
     def new_door_id(self, StateIndex=None):
@@ -187,7 +192,7 @@ class DialDB(object):
         return result
 
     def register_door_id(self, DoorId):
-        if False: self.__debug_address_generation(DoorId, DoorId.related_address)
+        if self.__debug: self.__debug.address_generation(DoorId, DoorId.related_address)
 
         sub_db = self.__door_id_db.get(DoorId.state_index)
         if sub_db is None:
@@ -208,8 +213,7 @@ class DialDB(object):
         return door_id
 
     def mark_address_as_gotoed(self, Address):
-        if False:
-            self.__debug_gotoed_address(Address, 37)
+        if self.__debug: self.__debug.address_is_gotoed(Address)
         self.__gotoed_address_set.add(Address)
 
     def mark_address_as_routed(self, Address):
@@ -230,34 +234,37 @@ class DialDB(object):
 
         return index
 
-    _debug_suspect_address_list = [37,]
-
-    def __debug_address_generation(self, DoorId, Address):
-        """Prints the callstack if an address of SuspectAdrList is generated.
-        """
-        if Address not in self._debug_suspect_address_list:
-            return
-        print "#DoorID %s <-> Address %s" % (DoorId, Address)
-        print_callstack()
-
-    def __debug_call_address_is_gotoed(self, Address):
-        """Prints the callstack if an address of SuspectAdrList is generated.
-        """
-        if Address not in self._debug_suspect_address_list:
-            return
-        print "#address_is_gotoed: Address %s" % Address
-        print_callstack()
-
-    def __debug_gotoed_address(self, Address, *SuspectAdrList):
-        if Address not in self._debug_suspect_address_list:
-            return
-        print "#Gotoed Address: %s" % Address
-        print_callstack()
-
     def routed_address_set(self):
         return self.__routed_address_set
 
-    
+class DialDb_DebugOutput:
+    def __init__(self, related_dial_db, SuspectAdrList):
+        self._address_set = set(SuspectAdrList)
+        self._dial_db_id  = id(related_dial_db)
+        print "CONTRUCTED(%li):" % self._dial_db_id
+        print_callstack()
+
+    def address_generation(self, DoorId, Address):
+        """Prints the callstack if an address of SuspectAdrList is generated.
+        """
+        if Address not in self._address_set: return
+        print "#GENERATED(%li): DoorID %s <-> Address %s" % (self._dial_db_id, DoorId, Address)
+        print_callstack()
+
+    def address_is_gotoed(self, Address):
+        """Prints the callstack if an address of SuspectAdrList is generated.
+        """
+        if Address not in self._address_set: return
+        print "#GOTOED(%li): Address %s" % (self._dial_db_id, Address)
+        print_callstack()
+
+    def query_if_address_is_gotoed(self, Address, VerdictF):
+        """Prints the callstack if an address of SuspectAdrList is generated.
+        """
+        if Address not in self._address_set: return
+        print "#QUERY IF GOTOED(%li): Address %s (%s)" % (self._dial_db_id, Address, VerdictF)
+        print_callstack()
+
 class DoorID_Scheme(tuple):
     """A TargetByStateKey maps from a index, i.e. a state_key to a particular
        target (e.g. a DoorID). It is implemented as a tuple which can be 
@@ -316,7 +323,6 @@ def get_plain_strings(txt_list, dial_db):
         elif dial_db.address_is_gotoed(elm.address): 
             # If an address is referenced, the correspondent code is inserted.
             txt_list[i:i+1] = elm.code
-            # print "#elm.code:", elm.code
             # txt_list = txt_list[:i] + elm.code + txt_list[i+1:]
             size += len(elm.code) - 1
             i    -= 1

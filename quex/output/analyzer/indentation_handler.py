@@ -5,7 +5,7 @@ from   quex.blackboard                   import Lng, \
 
 def do(Mode, ModeNameList):
     assert required_support_indentation_count()
-    assert Mode.incidence_db.indentation_handling_f()
+    assert Mode.indentation_handling_f()
 
     # 'on_dedent' and 'on_n_dedent cannot be defined at the same time.
     assert not (    E_IncidenceIDs.INDENTATION_DEDENT   in Mode.incidence_db \

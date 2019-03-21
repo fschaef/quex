@@ -22,7 +22,6 @@ from   quex.input.code.base                        import SourceRef
 from   quex.engine.operations.operation_list       import Op
 from   quex.engine.misc.tools                      import typed, do_and_delete_if
 from   quex.engine.misc.interval_handling          import NumberSet
-import quex.engine.misc.error                      as     error
 
 from   quex.blackboard import setup as Setup
 from   quex.constants  import E_CharacterCountType, \

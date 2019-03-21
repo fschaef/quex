@@ -1,9 +1,4 @@
 import quex.engine.state_machine.algorithm.beautifier       as beautifier
-import quex.engine.state_machine.algebra.difference         as difference
-import quex.engine.state_machine.algebra.intersection       as intersection
-import quex.engine.state_machine.algebra.complement         as complement
-import quex.engine.state_machine.construction.sequentialize as sequentialize
-from   quex.engine.state_machine.core                       import DFA      
 from   copy import deepcopy
 
 def tersest_not(Dfa):

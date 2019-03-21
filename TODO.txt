@@ -2,7 +2,6 @@ Next Release:
 ()  UT that '_on_indentation()' is only generated for Mode with indentation handling.
 ()  reconsider 'required_support_indentation_count()
 ()  n-dedent => if not token repetition, token-queue size >= indentation stack size
-()  indentation counting: consistency no pattern contains lexemes matching newline
 ()  remove 'on_n_dedent' => shall be 'on_dedent'
 ()  Check uniqueness of tag definitions
 (w)  DFA for whitespace and badspace in <indentation: ...>
@@ -29,6 +28,8 @@ Next Release:
         (/) precedence
         (w) pitfalls
 (w) suppressed closer for range skipping
+(/) indentation pattern consistency rules
+(/) indentation and skip_nested_range adapted to state machine approach
 (/) more sophisticated consistency checks on indentation counting setup
 (/) more UTs on indentation counting
 (/) UTs on inheritance behavior of entry/exit

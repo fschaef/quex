@@ -258,14 +258,6 @@ class TargetMap:
 
         return history      
 
-    def get_trigger_set_to_target(self, TargetIdx):
-        """Returns all triggers that lead to target 'TargetIdx'. If a trigger 'None' is returned
-           it means that the epsilon transition triggers to target state. If the TargetIndex is 
-           omitted the set of all triggers, except the epsilon triggers, are returned.
-        """
-        if self.__db.has_key(TargetIdx): return self.__db[TargetIdx]
-        else:                            return NumberSet()
-
     def replace_triggers(self, Db):
         """Db: 
             

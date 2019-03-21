@@ -21,10 +21,6 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_name", "line_n", "mode_name
         return super(SourceRef, self).__new__(self, FileName, LineN, ModeName)
 
     @staticmethod
-    def from_Nothing():
-        return SourceRef.from_FileHandle(-1)
-
-    @staticmethod
     def from_FileHandle(Fh, ModeName="", BeginPos=None):
         if Fh != -1:
             if BeginPos is not None: pos = Fh.tell(); Fh.seek(BeginPos)

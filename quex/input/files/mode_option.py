@@ -4,8 +4,6 @@ import quex.input.regular_expression.core    as     regular_expression
 from   quex.input.regular_expression.pattern import Pattern_Prep
 from   quex.input.code.base                  import SourceRef
 from   quex.engine.state_machine.core        import DFA
-import quex.engine.state_machine.algorithm.beautifier as beautifier
-import quex.engine.state_machine.construction.sequentialize as sequentialize
 import quex.engine.state_machine.algebra.intersection as intersection
 from   quex.engine.misc.tools                import all_isinstance
 from   quex.engine.misc.tools                import typed, \

@@ -76,7 +76,7 @@ class Mode(BasicMode):
     def __init__(self, Name, Sr, 
                  PatternList, TerminalDb, ExtraAnalyzerList, IncidenceDb,
                  CaMap4RunTimeCounter, ReloadStateForward, RequiredRegisterSet,
-                 dial_db, Documentation):
+                 dial_db, Documentation, IndentationHandlingF):
         """Information about a lexical analyzer mode:
         
            Name:        Name of the mode.
@@ -126,7 +126,12 @@ class Mode(BasicMode):
         self.documentation = Documentation
         self.documentation.absorb_pattern_list(PatternList)
 
+        self.__indentation_handling_f = IndentationHandlingF
+
         BasicMode.__init__(self, Name, PatternList)
+
+    def indentation_handling_f(self):
+        return self.__indentation_handling_f
 
     def entry_mode_name_list(self):
         return self.documentation.entry_mode_name_list

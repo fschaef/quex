@@ -130,8 +130,8 @@ TEST                                                                 <no date>
                            GOTO ......................................[OK]
                            GOTO-2 ....................................[OK]
     2161098 0.32.1 Nested-Range Skipper Line Number Counter
-        bug-2161098-x.sh c_comments ..................................[OK]
-                         funny_comments ..............................[OK]
+        bug-2161098-x.sh c_comments ................................[FAIL]
+                         funny_comments ............................[FAIL]
                          shell_comments ..............................[OK]
     2161098 0.32.1 Range Skipper Line Number Counter
         bug-2161098.sh c_comments ....................................[OK]
@@ -491,10 +491,13 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-2161098-x.sh _ c_comments
+                          \__ funny_comments
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -511,11 +514,13 @@ demo/TEST                                                            <no date>
     C and C++ Makefiles
         makefile-diff.sh .............................................[OK]
     Same build results Makefile vs. CMakeLists.txt
-        same-build-results.sh ........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        same-build-results.sh ..................................[TIME_OUT]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -1181,8 +1186,8 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                     utf8-skip ........................[OK]
                                     utf8-skip-nested-range-begin-2nd .[OK]
                                     utf8-skip-nested-range-begin-3rd .[OK]
-                                    utf8-skip-nested-range-end-2nd ...[OK]
-                                    utf8-skip-nested-range-end-3rd ...[OK]
+                                    utf8-skip-nested-range-end-2nd .[FAIL]
+                                    utf8-skip-nested-range-end-3rd .[FAIL]
                                     utf8-skip-range-begin-2nd ........[OK]
                                     utf8-skip-range-begin-3rd ........[OK]
                                     utf8-skip-range-end-2nd ..........[OK]
@@ -1196,7 +1201,7 @@ quex/TESTS/event-handling/TEST                                       <no date>
     With N x DEDENT
         on_indentation-2.qx n-dedent .................................[OK]
     Without N x DEDENT
-        on_indentation-1.qx ind-bad ..................................[OK]
+        on_indentation-1.qx ind-bad ................................[FAIL]
                             ind-bad-dedent ...........................[OK]
                             ind-good .................................[OK]
 
@@ -1230,6 +1235,9 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                      \__ utf8-indent-suppressed
                                      \__ utf8-indent-whitespace-2nd
                                      \__ utf8-indent-whitespace-3rd
+                                     \__ utf8-skip-nested-range-end-2nd
+                                     \__ utf8-skip-nested-range-end-3rd
+    [FAIL] on_indentation-1.qx _ ind-bad
 ===============================================================================
                                                                                
                                  Include Stack                                 
@@ -1310,7 +1318,7 @@ quex/TESTS/loop/TEST                                                 <no date>
  * skip-nested-range:
 
     Concurrent regular expressions
-        skip_nested_range.qx multi-length-end ......................[FAIL]
+        skip_nested_range.qx multi-length-end ........................[OK]
                              multi-length-end-2 ......................[OK]
                              multiple ................................[OK]
                              whitespace ..............................[OK]
@@ -1318,9 +1326,9 @@ quex/TESTS/loop/TEST                                                 <no date>
  * skip-range:
 
     Concurrent regular expressions
-        skip_range-with-suppressor.qx multi-length-end ...............[OK]
+        skip_range-with-suppressor.qx multi-length-end .............[FAIL]
                                       multi-length-end-2 ...[NO GOOD FILE]
-                                      multiple .......................[OK]
+                                      multiple .....................[FAIL]
                                       whitespace .....................[OK]
     Concurrent regular expressions
         skip_range.qx multi-length-end ...............................[OK]
@@ -1332,8 +1340,9 @@ quex/TESTS/loop/TEST                                                 <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] skip_nested_range.qx _ multi-length-end
-    [FAIL] skip_range-with-suppressor.qx _ multi-length-end-2
+    [FAIL] skip_range-with-suppressor.qx _ multi-length-end
+                                       \__ multi-length-end-2
+                                       \__ multiple
 ===============================================================================
                                                                                
                                Match Precedence                                
@@ -1851,10 +1860,10 @@ quex/engine/loop/TEST                                                <no date>
 
     Delimiters of different sizes
         skip-nested_range.py one .....................................[OK]
-                             same-head ...............................[OK]
-                             same-head-diff-length ...................[OK]
-                             three ...................................[OK]
-                             two .....................................[OK]
+                             same-head .............................[FAIL]
+                             same-head-diff-length .................[FAIL]
+                             three .................................[FAIL]
+                             two ...................................[FAIL]
 
  * Skip-Range:
 
@@ -1863,10 +1872,15 @@ quex/engine/loop/TEST                                                <no date>
                       2 ..............................................[OK]
                       3 ..............................................[OK]
                       4 ..............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] skip-nested_range.py _ same-head
+                              \__ same-head-diff-length
+                              \__ three
+                              \__ two
 ===============================================================================
                                                                                
                     Miscellaneous Support Functions/Modules                    
@@ -1956,8 +1970,6 @@ quex/engine/operations/TEST                                          <no date>
                                                                                
 quex/engine/state_machine/TEST                                       <no date>
 -------------------------------------------------------------------------------
- * 
-        test-StateMachine-elementary_trigger_sets-2.py ...............[OK]
  * Detect cycles in DFA
         test-has_cycles.py ...........................................[OK]
  * Find iterable of paths
@@ -2014,6 +2026,8 @@ quex/engine/state_machine/TEST                                       <no date>
         test-StateMachine-epsilon-closure.py .........................[OK]
     Get elementary trigger sets (target index --> trigger sets)
         test-StateMachine-elementary_trigger_sets.py .................[OK]
+    Get elementary trigger sets II
+        test-StateMachine-elementary_trigger_sets-2.py ...............[OK]
 
  * Plot:
 
@@ -2108,7 +2122,7 @@ quex/input/regular_expression/TEST                                   <no date>
  * Transformations
         test-transformation.py .......................................[OK]
  * Very basic examples for all commands in CommandDB
-        test-CommandDB.py ............................................[OK]
+        test-CommandDB.py ..........................................[FAIL]
 
  * Backslashed Characters:
 
@@ -2172,10 +2186,12 @@ quex/input/regular_expression/TEST                                   <no date>
         test-properties-2.py .........................................[OK]
     Simple
         test-properties.py ...........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-CommandDB.py
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -2666,13 +2682,15 @@ quex/engine/state_machine/check/TEST                                 <no date>
                                Misc ..................................[OK]
                                Pre-Post-Conditions ...................[OK]
  * Swallow Checker
-        test-swallow.py ..............................................[OK]
+        test-swallow.py ............................................[FAIL]
  * Tail Checker
         test-tail.py .................................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-swallow.py
 ===============================================================================
                                                                                
                    Parallel and Sequential Mounting of DFAs.                   
@@ -3594,10 +3612,10 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           240     [OK] TEST                                                          
+        2  240   [FAIL] TEST                                                          
            59      [OK] demo/C/TEST                                                   
            59      [OK] ..../Cpp/TEST                                                 
-           4       [OK] ..../TEST                                                     
+        1  4     [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
            10      [OK] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
@@ -3607,10 +3625,10 @@ SUMMARY:
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-        7  48    [FAIL] ........../event-handling/TEST                                
+       10  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
            32      [OK] ........../indentation_count/TEST                             
-        2  12    [FAIL] ........../loop/TEST                                          
+        3  12    [FAIL] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
            35      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
@@ -3635,7 +3653,7 @@ SUMMARY:
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-           32      [OK] .........../loop/TEST                                         
+        4  32    [FAIL] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
@@ -3644,25 +3662,25 @@ SUMMARY:
            5       [OK] ......................................./fundamental_laws/TEST 
            4       [OK] ......................................./subset/TEST           
            11      [OK] ........................./algorithm/TEST                      
-           15      [OK] ........................./check/TEST                          
+        1  15    [FAIL] ........................./check/TEST                          
            9       [OK] ........................./construction/TEST                   
            39      [OK] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-           36      [OK] ........../regular_expression/TEST                            
+        1  36    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _           ___            
-    |  ___|_ _(_) |___      / _ \     __  __
-    | |_ / _` | | / __|    | (_) |    \ \/ /
-    |  _| (_| | | \__ \     \__, |     >  < 
-    |_|  \__,_|_|_|___/       /_/     /_/\_\
+     _____     _ _          ____   ____            
+    |  ___|_ _(_) |___     |___ \ |___ \     __  __
+    | |_ / _` | | / __|      __) |  __) |    \ \/ /
+    |  _| (_| | | \__ \     / __/  / __/      >  < 
+    |_|  \__,_|_|_|___/    |_____||_____|    /_/\_\
                                                                    (1824 tests)
 
 ===============================================================================

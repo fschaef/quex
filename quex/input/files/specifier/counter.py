@@ -264,6 +264,7 @@ class IndentationCount_Prep(CountBase_Prep):
 
         Inadmissible 'eat-into'.
            -- SUPPRESSOR shall not eat into [NEWLINE]
+           -- NEWLINE    shall not eat into [WHITESPACE, BADSPACE, SUSPEND, SUPPRESSOR]
            -- WHITESPACE shall not eat into [SUPPRESSOR, NEWLINE, SUSPEND].
            -- BADSPACE   shall not eat into [SUPPRESSOR, NEWLINE, SUSPEND].
 
@@ -290,11 +291,14 @@ class IndentationCount_Prep(CountBase_Prep):
         # (2) Inadmissible 'eat-into' __________________________________________
         #
         cmp_list = [
+            (newline, badspace), (newline, whitespace), (newline, suppressor),
             (suppressor, newline),
             (whitespace, newline), (whitespace, suppressor),
-        ] + [
-            (whitespace, x) for x in suspend_list
-        ]
+            (badspace, newline),   (badspace, suppressor),
+        ] \
+        + [ (whitespace, x) for x in suspend_list ] \
+        + [ (newline, x) for x in suspend_list ]    \
+        + [ (badspace, x) for x in suspend_list ] 
 
         def _error(FormatStr, Sro0, Sro1):
             error.log(FormatStr % (Sro0.name, Sro1.name), Sro0.sr, DontExitF=True)
@@ -323,7 +327,7 @@ class IndentationCount_Prep(CountBase_Prep):
         # (3) Inadmissible common lexemes _____________________________________
         #
         if badspace.get() and not intersection.do([badspace.get(), whitespace.get()]).is_Empty():
-            _error("'whitespace' and 'badspace' match on common lexemes.", whitespace, badspace)
+            _error("'%s' and '%s' match on common lexemes.", whitespace, badspace)
 
         # (3) Inadmissible outruns ____________________________________________
         #

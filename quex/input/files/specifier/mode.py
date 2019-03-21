@@ -262,6 +262,7 @@ class Mode_Prep:
 
     def pre_finalize(self, ModePrepDb):
         self.dial_db            = DialDB()
+
         self.base_mode_sequence = [ ModePrepDb[name] for name in self.base_mode_name_sequence ]
 
         self.pattern_list,                \
@@ -297,7 +298,8 @@ class Mode_Prep:
                     ReloadStateForward   = self.reload_state_forward,
                     RequiredRegisterSet  = self.required_register_set,
                     Documentation        = self.doc, 
-                    dial_db              = self.dial_db)
+                    dial_db              = self.dial_db,
+                    IndentationHandlingF = self.loopers.indentation_handler is not None)
 
     def __setup_matching_configuration(self):
         """Collect all pattern-action pairs and 'loopers' and align it in a list
@@ -319,7 +321,8 @@ class Mode_Prep:
                                            dial_db=self.dial_db)
         # PPT from pattern-action pairs
         #
-        ppt_list = PPT_List(TerminalFactory(self.name, self.incidence_db, self.dial_db))
+        ppt_list = PPT_List(TerminalFactory(self.name, self.incidence_db, self.dial_db, 
+                                            IndentationHandlingF=self.loopers.indentation_handler is not None))
         ppt_list.collect_match_pattern(self.base_mode_sequence)
 
         # PPT and Extra Terminals from skippers, and indentation handlers

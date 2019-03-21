@@ -75,7 +75,7 @@ _14:
     me->buffer._read_p = me->buffer._lexeme_start_p + 1;
 goto _32;
 
-    __quex_debug("%s" " Drop-Out Catcher\n");
+    __quex_debug(" Drop-Out Catcher\n");
 
 
     __quex_assert_no_passage();

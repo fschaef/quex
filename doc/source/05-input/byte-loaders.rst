@@ -5,27 +5,34 @@ Loading of new data happens, by default [#f1]_, without user interaction.  When
 the lexer runs out of data, it requests more from the lexatom loader. The
 lexatom loader, then requests more input from the byte loader. The byte loader
 interacts with the input source to get new data. This is shown in figure
-:ref:`fig_loading_process`. The raw data is passed to the lexatom loader who
-prepares it for the lexer and stores it in the buffer. 
+:ref:`fig_loading_process`. The raw data is, finally, passed to the lexatom
+loader who prepares it for the lexer and stores it in the buffer. 
 
 .. _fig_loading_process:
 
 
 The task of the byte loader is to connect to the low-level interface which
 provides data. The required API is specified as a base class/struct
-``ByteLoader``. In C, inhertance is implemented by means of a member ``base``
-at the beginning of a struct. Since a pointer to an object always points to the
-first member, a pointer to a derived struct points to ``base``.  This way,
-polymorphism is possible, since a pointer to derived struct may act as a
-pointer to a base struct.
+``ByteLoader``. 
+
+.. note:: Inheritance in C
+
+    In C, inhertance is implemented by means of a member ``base`` at the
+    beginning of a struct. Since a pointer to an object always points to the
+    first member, a pointer to a derived struct points to ``base``.  This way,
+    polymorphism is possible, since a pointer to derived struct may act as a
+    pointer to a base struct.
+
+    TODO: Figure
 
 The byte loader interface, mainly, implements the functions *tell()* the
 delivers current position in the stream to be read, *seek()* that navigates to
 a specific position, and *load()* which reads a chunk of data from an input
-source. This API is either identical or close to any library interface for data
-input/output. An adaption to a customized API is therefore, most likely,
-trivial. The set of prepared byte loaders is shown in table
-:ref:`tab_byte_loaders`.
+source. The set of byte loaders delivered along with Quex, is shown in table
+:ref:`tab_byte_loaders`. Their according APIs are either identical or close to
+the 'tell-seek-load' scheme. Implementations of a ``ByteLoader`` derivate
+are, therefore, trivial and creating a new customized derivate is likely to be
+straightforward.
 
 .. _tab_byte_loaders:
 
@@ -144,7 +151,7 @@ allocated object, or ``NULL`` in case of failure.
 The presented byte loaders provide an interface to connect a lexer with
 an operating system's ecosystem. In an environment where none of the listed
 byte loaders is applicable, one needs to implement a customized one. Given that
-the existing imlementations are delivered in a few dozen code lines, this task
+the existing implementations are delivered in a few dozen code lines, this task
 is likely to be trivial.
 
 One byte loader has not been mentioned, yet: the ``ByteLoader_Probe``.  It does

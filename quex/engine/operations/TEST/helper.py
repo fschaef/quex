@@ -106,6 +106,9 @@ example_db = {
     E_Op.PasspartoutCounterCall: [ 
         Op.PasspartoutCounterCall("Moody")
     ],
+    E_Op.ReturnFromLexicalAnalysis: [
+        Op.ReturnFromLexicalAnalysis()
+    ]
 }
 
 NEW_ENTRIES = set([

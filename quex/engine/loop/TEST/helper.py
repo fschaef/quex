@@ -27,8 +27,12 @@ import quex.output.core.base                         as     generator
 import quex.output.counter.run_time                  as     run_time_counter
 
 class AuxMode:
-    def __init__(self):
+    def __init__(self, IndentationF=False):
         self.incidence_db = {}
+        self.indentation_f = IndentationF
+
+    def indentation_handling_f(self):
+        return self.indentation_f
 
 # Setup.buffer_element_specification_prepare()
 Setup.set_all_character_set_UNIT_TEST()
@@ -144,7 +148,7 @@ def create_range_skipper_code(Language, TestStr, CloserRE, QuexBufferSize=1024,
     run_time_counter_f     = range_skipper.do("MrUnitTest", 
                                               CaMap         = LineColumnCount_Default(), 
                                               CloserPattern = closer_pattern, 
-                                              SuppressedCloserSm = SuppressedCloserSm,
+                                              CloserSuppressorPattern = Pattern_Prep(DFA.Empty(), AllowEmptyF=True),
                                               DoorIdExit    = door_id_exit, 
                                               ReloadState   = FSM.reload_state, 
                                               dial_db       = dial_db)
@@ -185,32 +189,32 @@ def create_nested_range_skipper_code(Language, TestStr, OpenerSequence, CloserSe
                              Sr=SourceRef_VOID)
     door_id_exit   = DoorID.continue_without_on_after_match(dial_db)
 
+    count_code = run_time_counter.get(ca_map, "MrUnitTest")
+
     analyzer_list,         \
     terminal_list,         \
     required_register_set, \
-    run_time_counter_f     = nested_range_skipper.do("MrUnitTest", ca_map, 
+    run_time_counter_f,    \
+    extra_CmdList          = nested_range_skipper.do("MrUnitTest", ca_map, 
                                                      OpenerPattern = opener_pattern,
                                                      CloserPattern = closer_pattern, 
-                                                     SuppressedCloserSm = DFA.Empty(),
-                                                     SuppressedOpenerSm = DFA.Empty(),
+                                                     CloserSuppressorPattern = Pattern_Prep(DFA.Empty(), AllowEmptyF=True),
+                                                     OpenerSuppressorPattern = Pattern_Prep(DFA.Empty(), AllowEmptyF=True),
                                                      DoorIdExit    = door_id_exit, 
                                                      ReloadState   = FSM.reload_state, 
                                                      dial_db       = dial_db)
-    loop_code = generator.do_analyzer_list(analyzer_list)
-    assert not run_time_counter_f
+    loop_code = Lng.COMMAND_LIST(extra_CmdList, dial_db)
+    
+    loop_code.extend( 
+        generator.do_analyzer_list(analyzer_list)
+    )
+    ## assert not run_time_counter_f
     __require_variables(required_register_set)
     loop_code.extend(
         generator.do_terminals(terminal_list, TheAnalyzer=None, dial_db=dial_db)
     )
 
-    code = []
-    if run_time_counter_f:
-        counter_code = run_time_counter.get(ca_map, "M", dial_db)
-        code.extend(counter_code)                       
-
-    code.extend(
-        loop_code
-    )
+    if not run_time_counter_f: count_code = ""
 
     result = create_customized_analyzer_function(Language, TestStr, 
                                                  loop_code,
@@ -221,7 +225,8 @@ def create_nested_range_skipper_code(Language, TestStr, OpenerSequence, CloserSe
                                                  SkipUntilMarkerSet=[], 
                                                  LocalVariableDB=deepcopy(variable_db.get()), 
                                                  DoorIdOnSkipRangeOpenF=True, 
-                                                 CounterPrintF="short") 
+                                                 CounterPrintF="short",
+                                                 BeforeCode=count_code) 
     result = language_defines + result
     result = result.replace("$$TEST_ANALYZER_DIR$$",    test_analyzer_dir(Language))
     result = result.replace("$$COMPUTED_GOTOS_CHECK$$", computed_gotos_check_str())
@@ -238,7 +243,7 @@ def create_indentation_handler_code(Language, TestStr, ISetup, BufferSize):
 
     ca_map = LineColumnCount_Default()
     
-    counter_code   = run_time_counter.get(ca_map, "M", dial_db)
+    counter_code   = run_time_counter.get(ca_map, "M")
 
     code = [] # [ "%s\n" % Lng.LABEL(DoorID.incidence(E_IncidenceIDs.INDENTATION_HANDLER, dial_db)) ]
 
@@ -274,7 +279,7 @@ def create_indentation_handler_code(Language, TestStr, ISetup, BufferSize):
                                                    CounterPrintF=False,
                                                    BeforeCode=counter_code)
 
-    on_indentation_txt = indentation_handler.do(AuxMode(), ["M", "M2"]).replace("$on_indentation", "QUEX_NAME(M_on_indentation)")
+    on_indentation_txt = indentation_handler.do(AuxMode(IndentationF=True), ["M", "M2"]).replace("$on_indentation", "QUEX_NAME(M_on_indentation)")
 
     Setup.analyzer_class_name = "TestAnalyzer"
     Setup.analyzer_name_safe = "TestAnalyzer"
@@ -315,7 +320,6 @@ def create_customized_analyzer_function(Language, TestStr, EngineSourceCode,
         txt += "static bool skip_irrelevant_characters(QUEX_TYPE_ANALYZER* me) { return true; }\n"
 
     txt += show_next_character_function(ShowPositionF)
-
     txt += create_main_function(Language, TestStr, QuexBufferSize, CommentTestStrF)
 
     txt = txt.replace(Lng._SOURCE_REFERENCE_END(), "")
@@ -415,7 +419,8 @@ ENTRY:
     }
     /* QUEX_NAME(Counter_reset)(&me->counter); */
     me->counter._column_number_at_end = 1;
-    count_reference_p = me->buffer._read_p;
+    count_reference_p = me->buffer._read_p; 
+    (void)count_reference_p;
 
 /*__BEGIN_________________________________________________________________________________*/
 $$SOURCE_CODE$$
