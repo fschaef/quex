@@ -49,6 +49,7 @@ example_db = {
    "RNA":          "\RNA{GAUC}",
    #
    "TNot":         "\TNot{abc}",
+   "Prolix":       "\Prolix{abc}",
    #
    "Begin":        "\Begin{123 12}",
    "End":          "\End{123 23}",

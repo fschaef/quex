@@ -33,6 +33,7 @@
 [  OK] NotIn:           "\NotIn{123 a}"
 [  OK] Nothing:         "\Nothing"
 [  OK] P:               "\P{Script=Arabic}"
+[  OK] Prolix:          "\Prolix{abc}"
 [  OK] R:               "\R{123}"
 [  OK] RNA:             "\RNA{GAUC}"
 [  OK] Sanitize:        "\Sanitize{\Any*}"
@@ -44,3 +45,4 @@
 [  OK] Universal:       "\Universal"
 [  OK] X:               "\X2022"
 [  OK] x:               "\x42"
+

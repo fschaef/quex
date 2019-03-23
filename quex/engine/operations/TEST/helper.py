@@ -104,7 +104,7 @@ example_db = {
         Op.LineCountShift()
     ],
     E_Op.PasspartoutCounterCall: [ 
-        Op.PasspartoutCounterCall("Moody")
+        Op.PasspartoutCounterCall("Moody", E_R.InputP)
     ],
     E_Op.ReturnFromLexicalAnalysis: [
         Op.ReturnFromLexicalAnalysis()

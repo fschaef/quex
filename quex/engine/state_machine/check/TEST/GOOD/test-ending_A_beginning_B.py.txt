@@ -1,0 +1,72 @@
+---------------------------
+Pattern A = a
+Pattern B = a
+A eats into B =  True
+
+Pattern A = a
+Pattern B = a
+A eats into B =  True
+---------------------------
+Pattern A = b
+Pattern B = ab
+A eats into B =  False
+
+Pattern A = ab
+Pattern B = b
+A eats into B =  True
+---------------------------
+Pattern A = a
+Pattern B = a{5}
+A eats into B =  True
+
+Pattern A = a{5}
+Pattern B = a
+A eats into B =  True
+---------------------------
+Pattern A = albert
+Pattern B = (de)?lbert
+A eats into B =  True
+
+Pattern A = (de)?lbert
+Pattern B = albert
+A eats into B =  False
+---------------------------
+Pattern A = xalbert
+Pattern B = (de)?lbert
+A eats into B =  True
+
+Pattern A = (de)?lbert
+Pattern B = xalbert
+A eats into B =  False
+---------------------------
+Pattern A = albertx
+Pattern B = (de)?lbert
+A eats into B =  False
+
+Pattern A = (de)?lbert
+Pattern B = albertx
+A eats into B =  False
+---------------------------
+Pattern A = (alb)|(er)
+Pattern B = albert
+A eats into B =  True
+
+Pattern A = albert
+Pattern B = (alb)|(er)
+A eats into B =  False
+---------------------------
+Pattern A = albert
+Pattern B = ((de|com)*(lb|com)*e)+[a-z]+
+A eats into B =  True
+
+Pattern A = ((de|com)*(lb|com)*e)+[a-z]+
+Pattern B = albert
+A eats into B =  True
+---------------------------
+Pattern A = albert
+Pattern B = a((de|com)*(lb|com)*e)+[a-z]+x
+A eats into B =  True
+
+Pattern A = a((de|com)*(lb|com)*e)+[a-z]+x
+Pattern B = albert
+A eats into B =  False

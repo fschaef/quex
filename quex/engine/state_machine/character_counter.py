@@ -2,7 +2,7 @@
 from   quex.engine.counter          import CountActionMap
 from   quex.engine.misc.tree_walker import TreeWalker
 from   quex.engine.misc.tools       import typed
-from   quex.constants               import E_Count
+from   quex.constants               import E_Count, E_R
 from   quex.engine.operations.operation_list import Op
 
 from   quex.blackboard import setup as Setup, Lng
@@ -59,7 +59,7 @@ class SmLineColumnCountInfo(object):
         "run_time_counter_required_f"
     )
     @typed(CaMap=CountActionMap)
-    def __init__(self, CaMap, SM, BeginOfLineF=False, CodecTrafoInfo=None):
+    def __init__(self, CaMap, SM, BeginOfLineF=False, CodecTrafoInfo=None, AllowConstTermsF=True):
         """LINE AND COLUMN NUMBER ANALYSIS ________________________________________
         
         Given a pattern as a state machine 'SM' this function analyses the 
@@ -107,7 +107,7 @@ class SmLineColumnCountInfo(object):
         ___________________________________________________________________________
         """
         Count.init(CaMap)
-        result = _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo)
+        result = _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo, AllowConstTermsF)
 
         if result is None:
             # Do not count at all
@@ -169,9 +169,9 @@ class SmLineColumnCountInfo(object):
         if not (Setup.count_line_number_f or Setup.count_column_number_f):
             return False, []
         elif LCCI is None:
-            return True, [ Op.PasspartoutCounterCall(ModeName) ]
+            return True, [ Op.PasspartoutCounterCall(ModeName, E_R.InputP) ]
         elif LCCI.run_time_counter_required_f:
-            return True, [ Op.PasspartoutCounterCall(ModeName) ]
+            return True, [ Op.PasspartoutCounterCall(ModeName, E_R.InputP) ]
 
         # (*) Determine Line and Column Number Count ______________________________
         #    
@@ -494,11 +494,17 @@ class Count(object):
         Count.grid_step_size_by_lexeme_length     = UniqueValue()
         Count.count_map                           = CountMap
 
-    def __init__(self, ColumnN, LineN, ColumnIndex, GridStepN=0):
+    def __init__(self, ColumnN, LineN, ColumnIndex, GridStepN=0, AllowConstTermsF=True):
         self.line_n_increment   = UniqueValue(LineN)
         self.column_n_increment = UniqueValue(ColumnN)
         self.column_index       = UniqueValue(ColumnIndex)
         self.grid_step_n        = UniqueValue(GridStepN)
+
+        if not AllowConstTermsF:
+            self.line_n_increment   <<= E_Count.VOID
+            self.column_n_increment <<= E_Count.VOID
+            self.column_index       <<= E_Count.VOID
+            self.grid_step_n        <<= E_Count.VOID
 
     def clone(self):
         return Count(self.column_n_increment, 
@@ -665,7 +671,7 @@ class Count(object):
                   self.column_n_increment, 
                   self.line_n_increment)
 
-def _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo):
+def _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo, AllowConstTermsF):
     tracer     = CharacterCountTracer(SM)
     init_state = SM.get_init_state()
 
@@ -675,7 +681,8 @@ def _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo):
 
     if BeginOfLineF: column_index = 0
     else:            column_index = E_Count.VOID
-    count = Count(0, 0, ColumnIndex=column_index, GridStepN=E_Count.VIRGIN)
+    count = Count(0, 0, ColumnIndex=column_index, GridStepN=E_Count.VIRGIN, 
+                  AllowConstTermsF=AllowConstTermsF)
     # Next Node: [0] state index of target state
     #            [1] character set that triggers to it
     #            [2] count information (initialized to 'virgin')

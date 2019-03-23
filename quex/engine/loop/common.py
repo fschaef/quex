@@ -9,11 +9,8 @@ def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName):
         # Temporarily set 'InputP' to the end position).
         # Set '_lexeme_start_p' to position where new content is to be filled.
         # Reset InputP to its old position.
-        Op.Assign(E_R.LoopRestartP, E_R.InputP),
-        Op.Assign(E_R.InputP,       E_R.MinRequiredBufferPositionWithoutLexemeStartP),
-        Op.PasspartoutCounterCall(ModeName),
-        Op.Assign(E_R.LexemeStartP, E_R.InputP),
-        Op.Assign(E_R.InputP,       E_R.LoopRestartP)
+        Op.PasspartoutCounterCall(ModeName, E_R.MinRequiredBufferPositionWithoutLexemeStartP),
+        Op.Assign(E_R.LexemeStartP, E_R.MinRequiredBufferPositionWithoutLexemeStartP)
     )
 
 def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, ReloadState, dial_db, OnBeforeEntry=None, OnBeforeReload=None):
@@ -33,5 +30,20 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, ReloadState, dial_db, OnBef
                                      AlllowInitStateAcceptF = True)
     assert analyzer.state_machine_id == DfaIndex
     return analyzer
+
+def insertCountCmdList(DfaCodeList):
+    """For each entry in 'DfaCodeList' add the column-line number counting commands
+    to the list which are appropriate for the according DFA. 
+
+    The third element of the list tells whether count commands need to be inserted.
+    """
+    def _do(InsertF, cmd_list):
+        if InsertF: cmd_list[:0] = count_cmd_factory.get(dfa)
+        return cmd_list
+
+    return [
+        (dfa, name, _do(insert_count_commands_f, cmd_list))
+        for dfa, name, insert_count_commands_f, cmd_list in DfaCodeList
+    ]
 
 

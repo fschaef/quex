@@ -81,8 +81,23 @@ def do(ModeName, CaMap,
                 Op.GotoDoorId(LOOP_door_id)
              ]))
 
-    # Insert count code at front
-    count_cmd_factory = CountCmdFactory(ModeName, CaMap)
+    #___________________________________________________________________________
+    # NOTE 'AllowConstTermsF=False':
+    # Reload ignores and resets the lexeme start position. A counting expression 
+    # that states something like:
+    #
+    #                 dfa matches => column_n + 5
+    #
+    # is wrong because on the way to the lexeme match a reload may have happened
+    # which already incremented the column_n to an extend. For example, if the 
+    # reload happend after the third character, then before reload 'column_n += 3'. 
+    # If upon match the 'column_n += 5', the total increment of 8 would have been
+    # applied. This is wrong.
+    #
+    # However, an expression that respects the new position of lexeme start, such
+    # as 'column_n += (current position - lexeme start) * const.' is fine.
+    #___________________________________________________________________________
+    count_cmd_factory = CountCmdFactory(ModeName, CaMap, AllowConstTermsF=False)
     dfa_code_list = [
         (dfa, name, count_cmd_factory.get(dfa) + op_list)
         for dfa, name, op_list in dfa_code_list
@@ -92,7 +107,7 @@ def do(ModeName, CaMap,
         Op.Assign(E_R.LexemeStartP, E_R.InputP),
     )
 
-    extra_CmdList_before_begin = [ Op.AssignConstant(E_R.Counter,1) ]
+    extra_CmdList_before_begin = [ Op.AssignConstant(E_R.Counter,0) ]
     analyzer = dfa_code_list_to_analyzer(dfa_code_list, LOOP_sm_idx, 
                                          ReloadState, dial_db, 
                                          OnBeforeEntry  = on_before_entry,
@@ -106,6 +121,6 @@ def do(ModeName, CaMap,
     ]
 
     return [ analyzer ], terminal_list, \
-           set([E_R.Counter, E_R.LoopRestartP]), \
+           set([E_R.Counter]), \
            count_cmd_factory.run_time_counter_f, \
            extra_CmdList_before_begin

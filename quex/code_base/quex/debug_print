@@ -63,7 +63,7 @@ $$INC: buffer/Buffer_print$$
            __quex_debug("input:           ");                        \
            __QUEX_PRINT_CHAR(*(me->buffer._read_p));                 \
            __quex_debug2("input position:  %i",                      \
-                         (int)(me->buffer._read_p - me->buffer.begin(&me->buffer))); \
+                         (int)(me->buffer._read_p - me->buffer.content_begin(&me->buffer) + QUEX_NAME(Buffer_input_lexatom_index_begin)(&me->buffer))); \
            __quex_optional_statistics((StateIdx))
 
 #   define __quex_debug_path_walker_core(DebugUnit, PathWalkerIdx, PathBase, PathIterator, Message)             \

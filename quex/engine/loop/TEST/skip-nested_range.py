@@ -17,7 +17,15 @@ if sys.argv[1].find("StrangeStream") != -1:
     StrangeStream_str = " -DQUEX_OPTION_STRANGE_ISTREAM_IMPLEMENTATION_EXT "
     Language = "Cpp"
 
+opener_str = None
+closer_str = None
+
 def build(Opener, Closer):
+    global opener_str
+    global closer_str
+
+    opener_str, closer_str = Opener, Closer
+
     open_sequence  = map(ord, Opener)
     close_sequence = map(ord, Closer)
     code_str = create_nested_range_skipper_code(Language, "<by command line>", 
@@ -30,15 +38,36 @@ def build(Opener, Closer):
                                StrangeStream_str       = StrangeStream_str)
     return executable_name, source
 
-def my_run(executable, Name, TestStr):
+def substitute(TestStr, InsertF):
+    global opener_str
+    global closer_str
+    if InsertF:
+        TestStr = TestStr.replace("CLOSE", "xCLOSE")
+    return TestStr.replace("-", "").replace("OPEN", opener_str).replace("CLOSE", closer_str) + "X"
+
+def my_run(executable, Name):
     print
     print "--( %s )------------" % Name
     print
     sys.stdout.flush()
 
+    if Name == "WILD":
+        test_str = wild_str(10000, opener_str, closer_str, InsertF=False)
+    else:
+        test_str = substitute(Name, InsertF=False)
+
     # The TestStr needs one more 'closer' since 'nesting counter = 1'
     # upon entry. The main loop detects the first 'opener'.
-    run(executable, TestStr, FilterF=True)
+    run(executable, test_str, FilterF=True)
+
+    if Name == "WILD":
+        test_str = wild_str(10000, opener_str, closer_str, InsertF=True)
+    else:
+        test_str = substitute(Name, InsertF=True)
+
+    # The TestStr needs one more 'closer' since 'nesting counter = 1'
+    # upon entry. The main loop detects the first 'opener'.
+    run(executable, test_str, FilterF=True)
 
     sys.stdout.flush()
 
@@ -66,61 +95,60 @@ def wild_str_core(N):
         txt = txt[:pos] + "()" + txt[pos:]
     return "(%s)X" % txt
 
-def wild_str(N, Opener, Closer):
+def wild_str(N, Opener, Closer, InsertF):
     # Avoid 'dangerous' cases where opener and closer patterns intersect.
     txt = wild_str_core(N)
     # The first opener is omitted, since the first opener is detected by 
     # main analyzer
-    txt = txt[1:]
-    txt = txt.replace("(", "OPENER").replace("OPENER", Opener)
-    txt = txt.replace(")", "CLOSER").replace("CLOSER", Closer)
-    return txt
+    txt = txt.replace("(", "OPEN")
+    txt = txt.replace(")", "CLOSE")
+    return substitute(txt, InsertF=InsertF)
 
 # TODO: Compile once, run multiple times.
 #       The tests are already setup for that, but it requires some 
 #       slight adaptions.
 if choice == "one":
     exe, source = build("(", ")")
-    my_run(exe, "OPEN-CLOSE", "a)X")
-    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE", "a())X")
-    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE", "a()())X")
-    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE", "a(()()))X")
-    my_run(exe, "WILD", wild_str(10000, "(", ")"))
+    my_run(exe, "OPEN-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE")
+    my_run(exe, "WILD")
     clean(exe, source)
 
 elif choice == "two":
     exe, source = build("(-", "-)")
-    my_run(exe, "OPEN-CLOSE", "a-)X")
-    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE", "a(--)-)X")
-    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE", "a(--)(--)-)X")
-    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE", "a(-(--)(--)-)-)X")
-    my_run(exe, "WILD", wild_str(50000, "(-", "-)"))
+    my_run(exe, "OPEN-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE")
+    my_run(exe, "WILD")
     clean(exe, source)
 
 elif choice == "three":
     exe, source = build("((-", "-))")
-    my_run(exe, "OPEN-CLOSE", "a-))X")
-    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE", "a((--))-))X")
-    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE", "a((--))((--))-))X")
-    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE", "a((-((--))((--))-))-))X")
-    my_run(exe, "WILD", wild_str(50000, "((-", "-))"))
+    my_run(exe, "OPEN-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE")
+    my_run(exe, "WILD")
     clean(exe, source)
 
 elif choice == "same-head":
     exe, source = build("same(", "same)")
-    my_run(exe, "OPEN-CLOSE", "same)X")
-    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE", "asame(same)same)X")
-    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE", "asame(same)same(same)same)X")
-    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE", "asame(same(same)same(same)same)same)X")
-    my_run(exe, "WILD", wild_str(50000, "same(", "same)"))
+    my_run(exe, "OPEN-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE")
+    my_run(exe, "WILD")
     clean(exe, source)
 
 elif choice == "same-head-diff-length":
     exe, source = build("same(", "sameAndMore)")
-    my_run(exe, "OPEN-CLOSE", "sameAndMore)X")
-    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE", "asame(sameAndMore)sameAndMore)X")
-    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE", "asame(sameAndMore)same(sameAndMore)sameAndMore)X")
-    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE", "asame(same(sameAndMore)same(sameAndMore)sameAndMore)sameAndMore)X")
-    my_run(exe, "WILD", wild_str(50000, "same(", "sameAndMore)"))
+    my_run(exe, "OPEN-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE")
+    my_run(exe, "OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE")
+    my_run(exe, "WILD")
     clean(exe, source)
 

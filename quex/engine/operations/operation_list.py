@@ -295,8 +295,8 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
         return Op(E_Op.QuexAssertNoPassage)
 
     @staticmethod
-    def PasspartoutCounterCall(ModeName):
-        return Op(E_Op.PasspartoutCounterCall, ModeName)
+    def PasspartoutCounterCall(ModeName, EndPosition):
+        return Op(E_Op.PasspartoutCounterCall, ModeName, EndPosition)
 
     @staticmethod
     def LineCountShift():
@@ -552,8 +552,8 @@ def __configure():
                                               (E_R.Line,r+w))
     c(E_Op.LineCountShift,                   None,
                                               (E_R.Line,r+w))
-    c(E_Op.PasspartoutCounterCall,           ("mode_name", ),
-                                              (E_R.Line,r+w), (E_R.Column,r+w), (E_R.LexemeStartP,r), (E_R.Buffer,r), (E_R.InputP,r))
+    c(E_Op.PasspartoutCounterCall,           ("mode_name", "end_position"),
+                                              (E_R.Line,r+w), (E_R.Column,r+w), (E_R.LexemeStartP,r), (E_R.Buffer,r), (E_R.InputP,r), (E_R.MinRequiredBufferPositionWithoutLexemeStartP, r))
     #
     c(E_Op.PathIteratorSet,                  ("path_walker_id", "path_id", "offset"),
                                               (E_R.PathIterator,w))

@@ -442,8 +442,9 @@ class Language(dict):
     def DEFAULT_COUNTER_FUNCTION_NAME(self, ModeName):
         return self.NAME_IN_NAMESPACE_MAIN("%s_counter_on_arbitrary_lexeme" % ModeName)
 
-    def DEFAULT_COUNTER_CALL(self, ModeName):
-        return "%s((QUEX_TYPE_ANALYZER*)me, LexemeBegin, LexemeEnd);\n" % self.DEFAULT_COUNTER_FUNCTION_NAME(ModeName)
+    def DEFAULT_COUNTER_CALL(self, ModeName, EndPosition):
+        end_position_str = self.REGISTER_NAME(EndPosition)
+        return "%s((QUEX_TYPE_ANALYZER*)me, LexemeBegin, %s);\n" % (self.DEFAULT_COUNTER_FUNCTION_NAME(ModeName), end_position_str)
 
     @typed(TypeStr=(str,unicode), MaxTypeNameL=(int,long), VariableName=(str,unicode))
     def CLASS_MEMBER_DEFINITION(self, TypeStr, MaxTypeNameL, VariableName):
@@ -576,7 +577,7 @@ class Language(dict):
             return self.UNREACHABLE
 
         elif Op.id == E_Op.PasspartoutCounterCall:
-            return self.DEFAULT_COUNTER_CALL(Op.content.mode_name)
+            return self.DEFAULT_COUNTER_CALL(Op.content.mode_name, Op.content.end_position)
 
         elif Op.id == E_Op.GotoDoorId:
             return self.GOTO(Op.content.door_id, dial_db)

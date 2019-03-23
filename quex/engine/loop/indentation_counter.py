@@ -72,7 +72,23 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     AFTER_INDENTATION_sm_idx  = get_state_machine_id()
     AFTER_INDENTATION_door_id = DoorID.state_machine_entry(AFTER_INDENTATION_sm_idx, dial_db)
 
-    count_cmd_factory = CountCmdFactory(ModeName, CaMap)
+    #___________________________________________________________________________
+    # NOTE 'AllowConstTermsF=False':
+    # Reload ignores and resets the lexeme start position. A counting expression 
+    # that states something like:
+    #
+    #                 dfa matches => column_n + 5
+    #
+    # is wrong because on the way to the lexeme match a reload may have happened
+    # which already incremented the column_n to an extend. For example, if the 
+    # reload happend after the third character, then before reload 'column_n += 3'. 
+    # If upon match the 'column_n += 5', the total increment of 8 would have been
+    # applied. This is wrong.
+    #
+    # However, an expression that respects the new position of lexeme start, such
+    # as 'column_n += (current position - lexeme start) * const.' is fine.
+    #___________________________________________________________________________
+    count_cmd_factory = CountCmdFactory(ModeName, CaMap, AllowConstTermsF=False)
 
     INDENTATION_dfa_code_list = [
         (badspace, "<bad indentation_character>",
@@ -152,7 +168,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     ]
 
     return analyzer_list, terminal_list, \
-           set([E_R.LoopRestartP]), \
+           set([]), \
            count_cmd_factory.run_time_counter_f
         
 def _add_pair(psml, SmOriginal, Name, dial_db):
