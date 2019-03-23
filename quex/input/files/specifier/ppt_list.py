@@ -30,7 +30,7 @@ import quex.engine.loop.skip_range                  as     skip_range
 import quex.engine.loop.skip_nested_range           as     skip_nested_range
 import quex.engine.loop.indentation_counter         as     indentation_counter
 
-from   quex.constants  import E_IncidenceIDs
+from   quex.constants  import E_IncidenceIDs, E_R
 from   quex.blackboard import Lng
 
 
@@ -513,8 +513,7 @@ class PPT_List(list):
             new_analyzer_list,     \
             new_terminal_list,     \
             required_register_set, \
-            run_time_counter_f,    \
-            extra_CmdList          = skip_nested_range.do(ModeName                = self.terminal_factory.mode_name, 
+            run_time_counter_f     = skip_nested_range.do(ModeName                = self.terminal_factory.mode_name, 
                                                           CaMap                   = CaMap, 
                                                           OpenerPattern           = opener_pattern_raw,
                                                           CloserPattern           = closer_pattern_raw, 
@@ -524,6 +523,8 @@ class PPT_List(list):
                                                           ReloadState   = ReloadState, 
                                                           dial_db       = dial_db)
     
+            # The 'opener' has matched when this terminal is entered => counter = 1
+            extra_CmdList = [ Op.AssignConstant(E_R.Counter,1) ]
             self.terminal_factory.run_time_counter_required_f |= run_time_counter_f
             self.required_register_set.update(required_register_set)
             extra_analyzer_list.extend(new_analyzer_list)

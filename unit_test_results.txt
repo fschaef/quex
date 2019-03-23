@@ -130,8 +130,8 @@ TEST                                                                 <no date>
                            GOTO ......................................[OK]
                            GOTO-2 ....................................[OK]
     2161098 0.32.1 Nested-Range Skipper Line Number Counter
-        bug-2161098-x.sh c_comments ................................[FAIL]
-                         funny_comments ............................[FAIL]
+        bug-2161098-x.sh c_comments ..................................[OK]
+                         funny_comments ..............................[OK]
                          shell_comments ..............................[OK]
     2161098 0.32.1 Range Skipper Line Number Counter
         bug-2161098.sh c_comments ....................................[OK]
@@ -491,13 +491,10 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] bug-2161098-x.sh _ c_comments
-                          \__ funny_comments
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -514,7 +511,7 @@ demo/TEST                                                            <no date>
     C and C++ Makefiles
         makefile-diff.sh .............................................[OK]
     Same build results Makefile vs. CMakeLists.txt
-        same-build-results.sh ..................................[TIME_OUT]
+        same-build-results.sh ........................[KEYBOARD_INTERRUPT]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
@@ -541,17 +538,17 @@ demo/C/TEST                                                          <no date>
  * 02-ModesAndStuff:
 
     Multiple Modes, Mode Transitions
-        02-ModesAndStuff.sh asserts ..................................[OK]
-                            no-asserts ...............................[OK]
+        02-ModesAndStuff.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
 
  * 03-Indentation:
 
     Off-side rule
-        03-Indentation.sh asserts ....................................[OK]
-                          no-asserts .................................[OK]
+        03-Indentation.sh asserts ..................................[FAIL]
+                          no-asserts ...............................[FAIL]
     Off-side rule (second case)
-        03-Indentation-2.sh asserts ..................................[OK]
-                            no-asserts ...............................[OK]
+        03-Indentation-2.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
 
  * 04-ConvertersAndBOM:
 
@@ -586,11 +583,11 @@ demo/C/TEST                                                          <no date>
  * 06-Include:
 
     From within reception lexer (very simple)
-        06-Include-2.sh deep .........................................[OK]
-                        shallow ......................................[OK]
+        06-Include-2.sh deep .......................................[FAIL]
+                        shallow ....................................[FAIL]
     From within reception loop (complicated)
-        06-Include.sh deep ...........................................[OK]
-                      shallow ........................................[OK]
+        06-Include.sh deep .........................................[FAIL]
+                      shallow ......................................[FAIL]
 
  * 08-DeletionAndPriorityMark:
 
@@ -633,14 +630,14 @@ demo/C/TEST                                                          <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
-                             no-asserts ..............................[OK]
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ............................[FAIL]
 
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -660,10 +657,25 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 02-ModesAndStuff.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 03-Indentation.sh _ asserts
+                           \__ no-asserts
+    [FAIL] 03-Indentation-2.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 06-Include-2.sh _ deep
+                         \__ shallow
+    [FAIL] 06-Include.sh _ deep
+                       \__ shallow
+    [FAIL] 13-MultipleLexers.sh _ asserts
+                              \__ no-asserts
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -684,17 +696,17 @@ demo/Cpp/TEST                                                        <no date>
  * 02-ModesAndStuff:
 
     Multiple Modes, Mode Transitions
-        02-ModesAndStuff.sh asserts ..................................[OK]
-                            no-asserts ...............................[OK]
+        02-ModesAndStuff.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
 
  * 03-Indentation:
 
     Off-side rule
-        03-Indentation.sh asserts ....................................[OK]
-                          no-asserts .................................[OK]
+        03-Indentation.sh asserts ..................................[FAIL]
+                          no-asserts ...............................[FAIL]
     Off-side rule (second case)
-        03-Indentation-2.sh asserts ..................................[OK]
-                            no-asserts ...............................[OK]
+        03-Indentation-2.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
 
  * 04-ConvertersAndBOM:
 
@@ -729,11 +741,11 @@ demo/Cpp/TEST                                                        <no date>
  * 06-Include:
 
     From within reception lexer (very simple)
-        06-Include-2.sh deep .........................................[OK]
-                        shallow ......................................[OK]
+        06-Include-2.sh deep .......................................[FAIL]
+                        shallow ....................................[FAIL]
     From within reception loop (complicated)
-        06-Include.sh deep ...........................................[OK]
-                      shallow ........................................[OK]
+        06-Include.sh deep .........................................[FAIL]
+                      shallow ......................................[FAIL]
 
  * 08-DeletionAndPriorityMark:
 
@@ -776,14 +788,14 @@ demo/Cpp/TEST                                                        <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
-                             no-asserts ..............................[OK]
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ............................[FAIL]
 
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -803,10 +815,25 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 02-ModesAndStuff.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 03-Indentation.sh _ asserts
+                           \__ no-asserts
+    [FAIL] 03-Indentation-2.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 06-Include-2.sh _ deep
+                         \__ shallow
+    [FAIL] 06-Include.sh _ deep
+                       \__ shallow
+    [FAIL] 13-MultipleLexers.sh _ asserts
+                              \__ no-asserts
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -998,16 +1025,16 @@ quex/TESTS/bof-eos-context/TEST                                      <no date>
 quex/TESTS/code/TEST                                                 <no date>
 -------------------------------------------------------------------------------
  * Check that 'Lexeme' macro is not used.
-        no-use-of-lexeme-macro.sh ....................................[OK]
+        no-use-of-lexeme-macro.sh ..................................[FAIL]
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ................................................[OK]
+        git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .......................................[OK]
+                          real .....................................[FAIL]
  * Code Check with pyflakes
-        pyflakes-check.sh ............................................[OK]
+        pyflakes-check.sh ..........................................[FAIL]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1019,10 +1046,15 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] no-use-of-lexeme-macro.sh
+    [FAIL] git-status.sh
+    [FAIL] function-check.sh _ real
+    [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1274,8 +1306,8 @@ quex/TESTS/indentation_count/TEST                                    <no date>
                          2 ...........................................[OK]
                          3 ...........................................[OK]
                          4 ...........................................[OK]
-                         5 ...........................................[OK]
-                         5b ..........................................[OK]
+                         5 .........................................[FAIL]
+                         5b ........................................[FAIL]
                          6 ...........................................[OK]
  * Customized Event Handlers
         handlers.sh check-eof ........................................[OK]
@@ -1304,10 +1336,13 @@ quex/TESTS/indentation_count/TEST                                    <no date>
                           Front ......................................[OK]
                           InComment ..................................[OK]
                           Potpourri ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] commonalities.sh _ 5
+                          \__ 5b
 ===============================================================================
                                                                                
                     Testing general patterns for 'loopers'                     
@@ -1582,11 +1617,13 @@ quex/TESTS/token-class/TEST                                          <no date>
                 no-namespace .........................................[OK]
                 token ................................................[OK]
  * With token policy 'queue'.
-        simple-queue.exe .............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        simple-queue.exe ....................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] simple-queue.exe
 ===============================================================================
                                                                                
                    Token Passing Policies (Queue vs. Single)                   
@@ -1597,13 +1634,16 @@ quex/TESTS/token-policies/TEST                                       <no date>
  * Token Policy 'queue':
 
     Pseudo Analysis
-        queue.exe ....................................................[OK]
+        queue.exe ...........................................[MAKE FAILED]
     Real Analysis
-        queue-real.exe ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        queue-real.exe ......................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] queue.exe
+    [FAIL] queue-real.exe
 ===============================================================================
                                                                                
                                  FSM Code Base                                 
@@ -1623,23 +1663,34 @@ quex/code_base/analyzer/TEST                                         <no date>
 quex/code_base/lexeme_converter/TEST                                 <no date>
 -------------------------------------------------------------------------------
  * Test of complete character set on base converters (utf8, utf16, utf32)
-        characters ...................................................[OK]
+        characters ..........................................[MAKE FAILED]
  * utf16 to utf8, utf16, and utf32
-        from-utf16 Drain_ToSmall .....................................[OK]
-                   Source_Empty ......................................[OK]
-                   Source_TestFile ...................................[OK]
+        from-utf16 Drain_ToSmall ............................[MAKE FAILED]
+                   Source_Empty .............................[MAKE FAILED]
+                   Source_TestFile ..........................[MAKE FAILED]
  * utf32 to utf8, utf16, and utf32
-        from-utf32 Drain_ToSmall .....................................[OK]
-                   Source_Empty ......................................[OK]
-                   Source_TestFile ...................................[OK]
+        from-utf32 Drain_ToSmall ............................[MAKE FAILED]
+                   Source_Empty .............................[MAKE FAILED]
+                   Source_TestFile ..........................[MAKE FAILED]
  * utf8 to utf8, utf16, and utf32
-        from-utf8 Drain_ToSmall ......................................[OK]
-                  Source_Empty .......................................[OK]
-                  Source_TestFile ....................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        from-utf8 Drain_ToSmall .............................[MAKE FAILED]
+                  Source_Empty ..............................[MAKE FAILED]
+                  Source_TestFile ...........................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] characters
+    [FAIL] from-utf16 _ Drain_ToSmall
+                    \__ Source_Empty
+                    \__ Source_TestFile
+    [FAIL] from-utf32 _ Drain_ToSmall
+                    \__ Source_Empty
+                    \__ Source_TestFile
+    [FAIL] from-utf8 _ Drain_ToSmall
+                   \__ Source_Empty
+                   \__ Source_TestFile
 ===============================================================================
                                                                                
                       <no file 'hwut-info.dat', no title>                      
@@ -1817,14 +1868,16 @@ quex/engine/analyzer/TEST                                            <no date>
                                                                                
 quex/engine/loop/TEST                                                <no date>
 -------------------------------------------------------------------------------
-
- * Indentation Counting:
-
-    Without Tabulators
-        indentation.py CloseMultiple .................................[OK]
-                       EmptyLines ....................................[OK]
-                       InAndOut ......................................[OK]
-                       NoDents .......................................[OK]
+ * 
+        indentation.py .....................................[NO GOOD FILE]
+ * 
+        skip-nested_range.py ...............................[NO GOOD FILE]
+ * 
+        skip-range.py ......................................[NO GOOD FILE]
+ * 
+        skip-utf8.py ..........................................[NO OUTPUT]
+ * 
+        skip.py ...............................................[NO OUTPUT]
 
  * Loop:
 
@@ -1840,47 +1893,16 @@ quex/engine/loop/TEST                                                <no date>
                              Split ...................................[OK]
     combine_intersecting_character_sets
         loop-combine_intersecting_character_sets.py ..................[OK]
-
- * Skip-Characters:
-
-    UTF8 Engine -- Varrying Buffer Size
-        skip-utf8.py 5 ...............................................[OK]
-                     6 ...............................................[OK]
-                     7 ...............................................[OK]
-                     8 ...............................................[OK]
-    Varrying Buffer Size
-        skip.py 3 ....................................................[OK]
-                4 ....................................................[OK]
-                5 ....................................................[OK]
-                6 ....................................................[OK]
-                7 ....................................................[OK]
-                8 ....................................................[OK]
-
- * Skip-NestedRange:
-
-    Delimiters of different sizes
-        skip-nested_range.py one .....................................[OK]
-                             same-head .............................[FAIL]
-                             same-head-diff-length .................[FAIL]
-                             three .................................[FAIL]
-                             two ...................................[FAIL]
-
- * Skip-Range:
-
-    Varrying DelimiterLength (Buffer=length+3)
-        skip-range.py 1 ..............................................[OK]
-                      2 ..............................................[OK]
-                      3 ..............................................[OK]
-                      4 ..............................................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] skip-nested_range.py _ same-head
-                              \__ same-head-diff-length
-                              \__ three
-                              \__ two
+    [FAIL] indentation.py
+    [FAIL] skip-nested_range.py
+    [FAIL] skip-range.py
+    [FAIL] skip-utf8.py
+    [FAIL] skip.py
 ===============================================================================
                                                                                
                     Miscellaneous Support Functions/Modules                    
@@ -1936,7 +1958,7 @@ quex/engine/operations/TEST                                          <no date>
  * Command:
 
     Basic
-        basic.py .....................................................[OK]
+        basic.py ...................................................[FAIL]
 
  * Op:
 
@@ -1960,10 +1982,12 @@ quex/engine/operations/TEST                                          <no date>
                             one-or-none ..............................[OK]
                             two ......................................[OK]
                             two-bad ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] basic.py
 ===============================================================================
                                                                                
                                    DFA Tests                                   
@@ -2086,12 +2110,9 @@ quex/engine/state_machine/TEST                                       <no date>
                                                                                
 quex/input/files/TEST                                                <no date>
 -------------------------------------------------------------------------------
-
- * Pattern-Action Pairs:
-
-    abridgement
+ * 
         abridgement.py ...............................................[OK]
-    keyword_list
+ * 
         keyword_list.py ..............................................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 
@@ -2961,24 +2982,24 @@ quex/output/languages/cpp/TEST                                       <no date>
  * Character Counter:
 
     Default Implementation
-        test-counter.py ascii-1 ......................................[OK]
-                        ascii-1-wo-ReferenceP ........................[OK]
-                        cp737-1 ......................................[OK]
-                        cp737-1-wo-ReferenceP ........................[OK]
-                        utf_16_le-1 ..................................[OK]
-                        utf_16_le-1-wo-ReferenceP ....................[OK]
-                        utf_16_le-2 ..................................[OK]
-                        utf_16_le-2-wo-ReferenceP ....................[OK]
-                        utf_32_le-1 ..................................[OK]
-                        utf_32_le-1-wo-ReferenceP ....................[OK]
-                        utf_8-1 ......................................[OK]
-                        utf_8-1-wo-ReferenceP ........................[OK]
-                        utf_8-2 ......................................[OK]
-                        utf_8-2-wo-ReferenceP ........................[OK]
-                        utf_8-3 ......................................[OK]
-                        utf_8-3-wo-ReferenceP ........................[OK]
-                        utf_8-4 ......................................[OK]
-                        utf_8-4-wo-ReferenceP ........................[OK]
+        test-counter.py ascii-1 ....................................[FAIL]
+                        ascii-1-wo-ReferenceP ......................[FAIL]
+                        cp737-1 ....................................[FAIL]
+                        cp737-1-wo-ReferenceP ......................[FAIL]
+                        utf_16_le-1 ................................[FAIL]
+                        utf_16_le-1-wo-ReferenceP ..................[FAIL]
+                        utf_16_le-2 ................................[FAIL]
+                        utf_16_le-2-wo-ReferenceP ..................[FAIL]
+                        utf_32_le-1 ................................[FAIL]
+                        utf_32_le-1-wo-ReferenceP ..................[FAIL]
+                        utf_8-1 ....................................[FAIL]
+                        utf_8-1-wo-ReferenceP ......................[FAIL]
+                        utf_8-2 ....................................[FAIL]
+                        utf_8-2-wo-ReferenceP ......................[FAIL]
+                        utf_8-3 ....................................[FAIL]
+                        utf_8-3-wo-ReferenceP ......................[FAIL]
+                        utf_8-4 ....................................[FAIL]
+                        utf_8-4-wo-ReferenceP ......................[FAIL]
 
  * Converter:
 
@@ -2996,10 +3017,29 @@ quex/output/languages/cpp/TEST                                       <no date>
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-counter.py _ ascii-1
+                         \__ ascii-1-wo-ReferenceP
+                         \__ cp737-1
+                         \__ cp737-1-wo-ReferenceP
+                         \__ utf_16_le-1
+                         \__ utf_16_le-1-wo-ReferenceP
+                         \__ utf_16_le-2
+                         \__ utf_16_le-2-wo-ReferenceP
+                         \__ utf_32_le-1
+                         \__ utf_32_le-1-wo-ReferenceP
+                         \__ utf_8-1
+                         \__ utf_8-1-wo-ReferenceP
+                         \__ utf_8-2
+                         \__ utf_8-2-wo-ReferenceP
+                         \__ utf_8-3
+                         \__ utf_8-3-wo-ReferenceP
+                         \__ utf_8-4
+                         \__ utf_8-4-wo-ReferenceP
 ===============================================================================
                                                                                
                        Code Generation for Graphviz/Dot                        
@@ -3607,18 +3647,21 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
     [NO GOOD FILE] skip_range-with-suppressor.qx _ multi-length-end-2
+    [NO GOOD FILE] indentation.py
+    [NO GOOD FILE] skip-nested_range.py
+    [NO GOOD FILE] skip-range.py
 ===============================================================================
 
 SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-        2  240   [FAIL] TEST                                                          
-           59      [OK] demo/C/TEST                                                   
-           59      [OK] ..../Cpp/TEST                                                 
+           240     [OK] TEST                                                          
+       14  59    [FAIL] demo/C/TEST                                                   
+       14  59    [FAIL] ..../Cpp/TEST                                                 
         1  4     [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-           10      [OK] ........../code/TEST                                          
+        4  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3628,14 +3671,14 @@ SUMMARY:
            1       [OK] ........../errors-warnings/TEST                               
        10  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
-           32      [OK] ........../indentation_count/TEST                             
+        2  32    [FAIL] ........../indentation_count/TEST                             
         3  12    [FAIL] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
            35      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
-           5       [OK] ........../token-class/TEST                                   
-           2       [OK] ........../token-policies/TEST                                
+        1  5     [FAIL] ........../token-class/TEST                                   
+        2  2     [FAIL] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
            11      [OK] ......................./struct/TEST                           
@@ -3647,16 +3690,16 @@ SUMMARY:
            12      [OK] ......................................../icu/TEST             
            5       [OK] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
-           10      [OK] ............../lexeme_converter/TEST                          
+       10  10    [FAIL] ............../lexeme_converter/TEST                          
            12      [OK] ............../quex/byte_loader/TEST                          
            3       [OK] ............../token/TEST                                     
            42      [OK] ..../engine/TEST                                              
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-        4  32    [FAIL] .........../loop/TEST                                         
+        5  14    [FAIL] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
-           17      [OK] .........../operations/TEST                                   
+        1  17    [FAIL] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
@@ -3673,15 +3716,15 @@ SUMMARY:
            36      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
-           33      [OK] .........../languages/cpp/TEST                                
+       18  33    [FAIL] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          ____    ___            
-    |  ___|_ _(_) |___     |___ \  / _ \     __  __
-    | |_ / _` | | / __|      __) || | | |    \ \/ /
-    |  _| (_| | | \__ \     / __/ | |_| |     >  < 
-    |_|  \__,_|_|_|___/    |_____| \___/     /_/\_\
-                                                                   (1825 tests)
+     _____     _ _           ___   ____             
+    |  ___|_ _(_) |___      ( _ ) | ___|      __  __
+    | |_ / _` | | / __|     / _ \ |___ \      \ \/ /
+    |  _| (_| | | \__ \    | (_) | ___) |      >  < 
+    |_|  \__,_|_|_|___/     \___/ |____/      /_/\_\
+                                                                   (1807 tests)
 
 ===============================================================================

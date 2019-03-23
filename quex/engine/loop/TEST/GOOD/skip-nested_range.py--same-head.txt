@@ -1,27 +1,37 @@
 ## (2) compiling generated engine code and test
-gcc -ansi -Wvariadic-macros -Wall -Werror -Wno-error=unused-function   ./tmp.c -I./. -I/home/fschaef/prj/quex/trunk -o ./tmp.c.exe  ##
+gcc -ansi -Wvariadic-macros -Wall -Werror -Wno-error=unused-function -Wno-missing-braces   ./tmp.c -I./. -I../../../code_base/TESTS -I/home/fschaef/prj/quex/git -o ./tmp.c.exe  ##
 
 --( OPEN-CLOSE )------------
 
-'same)X' => real: { column_n: 6; next_letter: <X>; }
-         => real: { column_n: 6; next_letter: <X>; }
+'same(same)X' => real: { column_n: 11; next_letter: <X>; }
+              => real: { column_n: 11; next_letter: <X>; }
+'same(xsame)X' => real: { column_n: 12; next_letter: <X>; }
+               => real: { column_n: 12; next_letter: <X>; }
 
 --( OPEN-OPEN-CLOSE-CLOSE )------------
 
-'asame(same)same)X' => real: { column_n: 17; next_letter: <X>; }
-                    => real: { column_n: 17; next_letter: <X>; }
+'same(same(same)same)X' => real: { column_n: 21; next_letter: <X>; }
+                        => real: { column_n: 21; next_letter: <X>; }
+'same(same(xsame)xsame)X' => real: { column_n: 23; next_letter: <X>; }
+                          => real: { column_n: 23; next_letter: <X>; }
 
 --( OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE )------------
 
-'asame(same)same(same)same)X' => real: { column_n: 27; next_letter: <X>; }
-                              => real: { column_n: 27; next_letter: <X>; }
+'same(same(same)same(same)same)X' => real: { column_n: 31; next_letter: <X>; }
+                                  => real: { column_n: 31; next_letter: <X>; }
+'same(same(xsame)same(xsame)xsame)X' => real: { column_n: 34; next_letter: <X>; }
+                                     => real: { column_n: 34; next_letter: <X>; }
 
 --( OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE )------------
 
-'asame(same(same)same(same)same)same)X' => real: { column_n: 37; next_letter: <X>; }
-                                        => real: { column_n: 37; next_letter: <X>; }
+'same(same(same(same)same(same)same)same)X' => real: { column_n: 41; next_letter: <X>; }
+                                            => real: { column_n: 41; next_letter: <X>; }
+'same(same(same(xsame)same(xsame)xsame)xsame)X' => real: { column_n: 45; next_letter: <X>; }
+                                                => real: { column_n: 45; next_letter: <X>; }
 
 --( WILD )------------
 
-'same(same(same)same(same)same(same)same(same)same(same(same(same)same)same)same(same(same)same(same)same)same(same)same(same(same)same)same(same)same(same)same(same)same)same(same)same(same)same(same)same(same(same)same(same)same)same(same)same(same)same(s...' => real: { column_n: 500016; next_letter: <X>; }
-                                                                                                                                                                                                                                                                      => real: { column_n: 500016; next_letter: <X>; }
+'same(same(same)same(same)same(same)same(same(same)same(same(same)same(same)same(same)same)same(same)same(same)same(same(same)same)same(same)same(same(same)same)same(same)same(same)same(same)same(same)same(same)same(same)same)same(same)same(same(same)same(s...' => real: { column_n: 100021; next_letter: <X>; }
+                                                                                                                                                                                                                                                                      => real: { column_n: 100021; next_letter: <X>; }
+'same(same(xsame)same(xsame)same(xsame)same(same(xsame)same(same(xsame)same(xsame)same(xsame)xsame)same(xsame)same(xsame)same(same(xsame)xsame)same(xsame)same(same(xsame)xsame)same(xsame)same(xsame)same(xsame)same(xsame)same(xsame)same(xsame)xsame)same(xsam...' => real: { column_n: 110023; next_letter: <X>; }
+                                                                                                                                                                                                                                                                      => real: { column_n: 110023; next_letter: <X>; }

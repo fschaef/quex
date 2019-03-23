@@ -55,7 +55,9 @@ def get(CaMap, ModeName):
     if mode_with_same_counter is not None:
         # Use previously done implementation for this 'CaMap'
         return __frame(Lng.DEFAULT_COUNTER_FUNCTION_NAME(ModeName), 
-                       [ Lng.DEFAULT_COUNTER_CALL(mode_with_same_counter, E_R.InputP) ], 
+                       [ "(void)me; (void)LexemeBegin; (void)LexemeEnd;\n",
+                         Lng.DEFAULT_COUNTER_CALL(mode_with_same_counter, E_R.InputP) 
+                       ], 
                        None, None, None)
 
     door_id_return = dial_db.new_door_id()
@@ -120,11 +122,13 @@ def __frame(FunctionName, CodeTxt, IteratorName, DoorIdReturn, dial_db):
             "    %s = LexemeBegin;\n" % IteratorName
         ])
 
-    txt.extend([
-        '   __quex_debug3("%s: from %%i to %%i;", \n' % FunctionName,
-        '                 (int)(LexemeBegin - me->buffer.content_begin(&me->buffer) + QUEX_NAME(Buffer_input_lexatom_index_begin)(&me->buffer)),\n',
-        '                 (int)(LexemeEnd - me->buffer.content_begin(&me->buffer) + QUEX_NAME(Buffer_input_lexatom_index_begin)(&me->buffer)));\n',
-    ])
+    # TODO: Update the complete debug probing ...
+    if False:
+        txt.extend([
+            '   __quex_debug3("%s: from %%i to %%i;", \n' % FunctionName,
+            '                 (int)(LexemeBegin - QUEX_NAME(Buffer_memory_content_begin)(&me->buffer)) + QUEX_NAME(Buffer_input_lexatom_index_begin)(&me->buffer)),\n',
+            '                 (int)(LexemeEnd   - QUEX_NAME(Buffer_memory_content_begin)(&me->buffer)) + QUEX_NAME(Buffer_input_lexatom_index_begin)(&me->buffer)));\n',
+        ])
 
     txt.extend(CodeTxt)
 

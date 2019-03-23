@@ -107,7 +107,6 @@ def do(ModeName, CaMap,
         Op.Assign(E_R.LexemeStartP, E_R.InputP),
     )
 
-    extra_CmdList_before_begin = [ Op.AssignConstant(E_R.Counter,0) ]
     analyzer = dfa_code_list_to_analyzer(dfa_code_list, LOOP_sm_idx, 
                                          ReloadState, dial_db, 
                                          OnBeforeEntry  = on_before_entry,
@@ -122,5 +121,4 @@ def do(ModeName, CaMap,
 
     return [ analyzer ], terminal_list, \
            set([E_R.Counter]), \
-           count_cmd_factory.run_time_counter_f, \
-           extra_CmdList_before_begin
+           count_cmd_factory.run_time_counter_f

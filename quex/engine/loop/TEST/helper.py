@@ -194,8 +194,7 @@ def create_nested_range_skipper_code(Language, TestStr, OpenerSequence, CloserSe
     analyzer_list,         \
     terminal_list,         \
     required_register_set, \
-    run_time_counter_f,    \
-    extra_CmdList          = nested_range_skipper.do("MrUnitTest", ca_map, 
+    run_time_counter_f     = nested_range_skipper.do("MrUnitTest", ca_map, 
                                                      OpenerPattern = opener_pattern,
                                                      CloserPattern = closer_pattern, 
                                                      CloserSuppressorPattern = Pattern_Prep(DFA.Empty(), AllowEmptyF=True),
@@ -203,6 +202,7 @@ def create_nested_range_skipper_code(Language, TestStr, OpenerSequence, CloserSe
                                                      DoorIdExit    = door_id_exit, 
                                                      ReloadState   = FSM.reload_state, 
                                                      dial_db       = dial_db)
+    extra_CmdList = [ Op.AssignConstant(E_R.Counter,0) ]
     loop_code = Lng.COMMAND_LIST(extra_CmdList, dial_db)
     
     loop_code.extend( 

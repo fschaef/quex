@@ -1,27 +1,37 @@
 ## (2) compiling generated engine code and test
-gcc -ansi -Wvariadic-macros -Wall -Werror -Wno-error=unused-function   ./tmp.c -I./. -I/home/fschaef/prj/quex/trunk -o ./tmp.c.exe  ##
+gcc -ansi -Wvariadic-macros -Wall -Werror -Wno-error=unused-function -Wno-missing-braces   ./tmp.c -I./. -I../../../code_base/TESTS -I/home/fschaef/prj/quex/git -o ./tmp.c.exe  ##
 
 --( OPEN-CLOSE )------------
 
-'a-))X' => real: { column_n: 5; next_letter: <X>; }
-        => real: { column_n: 5; next_letter: <X>; }
+'((--))X' => real: { column_n: 7; next_letter: <X>; }
+          => real: { column_n: 7; next_letter: <X>; }
+'((-x-))X' => real: { column_n: 8; next_letter: <X>; }
+           => real: { column_n: 8; next_letter: <X>; }
 
 --( OPEN-OPEN-CLOSE-CLOSE )------------
 
-'a((--))-))X' => real: { column_n: 11; next_letter: <X>; }
-              => real: { column_n: 11; next_letter: <X>; }
+'((-((--))-))X' => real: { column_n: 13; next_letter: <X>; }
+                => real: { column_n: 13; next_letter: <X>; }
+'((-((-x-))x-))X' => real: { column_n: 15; next_letter: <X>; }
+                  => real: { column_n: 15; next_letter: <X>; }
 
 --( OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE )------------
 
-'a((--))((--))-))X' => real: { column_n: 17; next_letter: <X>; }
-                    => real: { column_n: 17; next_letter: <X>; }
+'((-((--))((--))-))X' => real: { column_n: 19; next_letter: <X>; }
+                      => real: { column_n: 19; next_letter: <X>; }
+'((-((-x-))((-x-))x-))X' => real: { column_n: 22; next_letter: <X>; }
+                         => real: { column_n: 22; next_letter: <X>; }
 
 --( OPEN-OPEN-OPEN-CLOSE-OPEN-CLOSE-CLOSE-CLOSE )------------
 
-'a((-((--))((--))-))-))X' => real: { column_n: 23; next_letter: <X>; }
-                          => real: { column_n: 23; next_letter: <X>; }
+'((-((-((--))((--))-))-))X' => real: { column_n: 25; next_letter: <X>; }
+                            => real: { column_n: 25; next_letter: <X>; }
+'((-((-((-x-))((-x-))x-))x-))X' => real: { column_n: 29; next_letter: <X>; }
+                                => real: { column_n: 29; next_letter: <X>; }
 
 --( WILD )------------
 
-'((-((--))((--))((--))((--))((-((-((--))-))-))((-((--))((--))-))((--))((-((--))-))((--))((--))((--))-))((--))((--))((--))((-((--))((--))-))((--))((--))((--))((-((--))((-((--))((--))-))((-((-((--))-))-))((--))((-((--))((--))-))((--))-))((--))((-((-((--))((--...' => real: { column_n: 300010; next_letter: <X>; }
-                                                                                                                                                                                                                                                                      => real: { column_n: 300010; next_letter: <X>; }
+'((-((--))((--))((--))((-((--))((-((--))((--))((--))-))((--))((--))((-((--))-))((--))((-((--))-))((--))((--))((--))((--))((--))((--))-))((--))((-((--))((--))-))((--))((-((--))((--))-))((--))((-((--))((-((--))((-((--))-))((--))-))((--))-))((--))((-((--))-))(...' => real: { column_n: 60013; next_letter: <X>; }
+                                                                                                                                                                                                                                                                      => real: { column_n: 60013; next_letter: <X>; }
+'((-((-x-))((-x-))((-x-))((-((-x-))((-((-x-))((-x-))((-x-))x-))((-x-))((-x-))((-((-x-))x-))((-x-))((-((-x-))x-))((-x-))((-x-))((-x-))((-x-))((-x-))((-x-))x-))((-x-))((-((-x-))((-x-))x-))((-x-))((-((-x-))((-x-))x-))((-x-))((-((-x-))((-((-x-))((-((-x-))x-))((...' => real: { column_n: 70015; next_letter: <X>; }
+                                                                                                                                                                                                                                                                      => real: { column_n: 70015; next_letter: <X>; }

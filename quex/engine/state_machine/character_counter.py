@@ -426,34 +426,6 @@ class CharacterCountTracer(TreeWalker):
     def on_finished(self, node):   
         pass
 
-def _get_grid_step_size_by_lexeme_length(SM, CaMap):
-    """The CharacterCountTracer has been aborted (which is a good thing). Now,
-    the grid information has to be determined extra. As mentioned in the calling
-    function 'grid' can have the following three values:
-
-      N > 0,          if ONLY grid characters of size 'N' are involved.
-            
-      E_Count.VIRGIN, if no grid character is involved.
-
-      E_Count.VOID,   if some grid characters are involved, but increase of 
-                      column_n_increment must be determined at run-time.
-    """
-    assert False, "Supposed to trigger to show that this function is still used!"
-
-    prototype = E_Count.VIRGIN
-    for state in SM.states.itervalues():
-        for character_set in state.target_map.get_map().itervalues():
-            for grid_size, grid_character_set in CaMap.grid.iteritems():
-                if grid_character_set.is_superset(character_set):
-                    # All characters of the transition are in 'grid_character_set'
-                    if   prototype == E_Count.VIRGIN: prototype = grid_size
-                    elif prototype != grid_size:      return E_Count.VOID
-                elif grid_character_set.has_intersection(character_set):
-                    # Some characters are form 'grid_character_set' others not.
-                    return E_Count.VOID
-
-    return prototype
-
 class Count(object):
     """________________________________________________________________________
 
@@ -701,8 +673,7 @@ def _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo, AllowConstTermsF):
         # If the count procedure was aborted, possibly NOT all character
         # transitions have been investigated. So the value for 'grid' must
         # determined now, independently of the 'tracer.do()'.
-        Count.grid_step_size_by_lexeme_length <<= \
-                _get_grid_step_size_by_lexeme_length(SM, CaMap)
+        Count.grid_step_size_by_lexeme_length <<= E_Count.VOID
 
     return tracer.result
 
