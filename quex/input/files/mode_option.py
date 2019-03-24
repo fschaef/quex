@@ -428,10 +428,10 @@ def __parse_range_skipper_option(fh, identifier, new_mode):
                       % (identifier, i_name, k_name), argument_db[i_name].sr)
 
     if "opener_suppressor" not in argument_db:
-        argument_db["opener_suppressor"] = Pattern_Prep(DFA.Empty(), AllowEmptyF=True)
+        argument_db["opener_suppressor"] = Pattern_Prep.Empty()
 
     if "closer_suppressor" not in argument_db:
-        argument_db["closer_suppressor"] = Pattern_Prep(DFA.Empty(), AllowEmptyF=True)
+        argument_db["closer_suppressor"] = Pattern_Prep.Empty()
 
     return SkipRangeData(argument_db["opener"],            argument_db["closer"], 
                          argument_db["opener_suppressor"], argument_db["closer_suppressor"])

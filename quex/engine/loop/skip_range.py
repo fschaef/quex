@@ -1,5 +1,6 @@
 import quex.engine.analyzer.door_id_address_label  as     dial
-from   quex.engine.loop.indentation_counter        import _add_pair
+from   quex.input.regular_expression.pattern       import Pattern_Prep
+import quex.engine.loop.skip_nested_range          as     skip_nested_range
 from   quex.engine.counter                         import CountActionMap
 from   quex.engine.misc.tools                      import typed
 import quex.engine.loop.core                       as     loop
@@ -8,81 +9,12 @@ from   quex.blackboard                             import Lng, E_IncidenceIDs
 
 @typed(CaMap=CountActionMap)
 def do(ModeName, CaMap, CloserPattern, CloserSuppressorPattern, DoorIdExit, ReloadState, dial_db):
-    """
-                                        .---<---+----------<------+
-                                        |       |                 |        
-                                        |       | not             |       
-                                      .------.  | Closer[0]       |       
-       ------------------------------>| Loop +--'                 |       
-                                      |      |                    | no    
-                                      |      |                    |       
-                                      |      |          .-------------.          
-                                      |      +----->----| Closer[1-N] |------------> RESTART
-                                      |      |          |      ?      |   yes           
-                                      |      |          '-------------'             
-                                      |      |                             
-                                      |  BLC +-->-.  
-                                  .->-|      |     \                 Reload State 
-                .-DoorID(S, 1)--./    '------'      \             .-----------------.
-           .----| after_reload  |                    \          .---------------.   |
-           |    '---------------'                     '---------| before_reload |   |
-           |                                                    '---------------'   |
-           '-----------------------------------------------------|                  |
-                                                         success '------------------'     
-                                                                         | failure      
-                                                                         |            
-                                                                  .---------------.       
-                                                                  | SkipRangeOpen |       
-                                                                  '---------------'                                                                   
-
-    """
-    sm_terminal_list = _get_state_machine_vs_terminal_list(CloserSuppressorPattern,
-                                                           CloserPattern, 
-                                                           dial_db, 
-                                                           DoorIdExit)
-
-    if ReloadState: engine_type = ReloadState.engine_type
-    else:           engine_type = None
-
-    door_id_on_reload_failure = dial.DoorID.incidence(E_IncidenceIDs.SKIP_RANGE_OPEN,
-                                                      dial_db)
-
-    analyzer_list,         \
-    terminal_list,         \
-    loop_map,              \
-    door_id_loop,          \
-    required_register_set, \
-    run_time_counter_f     = loop.do(CaMap,
-                                     OnLoopExitDoorId           = DoorIdExit,
-                                     EngineType                 = engine_type,
-                                     ReloadStateExtern          = ReloadState,
-                                     ParallelSmTerminalPairList = sm_terminal_list, 
-                                     dial_db                    = dial_db,
-                                     OnReloadFailureDoorId      = door_id_on_reload_failure,
-                                     ModeName                   = ModeName) 
-
-    return analyzer_list, terminal_list, \
-           required_register_set,        \
-           run_time_counter_f
-
-def _get_state_machine_vs_terminal_list(CloserSuppressorPattern, CloserPattern, dial_db, DoorIdExit): 
-    """Additionally to all characters, the loop shall walk along the 'closer'.
-    If the closer matches, the range skipping exits. Characters need to be 
-    counted properly.
-
-    RETURNS: list(state machine, terminal)
-
-    The list contains only one single element.
-    """
-    result = []
-
-    sm            = CloserPattern.get_cloned_sm(StateMachineId=dial.new_incidence_id())
-    code          = [ Lng.GOTO(DoorIdExit, dial_db) ]
-    mini_terminal = loop.MiniTerminal(code, "<SKIP RANGE TERMINATED>", sm.get_id())
-    result.append((sm, mini_terminal))
-
-    if not CloserSuppressorPattern.borrow_sm().is_Empty():
-        _add_pair(result, CloserSuppressorPattern.clone(), 
-                  "<SUPPRESSED SKIP_RANGE CLOSER>", dial_db)
-
-    return result
+    return skip_nested_range.do(ModeName, CaMap, 
+                                OpenerPattern           = Pattern_Prep.Empty(),
+                                CloserPattern           = CloserPattern, 
+                                OpenerSuppressorPattern = Pattern_Prep.Empty(),
+                                CloserSuppressorPattern = CloserSuppressorPattern,
+                                DoorIdExit              = DoorIdExit, 
+                                ReloadState             = ReloadState, 
+                                dial_db                 = dial_db, 
+                                NestedF                 = False)

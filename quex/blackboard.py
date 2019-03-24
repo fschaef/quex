@@ -211,6 +211,11 @@ def required_support_indentation_count():
     global __required_support_indentation_count
     return __required_support_indentation_count
 
+def required_counter():
+    return    setup.count_line_number_f \
+           or setup.count_column_number_f \
+           or required_support_indentation_count()
+
 # If one single pattern in one mode depends on begin of line, then
 # the begin of line condition must be supported. Otherwise not.
 # The requirement can be only set, but no unset!

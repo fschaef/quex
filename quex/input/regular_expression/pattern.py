@@ -75,6 +75,10 @@ class Pattern_Prep(object):
         self.__finalized_f = False
 
 
+    @staticmethod
+    def Empty():
+        return Pattern_Prep(DFA.Empty(), AllowEmptyF=True)
+
     def clone(self):
         def cloney(X):
             if X is None:         return None

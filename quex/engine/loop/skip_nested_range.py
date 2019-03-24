@@ -17,9 +17,10 @@ from   quex.constants                                       import E_R
 
 @typed(CaMap=CountActionMap)
 def do(ModeName, CaMap, 
-       OpenerPattern, CloserPattern, 
+       OpenerPattern,           CloserPattern, 
        OpenerSuppressorPattern, CloserSuppressorPattern,
-       DoorIdExit, ReloadState, dial_db):
+       DoorIdExit, ReloadState, dial_db, 
+       NestedF=True):
     def _get_finalized_sm(P, CaMap):
         if P is None: return
         else:         return P.finalize(CaMap).sm
@@ -50,14 +51,23 @@ def do(ModeName, CaMap,
                 Op.GotoDoorId(LOOP_door_id)]),
         (first_sm, "<first>", True, [
                 Op.GotoDoorId(LOOP_door_id)]),
-        (opener, "<opener>", True, [
-                Op.Increment(E_R.Counter),
-                Op.GotoDoorId(LOOP_door_id)]),
-        (closer, "<closer>", True, [
-                Op.Decrement(E_R.Counter),
-                Op.GotoDoorIdIfCounterEqualZero(DoorIdExit),
-                Op.GotoDoorId(LOOP_door_id)])
     ]
+
+    if NestedF: # Todo: pass as argument!
+        dfa_code_list.extend([
+            (opener, "<opener>", True, [
+                    Op.Increment(E_R.Counter),
+                    Op.GotoDoorId(LOOP_door_id)]),
+            (closer, "<closer>", True, [
+                    Op.Decrement(E_R.Counter),
+                    Op.GotoDoorIdIfCounterEqualZero(DoorIdExit),
+                    Op.GotoDoorId(LOOP_door_id)])
+        ])
+    else:
+        dfa_code_list.append(
+            (closer, "<closer>", True, [
+                    Op.GotoDoorId(DoorIdExit)])
+        )
 
     if closer_suppressor.is_Empty():
         closer_suppressor_closer = beautifier.do(
@@ -110,6 +120,10 @@ def do(ModeName, CaMap,
         for dfa, name, code in dfa_code_list
     ]
 
+    if NestedF: required_register_set = set([E_R.Counter])
+    else:       required_register_set = set()
+
+
     return [ analyzer ], terminal_list, \
-           set([E_R.Counter]), \
+           required_register_set, \
            count_cmd_factory.run_time_counter_f

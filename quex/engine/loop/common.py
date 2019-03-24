@@ -4,15 +4,22 @@ import quex.engine.analyzer.core                      as     analyzer_generator
 import quex.engine.analyzer.engine_supply_factory     as     engine
 from   quex.constants                                 import E_R
 
+import quex.blackboard as blackboard
+
 def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName):
-    return OpList(
-        # Count from '_lexeme_start_p' to where reload is going to happen
-        # Temporarily set 'InputP' to the end position).
-        # Set '_lexeme_start_p' to position where new content is to be filled.
-        # Reset InputP to its old position.
-        Op.PasspartoutCounterCall(ModeName, E_R.MinRequiredBufferPositionWithoutLexemeStartP),
-        Op.Assign(E_R.LexemeStartP, E_R.MinRequiredBufferPositionWithoutLexemeStartP)
-    )
+    if blackboard.required_counter():
+        return OpList(
+            # Count from '_lexeme_start_p' to where reload is going to happen
+            # Temporarily set 'InputP' to the end position).
+            # Set '_lexeme_start_p' to position where new content is to be filled.
+            # Reset InputP to its old position.
+            Op.PasspartoutCounterCall(ModeName, E_R.MinRequiredBufferPositionWithoutLexemeStartP),
+            Op.Assign(E_R.LexemeStartP, E_R.MinRequiredBufferPositionWithoutLexemeStartP)
+        )
+    else:
+        return OpList(
+            Op.Assign(E_R.LexemeStartP, E_R.MinRequiredBufferPositionWithoutLexemeStartP)
+        )
 
 def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, ReloadState, dial_db, OnBeforeEntry=None, OnBeforeReload=None):
     def _get_dfa_list(DfaCodeList):
@@ -44,9 +51,15 @@ def insertCountCmdList(count_cmd_factory, DfaCodeList, BeatifyF=True):
         if BeatifyF: return beautifier.do(dfa), name, cmd_list
         else:        return dfa, name, cmd_list
 
-    return [
-        _do(dfa, name, insert_count_commands_f, cmd_list)
-        for dfa, name, insert_count_commands_f, cmd_list in DfaCodeList
-    ]
+    if not blackboard.required_counter():
+        return [
+            (dfa, name, cmd_list)
+            for dfa, name, insert_count_commands_f, cmd_list in DfaCodeList
+        ]
+    else:
+        return [
+            _do(dfa, name, insert_count_commands_f, cmd_list)
+            for dfa, name, insert_count_commands_f, cmd_list in DfaCodeList
+        ]
 
 

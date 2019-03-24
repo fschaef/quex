@@ -4,7 +4,8 @@ from   quex.constants         import E_IncidenceIDs
 import quex.blackboard        as     blackboard
 from   quex.blackboard        import setup as Setup, \
                                      required_support_indentation_count, \
-                                     required_support_begin_of_line
+                                     required_support_begin_of_line, \
+                                     required_counter
 
 def do(Condition):
     """Determines whether a condition for code generation holds."""
@@ -33,7 +34,7 @@ def do(Condition):
     elif Condition == "token-class-only":
         return Setup.token_class_only_f
     elif Condition == "count":
-        return Setup.count_line_number_f or Setup.count_column_number_f or bool(required_support_indentation_count())
+        return required_counter()
     elif Condition == "indentation":
         return bool(required_support_indentation_count())
     elif Condition == "lib-quex":

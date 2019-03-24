@@ -139,36 +139,42 @@ def create_character_set_skipper_code(Language, TestStr, TriggerSet, QuexBufferS
 
 def create_range_skipper_code(Language, TestStr, CloserRE, QuexBufferSize=1024, 
                               CommentTestStrF=False, ShowPositionF=False, CounterPrintF=True, 
-                              SuppressedCloserSm=DFA.Empty()):
+                              SuppressedCloserSm=None):
     end_str        = __prepare(Language)
 
     closer_pattern = regex.do(CloserRE, {}, AllowNothingIsNecessaryF=True)
     door_id_exit   = DoorID.continue_without_on_after_match(dial_db)
+    ca_map         = LineColumnCount_Default()
+
+    count_code     = run_time_counter.get(ca_map, "MrUnitTest")
 
     analyzer_list,         \
     terminal_list,         \
     required_register_set, \
     run_time_counter_f     = range_skipper.do("MrUnitTest", 
-                                              CaMap         = LineColumnCount_Default(), 
+                                              CaMap         = ca_map, 
                                               CloserPattern = closer_pattern, 
-                                              CloserSuppressorPattern = Pattern_Prep(DFA.Empty(), AllowEmptyF=True),
+                                              CloserSuppressorPattern = Pattern_Prep.Empty(),
                                               DoorIdExit    = door_id_exit, 
                                               ReloadState   = FSM.reload_state, 
                                               dial_db       = dial_db)
     loop_code = generator.do_analyzer_list(analyzer_list)
-    assert not run_time_counter_f
+    #assert not run_time_counter_f
 
     __require_variables(required_register_set)
     loop_code.extend(
         generator.do_terminals(terminal_list, TheAnalyzer=None, dial_db=dial_db)
     )
 
+    if not run_time_counter_f: count_code = ""
+
     result = create_customized_analyzer_function(Language, TestStr, loop_code,
                                                  QuexBufferSize, CommentTestStrF, ShowPositionF, end_str,
                                                  SkipUntilMarkerSet = [], 
                                                  LocalVariableDB = deepcopy(variable_db.get()),
                                                  DoorIdOnSkipRangeOpenF=True, 
-                                                 CounterPrintF=CounterPrintF) 
+                                                 CounterPrintF=CounterPrintF,
+                                                 BeforeCode=count_code) 
     result = language_defines + result
     result = result.replace("$$TEST_ANALYZER_DIR$$",    test_analyzer_dir(Language))
     result = result.replace("$$COMPUTED_GOTOS_CHECK$$", computed_gotos_check_str())
@@ -200,8 +206,8 @@ def create_nested_range_skipper_code(Language, TestStr, OpenerSequence, CloserSe
     run_time_counter_f     = nested_range_skipper.do("MrUnitTest", ca_map, 
                                                      OpenerPattern = opener_pattern,
                                                      CloserPattern = closer_pattern, 
-                                                     CloserSuppressorPattern = Pattern_Prep(DFA.Empty(), AllowEmptyF=True),
-                                                     OpenerSuppressorPattern = Pattern_Prep(DFA.Empty(), AllowEmptyF=True),
+                                                     CloserSuppressorPattern = Pattern_Prep.Empty(),
+                                                     OpenerSuppressorPattern = Pattern_Prep.Empty(),
                                                      DoorIdExit    = door_id_exit, 
                                                      ReloadState   = FSM.reload_state, 
                                                      dial_db       = dial_db)

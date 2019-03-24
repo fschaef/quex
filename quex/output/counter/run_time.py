@@ -14,7 +14,7 @@ from   quex.engine.counter                          import CountActionMap
 from   quex.constants  import E_R
 from   quex.blackboard import setup as Setup, Lng, \
                               DefaultCounterFunctionDB, \
-                              required_support_indentation_count, \
+                              required_counter, \
                               E_IncidenceIDs
 
 @typed(CaMap=CountActionMap)
@@ -44,9 +44,7 @@ def get(CaMap, ModeName):
                                        by the 'function name'.
     ---------------------------------------------------------------------------
     """
-    if      not Setup.count_line_number_f \
-        and not Setup.count_column_number_f \
-        and not required_support_indentation_count():
+    if not required_counter():
         return ""
 
     dial_db = DialDB()

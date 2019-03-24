@@ -1000,7 +1000,7 @@ quex/TESTS/code/TEST                                                 <no date>
         git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .......................................[OK]
+                          real .....................................[FAIL]
  * Code Check with pyflakes
         pyflakes-check.sh ..........................................[FAIL]
  * Double Check that Exception Handlers are in place
@@ -1020,6 +1020,7 @@ quex/TESTS/code/TEST                                                 <no date>
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
+    [FAIL] function-check.sh _ real
     [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
@@ -1158,9 +1159,9 @@ quex/TESTS/event-handling/TEST                                       <no date>
         on_buffer_overflow.qx empty ..................................[OK]
                               trigger ................................[OK]
     Customized 'on_skip_range_open' event
-        on_skip_range_open-customized.qx customized ..................[OK]
+        on_skip_range_open-customized.qx customized ................[FAIL]
     Default 'on_skip_range_open' event
-        on_skip_range_open.qx default ................................[OK]
+        on_skip_range_open.qx default ..............................[FAIL]
     on_bad_lexatom (Encoding CP1006 (table based))
         on_bad_lexatom-table-cp1006.qx bad-cp1006 ....................[OK]
     on_bad_lexatom (Encoding UTF16)
@@ -1188,8 +1189,8 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                     utf8-skip-nested-range-end-3rd .[FAIL]
                                     utf8-skip-range-begin-2nd ........[OK]
                                     utf8-skip-range-begin-3rd ........[OK]
-                                    utf8-skip-range-end-2nd ..........[OK]
-                                    utf8-skip-range-end-3rd ..........[OK]
+                                    utf8-skip-range-end-2nd ........[FAIL]
+                                    utf8-skip-range-end-3rd ........[FAIL]
     on_bad_lexatom (With Converter ICU/IConv)
         on_bad_lexatom-converter.qx iconv-bad-utf8-2nd ...............[OK]
                                     icu-bad-utf8-2nd .................[OK]
@@ -1226,6 +1227,8 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
+    [FAIL] on_skip_range_open-customized.qx _ customized
+    [FAIL] on_skip_range_open.qx _ default
     [FAIL] on_bad_lexatom-utf8-loop.qx _ utf8-indent-bad-2nd
                                      \__ utf8-indent-bad-3rd
                                      \__ utf8-indent-comment
@@ -1235,6 +1238,8 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                      \__ utf8-indent-whitespace-3rd
                                      \__ utf8-skip-nested-range-end-2nd
                                      \__ utf8-skip-nested-range-end-3rd
+                                     \__ utf8-skip-range-end-2nd
+                                     \__ utf8-skip-range-end-3rd
     [FAIL] on_indentation-1.qx _ ind-bad
 ===============================================================================
                                                                                
@@ -1868,12 +1873,15 @@ quex/engine/loop/TEST                                                <no date>
     Varrying DelimiterLength (Buffer=length+3)
         skip-range.py 1 ..............................................[OK]
                       2 ..............................................[OK]
-                      3 ..............................................[OK]
-                      4 ..............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                      3 ............................................[FAIL]
+                      4 ............................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] skip-range.py _ 3
+                       \__ 4
 ===============================================================================
                                                                                
                     Miscellaneous Support Functions/Modules                    
@@ -3611,7 +3619,7 @@ SUMMARY:
            59      [OK] ..../Cpp/TEST                                                 
            4       [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        2  10    [FAIL] ........../code/TEST                                          
+        3  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3619,7 +3627,7 @@ SUMMARY:
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-       10  48    [FAIL] ........../event-handling/TEST                                
+       14  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
            32      [OK] ........../indentation_count/TEST                             
         3  12    [FAIL] ........../loop/TEST                                          
@@ -3647,7 +3655,7 @@ SUMMARY:
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-           32      [OK] .........../loop/TEST                                         
+        2  32    [FAIL] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
@@ -3670,11 +3678,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  ____             
-    |  ___|_ _(_) |___     / || ___|      __  __
-    | |_ / _` | | / __|    | ||___ \      \ \/ /
-    |  _| (_| | | \__ \    | | ___) |      >  < 
-    |_|  \__,_|_|_|___/    |_||____/      /_/\_\
+     _____     _ _          ____   ____            
+    |  ___|_ _(_) |___     |___ \ |___ \     __  __
+    | |_ / _` | | / __|      __) |  __) |    \ \/ /
+    |  _| (_| | | \__ \     / __/  / __/      >  < 
+    |_|  \__,_|_|_|___/    |_____||_____|    /_/\_\
                                                                    (1825 tests)
 
 ===============================================================================
