@@ -8,8 +8,8 @@ from   quex.input.code.base                          import CodeFragment, Source
 from   quex.input.files.specifier.counter            import LineColumnCount_Default
 from   quex.input.regular_expression.pattern         import Pattern_Prep
 from   quex.output.core.TEST.generator_test          import *
-from   quex.output.core.TEST.generator_test          import dial_db
 from   quex.output.core.TEST.generator_test          import __Setup_init_language_database
+from   quex.output.core.TEST.generator_test          import dial_db
 from   quex.output.core.base                         import do_state_router
 from   quex.output.core.variable_db                  import variable_db
 import quex.engine.analyzer.engine_supply_factory    as     engine
@@ -17,14 +17,17 @@ import quex.engine.loop.indentation_counter          as     indentation_counter
 import quex.engine.loop.skip_character_set           as     character_set_skipper
 import quex.engine.loop.skip_nested_range            as     nested_range_skipper
 import quex.engine.loop.skip_range                   as     range_skipper
-import quex.engine.state_machine.construction.repeat as     repeat
+from   quex.engine.operations.operation_list         import Op
 import quex.engine.state_machine.algorithm.beautifier as    beautifier
+import quex.engine.state_machine.construction.repeat as     repeat
 import quex.engine.state_machine.transformation.core as     bc_factory
 import quex.input.regular_expression.engine          as     regex
 import quex.output.analyzer.adapt                    as     adapt
 import quex.output.analyzer.indentation_handler      as     indentation_handler
 import quex.output.core.base                         as     generator
 import quex.output.counter.run_time                  as     run_time_counter
+
+from   quex.constants import E_R
 
 class AuxMode:
     def __init__(self, IndentationF=False):

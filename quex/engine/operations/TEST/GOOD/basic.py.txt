@@ -260,11 +260,11 @@ LineCountShift
    }
 
 PasspartoutCounterCall
-   <PasspartoutCounterCall: { mode_name=Moody,  }>
-   Registers:    Buffer(r),  Column(wr),  InputP(r),  LexemeStartP(r),  Line(wr), 
+   <PasspartoutCounterCall: { end_position=InputP, mode_name=Moody,  }>
+   Registers:    Buffer(r),  Column(wr),  InputP(r),  LexemeStartP(r),  Line(wr),  MinRequiredBufferPositionWithoutLexemeStartP(r), 
    Cost:         1
    C-code: {
-       QUEX_NAME(Moody_counter_on_arbitrary_lexeme)((QUEX_TYPE_ANALYZER*)me, LexemeBegin, LexemeEnd);
+       QUEX_NAME(Moody_counter_on_arbitrary_lexeme)((QUEX_TYPE_ANALYZER*)me, LexemeBegin, (me->buffer._read_p));
    }
 
 PathIteratorSet
