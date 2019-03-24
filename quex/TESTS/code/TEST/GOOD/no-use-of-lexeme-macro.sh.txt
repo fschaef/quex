@@ -31,11 +31,12 @@ Following lines are suppossed to be accepted:
 ./output/analyzer/modes.py:104:    (void)me; (void)LexemeBegin; (void)LexemeEnd; (void)BufferSize;
 ./output/analyzer/modes.py:245:                                      ("QUEX_TYPE_LEXATOM*",    "Lexeme")]],
 ./output/analyzer/modes.py:99:    const QUEX_TYPE_LEXATOM* LexemeBegin = self.buffer._lexeme_start_p;
-./output/counter/run_time.py:112:            "%s" % Lng.ML_COMMENT("Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)\n"
-./output/counter/run_time.py:115:            "    __quex_assert(LexemeBegin <= LexemeEnd);\n",
-./output/counter/run_time.py:116:            "    %s" % Lng.IF("LexemeBegin", "==", "LexemeEnd"), 
-./output/counter/run_time.py:119:            "    %s = LexemeBegin;\n" % IteratorName
-./output/counter/run_time.py:139:           + "     __quex_assert(%s == LexemeEnd);\n" % IteratorName \
-./output/counter/run_time.py:93:        + "%s(QUEX_TYPE_ANALYZER* me, QUEX_TYPE_LEXATOM* LexemeBegin, QUEX_TYPE_LEXATOM* LexemeEnd)\n" % FunctionName \
-./output/languages/cpp/dictionary.py:1732:    /* Lexeme setup: 
-./output/languages/cpp/dictionary.py:446:        return "%s((QUEX_TYPE_ANALYZER*)me, LexemeBegin, LexemeEnd);\n" % self.DEFAULT_COUNTER_FUNCTION_NAME(ModeName)
+./output/counter/run_time.py:115:            "%s" % Lng.ML_COMMENT("Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)\n"
+./output/counter/run_time.py:118:            "    __quex_assert(LexemeBegin <= LexemeEnd);\n",
+./output/counter/run_time.py:119:            "    %s" % Lng.IF("LexemeBegin", "==", "LexemeEnd"), 
+./output/counter/run_time.py:122:            "    %s = LexemeBegin;\n" % IteratorName
+./output/counter/run_time.py:150:           + "     __quex_assert(%s == LexemeEnd);\n" % IteratorName \
+./output/counter/run_time.py:58:                       [ "(void)me; (void)LexemeBegin; (void)LexemeEnd;\n",
+./output/counter/run_time.py:96:        + "%s(QUEX_TYPE_ANALYZER* me, QUEX_TYPE_LEXATOM* LexemeBegin, QUEX_TYPE_LEXATOM* LexemeEnd)\n" % FunctionName \
+./output/languages/cpp/dictionary.py:1733:    /* Lexeme setup: 
+./output/languages/cpp/dictionary.py:447:        return "%s((QUEX_TYPE_ANALYZER*)me, LexemeBegin, %s);\n" % (self.DEFAULT_COUNTER_FUNCTION_NAME(ModeName), end_position_str)
