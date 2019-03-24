@@ -46,40 +46,34 @@ def do(ModeName, CaMap,
     first_sm              = DFA.from_character_set(first_set)
 
     dfa_code_list = [
-        (not_first_repeated_sm, "<not first repeated>", [
-                Op.GotoDoorId(LOOP_door_id)
-             ]),
-        (first_sm, "<first>", [
-                Op.GotoDoorId(LOOP_door_id)
-             ]),
-        (opener, "<opener>", [
+        (not_first_repeated_sm, "<not first repeated>", True, [
+                Op.GotoDoorId(LOOP_door_id)]),
+        (first_sm, "<first>", True, [
+                Op.GotoDoorId(LOOP_door_id)]),
+        (opener, "<opener>", True, [
                 Op.Increment(E_R.Counter),
-                Op.GotoDoorId(LOOP_door_id)
-             ]),
-        (closer, "<closer>", [
+                Op.GotoDoorId(LOOP_door_id)]),
+        (closer, "<closer>", True, [
                 Op.Decrement(E_R.Counter),
                 Op.GotoDoorIdIfCounterEqualZero(DoorIdExit),
-                Op.GotoDoorId(LOOP_door_id)
-             ]),
-        ]
+                Op.GotoDoorId(LOOP_door_id)])
+    ]
 
     if closer_suppressor.is_Empty():
         closer_suppressor_closer = beautifier.do(
             sequentialize.do([closer_suppressor, closer])
         )
         dfa_code_list.append(
-            (closer_suppressor_closer, "<closer suppressor + closer>", [
-                Op.GotoDoorId(LOOP_door_id)
-             ]))
+            (closer_suppressor_closer, "<closer suppressor + closer>", True, [
+                Op.GotoDoorId(LOOP_door_id)]))
 
     if not opener_suppressor.is_Empty():
         opener_suppressor_opener = beautifier.do(
             sequentialize.do([opener_suppressor, opener])
         )
         dfa_code_list.append(
-            (opener_suppressor_opener, "<opener suppressor + opener>", [ 
-                Op.GotoDoorId(LOOP_door_id)
-             ]))
+            (opener_suppressor_opener, "<opener suppressor + opener>", True, [ 
+                Op.GotoDoorId(LOOP_door_id)]))
 
     #___________________________________________________________________________
     # NOTE 'AllowConstTermsF=False':
@@ -98,11 +92,9 @@ def do(ModeName, CaMap,
     # as 'column_n += (current position - lexeme start) * const.' is fine.
     #___________________________________________________________________________
     count_cmd_factory = CountCmdFactory(ModeName, CaMap, AllowConstTermsF=False)
-    dfa_code_list = [
-        (dfa, name, True, cmd_list) for dfa, name, cmd_list in dfa_code_list
-    ]
-    dfa_code_list = insertCountCmdList(count_cmd_factory, dfa_code_list, 
-                                       BeatifyF=False)
+    dfa_code_list     = insertCountCmdList(count_cmd_factory, dfa_code_list, 
+                                           BeatifyF=False)
+    count_cmd_factory.run_time_counter_f = True # See PasspartoutCounterCall
 
     on_before_entry = OpList(
         Op.Assign(E_R.LexemeStartP, E_R.InputP),
@@ -112,8 +104,6 @@ def do(ModeName, CaMap,
                                          ReloadState, dial_db, 
                                          OnBeforeEntry  = on_before_entry,
                                          OnBeforeReload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName))
-
-    count_cmd_factory.run_time_counter_f = True # See PasspartoutCounterCall
 
     terminal_list = [
         TerminalCmdList(dfa.get_id(), code, name, dial_db)
