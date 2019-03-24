@@ -3,7 +3,7 @@ from   quex.engine.analyzer.terminal.factory                import CountCmdFacto
 from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
 from   quex.engine.loop.loop_map                            import MiniTerminalGotoLoopEntry
 from   quex.engine.loop.common                              import OpList_on_before_reload_if_lexeme_is_not_maintained, \
-                                                                   dfa_code_list_to_analyzer
+                                                                   dfa_code_list_to_analyzer, insertCountCmdList
 from   quex.engine.misc.tools                               import typed
 from   quex.engine.operations.operation_list                import Op, OpList
 from   quex.engine.state_machine.core                       import DFA
@@ -90,60 +90,13 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     #___________________________________________________________________________
     count_cmd_factory = CountCmdFactory(ModeName, CaMap, AllowConstTermsF=False)
 
-    INDENTATION_dfa_code_list = [
-        (badspace, "<bad indentation_character>",
-             count_cmd_factory.get(badspace) + [ 
-             Op.IndentationBadHandlerCall(ModeName),
-             Op.Assign(E_R.LexemeStartP, E_R.InputP),
-             Op.ReturnFromLexicalAnalysis()
-         ]),
-        (whitespace, "<whitespace>",
-             count_cmd_factory.get(whitespace) + [
-             Op.Assign(E_R.LexemeStartP, E_R.InputP),
-             Op.GotoDoorId(AFTER_INDENTATION_door_id),
-         ])
-    ]
-    dial_db.mark_address_as_gotoed(AFTER_INDENTATION_door_id.related_address)
+    INDENTATION_dfa_code_list       = _until_first_non_whitspace(badspace, whitespace, 
+                                                                 ModeName, AFTER_INDENTATION_door_id, 
+                                                                 count_cmd_factory, dial_db)
 
-    accept_nothing = DFA.Nothing()
-    AFTER_INDENTATION_dfa_code_list = [
-        (accept_nothing, "<accept_on_nothing>", [
-            # No counting required; input pointer is reset.
-            Op.IndentationHandlerCall(ModeName),
-            Op.Assign(E_R.LexemeStartP, E_R.InputP),
-            Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
-         ]),
-        (newline, "<newline>",
-             count_cmd_factory.get(newline) + [
-             Op.GotoDoorId(INDENTATION_door_id)
-         ])
-    ]
-
-    if suppressed_newline:
-        AFTER_INDENTATION_dfa_code_list.append(
-            (suppressed_newline, "<suppressed_newline>",
-                 count_cmd_factory.get(suppressed_newline) + [
-                 Op.GotoDoorId(INDENTATION_door_id)
-            ])
-        )
-    
-    if suspend_list:
-        AFTER_INDENTATION_dfa_code_list.append(
-            (union.do(suspend_list), "<union_of_suspend_list>", [
-                # No counting required; input pointer is reset.
-                Op.Assign(E_R.InputP, E_R.LexemeStartP),
-                Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
-             ])
-        )
-
-    def _beautify(DfaCodeList):
-        return [ 
-            (beautifier.do(dfa), name, code) 
-            for dfa, name, code in DfaCodeList if dfa is not None 
-        ]
-
-    INDENTATION_dfa_code_list       = _beautify(INDENTATION_dfa_code_list)
-    AFTER_INDENTATION_dfa_code_list = _beautify(AFTER_INDENTATION_dfa_code_list)
+    AFTER_INDENTATION_dfa_code_list = _on_first_non_whitespace(newline, suppressed_newline, suspend_list,
+                                                               ModeName, INDENTATION_door_id, 
+                                                               count_cmd_factory, dial_db)
 
     on_before_entry = OpList(Op.Assign(E_R.LexemeStartP, E_R.InputP))
     count_cmd_factory.run_time_counter_f = True # See PasspartoutCounterCall
@@ -171,6 +124,57 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
            set([]), \
            count_cmd_factory.run_time_counter_f
         
+def _until_first_non_whitspace(badspace, whitespace, ModeName, AFTER_INDENTATION_door_id, count_cmd_factory, dial_db):
+    result = []
+    if badspace:
+        result.append((badspace, "<bad indentation_character>", True, [
+             Op.IndentationBadHandlerCall(ModeName),
+             Op.Assign(E_R.LexemeStartP, E_R.InputP),
+             Op.ReturnFromLexicalAnalysis()]))
+
+    result.append((whitespace, "<whitespace>", True, [
+        Op.Assign(E_R.LexemeStartP, E_R.InputP),
+        Op.GotoDoorId(AFTER_INDENTATION_door_id)]))
+    dial_db.mark_address_as_gotoed(AFTER_INDENTATION_door_id.related_address)
+
+    return insertCountCmdList(count_cmd_factory, result)
+
+def _on_first_non_whitespace(newline, suppressed_newline, suspend_list,
+                             ModeName, INDENTATION_door_id, 
+                             count_cmd_factory, dial_db):
+    accept_nothing = DFA.Nothing()
+    result = [
+        (accept_nothing, "<accept_on_nothing>", False, [
+            # No counting required; input pointer is reset.
+            Op.IndentationHandlerCall(ModeName),
+            Op.Assign(E_R.LexemeStartP, E_R.InputP),
+            Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+         ])
+    ]
+    result.append(
+        (newline, "<newline>", True, [
+             Op.GotoDoorId(INDENTATION_door_id)
+         ])
+    )
+
+    if suppressed_newline:
+        result.append(
+            (suppressed_newline, "<suppressed_newline>", True, [
+                 Op.GotoDoorId(INDENTATION_door_id)
+            ])
+        )
+    
+    if suspend_list:
+        result.append(
+            (union.do(suspend_list), "<union_of_suspend_list>", False, [
+                # No counting required; input pointer is reset.
+                Op.Assign(E_R.InputP, E_R.LexemeStartP),
+                Op.GotoDoorId(DoorID.continue_without_on_after_match(dial_db))
+             ])
+        )
+
+    return insertCountCmdList(count_cmd_factory, result)
+
 def _add_pair(psml, SmOriginal, Name, dial_db):
     """Add a state machine-terminal pair to 'psml'. A terminal is generated
     which transits to 'INDENTATION_HANDLER'. The state machine is cloned

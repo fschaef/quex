@@ -511,13 +511,11 @@ demo/TEST                                                            <no date>
     C and C++ Makefiles
         makefile-diff.sh .............................................[OK]
     Same build results Makefile vs. CMakeLists.txt
-        same-build-results.sh ........................[KEYBOARD_INTERRUPT]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] same-build-results.sh
+        same-build-results.sh ........................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -995,16 +993,16 @@ quex/TESTS/bof-eos-context/TEST                                      <no date>
 quex/TESTS/code/TEST                                                 <no date>
 -------------------------------------------------------------------------------
  * Check that 'Lexeme' macro is not used.
-        no-use-of-lexeme-macro.sh ..................................[FAIL]
+        no-use-of-lexeme-macro.sh ....................................[OK]
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ................................................[OK]
+        git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .....................................[FAIL]
+                          real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ..........................................[FAIL]
+        pyflakes-check.sh ............................[KEYBOARD_INTERRUPT]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1021,8 +1019,7 @@ quex/TESTS/code/TEST                                                 <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] no-use-of-lexeme-macro.sh
-    [FAIL] function-check.sh _ real
+    [FAIL] git-status.sh
     [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
@@ -2082,9 +2079,12 @@ quex/engine/state_machine/TEST                                       <no date>
                                                                                
 quex/input/files/TEST                                                <no date>
 -------------------------------------------------------------------------------
- * 
+
+ * Pattern-Action Pairs:
+
+    abridgement
         abridgement.py ...............................................[OK]
- * 
+    keyword_list
         keyword_list.py ..............................................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 
@@ -3609,9 +3609,9 @@ SUMMARY:
            240     [OK] TEST                                                          
            59      [OK] demo/C/TEST                                                   
            59      [OK] ..../Cpp/TEST                                                 
-        1  4     [FAIL] ..../TEST                                                     
+           4       [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        3  10    [FAIL] ........../code/TEST                                          
+        2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3670,11 +3670,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _____           
-    |  ___|_ _(_) |___     / ||___  |    __  __
-    | |_ / _` | | / __|    | |   / /     \ \/ /
-    |  _| (_| | | \__ \    | |  / /       >  < 
-    |_|  \__,_|_|_|___/    |_| /_/       /_/\_\
+     _____     _ _          _  ____             
+    |  ___|_ _(_) |___     / || ___|      __  __
+    | |_ / _` | | / __|    | ||___ \      \ \/ /
+    |  _| (_| | | \__ \    | | ___) |      >  < 
+    |_|  \__,_|_|_|___/    |_||____/      /_/\_\
                                                                    (1825 tests)
 
 ===============================================================================

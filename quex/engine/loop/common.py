@@ -1,7 +1,8 @@
-from   quex.engine.operations.operation_list      import Op, OpList
-import quex.engine.analyzer.core                  as     analyzer_generator
-import quex.engine.analyzer.engine_supply_factory as     engine
-from   quex.constants                             import E_R
+from   quex.engine.operations.operation_list          import Op, OpList
+import quex.engine.state_machine.algorithm.beautifier as     beautifier
+import quex.engine.analyzer.core                      as     analyzer_generator
+import quex.engine.analyzer.engine_supply_factory     as     engine
+from   quex.constants                                 import E_R
 
 def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName):
     return OpList(
@@ -31,18 +32,20 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, ReloadState, dial_db, OnBef
     assert analyzer.state_machine_id == DfaIndex
     return analyzer
 
-def insertCountCmdList(DfaCodeList):
+def insertCountCmdList(count_cmd_factory, DfaCodeList, BeatifyF=True):
     """For each entry in 'DfaCodeList' add the column-line number counting commands
     to the list which are appropriate for the according DFA. 
 
     The third element of the list tells whether count commands need to be inserted.
     """
-    def _do(InsertF, cmd_list):
-        if InsertF: cmd_list[:0] = count_cmd_factory.get(dfa)
-        return cmd_list
+    def _do(dfa, name, insert_count_commands_f, cmd_list):
+        if insert_count_commands_f:
+            cmd_list[:0] = count_cmd_factory.get(dfa)
+        if BeatifyF: return beautifier.do(dfa), name, cmd_list
+        else:        return dfa, name, cmd_list
 
     return [
-        (dfa, name, _do(insert_count_commands_f, cmd_list))
+        _do(dfa, name, insert_count_commands_f, cmd_list)
         for dfa, name, insert_count_commands_f, cmd_list in DfaCodeList
     ]
 

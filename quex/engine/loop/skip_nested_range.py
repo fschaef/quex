@@ -2,7 +2,7 @@ from   quex.engine.analyzer.terminal.factory                import CountCmdFacto
 from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
 from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.loop.common                              import OpList_on_before_reload_if_lexeme_is_not_maintained, \
-                                                                   dfa_code_list_to_analyzer
+                                                                   dfa_code_list_to_analyzer, insertCountCmdList
 from   quex.engine.misc.interval_handling                   import NumberSet
 from   quex.engine.counter                                  import CountActionMap
 from   quex.engine.operations.operation_list                import Op, OpList
@@ -99,9 +99,10 @@ def do(ModeName, CaMap,
     #___________________________________________________________________________
     count_cmd_factory = CountCmdFactory(ModeName, CaMap, AllowConstTermsF=False)
     dfa_code_list = [
-        (dfa, name, count_cmd_factory.get(dfa) + op_list)
-        for dfa, name, op_list in dfa_code_list
+        (dfa, name, True, cmd_list) for dfa, name, cmd_list in dfa_code_list
     ]
+    dfa_code_list = insertCountCmdList(count_cmd_factory, dfa_code_list, 
+                                       BeatifyF=False)
 
     on_before_entry = OpList(
         Op.Assign(E_R.LexemeStartP, E_R.InputP),
