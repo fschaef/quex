@@ -170,6 +170,12 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Bu
 
     QUEX_NAME(Buffer_event_callbacks) event;
 
+#   if defined(QUEX_OPTION_DEBUG_SHOW_EXT)
+    void                 (*brief_trace_output)(const struct QUEX_NAME(Buffer_tag)* me,
+                                               QUEX_TYPE_LEXATOM** position_register,
+                                               const size_t        PositionRegisterN);
+#   endif
+
 } QUEX_NAME(Buffer);
 
 typedef struct {

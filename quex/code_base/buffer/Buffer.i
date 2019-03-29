@@ -33,6 +33,11 @@ QUEX_INLINE void      QUEX_NAME(Buffer_on_before_buffer_change_DEFAULT)(void*  a
                                                                         const  QUEX_TYPE_LEXATOM*, 
                                                                         const  QUEX_TYPE_LEXATOM*);
 QUEX_INLINE void      QUEX_NAME(Buffer_member_functions_assign)(QUEX_NAME(Buffer)* me);
+#ifdef QUEX_OPTION_DEBUG_SHOW_EXT
+QUEX_INLINE void      QUEX_NAME(Buffer_brief_trace_output)(const QUEX_NAME(Buffer)*  me,
+                                                           QUEX_TYPE_LEXATOM**       position_register, 
+                                                           const size_t              PositionRegisterN);
+#endif
 
 QUEX_INLINE void
 QUEX_NAME(Buffer_construct)(QUEX_NAME(Buffer)*        me, 
@@ -80,6 +85,10 @@ QUEX_NAME(Buffer_member_functions_assign)(QUEX_NAME(Buffer)* me)
     me->content_begin       = QUEX_NAME(Buffer_memory_content_begin);
     me->content_end         = QUEX_NAME(Buffer_memory_content_end);
     me->content_size        = QUEX_NAME(Buffer_memory_content_size);
+
+#   if defined(QUEX_OPTION_DEBUG_SHOW_EXT)
+    me->brief_trace_output   = QUEX_NAME(Buffer_brief_trace_output);
+#   endif
 }
 
 QUEX_INLINE QUEX_TYPE_LEXATOM*   QUEX_NAME(Buffer_memory_begin)(const QUEX_NAME(Buffer)* me) { return me->_memory._front; }
@@ -491,13 +500,17 @@ QUEX_NAME(Buffer_pointers_add_offset)(QUEX_NAME(Buffer)*  me,
 }
 
 QUEX_INLINE QUEX_TYPE_LEXATOM*
-QUEX_NAME(Buffer_get_min_position_without_lexeme_start_p)(QUEX_NAME(Buffer)* me, 
+QUEX_NAME(Buffer_get_min_position_without_lexeme_start_p)(QUEX_NAME(Buffer)*  me, 
                                                           QUEX_TYPE_LEXATOM** position_register, 
-                                                          const size_t PositionRegisterN)
+                                                          const size_t        PositionRegisterN)
 /* Determines the earliest position in the buffer that needs to be maintained
  * for acceptance position / post context recovery. That is,
  *
  *         IT IS ASSUMED THAT THE LEXEME DOES NOT HAVE TO BE MAINTAINED!
+ *_____________________________________________________________________________
+ * NOTE: POSSIBLY, THE EXACT POSITION OF ACCEPTANCES OS OPTIMIZED AWAY, SO    *
+ *       THAT IT MAY NOT BE STORED. THIS FUNCTION IS NOT SAFE AGAINST THAT.   *
+ *_____________________________________________________________________________
  *
  * If an input position is set, it must lie in between the lexeme start pointer
  * and the current input pointer. Only those are considered. The 'smallest' one
@@ -517,15 +530,73 @@ QUEX_NAME(Buffer_get_min_position_without_lexeme_start_p)(QUEX_NAME(Buffer)* me,
     QUEX_TYPE_LEXATOM*  relevant_begin_p = me->_lexeme_start_p ? me->_lexeme_start_p 
                                            : QUEX_NAME(Buffer_memory_content_begin)(me);
     QUEX_TYPE_LEXATOM*  relevant_end_p   = me->_read_p;
+    QUEX_TYPE_LEXATOM*  p                = (QUEX_TYPE_LEXATOM*)0;
 
     QUEX_NAME(Buffer_assert_pointers_in_range)(me);
 
     for(pit = Begin; pit != End; ++pit) {
-        if( *pit < relevant_begin_p || *pit >= relevant_end_p ) continue;
-        if( min_position > *pit ) min_position = *pit;
+        p = *pit - 1;
+        if( p < relevant_begin_p || p >= relevant_end_p ) continue;
+        if( min_position > p ) min_position = p;
     }
     return min_position ? min_position : relevant_end_p;
 }
+
+#if defined(QUEX_OPTION_DEBUG_SHOW_EXT)
+QUEX_INLINE void
+QUEX_NAME(Buffer_brief_trace_output)(const QUEX_NAME(Buffer)*  me, 
+                                     QUEX_TYPE_LEXATOM**       position_register, 
+                                     const size_t              PositionRegisterN)
+{
+    /* lexatom_index --> position in the input stream
+     * offset        --> offset from the buffer's first content lexatom       */
+    const int buffer_lexatom_index_at_begin          = (int)(me->input.lexatom_index_begin);
+    const int buffer_lexatom_index_at_end            = (int)(me->input.lexatom_index_begin + me->content_size(me));
+    const int buffer_free_space_at_end_in_lexatoms   = (int)(me->content_space_size(me)    - me->content_size(me));
+    const int lexeme_start_offset                    = (int)(me->_lexeme_start_p           - me->content_begin(me));
+    const int lexeme_start_lexatom_index             = (int)(me->input.lexatom_index_begin + lexeme_start_offset);
+    const int read_position_offset                   = (int)(me->_read_p                   - me->content_begin(me));
+    const int read_position_lexatom_index            = (int)(me->input.lexatom_index_begin + read_position_offset);
+    /* offset of 'end-of-stream' in buffer                                    */
+    char      end_of_stream_offset[32];
+    ptrdiff_t i, offset;
+
+    if( me->input.lexatom_index_end_of_stream != -1 ) {
+        __QUEX_STD_sprintf(end_of_stream_offset, "eos@%i", 
+                           (int)(me->input.lexatom_index_end_of_stream - me->input.lexatom_index_begin));
+    }
+    else {
+        __QUEX_STD_sprintf(end_of_stream_offset, "!eos");
+    }
+
+    __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL, 
+                       "b[%i-%if%i]:%s:l%i@%i:r%i@%i", 
+                       buffer_lexatom_index_at_begin,
+                       buffer_lexatom_index_at_end,
+                       buffer_free_space_at_end_in_lexatoms,
+                       end_of_stream_offset,
+                       lexeme_start_offset,
+                       lexeme_start_lexatom_index,
+                       read_position_offset,
+                       read_position_lexatom_index);
+
+    if( PositionRegisterN == 0 ) {
+        QUEX_DEBUG_PRINT(":-:"); 
+    }
+    for(i=0;i<(ptrdiff_t)PositionRegisterN;++i) { 
+        if( ! position_register[i] ) {
+            QUEX_DEBUG_PRINT("-:"); 
+        }
+        else {
+            QUEX_DEBUG_PRINT(i == 0 ? "a" : "pc");
+            offset = position_register[i] - me->content_begin(me); 
+            __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL,
+                               "%i@%i:", 
+                               (int)(me->input.lexatom_index_begin + offset), (int)(offset));
+        }
+    }
+}
+#endif
 
 QUEX_NAMESPACE_MAIN_CLOSE
 

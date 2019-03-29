@@ -1,4 +1,5 @@
-import quex.engine.state_machine.algorithm.beautifier       as beautifier
+import quex.engine.state_machine.algorithm.beautifier as beautifier
+import quex.engine.state_machine.algebra.difference   as difference
 from   copy import deepcopy
 
 def tersest_not(Dfa):
@@ -55,3 +56,8 @@ def prolix(Dfa):
     result.clean_up()
     return beautifier.do(result)
 
+def inner_prolix(Dfa):
+    """Matches everything that is matched by 'prolix' except for what is
+    matched by 'Dfa'.
+    """
+    return difference.do(prolix(Dfa), Dfa)

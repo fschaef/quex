@@ -419,6 +419,7 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
     if not SecondModeF:  sm_name = "M"
     else:                sm_name = "M2"
 
+    Lng.debug_unit_name_set(sm_name)
     Setup.analyzer_class_name = "TestAnalyzer"
     Setup.analyzer_name_safe  = "TestAnalyzer"
 

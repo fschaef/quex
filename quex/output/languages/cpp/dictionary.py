@@ -127,7 +127,7 @@ class Language(dict):
         self.__analyzer                           = None
         self.__code_generation_reload_label       = None
         self.__code_generation_on_reload_fail_adr = None
-        self.__debug_unit_name                    = None
+        self.__debug_unit_name                    = "<undefined>"
         assert self.ON_AFTER_MATCH_THEN_RETURN.endswith(";")
         self.__re_FLUSH                          = re.compile(r"\b%s\b" % self.ON_AFTER_MATCH_THEN_RETURN[:-1])
         # NOTE: 'END_OF_STREAM' is not an error, it is the event of input 
@@ -1093,8 +1093,7 @@ class Language(dict):
 
     def STATE_DEBUG_INFO(self, TheState, GlobalEntryF):
         assert isinstance(TheState, Processor)
-        if self.__debug_unit_name is None: name = ""
-        else:                              name = self.__debug_unit_name
+        name = self.__debug_unit_name
 
         if isinstance(TheState, TemplateState):
             return "    __quex_debug_template_state(\"%s\", %i, state_key);\n" \

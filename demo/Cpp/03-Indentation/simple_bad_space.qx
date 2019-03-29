@@ -74,7 +74,7 @@ mode PROGRAM :
 <entry: STRING_READER>
 <exit:  STRING_READER>
 <indentation: /* the default setup will do */
-    [\t ] => bad; 
+    [\t ]+ => bad; 
 >
 <skip: {P_WHITESPACE}>
 {

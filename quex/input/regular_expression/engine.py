@@ -571,6 +571,18 @@ def snap_two_or_union_of_more_state_machines(Func, stream, PatternDict, Name, Cm
 
     return Func(sm0, sm1)
 
+def snap_first(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "complement operator", "Not")
+    if len(pattern_list) == 1: tmp = pattern_list[0]
+    else:                      tmp = union.do(pattern_list)
+    return cut.first(tmp)
+
+def snap_not_first(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "complement operator", "Not")
+    if len(pattern_list) == 1: tmp = pattern_list[0]
+    else:                      tmp = union.do(pattern_list)
+    return cut.first_complement(tmp, Setup.buffer_encoding.source_set)
+
 def snap_cut_begin(stream, PatternDict):
     return snap_two_or_union_of_more_state_machines(cut.cut_begin,
                                                     stream, PatternDict,
@@ -915,6 +927,9 @@ CommandDB = {
    "NotBegin":     snap_not_begin,
    "NotEnd":       snap_not_end,
    "NotIn":        snap_not_in,
+   #
+   "First":        snap_first,
+   "NotFirst":     snap_not_first,
    #
    "CutBegin":     snap_cut_begin,
    "CutEnd":       snap_cut_end,

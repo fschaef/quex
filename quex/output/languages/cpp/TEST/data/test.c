@@ -10,7 +10,14 @@ Lexer_TEST_MODE_counter_on_arbitrary_lexeme(struct Lexer_tag* me, Lexer_lexatom_
     Lexer_goto_label_t target_state_else_index = (Lexer_goto_label_t)-1;
     Lexer_goto_label_t target_state_index      = (Lexer_goto_label_t)-1;
     Lexer_lexatom_t*   loop_restart_p          = (Lexer_lexatom_t*)0x0;
+#ifdef QUEX_OPTION_DEBUG_SHOW_EXT
+    Lexer_lexatom_t** position = (Lexer_lexatom_t**)0;
+    const size_t        PositionRegisterN = 0;
+#endif
     (void)me;
+#ifdef QUEX_OPTION_DEBUG_SHOW_EXT
+    (void)position; (void)PositionRegisterN;
+#endif
     me->counter._column_number_at_begin = me->counter._column_number_at_end;    me->counter._line_number_at_begin = me->counter._line_number_at_end;    /* Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)
      * => Caller does not need to check
      * BUT, if so quit immediately after 'shift values'.
@@ -30,7 +37,7 @@ _29:
     loop_restart_p = (me->buffer._read_p);
 
 
-    __quex_debug_init_state("", 18);
+    __quex_debug_init_state("TEST_MODE::Counter", 18);
 switch( input ) {
 case 0x9: goto _3;
 case 0xA: goto _2;

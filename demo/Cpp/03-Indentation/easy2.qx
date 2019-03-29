@@ -21,10 +21,10 @@ mode END_OF_FILE : <inheritable: only>
 
 mode PROGRAM : END_OF_FILE
 <indentation: 
-  [.]+   => whitespace;
-  [ \t]  => bad;
-  "^"    => suppressor;
-  "%%"   => suspend;
+  [.]+                  => whitespace;
+  ([ ]+[\t])|([\t]+[ ]) => bad; // do not allow to mix tabs and spaces
+  "^"                   => suppressor;
+  "%%"                  => suspend;
 >
 <skip:       {P_WHITESPACE}>
 <skip_range: "%%" "\n">

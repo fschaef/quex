@@ -27,20 +27,42 @@ $$-----------------------------------------------------------------------------
 
 $$INC: buffer/Buffer_print$$
 
-#   define __quex_debug(Str)                                        \
+#   define __QUEX_TRACE()                                 \
+           QUEX_DEBUG_PRINT2("%s:%i:", __FILE__, (int)__LINE__); \
+           me->buffer.brief_trace_output(&me->buffer, position, PositionRegisterN); \
+           QUEX_DEBUG_PRINT("\t");
+
+/* TODO: Remove 'plain_debug' if unused. */
+#   define __quex_plain_debug(Str)                                        \
            __QUEX_PRINT_SOURCE_POSITION();                          \
            QUEX_DEBUG_PRINT(Str) 
-#   define __quex_debug1(Str)                                       \
+#   define __quex_plain_debug1(Str)                                       \
            __QUEX_PRINT_SOURCE_POSITION();                          \
            QUEX_DEBUG_PRINT1("%s\n", (Str))
-#   define __quex_debug2(FormatStr, Arg)                            \
+#   define __quex_plain_debug2(FormatStr, Arg)                            \
            __QUEX_PRINT_SOURCE_POSITION();                          \
            QUEX_DEBUG_PRINT1(FormatStr "\n", Arg)
-#   define __quex_debug3(FormatStr, Arg0, Arg1)                     \
+#   define __quex_plain_debug3(FormatStr, Arg0, Arg1)                     \
            __QUEX_PRINT_SOURCE_POSITION();                          \
            QUEX_DEBUG_PRINT2(FormatStr "\n", Arg0, Arg1)
-#   define __quex_debug4(FormatStr, Arg0, Arg1, Arg2)               \
+#   define __quex_plain_debug4(FormatStr, Arg0, Arg1, Arg2)               \
            __QUEX_PRINT_SOURCE_POSITION();                          \
+           QUEX_DEBUG_PRINT3(FormatStr "\n", Arg0, Arg1, Arg2)
+
+#   define __quex_debug(Str)                                        \
+           __QUEX_TRACE();                                          \
+           QUEX_DEBUG_PRINT(Str) 
+#   define __quex_debug1(Str)                                       \
+           __QUEX_TRACE();                                          \
+           QUEX_DEBUG_PRINT1("%s\n", (Str))
+#   define __quex_debug2(FormatStr, Arg)                            \
+           __QUEX_TRACE();                                          \
+           QUEX_DEBUG_PRINT1(FormatStr "\n", Arg)
+#   define __quex_debug3(FormatStr, Arg0, Arg1)                     \
+           __QUEX_TRACE();                                          \
+           QUEX_DEBUG_PRINT2(FormatStr "\n", Arg0, Arg1)
+#   define __quex_debug4(FormatStr, Arg0, Arg1, Arg2)               \
+           __QUEX_TRACE();                                          \
            QUEX_DEBUG_PRINT3(FormatStr "\n", Arg0, Arg1, Arg2)
 
 #   define __QUEX_PRINT_CHAR(C)                             \
@@ -57,13 +79,11 @@ $$INC: buffer/Buffer_print$$
            QUEX_DEBUG_PRINT("\n");
 
 #   define __quex_debug_core(DebugUnit, StateIdx, Message)           \
-           __quex_debug4("%s:state %i ____%s", DebugUnit, (int)(StateIdx), (Message)) 
+           __quex_debug4("%s:state %i %s ____", DebugUnit, (int)(StateIdx), (Message)) 
 
 #   define __quex_debug_input(StateIdx)                              \
            __quex_debug("input:           ");                        \
            __QUEX_PRINT_CHAR(*(me->buffer._read_p));                 \
-           __quex_debug2("input position:  %i",                      \
-                         (int)(me->buffer._read_p - me->buffer.content_begin(&me->buffer) + QUEX_NAME(Buffer_input_lexatom_index_begin)(&me->buffer))); \
            __quex_optional_statistics((StateIdx))
 
 #   define __quex_debug_path_walker_core(DebugUnit, PathWalkerIdx, PathBase, PathIterator, Message)             \
@@ -85,7 +105,7 @@ $$INC: buffer/Buffer_print$$
            __quex_debug_input(StateIdx)
 
 #   define __quex_debug_init_state(DebugUnit, StateIdx) \
-           __quex_debug_core(DebugUnit, StateIdx, "___________________________( Init State )"); \
+           __quex_debug_core(DebugUnit, StateIdx, "__________( Init State )"); \
            __quex_debug_input(StateIdx)
 
 #   define __quex_debug_path_walker_state(DebugUnit, PathWalkerIdx, PathBase, PathIterator)               \

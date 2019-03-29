@@ -1,4 +1,6 @@
 Next Release:
+()  Avoid "goto ..; goto ..;"
+()  UTs for suppressors in skip-nested-range and skip-range
 ()  UT that '_on_indentation()' is only generated for Mode with indentation handling.
 ()  reconsider 'required_support_indentation_count()
 ()  n-dedent => if not token repetition, token-queue size >= indentation stack size

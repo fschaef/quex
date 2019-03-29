@@ -118,15 +118,16 @@ class DFA(object):
         else:                                                 return True
 
     @staticmethod
-    def Any():
+    def Any(CompleteSet=None):
         """'Any' <=> matches any character.
                                             .---.                 .===. 
                                             |   |--- any char --->| A |
                                             '---'                 '==='
 
         """
+        if CompleteSet is None: CompleteSet = NumberSet_All()
         result = DFA()
-        result.add_transition(result.init_state_index, NumberSet_All(), AcceptanceF=True)
+        result.add_transition(result.init_state_index, CompleteSet, AcceptanceF=True)
         return result
 
     @staticmethod

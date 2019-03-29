@@ -14,6 +14,7 @@ import quex.engine.state_machine.algorithm.beautifier       as     beautifier
 from   quex.engine.counter                                  import IndentationCount_Pre, \
                                                                    CountActionMap
 from   quex.constants                                       import E_R
+import quex.blackboard as blackboard
 
 from   itertools import chain
 
@@ -71,23 +72,8 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     INDENTATION_door_id       = DoorID.state_machine_entry(INDENTATION_sm_idx, dial_db)
     AFTER_INDENTATION_sm_idx  = get_state_machine_id()
     AFTER_INDENTATION_door_id = DoorID.state_machine_entry(AFTER_INDENTATION_sm_idx, dial_db)
+    ON_RELOAD_FAILURE_door_id = None # Nothing special to be done
 
-    #___________________________________________________________________________
-    # NOTE 'AllowConstTermsF=False':
-    # Reload ignores and resets the lexeme start position. A counting expression 
-    # that states something like:
-    #
-    #                 dfa matches => column_n + 5
-    #
-    # is wrong because on the way to the lexeme match a reload may have happened
-    # which already incremented the column_n to an extend. For example, if the 
-    # reload happend after the third character, then before reload 'column_n += 3'. 
-    # If upon match the 'column_n += 5', the total increment of 8 would have been
-    # applied. This is wrong.
-    #
-    # However, an expression that respects the new position of lexeme start, such
-    # as 'column_n += (current position - lexeme start) * const.' is fine.
-    #___________________________________________________________________________
     count_cmd_factory = CountCmdFactory(ModeName, CaMap, AllowConstTermsF=False)
 
     INDENTATION_dfa_code_list       = _until_first_non_whitspace(badspace, whitespace, 
@@ -104,11 +90,13 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     reload_state = ReloadState
     # If the reload state is created, all analyzers shall use the same
     INDENTATION_analyzer       = dfa_code_list_to_analyzer(INDENTATION_dfa_code_list, INDENTATION_sm_idx, 
+                                                           ON_RELOAD_FAILURE_door_id,
                                                            reload_state, dial_db, 
                                                            OnBeforeEntry  = on_before_entry,
                                                            OnBeforeReload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName))
     reload_state               = INDENTATION_analyzer.reload_state
     AFTER_INDENTATION_analyzer = dfa_code_list_to_analyzer(AFTER_INDENTATION_dfa_code_list, AFTER_INDENTATION_sm_idx, 
+                                                           ON_RELOAD_FAILURE_door_id,
                                                            reload_state, dial_db)
 
     analyzer_list = [
@@ -120,9 +108,7 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
         for dfa, name, code in chain(INDENTATION_dfa_code_list, AFTER_INDENTATION_dfa_code_list)
     ]
 
-    return analyzer_list, terminal_list, \
-           set([]), \
-           count_cmd_factory.run_time_counter_f
+    return analyzer_list, terminal_list, set(), count_cmd_factory.run_time_counter_f
         
 def _until_first_non_whitspace(badspace, whitespace, ModeName, AFTER_INDENTATION_door_id, count_cmd_factory, dial_db):
     result = []

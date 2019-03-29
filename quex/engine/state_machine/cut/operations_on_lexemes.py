@@ -5,8 +5,26 @@ from   quex.engine.state_machine.state.target_map_ops   import get_intersection_
                                                                get_intersection_line_up
 import quex.engine.state_machine.algorithm.beautifier   as     beautifier
 from   quex.engine.misc.tree_walker                     import TreeWalker
+from   quex.engine.misc.interval_handling               import NumberSet
 
 from   copy        import copy
+
+def first(A_list):
+    """Create a DFA, that solely accepts on the first transitions of the DFAs in
+    'A_list'.
+    """
+    first_set = NumberSet.from_union_of_iterable([
+            dfa.get_beginning_character_set() for dfa in A_list])
+    return DFA.from_character_set(first_set) 
+
+def first_complement(A_list, CompleteSet):
+    """Create a DFA, that solely accepts on characters that are not in any of the 
+    first transitions of the DFAs in 'A_list'.
+    """
+    first_set = NumberSet.from_union_of_iterable([
+            dfa.get_beginning_character_set() for dfa in A_list])
+    not_first_set = first_set.get_complement(CompleteSet)
+    return DFA.from_character_set(not_first_set) 
 
 def cut_begin(A, B):
     """PURPOSE: Generate a modified DFA based on A:

@@ -44,6 +44,7 @@ def get(CaMap, ModeName):
                                        by the 'function name'.
     ---------------------------------------------------------------------------
     """
+    Lng.debug_unit_name_set("%s::Counter" % ModeName)
     if not required_counter():
         return ""
 
@@ -106,9 +107,18 @@ def __frame(FunctionName, CodeTxt, IteratorName, DoorIdReturn, dial_db):
 
         # Following function refers to the global 'variable_db'
         txt.append(Lng.VARIABLE_DEFINITIONS(variable_db))
+        txt.extend([
+            "#ifdef QUEX_OPTION_DEBUG_SHOW_EXT\n",
+            "    QUEX_TYPE_LEXATOM** position = (QUEX_TYPE_LEXATOM**)0;\n",
+            "    const size_t        PositionRegisterN = 0;\n",
+            "#endif\n"
+        ])
 
         txt.extend([
             "    (void)me;\n",
+            "#ifdef QUEX_OPTION_DEBUG_SHOW_EXT\n",
+            "    (void)position; (void)PositionRegisterN;\n",
+            "#endif\n",
              Lng.COUNTER_SHIFT_VALUES(),
             "%s" % Lng.ML_COMMENT("Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)\n"
                                   "=> Caller does not need to check\n"

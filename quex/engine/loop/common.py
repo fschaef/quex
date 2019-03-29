@@ -13,15 +13,16 @@ def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName):
             # Temporarily set 'InputP' to the end position).
             # Set '_lexeme_start_p' to position where new content is to be filled.
             # Reset InputP to its old position.
-            Op.PasspartoutCounterCall(ModeName, E_R.MinRequiredBufferPositionWithoutLexemeStartP),
-            Op.Assign(E_R.LexemeStartP, E_R.MinRequiredBufferPositionWithoutLexemeStartP)
+            Op.PasspartoutCounterCall(ModeName, E_R.InputP),
+            Op.Assign(E_R.LexemeStartP, E_R.InputP),
         )
     else:
         return OpList(
-            Op.Assign(E_R.LexemeStartP, E_R.MinRequiredBufferPositionWithoutLexemeStartP)
+            Op.Assign(E_R.LexemeStartP, E_R.InputP)
         )
 
-def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, ReloadState, dial_db, OnBeforeEntry=None, OnBeforeReload=None):
+def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, ReloadState, 
+                              dial_db, OnBeforeEntry=None, OnBeforeReload=None):
     def _get_dfa_list(DfaCodeList):
         result = [ dfa for dfa, name, code in DfaCodeList ]
         assert not any(dfa.has_orphaned_states() for dfa in result)
@@ -35,6 +36,7 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, ReloadState, dial_db, OnBef
                                      StateMachineId         = DfaIndex,
                                      OnBeforeEntry          = OnBeforeEntry,
                                      OnBeforeReload         = OnBeforeReload,
+                                     OnReloadFailureDoorId  = OnReloadFailureDoorId,
                                      AlllowInitStateAcceptF = True)
     assert analyzer.state_machine_id == DfaIndex
     return analyzer
@@ -45,6 +47,22 @@ def insertCountCmdList(count_cmd_factory, DfaCodeList, BeatifyF=True):
 
     The third element of the list tells whether count commands need to be inserted.
     """
+    #___________________________________________________________________________
+    # NOTE 'AllowConstTermsF=False':
+    # Reload ignores and resets the lexeme start position. A counting expression 
+    # that states something like:
+    #
+    #                 dfa matches => column_n + 5
+    #
+    # is wrong because on the way to the lexeme match a reload may have happened
+    # which already incremented the column_n to an extend. For example, if the 
+    # reload happend after the third character, then before reload 'column_n += 3'. 
+    # If upon match the 'column_n += 5', the total increment of 8 would have been
+    # applied. This is wrong.
+    #
+    # However, an expression that respects the new position of lexeme start, such
+    # as 'column_n += (current position - lexeme start) * const.' is fine.
+    #___________________________________________________________________________
     def _do(dfa, name, insert_count_commands_f, cmd_list):
         if insert_count_commands_f:
             cmd_list[:0] = count_cmd_factory.get(dfa)
