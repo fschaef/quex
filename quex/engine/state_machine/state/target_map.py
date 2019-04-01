@@ -47,8 +47,7 @@ class TargetMap:
             # Do not set default value 'TriggerMap={}' since this creates the same
             # default object for all calls of this function.
             self.__db = {}
-
-        self.__epsilon_target_index_list = [] # array.array("l", [])
+        self.__epsilon_target_index_list = [] 
 
     def is_empty(self):
         return not self.__db and not self.__epsilon_target_index_list

@@ -570,7 +570,7 @@ QUEX_NAME(Buffer_brief_trace_output)(const QUEX_NAME(Buffer)*  me,
     }
 
     __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL, 
-                       "b[%i-%if%i]:%s:l%i@%i:r%i@%i", 
+                       "b[%i-%i|+%i]:%s:l%i@%i:r%i@%i", 
                        buffer_lexatom_index_at_begin,
                        buffer_lexatom_index_at_end,
                        buffer_free_space_at_end_in_lexatoms,
@@ -580,19 +580,22 @@ QUEX_NAME(Buffer_brief_trace_output)(const QUEX_NAME(Buffer)*  me,
                        read_position_offset,
                        read_position_lexatom_index);
 
+    QUEX_DEBUG_PRINT(":"); 
     if( PositionRegisterN == 0 ) {
-        QUEX_DEBUG_PRINT(":-:"); 
+        QUEX_DEBUG_PRINT("-:"); 
     }
-    for(i=0;i<(ptrdiff_t)PositionRegisterN;++i) { 
-        if( ! position_register[i] ) {
-            QUEX_DEBUG_PRINT("-:"); 
-        }
-        else {
-            QUEX_DEBUG_PRINT(i == 0 ? "a" : "pc");
-            offset = position_register[i] - me->content_begin(me); 
-            __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL,
-                               "%i@%i:", 
-                               (int)(me->input.lexatom_index_begin + offset), (int)(offset));
+    else {
+        for(i=0;i<(ptrdiff_t)PositionRegisterN;++i) { 
+            if( ! position_register[i] ) {
+                QUEX_DEBUG_PRINT("?:"); 
+            }
+            else {
+                QUEX_DEBUG_PRINT(i == 0 ? "a" : "pc");
+                offset = position_register[i] - me->content_begin(me); 
+                __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL,
+                                   "%i@%i:", 
+                                   (int)(me->input.lexatom_index_begin + offset), (int)(offset));
+            }
         }
     }
 }

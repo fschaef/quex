@@ -13,6 +13,7 @@ import quex.engine.state_machine.construction.repeat        as     repeat
 from   quex.engine.state_machine.index                      import get_state_machine_id
 import quex.engine.state_machine.algorithm.beautifier       as     beautifier
 import quex.engine.state_machine.algebra.complement_variants as    complement_variants
+import quex.engine.state_machine.algebra.union               as    union
 from   quex.engine.misc.tools                               import typed
 from   quex.blackboard                                      import setup as Setup, Lng
 import quex.blackboard                                      as     blackboard
@@ -40,6 +41,7 @@ def do(ModeName, CaMap,
     closer            = _get_finalized_sm(CloserPattern, CaMap)
     closer_suppressor = _get_finalized_sm(CloserSuppressorPattern, CaMap)
     opener_suppressor = _get_finalized_sm(OpenerSuppressorPattern, CaMap)
+
 
     UNTIL_FIRST_sm_idx  = get_state_machine_id()
     UNTIL_FIRST_door_id = DoorID.state_machine_entry(UNTIL_FIRST_sm_idx, dial_db)
@@ -142,8 +144,13 @@ def _delimiters(opener, closer, opener_suppressor, closer_suppressor,
             (opener_suppressor_opener, "<opener suppressor + opener>", True, [ 
                 Op.GotoDoorId(UNTIL_FIRST_door_id)]))
 
+    delimiter_union_tnot = union.do([
+        complement_variants.inner_prolix(dfa)
+        for dfa, x, x, x in dfa_code_list
+    ])
+
     dfa_code_list.append(
-        (DFA.Any(Setup.buffer_encoding.source_set), "<no delimiter match>", True, [
+        (delimiter_union_tnot, "<no delimiter match>", True, [
             Op.GotoDoorId(UNTIL_FIRST_door_id)
          ]))
 

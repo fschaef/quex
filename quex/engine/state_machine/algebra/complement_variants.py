@@ -59,5 +59,18 @@ def prolix(Dfa):
 def inner_prolix(Dfa):
     """Matches everything that is matched by 'prolix' except for what is
     matched by 'Dfa'.
+    -- never matches what is matched by 'Dfa'
+    -- never steps over something matched by 'Dfa'
+
+    'Nothing' becomes 'Empty'.
     """
-    return difference.do(prolix(Dfa), Dfa)
+    result = Dfa.clone()
+    original_acceptance_state_id_list = result.acceptance_state_index_list()
+
+    # non-acceptance states => acceptance states
+    for si, state in result.states.iteritems():
+        state.set_acceptance(not state.is_acceptance())
+
+    # remove any transition to a previous acceptance state
+    result.clean_up()
+    return result

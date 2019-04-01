@@ -15,7 +15,7 @@ test_string:1:error: End of file reached while parsing 'indentation' section.
 (4) |[\v\a] => bytespace|
 
 test_string:1:error: Unrecognized specifier 'bytespace'.
-test_string:1:error: Acceptable: whitespace, suspend, newline, suppressor, bad.
+test_string:1:error: Acceptable: bad, newline, suppressor, suspend, whitespace.
 Exception!
 
 (5) |[\v\a] => newline;>|

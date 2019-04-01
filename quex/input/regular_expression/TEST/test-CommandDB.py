@@ -50,6 +50,7 @@ example_db = {
    #
    "TNot":         "\TNot{abc}",
    "Prolix":       "\Prolix{abc}",
+   "InnerProlix":  "\InnerProlix{abc}",
    #
    "Begin":        "\Begin{123 12}",
    "End":          "\End{123 23}",
@@ -57,6 +58,9 @@ example_db = {
    "NotBegin":     "\NotBegin{123 ab3}",
    "NotEnd":       "\NotEnd{123 1bc}",
    "NotIn":        "\NotIn{123 a}",
+   #
+   "First":        "\First{123}",
+   "NotFirst":     "\NotFirst{123}",
    #
    "CutBegin":     "\CutBegin{123 12}",
    "CutEnd":       "\CutEnd{123 23}",

@@ -4,6 +4,39 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+-- Talk about:
+    token { X; }
+
+    // Non-Swallowing-Complement
+    \NotIn{\Universal P}
+    => never steps over P
+    => but, may eat into P
+    => specific condition (TODO):
+       not safe to stop right before P
+       
+    // Non-Byting-Complement
+    \NotEnd{\Universal \Prolix{P}}
+    => never steps over P
+    => never eats into into P
+    => specific condition (TODO):
+       not safe to stop right before P
+
+    // Eat Until Before
+    \Universal/P
+    => stops right before P
+    => does not match if there is no P
+
+    // Eat Until 
+    => stops right after P
+    => does not match if there is no P
+
+    // InnerProxy => eat as much as possible but never byte into pattern
+
+________________________________________________________
+Non-Byting-Complent | Eat-Until 
+
+-- Docu 'debug_print' with detailed info.
+
 -- Documentation on 'First' and 'NotFirst'
 
 -- ColumnN, LineN, ColumnNEnd, LineNEnd as implicit variables in matches.

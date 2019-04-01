@@ -155,7 +155,7 @@ def log_similar(Word, WordList, Comment, Fh_or_Sr=-1, ExitF=True, SuppressCode=N
     if similar_index == -1:
         txt = "Acceptable: "
         length = len(txt)
-        for word in WordList:
+        for word in sorted(WordList):
             L = len(word)
             if length + L > 80: 
                 txt += "\n"; length = 0

@@ -1,10 +1,10 @@
-import quex.engine.misc.error               as     error
-from   quex.engine.misc.file_in             import EndOfStreamException 
-from   quex.engine.state_machine.core       import DFA 
+import quex.engine.misc.error                   as     error
+from   quex.engine.misc.file_in                 import EndOfStreamException 
+from   quex.engine.state_machine.core           import DFA 
 from   quex.input.regular_expression.exception  import RegularExpressionException
-import quex.blackboard                      as     blackboard
-import quex.input.regular_expression.engine as     regex
-from   StringIO import StringIO
+import quex.blackboard                          as     blackboard
+import quex.input.regular_expression.engine     as     regex
+from   StringIO                                 import StringIO
 
 def parse(Txt_or_File, Terminator=None, Name=None, 
           AllowAcceptanceOnNothingF=False, AllowPreContextF=True, 

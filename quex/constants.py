@@ -3,6 +3,8 @@ from   quex.engine.misc.enum  import Enum
 
 INTEGER_MAX = 0x7fffffff
 
+DEFINE_SECTION_COMMAND_SET = set(["\\macro", "\\plot", "\\run"])
+
 # E_Border's speed is critical for performance of NFA to DFA conversion.
 # => implement as class
 # E_Border = Enum("BEGIN", "END", "UNDEFINED", "_DEBUG_Border")

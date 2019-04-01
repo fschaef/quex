@@ -20,22 +20,24 @@ import types
 from   copy import copy
 from   itertools import combinations
 
-class SkipRangeData: 
-    def __init__(self, OpenerPattern, CloserPattern, 
+class SkipRangeData(object): 
+    __slots__ = ("opener_pattern",            "closer_pattern", 
+                 "opener_suppressor_pattern", "closer_suppressor_pattern")
+    def __init__(self, OpenerPattern,     CloserPattern, 
                  OpenerSuppressorPattern, CloserSuppressorPattern):
         # Default: SuppressedCloserSm = \Empty
         # Default: SuppressedOpenerSm = \Empty
         # Suppressed opener is only for skip nested range.
-        self.opener_pattern       = OpenerPattern
-        self.closer_pattern       = CloserPattern
+        self.opener_pattern            = OpenerPattern
+        self.closer_pattern            = CloserPattern
         self.closer_suppressor_pattern = CloserSuppressorPattern
         self.opener_suppressor_pattern = OpenerSuppressorPattern
 
     def clone(self):
-        return SkipRangeData(self.opener_pattern.clone(),
-                             self.closer_pattern.clone(),
-                             self.closer_suppressor_pattern.clone(),
-                             self.opener_suppressor_pattern.clone())
+        return SkipRangeData(OpenerPattern           = self.opener_pattern.clone(),
+                             CloserPattern           = self.closer_pattern.clone(),
+                             OpenerSuppressorPattern = self.opener_suppressor_pattern.clone(),
+                             CloserSuppressorPattern = self.closer_suppressor_pattern.clone())
 
 class Loopers:
     """Loopers -- loops that are integrated into the pattern state machine.

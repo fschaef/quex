@@ -5,4 +5,4 @@ IN:
 OUT:
 
 string:1:error: Member name 'token_it' not allowed in token_type section 'standard'.
-string:1:error: Acceptable: column_n, line_n, id.
+string:1:error: Acceptable: column_n, id, line_n.

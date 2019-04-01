@@ -78,7 +78,8 @@ import quex.engine.misc.utf8               as utf8
 from   quex.output.syntax_elements         import Argument
 
 from   quex.blackboard import setup as Setup
-from   quex.constants  import INTEGER_MAX
+from   quex.constants  import INTEGER_MAX, \
+                              DEFINE_SECTION_COMMAND_SET
 from   quex.input.regular_expression.exception import RegularExpressionException
 
 from   StringIO import StringIO
@@ -414,6 +415,9 @@ def snap_command(stream, PatternDict):
         stream.seek(pos + 1)
         return CommandDB[identifier[0]](stream, PatternDict)
 
+    if "\\%s" % identifier in DEFINE_SECTION_COMMAND_SET:
+        error.log("Found command '\\%s' in regular expression.\n" % identifier \
+                  + "Are there missing closing brackets?", stream)
     error.verify_word_in_list(identifier, [x for x in CommandDB],
                               "Unidentified command '\\%s'." % identifier,
                               stream)
@@ -610,10 +614,16 @@ def snap_tersest_complement(stream, PatternDict):
     return complement_variants.tersest_not(tmp)
 
 def snap_prolix(stream, PatternDict):
-    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "allpath complement operator", "Prolix")
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "prolix", "Prolix")
     if len(pattern_list) == 1: tmp = pattern_list[0]
     else:                      tmp = union.do(pattern_list)
     return complement_variants.prolix(tmp)
+
+def snap_inner_prolix(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "innner prolix", "InnerProlix")
+    if len(pattern_list) == 1: tmp = pattern_list[0]
+    else:                      tmp = union.do(pattern_list)
+    return complement_variants.inner_prolix(tmp)
 
 def snap_begin(stream, PatternDict):
     return snap_two_or_union_of_more_state_machines(derived.is_begin, 
@@ -938,6 +948,7 @@ CommandDB = {
    #
    "TNot":         snap_tersest_complement,
    "Prolix":       snap_prolix,
+   "InnerProlix":  snap_inner_prolix,
    #
    # Edit Distance / Levenstein Distance
    "EdInsert":        snap_ed_insertion,

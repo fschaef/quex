@@ -511,11 +511,13 @@ demo/TEST                                                            <no date>
     C and C++ Makefiles
         makefile-diff.sh .............................................[OK]
     Same build results Makefile vs. CMakeLists.txt
-        same-build-results.sh ........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        same-build-results.sh ..................................[TIME_OUT]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -1159,9 +1161,9 @@ quex/TESTS/event-handling/TEST                                       <no date>
         on_buffer_overflow.qx empty ..................................[OK]
                               trigger ................................[OK]
     Customized 'on_skip_range_open' event
-        on_skip_range_open-customized.qx customized ................[FAIL]
+        on_skip_range_open-customized.qx customized ..................[OK]
     Default 'on_skip_range_open' event
-        on_skip_range_open.qx default ..............................[FAIL]
+        on_skip_range_open.qx default ................................[OK]
     on_bad_lexatom (Encoding CP1006 (table based))
         on_bad_lexatom-table-cp1006.qx bad-cp1006 ....................[OK]
     on_bad_lexatom (Encoding UTF16)
@@ -1227,8 +1229,6 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] on_skip_range_open-customized.qx _ customized
-    [FAIL] on_skip_range_open.qx _ default
     [FAIL] on_bad_lexatom-utf8-loop.qx _ utf8-indent-bad-2nd
                                      \__ utf8-indent-bad-3rd
                                      \__ utf8-indent-comment
@@ -1329,23 +1329,19 @@ quex/TESTS/loop/TEST                                                 <no date>
  * skip-range:
 
     Concurrent regular expressions
-        skip_range-with-suppressor.qx multi-length-end .............[FAIL]
-                                      multi-length-end-2 ...[NO GOOD FILE]
-                                      multiple .....................[FAIL]
+        skip_range-with-suppressor.qx multi-length-end ...............[OK]
+                                      multi-length-end-2 .............[OK]
+                                      multiple .......................[OK]
                                       whitespace .....................[OK]
     Concurrent regular expressions
         skip_range.qx multi-length-end ...............................[OK]
                       multi-length-end-2 .............................[OK]
                       multiple .......................................[OK]
                       whitespace .....................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] skip_range-with-suppressor.qx _ multi-length-end
-                                       \__ multi-length-end-2
-                                       \__ multiple
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                Match Precedence                                
@@ -1430,7 +1426,7 @@ quex/TESTS/misc/TEST                                                 <no date>
  * Customized codec files (option --encoding-file)
         customized_codec.sh ..........................................[OK]
  * FSM DFA_State Tracer
-        debug_show.sh ................................................[OK]
+        debug_show.sh ..............................................[FAIL]
  * Inadmissible commonalities
         commonality.sh indentation-newline ...........................[OK]
                        mix ...........................................[OK]
@@ -1447,7 +1443,10 @@ quex/TESTS/misc/TEST                                                 <no date>
         cmake-example.sh .............................................[OK]
  * Test code comments
         comment.sh ...................................................[OK]
- * Testing the implementation of line number pragmas
+
+ * #CLOER_S:
+
+    init-state = 0L
         line-number-pragma.sh qx .....................................[OK]
                               source .................................[OK]
 
@@ -1467,10 +1466,12 @@ quex/TESTS/misc/TEST                                                 <no date>
                                                      PRE_X ...........[OK]
                                                      PRE_X_DTC .......[OK]
                                                      PRE_X_PC ........[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] debug_show.sh
 ===============================================================================
                                                                                
                                      Reset                                     
@@ -1583,13 +1584,15 @@ quex/TESTS/token-class/TEST                                          <no date>
         misc.sh double-colon .........................................[OK]
                 empty ................................................[OK]
                 no-namespace .........................................[OK]
-                token ................................................[OK]
+                token ..............................................[FAIL]
  * With token policy 'queue'.
         simple-queue.exe .............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] misc.sh _ token
 ===============================================================================
                                                                                
                    Token Passing Policies (Queue vs. Single)                   
@@ -1873,15 +1876,12 @@ quex/engine/loop/TEST                                                <no date>
     Varrying DelimiterLength (Buffer=length+3)
         skip-range.py 1 ..............................................[OK]
                       2 ..............................................[OK]
-                      3 ............................................[FAIL]
-                      4 ............................................[FAIL]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] skip-range.py _ 3
-                       \__ 4
+                      3 ..............................................[OK]
+                      4 ..............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                     Miscellaneous Support Functions/Modules                    
@@ -2123,7 +2123,7 @@ quex/input/regular_expression/TEST                                   <no date>
  * Transformations
         test-transformation.py .......................................[OK]
  * Very basic examples for all commands in CommandDB
-        test-CommandDB.py ............................................[OK]
+        test-CommandDB.py ..........................................[FAIL]
 
  * Backslashed Characters:
 
@@ -2187,10 +2187,12 @@ quex/input/regular_expression/TEST                                   <no date>
         test-properties-2.py .........................................[OK]
     Simple
         test-properties.py ...........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-CommandDB.py
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -3607,7 +3609,6 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
-    [NO GOOD FILE] skip_range-with-suppressor.qx _ multi-length-end-2
 ===============================================================================
 
 SUMMARY:
@@ -3617,7 +3618,7 @@ SUMMARY:
            240     [OK] TEST                                                          
            59      [OK] demo/C/TEST                                                   
            59      [OK] ..../Cpp/TEST                                                 
-           4       [OK] ..../TEST                                                     
+        1  4     [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         3  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
@@ -3627,15 +3628,15 @@ SUMMARY:
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-       14  48    [FAIL] ........../event-handling/TEST                                
+       12  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
            32      [OK] ........../indentation_count/TEST                             
-        3  12    [FAIL] ........../loop/TEST                                          
+           12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
-           35      [OK] ........../misc/TEST                                          
+        1  35    [FAIL] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
-           5       [OK] ........../token-class/TEST                                   
+        1  5     [FAIL] ........../token-class/TEST                                   
            2       [OK] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
@@ -3655,7 +3656,7 @@ SUMMARY:
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-        2  32    [FAIL] .........../loop/TEST                                         
+           32      [OK] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
@@ -3671,18 +3672,18 @@ SUMMARY:
            62      [OK] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-           36      [OK] ........../regular_expression/TEST                            
+        1  36    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          ____   ____            
-    |  ___|_ _(_) |___     |___ \ |___ \     __  __
-    | |_ / _` | | / __|      __) |  __) |    \ \/ /
-    |  _| (_| | | \__ \     / __/  / __/      >  < 
-    |_|  \__,_|_|_|___/    |_____||_____|    /_/\_\
+     _____     _ _          _   ___            
+    |  ___|_ _(_) |___     / | / _ \     __  __
+    | |_ / _` | | / __|    | || (_) |    \ \/ /
+    |  _| (_| | | \__ \    | | \__, |     >  < 
+    |_|  \__,_|_|_|___/    |_|   /_/     /_/\_\
                                                                    (1825 tests)
 
 ===============================================================================

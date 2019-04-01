@@ -24,88 +24,72 @@ lexatom loader* translates it into Unicode before filling the lexer's buffer.
 This approach is more flexible, since one and the same engine may be fed with a
 variety of encodings only by switching the converter's source encoding. 
 
-The two approaches of plain lexatom loading and converting lexatom loading
-manifest in the two classes ``LexatomLoader_Plain`` and
-``LexatomLoader_Converter``. Both are derived from ``LexatomLoader`` which defines
-the interface by which the lexer may load lexatoms into its buffer. Since a
-plain lexatom loader only passed through, it has no particular member objects
-to maintain. The converting lexatom loader, however, contains a ``Converter``
-object which does conversions and a stomach buffer to temporarily store data
-to be converted. 
+The interface by which the lexer loads lexatoms is defined by the class
+``LexatomLoader``.  The two approaches of plain lexatom loading and converting
+lexatom loading manifest in two derived classes namely:
 
+.. describe:: ``LexatomLoader_Plain`` 
 
-For the
-task of conversion, one might rely on popular tools such as ICU and GNU's
-IConv. To total list of prebuilt lexatom loaders is listed below, together with
-the header files which are required and the constructors to be used.
+   This class only passes data trough and does not maintain any particular
+   member object.
 
-.. data:: LexatomLoader_Plain
+.. describe:: ``LexatomLoader_Converter``
 
-   Headers:
+    The converting lexatom loader, however, contains a ``Converter``
+    object which does conversions and a stomach buffer to temporarily store data
+    to be converted.
 
-   ..code-block:: cpp
+The interface for conversion is defined by ``Converter``. Any converter which
+a converting lexatom loader may use, must be derived from it. The converter
+either implements its own conversions or accesses an existing library. Quex
+provides pre-cooked converters for the GNU IConv library and IBM's ICU library.
 
-   Constructors:
+Factually, a lexatom loader's constructor receives a byte loader together with
+a converter object. It should then be plugged into the lexer. For ther lexer's
+user, though, the process is much simpler. He only needs to provide a pointer
+to object of a derived class from ``Converter``, and the lexer does the rest.
+If a ``NULL`` pointer is passed, a plain lexatom loader is initialized.
 
-   ..code-block:: cpp
-
-   Passes data through as received from the byte loader.
-
-.. data:: LexatomLoader_IConv
-
-   Headers:
-
-   ..code-block:: cpp
-
-    #include <$$/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-    #include <$$/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
-
-   Constructors:
-
-   ..code-block:: cpp
-
-   Applies GNU's IConv library to convert the input stream as received
-   from the byte loader.
-
-.. data:: LexatomLoader_ICU
-
-   Headers:
-
-   ..code-block:: cpp
-
-    #include <$$/lib/buffer/lexatoms/converter/icu/Converter_ICU>
-    #include <$$/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>
-
-   Constructors:
-
-   ..code-block:: cpp
-
-   Applies IBM's ICU library for decoding.
-
-Construction and destruction of a lexatom loader is straightforward. For
-construction or allocation a function with the suffix ``_new`` is used
-and all required parameters need to be passed as arguments.
-
-
-Their usage is straight forward. First, a converter must be created and then,
-its pointer must be passed to the lexer, as shown below for the example of
-the ``LexatomLoader_IConv``.
+In the following example, a lexer is provided with a converting lexatom loader
+based on IBM's ICU library setup to decode UTF8 datastreams to Unicode.
+``LexerUnicode`` shall represent the name of the generated lexer in the directory
+referenced by ``./``.
 
 .. code-block:: cpp
-    #include <$$/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-    #include <$$/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+    #include <./lib/quex/converter/iconv/Converter_IConv>
+    #include <./lib/quex/converter/iconv/Converter_IConv.i>
 
     ...
-    LEXER_Converter*  lexatom_loader = LEXER_Converter_IConv_new("UTF8", NULL);
-    LEXER             lex;
-    LEXER_from_file_name(&lex, "example.txt", lexatom_loader);
+    quex_Converter*  converter = quex_Converter_IConv_new("UTF8", NULL);
+    LexerUnicode            lex("example.txt", converter);
+    LexerUnicode_from_file_name(&lex, "example.txt", converter);
     ...
 
-The first argument to the allocator names the incoming of the input data.  The
-second argument names the desired output encoding. By default, this is unicode.
-The converter relying on ICU can be accessed by replacing ``IConv`` in the
-above example with ``ICU``. In any case, the according library needs to be
-linked to the application which uses it.
+The converter is allocated and constructed by a dedicated ``_new``. It receives
+the input encoding as well as the output encoding name. Once created, a pointer to 
+a ``Converter`` can be passed to the constructor of the lexer. The only difference
+in C is the explicit constructor call, i.e.
 
-Customized converters can be defined by deriving from ``LexatomLoader`` in the
-same way as customized byte loaders are derived from ``ByteLoader``.
+.. code-block:: cpp
+    ...
+    LexerUnicode_from_file_name(&lex, "example.txt", converter);
+    ...
+
+As mentioned earlier, passing a ``NULL`` or a ``nullptr`` instead of a 
+converter, lets the lexer use a plain lexatom loader. Assuming that
+the engine for ``LexerUtf8`` has been generated with ``--encoding UTF8``,
+then ``LexerUtf8`` can consume the same input relying on plain
+lexatom loading. Upon construction, nothing more is necessary than
+the ``nullptr`` as converter.
+
+.. code-block:: cpp
+    LexerUtf8   lex("example.txt", nullptr);
+
+In constrast to byte loaders, lexatom loaders inhibit less trivial procedures.
+Lexatom loaders maintain consistency of the input source, the lexer's buffer,
+and possibly an intermediate translation buffer. Not only does a
+lexatom loader consistently load data in the lexer's buffer. It must
+also provide the ability to navigate the input stream on a lexatom
+basis. Luckily, customization of the lexatom loading solely needs to
+happen on the converter level, which is then plugged into the lexatom
+loader.

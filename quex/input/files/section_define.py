@@ -13,6 +13,7 @@ from   quex.input.regular_expression.macro      import PatternShorthand, \
                                                        MacroCall
 from   quex.input.code.base                     import SourceRef
 import quex.blackboard                          as     blackboard
+from   quex.constants                           import DEFINE_SECTION_COMMAND_SET
 from   quex.output.syntax_elements              import Signature
 
 def parse(fh):
@@ -31,6 +32,13 @@ def parse(fh):
        One regular expression can have more than one name, but one name can 
        only have one regular expression.
     """
+    command_db = {
+        "\\macro": _parse_macro,
+        "\\plot":  _parse_plot,
+        "\\run":   _parse_run
+    }
+    assert set(command_db.keys()) == DEFINE_SECTION_COMMAND_SET
+
     if not check(fh, "{"):
         error.log("define region must start with opening '{'.", fh)
 
@@ -40,10 +48,15 @@ def parse(fh):
         
         skip_whitespace(fh)
         # Get the name of the pattern
-        if   check(fh, "\\macro"): name, value = _parse_macro(fh)
-        elif check(fh, "\\plot"):  _parse_plot(fh); continue
-        elif check(fh, "\\run"):   _parse_run(fh);  continue
-        else:                      name, value = _parse_shorthand(fh)
+        for command, parse_function in command_db.iteritems():
+            if check(fh, command):
+                name, value = parse_function(fh)
+                break
+        else:
+            name, value = _parse_shorthand(fh)
+
+        if name is None: continue
+
         ## print "#DONE"
         blackboard.shorthand_db[name] = value
         ## print "#shorthand_db:", id(shorthand_db), shorthand_db
@@ -53,7 +66,7 @@ def _parse_plot(fh):
 
     sr = SourceRef.from_FileHandle(fh)
 
-    flags = optional_flags(fh, "brief pattern action pair list", "he", 
+    flags = optional_flags(fh, "brief pattern action pair list", "h", 
                            {"h": "(default) hexadecimal values",
                             "d": "decimal values",
                             "c": "unicode characters",
@@ -109,6 +122,8 @@ def _parse_plot(fh):
     fh.close()
 
     error.note("plot (%s) to file '%s'." % (flags, file_name), sr)
+
+    return None, None
 
 def _parse_macro(fh):
     signature_str = read_until_character(fh, ":").strip()
@@ -208,6 +223,7 @@ def _parse_run(fh):
         _perform_run(dfa, test_sequence, sr)
     error.note(" ", sr)
     error.note("run <terminated>", sr)
+    return None, None
 
 def _perform_run(dfa, TestSeq, sr):
     """Print test sequence, step along and show where acceptance
