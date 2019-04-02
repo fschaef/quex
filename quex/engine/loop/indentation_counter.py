@@ -1,20 +1,16 @@
 from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.analyzer.terminal.factory                import CountCmdFactory
 from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
-from   quex.engine.loop.loop_map                            import MiniTerminalGotoLoopEntry
 from   quex.engine.loop.common                              import OpList_on_before_reload_if_lexeme_is_not_maintained, \
                                                                    dfa_code_list_to_analyzer, insertCountCmdList
 from   quex.engine.misc.tools                               import typed
 from   quex.engine.operations.operation_list                import Op, OpList
 from   quex.engine.state_machine.core                       import DFA
 from   quex.engine.state_machine.index                      import get_state_machine_id
-import quex.engine.analyzer.door_id_address_label           as     dial
 import quex.engine.state_machine.algebra.union              as     union
-import quex.engine.state_machine.algorithm.beautifier       as     beautifier
 from   quex.engine.counter                                  import IndentationCount_Pre, \
                                                                    CountActionMap
 from   quex.constants                                       import E_R
-import quex.blackboard as blackboard
 
 from   itertools import chain
 
@@ -160,14 +156,4 @@ def _on_first_non_whitespace(newline, suppressed_newline, suspend_list,
         )
 
     return insertCountCmdList(count_cmd_factory, result)
-
-def _add_pair(psml, SmOriginal, Name, dial_db):
-    """Add a state machine-terminal pair to 'psml'. A terminal is generated
-    which transits to 'INDENTATION_HANDLER'. The state machine is cloned
-    for safety.
-    """
-    if SmOriginal is None or SmOriginal.is_Empty(): return
-
-    sm = SmOriginal.clone(StateMachineId=dial.new_incidence_id())
-    psml.append((sm, MiniTerminalGotoLoopEntry(Name, sm.get_id(), dial_db)))
 

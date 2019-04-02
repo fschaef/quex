@@ -1,5 +1,4 @@
 import quex.engine.state_machine.algorithm.beautifier as beautifier
-import quex.engine.state_machine.algebra.difference   as difference
 from   copy import deepcopy
 
 def tersest_not(Dfa):
@@ -65,7 +64,6 @@ def inner_prolix(Dfa):
     'Nothing' becomes 'Empty'.
     """
     result = Dfa.clone()
-    original_acceptance_state_id_list = result.acceptance_state_index_list()
 
     # non-acceptance states => acceptance states
     for si, state in result.states.iteritems():

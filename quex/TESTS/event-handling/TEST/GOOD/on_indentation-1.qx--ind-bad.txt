@@ -9,8 +9,8 @@ TOKEN: <TERMINATION> ''
   mode:       X;
   error_code: OnIndentationBad;
   counter: {
-    _column_number_at_begin: 3;
-    _column_number_at_end:   4;
+    _column_number_at_begin: 1;
+    _column_number_at_end:   3;
     _indentation_stack: [1, 2, ]
   }
   _mode_stack: {
@@ -20,10 +20,10 @@ TOKEN: <TERMINATION> ''
   buffer: {
     memory: {
       ownership: LEXICAL_ANALYZER;
-      begin:     ((0x561b774cf5a0)) (== _front);
+      begin:     ((0x555e68f3d5a0)) (== _front);
       end:       begin + 65536 (== _back + 1);
     }
-    _read_p:                      begin + 9, end - 65527;
+    _read_p:                      begin + 8, end - 65528;
     _lexeme_start_p:              begin + 8, end - 65528;
     _lexatom_at_lexeme_start:     0x0;
     filler: {
@@ -38,7 +38,7 @@ TOKEN: <TERMINATION> ''
         initial_position: 0;
         current_position: 11;
         type:             FILE;
-        file_handle:      ((0x561b774cf260));
+        file_handle:      ((0x555e68f3d260));
         end_of_stream:    true;
       }
     }
@@ -57,8 +57,8 @@ _________________________________________________________________
                                            ...
                                            [0006] 0x0020
                                            [0007] 0x003A
-   lexeme start--------------------------->[0008] 0x0078
-   input---------------------------------->[0009] 0x000A
+   lexeme start, input-------------------->[0008] 0x0078
+                                           [0009] 0x000A
                                            [000A] 0x0078
                                            [000B] 0x000A
    end of file---------------------------->[000C] 0x0000
@@ -68,8 +68,6 @@ _________________________________________________________________
                                            [FFFD] 0x00FF
                                            [FFFE] 0x00FF
    buffer back---------------------------->[FFFF] 0x0000
-
-
 _________________________________________________________________
 
 

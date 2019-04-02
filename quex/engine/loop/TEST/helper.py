@@ -16,7 +16,6 @@ import quex.engine.analyzer.engine_supply_factory    as     engine
 import quex.engine.loop.indentation_counter          as     indentation_counter
 import quex.engine.loop.skip_character_set           as     character_set_skipper
 import quex.engine.loop.skip_nested_range            as     nested_range_skipper
-import quex.engine.loop.skip_range                   as     range_skipper
 from   quex.engine.operations.operation_list         import Op
 import quex.engine.state_machine.algorithm.beautifier as    beautifier
 import quex.engine.state_machine.construction.repeat as     repeat
@@ -151,13 +150,16 @@ def create_range_skipper_code(Language, TestStr, CloserRE, QuexBufferSize=1024,
     analyzer_list,         \
     terminal_list,         \
     required_register_set, \
-    run_time_counter_f     = range_skipper.do("MrUnitTest", 
-                                              CaMap         = ca_map, 
-                                              CloserPattern = closer_pattern, 
-                                              CloserSuppressorPattern = Pattern_Prep.Empty(),
-                                              DoorIdExit    = door_id_exit, 
-                                              ReloadState   = FSM.reload_state, 
-                                              dial_db       = dial_db)
+    run_time_counter_f     = nested_range_skipper.do("MrUnitTest", 
+                                                     CaMap         = ca_map, 
+                                                     OpenerPattern = Pattern_Prep.Empty(),
+                                                     CloserPattern = closer_pattern, 
+                                                     OpenerSuppressorPattern = Pattern_Prep.Empty(),
+                                                     CloserSuppressorPattern = Pattern_Prep.Empty(),
+                                                     DoorIdExit    = door_id_exit, 
+                                                     ReloadState   = FSM.reload_state, 
+                                                     dial_db       = dial_db,
+                                                     NestedF       = False)
     loop_code = generator.do_analyzer_list(analyzer_list)
     #assert not run_time_counter_f
 

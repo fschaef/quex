@@ -11,6 +11,7 @@ repriorization is implemented. Finaly, a mode's pattern list and terminal
 database is extracted.
 """
 from   quex.input.code.core                         import CodeTerminal
+from   quex.input.regular_expression.pattern       import Pattern_Prep
 from   quex.engine.counter                          import CountActionMap
 from   quex.engine.misc.tools                       import do_and_delete_if
 from   quex.engine.pattern                          import Pattern
@@ -26,7 +27,6 @@ import quex.engine.misc.error_check                 as     error_check
 from   quex.engine.misc.tools                       import typed
 import quex.engine.misc.error                       as     error
 import quex.engine.loop.skip_character_set          as     skip_character_set
-import quex.engine.loop.skip_range                  as     skip_range
 import quex.engine.loop.skip_nested_range           as     skip_nested_range
 import quex.engine.loop.indentation_counter         as     indentation_counter
 
@@ -466,13 +466,16 @@ class PPT_List(list):
             new_analyzer_list,     \
             new_terminal_list,     \
             required_register_set, \
-            run_time_counter_f     = skip_range.do(ModeName                = self.terminal_factory.mode_name, 
-                                                   CaMap                   = CaMap, 
-                                                   CloserPattern           = closer_pattern_raw, 
-                                                   CloserSuppressorPattern = closer_suppressor_raw,
-                                                   DoorIdExit    = door_id_exit,
-                                                   ReloadState   = ReloadState, 
-                                                   dial_db       = dial_db)
+            run_time_counter_f     = skip_nested_range.do(ModeName                = self.terminal_factory.mode_name, 
+                                                          CaMap                   = CaMap, 
+                                                          OpenerPattern           = Pattern_Prep.Empty(),
+                                                          CloserPattern           = closer_pattern_raw, 
+                                                          OpenerSuppressorPattern = Pattern_Prep.Empty(),
+                                                          CloserSuppressorPattern = closer_suppressor_raw,
+                                                          DoorIdExit              = door_id_exit,
+                                                          ReloadState             = ReloadState, 
+                                                          dial_db                 = dial_db,
+                                                          NestedF                 = False)
 
             self.terminal_factory.run_time_counter_required_f |= run_time_counter_f
 

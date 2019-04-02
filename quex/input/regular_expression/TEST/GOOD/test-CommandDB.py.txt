@@ -21,8 +21,10 @@
 [  OK] EdTransposeN:    "\EdTransposeN{ab 2 a }"
 [  OK] Empty:           "A\Empty"
 [  OK] End:             "\End{123 23}"
+[  OK] First:           "\First{123}"
 [  OK] G:               "\G{Lu}"
 [  OK] In:              "\In{123 2}"
+[  OK] InnerProlix:     "\InnerProlix{abc}"
 [  OK] Intersection:    "\Intersection{[012] [1]}"
 [  OK] LeaveBegin:      "\LeaveBegin{123 123}"
 [  OK] LeaveEnd:        "\LeaveEnd{123 23}"
@@ -30,6 +32,7 @@
 [  OK] Not:             "\Not{B}"
 [  OK] NotBegin:        "\NotBegin{123 ab3}"
 [  OK] NotEnd:          "\NotEnd{123 1bc}"
+[  OK] NotFirst:        "\NotFirst{123}"
 [  OK] NotIn:           "\NotIn{123 a}"
 [  OK] Nothing:         "\Nothing"
 [  OK] P:               "\P{Script=Arabic}"
@@ -45,4 +48,6 @@
 [  OK] Universal:       "\Universal"
 [  OK] X:               "\X2022"
 [  OK] x:               "\x42"
+
+
 

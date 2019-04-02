@@ -2,15 +2,15 @@
 | [START]
 TOKEN: X 'DADA'
 bad_lexatom: '0x6B'
-lexeme:      CE BB CE BB CE 6B 
+lexeme:      CE 6B 
 TOKEN: <TERMINATION> ''
 | [END]
   mode:       X;
   error_code: OnBadLexatom;
   counter: {
     _column_number_at_begin: 1;
-    _column_number_at_end:   2;
-    _indentation_stack: [1, 2, ]
+    _column_number_at_end:   1;
+    _indentation_stack: [1, ]
   }
   _mode_stack: {
     size:    64;
@@ -19,11 +19,11 @@ TOKEN: <TERMINATION> ''
   buffer: {
     memory: {
       ownership: LEXICAL_ANALYZER;
-      begin:     ((0x55ca663dc5a0)) (== _front);
+      begin:     ((0x5648446d35a0)) (== _front);
       end:       begin + 65536 (== _back + 1);
     }
     _read_p:                      begin + 11, end - 65525;
-    _lexeme_start_p:              begin + 5, end - 65531;
+    _lexeme_start_p:              begin + 9, end - 65527;
     _lexatom_at_lexeme_start:     0xCE;
     filler: {
       lexatom_index_next_to_fill:     12;
@@ -37,7 +37,7 @@ TOKEN: <TERMINATION> ''
         initial_position: 0;
         current_position: 12;
         type:             FILE;
-        file_handle:      ((0x55ca663dc260));
+        file_handle:      ((0x5648446d3260));
         end_of_stream:    true;
       }
     }
@@ -53,11 +53,10 @@ _________________________________________________________________
                                            [0002] 0x0041
                                            [0003] 0x0044
                                            [0004] 0x0041
-   lexeme start--------------------------->[0005] 0x00CE
-                                           [0006] 0x00BB
-                                           [0007] 0x00CE
                                            ...
-                                           [0009] 0x00CE
+                                           [0007] 0x00CE
+                                           [0008] 0x00BB
+   lexeme start--------------------------->[0009] 0x00CE
                                            [000A] 0x006B
    input---------------------------------->[000B] 0x0000
                                            [000C] 0x00BB
@@ -67,8 +66,6 @@ _________________________________________________________________
                                            [FFFC] 0x00FF
                                            [FFFD] 0x00FF
                                            [FFFE] 0x00FF
-
-
    buffer back---------------------------->[FFFF] 0x0000
 _________________________________________________________________
 

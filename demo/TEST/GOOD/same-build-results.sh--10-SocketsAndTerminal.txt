@@ -1,0 +1,5 @@
+Language: C
+   [OK]   10-SocketsAndTerminal (feed-socket lexer-command-line lexer-command-line-utf8 lexer-socket lexer-socket-utf8 lexer-stdin lexer-stdin-utf8 )
+Language: Cpp
+   [OK]   10-SocketsAndTerminal (feed-socket lexer-command-line lexer-command-line-utf8 lexer-socket lexer-socket-utf8 lexer-stdin lexer-stdin-utf8 )
+<terminated 0>

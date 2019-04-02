@@ -2,7 +2,7 @@
 | [START]
 TOKEN: X 'DADA'
 bad_lexatom: '0x43'
-lexeme:      CE BB E3 43 
+lexeme:      E3 43 
 TOKEN: <TERMINATION> ''
 | [END]
   mode:       X;
@@ -19,11 +19,11 @@ TOKEN: <TERMINATION> ''
   buffer: {
     memory: {
       ownership: LEXICAL_ANALYZER;
-      begin:     ((0x55c5513cb5a0)) (== _front);
+      begin:     ((0x55aee85e15a0)) (== _front);
       end:       begin + 65536 (== _back + 1);
     }
     _read_p:                      begin + 9, end - 65527;
-    _lexeme_start_p:              begin + 5, end - 65531;
+    _lexeme_start_p:              begin + 7, end - 65529;
     _lexatom_at_lexeme_start:     0x87;
     filler: {
       lexatom_index_next_to_fill:     10;
@@ -37,7 +37,7 @@ TOKEN: <TERMINATION> ''
         initial_position: 0;
         current_position: 10;
         type:             FILE;
-        file_handle:      ((0x55c5513cb260));
+        file_handle:      ((0x55aee85e1260));
         end_of_stream:    true;
       }
     }
@@ -53,9 +53,9 @@ _________________________________________________________________
                                            [0002] 0x0041
                                            [0003] 0x0044
                                            [0004] 0x0041
-   lexeme start--------------------------->[0005] 0x00CE
+                                           [0005] 0x00CE
                                            [0006] 0x00BB
-                                           [0007] 0x00E3
+   lexeme start--------------------------->[0007] 0x00E3
                                            [0008] 0x0043
    input---------------------------------->[0009] 0x0000
                                            [000A] 0x000A
@@ -66,8 +66,6 @@ _________________________________________________________________
                                            [FFFD] 0x00FF
                                            [FFFE] 0x00FF
    buffer back---------------------------->[FFFF] 0x0000
-
-
 _________________________________________________________________
 
 

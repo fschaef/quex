@@ -86,6 +86,7 @@ def test(Cmd, TestString):
         for test_string in TestString: test(Cmd, test_string)
         return
 
+    core.do(TestString, {}, AllowNothingIsNecessaryF=True)
     try: 
         core.do(TestString, {}, AllowNothingIsNecessaryF=True)
     except:

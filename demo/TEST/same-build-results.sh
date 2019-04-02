@@ -9,10 +9,11 @@
 #______________________________________________________________________________
 source helper.sh
 
+choices_list=$(cd $(dirname $0)/../C; ls [0-9][0-9]* -d | sort | tr '\n' ',')
 hwut_info $1 \
     "Demo Consistency: Same build results Makefile vs. CMakeLists.txt;\n" \
-    "HAPPY: [0-9]+"
-
+    "CHOICES: $choices_list;\n" \
+    "HAPPY: [0-9]+;"
 
 function find_executables {
     for file in $(find  -maxdepth 1 -type f -executable); do
@@ -20,7 +21,7 @@ function find_executables {
     done | sort -bd | tr '\n' ' '
 }
 
-function compare_build_results { directory=$1
+function compare_build_results { local directory=$1
     pushd $directory         >& /dev/null
     make $(find_executables) >& /dev/null
     make all -j 1024         >& /dev/null
@@ -40,33 +41,28 @@ function compare_build_results { directory=$1
         good=true
         for app in $CMAKE_results; do
             if [[ -z "$(diff $app ../$app)" ]]; then
-                echo "[FAIL] $directory"
-                echo "       $app <-> ../$app"
+                echo "   [FAIL] $directory"
+                echo "          $app <-> ../$app"
                 good=false
             fi
         done
         if [[ "$good" = "true" ]]; then
-            echo "[OK]   $directory ($CMAKE_results)"
+            echo "   [OK]   $directory ($CMAKE_results)"
         fi
     fi
     popd  >& /dev/null
 }
 
-function iterate { base_dir=$1
-    echo "-- $base_dir -----------------------------------------------------"
-    echo
-    pushd ../$base_dir >& /dev/null
-    demo_directories=$(ls [0-9][0-9]* -d | sort)
-    # demo_directories=$(ls 15* -d | sort)
-    for subdir in $demo_directories; do 
-        compare_build_results $(basename $subdir); 
-    done
-    popd >& /dev/null
-    echo
-}
-
+choice=$1
 count=0
-iterate C
-iterate Cpp
+
+for language in C Cpp; do
+    subdir=$language
+    pushd ../$subdir >& /dev/null
+    echo "Language: $language"
+    make clean >& /dev/null
+    compare_build_results $(basename $choice); 
+    popd >& /dev/null
+done
 
 echo "<terminated $count>"

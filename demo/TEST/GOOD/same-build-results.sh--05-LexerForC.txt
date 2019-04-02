@@ -1,0 +1,5 @@
+Language: C
+   [OK]   05-LexerForC (lexer )
+Language: Cpp
+   [OK]   05-LexerForC (lexer )
+<terminated 0>

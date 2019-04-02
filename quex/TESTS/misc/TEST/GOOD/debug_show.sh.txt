@@ -2,33 +2,166 @@ ____________________________________________________________________
 Extracted (path_walker, state_index, template, etc.)
 This only proves that there were MegaStates involved.
 
-| [END] number of token = 27
-Simple/Simple.c:LineNumber:	path_iterator = (Pathwalker: 291, Path: 0, Offset: )
-Simple/Simple.c:LineNumber:	path_iterator = (Pathwalker: 291, Path: 0, Offset:  + 1)
-Simple/Simple.c:LineNumber:	path_iterator = (Pathwalker: 292, Path: 0, Offset: )
-Simple/Simple.c:LineNumber:	path_iterator = (Pathwalker: 292, Path: 0, Offset:  + 1)
-Simple/Simple.c:LineNumber:	path_iterator = (Pathwalker: 293, Path: 0, Offset: )
-Simple/Simple.c:LineNumber:	path_iterator = (Pathwalker: 293, Path: 0, Offset:  + 1)
-Simple/Simple.c:LineNumber:	(path walker: 291, path: 0, offset: 0)
-Simple/Simple.c:LineNumber:	(path walker: 291, path: 0, offset: 1)
-Simple/Simple.c:LineNumber:	(path walker: 291, path: 0, offset: 2)
-Simple/Simple.c:LineNumber:	(path walker: 291, path: 0, offset: 3)
-Simple/Simple.c:LineNumber:	(path walker: 291, path: 0, offset: 4)
-Simple/Simple.c:LineNumber:	(path walker: 291, path: 0, offset: 5)
-Simple/Simple.c:LineNumber:	(path walker: 292, path: 0, offset: 0)
-Simple/Simple.c:LineNumber:	(path walker: 292, path: 0, offset: 1)
-Simple/Simple.c:LineNumber:	(path walker: 292, path: 0, offset: 2)
-Simple/Simple.c:LineNumber:	(path walker: 292, path: 0, offset: 3)
-Simple/Simple.c:LineNumber:	(path walker: 293, path: 0, offset: 0)
-Simple/Simple.c:LineNumber:	(path walker: 293, path: 0, offset: 1)
-Simple/Simple.c:LineNumber:	state_key = 0
-Simple/Simple.c:LineNumber:	state_key = 1
-Simple/Simple.c:LineNumber:	state_key = 2
-Simple/Simple.c:LineNumber:	state_key = 3
-Simple/Simple.c:LineNumber:	state_key = 4
-Simple/Simple.c:LineNumber:	(template: 219, state key=0)
-Simple/Simple.c:LineNumber:	(template: 297, state key=0)
-Simple/Simple.c:LineNumber:	(template: 297, state key=1)
-Simple/Simple.c:LineNumber:	(template: 297, state key=2)
-Simple/Simple.c:LineNumber:	(template: 297, state key=3)
-Simple/Simple.c:LineNumber:	(template: 297, state key=4)
+| [END] number of token = 26
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l0@0:r1@1:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l0@0:r1@1:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l0@0:r2@2:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l0@0:r2@2:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l0@0:r3@3:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l12@12:r12@12:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l12@12:r13@13:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l3@3:r3@3:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l3@3:r4@4:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r10@10:-:	(path walker: 373, path: 0, offset: 2)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r11@11:-:	(path walker: 373, path: 0, offset: 3)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r11@11:-:	state_key = 3
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r12@12:-:	(template: 378, state key=3)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r5@5:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r5@5:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r6@6:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r6@6:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r7@7:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r8@8:-:	path_iterator = (Pathwalker: 373, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r8@8:-:	(path walker: 373, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[0-13|+0]:!eos:l4@4:r9@9:-:	(path walker: 373, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l0@12:r1@13:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l0@12:r1@13:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l1@13:r2@14:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l1@13:r2@14:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l1@13:r3@15:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l1@13:r3@15:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l1@13:r4@16:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l1@13:r5@17:-:	path_iterator = (Pathwalker: 373, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l1@13:r5@17:-:	(path walker: 373, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l1@13:r6@18:-:	(path walker: 373, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l1@13:r7@19:-:	(path walker: 373, path: 0, offset: 2)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l7@19:r7@19:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l7@19:r8@20:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l8@20:r10@22:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l8@20:r10@22:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l8@20:r11@23:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l8@20:r12@24:-:	path_iterator = (Pathwalker: 372, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l8@20:r12@24:-:	(path walker: 372, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l8@20:r13@25:-:	(path walker: 372, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l8@20:r9@21:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[12-25|+0]:!eos:l8@20:r9@21:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l0@20:r10@30:-:	(template: 378, state key=2)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l0@20:r5@25:-:	path_iterator = (Pathwalker: 372, Path: 0, Offset:  + 1)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l0@20:r5@25:-:	(path walker: 372, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l0@20:r6@26:-:	(path walker: 372, path: 0, offset: 2)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l0@20:r7@27:-:	(path walker: 372, path: 0, offset: 3)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l0@20:r8@28:-:	(path walker: 372, path: 0, offset: 4)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l0@20:r9@29:-:	(path walker: 372, path: 0, offset: 5)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l0@20:r9@29:-:	state_key = 2
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l10@30:r10@30:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l10@30:r11@31:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l11@31:r12@32:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l11@31:r12@32:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[20-33|+0]:!eos:l11@31:r13@33:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l0@31:r2@33:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset:  + 1)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l0@31:r2@33:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l0@31:r2@33:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l0@31:r3@34:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l0@31:r4@35:-:	path_iterator = (Pathwalker: 373, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l0@31:r4@35:-:	(path walker: 373, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l3@34:r4@35:-:	state_key = 1
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l3@34:r4@35:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l3@34:r5@36:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l3@34:r6@37:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l3@34:r7@38:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l7@38:r7@38:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l7@38:r8@39:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l8@39:r10@41:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l8@39:r10@41:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l8@39:r11@42:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l8@39:r12@43:-:	path_iterator = (Pathwalker: 373, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l8@39:r12@43:-:	(path walker: 373, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l8@39:r13@44:-:	(path walker: 373, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l8@39:r9@40:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[31-44|+0]:!eos:l8@39:r9@40:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l0@39:r5@44:-:	path_iterator = (Pathwalker: 373, Path: 0, Offset:  + 1)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l0@39:r5@44:-:	(path walker: 373, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l3@42:r4@43:-:	state_key = 1
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l3@42:r4@43:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l3@42:r5@44:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l3@42:r6@45:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l3@42:r7@46:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l3@42:r8@47:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l8@47:r8@47:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l8@47:r9@48:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l9@48:r10@49:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l9@48:r10@49:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l9@48:r11@50:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l9@48:r11@50:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l9@48:r12@51:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l9@48:r13@52:-:	path_iterator = (Pathwalker: 373, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[39-52|+0]:!eos:l9@48:r13@52:-:	(path walker: 373, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l0@48:r4@52:-:	path_iterator = (Pathwalker: 373, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l0@48:r4@52:-:	(path walker: 373, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l0@48:r5@53:-:	(path walker: 373, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l0@48:r6@54:-:	(path walker: 373, path: 0, offset: 2)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l6@54:r7@55:-:	state_key = 1
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l6@54:r7@55:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l7@55:r7@55:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l7@55:r8@56:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l8@56:r10@58:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l8@56:r10@58:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l8@56:r11@59:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l8@56:r12@60:-:	path_iterator = (Pathwalker: 373, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l8@56:r12@60:-:	(path walker: 373, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l8@56:r13@61:-:	(path walker: 373, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l8@56:r9@57:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[48-61|+0]:!eos:l8@56:r9@57:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l0@56:r5@61:-:	path_iterator = (Pathwalker: 373, Path: 0, Offset:  + 1)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l0@56:r5@61:-:	(path walker: 373, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l0@56:r6@62:-:	(path walker: 373, path: 0, offset: 2)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l0@56:r7@63:-:	(path walker: 373, path: 0, offset: 3)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l0@56:r7@63:-:	state_key = 3
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l0@56:r8@64:-:	(template: 378, state key=3)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l10@66:r11@67:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l10@66:r11@67:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l10@66:r12@68:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l10@66:r12@68:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l10@66:r13@69:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l8@64:r9@65:-:	state_key = 1
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l8@64:r9@65:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l9@65:r10@66:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[56-69|+0]:!eos:l9@65:r9@65:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r10@76:-:	(template: 378, state key=2)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r3@69:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r3@69:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r4@70:-:	path_iterator = (Pathwalker: 372, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r4@70:-:	(path walker: 372, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r5@71:-:	(path walker: 372, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r6@72:-:	(path walker: 372, path: 0, offset: 2)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r7@73:-:	(path walker: 372, path: 0, offset: 3)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r8@74:-:	(path walker: 372, path: 0, offset: 4)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r9@75:-:	(path walker: 372, path: 0, offset: 5)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l0@66:r9@75:-:	state_key = 2
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l10@76:r11@77:-:	state_key = 1
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l10@76:r11@77:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l11@77:r11@77:-:	state_key = 4
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l11@77:r12@78:-:	(template: 378, state key=4)
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l12@78:r13@79:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[66-79|+0]:!eos:l12@78:r13@79:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r1@79:-:	path_iterator = (Pathwalker: 374, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r1@79:-:	(path walker: 374, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r2@80:-:	(path walker: 374, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r2@80:-:	state_key = 0
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r3@81:-:	(template: 378, state key=0)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r4@82:-:	path_iterator = (Pathwalker: 372, Path: 0, Offset: )
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r4@82:-:	(path walker: 372, path: 0, offset: 0)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r5@83:-:	(path walker: 372, path: 0, offset: 1)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r6@84:-:	(path walker: 372, path: 0, offset: 2)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r7@85:-:	(path walker: 372, path: 0, offset: 3)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r8@86:-:	(path walker: 372, path: 0, offset: 4)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l0@78:r9@87:-:	(path walker: 372, path: 0, offset: 5)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l3@81:r4@82:-:	state_key = 1
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l3@81:r4@82:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l3@81:r5@83:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l3@81:r6@84:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l3@81:r7@85:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l3@81:r8@86:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l3@81:r9@87:-:	(template: 378, state key=1)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l9@87:r10@88:-:	(template: 275, state key=0)
+Simple/Simple.c:LineNumber:b[78-88|+3]:eos@10:l9@87:r9@87:-:	state_key = 0

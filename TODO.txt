@@ -29,7 +29,8 @@ Next Release:
         (/) indentation count
         (/) precedence
         (w) pitfalls
-(w) suppressed closer for range skipping
+(/) new commands 'First', 'NotFirst', 'Prolix', 'InnerProlix'
+(/) suppressed closer for range skipping
 (/) fuzzy search for errors outputs sorted list
 (/) indentation pattern consistency rules
 (/) indentation and skip_nested_range adapted to state machine approach

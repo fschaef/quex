@@ -1,0 +1,5 @@
+Language: C
+   [OK]   14-MultipleLexersSameToken (lexer )
+Language: Cpp
+   [OK]   14-MultipleLexersSameToken (lexer )
+<terminated 0>

@@ -3,10 +3,8 @@ from   quex.engine.analyzer.terminal.core                   import TerminalCmdLi
 from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.loop.common                              import OpList_on_before_reload_if_lexeme_is_not_maintained, \
                                                                    dfa_code_list_to_analyzer, insertCountCmdList
-from   quex.engine.misc.interval_handling                   import NumberSet
 from   quex.engine.counter                                  import CountActionMap
 from   quex.engine.operations.operation_list                import Op, OpList
-from   quex.engine.state_machine.core                       import DFA
 from   quex.engine.state_machine.cut.operations_on_lexemes  import first_complement
 import quex.engine.state_machine.construction.sequentialize as     sequentialize
 import quex.engine.state_machine.construction.repeat        as     repeat
@@ -16,7 +14,6 @@ import quex.engine.state_machine.algebra.complement_variants as    complement_va
 import quex.engine.state_machine.algebra.union               as    union
 from   quex.engine.misc.tools                               import typed
 from   quex.blackboard                                      import setup as Setup, Lng
-import quex.blackboard                                      as     blackboard
 from   quex.constants                                       import E_R, E_IncidenceIDs
 
 from   itertools import chain

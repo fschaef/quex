@@ -1,0 +1,5 @@
+Language: C
+   [OK]   04-ConvertersAndBOM (lexer lexer-icu lexer-with-bom )
+Language: Cpp
+   [OK]   04-ConvertersAndBOM (lexer lexer-icu lexer-with-bom )
+<terminated 0>

@@ -1,0 +1,5 @@
+Language: C
+   [OK]   07-TrailingPostContext (lexer )
+Language: Cpp
+   [OK]   07-TrailingPostContext (lexer )
+<terminated 0>

@@ -1,0 +1,5 @@
+Language: C
+   [OK]   11-ManualBufferFilling (feeder-converter.exe feeder-plain.exe gavager-converter.exe gavager-plain.exe point-plain.exe )
+Language: Cpp
+   [OK]   11-ManualBufferFilling (feeder-converter.exe feeder-plain.exe gavager-converter.exe gavager-plain.exe point-plain.exe )
+<terminated 0>

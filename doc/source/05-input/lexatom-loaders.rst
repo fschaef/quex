@@ -85,11 +85,20 @@ the ``nullptr`` as converter.
 .. code-block:: cpp
     LexerUtf8   lex("example.txt", nullptr);
 
-In constrast to byte loaders, lexatom loaders inhibit less trivial procedures.
-Lexatom loaders maintain consistency of the input source, the lexer's buffer,
-and possibly an intermediate translation buffer. Not only does a
-lexatom loader consistently load data in the lexer's buffer. It must
-also provide the ability to navigate the input stream on a lexatom
-basis. Luckily, customization of the lexatom loading solely needs to
-happen on the converter level, which is then plugged into the lexatom
-loader.
+In constrast to a byte loader, a lexatom loader implements procedures that go
+beyond the plain passing through of data from one API to another.  Lexatom
+loaders maintain consistency of the input source, the lexer's buffer, and
+possibly an intermediate translation buffer. It is responsible for consistent
+loading and stream navigation on lexatom level. While the converting lexatom
+loader orchistrates the complete procedure it relies on a ``Converter`` object
+to perform its main task. For applications requiring conversion procedures 
+beyond the ones provided one must implement a derived class of ``Converter``.
+
+Customization
+#############
+
+When lexatom loading is more than plain passing through, it converts a data
+stream from one representation into another. Customization means, therefore,
+customization of a lexatom loader's ``Converter``. 
+
+

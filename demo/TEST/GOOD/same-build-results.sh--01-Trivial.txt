@@ -1,0 +1,5 @@
+Language: C
+   [OK]   01-Trivial (lexer )
+Language: Cpp
+   [OK]   01-Trivial (lexer )
+<terminated 0>

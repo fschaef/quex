@@ -1,0 +1,5 @@
+Language: C
+   [OK]   08-DeletionAndPriorityMark (lexer )
+Language: Cpp
+   [OK]   08-DeletionAndPriorityMark (lexer )
+<terminated 0>

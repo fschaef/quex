@@ -1,0 +1,5 @@
+Language: C
+   [OK]   00-Minimalist (lexer )
+Language: Cpp
+   [OK]   00-Minimalist (lexer )
+<terminated 0>

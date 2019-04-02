@@ -12,7 +12,7 @@ from   quex.engine.misc.tools                       import typed
 from   quex.engine.counter                          import CountActionMap
 
 from   quex.constants  import E_R
-from   quex.blackboard import setup as Setup, Lng, \
+from   quex.blackboard import Lng, \
                               DefaultCounterFunctionDB, \
                               required_counter, \
                               E_IncidenceIDs

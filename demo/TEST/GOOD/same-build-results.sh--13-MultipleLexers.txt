@@ -1,0 +1,5 @@
+Language: C
+   [OK]   13-MultipleLexers (lexer )
+Language: Cpp
+   [OK]   13-MultipleLexers (lexer )
+<terminated 0>
