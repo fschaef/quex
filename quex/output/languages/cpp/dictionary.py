@@ -659,12 +659,15 @@ class Language(dict):
         elif Op.id == E_Op.ColumnCountReferencePSet:
             pointer_name = self.REGISTER_NAME(Op.content.pointer)
             offset       = Op.content.offset
-            return self.REFERENCE_P_RESET(pointer_name, offset)
+            reference_p  = E_R.CountReferenceP
+            return self.REFERENCE_P_RESET(pointer_name, offset, reference_p)
 
         elif Op.id == E_Op.ColumnCountReferencePDeltaAdd:
+            reference_p  = E_R.CountReferenceP
             return self.REFERENCE_P_COLUMN_ADD(self.REGISTER_NAME(Op.content.pointer), 
                                                Op.content.column_n_per_chunk, 
-                                               Op.content.subtract_one_f) 
+                                               Op.content.subtract_one_f,
+                                               reference_p) 
         elif Op.id == E_Op.LineCountShift:
             return self.COUNTER_SHIFT_LINE_COUNT()
 
@@ -934,7 +937,7 @@ class Language(dict):
         else:
             return "%s" % NameOrValue
 
-    def REFERENCE_P_COLUMN_ADD(self, IteratorName, ColumnCountPerChunk, SubtractOneF):
+    def REFERENCE_P_COLUMN_ADD(self, IteratorName, ColumnCountPerChunk, SubtractOneF, RegReferencePointer):
         """Add reference pointer count to current column. There are two cases:
            (1) The character at the end is part of the 'constant column count region'.
                --> We do not need to go one back. 
@@ -946,11 +949,11 @@ class Language(dict):
            next position.
         """
         minus_one = { True: " - 1", False: "" }[SubtractOneF]
-        delta_str = "(%s - %s%s)" % (IteratorName, self.REGISTER_NAME(E_R.CountReferenceP), minus_one)
+        delta_str = "(%s - %s%s)" % (IteratorName, self.REGISTER_NAME(RegReferencePointer), minus_one)
         return "%s\n" % self.COUNTER_COLUM_ADD("(size_t)(%s)" % self.MULTIPLY_WITH(delta_str, ColumnCountPerChunk))
 
-    def REFERENCE_P_RESET(self, IteratorName, Offset=0):
-        name = self.REGISTER_NAME(E_R.CountReferenceP)
+    def REFERENCE_P_RESET(self, IteratorName, Offset, RegReferencePointer):
+        name = self.REGISTER_NAME(RegReferencePointer)
         if   Offset > 0:
             return "$$<count-column> %s = %s + %i;$$\n" % (name, IteratorName, Offset) 
         elif Offset < 0:

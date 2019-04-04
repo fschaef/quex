@@ -1,4 +1,5 @@
 from   quex.engine.operations.operation_list          import Op, OpList
+from   quex.engine.analyzer.terminal.core             import TerminalCmdList
 import quex.engine.state_machine.algorithm.beautifier as     beautifier
 import quex.engine.analyzer.core                      as     analyzer_generator
 import quex.engine.analyzer.engine_supply_factory     as     engine
@@ -80,4 +81,8 @@ def insertCountCmdList(count_cmd_factory, DfaCodeList, BeatifyF=True):
             for dfa, name, insert_count_commands_f, cmd_list in DfaCodeList
         ]
 
-
+def dfa_code_list_terminals(code_list_iterable, dial_db):
+    return [
+        TerminalCmdList(dfa.get_id(), code, name, dial_db)
+        for dfa, name, code in code_list_iterable
+    ]

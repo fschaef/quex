@@ -2,7 +2,9 @@ from   quex.engine.analyzer.terminal.factory                import CountCmdFacto
 from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
 from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.loop.common                              import OpList_on_before_reload_if_lexeme_is_not_maintained, \
-                                                                   dfa_code_list_to_analyzer, insertCountCmdList
+                                                                   dfa_code_list_to_analyzer, \
+                                                                   dfa_code_list_terminals, \
+                                                                   insertCountCmdList
 from   quex.engine.counter                                  import CountActionMap
 from   quex.engine.operations.operation_list                import Op, OpList
 from   quex.engine.state_machine.cut.operations_on_lexemes  import first_complement
@@ -78,10 +80,8 @@ def do(ModeName, CaMap,
                                                      reload_state, dial_db, 
                                                      OnBeforeEntry  = on_before_entry)
 
-    terminal_list = [
-        TerminalCmdList(dfa.get_id(), code, name, dial_db)
-        for dfa, name, code in chain(UNTIL_FIRST_dfa_code_list, DELIMITER_dfa_code_list)
-    ]
+    terminal_list = dfa_code_list_terminals(
+        chain(UNTIL_FIRST_dfa_code_list, DELIMITER_dfa_code_list), dial_db)
 
     if NestedF: required_register_set = set([E_R.Counter])
     else:       required_register_set = set()
