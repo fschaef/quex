@@ -55,7 +55,8 @@ aux_db = {
      ),
 }
 
-class CountCmdFactory:
+class CountCmdFactory(object):
+    __slots__ = ("run_time_counter_f", "mode_name", "ca_map", "allow_constant_terms_f")
     @typed(ModeName=(str, unicode), ExcludeConstTermsF=bool)
     def __init__(self, ModeName, CaMap, AllowConstTermsF):
         self.run_time_counter_f     = False

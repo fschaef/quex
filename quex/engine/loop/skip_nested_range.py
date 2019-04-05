@@ -62,7 +62,10 @@ def do(ModeName, CaMap,
                                           UNTIL_FIRST_door_id, DoorIdExit, 
                                           count_cmd_factory, dial_db, NestedF)
 
-    count_cmd_factory.run_time_counter_f = True # See PasspartoutCounterCall
+    on_before_reload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName)
+    # 'OpList_on_before_reload_if_lexeme_is_not_maintained()'
+    # => calls 'Op.PasspartoutCounterCall()'
+    count_cmd_factory.run_time_counter_f = True
 
     on_before_entry = OpList(
         Op.Assign(E_R.LexemeStartP, E_R.InputP),

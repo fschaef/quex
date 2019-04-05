@@ -101,12 +101,15 @@ def __require_variables(RequiredRegisterSet):
 def create_character_set_skipper_code(Language, TestStr, TriggerSet, QuexBufferSize=1024, InitialSkipF=True, OnePassOnlyF=False, CounterPrintF=True):
     global dial_db
 
-    end_str = __prepare(Language)
+    ca_map     = LineColumnCount_Default()
+    count_code = run_time_counter.get(ca_map, "MrUnitTest")
+
+    end_str    = __prepare(Language)
 
     analyzer_list,  \
     terminal_list, \
     loop_map,      \
-    required_register_set = character_set_skipper.do("M", LineColumnCount_Default(), 
+    required_register_set = character_set_skipper.do("MrUnitTest", LineColumnCount_Default(), 
                                                      TriggerSet, FSM.reload_state,
                                                      dial_db)
     loop_code = generator.do_analyzer_list(analyzer_list)
@@ -129,6 +132,7 @@ def create_character_set_skipper_code(Language, TestStr, TriggerSet, QuexBufferS
                                                  LocalVariableDB = deepcopy(variable_db.get()), 
                                                  ReloadF         = True, 
                                                  OnePassOnlyF    = OnePassOnlyF,
+                                                 BeforeCode      = count_code, 
                                                  CounterPrintF   = CounterPrintF)
 
     result = language_defines + result
@@ -143,8 +147,8 @@ def create_range_skipper_code(Language, TestStr, CloserRE, QuexBufferSize=1024,
 
     closer_pattern = regex.do(CloserRE, {}, AllowNothingIsNecessaryF=True)
     door_id_exit   = DoorID.continue_without_on_after_match(dial_db)
-    ca_map         = LineColumnCount_Default()
 
+    ca_map         = LineColumnCount_Default()
     count_code     = run_time_counter.get(ca_map, "MrUnitTest")
 
     analyzer_list,         \

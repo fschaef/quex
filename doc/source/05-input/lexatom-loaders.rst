@@ -99,10 +99,10 @@ Customization
 
 When lexatom loading is more than plain passing through, it converts a data
 stream from one representation into another. Customization means, therefore,
-       customization of a lexatom loader's ``Converter``. Section
-       :ref:`sec_byte_loader` described the usage of the base class as the
-       first member of a derived struct.  In the same way, new structs/classes
-       can be derived from ``Converter``. The interface consists of the
-       following member functions implemented as pointers.
+customization of a lexatom loader's ``Converter``. Section
+:ref:`sec_byte_loader` described the usage of the base class as the
+first member of a derived struct.  In the same way, new structs/classes
+can be derived from ``Converter``. The interface consists of the
+following member functions implemented as pointers.
 
 

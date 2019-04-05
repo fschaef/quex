@@ -11,10 +11,11 @@ repriorization is implemented. Finaly, a mode's pattern list and terminal
 database is extracted.
 """
 from   quex.input.code.core                         import CodeTerminal
-from   quex.input.regular_expression.pattern       import Pattern_Prep
+from   quex.input.regular_expression.pattern        import Pattern_Prep
 from   quex.engine.counter                          import CountActionMap
 from   quex.engine.misc.tools                       import do_and_delete_if
 from   quex.engine.pattern                          import Pattern
+from   quex.engine.state_machine.character_counter  import SmLineColumnCountInfo
 import quex.engine.state_machine.check.tail         as     tail
 import quex.engine.state_machine.check.superset     as     superset_check
 import quex.engine.state_machine.check.identity     as     identity_checker
@@ -36,6 +37,8 @@ from   quex.blackboard import Lng
 
 from   collections  import namedtuple
 from   operator     import attrgetter
+
+from   quex.blackboard import setup as Setup
 
 class PatternPriority(object):
     """Description of a pattern's priority.
@@ -402,9 +405,9 @@ class PPT_List(list):
         pattern_str,           \
         aux_source_reference   = Loopers.combined_skip(CaMap)
 
-        new_analyzer_list,        \
+        new_analyzer_list,    \
         new_terminal_list,    \
-        loop_map,             \
+        character_set_list,   \
         required_register_set = skip_character_set.do(self.terminal_factory.mode_name,
                                                       CaMap, skipped_character_set, 
                                                       ReloadState, 
@@ -412,39 +415,35 @@ class PPT_List(list):
 
         self.required_register_set.update(required_register_set)
 
-        terminal = TerminalGotoDoorId(DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
-                                                                 self.terminal_factory.dial_db), 
-                                      IncidenceId         = E_IncidenceIDs.SKIP,
-                                      LCCI                = None,
-                                      Name                = "<skip range>", 
-                                      RequiredRegisterSet = required_register_set, 
-                                      terminal_factory    = self.terminal_factory) 
-        extra_terminal_list = [ terminal ]
-        extra_terminal_list.extend(new_terminal_list)
+        SKIP_door_id = DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
+                                                  self.terminal_factory.dial_db)
 
         # Any skipped character must enter the skipper entry.
         goto_code = [ Op.GotoDoorId(DoorID.incidence(E_IncidenceIDs.SKIP, 
                                                      self.terminal_factory.dial_db)) ] 
         new_ppt_list = []
-        for lei in loop_map:
+        for character_set in character_set_list:
             new_incidence_id = dial.new_incidence_id()
-            pattern    = Pattern.from_character_set(lei.character_set, 
-                                                    new_incidence_id, 
-                                                    PatternString="<skip>",
-                                                    Sr=aux_source_reference)
+
+            pattern  = Pattern.from_character_set(character_set, new_incidence_id, 
+                                                  LCCI=None, PatternString="<skip>",
+                                                  Sr=aux_source_reference)
+            pattern.lcci = SmLineColumnCountInfo(CaMap, pattern.sm,
+                                                 BeginOfLineF=False,
+                                                 CodecTrafoInfo=Setup.buffer_encoding)
             # There is no reference pointer => Add directly
-            count_code = lei.aux_count_action.get_OpList(None)
-            code       = Lng.COMMAND_LIST(count_code + goto_code, 
-                                          self.terminal_factory.dial_db)
-            terminal   = Terminal(CodeTerminal(code), "ENTER SKIP:", 
-                                  new_incidence_id, 
-                                  dial_db=self.terminal_factory.dial_db) 
+            terminal = TerminalGotoDoorId(SKIP_door_id,
+                                          IncidenceId         = pattern.incidence_id, 
+                                          LCCI                = pattern.lcci,
+                                          Name                = "<skip>", 
+                                          RequiredRegisterSet = required_register_set, 
+                                          terminal_factory    = self.terminal_factory)
 
             new_ppt_list.append(
                 PPT(PatternPriority(MHI, new_incidence_id), pattern, terminal)
             )
 
-        return new_ppt_list, new_analyzer_list, extra_terminal_list
+        return new_ppt_list, new_analyzer_list, new_terminal_list
 
     def _prepare_skip_range(self, MHI, Loopers, CaMap, ReloadState):
         """MHI = Mode hierarchie index.

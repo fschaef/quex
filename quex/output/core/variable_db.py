@@ -86,6 +86,11 @@ class VariableDB:
             key = "%s/%s" % (Condition, Name)
             if ConditionNegatedF: key = "!" + key
 
+        for v in self.__db.itervalues():
+            if v.name == Name:
+                if Condition is None: assert v.condition is None
+                else:                 assert v.condition == Condition
+
         # (*) Enter the variable into the database
         self.__db[key] = Variable(Name, Type, ElementN, InitialValues, Condition, ConditionNegatedF, PriorityF)
 

@@ -8,6 +8,7 @@ import quex.engine.analyzer.engine_supply_factory   as     engine
 
 from   quex.output.core.variable_db                 import variable_db
 from   quex.engine.analyzer.door_id_address_label   import DoorID, DialDB
+import quex.engine.loop.skip_character_set          as     skip_character_set
 from   quex.engine.misc.tools                       import typed
 from   quex.engine.counter                          import CountActionMap
 
@@ -15,7 +16,7 @@ from   quex.constants  import E_R
 from   quex.blackboard import Lng, \
                               DefaultCounterFunctionDB, \
                               required_counter, \
-                              E_IncidenceIDs
+                              E_IncidenceIDs, setup as Setup
 
 @typed(CaMap=CountActionMap)
 def get(CaMap, ModeName):
@@ -61,18 +62,29 @@ def get(CaMap, ModeName):
 
     door_id_return = dial_db.new_door_id()
 
-    analyzer_list,           \
-    terminal_list,           \
-    dummy_loop_map,          \
-    dummy_door_id_loop,      \
-    required_register_set,   \
-    dummy_run_time_counter_f = loop.do(CaMap, 
-                                       OnLoopExitDoorId   = door_id_return,
-                                       LexemeEndCheckF    = True,
-                                       EngineType         = engine.CHARACTER_COUNTER, 
-                                       dial_db            = dial_db,
-                                       ModeName           = ModeName, 
-                                       CutSignalLexatomsF = False)
+    if True:
+        analyzer_list,           \
+        terminal_list,           \
+        dummy_loop_map,          \
+        dummy_door_id_loop,      \
+        required_register_set,   \
+        dummy_run_time_counter_f = loop.do(CaMap, 
+                                           OnLoopExitDoorId   = door_id_return,
+                                           LexemeEndCheckF    = True,
+                                           EngineType         = engine.CHARACTER_COUNTER, 
+                                           dial_db            = dial_db,
+                                           ModeName           = ModeName, 
+                                           CutSignalLexatomsF = False)
+
+    else:
+        analyzer_list,    \
+        terminal_list,    \
+        dummy_character_set_list,   \
+        required_register_set = skip_character_set.do(ModeName, CaMap, 
+                                                      ReloadState  = None,
+                                                      CharacterSet = Setup.buffer_encoding.source_set, 
+                                                      dial_db      = dial_db,
+                                                      EngineType   = engine.CHARACTER_COUNTER)
 
     code = generator.do_analyzer_list(analyzer_list)
 
