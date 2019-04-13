@@ -67,8 +67,8 @@ def run(Executable, TestStr, FilterF=False, NextLetter="X"):
         print "%s => real: { column_n: %s; next_letter: <%s>; }" \
               % (" " * len(test_string), TestStr.find(NextLetter) + 1, NextLetter)
 
-    if REMOVE_FILES:
-        os.remove("test.txt")
+##print "#REMOVE FILES!"
+    if REMOVE_FILES: os.remove("test.txt")
 
 class MiniAnalyzer:
     def __init__(self):

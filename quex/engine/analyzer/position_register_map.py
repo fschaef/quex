@@ -3,7 +3,7 @@ from quex.constants import E_TransitionN
 from collections import defaultdict
 from operator    import itemgetter, attrgetter
 
-def do(analyzer):
+def do(state_brief_db):
     """
     RETURNS: 
     
@@ -63,7 +63,7 @@ def do(analyzer):
     | same.                                                                   |
     '-------------------------------------------------------------------------'
     """
-    cannot_db       = get_cannot_db(analyzer)
+    cannot_db       = get_cannot_db(state_brief_db)
     combinable_list = get_combinable_candidates(cannot_db)
 
     if True:
@@ -75,7 +75,7 @@ def do(analyzer):
 
     return result
 
-def get_cannot_db(analyzer):
+def get_cannot_db(state_brief_db):
     """
     Determine for each position register (identified by acceptance_id) the set of 
     position register. The condition for this is given at the entrance of this file.
@@ -113,8 +113,8 @@ def get_cannot_db(analyzer):
                 db[x.acceptance_id].add(y.acceptance_id)
                 db[y.acceptance_id].add(x.acceptance_id)
 
-    for state_index, paths_info in analyzer.trace_db.iteritems():
-        cannot_db_update(cannot_db, paths_info.positioning_info())
+    for state_index, state_brief in state_brief_db.iteritems():
+        cannot_db_update(cannot_db, state_brief.positioning)
 
     return cannot_db
 
@@ -181,7 +181,7 @@ def get_mapping(combinable_list):
     return result
 
 def print_this(TheAnalyzer):
-    for state_index, paths_info in sorted(TheAnalyzer.trace_db.iteritems(),key=itemgetter(0)):
+    for state_index, paths_info in sorted(TheAnalyzer.trace_db_for_printing.iteritems(),key=itemgetter(0)):
         position_info = paths_info.positioning_info()
         print "State %i:" % state_index
         txt = ""

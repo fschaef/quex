@@ -102,7 +102,98 @@ stream from one representation into another. Customization means, therefore,
 customization of a lexatom loader's ``Converter``. Section
 :ref:`sec_byte_loader` described the usage of the base class as the
 first member of a derived struct.  In the same way, new structs/classes
-can be derived from ``Converter``. The interface consists of the
-following member functions implemented as pointers.
+can be derived from ``Converter``. The main interface consists of the 
+conversion function, namely
+
+.. code-block::cpp 
+
+    E_LoadResult    convert(Converter*          me, 
+                            uint8_t**  source, const uint8_t* SourceEnd, 
+                            void**     drain,  const void*    DrainEnd);
+
+    bool    initialize(Converter*     me, 
+                       const char*    FromCodingName, 
+                       E_CodeUnitSize DrainElementSize, const char* ToCodingName);
+
+    /* Tries to convert all lexatoms given in 'source' with the coding
+     * specified earlier to _open(...). 'source' and 'drain' are passed as
+     * pointers to pointers so that the pointers can be changed. This way the
+     * converter can inform the user about the state of conversion from source
+     * to drain buffer.
+     *
+     * BEFORE:         *source              SourceEnd
+     *                 |                    |
+     *          [      .....................]   source buffer
+     *
+     *               *drain         DrainEnd
+     *               |              |
+     *          [....               ] drain buffer
+     *
+     *       At the beginning, 'source' points to the first lexatom to be
+     *       converted. 'drain' points to the place where the first converted
+     *       lexatom is to be written to.
+     *  
+     * AFTER:                          *source                              
+     *                                 |     
+     *          [                      .....]   source buffer
+     *
+     *                        *drain 
+     *                        |      
+     *          [.............      ] drain buffer
+     *
+     *       After conversion, 'source' points immediately behind the last 
+     *       lexatom that was subject to conversion. 'drain' points behind the
+     *       last lexatom that resulted from the conversion. 
+     *  
+     * RETURNS:  true  --> Drain buffer is filled as much as possible with 
+     *                     converted lexatoms.
+     *           false --> More source bytes are needed to fill drain buffer. */
+
+    ptrdiff_t (*stomach_byte_n)(struct QUEX_NAME(Converter_tag)*);
+    void      (*stomach_clear)(struct QUEX_NAME(Converter_tag)*);
+    /* [OPTIONAL] can be set to '0x0'. 
+     *
+     * This function is called whenever a conversion discontinuity appears.
+     * Such cases appear only when the user navigates through the input
+     * stream (seek_lexatom_index(...)), or with long pre-conditions when
+     * the buffer size is exceeded. 
+     *
+     * For 'normal' converters this function can be set to '0x0'. If a converter
+     * has an internal 'statefulness' that is difficult to be tamed, then use
+     * this function to reset the converter. Actually, the initial reason
+     * for introducing the function pointer was the strange behavior of the 
+     * ICU Converters of IBM(R).                                              */
+
+    bool    (*initialize)(struct QUEX_NAME(Converter_tag)*, 
+                          const char* FromCodingName, 
+                          const char* ToCodingName);
+    /* Allows a 'delayed' initialization. E.g., if 'initialize_by_bom_id()' 
+     * failed, a default 'FromCodingName' may be applied.                     */
+
+    bool    (*initialize_by_bom_id)(struct QUEX_NAME(Converter_tag)* me,
+                                    E_ByteOrderMark                    BomId);
+    /* Initializes the converter according the given BomId. An error during is 
+     * reported as 'false'.                                                   */
+
+    void    (*print_this)(struct QUEX_NAME(Converter_tag)*);
+    /* Prints current state of 'this' converter.                              */
+
+    void    (*delete_self)(struct QUEX_NAME(Converter_tag)*);
+    /* Closes the conversion handle produced with initialize(...).      
+     * Deletes the object of the derived class.                               */
+
+    int     byte_n_per_lexatom;
+
+    /* Some encodings (such as UTF-8) occupy different number of bytes for
+     * different lexatoms. Others, such as ASCII or UCS-4 use the same number
+     * of bytes for all lexatoms of the lexatom set. Using the flag, the buffer
+     * filler can adapt the seek algorithm for navigation in the lexatom
+     * stream.                                                                */
+
+    int     input_code_unit_size;                      /* -1 => undetermined. */
+    /* Converters convert input streams of a specific codec. Examples: The 
+     * 'code unit' of UTF8 is a byte, the code unit of UTF16 is 2byte.        */
+
+    bool    virginity_f;
 
 

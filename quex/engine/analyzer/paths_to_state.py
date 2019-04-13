@@ -116,7 +116,13 @@ class PathsToState:
         #
         self.__positioning_info             = -1 # Undone
 
-    def get_any_one(self):
+    def uniform_acceptance_sequence_disable(self):
+        """Disabled uniform_acceptance.
+           => acceptance is stored in variable upon entry of acceptance states.
+        """
+        self.__uniform_acceptance_sequence = None
+
+    def acceptance_sequence_prototype(self):
         assert len(self.__list) != 0
         return self.__list[0]
 

@@ -77,7 +77,7 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
     return [ analyzer ], \
            dfa_code_list_terminals(dfa_code_list, dial_db), \
            character_sets_of_common_count_actions_list, \
-           set([E_R.CountReferenceP])
+           set() # set([E_R.CountReferenceP])
 
 
 

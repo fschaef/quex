@@ -93,17 +93,126 @@ ________________________________________________________________________________
 from   quex.engine.operations.se_operations         import SeAccept, \
                                                            SeStoreInputPosition
 from   quex.engine.misc.tree_walker                 import TreeWalker
-from   quex.engine.misc.tools                       import typed
+from   quex.engine.misc.tools                       import typed, \
+                                                           flatten_list_of_lists
+
 from   quex.engine.analyzer.paths_to_state          import PathsToState
 from   quex.constants                               import E_IncidenceIDs, \
                                                            E_TransitionN
 
 from   itertools   import izip
+from   collections import namedtuple
 from   copy        import copy
 from   zlib        import crc32
 
+AcceptanceBrief = namedtuple("AcceptanceBrief", ("uniform_acceptance_sequence", "sequence"))
+class StateBrief(object):
+    """Brief information about the acceptance and positioning related to a 
+    particular state. It has the following structure.
+        
+        .acceptance.uniform_acceptance_sequence
+                   .sequence = list(.acceptance_condition_set
+                                    .acceptance_id)
+
+       .positioning = list(.acceptance_condition_set 
+                           .acceptance_id
+                           .transition_n_since_positioning 
+                           .positioning_state_index_set)
+
+    EXPLANATIONS:
+
+    .acceptance.uniform_acceptance_sequence:
+
+          If the acceptance sequence (list of condition, acceptance_id) is 
+          homogenous across all paths to this state, this member contains it.
+          None => acceptance depends on path which has been taken.
+
+    .acceptance.accepting_state_index_set:
+
+          List of states where the acceptance originally happend that influenced
+          the acceptance in this state. In other words, it tells what could have 
+          been the last acceptance state before this state has been reached.
+
+    .acceptance.sequence:
+
+          This list tells about the state alone, what it accepts under what
+          condition.
+    """
+    __slots__ = ("acceptance", "acceptance_sequence", "positioning")
+    def __init__(self, acceptance_brief, positioning_brief):
+        self.acceptance = acceptance_brief
+        self.positioning = positioning_brief
+
+    @classmethod
+    def from_PathsToState(cls, StateIndex, paths_to_state):
+        acceptance_sequence = sorted( # Sort by 'acceptance_id'
+           (x.acceptance_id, x.acceptance_condition_set)
+           for x in paths_to_state.acceptance_sequence_prototype() if x.accepting_state_index == StateIndex
+        )
+        acceptance_brief  = AcceptanceBrief(paths_to_state.uniform_acceptance_sequence(), 
+                                            acceptance_sequence)
+        positioning_brief = paths_to_state.positioning_info()
+        return cls(acceptance_brief, positioning_brief)
+
+class BriefDb(dict):
+    def __init__(self, PathToStateDb, PredecessorDb, ToDb):
+        dict.__init__(self, 
+                      ((si, StateBrief.from_PathsToState(si, paths_to_state)) 
+                      for si, paths_to_state in PathToStateDb.iteritems()))
+
+        # (*) Collect all states that need to store acceptance
+        self.store_acceptance_si_set = set()
+        for si, pts in sorted(PathToStateDb.iteritems()):
+            if pts.uniform_acceptance_sequence() is None:
+                self.store_acceptance_si_set.update(pts.accepting_state_index_list())
+
+        # (*) Collect all state transitions where the input position needs to be stored.
+        def _store_restore_infos(X, RestoringSi, PredecessorDb, ToDb):
+            """-- 'position_storing_si' stores the input position 
+               -- in register given by 'X.acceptance_id' 
+               -- under condition(s) given by 'X.acceptance_condition_set'
+               -- in direction of the path towards 'RestoringSi'.
+            """
+            return [ 
+               (position_storing_si, 
+                successor_states_in_direction_of_restore(position_storing_si, RestoringSi, PredecessorDb, ToDb), 
+                X.acceptance_condition_set, 
+                X.acceptance_id) 
+               for position_storing_si in X.positioning_state_index_set 
+            ]
+
+        def _concerned(target_si, position_storing_si, position_restoring_si, PredecessorDb):
+            """-- Only consider target states which guide to the 'position_restoring_si'.
+               -- Do not store upon entry to state itself.
+            """
+            predecessor_si_list = PredecessorDb[position_restoring_si].union([position_restoring_si])
+            if   target_si not in predecessor_si_list: return False
+            elif target_si == position_storing_si:     return False
+            else:                                      return True
+
+        def successor_states_in_direction_of_restore(position_storing_si, position_restoring_si, PredecessorDb, ToDb):
+            return [
+                target_si for target_si in ToDb[position_storing_si] 
+                if _concerned(target_si, position_storing_si, position_restoring_si, PredecessorDb)
+            ]
+
+        self.store_position_info_list = []
+        for si, state_info in sorted(self.iteritems()):
+            # Request the storage of the position from related states.
+            self.store_position_info_list.extend(flatten_list_of_lists(
+                _store_restore_infos(x, si, PredecessorDb, ToDb)
+                for x in state_info.positioning
+                if x.transition_n_since_positioning == E_TransitionN.VOID
+            ))
 
 def do(SM, ToDB):
+    UNUSED_trace_db = __do_core(SM, ToDB)
+    result = BriefDb(UNUSED_trace_db, SM.get_predecessor_db(), ToDB)
+
+    # TODO: remove dependency of unit tests on 'UNUSED_trace_db'.
+    return result, UNUSED_trace_db
+
+def __do_core(SM, ToDB):
     """RETURNS: Acceptance trace database:
 
                 map: state_index --> PathsToState
@@ -141,14 +250,9 @@ def do(SM, ToDB):
         """
         def __init__(self, state_machine, ToDB):
             self.sm         = state_machine
-            self.empty_list = []
             self.to_db      = ToDB
             self.result     = dict((i, []) for i in self.sm.states.iterkeys())
             self.path       = []
-
-            # Each state is a 'on the path to itself', i.e. it holds
-            # 'i in path_element_db[i]'.
-            self.path_element_db = dict((i,set([i])) for i in self.sm.states.iterkeys())
 
             # Under some circumstances, the init state may accept!
             # (E.g. the appendix state machines of the 'loopers')
@@ -161,14 +265,10 @@ def do(SM, ToDB):
             # (*) Update the information about the 'trace of acceptances'
             dfa_state = self.sm.states[StateIndex]
 
-            if len(self.path) == 0: 
-                trace = _Trace(self.sm.init_state_index, dfa_state)
-            else:                   
-                trace = PreviousTrace.next_step(StateIndex, dfa_state) 
+            if not self.path: trace = _Trace(self.sm.init_state_index, dfa_state)
+            else:             trace = PreviousTrace.next_step(StateIndex, dfa_state) 
 
             target_index_list = self.to_db[StateIndex]
-            for state_index in self.path:
-                self.path_element_db[StateIndex].update(self.path)
 
             # (*) Recursion Termination:
             #
@@ -194,25 +294,23 @@ def do(SM, ToDB):
             #      see bug-2257908.sh in $QUEX_PATH/TEST).
             # 
             existing_trace_list = self.result.get(StateIndex) 
-            if len(existing_trace_list) != 0:
+            if existing_trace_list:
                 end_of_road_f = (len(target_index_list) == 0)
                 for pioneer in existing_trace_list:
                     if not trace.is_equivalent(pioneer, end_of_road_f): 
                         continue
-                    if trace.has_parent(pioneer):
+                    elif trace.has_parent(pioneer):
                         # Loop detected -- Continuation unnecessary. 
                         # Nothing new happened since last passage.
                         # If trace was not equivalent, the loop would have to be stepped through again.
-                        #if StateIndex == 6: print "#has parent", pioneer
                         return None
                     else:
                         # Knot detected -- Continuation abbreviated.
                         # A state is reached twice via two separate paths with
                         # the same positioning_states and acceptance states. The
                         # analysis of subsequent states on the path is therefore
-                        # complete. Almost: There is now alternative paths from
+                        # complete. Almost: There is no alternative paths from
                         # store to restore that must added later on.
-                        #if StateIndex == 6: print "#knot", pioneer
                         return None
 
             # (*) Mark the current state with its acceptance trace
@@ -231,9 +329,31 @@ def do(SM, ToDB):
     trace_finder = TraceFinder(SM, ToDB)
     trace_finder.do((None, SM.init_state_index))
 
-    result = dict((key, PathsToState(trace_list)) 
-                  for key, trace_list in trace_finder.result.iteritems())
-    return result, trace_finder.path_element_db
+    return dict((key, PathsToState(trace_list)) for key, trace_list in trace_finder.result.iteritems())
+
+def pseudo(SM, ToDB):
+    """Calls 'do()' for track analysis, but modifies the entries so that storing
+    and restoring of positions and acceptances are ensured.
+
+    RATIONALE: Character-oriented operations require character boundaries. This 
+    can be tough, if the buffer holds code units as lexatoms and not characters.
+    Skippers, for example, work their way through by 'accepting' on character
+    boundaries. For that, the last acceptance position needs to be stored. If the
+    last acceptance position is not stored in a register, they do not have a 
+    reference.
+    """
+    result = do(SM, ToDB)
+
+    for path_to_state in result.itervalues():
+        # Disabling 'uniform acceptance sequence'.
+        # => force storing acceptance in acceptance state.
+        path_to_state.uniform_acceptance_sequence_disable()
+
+        # 'transition_n_since_positioning = VOID' enforces positioning storage/restorage
+        for x in path_to_state.positioning_info():
+            x.transition_n_since_positioning = E_TransitionN.VOID
+
+    return result
 
 class _Trace(object):
     """
@@ -341,8 +461,7 @@ class _Trace(object):
         result = _Trace(HashF=False) # We compute 'hash' later.
         result.__acceptance_trace = [ x.reproduce(StateIndex) for x in self.__acceptance_trace ]
         result.__storage_db       = dict(( (i, x.reproduce(StateIndex)) 
-                                         for i, x in self.__storage_db.iteritems() 
-                                    ))
+                                         for i, x in self.__storage_db.iteritems()))
         result.__state_index      = StateIndex
         result.__parent           = self
 
@@ -604,7 +723,7 @@ class _StoreInfo(object):
         self.path_since_positioning = PathSincePositioning
         if TransitionNSincePositioning is None:
             if len(PathSincePositioning) != len(set(PathSincePositioning)):
-                self.__loopf                          = True 
+                self.__loop_f                         = True 
                 self.__transition_n_since_positioning = E_TransitionN.VOID
             else:
                 self.__loop_f                         = False

@@ -1,7 +1,9 @@
+from   quex.constants import E_R
+from   quex.engine.analyzer.door_id_address_label   import DoorID
 from   quex.engine.operations.operation_list import OpList, \
-                                        Op
+                                                    Op
 
-def get_OpList(TheAccepter, TheTerminalRouter):
+def do(TheAccepter, TheTerminalRouter):
     """If there is no stored acceptance involved, then one can directly
     conclude from the pre-contexts to the acceptance_id. Then the drop-
     out action can be described as a sequence of checks
@@ -40,4 +42,18 @@ def get_OpList(TheAccepter, TheTerminalRouter):
         for check in TheAccepter.content
     )
 
+def do_backward_pre_context(DFA_State, dial_db, IncidenceId=None):
+    return OpList(Op.GotoDoorId(DoorID.global_end_of_pre_context_check(dial_db)))
 
+def do_backward_input_position_detection(DFA_State, dial_db, BipdIncidenceId):
+    if DFA_State.is_acceptance():
+        incidence_id = BipdIncidenceId
+        return OpList(
+            Op.QuexDebug('pattern %i: backward input position detected\\n' % incidence_id),
+            Op.Increment(E_R.InputP), 
+            Op.GotoDoorId(DoorID.bipd_return(incidence_id, dial_db))
+        )
+    else:
+        return OpList(
+            Op.QuexAssertNoPassage()
+        )

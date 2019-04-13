@@ -32,7 +32,7 @@ analyzer. In particular, acceptance and input position storages may be spared
 depending on the constitution of the state machine.
 
 _______________________________________________________________________________
-(C) 2010-2016 Frank-Rene Schaefer
+(C) 2010-2018 Frank-Rene Schaefer
 ABSOLUTELY NO WARRANTY
 _______________________________________________________________________________
 """
@@ -45,7 +45,7 @@ from   quex.engine.analyzer.state.entry             import Entry
 from   quex.engine.analyzer.state.core              import Processor, \
                                                            FSM_State, \
                                                            ReloadState
-import quex.engine.analyzer.state.drop_out          as     drop_out
+import quex.engine.operations.operation_list_on_drop_out  as operation_list_on_drop_out
 from   quex.engine.analyzer.state.entry_action      import TransitionAction
 from   quex.engine.operations.operation_list        import Op, \
                                                            OpList
@@ -59,7 +59,7 @@ from   quex.engine.state_machine.state.single_entry import SeAccept
 import quex.engine.state_machine.algebra.reverse    as     reverse
 import quex.engine.misc.error                       as     error
 
-from   quex.engine.misc.tools                            import typed
+from   quex.engine.misc.tools                       import typed
 from   quex.blackboard  import setup as Setup, \
                                signal_lexatoms
 from   quex.constants   import E_IncidenceIDs, \
@@ -76,7 +76,7 @@ from   operator         import attrgetter, itemgetter
 def do(SmOrSmList, EngineType=engine.FORWARD, 
        ReloadStateExtern=None, OnBeforeReload=None, OnAfterReload=None, 
        OnBeforeEntry=None, dial_db=None, OnReloadFailureDoorId=None, CutF=True, 
-       ReverseF=False, StateMachineId=None, AlllowInitStateAcceptF=False):
+       ReverseF=False, StateMachineId=None, AlllowInitStateAcceptF=False, MaintainRegistersF=False):
     assert dial_db is not None
 
     def treat(sm, ReverseF):
@@ -112,7 +112,8 @@ def do(SmOrSmList, EngineType=engine.FORWARD,
 
     # Generate FSM from DFA
     analyzer = FSM.from_DFA(SM, EngineType, ReloadStateExtern, 
-                            OnBeforeEntry, dial_db=dial_db)
+                            OnBeforeEntry, dial_db=dial_db, 
+                            MaintainRegistersF=MaintainRegistersF)
     # Optimize the FSM
     analyzer = optimizer.do(analyzer)
 
@@ -169,7 +170,7 @@ class FSM:
 
     @classmethod
     @typed(SM=DFA, EngineType=engine.Base, OnBeforeEntry=(OpList, None))
-    def from_DFA(cls, SM, EngineType, ReloadStateExtern=None, OnBeforeEntry=None, dial_db=None):
+    def from_DFA(cls, SM, EngineType, ReloadStateExtern=None, OnBeforeEntry=None, dial_db=None, MaintainRegistersF=False):
         """ReloadStateExtern is only to be specified if the analyzer needs
         to be embedded in another one.
         """
@@ -178,10 +179,14 @@ class FSM:
         result = cls(EngineType, SM.init_state_index, dial_db)
         result._prepare_state_information(SM, OnBeforeEntry)
         result._prepare_reload_state(ReloadStateExtern, EngineType)
-        if EngineType.requires_detailed_track_analysis():
-            result._prepare_entries_and_drop_out(EngineType, SM)
+        if   EngineType.is_BACKWARD_INPUT_POSITION():
+            result._prepare_entries_and_drop_out_without_position_recovery(EngineType, SM,
+                                                 operation_list_on_drop_out.do_backward_input_position_detection)
+        elif EngineType.is_BACKWARD_PRE_CONTEXT():
+            result._prepare_entries_and_drop_out_without_position_recovery(EngineType, SM,
+                                                 operation_list_on_drop_out.do_backward_pre_context)
         else:
-            result._prepare_entries_and_drop_out_without_analysis(EngineType, SM)
+            result._prepare_entries_and_drop_out(EngineType, SM, MaintainRegistersF)
         return result
 
     @typed(SM=DFA, OnBeforeEntry=OpList)
@@ -214,36 +219,47 @@ class FSM:
             self.reload_state          = ReloadStateExtern
             self.reload_state_extern_f = True
 
-    def _prepare_entries_and_drop_out_without_analysis(self, EngineType, SM):
+    def _prepare_entries_and_drop_out_without_position_recovery(self, EngineType, SM, _getCmdListOnDropOut):
+        """ATTENTION: This only works, if no input position need to be stored at any time.
+
+        """
+        if hasattr(EngineType, "bipd_incidence_id"): bipd_incidence_id = EngineType.bipd_incidence_id()
+        else:                                        bipd_incidence_id = None
+
         for state_index, state in sorted(SM.states.iteritems(), key=itemgetter(0)):
             if not self.state_db[state_index].transition_map.has_drop_out(): continue
-            cl = EngineType.create_DropOut(state, self.dial_db)
             self.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, 
-                                             state_index, cl)
+                                             state_index, 
+                                             _getCmdListOnDropOut(state, self.dial_db, bipd_incidence_id))
                                                   
         self.__position_register_map = None
 
-    def _prepare_entries_and_drop_out(self, EngineType, SM):
-        # (*) PathTrace database, Successor database
-        self.__trace_db, \
-        path_element_db    = track_analysis.do(SM, self.__to_db)
+    def _prepare_entries_and_drop_out(self, EngineType, SM, MaintainRegistersF):
+        """This is the 'heart' of the whole analysis.
+        """
+        # (*) PathTrace database
+        if MaintainRegistersF: state_info_db, trace_db = track_analysis.pseudo(SM, self.__to_db)
+        else:                  state_info_db, trace_db = track_analysis.do(SM, self.__to_db)
 
         # (*) Drop Out Behavior
         #     The PathTrace objects tell what to do at drop_out. From this, the
         #     required entry actions of states can be derived.
-        acceptance_storage_db, \
-        position_storage_db    = self.configure_all_drop_outs()
+        self.configure_all_drop_outs(state_info_db)
 
         # (*) Entry Behavior
         #     Implement the required entry actions.
-        self.configure_all_entries(acceptance_storage_db, position_storage_db,
-                                   path_element_db)
+        self.configure_all_entries(state_info_db, 
+                                   state_info_db.store_acceptance_si_set, 
+                                   state_info_db.store_position_info_list)
 
+        # (*) Position Register Map (Used in 'optimizer.py')
         if EngineType.requires_position_register_map():
-            # (*) Position Register Map (Used in 'optimizer.py')
-            self.__position_register_map = position_register_map.do(self)
+            self.__position_register_map = position_register_map.do(state_info_db)
         else:
             self.__position_register_map = None
+
+        self.__trace_db_for_printing = trace_db
+
 
     def add_mega_states(self, MegaStateList):
         """Add MegaState-s into the analyzer and remove the states which are 
@@ -271,7 +287,7 @@ class FSM:
     @property
     def non_mega_state_index_set(self):    return self.__non_mega_state_index_set
     @property
-    def trace_db(self):                    return self.__trace_db
+    def trace_db_for_printing(self):       return self.__trace_db_for_printing
     @property
     def state_db(self):                    return self.__state_db
     @property
@@ -314,6 +330,9 @@ class FSM:
                  for cmd in OldState.single_entry.get_iterable(SeAccept)
             )
 
+        if self.engine_type.is_FORWARD(): cmd_list.append(Op.Increment(E_R.InputP))
+        else:                             cmd_list.append(Op.Decrement(E_R.InputP))
+
         if state.transition_map is None and False: 
             # NOTE: We need a way to disable this exception for PathWalkerState-s(!)
             #       It's safe, not to allow it, in general.
@@ -329,17 +348,8 @@ class FSM:
             # 'ForceInputDereferencingF'
             assert StateIndex != self.init_state_index # Empty state machine! --> impossible
 
-            if self.engine_type.is_FORWARD(): 
-                cmd_ext = [ Op.Increment(E_R.InputP) ]
-            else:                             
-                cmd_ext = [ Op.Decrement(E_R.InputP) ]
         else:
-            if self.engine_type.is_FORWARD(): 
-                cmd_ext = [ Op.Increment(E_R.InputP), Op.InputPDereference() ]
-            else:                             
-                cmd_ext = [ Op.Decrement(E_R.InputP), Op.InputPDereference() ]
-
-        cmd_list.extend(cmd_ext)
+            cmd_list.append(Op.InputPDereference())
 
         ta = TransitionAction(OpList.from_iterable(cmd_list))
 
@@ -422,8 +432,17 @@ class FSM:
             if entry.has_command(E_Op.Accepter): return True
         return False
 
-    @typed(TraceList=PathsToState)
-    def drop_out_configure(self, StateIndex, TraceList, acceptance_storage_db, position_storage_db):
+    def configure_all_drop_outs(self, state_info_db):
+        # (*) Position storage
+        for si, state_info in sorted(state_info_db.iteritems(), key=itemgetter(0)):
+            if not self.state_db[si].transition_map.has_drop_out(): continue
+
+            op_list = self.drop_out_configure(si, state_info.positioning, state_info.acceptance)
+            self.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, si, op_list)
+
+        
+    @typed(paths_to_state=PathsToState)
+    def drop_out_configure(self, StateIndex, positioning_brief, acceptance_brief):
         """____________________________________________________________________
         Every analysis step ends with a 'drop-out'. At this moment it is
         decided what pattern has won. Also, the input position pointer must be
@@ -456,66 +475,28 @@ class FSM:
         _______________________________________________________________________
         """
         # (*) Acceptance Checker
-        accept_sequence = TraceList.uniform_acceptance_sequence()
+        accept_sequence = acceptance_brief.uniform_acceptance_sequence
         if accept_sequence is not None:
-            # (i) Uniform Acceptance Pattern for all paths through the state.
-            # 
-            #     Use one trace as prototype. No related state needs to store
-            #     acceptance at entry. 
-            accepter = Op.Accepter() # Accepter content
-            for x in accept_sequence:
-                accepter.content.add(x.acceptance_condition_set, x.acceptance_id)
-                # No further checks necessary after unconditional acceptance
-                if     not x.acceptance_condition_set \
-                   and x.acceptance_id  != E_IncidenceIDs.MATCH_FAILURE: break
+            # UNIFORM Acceptance scheme for all paths through the state.
+            #     -- Apply the uniform accepter. 
+            #     -- No related state needs to store acceptance.
+            accepter = Op.Accepter() 
+            accepter.content.absorb((x.acceptance_condition_set, x.acceptance_id) 
+                                    for x in accept_sequence) 
         else:
-            # (ii) Non-Uniform Acceptance Patterns
-            #
-            # Different paths to one state result in different acceptances. 
-            # There is only one way to handle this:
-            #
+            # NON-UNIFORM: Different paths result in different acceptances schemes.
             # -- The acceptance must be stored in the state where it occurs, 
-            # -- and it must be restored here.
-            #
+            # -- It must be restored in 'this' state.
             accepter = None # Only rely on 'last_acceptance' being stored.
-
-            # Dependency: Related states are required to store acceptance at state entry.
-            for accepting_state_index in TraceList.accepting_state_index_list():
-                acceptance_storage_db[accepting_state_index].append(StateIndex)
-
-            # Later, a function will use the '__require_acceptance_storage_db' to 
-            # implement the acceptance storage.
 
         # (*) Terminal Router
         terminal_router = Op.RouterByLastAcceptance()
-        for x in TraceList.positioning_info():
+        for x in positioning_brief:
             terminal_router.content.add(x.acceptance_id, x.transition_n_since_positioning)
 
-            if x.transition_n_since_positioning != E_TransitionN.VOID: continue
+        return operation_list_on_drop_out.do(accepter, terminal_router)
 
-            # Request the storage of the position from related states.
-            for state_index in x.positioning_state_index_set:
-                position_storage_db[state_index].append(
-                        (StateIndex, x.acceptance_condition_set, x.acceptance_id))
-
-            # Later, a function will use the 'position_storage_db' to implement
-            # the position storage.
-
-        return drop_out.get_OpList(accepter, terminal_router)
-
-    def configure_all_drop_outs(self):
-        acceptance_storage_db = defaultdict(list)
-        position_storage_db   = defaultdict(list)
-        for state_index, trace_list in sorted(self.__trace_db.iteritems(), key=itemgetter(0)):
-            if not self.state_db[state_index].transition_map.has_drop_out(): continue
-            cl = self.drop_out_configure(state_index, trace_list, 
-                                         acceptance_storage_db,
-                                         position_storage_db)
-            self.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, 
-                                             state_index, cl)
-        return acceptance_storage_db, position_storage_db
-
-    def configure_all_entries(self, acceptance_storage_db, position_storage_db, PathElementDb):
+    def configure_all_entries(self, state_info_db, StoreAcceptanceStateIndexSet, positioning_info):
         """DropOut objects may rely on acceptances and input positions being 
            stored. This storage happens at state entries.
            
@@ -530,10 +511,10 @@ class FSM:
            state paths from store to restore. Thus, some states may not have to
            store, and thus the lexical analyzer becomes a little faster.
         """
-        self.implement_required_acceptance_storage(acceptance_storage_db)
-        self.implement_required_position_storage(position_storage_db, PathElementDb)
+        self.implement_required_acceptance_storage(state_info_db, StoreAcceptanceStateIndexSet)
+        self.implement_required_position_storage(positioning_info)
 
-    def implement_required_acceptance_storage(self, acceptance_storage_db):
+    def implement_required_acceptance_storage(self, state_info_db, StoreAcceptanceStateIndexSet):
         """
         Storing Acceptance / Postpone as much as possible.
         
@@ -586,17 +567,12 @@ class FSM:
         # preceed the already mentioned ones. Since they all trigger on lexemes of the
         # same length, the only precendence criteria is the acceptance_id.
         # 
-        for state_index in sorted(acceptance_storage_db.iterkeys()):
+        for state_index in sorted(StoreAcceptanceStateIndexSet):
             entry = self.__state_db[state_index].entry
-            # Only the trace content that concerns the current state is filtered out.
-            # It should be the same for all traces through 'state_index'
-            prototype = self.__trace_db[state_index].get_any_one()
-            for x in sorted(prototype, key=attrgetter("acceptance_id", "acceptance_condition_set")):
-                if x.accepting_state_index != state_index: 
-                    continue
-                entry.add_Accepter_on_all(x.acceptance_condition_set, x.acceptance_id)
+            for acceptance_id, acceptance_condition_set in state_info_db[state_index].acceptance.sequence:
+                entry.add_Accepter_on_all(acceptance_condition_set, acceptance_id)
 
-    def implement_required_position_storage(self, position_storage_db, PathElementDb):
+    def implement_required_position_storage(self, positioning_info):
         """
         Store Input Position / Postpone as much as possible.
 
@@ -610,26 +586,17 @@ class FSM:
         any state that has undetermined positioning restores the input position.
         Thus 'restore_position_f(register)' is enough to catch this case.
         """
-        for state_index, info_list in sorted(position_storage_db.iteritems(), key=itemgetter(0)):
-            target_state_index_list = self.__to_db[state_index]
-            for end_state_index, acceptance_condition_set, acceptance_id in info_list:
-                # state_index      --> state that stores the input position
-                # end_state_index  --> state that stores the input position
-                # acceptance_condition_set --> conditions for acceptance 
-                # acceptance_id       --> pattern which is concerned
-                # Only consider target states which guide to the 'end_state_index'.
-                index_iterable = (i for i in target_state_index_list 
-                                    if i in PathElementDb[end_state_index])
-                for target_index in index_iterable: # target_state_index_list: # index_iterable:
-                    if target_index == state_index: # Position is stored upon entry in *other*
-                        continue                    # state--not the state itself. 
-                    entry = self.__state_db[target_index].entry
-
-                    entry.add_StoreInputPosition(StateIndex       = target_index, 
-                                                 FromStateIndex   = state_index, 
-                                                 AccConditionSet  = acceptance_condition_set, 
-                                                 PositionRegister = acceptance_id, 
-                                                 Offset           = 0)
+        # Store input position upon entry into successor states of the 
+        # position storing state.
+        for position_storing_si, target_si_list, acceptance_condition_set, acceptance_id in positioning_info:
+            # position_restoring_si => relevant direction of position storing
+            for target_si in target_si_list: 
+                entry = self.__state_db[target_si].entry
+                entry.add_StoreInputPosition(StateIndex       = target_si, 
+                                             FromStateIndex   = position_storing_si, 
+                                             AccConditionSet  = acceptance_condition_set, 
+                                             PositionRegister = acceptance_id, 
+                                             Offset           = 0)
 
     def is_init_state_forward(self, StateIndex):
         return StateIndex == self.init_state_index and self.engine_type.is_FORWARD()     

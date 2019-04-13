@@ -45,8 +45,8 @@ def test_track_analysis(SM, EngineType = engine.FORWARD, PrintPRM_F = False):
     to_db   = SM.get_to_db()
     from_db = SM.get_from_db()
 
-    trace_db,       \
-    path_element_db = track_analysis.do(SM, to_db)
+    trace_db = track_analysis.__do_core(SM, to_db)
+    path_element_db         = dict((si, si_set.union([si])) for si, si_set in SM.get_predecessor_db().iteritems())
 
     for state_index, paths_to_state in sorted(trace_db.iteritems(),key=itemgetter(0)):
         print "#State %i" % state_index

@@ -7,23 +7,38 @@ from   quex.constants                                 import E_R
 
 import quex.blackboard as blackboard
 
-def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName):
+def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, MaintainRegistersF=False):
     if blackboard.required_counter():
-        return OpList(
-            # Count from '_lexeme_start_p' to where reload is going to happen
-            # Temporarily set 'InputP' to the end position).
-            # Set '_lexeme_start_p' to position where new content is to be filled.
-            # Reset InputP to its old position.
-            Op.PasspartoutCounterCall(ModeName, E_R.InputP),
-            Op.Assign(E_R.LexemeStartP, E_R.InputP),
-        )
+        if True or not MaintainRegistersF:
+            return OpList(
+                # Count from '_lexeme_start_p' to where reload is going to happen
+                # Temporarily set 'InputP' to the end position).
+                # Set '_lexeme_start_p' to position where new content is to be filled.
+                # Reset InputP to its old position.
+                Op.PasspartoutCounterCall(ModeName, E_R.InputP),
+                Op.Assign(E_R.LexemeStartP, E_R.InputP),
+            )
+        else:
+            return OpList(
+                # Count from '_lexeme_start_p' to where reload is going to happen
+                # Temporarily set 'InputP' to the end position).
+                # Set '_lexeme_start_p' to position where new content is to be filled.
+                # Reset InputP to its old position.
+                Op.Assign(E_R.LoopRestartP,    E_R.InputP),
+                Op.Assign(E_R.InputP,          E_R.MinRequiredBufferPositionWithoutLexemeStartP),
+                Op.PasspartoutCounterCall(ModeName, E_R.InputP),
+                Op.Assign(E_R.InputP,          E_R.LoopRestartP),
+                Op.Assign(E_R.LexemeStartP,    E_R.InputP),
+            )
+
     else:
         return OpList(
             Op.Assign(E_R.LexemeStartP, E_R.InputP)
         )
 
 def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, ReloadState, 
-                              dial_db, OnBeforeEntry=None, OnBeforeReload=None, Engine=None):
+                              dial_db, OnBeforeEntry=None, OnBeforeReload=None, Engine=None,
+                              MaintainRegistersF=False):
     if Engine is None: Engine = engine.Class_FORWARD()
 
     def _get_dfa_list(DfaCodeList):
@@ -39,7 +54,8 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, Relo
                                      OnBeforeEntry          = OnBeforeEntry,
                                      OnBeforeReload         = OnBeforeReload,
                                      OnReloadFailureDoorId  = OnReloadFailureDoorId,
-                                     AlllowInitStateAcceptF = True)
+                                     AlllowInitStateAcceptF = True,
+                                     MaintainRegistersF     = MaintainRegistersF)
     assert analyzer.state_machine_id == DfaIndex
     return analyzer
 

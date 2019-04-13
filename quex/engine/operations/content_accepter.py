@@ -70,11 +70,19 @@ class AccepterContent:
     @staticmethod
     def from_iterable(AccConditionSet_AcceptanceId_Iterable):
         result = AccepterContent()
-        result.__list = [
-            AccepterContentElement(acceptance_condition_set, acceptance_id)
-            for acceptance_condition_set, acceptance_id in AccConditionSet_AcceptanceId_Iterable
-        ]
+        result.absorb(AccConditionSet_AcceptanceId_Iterable)
         return result
+
+    def absorb(self, AccConditionSet_AcceptanceId_Iterable):
+        assert not self.__list
+
+        def unconditional_acceptance(acceptance_condition_set, acceptance_id):
+            return not acceptance_condition_set and acceptance_id != E_IncidenceIDs.MATCH_FAILURE
+
+        for acceptance_condition_set, acceptance_id in AccConditionSet_AcceptanceId_Iterable:
+            self.__list.append(AccepterContentElement(acceptance_condition_set, acceptance_id))
+            if unconditional_acceptance(acceptance_condition_set, acceptance_id): 
+                break
 
     def clone(self):
         result = AccepterContent()

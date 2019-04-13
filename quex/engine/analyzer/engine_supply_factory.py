@@ -47,11 +47,6 @@ class Class_FORWARD(Base):
     def direction_str(self): 
         return "FORWARD"
 
-    def create_DropOut(self, SM_State, dial_db):                          
-        # DropOut and Entry interact and require sophisticated analysis
-        # => See "FSM.get_drop_out_object(...)"
-        return None 
-
 class Class_CHARACTER_COUNTER(Class_FORWARD):
     def is_CHARACTER_COUNTER(self): return True
 
@@ -60,9 +55,6 @@ class Class_CHARACTER_COUNTER(Class_FORWARD):
         be entirely in the buffer. Thus, no reload is involved.
         """
         return False
-
-    def create_DropOut(self, SM_State, dial_db):                          
-        return None
 
 class Class_BACKWARD_PRE_CONTEXT(Base):
     def is_BACKWARD_PRE_CONTEXT(self):     
@@ -74,12 +66,12 @@ class Class_BACKWARD_PRE_CONTEXT(Base):
     def input_action(self, InitStateF):
         return E_InputActions.DECREMENT_THEN_DEREF
 
-    def create_DropOut(self, SM_State, dial_db):                        
-        return OpList(Op.GotoDoorId(DoorID.global_end_of_pre_context_check(dial_db)))
-
 class Class_BACKWARD_INPUT_POSITION(Base):
     def __init__(self, IncidenceIdOnBehalfOfWhichBipdOperates):
         self.__incidence_id_of_bipd = IncidenceIdOnBehalfOfWhichBipdOperates
+
+    def bipd_incidence_id(self):
+        return self.__incidence_id_of_bipd
 
     def is_BACKWARD_INPUT_POSITION(self):  
         return True
@@ -95,19 +87,6 @@ class Class_BACKWARD_INPUT_POSITION(Base):
 
     def input_action(self, InitStateF):
         return E_InputActions.DECREMENT_THEN_DEREF
-
-    def create_DropOut(self, SM_State, dial_db):                          
-        if SM_State.is_acceptance():
-            incidence_id = self.__incidence_id_of_bipd
-            return OpList(
-                Op.QuexDebug('pattern %i: backward input position detected\\n' % incidence_id),
-                Op.Increment(E_R.InputP), 
-                Op.GotoDoorId(DoorID.bipd_return(incidence_id, dial_db))
-            )
-        else:
-            return OpList(
-                Op.QuexAssertNoPassage()
-            )
 
 FORWARD                 = Class_FORWARD()
 CHARACTER_COUNTER       = Class_CHARACTER_COUNTER()
