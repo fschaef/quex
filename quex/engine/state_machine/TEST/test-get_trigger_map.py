@@ -4,7 +4,7 @@ import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from quex.engine.state_machine.core import *
-from quex.engine.analyzer.transition_map import TransitionMap
+from quex.engine.analyzer.state.transition_map import TransitionMap
 from quex.constants import INTEGER_MAX
 
 if "--hwut-info" in sys.argv:

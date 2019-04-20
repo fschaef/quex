@@ -65,7 +65,7 @@ class PositioningInfo(object):
         self.transition_n_since_positioning = TheAcceptCondition.transition_n_since_positioning
         self.positioning_state_index_set    = set([ TheAcceptCondition.positioning_state_index ])
 
-    def add(self, TheAcceptCondition):
+    def register(self, TheAcceptCondition):
         self.positioning_state_index_set.add(TheAcceptCondition.positioning_state_index)
 
         if self.transition_n_since_positioning != TheAcceptCondition.transition_n_since_positioning:
@@ -81,34 +81,20 @@ class PositioningInfo(object):
         txt += ".positioning_state_index_set    = %s\n" % repr(self.positioning_state_index_set) 
         return txt
 
-class PathsToState:
+class MergedTraces:
+    """Merge multiple traces to a state and provide basic information about
+    acceptance and position restore behavior.
+    """
     def __init__(self, TraceList):
-        self.__list = [ 
-            AcceptSequence(x.acceptance_trace) for x in TraceList 
-        ]
+        self.__list = [ AcceptSequence(x.acceptance_trace) for x in TraceList ]
 
         # (*) Uniform Acceptance Sequence
         #
         #         map: state_index --> acceptance pattern
         #
-        #     If all paths to a state show the same acceptance pattern, than this
-        #     pattern is stored. Otherwise, the state index is related to None.
+        # If all paths to a state show the same acceptance pattern, than this
+        # pattern is stored. Otherwise, the state index is related to None.
         self.__uniform_acceptance_sequence  = -1 # Undone
-
-        # (*) Acceptance Precedence Matrix
-        # 
-        #     A matrix that can tell for any two pattern ids A and B:
-        #
-        #         -- A has always precedence over B
-        #         -- B has always precedence over A
-        #         -- A and B never occur together in a path.
-        #
-        #     If there are any two patterns where none of the above 
-        #     conditions holds it is considered a 'acceptance precedence clash'.
-        self.__acceptance_precedence_matrix = -1 # Undone
-
-        # (*) Set of pattern ids occurring here
-        self.__pattern_id_list               = -1 # Undone
 
         # (*) Positioning info:
         #
@@ -122,10 +108,6 @@ class PathsToState:
         """
         self.__uniform_acceptance_sequence = None
 
-    def acceptance_sequence_prototype(self):
-        assert len(self.__list) != 0
-        return self.__list[0]
-
     def uniform_acceptance_sequence(self):
         """
         This function draws conclusions on the input acceptance behavior at
@@ -133,15 +115,14 @@ class PathsToState:
         the analysis are the PathTrace objects of a state specified as
         'ThePathTraceList'.
 
-        Acceptance Uniformity:
+        Uniform Acceptance:
 
-            For any possible path to 'this' state the acceptance pattern is
-            the same. That is, it accepts exactly the same pattern under the
-            same pre contexts and in the same sequence of precedence.
+          For any possible path to 'this' state the acceptance pattern is the
+          same. That is, it accepts exactly the same pattern under the same pre
+          contexts and in the same sequence of precedence.
 
-        The very nice thing is that the 'acceptance_trace' of a PathTrace
-        object reflects the precedence of acceptance. Thus, one can simply
-        compare the acceptance trace objects of each PathTrace.
+        The 'acceptance_trace' of a _Trace object reflects the precedence of
+        acceptance. 
 
         RETURNS: list of AcceptInfo() - uniform acceptance pattern.
                  None                 - acceptance pattern is not uniform.
@@ -150,8 +131,6 @@ class PathsToState:
             return self.__uniform_acceptance_sequence
 
         prototype = self.__list[0]
-
-        # Check (1) and (2)
         for accept_sequence in islice(self.__list, 1, None):
             if not accept_sequence.acceptance_behavior_equal(prototype): 
                 self.__uniform_acceptance_sequence = None
@@ -161,65 +140,15 @@ class PathsToState:
 
         return self.__uniform_acceptance_sequence
 
+    def acceptance_sequence_prototype(self):
+        assert self.__list
+        return self.__list[0]
+
     def accepting_state_index_list(self):
         return flatten_list_of_lists(
             (x.accepting_state_index for x in acceptance_sequence)
             for acceptance_sequence in self.__list
         )
-
-    def acceptance_precedence_clash(self):
-        # self.__acceptance_precedence_matrix_contruct() is None
-        # => there was a clash in the precedence matrix
-        return self.acceptance_precedence_matrix() is None
-
-    def acceptance_precedence_get(self, AcceptanceID_A, AcceptanceID_B):
-        """RETURNS:
-              1   => AcceptanceID_A has always precedence over AcceptanceID_B
-
-              0   => AcceptanceID_A and AcceptanceID_B have always same precedence,
-                     only possible of both are the same.
-
-             -1   => AcceptanceID_B has always precedence over AcceptanceID_A
-
-             None => AcceptanceID_A and AcceptanceID_A never occur together.
-        """
-        # This function should never be called, if there was a acceptance
-        # precedence clash.
-        assert not self.acceptance_precedence_clash()
-
-        matrix = self.acceptance_precedence_matrix()
-
-        if AcceptanceID_A == AcceptanceID_B:
-            return 0
-
-        if AcceptanceID_A > AcceptanceID_B:
-            return matrix[AcceptanceID_A][AcceptanceID_B]
-
-        result = matrix[AcceptanceID_B][AcceptanceID_A]
-        if result is None:
-            return None
-        return - result
-
-    def acceptance_precedence_matrix(self):
-        """IMPORTANT: The matrix contains only entries [x][y] for x < y.
-                      This means, that queries into the matrix need to be 
-                      sorted and inverted, if necessary. 
-
-           Consider: acceptance_precedence_get() !
-        """
-        if self.__acceptance_precedence_matrix == -1:
-            self.__acceptance_precedence_matrix = self.__acceptance_precedence_matrix_contruct()
-
-        return self.__acceptance_precedence_matrix
-
-    def pattern_id_list(self):
-        if self.__pattern_id_list == -1:
-            result = set()
-            for accept_sequence in self.__list:
-                result.update(x.acceptance_id for x in accept_sequence)
-            result.sort(key=attrgetter("acceptance_id"))
-            self.__pattern_id_list = result
-        return self.__pattern_id_list
 
     def positioning_info(self):
         """
@@ -260,38 +189,13 @@ class PathsToState:
             for x in acceptance_sequence:
                 assert x.acceptance_id != E_IncidenceIDs.VOID
 
-                prototype = positioning_info_by_pattern_id.get(x.acceptance_id)
-                if prototype is None:
+                if x.acceptance_id not in positioning_info_by_pattern_id: 
                     positioning_info_by_pattern_id[x.acceptance_id] = PositioningInfo(x)
                 else:
-                    prototype.add(x)
+                    positioning_info_by_pattern_id[x.acceptance_id].register(x)
 
         self.__positioning_info = positioning_info_by_pattern_id.values()
         return self.__positioning_info
-
-    def __acceptance_precedence_matrix_contruct(self):
-        def matrix_get(matrix, Xid, Yid):
-            a = matrix.get(Xid)
-            if len(a) == 0: return None
-            b = a.get(Yid)
-            if b is None: return None
-            return b
-
-        # pattern_id_list is sorted by acceptance_id
-        pattern_id_list = self.pattern_id_list()
-        result = defaultdict(dict)
-        for i, x_pattern_id in enumerate(pattern_id_list):
-            for y_pattern_id in pattern_id_list[i+1:]:
-                for accept_sequence in self.__list:
-                    value          = accept_sequence.get_precedence(x_pattern_id, y_pattern_id)
-                    existing_value = matrix_get(result, x_pattern_id, y_pattern_id)
-                    if   existing_value is None:
-                        result[x_pattern_id][y_pattern_id] = value 
-                    elif existing_value != value:
-                        return None
-                    else:
-                        pass # nothing to be done
-        return result
 
     def __iter__(self):
         return iter(self.__list)

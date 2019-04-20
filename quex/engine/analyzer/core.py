@@ -1,17 +1,16 @@
 """
 _______________________________________________________________________________
 
-This module produces an object of class FSM. It is a representation of an
-analyzer state machine (object of class DFA) that is suited for code
-generation. In particular, track analysis results in 'decorations' for states
-which help to implement efficient code.
+PURPOSE: Reduction of run-time effort of the lexical analyzer. 
 
+Acceptance and input position storages may be spared depending on the paths of
+the state machine graph. 
 _______________________________________________________________________________
 EXPLANATION:
 
 Formally an FSM consists of a set of states that are related by their
-transitions. Each state is an object of class FSM_State and has the
-following components:
+transitions. Each state is an object of class FSM_State and has the following
+components:
 
     * entry:          actions to be performed at the entry of the state.
 
@@ -20,27 +19,18 @@ following components:
     * transition_map: a map that tells what state is to be entered 
                       as a reaction to the current input character.
 
-There's global 'drop-out' state which has entries from each state. Its entries
-represents what happens if a state's transition mape fails to match any input 
-character.
-
-For administrative purposes, other data such as the 'state_index' is stored
-along with the FSM_State object.
-
-The goal of track analysis is to reduce the run-time effort of the lexical
-analyzer. In particular, acceptance and input position storages may be spared
-depending on the constitution of the state machine.
+There's global 'drop-out' state which has entries from each state. The entries
+of the 'drop-out' state inhibit the operations upon drop-out of each state.
 
 _______________________________________________________________________________
-(C) 2010-2018 Frank-Rene Schaefer
+(C) 2010-2019 Frank-Rene Schaefer
 ABSOLUTELY NO WARRANTY
 _______________________________________________________________________________
 """
 
 from   quex.engine.analyzer.door_id_address_label   import DialDB
-import quex.engine.analyzer.track_analysis          as     track_analysis
-from   quex.engine.analyzer.paths_to_state          import PathsToState
-import quex.engine.analyzer.optimizer               as     optimizer
+import quex.engine.analyzer.trace_analysis.core                    as trace_analysis
+import quex.engine.analyzer.trace_analysis.position_register_map   as position_register_map
 from   quex.engine.analyzer.state.entry             import Entry
 from   quex.engine.analyzer.state.core              import Processor, \
                                                            FSM_State, \
@@ -50,7 +40,6 @@ from   quex.engine.analyzer.state.entry_action      import TransitionAction
 from   quex.engine.operations.operation_list        import Op, \
                                                            OpList
 import quex.engine.analyzer.mega_state.analyzer     as     mega_state_analyzer
-import quex.engine.analyzer.position_register_map   as     position_register_map
 import quex.engine.analyzer.engine_supply_factory   as     engine
 import quex.engine.state_machine.construction.combination as     combination
 
@@ -79,72 +68,319 @@ def do(SmOrSmList, EngineType=engine.FORWARD,
        ReverseF=False, StateMachineId=None, AlllowInitStateAcceptF=False, MaintainRegistersF=False):
     assert dial_db is not None
 
-    def treat(sm, ReverseF):
-        backup_id = sm.get_id()
-        ok_f, sm = Setup.buffer_encoding.do_state_machine(sm) 
-        if not ok_f:
-            error.warning("Pattern contains elements not found in engine codec '%s'.\n" % Setup.buffer_encoding.name \
-                          + "(Buffer element size is %s [byte])" % Setup.lexatom.size_in_byte,
-                          sm.sr)
-
-        if ReverseF:
-            sm = reverse.do(sm, EnsureDFA_f=True)
-        sm.set_id(backup_id)
-        return sm
-
-    if type(SmOrSmList) != list:
-        SM = treat(SmOrSmList, ReverseF)
-    else:
-        assert SmOrSmList
-        sm_list = [ treat(sm, ReverseF) for sm in SmOrSmList ]
-        SM = combination.do(sm_list, FilterDominatedOriginsF=False, 
-                            AlllowInitStateAcceptF=AlllowInitStateAcceptF)
-        SM.sr = sm_list[0].sr
-
-    if StateMachineId is not None:
-        SM.set_id(StateMachineId)
-
-    if CutF:
-        error_name = SM.delete_named_number_list(signal_lexatoms(Setup)) 
-        if error_name:
-            error.log("Pattern is empty after deletion of signal lexatom '%s'" % error_name,
-                      SM.sr)
+    SM = _prepare(SmOrSmList, StateMachineId, ReverseF, AlllowInitStateAcceptF, CutF)
 
     # Generate FSM from DFA
-    analyzer = FSM.from_DFA(SM, EngineType, ReloadStateExtern, 
-                            OnBeforeEntry, dial_db=dial_db, 
-                            MaintainRegistersF=MaintainRegistersF)
-    # Optimize the FSM
-    analyzer = optimizer.do(analyzer)
+    analyzer = FSM_Builder.do(SM, EngineType, ReloadStateExtern, 
+                              OnBeforeEntry, dial_db=dial_db, 
+                              MaintainRegistersF=MaintainRegistersF, 
+                              OptimizeF=True,
+                              PrepareReloadF=True,
+                              OnBeforeReload=OnBeforeReload,
+                              OnAfterReload=OnAfterReload,
+                              OnReloadFailureDoorId=OnReloadFailureDoorId)
 
-    # DoorID-s required by '.prepare_for_reload()'
-    analyzer.prepare_DoorIDs()
+    # FSM_State.transition_map:        Interval --> DoorID
+    # MegaState.transition_map:        Interval --> TargetByStateKey
+    #                               or Interval --> DoorID
+    return analyzer
 
-    # Prepare the reload BEFORE mega state compression!
-    # (Null-operation, in case no reload required.)
-    # TransitionMap:              On BufferLimitCode --> ReloadState
-    # ReloadState.door of state:  OnBeforeReload
-    #                             prepare goto on reload success and reload fail
-    # State.door of ReloadState:  OnAfterReload (when reload was a success).
-    for si, state in sorted(analyzer.state_db.iteritems(), key=itemgetter(0)):
-        # Null-operation, in case no reload required.
-        state.prepare_for_reload(analyzer, OnBeforeReload, OnAfterReload,
-                                 OnFailureDoorId=OnReloadFailureDoorId) 
+class FSM_Builder:
+    def __init__(self, SM, EngineType, dial_db):
+        self.__r = FSM(EngineType, SM.init_state_index, dial_db)
 
-    # [Optional] Combination of states into MegaState-s.
-    if len(Setup.compression_type_list) != 0:
-        mega_state_analyzer.do(analyzer)
+    @classmethod
+    @typed(SM=DFA, EngineType=engine.Base, OnBeforeEntry=(OpList, None))
+    def do(cls, SM, EngineType, ReloadStateExtern=None, OnBeforeEntry=None, dial_db=None, MaintainRegistersF=False, OptimizeF=False, PrepareReloadF=False, OnBeforeReload=None, OnAfterReload=None, OnReloadFailureDoorId=None):
+        """ReloadStateExtern is only to be specified if the analyzer needs
+        to be embedded in another one.
+        """
+        builder = cls(SM, EngineType, dial_db) \
+           .analyse_and_prepare_state_entries_and_drop_outs(SM, EngineType, OnBeforeEntry, MaintainRegistersF) \
+
+        if OptimizeF:
+           builder.optimize() 
+
+        if PrepareReloadF:
+           builder.prepare_reload(EngineType, ReloadStateExtern, OnBeforeReload, OnAfterReload, OnReloadFailureDoorId) \
+
+        if Setup.compression_type_list: 
+           builder.find_and_construct_mega_states()
+
+        return builder.result
+
+    @property
+    def result(self):
+        return self.__r
+
+    def analyse_and_prepare_state_entries_and_drop_outs(self, SM, EngineType, OnBeforeEntry=None, MaintainRegistersF=False):
+        if OnBeforeEntry is None: OnBeforeEntry = OpList()
+
+        result = self.__r
+        result._prepare_states(SM, OnBeforeEntry)
+        if   EngineType.is_BACKWARD_INPUT_POSITION():
+            self.__prepare_entries_and_drop_out_without_position_recovery(EngineType, SM,
+                                                 operation_list_on_drop_out.do_backward_input_position_detection)
+        elif EngineType.is_BACKWARD_PRE_CONTEXT():
+            self.__prepare_entries_and_drop_out_without_position_recovery(EngineType, SM,
+                                                 operation_list_on_drop_out.do_backward_pre_context)
+        else:
+            # (*) PathTrace database
+            if MaintainRegistersF: state_info_db = trace_analysis.pseudo(SM, result._to_db)
+            else:                  state_info_db = trace_analysis.do(SM, result._to_db)
+
+            self.__prepare_entries_and_drop_out(EngineType, state_info_db, MaintainRegistersF)
+
+        return self
+
+    def optimize(self):
+        """Use information about position storage registers that can be shared.
+           Replace old register values with new ones.
+        """
+        result = self.__r
+        for state in result.state_db.itervalues():
+            state.entry.replace_position_registers(result.position_register_map)
+            state.entry.delete_superfluous_commands()
+
+        result.drop_out.entry.replace_position_registers(result.position_register_map)
+        return self
+
+    def prepare_reload(self, EngineType, ReloadStateExtern, OnBeforeReload, OnAfterReload, OnReloadFailureDoorId):
+        result = self.__r
+        self._prepare_reload_state(ReloadStateExtern, EngineType)
+
+        # DoorID-s required by '.prepare_for_reload()'
+        result.prepare_DoorIDs()
+
+        # Prepare the reload BEFORE mega state compression!
+        # (Null-operation, in case no reload required.)
+        # TransitionMap:              On BufferLimitCode --> ReloadState
+        # ReloadState.door of state:  OnBeforeReload
+        #                             prepare goto on reload success and reload fail
+        # State.door of ReloadState:  OnAfterReload (when reload was a success).
+        for si, state in sorted(result.state_db.iteritems(), key=itemgetter(0)):
+            # Null-operation, in case no reload required.
+            state.prepare_for_reload(result, OnBeforeReload, OnAfterReload,
+                                     OnFailureDoorId=OnReloadFailureDoorId) 
+        return self
+
+    def _prepare_reload_state(self, ReloadStateExtern, EngineType):
+        result = self.__r
+        if ReloadStateExtern is None:
+            result.reload_state          = ReloadState(EngineType=EngineType, dial_db=result.dial_db)
+            result.reload_state_extern_f = False
+        else:
+            result.reload_state          = ReloadStateExtern
+            result.reload_state_extern_f = True
+
+    def __prepare_entries_and_drop_out_without_position_recovery(self, EngineType, SM, _getCmdListOnDropOut):
+        """ATTENTION: This only works, if no input position need to be stored at any time.
+
+        """
+        result = self.__r
+        if hasattr(EngineType, "bipd_incidence_id"): bipd_incidence_id = EngineType.bipd_incidence_id()
+        else:                                        bipd_incidence_id = None
+
+        for state_index, state in sorted(SM.states.iteritems(), key=itemgetter(0)):
+            if not result.state_db[state_index].transition_map.has_drop_out(): continue
+            result.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, 
+                                             state_index, 
+                                             _getCmdListOnDropOut(state, result.dial_db, bipd_incidence_id))
+                                                  
+        result._position_register_map = None
+
+    def __prepare_entries_and_drop_out(self, EngineType, state_info_db, MaintainRegistersF):
+        """This is the 'heart' of the whole analysis.
+        """
+        result = self.__r
+        # (*) Drop Out Behavior
+        #     The PathTrace objects tell what to do at drop_out. From this, the
+        #     required entry actions of states can be derived.
+        self._configure_all_drop_outs(state_info_db)
+
+        # (*) Entry Behavior
+        #     Implement the required entry actions.
+        self._configure_all_entries(state_info_db) 
+
+        # (*) Position Register Map (Used in 'optimizer.py')
+        if EngineType.requires_position_register_map():
+            result._position_register_map = position_register_map.do(state_info_db)
+        else:
+            result._position_register_map = None
+
+        result._state_brief_db_for_printing = state_info_db
+
+    def _configure_all_drop_outs(self, state_info_db):
+        result = self.__r
+        for si, state_info in sorted(state_info_db.iteritems(), key=itemgetter(0)):
+            if not result.state_db[si].transition_map.has_drop_out(): continue
+
+            op_list = self._drop_out_configure(si, state_info, 
+                                              state_info_db.acceptance_condition_db)
+            result.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, si, op_list)
+        
+    def _drop_out_configure(self, StateIndex, state_brief, acceptance_condition_db):
+        """____________________________________________________________________
+        Every analysis step ends with a 'drop-out'. At this moment it is
+        decided what pattern has won. Also, the input position pointer must be
+        set so that it indicates the right location where the next step starts
+        the analysis. 
+
+        Consequently, a drop-out action contains two elements:
+
+         -- Acceptance: Either the winning pattern's acceptance id is determined
+            from the state machine's graph, or it is given by the setting of
+            variable 'last_acceptance' (as set by the accepting state). 
+
+         -- Terminal Router: Modify input position for next analysis step and
+            goto terminal correspondent to the winning pattern (by acceptance_id).
+        _______________________________________________________________________
+        """
+        result = self.__r
+        if state_brief.restore.acceptance_sequence is not None:
+            # UNIFORM Acceptance scheme for all paths through the state.
+            #     -- Apply the uniform accepter. 
+            #     -- No related state needs to store acceptance.
+            accepter = Op.Accepter() 
+            accepter.content.absorb((acceptance_condition_db[acceptance_id], acceptance_id) 
+                                    for acceptance_id in state_brief.restore.acceptance_sequence) 
+        else:
+            # NON-UNIFORM: Different paths result in different acceptances schemes.
+            # -- The acceptance must be stored in the state where it occurs, 
+            # -- It must be restored in 'this' state.
+            accepter = None # Only rely on 'last_acceptance' being stored.
+
+        # (*) Terminal Router
+        terminal_router = Op.RouterByLastAcceptance()
+        for acceptance_id, restore_brief in state_brief.restore.position_db.iteritems():
+            terminal_router.content.add(acceptance_id, 
+                                        restore_brief.transition_n_since_positioning)
+
+        return operation_list_on_drop_out.do(accepter, terminal_router)
+
+    def _configure_all_entries(self, state_info_db):
+        """DropOut objects may rely on acceptances and input positions being 
+           stored. This storage happens at state entries.
+           
+           Function 'drop_out_configure()' registers which states have to store
+           the input position and which ones have to store acceptances. These
+           tasks are specified in the two members:
+
+                 require_acceptance_storage_db
+                 position_storage_db
+
+           It is tried to postpone the storing as much as possible along the
+           state paths from store to restore. Thus, some states may not have to
+           store, and thus the lexical analyzer becomes a little faster.
+        """
+        result = self.__r
+        self._implement_required_acceptance_storage(state_info_db)
+        self._implement_required_position_storage(state_info_db)
+
+    def _implement_required_acceptance_storage(self, state_info_db):
+        """
+        Storing Acceptance / Postpone as much as possible.
+        
+        The stored 'last_acceptance' is only needed at the first time
+        when it is restored. So, we could walk along the path from the 
+        accepting state to the end of the path and see when this happens.
+        
+        Critical case:
+        
+          State V --- "acceptance = A" -->-.
+                                            \
+                                             State Y ----->  State Z
+                                            /
+          State W --- "acceptance = B" -->-'
+        
+        That is, if state Y is entered from state V is shall store 'A'
+        as accepted, if it is entered from state W is shall store 'B'.
+        In this case, we cannot walk the path further, and say that when
+        state Z is entered it has to store 'A'. This would cancel the
+        possibility of having 'B' accepted here. There is good news:
+        
+        ! During the 'drop_out_configure()' the last acceptance is restored    !
+        ! if and only if there are at least two paths with differing           !
+        ! acceptance patterns. Thus, it is sufficient to consider the restore  !
+        ! of acceptance in the drop_out as a terminal condition.               !
+
+        EXCEPTION:
+
+        When a state is reached that is part of '__dangerous_positioning_state_set'
+        then it is not safe to assume that all sub-paths have been considered.
+        The acceptance must be stored immediately.
+        """
+        result = self.__r
+        # Not Postponed: Collected acceptances to be stored in the acceptance states itself.
+        #
+        # Here, storing Acceptance cannot be deferred to subsequent states, because
+        # the first state that restores acceptance is the acceptance state itself.
+        #
+        # (1) Restore only happens if there is non-uniform acceptance. See 
+        #     function 'drop_out_configure(...)'. 
+        # (2) Non-uniform acceptance only happens, if there are multiple paths
+        #     to the same state with different trailing acceptances.
+        # (3) If there was an absolute acceptance, then all previous trailing 
+        #     acceptance were deleted (longest match). This contradicts (2).
+        #
+        # (4) => Thus, there are only pre-contexted acceptances in such a state.
+        #
+        # It is possible that a deferred acceptance are already present in the doors. But, 
+        # since they all come from trailing acceptances, we know that the acceptance of
+        # this state preceeds (longest match). Thus, all the acceptances we add here 
+        # preceed the already mentioned ones. Since they all trigger on lexemes of the
+        # same length, the only precendence criteria is the acceptance_id.
+        # 
+        for si, state_brief in state_info_db.iteritems():
+            entry = result.state_db[si].entry
+            for acceptance_id in state_brief.store.acceptance_sequence:
+                entry.add_Accepter_on_all(state_info_db.acceptance_condition_db[acceptance_id], 
+                                          acceptance_id)
+
+    def _implement_required_position_storage(self, state_info_db):
+        """
+        Store Input Position / Postpone as much as possible.
+
+        Before we do not reach a state that actually restores the position, it
+        does make little sense to store the input position. 
+
+                         Critical Point: Loops and Forks
+
+        If a loop is reached then the input position can no longer be determined
+        by the transition number. The good news is that during 'drop_out_configure'
+        any state that has undetermined positioning restores the input position.
+        Thus 'restore_position_f(register)' is enough to catch this case.
+        """
+        result = self.__r
+        def iterable(state_info_db):
+            for storing_si, state_brief in state_info_db.iteritems():
+                for acceptance_id, target_states_in_direction_of_restore in state_brief.store.position_db.iteritems():
+                    for target_si in target_states_in_direction_of_restore: 
+                        yield storing_si, acceptance_id, target_si
+
+        for storing_si, acceptance_id, target_si in iterable(state_info_db):
+            # Store input position upon entry into successor states of the 
+            # position storing state.
+            acceptance_condition_set = state_info_db.acceptance_condition_db[acceptance_id] 
+            entry                    = result.state_db[target_si].entry
+            entry.add_StoreInputPosition(StateIndex       = target_si, 
+                                         FromStateIndex   = storing_si, 
+                                         AccConditionSet  = acceptance_condition_set,
+                                         PositionRegister = acceptance_id, 
+                                         Offset           = 0)
+
+    def find_and_construct_mega_states(self):
+        result = self.__r
+        mega_state_analyzer.do(result)
         # Prepare Reload:
         # (Null-operation, in case no reload required.)
         # TransitionMap:                  On BufferLimitCode --> ReloadState
         # ReloadState.door of mega state: Router to doors of implemented states.
-        for state in analyzer.mega_state_list:
-            state.prepare_again_for_reload(analyzer) 
+        for state in result.mega_state_list:
+            state.prepare_again_for_reload(result) 
 
-    # FSM_State.transition_map:    Interval --> DoorID
-    # MegaState.transition_map:        Interval --> TargetByStateKey
-    #                               or Interval --> DoorID
-    return analyzer
+        return self
+
 
 class FSM:
     """A 'FSM', in Quex-Lingo, is a finite state automaton where entries 
@@ -168,29 +404,8 @@ class FSM:
         self.drop_out           = Processor(E_StateIndices.DROP_OUT, Entry(self.dial_db))
         self.__state_machine_id = None
 
-    @classmethod
-    @typed(SM=DFA, EngineType=engine.Base, OnBeforeEntry=(OpList, None))
-    def from_DFA(cls, SM, EngineType, ReloadStateExtern=None, OnBeforeEntry=None, dial_db=None, MaintainRegistersF=False):
-        """ReloadStateExtern is only to be specified if the analyzer needs
-        to be embedded in another one.
-        """
-        if OnBeforeEntry is None: OnBeforeEntry = OpList()
-
-        result = cls(EngineType, SM.init_state_index, dial_db)
-        result._prepare_state_information(SM, OnBeforeEntry)
-        result._prepare_reload_state(ReloadStateExtern, EngineType)
-        if   EngineType.is_BACKWARD_INPUT_POSITION():
-            result._prepare_entries_and_drop_out_without_position_recovery(EngineType, SM,
-                                                 operation_list_on_drop_out.do_backward_input_position_detection)
-        elif EngineType.is_BACKWARD_PRE_CONTEXT():
-            result._prepare_entries_and_drop_out_without_position_recovery(EngineType, SM,
-                                                 operation_list_on_drop_out.do_backward_pre_context)
-        else:
-            result._prepare_entries_and_drop_out(EngineType, SM, MaintainRegistersF)
-        return result
-
     @typed(SM=DFA, OnBeforeEntry=OpList)
-    def _prepare_state_information(self, SM, OnBeforeEntry):
+    def _prepare_states(self, SM, OnBeforeEntry):
         self.__acceptance_state_index_list = SM.acceptance_state_index_list()
         self.__state_machine_id            = SM.get_id()
 
@@ -199,8 +414,8 @@ class FSM:
         #     from_db:  state_index --> states from which it is entered.
         #     to_db:    state_index --> states which it enters
         #
-        self.__to_db   = SM.get_to_db()
-        self.__from_db = SM.get_from_db()
+        self._to_db   = SM.get_to_db()
+        self._from_db = SM.get_from_db()
 
         # (*) Prepare FSM_State Objects
         self.__state_db.update(
@@ -210,56 +425,6 @@ class FSM:
 
         self.__mega_state_list          = []
         self.__non_mega_state_index_set = set(state_index for state_index in SM.states.iterkeys())
-
-    def _prepare_reload_state(self, ReloadStateExtern, EngineType):
-        if ReloadStateExtern is None:
-            self.reload_state          = ReloadState(EngineType=EngineType, dial_db=self.dial_db)
-            self.reload_state_extern_f = False
-        else:
-            self.reload_state          = ReloadStateExtern
-            self.reload_state_extern_f = True
-
-    def _prepare_entries_and_drop_out_without_position_recovery(self, EngineType, SM, _getCmdListOnDropOut):
-        """ATTENTION: This only works, if no input position need to be stored at any time.
-
-        """
-        if hasattr(EngineType, "bipd_incidence_id"): bipd_incidence_id = EngineType.bipd_incidence_id()
-        else:                                        bipd_incidence_id = None
-
-        for state_index, state in sorted(SM.states.iteritems(), key=itemgetter(0)):
-            if not self.state_db[state_index].transition_map.has_drop_out(): continue
-            self.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, 
-                                             state_index, 
-                                             _getCmdListOnDropOut(state, self.dial_db, bipd_incidence_id))
-                                                  
-        self.__position_register_map = None
-
-    def _prepare_entries_and_drop_out(self, EngineType, SM, MaintainRegistersF):
-        """This is the 'heart' of the whole analysis.
-        """
-        # (*) PathTrace database
-        if MaintainRegistersF: state_info_db, trace_db = track_analysis.pseudo(SM, self.__to_db)
-        else:                  state_info_db, trace_db = track_analysis.do(SM, self.__to_db)
-
-        # (*) Drop Out Behavior
-        #     The PathTrace objects tell what to do at drop_out. From this, the
-        #     required entry actions of states can be derived.
-        self.configure_all_drop_outs(state_info_db)
-
-        # (*) Entry Behavior
-        #     Implement the required entry actions.
-        self.configure_all_entries(state_info_db, 
-                                   state_info_db.store_acceptance_si_set, 
-                                   state_info_db.store_position_info_list)
-
-        # (*) Position Register Map (Used in 'optimizer.py')
-        if EngineType.requires_position_register_map():
-            self.__position_register_map = position_register_map.do(state_info_db)
-        else:
-            self.__position_register_map = None
-
-        self.__trace_db_for_printing = trace_db
-
 
     def add_mega_states(self, MegaStateList):
         """Add MegaState-s into the analyzer and remove the states which are 
@@ -289,24 +454,25 @@ class FSM:
     @property
     def trace_db_for_printing(self):       return self.__trace_db_for_printing
     @property
+    def state_brief_db_for_printing(self): return self._state_brief_db_for_printing
+    @property
     def state_db(self):                    return self.__state_db
     @property
     def init_state_index(self):            return self.__init_state_index
     @property
-    def position_register_map(self):       return self.__position_register_map
+    def position_register_map(self):       return self._position_register_map
     @property
     def state_machine_id(self):            return self.__state_machine_id
     @property
     def engine_type(self):                 return self.__engine_type
     @property
-    @property
     def to_db(self):
         """Map: state_index --> list of states which can be reached starting from state_index."""
-        return self.__to_db
+        return self._to_db
     @property
     def from_db(self):
         """Map: state_index --> list of states which which lie on a path to state_index."""
-        return self.__from_db
+        return self._from_db
 
     def iterable_target_state_indices(self, StateIndex):
         for i in sorted(self.__state_db[StateIndex].map_target_index_to_character_set.iterkeys()):
@@ -318,7 +484,7 @@ class FSM:
         """Prepares states to increment the input/read pointer and dereferences it
         to access the lexatom for the state transition triggering.
         
-        REQUIRES: 'self.init_state_forward_f', 'self.engine_type', 'self.__from_db'.
+        REQUIRES: 'self.init_state_forward_f', 'self.engine_type', 'self._from_db'.
         """
         state = FSM_State.from_State(OldState, StateIndex, self.engine_type, 
                                      self.dial_db)
@@ -354,7 +520,7 @@ class FSM:
         ta = TransitionAction(OpList.from_iterable(cmd_list))
 
         # NOTE: The 'from reload transition' is implemented by 'prepare_for_reload()'
-        for source_state_index in self.__from_db[StateIndex]: 
+        for source_state_index in self._from_db[StateIndex]: 
             assert source_state_index != E_StateIndices.BEFORE_ENTRY
             state.entry.enter(StateIndex, source_state_index, ta.clone())
 
@@ -432,172 +598,6 @@ class FSM:
             if entry.has_command(E_Op.Accepter): return True
         return False
 
-    def configure_all_drop_outs(self, state_info_db):
-        # (*) Position storage
-        for si, state_info in sorted(state_info_db.iteritems(), key=itemgetter(0)):
-            if not self.state_db[si].transition_map.has_drop_out(): continue
-
-            op_list = self.drop_out_configure(si, state_info.positioning, state_info.acceptance)
-            self.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, si, op_list)
-
-        
-    @typed(paths_to_state=PathsToState)
-    def drop_out_configure(self, StateIndex, positioning_brief, acceptance_brief):
-        """____________________________________________________________________
-        Every analysis step ends with a 'drop-out'. At this moment it is
-        decided what pattern has won. Also, the input position pointer must be
-        set so that it indicates the right location where the next step starts
-        the analysis. 
-
-        Consequently, a drop-out action contains two elements:
-
-         -- Acceptance Checker: Dependent on the fulfilled pre-contexts a
-            winning pattern is determined. 
-
-            If acceptance depends on stored acceptances, a request is raised at
-            each accepting state that is has to store its acceptance in
-            variable 'last_acceptance'.
-
-         -- Terminal Router: Dependent on the accepted pattern the input
-            position is modified and the terminal containing the pattern
-            action is entered.
-
-            If the input position is restored from a position register, then
-            the storing states are requested to store the input position.
-
-        _______________________________________________________________________
-        HINT:
-
-        A state may be reached via multiple paths. For each path there is a
-        separate PathTrace. Each PathTrace tells what has to happen in the
-        state depending on the pre-contexts being fulfilled or not (if there
-        are even any pre-context patterns).
-        _______________________________________________________________________
-        """
-        # (*) Acceptance Checker
-        accept_sequence = acceptance_brief.uniform_acceptance_sequence
-        if accept_sequence is not None:
-            # UNIFORM Acceptance scheme for all paths through the state.
-            #     -- Apply the uniform accepter. 
-            #     -- No related state needs to store acceptance.
-            accepter = Op.Accepter() 
-            accepter.content.absorb((x.acceptance_condition_set, x.acceptance_id) 
-                                    for x in accept_sequence) 
-        else:
-            # NON-UNIFORM: Different paths result in different acceptances schemes.
-            # -- The acceptance must be stored in the state where it occurs, 
-            # -- It must be restored in 'this' state.
-            accepter = None # Only rely on 'last_acceptance' being stored.
-
-        # (*) Terminal Router
-        terminal_router = Op.RouterByLastAcceptance()
-        for x in positioning_brief:
-            terminal_router.content.add(x.acceptance_id, x.transition_n_since_positioning)
-
-        return operation_list_on_drop_out.do(accepter, terminal_router)
-
-    def configure_all_entries(self, state_info_db, StoreAcceptanceStateIndexSet, positioning_info):
-        """DropOut objects may rely on acceptances and input positions being 
-           stored. This storage happens at state entries.
-           
-           Function 'drop_out_configure()' registers which states have to store
-           the input position and which ones have to store acceptances. These
-           tasks are specified in the two members:
-
-                 require_acceptance_storage_db
-                 position_storage_db
-
-           It is tried to postpone the storing as much as possible along the
-           state paths from store to restore. Thus, some states may not have to
-           store, and thus the lexical analyzer becomes a little faster.
-        """
-        self.implement_required_acceptance_storage(state_info_db, StoreAcceptanceStateIndexSet)
-        self.implement_required_position_storage(positioning_info)
-
-    def implement_required_acceptance_storage(self, state_info_db, StoreAcceptanceStateIndexSet):
-        """
-        Storing Acceptance / Postpone as much as possible.
-        
-        The stored 'last_acceptance' is only needed at the first time
-        when it is restored. So, we could walk along the path from the 
-        accepting state to the end of the path and see when this happens.
-        
-        Critical case:
-        
-          State V --- "acceptance = A" -->-.
-                                            \
-                                             State Y ----->  State Z
-                                            /
-          State W --- "acceptance = B" -->-'
-        
-        That is, if state Y is entered from state V is shall store 'A'
-        as accepted, if it is entered from state W is shall store 'B'.
-        In this case, we cannot walk the path further, and say that when
-        state Z is entered it has to store 'A'. This would cancel the
-        possibility of having 'B' accepted here. There is good news:
-        
-        ! During the 'drop_out_configure()' the last acceptance is restored    !
-        ! if and only if there are at least two paths with differing           !
-        ! acceptance patterns. Thus, it is sufficient to consider the restore  !
-        ! of acceptance in the drop_out as a terminal condition.               !
-
-        EXCEPTION:
-
-        When a state is reached that is part of '__dangerous_positioning_state_set'
-        then it is not safe to assume that all sub-paths have been considered.
-        The acceptance must be stored immediately.
-        """
-        # Not Postponed: Collected acceptances to be stored in the acceptance states itself.
-        #
-        # Here, storing Acceptance cannot be deferred to subsequent states, because
-        # the first state that restores acceptance is the acceptance state itself.
-        #
-        # (1) Restore only happens if there is non-uniform acceptance. See 
-        #     function 'drop_out_configure(...)'. 
-        # (2) Non-uniform acceptance only happens, if there are multiple paths
-        #     to the same state with different trailing acceptances.
-        # (3) If there was an absolute acceptance, then all previous trailing 
-        #     acceptance were deleted (longest match). This contradicts (2).
-        #
-        # (4) => Thus, there are only pre-contexted acceptances in such a state.
-        #
-        # It is possible that a deferred acceptance are already present in the doors. But, 
-        # since they all come from trailing acceptances, we know that the acceptance of
-        # this state preceeds (longest match). Thus, all the acceptances we add here 
-        # preceed the already mentioned ones. Since they all trigger on lexemes of the
-        # same length, the only precendence criteria is the acceptance_id.
-        # 
-        for state_index in sorted(StoreAcceptanceStateIndexSet):
-            entry = self.__state_db[state_index].entry
-            for acceptance_id, acceptance_condition_set in state_info_db[state_index].acceptance.sequence:
-                entry.add_Accepter_on_all(acceptance_condition_set, acceptance_id)
-
-    def implement_required_position_storage(self, positioning_info):
-        """
-        Store Input Position / Postpone as much as possible.
-
-        Before we do not reach a state that actually restores the position, it
-        does make little sense to store the input position. 
-
-                         Critical Point: Loops and Forks
-
-        If a loop is reached then the input position can no longer be determined
-        by the transition number. The good news is that during 'drop_out_configure'
-        any state that has undetermined positioning restores the input position.
-        Thus 'restore_position_f(register)' is enough to catch this case.
-        """
-        # Store input position upon entry into successor states of the 
-        # position storing state.
-        for position_storing_si, target_si_list, acceptance_condition_set, acceptance_id in positioning_info:
-            # position_restoring_si => relevant direction of position storing
-            for target_si in target_si_list: 
-                entry = self.__state_db[target_si].entry
-                entry.add_StoreInputPosition(StateIndex       = target_si, 
-                                             FromStateIndex   = position_storing_si, 
-                                             AccConditionSet  = acceptance_condition_set, 
-                                             PositionRegister = acceptance_id, 
-                                             Offset           = 0)
-
     def is_init_state_forward(self, StateIndex):
         return StateIndex == self.init_state_index and self.engine_type.is_FORWARD()     
                 
@@ -617,4 +617,38 @@ class FSM:
 
         txt = [ repr(state) for state in sorted(self.__state_db.itervalues(), key=order) ]
         return "".join(txt)
+
+def _prepare(SmOrSmList, StateMachineId, ReverseF, AlllowInitStateAcceptF, CutF):
+    def treat(sm, ReverseF):
+        backup_id = sm.get_id()
+        ok_f, sm = Setup.buffer_encoding.do_state_machine(sm) 
+        if not ok_f:
+            error.warning("Pattern contains elements not found in engine codec '%s'.\n" % Setup.buffer_encoding.name \
+                          + "(Buffer element size is %s [byte])" % Setup.lexatom.size_in_byte,
+                          sm.sr)
+
+        if ReverseF:
+            sm = reverse.do(sm, EnsureDFA_f=True)
+        sm.set_id(backup_id)
+        return sm
+
+    if type(SmOrSmList) != list:
+        SM = treat(SmOrSmList, ReverseF)
+    else:
+        assert SmOrSmList
+        sm_list = [ treat(sm, ReverseF) for sm in SmOrSmList ]
+        SM = combination.do(sm_list, FilterDominatedOriginsF=False, 
+                            AlllowInitStateAcceptF=AlllowInitStateAcceptF)
+        SM.sr = sm_list[0].sr
+
+    if StateMachineId is not None:
+        SM.set_id(StateMachineId)
+
+    if CutF:
+        error_name = SM.delete_named_number_list(signal_lexatoms(Setup)) 
+        if error_name:
+            error.log("Pattern is empty after deletion of signal lexatom '%s'" % error_name,
+                      SM.sr)
+
+    return SM
 

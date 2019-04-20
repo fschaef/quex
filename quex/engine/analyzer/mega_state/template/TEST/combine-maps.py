@@ -6,7 +6,7 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 import quex.engine.state_machine.index                             as     sm_index
 from   quex.engine.analyzer.state.core                             import FSM_State
 import quex.engine.analyzer.door_id_address_label                  as     DialDB
-from   quex.engine.analyzer.transition_map                         import TransitionMap
+from   quex.engine.analyzer.state.transition_map                         import TransitionMap
 import quex.engine.analyzer.mega_state.template.core               as     templates
 from   quex.engine.analyzer.mega_state.template.state              import combine_maps, TemplateState
 from   quex.engine.analyzer.mega_state.template.TEST.templates_aux import *

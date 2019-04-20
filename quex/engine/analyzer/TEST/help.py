@@ -1,9 +1,9 @@
 import quex.engine.analyzer.core                   as     core
 from   quex.engine.analyzer.door_id_address_label  import DialDB
 import quex.input.regular_expression.engine        as     regex
-import quex.engine.analyzer.optimizer              as     optimizer
-import quex.engine.analyzer.track_analysis         as     track_analysis
-from   quex.engine.analyzer.position_register_map  import print_this
+import quex.engine.analyzer.trace_analysis.core                  as     trace_analysis
+from   quex.engine.analyzer.trace_analysis.merged_traces         import MergedTraces
+from   quex.engine.analyzer.trace_analysis.position_register_map import print_this
 import quex.engine.analyzer.engine_supply_factory  as     engine
 import quex.engine.state_machine.construction.combination  as     combination
 import quex.engine.state_machine.algebra.reverse  as     reverse
@@ -13,6 +13,7 @@ from   quex.blackboard import setup as Setup
 import sys
 import os
 from   operator import itemgetter
+from   copy     import deepcopy, copy
 
 def if_DRAW_in_sys_argv(sm):
     if "DRAW" not in sys.argv: return
@@ -45,8 +46,12 @@ def test_track_analysis(SM, EngineType = engine.FORWARD, PrintPRM_F = False):
     to_db   = SM.get_to_db()
     from_db = SM.get_from_db()
 
-    trace_db = track_analysis.__do_core(SM, to_db)
-    path_element_db         = dict((si, si_set.union([si])) for si, si_set in SM.get_predecessor_db().iteritems())
+    trace_result = trace_analysis.__do_core(SM, to_db)
+    trace_db     = dict((key, MergedTraces(trace_list)) 
+                        for key, trace_list in trace_result.iteritems())
+
+    path_element_db = dict((si, si_set.union([si])) 
+                           for si, si_set in SM.get_predecessor_db().iteritems())
 
     for state_index, paths_to_state in sorted(trace_db.iteritems(),key=itemgetter(0)):
         print "#State %i" % state_index
@@ -92,7 +97,9 @@ def test(SM, EngineType = engine.FORWARD, PrintPRM_F = False):
     
     print SM.get_string(NormalizeF=True, OriginalStatesF=False)
 
-    plain = core.FSM.from_DFA(SM, EngineType, dial_db=DialDB())
+    builder = core.FSM_Builder(SM, EngineType, dial_db=DialDB())
+    builder.analyse_and_prepare_state_entries_and_drop_outs(SM, EngineType) 
+    plain = builder.result
 
     # Print plain analyzer, note down what changed during optimization
     states_txt_db = print_analyzer(plain)
@@ -101,7 +108,8 @@ def test(SM, EngineType = engine.FORWARD, PrintPRM_F = False):
         print_this(plain)
 
     diff_txt_db = {}
-    optimized = optimizer.do(plain)
+    builder.optimize()
+    optimized = builder.result
     for state in optimized:
         optimized_txt = get_state_text(optimized, optimized.state_db[state.index])
         if states_txt_db[state.index] != optimized_txt:

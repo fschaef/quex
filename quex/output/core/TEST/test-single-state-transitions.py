@@ -28,7 +28,7 @@ from   quex.engine.state_machine.core                import DFA
 from   quex.engine.analyzer.door_id_address_label    import DoorID
 import quex.engine.analyzer.core                     as     analyzer_generator
 from   quex.engine.analyzer.door_id_address_label    import DialDB
-from   quex.engine.analyzer.transition_map           import TransitionMap  
+from   quex.engine.analyzer.state.transition_map           import TransitionMap  
 import quex.engine.state_machine.transformation.core as     bc_factory
 import quex.output.analyzer.adapt                    as     adapt
 from   quex.blackboard                               import setup as Setup, \

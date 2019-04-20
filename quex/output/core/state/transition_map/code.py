@@ -1,4 +1,4 @@
-from   quex.engine.analyzer.transition_map          import TransitionMap
+from   quex.engine.analyzer.state.transition_map          import TransitionMap
 from   quex.engine.analyzer.mega_state.target       import TargetByStateKey
 from   quex.output.core.variable_db                 import variable_db
 from   quex.engine.analyzer.door_id_address_label   import DialDB, DoorID 

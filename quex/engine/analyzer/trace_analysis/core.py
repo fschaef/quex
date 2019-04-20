@@ -1,6 +1,6 @@
 """
 ________________________________________________________________________________
-Path Analysis
+Trace Analysis
 
 For each state in the state machine (virtually) all paths are considered which
 guide through it. The analysis is concerned with acceptance and input position
@@ -90,132 +90,154 @@ ________________________________________________________________________________
 ABSOLUTELY NO WARRANTY
 ________________________________________________________________________________
 """
-from   quex.engine.operations.se_operations         import SeAccept, \
-                                                           SeStoreInputPosition
-from   quex.engine.misc.tree_walker                 import TreeWalker
-from   quex.engine.misc.tools                       import typed, \
-                                                           flatten_list_of_lists
-
-from   quex.engine.analyzer.paths_to_state          import PathsToState
-from   quex.constants                               import E_IncidenceIDs, \
-                                                           E_TransitionN
+from   quex.engine.operations.se_operations              import SeAccept, \
+                                                                SeStoreInputPosition
+from   quex.engine.misc.tree_walker                      import TreeWalker
+from   quex.engine.misc.tools                            import typed, \
+                                                                flatten_list_of_lists
+from   quex.engine.analyzer.trace_analysis.merged_traces import MergedTraces
+from   quex.constants                                    import E_IncidenceIDs, \
+                                                                E_TransitionN
 
 from   itertools   import izip
-from   collections import namedtuple
+from   operator    import attrgetter
+from   collections import namedtuple, defaultdict
 from   copy        import copy
 from   zlib        import crc32
 
-AcceptanceBrief = namedtuple("AcceptanceBrief", ("uniform_acceptance_sequence", "sequence"))
-class StateBrief(object):
+
+T_RestorePosition   = namedtuple("T_RestorePosition",   ("storing_si_set", "transition_n_since_positioning"))
+T_AcceptAndPosition = namedtuple("T_AcceptAndPosition", ("acceptance_sequence", "position_db"))
+
+class TA_StateInfo(object):
     """Brief information about the acceptance and positioning related to a 
     particular state. It has the following structure.
         
-        .acceptance.uniform_acceptance_sequence
-                   .sequence = list(.acceptance_condition_set
-                                    .acceptance_id)
+    .store.acceptance_sequence:    list of acceptance-ids
+          .position_db:            acceptance-id --> target indices in direction
+                                                     of according position restore
 
-       .positioning = list(.acceptance_condition_set 
-                           .acceptance_id
-                           .transition_n_since_positioning 
-                           .positioning_state_index_set)
-
-    EXPLANATIONS:
-
-    .acceptance.uniform_acceptance_sequence:
-
-          If the acceptance sequence (list of condition, acceptance_id) is 
-          homogenous across all paths to this state, this member contains it.
-          None => acceptance depends on path which has been taken.
-
-    .acceptance.accepting_state_index_set:
-
-          List of states where the acceptance originally happend that influenced
-          the acceptance in this state. In other words, it tells what could have 
-          been the last acceptance state before this state has been reached.
-
-    .acceptance.sequence:
-
-          This list tells about the state alone, what it accepts under what
-          condition.
+    .restore.acceptance_sequence:  list of acceptance-ids
+            .position_db:          acceptance-id --> transition n since storing
+                                                     position storing state indices.
     """
-    __slots__ = ("acceptance", "acceptance_sequence", "positioning")
-    def __init__(self, acceptance_brief, positioning_brief):
-        self.acceptance = acceptance_brief
-        self.positioning = positioning_brief
+    __slots__ = ("store", "restore")
+    def __init__(self, pts, si, acceptance_storing_f, position_restore_db, position_store_db):
+        # storing of acceptance and input positions
+        #
+        if acceptance_storing_f:
+            # acceptance sequence based on a state's acceptance
+            _acceptance_sequence = tuple(sorted( 
+                x.acceptance_id 
+                for x in pts.acceptance_sequence_prototype() 
+                if x.accepting_state_index == si))
+        else:
+            _acceptance_sequence = ()
 
-    @classmethod
-    def from_PathsToState(cls, StateIndex, paths_to_state):
-        acceptance_sequence = sorted( # Sort by 'acceptance_id'
-           (x.acceptance_id, x.acceptance_condition_set)
-           for x in paths_to_state.acceptance_sequence_prototype() if x.accepting_state_index == StateIndex
-        )
-        acceptance_brief  = AcceptanceBrief(paths_to_state.uniform_acceptance_sequence(), 
-                                            acceptance_sequence)
-        positioning_brief = paths_to_state.positioning_info()
-        return cls(acceptance_brief, positioning_brief)
+        self.store = T_AcceptAndPosition(_acceptance_sequence, position_store_db)
 
-class BriefDb(dict):
-    def __init__(self, PathToStateDb, PredecessorDb, ToDb):
+        # restoring of acceptance and input positions
+        #
+        from_graph = pts.uniform_acceptance_sequence()
+        if from_graph is None: 
+            _acceptance_sequence = None
+        else:
+            _acceptance_sequence = tuple(x.acceptance_id for x in from_graph)
+
+        self.restore = T_AcceptAndPosition(_acceptance_sequence, position_restore_db)
+
+class TA_StateInfoDb(dict):
+    """PURPOSE:
+
+        map: state index --> brief information about a state's storing and restoring
+                             of acceptance and input positions.
+                             
+    """
+    def __init__(self, trace_result, PredecessorDb, ToDb):
+        PathToStateDb = dict((key, MergedTraces(trace_list)) 
+                              for key, trace_list in trace_result.iteritems())
+
+        # map:  storing_si   --> map: acceptance_id --> target states in direction of restore
+        _store_position_db = self.__get_position_storing_db(PathToStateDb, PredecessorDb, ToDb)
+
+        # map:  restoring_si --> map: acceptance_id --> (transition_n since storing, 
+        #                                                position storing state index set)
+        _position_restore_db = self.__get_position_restoring_db(PathToStateDb)
+
+        # list: indices of states that need to store accepance_id-s
+        _acceptance_storing_si_set = self.__get_acceptance_storing_si_set(PathToStateDb)
+
         dict.__init__(self, 
-                      ((si, StateBrief.from_PathsToState(si, paths_to_state)) 
+                      ((si, TA_StateInfo(paths_to_state, si, 
+                                                   si in _acceptance_storing_si_set,
+                                                   _position_restore_db[si],
+                                                   _store_position_db[si])) 
                       for si, paths_to_state in PathToStateDb.iteritems()))
 
-        # (*) Collect all states that need to store acceptance
-        self.store_acceptance_si_set = set()
-        for si, pts in sorted(PathToStateDb.iteritems()):
-            if pts.uniform_acceptance_sequence() is None:
-                self.store_acceptance_si_set.update(pts.accepting_state_index_list())
+        # map: acceptance_id --> acceptance_condition_set
+        self.acceptance_condition_db = self.__get_acceptance_condition_db(PathToStateDb)
 
-        # (*) Collect all state transitions where the input position needs to be stored.
-        def _store_restore_infos(X, RestoringSi, PredecessorDb, ToDb):
-            """-- 'position_storing_si' stores the input position 
-               -- in register given by 'X.acceptance_id' 
-               -- under condition(s) given by 'X.acceptance_condition_set'
-               -- in direction of the path towards 'RestoringSi'.
-            """
-            return [ 
-               (position_storing_si, 
-                successor_states_in_direction_of_restore(position_storing_si, RestoringSi, PredecessorDb, ToDb), 
-                X.acceptance_condition_set, 
-                X.acceptance_id) 
-               for position_storing_si in X.positioning_state_index_set 
-            ]
-
-        def _concerned(target_si, position_storing_si, position_restoring_si, PredecessorDb):
+    @staticmethod
+    def __get_position_storing_db(PathToStateDb, PredecessorDb, ToDb):
+        def _target_states_in_direction_of_restore(position_storing_si, to_db, predecessor_si_list):
             """-- Only consider target states which guide to the 'position_restoring_si'.
                -- Do not store upon entry to state itself.
             """
-            predecessor_si_list = PredecessorDb[position_restoring_si].union([position_restoring_si])
-            if   target_si not in predecessor_si_list: return False
-            elif target_si == position_storing_si:     return False
-            else:                                      return True
-
-        def successor_states_in_direction_of_restore(position_storing_si, position_restoring_si, PredecessorDb, ToDb):
             return [
-                target_si for target_si in ToDb[position_storing_si] 
-                if _concerned(target_si, position_storing_si, position_restoring_si, PredecessorDb)
+                si for si in to_db[position_storing_si] 
+                if si in predecessor_si_list and si != position_storing_si
             ]
 
-        self.store_position_info_list = []
-        for si, state_info in sorted(self.iteritems()):
-            # Request the storage of the position from related states.
-            self.store_position_info_list.extend(flatten_list_of_lists(
-                _store_restore_infos(x, si, PredecessorDb, ToDb)
-                for x in state_info.positioning
-                if x.transition_n_since_positioning == E_TransitionN.VOID
-            ))
+        result = defaultdict(dict)
+        for si, path_to_state in sorted(PathToStateDb.iteritems()):
+            for x in path_to_state.positioning_info():
+                if x.transition_n_since_positioning != E_TransitionN.VOID: continue
+                # Request the storage of the position from related states.
+                predecessor_of_restoring_si_list = PredecessorDb[si].union([si])
+                for position_storing_si in x.positioning_state_index_set:
+                    sub_db = result[position_storing_si]
+                    if x.acceptance_id not in sub_db: sub_db[x.acceptance_id] = set()
+                    sub_db[x.acceptance_id].update(
+                        _target_states_in_direction_of_restore(position_storing_si, ToDb, 
+                                                               predecessor_of_restoring_si_list))
+        return result
 
+    @staticmethod
+    def __get_position_restoring_db(PathToStateDb):
+        result = {}
+        for si, pts in PathToStateDb.iteritems():
+            result[si] = dict((x.acceptance_id, T_RestorePosition(x.positioning_state_index_set, 
+                                                                  x.transition_n_since_positioning))
+                              for x in pts.positioning_info())
+        return result
+
+    @staticmethod
+    def __get_acceptance_condition_db(PathToStateDb):
+        result = {}
+        for path_to_state in PathToStateDb.itervalues():
+            for x in path_to_state.acceptance_sequence_prototype():
+                if x.acceptance_id in result:
+                    assert result[x.acceptance_id] == x.acceptance_condition_set
+                else:
+                    result[x.acceptance_id] = x.acceptance_condition_set
+        return result
+
+    def __get_acceptance_storing_si_set(self, PathToStateDb):
+        # (*) Collect all states that need to store acceptance
+        result = set()
+        for si, pts in sorted(PathToStateDb.iteritems()):
+            if pts.uniform_acceptance_sequence() is None:
+                result.update(pts.accepting_state_index_list())
+        return result
+            
 def do(SM, ToDB):
-    UNUSED_trace_db = __do_core(SM, ToDB)
-    result = BriefDb(UNUSED_trace_db, SM.get_predecessor_db(), ToDB)
-
-    # TODO: remove dependency of unit tests on 'UNUSED_trace_db'.
-    return result, UNUSED_trace_db
+    trace_result = __do_core(SM, ToDB)
+    return TA_StateInfoDb(trace_result, SM.get_predecessor_db(), ToDB)
 
 def __do_core(SM, ToDB):
     """RETURNS: Acceptance trace database:
 
-                map: state_index --> PathsToState
+                map: state_index --> MergedTraces
 
     ___________________________________________________________________________
     This function walks down almost each possible path trough a given state
@@ -329,7 +351,7 @@ def __do_core(SM, ToDB):
     trace_finder = TraceFinder(SM, ToDB)
     trace_finder.do((None, SM.init_state_index))
 
-    return dict((key, PathsToState(trace_list)) for key, trace_list in trace_finder.result.iteritems())
+    return trace_finder.result
 
 def pseudo(SM, ToDB):
     """Calls 'do()' for track analysis, but modifies the entries so that storing

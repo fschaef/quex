@@ -10,7 +10,7 @@ import quex.engine.state_machine.core   as     core
 from   quex.engine.analyzer.state.core  import FSM_State
 from   quex.engine.analyzer.mega_state.path_walker.core   import select
 from   quex.engine.analyzer.mega_state.path_walker.path   import CharacterPath, CharacterPathStep
-from   quex.engine.analyzer.transition_map                import TransitionMap              
+from   quex.engine.analyzer.state.transition_map                import TransitionMap              
 import quex.engine.analyzer.engine_supply_factory      as     engine
 
 if "--hwut-info" in sys.argv:

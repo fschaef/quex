@@ -61,7 +61,7 @@ from quex.engine.operations.operation_list                  import Op, \
 from quex.engine.analyzer.door_id_address_label import DialDB
 from quex.engine.analyzer.state.core            import FSM_State
 from quex.engine.analyzer.state.entry           import Entry
-from quex.engine.analyzer.transition_map        import TransitionMap
+from quex.engine.analyzer.state.transition_map        import TransitionMap
 from quex.engine.misc.interval_handling         import Interval
 from quex.blackboard                            import setup as Setup
 from quex.constants                             import E_StateIndices, \

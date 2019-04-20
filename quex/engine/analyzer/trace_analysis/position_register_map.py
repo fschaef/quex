@@ -78,18 +78,14 @@ def do(state_brief_db):
 def get_cannot_db(state_brief_db):
     """
     Determine for each position register (identified by acceptance_id) the set of 
-    position register. The condition for this is given at the entrance of this file.
+    position registers. The condition for this is given at the entrance of this file.
 
     RETURNS:   
     
         map:  
               acceptance_id --> list of pattern_ids that it cannot be combined with.
     """
-    # Database that maps for each state with post context id with which post context id
-    # it cannot be combined.
-    cannot_db = defaultdict(set)
-
-    def cannot_db_update(db, PositionInfoList):
+    def cannot_db_update(db, position_restore_db):
         """According to the CONDITION mentioned in the entry, it determined 
            what post contexts cannot be combined for the given trace list.
            Note, that FAILURE never needs a position register. After FAILURE, 
@@ -98,23 +94,28 @@ def get_cannot_db(state_brief_db):
         # FAILURE is excluded implicitly, since then 'transition_n_since_positioning'
         # is equal to 'LEXEME_START_PLUS_ONE' and not 'VOID'.
         entry_list = [
-             x for x in PositionInfoList \
-               if x.transition_n_since_positioning == E_TransitionN.VOID
+             (acceptance_id, x) for acceptance_id, x in position_restore_db.iteritems() \
+             if x.transition_n_since_positioning == E_TransitionN.VOID
         ] 
 
-        for i, x in enumerate(entry_list):
+        for i, x_entry in enumerate(entry_list):
+            x_acceptance_id, x = x_entry
             # Ensure, the database has at least one entry.
-            if not db.has_key(x.acceptance_id): db[x.acceptance_id] = set()
-            for y in entry_list[i+1:]:
+            if not db.has_key(x_acceptance_id): db[x_acceptance_id] = set()
+            for y_acceptance_id, y in entry_list[i+1:]:
                 # If the positioning state differs, and we need to restore here, 
                 # then the position register cannot be shared.
-                if x.positioning_state_index_set == y.positioning_state_index_set: continue
+                if x.storing_si_set == y.storing_si_set: continue
                 # Note, that in particular if x == y, it is left out of consideration
-                db[x.acceptance_id].add(y.acceptance_id)
-                db[y.acceptance_id].add(x.acceptance_id)
+                db[x_acceptance_id].add(y_acceptance_id)
+                db[y_acceptance_id].add(x_acceptance_id)
+
+    # Database that maps for each state with post context id with which post context id
+    # it cannot be combined.
+    cannot_db = defaultdict(set)
 
     for state_index, state_brief in state_brief_db.iteritems():
-        cannot_db_update(cannot_db, state_brief.positioning)
+        cannot_db_update(cannot_db, state_brief.restore.position_db)
 
     return cannot_db
 
@@ -181,21 +182,24 @@ def get_mapping(combinable_list):
     return result
 
 def print_this(TheAnalyzer):
-    for state_index, paths_info in sorted(TheAnalyzer.trace_db_for_printing.iteritems(),key=itemgetter(0)):
-        position_info = paths_info.positioning_info()
+    brief_db = TheAnalyzer.state_brief_db_for_printing
+    for state_index, state_brief in sorted(brief_db.iteritems(),key=itemgetter(0)):
         print "State %i:" % state_index
         txt = ""
-        for x in sorted(position_info, key=attrgetter("acceptance_id")): 
+        for acceptance_id, x in sorted(state_brief.restore.position_db.iteritems()): # , key=attrgetter("acceptance_id")): 
             if x.transition_n_since_positioning == E_TransitionN.VOID:
                 txt += "    (*) "
             else: 
                 txt += "        "
-            if not x.acceptance_condition_set:
-                txt += "[%7s]: %s/%s\n" % (x.acceptance_id, "NONE", 
-                                           x.positioning_state_index_set)
+
+            acceptance_condition_set = brief_db.acceptance_condition_db[acceptance_id]
+            if not acceptance_condition_set:
+                txt += "[%7s]: %s/%s\n" % (acceptance_id, "NONE", 
+                                           x.storing_si_set)
             else:
-                for acceptance_condition_id in x.acceptance_condition_set:
-                    txt += "[%7s]: %s/%s\n" % (x.acceptance_id, acceptance_condition_id, 
-                                               x.positioning_state_index_set)
+                for acceptance_condition_id in acceptance_condition_set:
+                    txt += "[%7s]: %s/%s\n" % (acceptance_id, 
+                                               acceptance_condition_id, 
+                                               x.storing_si_set)
         print txt
 

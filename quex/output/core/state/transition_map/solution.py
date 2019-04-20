@@ -1,7 +1,7 @@
 from   quex.output.core.state.transition_map.bisection           import Bisection
 from   quex.output.core.state.transition_map.branch_table        import BranchTable
 from   quex.output.core.state.transition_map.comparison_sequence import ComparisonSequence
-from   quex.engine.analyzer.transition_map                            import TransitionMap  
+from   quex.engine.analyzer.state.transition_map                            import TransitionMap  
 
 from   quex.engine.misc.enum import Enum
 

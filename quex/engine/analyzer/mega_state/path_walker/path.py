@@ -1,6 +1,6 @@
 from   quex.engine.analyzer.state.core            import FSM_State
 from   quex.engine.analyzer.door_id_address_label import DoorID
-from   quex.engine.analyzer.transition_map        import TransitionMap       
+from   quex.engine.analyzer.state.transition_map        import TransitionMap       
 from   quex.engine.misc.tools                     import UniformObject
 
 from   quex.constants import E_Compression, E_StateIndices

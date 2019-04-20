@@ -1,4 +1,4 @@
-from   quex.engine.analyzer.transition_map import TransitionMap
+from   quex.engine.analyzer.state.transition_map import TransitionMap
 
 from   quex.blackboard import setup as Setup, \
                               Lng

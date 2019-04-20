@@ -4,9 +4,8 @@ import os
 import sys
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
-import quex.input.regular_expression.engine  as regex
-from   quex.constants                       import E_InputActions
-from   quex.engine.analyzer.position_register_map import print_this
+import quex.input.regular_expression.engine                      as regex
+from   quex.constants                                            import E_InputActions
 import help
 
 if "--hwut-info" in sys.argv:

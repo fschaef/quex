@@ -1,6 +1,6 @@
 from   quex.engine.state_machine.state.core        import DFA_State
 from   quex.engine.analyzer.door_id_address_label  import DialDB
-from   quex.engine.analyzer.transition_map         import TransitionMap
+from   quex.engine.analyzer.state.transition_map         import TransitionMap
 from   quex.engine.analyzer.state.entry            import Entry
 from   quex.engine.analyzer.state.entry_action     import TransitionAction
 from   quex.engine.analyzer.door_id_address_label  import DoorID

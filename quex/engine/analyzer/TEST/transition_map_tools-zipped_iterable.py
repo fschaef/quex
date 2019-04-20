@@ -5,8 +5,8 @@ import sys
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from   quex.engine.misc.interval_handling       import Interval
-import quex.engine.analyzer.transition_map as     transition_map_tools
-from   quex.engine.analyzer.transition_map import TransitionMap
+import quex.engine.analyzer.state.transition_map as     transition_map_tools
+from   quex.engine.analyzer.state.transition_map import TransitionMap
 from   quex.blackboard import setup as Setup
 from   quex.constants import INTEGER_MAX
 from   copy import deepcopy
