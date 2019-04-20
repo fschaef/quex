@@ -1,4 +1,4 @@
-import quex.engine.analyzer.core                   as     core
+from   quex.engine.analyzer.builder                import FSM_Builder
 from   quex.engine.analyzer.door_id_address_label  import DialDB
 import quex.input.regular_expression.engine        as     regex
 import quex.engine.analyzer.trace_analysis.core                  as     trace_analysis
@@ -97,7 +97,7 @@ def test(SM, EngineType = engine.FORWARD, PrintPRM_F = False):
     
     print SM.get_string(NormalizeF=True, OriginalStatesF=False)
 
-    builder = core.FSM_Builder(SM, EngineType, dial_db=DialDB())
+    builder = FSM_Builder(SM, EngineType, dial_db=DialDB())
     builder.analyse_and_prepare_state_entries_and_drop_outs(SM, EngineType) 
     plain = builder.result
 

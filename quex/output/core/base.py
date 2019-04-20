@@ -7,7 +7,7 @@ from   quex.engine.analyzer.door_id_address_label import DoorID, \
 import quex.output.core.reload_state              as     reload_state_coder
 import quex.engine.analyzer.engine_supply_factory as     engine
 from   quex.engine.analyzer.terminal.core         import Terminal
-import quex.engine.analyzer.core                  as     analyzer_generator
+import quex.engine.analyzer.builder               as     analyzer_generator
 
 from   quex.engine.misc.tools import typed
 

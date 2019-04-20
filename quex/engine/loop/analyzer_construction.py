@@ -1,4 +1,4 @@
-import quex.engine.analyzer.core                          as     analyzer_generator
+import quex.engine.analyzer.builder                       as     analyzer_generator
 import quex.engine.state_machine.index                    as     index
 from   quex.engine.state_machine.core                     import DFA  
 from   quex.engine.misc.tools                             import typed

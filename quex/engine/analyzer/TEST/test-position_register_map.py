@@ -6,7 +6,7 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from   quex.engine.analyzer.door_id_address_label  import DialDB
 import quex.input.regular_expression.engine       as regex
-import quex.engine.analyzer.core                  as core
+from   quex.engine.analyzer.builder               import FSM_Builder
 import quex.engine.analyzer.trace_analysis.position_register_map as position_register_map
 import quex.engine.analyzer.engine_supply_factory as     engine
 from   quex.constants                             import  E_TransitionN
@@ -83,7 +83,7 @@ print sm.get_string(OriginalStatesF=False)
 # For DEBUG purposes: specify 'DRAW' on command line (in sys.argv)
 help.if_DRAW_in_sys_argv(sm)
 
-analyzer = core.FSM_Builder.do(sm, engine.FORWARD, dial_db=DialDB())
+analyzer = FSM_Builder.do(sm, engine.FORWARD, dial_db=DialDB())
 
 print "Positioning Info __________________________________"
 position_register_map.print_this(analyzer)

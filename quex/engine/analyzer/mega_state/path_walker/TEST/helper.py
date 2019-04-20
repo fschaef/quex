@@ -2,7 +2,7 @@ import quex.engine.analyzer.mega_state.path_walker.core  as     paths
 from   quex.engine.analyzer.door_id_address_label        import DialDB
 import quex.engine.analyzer.mega_state.path_walker.find  as     find
 import quex.engine.analyzer.engine_supply_factory        as     engine
-from   quex.engine.analyzer.core                         import FSM_Builder
+from   quex.engine.analyzer.builder                      import FSM_Builder
 from   quex.constants                                    import E_Compression, \
                                                                 E_StateIndices
 

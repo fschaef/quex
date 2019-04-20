@@ -26,7 +26,7 @@ import quex.output.languages.core                    as     languages
 from   quex.output.core.base                         import do_analyzer
 from   quex.engine.state_machine.core                import DFA
 from   quex.engine.analyzer.door_id_address_label    import DoorID
-import quex.engine.analyzer.core                     as     analyzer_generator
+import quex.engine.analyzer.builder                  as     analyzer_generator
 from   quex.engine.analyzer.door_id_address_label    import DialDB
 from   quex.engine.analyzer.state.transition_map           import TransitionMap  
 import quex.engine.state_machine.transformation.core as     bc_factory

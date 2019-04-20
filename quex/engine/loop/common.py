@@ -1,7 +1,7 @@
 from   quex.engine.operations.operation_list          import Op, OpList
 from   quex.engine.analyzer.terminal.core             import TerminalCmdList
 import quex.engine.state_machine.algorithm.beautifier as     beautifier
-import quex.engine.analyzer.core                      as     analyzer_generator
+import quex.engine.analyzer.builder                   as     analyzer_generator
 import quex.engine.analyzer.engine_supply_factory     as     engine
 from   quex.constants                                 import E_R
 
