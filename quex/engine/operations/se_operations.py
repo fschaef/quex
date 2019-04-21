@@ -64,7 +64,7 @@ class SeAccept(SeOp):
         else:
             self.__acceptance_condition_set = set([AccConditionId])
 
-        self.__restore_position_register_f = False
+        self.__restore_position_register_f = RestorePositionRegisterF
 
     def clone(self, ReplDbPreContext=None, ReplDbAcceptance=None):
         result = SeAccept()

@@ -122,29 +122,35 @@ class TA_StateInfo(object):
                                                      position storing state indices.
     """
     __slots__ = ("store", "restore")
-    def __init__(self, pts, si, acceptance_storing_f, position_restore_db, position_store_db):
+    def __init__(self, 
+                 store_acceptance_sequence, position_store_db, 
+                 restore_acceptance_sequence, position_restore_db):
+        self.store   = T_AcceptAndPosition(store_acceptance_sequence, position_store_db)
+        self.restore = T_AcceptAndPosition(restore_acceptance_sequence, position_restore_db)
+
+    @classmethod
+    def from_MergedTrace(cls, merged_trace, si, acceptance_storing_f, position_restore_db, position_store_db):
         # storing of acceptance and input positions
         #
         if acceptance_storing_f:
             # acceptance sequence based on a state's acceptance
-            _acceptance_sequence = tuple(sorted( 
+            store_acceptance_sequence = tuple(sorted( 
                 x.acceptance_id 
-                for x in pts.acceptance_sequence_prototype() 
+                for x in merged_trace.acceptance_sequence_prototype() 
                 if x.accepting_state_index == si))
         else:
-            _acceptance_sequence = ()
-
-        self.store = T_AcceptAndPosition(_acceptance_sequence, position_store_db)
+            store_acceptance_sequence = ()
 
         # restoring of acceptance and input positions
         #
-        from_graph = pts.uniform_acceptance_sequence()
+        from_graph = merged_trace.uniform_acceptance_sequence()
         if from_graph is None: 
-            _acceptance_sequence = None
+            restore_acceptance_sequence = None
         else:
-            _acceptance_sequence = tuple(x.acceptance_id for x in from_graph)
+            restore_acceptance_sequence = tuple(x.acceptance_id for x in from_graph)
 
-        self.restore = T_AcceptAndPosition(_acceptance_sequence, position_restore_db)
+        return cls(store_acceptance_sequence, position_store_db, 
+                   restore_acceptance_sequence, position_restore_db)
 
 class TA_StateInfoDb(dict):
     """PURPOSE:
@@ -153,32 +159,39 @@ class TA_StateInfoDb(dict):
                              of acceptance and input positions.
                              
     """
-    def __init__(self, trace_result, PredecessorDb, ToDb):
-        PathToStateDb = dict((key, MergedTraces(trace_list)) 
+    def __init__(self, Iterable_Si_TA_StateInfo, AcceptanceConditionDb):
+        dict.__init__(self, ((si, state_info) for si, state_info in Iterable_Si_TA_StateInfo))
+        self.acceptance_condition_db = AcceptanceConditionDb
+
+    @classmethod
+    def from_Traces(cls, trace_result, PredecessorDb, ToDb):
+        MergedTraceDb = dict((key, MergedTraces(trace_list)) 
                               for key, trace_list in trace_result.iteritems())
 
         # map:  storing_si   --> map: acceptance_id --> target states in direction of restore
-        _store_position_db = self.__get_position_storing_db(PathToStateDb, PredecessorDb, ToDb)
+        _store_position_db = cls.__get_position_storing_db(MergedTraceDb, PredecessorDb, ToDb)
 
         # map:  restoring_si --> map: acceptance_id --> (transition_n since storing, 
         #                                                position storing state index set)
-        _position_restore_db = self.__get_position_restoring_db(PathToStateDb)
+        _position_restore_db = cls.__get_position_restoring_db(MergedTraceDb)
 
         # list: indices of states that need to store accepance_id-s
-        _acceptance_storing_si_set = self.__get_acceptance_storing_si_set(PathToStateDb)
+        _acceptance_storing_si_set = cls.__get_acceptance_storing_si_set(MergedTraceDb)
 
-        dict.__init__(self, 
-                      ((si, TA_StateInfo(paths_to_state, si, 
-                                                   si in _acceptance_storing_si_set,
-                                                   _position_restore_db[si],
-                                                   _store_position_db[si])) 
-                      for si, paths_to_state in PathToStateDb.iteritems()))
+        _iterable_si_state_info = (
+            (si, TA_StateInfo.from_MergedTrace(paths_to_state, si, 
+                                               si in _acceptance_storing_si_set,
+                                               _position_restore_db[si],
+                                               _store_position_db[si])) 
+            for si, paths_to_state in MergedTraceDb.iteritems())
 
         # map: acceptance_id --> acceptance_condition_set
-        self.acceptance_condition_db = self.__get_acceptance_condition_db(PathToStateDb)
+        _acceptance_condition_db = cls.__get_acceptance_condition_db(MergedTraceDb)
+
+        return TA_StateInfoDb(_iterable_si_state_info, _acceptance_condition_db)
 
     @staticmethod
-    def __get_position_storing_db(PathToStateDb, PredecessorDb, ToDb):
+    def __get_position_storing_db(MergedTraceDb, PredecessorDb, ToDb):
         def _target_states_in_direction_of_restore(position_storing_si, to_db, predecessor_si_list):
             """-- Only consider target states which guide to the 'position_restoring_si'.
                -- Do not store upon entry to state itself.
@@ -189,7 +202,7 @@ class TA_StateInfoDb(dict):
             ]
 
         result = defaultdict(dict)
-        for si, path_to_state in sorted(PathToStateDb.iteritems()):
+        for si, path_to_state in sorted(MergedTraceDb.iteritems()):
             for x in path_to_state.positioning_info():
                 if x.transition_n_since_positioning != E_TransitionN.VOID: continue
                 # Request the storage of the position from related states.
@@ -203,18 +216,18 @@ class TA_StateInfoDb(dict):
         return result
 
     @staticmethod
-    def __get_position_restoring_db(PathToStateDb):
+    def __get_position_restoring_db(MergedTraceDb):
         result = {}
-        for si, pts in PathToStateDb.iteritems():
+        for si, pts in MergedTraceDb.iteritems():
             result[si] = dict((x.acceptance_id, T_RestorePosition(x.positioning_state_index_set, 
                                                                   x.transition_n_since_positioning))
                               for x in pts.positioning_info())
         return result
 
     @staticmethod
-    def __get_acceptance_condition_db(PathToStateDb):
+    def __get_acceptance_condition_db(MergedTraceDb):
         result = {}
-        for path_to_state in PathToStateDb.itervalues():
+        for path_to_state in MergedTraceDb.itervalues():
             for x in path_to_state.acceptance_sequence_prototype():
                 if x.acceptance_id in result:
                     assert result[x.acceptance_id] == x.acceptance_condition_set
@@ -222,17 +235,47 @@ class TA_StateInfoDb(dict):
                     result[x.acceptance_id] = x.acceptance_condition_set
         return result
 
-    def __get_acceptance_storing_si_set(self, PathToStateDb):
+    @staticmethod
+    def __get_acceptance_storing_si_set(MergedTraceDb):
         # (*) Collect all states that need to store acceptance
         result = set()
-        for si, pts in sorted(PathToStateDb.iteritems()):
+        for si, pts in sorted(MergedTraceDb.iteritems()):
             if pts.uniform_acceptance_sequence() is None:
                 result.update(pts.accepting_state_index_list())
         return result
             
 def do(SM, ToDB):
     trace_result = __do_core(SM, ToDB)
-    return TA_StateInfoDb(trace_result, SM.get_predecessor_db(), ToDB)
+    return TA_StateInfoDb.from_Traces(trace_result, SM.get_predecessor_db(), ToDB)
+
+def pseudo(SM, ToDB):
+    def _get_acceptance_sequence(state):
+        return sorted(
+            cmd.acceptance_id()
+            for cmd in state.single_entry.get_iterable(SeAccept))
+
+    def _get_store_position_db(state, si, ToDb):
+        return dict(
+            (cmd.acceptance_id(), ToDb[si])
+            for cmd in sorted(dfa_state.single_entry.get_iterable(SeStoreInputPosition)))
+
+    def _get_acceptance_condition_db(SM):
+        return dict(
+            (cmd.acceptance_id(), cmd.acceptance_condition_set())
+            for state in SM.states.itervalues()
+            for cmd in state.single_entry.get_iterable(SeAccept)
+            if cmd.acceptance_id() not in result)
+
+    _iterable_si_state_info = (
+        (si, TA_StateInfo(_get_acceptance_sequence(state),
+                          _get_store_position_db(state),
+                          restore_acceptance_sequence=None,
+                          restore_position_db=None))
+        for si, state in SM.states.iteritems())
+
+    return TA_StateInfoDb(_iterable_si_state_info, 
+                          _get_acceptance_condition_db(SM))
+
 
 def __do_core(SM, ToDB):
     """RETURNS: Acceptance trace database:
@@ -353,30 +396,6 @@ def __do_core(SM, ToDB):
 
     return trace_finder.result
 
-def pseudo(SM, ToDB):
-    """Calls 'do()' for track analysis, but modifies the entries so that storing
-    and restoring of positions and acceptances are ensured.
-
-    RATIONALE: Character-oriented operations require character boundaries. This 
-    can be tough, if the buffer holds code units as lexatoms and not characters.
-    Skippers, for example, work their way through by 'accepting' on character
-    boundaries. For that, the last acceptance position needs to be stored. If the
-    last acceptance position is not stored in a register, they do not have a 
-    reference.
-    """
-    result = do(SM, ToDB)
-
-    for path_to_state in result.itervalues():
-        # Disabling 'uniform acceptance sequence'.
-        # => force storing acceptance in acceptance state.
-        path_to_state.uniform_acceptance_sequence_disable()
-
-        # 'transition_n_since_positioning = VOID' enforces positioning storage/restorage
-        for x in path_to_state.positioning_info():
-            x.transition_n_since_positioning = E_TransitionN.VOID
-
-    return result
-
 class _Trace(object):
     """
     An object of this class documents the impact of actions that happen
@@ -457,19 +476,7 @@ class _Trace(object):
         self.__acceptance_trace = [] 
         self.__storage_db       = {}
         if InitStateIndex is not None: # 'None' --> call from '.reproduce()'
-            initial_acceptance_id = InitState.get_highest_precedence_acceptance_id()
-            if initial_acceptance_id is None:
-                initial_acceptance_id = E_IncidenceIDs.MATCH_FAILURE
-            self.__acceptance_trace.append(
-                  _AcceptInfo(AccConditionSet      = tuple(), 
-                              AcceptanceID         = initial_acceptance_id,
-                              AcceptingStateIndex  = InitStateIndex, 
-                              PathSincePositioning = [InitStateIndex], 
-                              TransitionNSincePositioning = 0)              
-            )
-            for cmd in sorted(InitState.single_entry.get_iterable(SeStoreInputPosition), 
-                              key=lambda x: x.acceptance_id(), reverse=True):
-                self.__storage_db[cmd.acceptance_id()] = _StoreInfo([InitStateIndex], 0)
+            self.__next_step(InitStateIndex, InitState, UnconditionalAcceptFailureF=True)
 
         self.__state_index      = InitStateIndex
         self.__parent           = None
@@ -506,24 +513,32 @@ class _Trace(object):
         # makes selective cloning meaningless. So, it is done the safe way:
         # (update .path_since_positioning during 'reproduction'.)
         result = self.reproduce(StateIndex) # Always clone. 
+        result.__next_step(StateIndex, dfa_state, UnconditionalAcceptFailureF=False)
+        return result
 
-        # (2) Update '.__acceptance_trace' and '.__storage_db' according to occurring
-        #     acceptances and store-input-position events.
-        #     Origins must be sorted with the highest priority LAST, so that they will
-        #     appear on top of the acceptance trace list.
+    def __next_step(self, StateIndex, dfa_state, UnconditionalAcceptFailureF):
+        """Update '.__acceptance_trace' and '.__storage_db' according to 
+        occurring acceptances and store-input-position events.  Origins must 
+        be sorted with the highest priority LAST, so that they will appear on 
+        top of the acceptance trace list.
+        """
+        if UnconditionalAcceptFailureF:
+            self.__acceptance_trace_add_at_front(SeAccept(E_IncidenceIDs.MATCH_FAILURE), 
+                                                 StateIndex)
+
         for cmd in sorted(dfa_state.single_entry.get_iterable(SeAccept), 
                           key=lambda x: x.acceptance_id(), reverse=True):
             # Acceptance 
-            result.__acceptance_trace_add_at_front(cmd, StateIndex)
+            self.__acceptance_trace_add_at_front(cmd, StateIndex)
 
         for cmd in sorted(dfa_state.single_entry.get_iterable(SeStoreInputPosition), 
                           key=lambda x: x.acceptance_id(), reverse=True):
             # Store Input Position Information
-            result.__storage_db[cmd.acceptance_id()] = _StoreInfo([StateIndex], 0)
+            self.__storage_db[cmd.acceptance_id()] = _StoreInfo([StateIndex], 0)
 
-        assert len(result.__acceptance_trace) >= 1
-        result.__compute_equivalence_hash()
-        return result
+        assert len(self.__acceptance_trace) >= 1
+        self.__compute_equivalence_hash()
+        return self
 
     def __acceptance_trace_add_at_front(self, Op, StateIndex):
         """Assume that the 'Op' belongs to a state with index 'StateIndex' that

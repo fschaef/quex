@@ -189,6 +189,7 @@ class FSM_Builder:
         else:
             result._position_register_map = None
 
+        # TODO: This belongs into the 'builder'
         result._state_brief_db_for_printing = state_info_db
 
     def _configure_all_drop_outs(self, state_info_db):
