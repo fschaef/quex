@@ -2,17 +2,19 @@ Lexatom Loaders
 ===============
 
 Byte loaders provide plain, uninterpreted, and unformatted data from an
-arbitrary input source.  A lexer runs on integers stored in a sequence of
-equally sized cells of memory, called the *buffer*. A lexer expects a specific
-encoding, by default ASCII/Unicode, which needs to be followed by the
-integer sequence. The bridge from the byte loader to the lexer's buffer
-is provided by a *lexatom loader*.
+arbitrary input source.  A lexer, however, runs on integers stored in a
+sequence of equally sized cells of memory, called the *buffer*. The integer
+sequence needs to comply to the *input encoding* for which the lexer has been
+designed (ASCII/Unicode by default) .  The bridge from the byte loader to the
+lexer's buffer is provided by a *lexatom loader*.
 
 Somewhere before 2000 CE, texts where mostly stored in encodings where a letter
 was represented by an integer less than 255 which could be stored in a single
 byte. Examples of such encodings are ASCII and its variants, RUSCII and CP037.
-In this case, the lexer only needs to be constructed to fit the particular
-encoding. But, no translation or reformatting is required. For these cases
+If the lexer's input is restricted to one such encoding, it is enough to design
+the state transitions so that their specific numeric value.
+
+No translation or reformatting is required. For these cases
 the *plain lexatom loader* is applied that solely passes the data from
 the byte loader into the lexer's buffer.  
 
