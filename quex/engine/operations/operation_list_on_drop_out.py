@@ -15,9 +15,6 @@ def do(TheAccepter, TheTerminalRouter):
        elif pre_context_32: goto terminal_893;
 
     Such a configuration is considered trivial. No restore is involved.
-
-    RETURNS: None                                          -- if not trivial
-             list((acceptance_condition_set, TerminalRouterElement)) -- if trivial
     """
     # If the 'last_acceptance' is not determined in this state, then it
     # must bee derived from previous storages. We cannot simplify here.
