@@ -1,4 +1,3 @@
-import quex.engine.loop.core                      as     loop
 from   quex.engine.state_machine.index            import get_state_machine_id
 from   quex.engine.state_machine.core             import DFA
 from   quex.engine.operations.operation_list      import Op, OpList
@@ -78,8 +77,6 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
            dfa_code_list_terminals(dfa_code_list, dial_db), \
            character_sets_of_common_count_actions_list, \
            set() # set([E_R.CountReferenceP])
-
-
 
 # COMMENT: The following might actually be part of code-generation.
 # Assumption: during repetition same characters are more likely to appear.

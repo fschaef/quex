@@ -644,6 +644,7 @@ class Count(object):
                   self.line_n_increment)
 
 def _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo, AllowConstTermsF):
+    assert SM.is_DFA_compliant()
     tracer     = CharacterCountTracer(SM)
     init_state = SM.get_init_state()
 

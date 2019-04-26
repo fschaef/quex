@@ -4,27 +4,30 @@ Lexatom Loaders
 Byte loaders provide plain, uninterpreted, and unformatted data from an
 arbitrary input source.  A lexer, however, runs on integers stored in a
 sequence of equally sized cells of memory, called the *buffer*. The integer
-sequence needs to comply to the *input encoding* for which the lexer has been
+sequence needs to comply to the *input encoding* for which a lexer has been
 designed (ASCII/Unicode by default) .  The bridge from the byte loader to the
 lexer's buffer is provided by a *lexatom loader*.
 
-Somewhere before 2000 CE, texts where mostly stored in encodings where a letter
-was represented by an integer less than 255 which could be stored in a single
-byte. Examples of such encodings are ASCII and its variants, RUSCII and CP037.
-If the lexer's input is restricted to one such encoding, it is enough to design
-the state transitions so that their specific numeric value.
+Somewhere before 2000 CE, machine readable texts where mostly stored in
+encodings where a letter was represented by an integer less than 255 which
+could be stored in a single byte. Examples of such encodings are ASCII, the
+ISO-8856-* variants, RUSCII, and CP037. In these cases, it is sufficient to
+design the state transitions of a lexer, such that the numeric triggers
+correspond to the encoding's values for the triggering characters. A state
+transition on character ``a`` would correspond to a transition on the numeric
+value of 97 (0x61). This concept can be extended to any encoding where
+character representations are stored in code units of equal size. UTF32, for
+example stores each character in four bytes. If the lexer's engine is generated
+for encodings where a character corresponds 1 to 1 to its code units, then no
+translation is required. Then, the *plain lexatom loader* can be applied which
+solely passes the data from the byte loader into the lexer's buffer.  
 
-No translation or reformatting is required. For these cases
-the *plain lexatom loader* is applied that solely passes the data from
-the byte loader into the lexer's buffer.  
-
-As long as the lexer is generated for a specific encoding, the buffer may be
-filled without any conversions relying on the plain lexatom loader.
-Alternatively, Quex may generate a lexer which runs on Unicode and let a
-lexatom loader convert the incoming. Given a source encoding, the *converting
-lexatom loader* translates it into Unicode before filling the lexer's buffer.
-This approach is more flexible, since one and the same engine may be fed with a
-variety of encodings only by switching the converter's source encoding. 
+Alternatively, Quex may generate a lexer with state transitions triggering on
+numbers according to a fixed encoding, such as Unicode. A *converting
+lexatom loader*, then, translates the incoming data before filling the lexer's
+buffer. This approach is more flexible, since one and the same engine may be
+fed with a variety of encodings only by switching the converter's source
+encoding. 
 
 The interface by which the lexer loads lexatoms is defined by the class
 ``LexatomLoader``.  The two approaches of plain lexatom loading and converting
@@ -37,23 +40,23 @@ lexatom loading manifest in two derived classes namely:
 
 .. describe:: ``LexatomLoader_Converter``
 
-    The converting lexatom loader, however, contains a ``Converter``
-    object which does conversions and a stomach buffer to temporarily store data
-    to be converted.
+   The converting lexatom loader, however, contains a ``Converter``
+   object which does conversions and a stomach buffer to temporarily store data
+   to be converted.
 
-The interface for conversion is defined by ``Converter``. Any converter which
-a converting lexatom loader may use, must be derived from it. The converter
+The essential process of non-plain lexatom loading happens inside an object
+defined by an interface called ``Converter``. A converting lexatom
+loader uses it to prepare the data for a lexer's buffer. A derived converter
 either implements its own conversions or accesses an existing library. Quex
 provides pre-cooked converters for the GNU IConv library and IBM's ICU library.
 
-Factually, a lexatom loader's constructor receives a byte loader together with
-a converter object. It should then be plugged into the lexer. For ther lexer's
-user, though, the process is much simpler. He only needs to provide a pointer
-to object of a derived class from ``Converter``, and the lexer does the rest.
-If a ``NULL`` pointer is passed, a plain lexatom loader is initialized.
+Factually, a lexatom loader's constructor receives pointers to a ``ByteLoader``
+and a ``Converter`` object. For the lexer's user, though, the process is much
+simpler. If a ``NULL`` pointer is passed instead of a converter, a plain
+lexatom loader is initialized.
 
 In the following example, a lexer is provided with a converting lexatom loader
-based on IBM's ICU library setup to decode UTF8 datastreams to Unicode.
+based on IBM's ICU library setup to decode UTF8 data streams to Unicode.
 ``LexerUnicode`` shall represent the name of the generated lexer in the directory
 referenced by ``./``.
 

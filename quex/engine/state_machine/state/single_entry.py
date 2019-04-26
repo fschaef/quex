@@ -122,7 +122,7 @@ class SingleEntry(object):
         # Find the first unconditional acceptance
         unconditional_acceptance_i = None
         for i, cmd in self.get_enumerated_iterable(SeAccept):
-            if cmd.acceptance_condition_set(): # Hae? <fschaef 17y08m>
+            if cmd.acceptance_condition_set(): # What is this? <fschaef 17y08m>
                 unconditional_acceptance_i = i
                 break
 

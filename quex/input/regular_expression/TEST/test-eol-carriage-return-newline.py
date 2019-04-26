@@ -8,6 +8,7 @@ import quex.engine.state_machine.algebra.reverse as reverse
 from quex.blackboard import setup as Setup
 Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
+Setup.post_context_end_of_line_implies_end_of_stream_f = False
 
 if "--hwut-info" in sys.argv:
     print "Conditional Analysis: End of Line '$' (with DOS/Windows '\\r\\n')"

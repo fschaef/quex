@@ -245,10 +245,18 @@ class TA_StateInfoDb(dict):
         return result
             
 def do(SM, ToDB):
+    """Analyze the state machine graph of 'SM'. Whenever the acceptance or the
+    input position at drop-out can be pre-determined, it is spared to store
+    and restore it.
+    """
     trace_result = __do_core(SM, ToDB)
     return TA_StateInfoDb.from_Traces(trace_result, SM.get_predecessor_db(), ToDB)
 
 def pseudo(SM, ToDB):
+    """Creates a 'TA_StateInfoDb' without any trace analysis. That is, at every
+    drop-out, acceptance and input positions are restored. Respectively, no 
+    storage of acceptance or input positions is spared.
+    """
     def _get_acceptance_sequence(state):
         return sorted(
             cmd.acceptance_id()
@@ -257,25 +265,29 @@ def pseudo(SM, ToDB):
     def _get_store_position_db(state, si, ToDb):
         return dict(
             (cmd.acceptance_id(), ToDb[si])
-            for cmd in sorted(dfa_state.single_entry.get_iterable(SeStoreInputPosition)))
+            for cmd in sorted(state.single_entry.get_iterable(SeStoreInputPosition)))
+
+    def _get_restore_position_db(state):
+        return dict(
+            (cmd.acceptance_id(), 
+             T_RestorePosition(None, E_TransitionN.VOID))
+             for cmd in sorted(state.single_entry.get_iterable(SeStoreInputPosition)))
 
     def _get_acceptance_condition_db(SM):
         return dict(
             (cmd.acceptance_id(), cmd.acceptance_condition_set())
             for state in SM.states.itervalues()
-            for cmd in state.single_entry.get_iterable(SeAccept)
-            if cmd.acceptance_id() not in result)
+            for cmd in state.single_entry.get_iterable(SeAccept))
 
     _iterable_si_state_info = (
         (si, TA_StateInfo(_get_acceptance_sequence(state),
-                          _get_store_position_db(state),
+                          _get_store_position_db(state, si, ToDB),
                           restore_acceptance_sequence=None,
-                          restore_position_db=None))
+                          position_restore_db=_get_restore_position_db(state)))
         for si, state in SM.states.iteritems())
 
     return TA_StateInfoDb(_iterable_si_state_info, 
                           _get_acceptance_condition_db(SM))
-
 
 def __do_core(SM, ToDB):
     """RETURNS: Acceptance trace database:

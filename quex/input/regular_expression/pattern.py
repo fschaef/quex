@@ -289,6 +289,7 @@ class Pattern_Prep(object):
                                                                         self.__post_context_end_of_line_f, 
                                                                         self.__post_context_end_of_stream_f, 
                                                                         self.__sr)
+
         if sm_main.is_Empty():
             sm_pre_context_to_be_reversed = None
         else:

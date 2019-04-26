@@ -11,6 +11,7 @@ from   quex.constants     import E_AcceptanceCondition
 Setup.buffer_limit_code = 0
 Setup.path_limit_code   = 0
 Setup.dos_carriage_return_newline_f = False
+Setup.post_context_end_of_line_implies_end_of_stream_f = False
 
 if "--hwut-info" in sys.argv:
     print "Conditional Analysis: Begin of Line '^', End of Line '$'"

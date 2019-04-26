@@ -89,7 +89,9 @@ CONTROL_CHARACTERS = [ "+", "*", "\"", "/", "(", ")", "{", "}", "|", "[", "]", "
 SPECIAL_TERMINATOR = None
 
 def do(UTF8_String_or_Stream, PatternDict, 
-       AllowNothingIsNecessaryF = False, SpecialTerminator=None):
+       AllowNothingIsNecessaryF = False, 
+       SpecialTerminator = None,
+       AllowOrAfterPostContextF = False):
     global SPECIAL_TERMINATOR 
     assert type(AllowNothingIsNecessaryF) == bool
     assert type(PatternDict) == dict
@@ -120,10 +122,11 @@ def do(UTF8_String_or_Stream, PatternDict,
     # -- check for the begin of line condition (BOL)
     begin_of_line_f   = check(stream, '^')
     begin_of_stream_f = check(stream, '<<BOS>>')
+    if Setup.pre_context_begin_of_line_implies_begin_of_stream_f and begin_of_line_f: 
+        begin_of_stream_f = True
+    
     if begin_of_stream_f: skip_whitespace(stream)
 
-    if begin_of_line_f: begin_of_stream_f = True
-    
     # -- MAIN: transform the pattern into a state machine
     pre, core, post = snap_conditional_expression(stream, PatternDict)
 
@@ -136,25 +139,61 @@ def do(UTF8_String_or_Stream, PatternDict,
     end_of_line_f   = check(stream, "$")
     end_of_stream_f = check(stream, "<<EOS>>")
 
-    if end_of_line_f: end_of_stream_f = True
+    if Setup.post_context_end_of_line_implies_end_of_stream_f and end_of_line_f: 
+        end_of_stream_f = True
 
     __error_check(begin_of_line_f, begin_of_stream_f, pre, stream, "pre-context")
     __error_check(end_of_line_f, end_of_stream_f, post, stream, "post-context")
 
     __ensure_whitespace_follows(initial_position, stream)
     
-    pattern = Pattern_Prep(CoreSM         = core, 
-                           BeginOfLineF   = begin_of_line_f,
-                           BeginOfStreamF = begin_of_stream_f,
-                           PreContextSM   = pre,
-                           EndOfLineF     = end_of_line_f,
-                           EndOfStreamF   = end_of_stream_f,
-                           PostContextSM  = post,
-                           Sr             = SourceRef.from_FileHandle(stream),
-                           PatternString  = read_pattern_string(stream, initial_position),
-                           AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
+    if end_of_stream_f and end_of_line_f:
+        if not AllowOrAfterPostContextF:
+            error.log("Post contexts 'end-of-line' and 'end-of-stream' may only appear together\n"
+                      "in environments where logical disjunction of post contexts is admissible.\n", 
+                      stream)
+        if pre is None: pre_clone = None
+        else:           pre_clone = pre.clone()
+        pattern_0 = Pattern_Prep(CoreSM         = core.clone(), 
+                                 BeginOfLineF   = begin_of_line_f,
+                                 BeginOfStreamF = begin_of_stream_f,
+                                 PreContextSM   = pre_clone,
+                                 EndOfLineF     = end_of_line_f,
+                                 EndOfStreamF   = False,
+                                 PostContextSM  = post,
+                                 Sr             = SourceRef.from_FileHandle(stream),
+                                 PatternString  = read_pattern_string(stream, initial_position),
+                                 AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
+        pattern_1 = Pattern_Prep(CoreSM         = core, 
+                                 BeginOfLineF   = begin_of_line_f,
+                                 BeginOfStreamF = begin_of_stream_f,
+                                 PreContextSM   = pre,
+                                 EndOfLineF     = False,
+                                 EndOfStreamF   = True,
+                                 PostContextSM  = None,
+                                 Sr             = SourceRef.from_FileHandle(stream),
+                                 PatternString  = read_pattern_string(stream, initial_position),
+                                 AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
+        result = [ pattern_0, pattern_1 ]
+    else:
+        result = [
+             Pattern_Prep(CoreSM         = core, 
+                          BeginOfLineF   = begin_of_line_f,
+                          BeginOfStreamF = begin_of_stream_f,
+                          PreContextSM   = pre,
+                          EndOfLineF     = end_of_line_f,
+                          EndOfStreamF   = end_of_stream_f,
+                          PostContextSM  = post,
+                          Sr             = SourceRef.from_FileHandle(stream),
+                          PatternString  = read_pattern_string(stream, initial_position),
+                          AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
+        ]
     
-    return pattern
+    if AllowOrAfterPostContextF:
+        return result
+    else: 
+        assert len(result) == 1
+        return result[0]
 
 def read_pattern_string(fh, StartPos):
     """Reads the regular expression string which was interpreted to build the 

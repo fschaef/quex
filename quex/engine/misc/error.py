@@ -79,7 +79,8 @@ def __SourceRef_to_string(Sr, Prefix=None):
     else:              return "%s:%i:" % (Sr.file_name, Sr.line_n)   
 
 
-def error_eof(title, fh):
+def error_eof(title, fh, position=None):
+    if position is not None: fh.seek(position)
     log("End of file reached while parsing '%s' section." % title, fh)
 
 def log_consistency_issue(This, That, ThisComment, ThatComment="", EndComment="", ExitF=True, SuppressCode=None):

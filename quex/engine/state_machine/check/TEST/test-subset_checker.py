@@ -7,6 +7,10 @@ import quex.input.regular_expression.engine           as regex
 import quex.engine.state_machine.check.superset       as superset
 # import quex.engine.state_machine.TEST_help.lexeme_set as lexeme_set
 
+from   quex.blackboard import setup as Setup
+
+Setup.post_context_end_of_line_implies_end_of_stream_f = False
+
 if "--hwut-info" in sys.argv:
     print "Pattern Superset/Subset Determination"
     print "CHOICES: Easy, FalseCases, GoodCases, FalseCasesII, GoodCasesII, Misc, Pre-Post-Conditions;"

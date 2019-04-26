@@ -151,8 +151,7 @@ def __parse_option_list(new_mode, fh):
             pass
 
     except EndOfStreamException:
-        fh.seek(position)
-        error.error_eof("mode '%s'." % new_mode.name, fh)
+        error.error_eof("mode '%s'." % new_mode.name, fh, position)
 
 def __parse_base_mode_list(fh, new_mode):
     new_mode.direct_base_mode_name_list = []
@@ -191,8 +190,6 @@ def __parse_element(new_mode, fh):
     """
     position = fh.tell()
     try:
-        description = "pattern or event handler" 
-
         skip_whitespace(fh)
         # NOTE: Do not use 'read_word' since we need to continue directly after
         #       whitespace, if a regular expression is to be parsed.
@@ -212,28 +209,34 @@ def __parse_element(new_mode, fh):
 
         fh.seek(position)
         word = read_until_whitespace(fh)
-        if word == "}":                   return False
+        if word == "}":                         return False
         # -- check for 'on_entry', 'on_exit', ...
         elif __parse_event(new_mode, fh, word): return True
 
+    except EndOfStreamException:
+        error.error_eof("pattern or event handler", fh, position)
+
+
+    try:
         fh.seek(position)
-        description = "start of mode element: regular expression"
-        pattern     = regular_expression.parse(fh)
-        pattern.set_source_reference(SourceRef.from_FileHandle(fh, new_mode.name))
-
-        position    = fh.tell()
-        description = "start of mode element: code fragment for '%s'" % pattern.pattern_string()
-
-        __parse_action(new_mode, fh, pattern.pattern_string(), pattern)
+        pattern_list     = regular_expression.parse_multiple_result(fh)
+        for pattern in pattern_list:
+            pattern.set_source_reference(SourceRef.from_FileHandle(fh, new_mode.name))
 
     except EndOfStreamException:
-        fh.seek(position)
-        error.error_eof(description, fh)
+        error.error_eof("regular expression for pattern", fh, position)
+
+
+    position = fh.tell()
+    try:
+        __parse_action(new_mode, fh, pattern_list)
+
+    except EndOfStreamException:
+        error.error_eof("start of mode element: code fragment for '%s'" % pattern_list[0].pattern_string(), fh, position)
 
     return True
 
-def __parse_action(new_mode, fh, pattern_str, pattern):
-
+def __parse_action(new_mode, fh, pattern_list):
     position = fh.tell()
     try:
         skip_whitespace(fh)
@@ -242,12 +245,13 @@ def __parse_action(new_mode, fh, pattern_str, pattern):
         code = code_fragment.parse(fh, "regular expression", ErrorOnFailureF=False) 
         if code is not None:
             assert isinstance(code, CodeUser), "Found: %s" % code.__class__
-            new_mode.add_pattern_action_pair(pattern, code, fh)
+            for pattern in pattern_list:
+                new_mode.add_pattern_action_pair(pattern, code, fh)
             return
 
         fh.seek(position)
         word = read_until_letter(fh, [";"])
-        if word == "PRIORITY-MARK":
+        if   word == "PRIORITY-MARK":
             error.log("PRIORITY-MARK is has been renamed to 'DEMOTION'.", fh)
         elif word == "DEMOTION":
             # This mark 'lowers' the priority of a pattern to the priority of the current
@@ -257,23 +261,23 @@ def __parse_action(new_mode, fh, pattern_str, pattern):
             # use its id.
             fh.seek(-1, 1)
             check_or_die(fh, ";")
-            new_mode.add_match_priority(pattern, fh)
+            for pattern in pattern_list:
+                new_mode.add_match_priority(pattern, fh)
 
         elif word == "DELETION":
             # This mark deletes any pattern that was inherited with the same 'name'
             fh.seek(-1, 1)
             check_or_die(fh, ";", ". Since quex version 0.33.5 this is required.")
-            new_mode.add_match_deletion(pattern, fh)
+            for pattern in pattern_list:
+                new_mode.add_match_deletion(pattern, fh)
             
         else:
-            error.log("Missing token '{', 'DEMOTION', 'DELETION', or '=>' after '%s'.\n" % pattern_str + \
+            error.log("Missing token '=>', '{', 'DEMOTION', or 'DELETION' after '%s'.\n" % pattern_list[0].pattern_string() + \
                       "found: '%s'. Note, that since quex version 0.33.5 it is required to add a ';'\n" % word + \
                       "to the commands DEMOTION and DELETION.", fh)
 
-
     except EndOfStreamException:
-        fh.seek(position)
-        error.error_eof("pattern action", fh)
+        error.error_eof("pattern action", fh, position)
 
 def __parse_event(new_mode, fh, word):
     pos = fh.tell()

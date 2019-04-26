@@ -428,6 +428,7 @@ QUEX_NAME(M_analyzer_function)(QUEX_TYPE_ANALYZER* me)
 #   define QUEX_LABEL_STATE_ROUTER $$QUEX_LABEL_STATE_ROUTER$$ 
 $$LOCAL_VARIABLES$$
 $$LEXEME_MACRO_SETUP$$
+    QUEX_TYPE_LEXATOM* count_reference_p = NULL;
 ENTRY:
     if( skip_irrelevant_characters(me) == false ) {
         goto $$TERMINAL_END_OF_STREAM$$;

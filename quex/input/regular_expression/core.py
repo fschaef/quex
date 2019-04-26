@@ -15,22 +15,11 @@ def parse(Txt_or_File, Terminator=None, Name=None,
     pattern, dummy = __parse(sh, AllowAcceptanceOnNothingF=AllowAcceptanceOnNothingF, 
                              Terminator=Terminator, Name=Name)
 
-    if pattern is not None:
-        if     pattern.pre_context_trivial_begin_of_line_f \
-           and len(blackboard.setup.buffer_encoding.do_single(ord('\n'))) != 1:
-            error.log("Pre-context 'begin-of-line' cannot be implemented with given encoding.\n"
-                      "Number of code units for character 'newline' must be exactly 1.", 
-                      fh=Txt_or_File)
+    return __check(pattern, AllowPreContextF, AllowPostContextF, sh, pos, Name)
 
-        elif not AllowPreContextF and pattern.has_pre_context():
-            sh.seek(pos)
-            error.log("Patterns in '%s' cannot contain pre-context." % Name, sh)
-
-        elif not AllowPostContextF and pattern.has_post_context():
-            sh.seek(pos)
-            error.log("Patterns in '%s' cannot contain post-context." % Name, sh)
-
-    return pattern
+def parse_multiple_result(fh): 
+    return __core(fh, AllowNothingIsNecessaryF=False, 
+                  Terminator=None, AllowOrAfterPostContextF=True) 
 
 def parse_character_set(Txt_or_File, Terminator=None):
     return __parse(Txt_or_File, DFA.get_number_set, "character set", Terminator)
@@ -45,22 +34,7 @@ def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None,
     sh = __stream(Txt_or_File)
 
     # (*) Parse the pattern => A Pattern object
-    start_position = sh.tell()
-    try:
-        pattern = regex.do(sh, blackboard.shorthand_db, 
-                           AllowNothingIsNecessaryF = AllowAcceptanceOnNothingF,
-                           SpecialTerminator        = Terminator)
-        if pattern is None:
-            sh.seek(start_position)
-            error.log("Expression does not result in regular expression.", sh)
-
-    except RegularExpressionException, x:
-        sh.seek(start_position)
-        error.log("Regular expression parsing:\n" + x.message, sh)
-
-    except EndOfStreamException:
-        sh.seek(start_position)
-        error.error_eof("regular expression", sh)
+    pattern = __core(sh, AllowNothingIsNecessaryF=AllowAcceptanceOnNothingF, Terminator=Terminator)
 
     # (*) Extract the object as required 
     if ExtractFunction is not None:
@@ -78,3 +52,42 @@ def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None,
 
     return pattern, result
 
+def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowOrAfterPostContextF=False):
+    """RETURNS: pattern list, if AllowOrAfterPostContextF = True,
+                pattern,      else.
+    """
+    start_position = sh.tell()
+    try:
+        result = regex.do(sh, blackboard.shorthand_db, 
+                          AllowNothingIsNecessaryF = AllowNothingIsNecessaryF,
+                          SpecialTerminator        = Terminator,
+                          AllowOrAfterPostContextF = AllowOrAfterPostContextF)
+        if result is None:
+            sh.seek(start_position)
+            error.log("Expression does not result in regular expression.", sh)
+
+    except RegularExpressionException, x:
+        sh.seek(start_position)
+        error.log("Regular expression parsing:\n" + x.message, sh)
+
+    except EndOfStreamException:
+        error.error_eof("regular expression", sh, start_position)
+
+    return result
+
+def __check(pattern, AllowPreContextF, AllowPostContextF, sh, pos, Name):
+    if pattern is not None:
+        if     pattern.pre_context_trivial_begin_of_line_f \
+           and len(blackboard.setup.buffer_encoding.do_single(ord('\n'))) != 1:
+            error.log("Pre-context 'begin-of-line' cannot be implemented with given encoding.\n"
+                      "Number of code units for character 'newline' must be exactly 1.", 
+                      fh=Txt_or_File)
+
+        elif not AllowPreContextF and pattern.has_pre_context():
+            sh.seek(pos)
+            error.log("Patterns in '%s' cannot contain pre-context." % Name, sh)
+
+        elif not AllowPostContextF and pattern.has_post_context():
+            sh.seek(pos)
+            error.log("Patterns in '%s' cannot contain post-context." % Name, sh)
+    return pattern

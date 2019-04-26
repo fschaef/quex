@@ -6,6 +6,8 @@ Next Release:
 ()  n-dedent => if not token repetition, token-queue size >= indentation stack size
 ()  remove 'on_n_dedent' => shall be 'on_dedent'
 ()  Check uniqueness of tag definitions
+()  Or-able post-contexts: provide parser infrastructure.
+()  Move LexatomConverters to 'libQuex'
 (w)  DFA for whitespace and badspace in <indentation: ...>
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.
@@ -29,6 +31,7 @@ Next Release:
         (/) indentation count
         (/) precedence
         (w) pitfalls
+(/) Or-able post-contexts: let client code cope with with it (parse_multi_results())
 (/) new commands 'First', 'NotFirst', 'Prolix', 'InnerProlix'
 (/) suppressed closer for range skipping
 (/) fuzzy search for errors outputs sorted list
