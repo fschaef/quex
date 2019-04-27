@@ -32,6 +32,7 @@ def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None,
             AllowAcceptanceOnNothingF=False):
 
     sh = __stream(Txt_or_File)
+    start_position = sh.tell()
 
     # (*) Parse the pattern => A Pattern object
     pattern = __core(sh, AllowNothingIsNecessaryF=AllowAcceptanceOnNothingF, Terminator=Terminator)
@@ -81,7 +82,7 @@ def __check(pattern, AllowPreContextF, AllowPostContextF, sh, pos, Name):
            and len(blackboard.setup.buffer_encoding.do_single(ord('\n'))) != 1:
             error.log("Pre-context 'begin-of-line' cannot be implemented with given encoding.\n"
                       "Number of code units for character 'newline' must be exactly 1.", 
-                      fh=Txt_or_File)
+                      sh)
 
         elif not AllowPreContextF and pattern.has_pre_context():
             sh.seek(pos)

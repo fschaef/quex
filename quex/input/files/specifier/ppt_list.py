@@ -10,7 +10,6 @@ and incidence handlers. Based on the PPT list optional pattern deletion and
 repriorization is implemented. Finaly, a mode's pattern list and terminal
 database is extracted.
 """
-from   quex.input.code.core                         import CodeTerminal
 from   quex.input.regular_expression.pattern        import Pattern_Prep
 from   quex.engine.counter                          import CountActionMap
 from   quex.engine.misc.tools                       import do_and_delete_if
@@ -32,7 +31,6 @@ import quex.engine.loop.skip_nested_range           as     skip_nested_range
 import quex.engine.loop.indentation_counter         as     indentation_counter
 
 from   quex.constants  import E_IncidenceIDs, E_R
-from   quex.blackboard import Lng
 
 
 from   collections  import namedtuple
@@ -419,8 +417,6 @@ class PPT_List(list):
                                                   self.terminal_factory.dial_db)
 
         # Any skipped character must enter the skipper entry.
-        goto_code = [ Op.GotoDoorId(DoorID.incidence(E_IncidenceIDs.SKIP, 
-                                                     self.terminal_factory.dial_db)) ] 
         new_ppt_list = []
         for character_set in character_set_list:
             new_incidence_id = dial.new_incidence_id()

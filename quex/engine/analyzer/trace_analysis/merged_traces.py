@@ -1,8 +1,7 @@
 from quex.engine.misc.tools import flatten_list_of_lists
 from quex.constants  import E_IncidenceIDs, E_TransitionN
 
-from operator        import attrgetter
-from collections     import namedtuple, defaultdict
+from collections     import namedtuple
 from itertools       import islice, izip
 #______________________________________________________________________________
 # Result of the analysis: For each state there is a list of AcceptSequences
@@ -101,12 +100,6 @@ class MergedTraces:
         #     map:  (state_index) --> (acceptance_id) --> positioning info
         #
         self.__positioning_info             = -1 # Undone
-
-    def uniform_acceptance_sequence_disable(self):
-        """Disabled uniform_acceptance.
-           => acceptance is stored in variable upon entry of acceptance states.
-        """
-        self.__uniform_acceptance_sequence = None
 
     def uniform_acceptance_sequence(self):
         """

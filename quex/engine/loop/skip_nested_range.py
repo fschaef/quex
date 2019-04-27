@@ -1,5 +1,4 @@
 from   quex.engine.analyzer.terminal.factory                import CountCmdFactory
-from   quex.engine.analyzer.terminal.core                   import TerminalCmdList
 from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.loop.common                              import OpList_on_before_reload_if_lexeme_is_not_maintained, \
                                                                    dfa_code_list_to_analyzer, \
@@ -75,7 +74,7 @@ def do(ModeName, CaMap,
                                                      ON_RELOAD_FAILURE_door_id,
                                                      ReloadState, dial_db, 
                                                      OnBeforeEntry  = on_before_entry,
-                                                     OnBeforeReload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName))
+                                                     OnBeforeReload = on_before_reload)
 
     reload_state         = UNTIL_FIRST_analyzer.reload_state
     DELIMITER_analyzer   = dfa_code_list_to_analyzer(DELIMITER_dfa_code_list, DELIMITER_sm_idx, 

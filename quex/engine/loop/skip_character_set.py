@@ -4,7 +4,7 @@ from   quex.engine.operations.operation_list      import Op, OpList
 from   quex.engine.analyzer.terminal.factory      import CountCmdFactory
 from   quex.engine.analyzer.door_id_address_label import DoorID
 from   quex.engine.counter                        import CountActionMap
-from   quex.engine.misc.interval_handling         import NumberSet
+from   quex.engine.misc.tools                     import typed
 from   quex.engine.loop.common                    import OpList_on_before_reload_if_lexeme_is_not_maintained, \
                                                          insertCountCmdList, \
                                                          dfa_code_list_to_analyzer, \
@@ -13,6 +13,7 @@ from   quex.engine.loop.common                    import OpList_on_before_reload
 from   quex.blackboard import Lng
 from   quex.constants  import E_R
 
+@typed(CaMap=CountActionMap)
 def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
     def _one_or_any_repetition(CharacterSet):
         dfa = DFA()
@@ -71,7 +72,8 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
                                          ON_RELOAD_FAILURE_door_id,
                                          ReloadState, dial_db, 
                                          OnBeforeEntry  = on_before_entry,
-                                         OnBeforeReload = on_before_reload)
+                                         OnBeforeReload = on_before_reload,
+                                         Engine         = engine_type)
 
     return [ analyzer ], \
            dfa_code_list_terminals(dfa_code_list, dial_db), \

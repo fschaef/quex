@@ -180,7 +180,8 @@ def create_range_skipper_code(Language, TestStr, CloserRE, QuexBufferSize=1024,
                                                  LocalVariableDB = deepcopy(variable_db.get()),
                                                  DoorIdOnSkipRangeOpenF=True, 
                                                  CounterPrintF=CounterPrintF,
-                                                 BeforeCode=count_code) 
+                                                 BeforeCode=count_code,
+                                                 CounterReferencePDefF=False) 
     result = language_defines + result
     result = result.replace("$$TEST_ANALYZER_DIR$$",    test_analyzer_dir(Language))
     result = result.replace("$$COMPUTED_GOTOS_CHECK$$", computed_gotos_check_str())
@@ -241,7 +242,8 @@ def create_nested_range_skipper_code(Language, TestStr, OpenerSequence, CloserSe
                                                  LocalVariableDB=deepcopy(variable_db.get()), 
                                                  DoorIdOnSkipRangeOpenF=True, 
                                                  CounterPrintF="short",
-                                                 BeforeCode=count_code) 
+                                                 BeforeCode=count_code,
+                                                 CounterReferencePDefF=False) 
     result = language_defines + result
     result = result.replace("$$TEST_ANALYZER_DIR$$",    test_analyzer_dir(Language))
     result = result.replace("$$COMPUTED_GOTOS_CHECK$$", computed_gotos_check_str())
@@ -312,7 +314,8 @@ def create_customized_analyzer_function(Language, TestStr, EngineSourceCode,
                                         ReloadF=False, OnePassOnlyF=False, 
                                         DoorIdOnSkipRangeOpenF=False, 
                                         CounterPrintF=True,
-                                        BeforeCode=None):
+                                        BeforeCode=None, 
+                                        CounterReferencePDefF=True):
 
     txt  = create_common_declarations(Language, QuexBufferSize,
                                       IndentationSupportF = IndentationSupportF, 
@@ -325,7 +328,7 @@ def create_customized_analyzer_function(Language, TestStr, EngineSourceCode,
     EngineSourceCode.extend(state_router_txt)
     txt += my_own_mr_unit_test_function(EngineSourceCode, EndStr, LocalVariableDB, 
                                         ReloadF, OnePassOnlyF, DoorIdOnSkipRangeOpenF, 
-                                        CounterPrintF)
+                                        CounterPrintF, CounterReferencePDefF)
 
     if SkipUntilMarkerSet == "behind newline":
         txt += skip_behind_newline()
@@ -346,7 +349,7 @@ def create_customized_analyzer_function(Language, TestStr, EngineSourceCode,
 def my_own_mr_unit_test_function(SourceCode, EndStr, 
                                  LocalVariableDB={}, ReloadF=False, 
                                  OnePassOnlyF=True, DoorIdOnSkipRangeOpenF=False, 
-                                 CounterPrintF=True):
+                                 CounterPrintF=True, CounterReferencePDefF=True):
     
     if type(SourceCode) == list:
         plain_code = "".join(Lng.GET_PLAIN_STRINGS(SourceCode, dial_db))
@@ -371,6 +374,12 @@ def my_own_mr_unit_test_function(SourceCode, EndStr,
     else:
         counter_print_str = ""
 
+    if CounterReferencePDefF:
+        counter_reference_p_def = "QUEX_TYPE_LEXATOM* count_reference_p = NULL;"
+    else:
+        counter_reference_p_def = ""
+
+
 
     return blue_print(customized_unit_test_function_txt,
                       [
@@ -381,6 +390,7 @@ def my_own_mr_unit_test_function(SourceCode, EndStr,
                        ("$$TERMINAL_FAILURE$$",       label_failure),
                        ("$$ON_BAD_LEXATOM$$",         label_bad_lexatom),
                        ("$$ON_LOAD_FAILURE$$",        label_load_failure),
+                       ("$$COUNTER_REFERENCE_P_DEF$$", counter_reference_p_def),
                        # ("$$NO_MORE_SPACE$$",          label_overflow),
                        ("$$REENTRY$$",                label_reentry),
                        ("$$LEXEME_MACRO_SETUP$$",     Lng.DEFINE_LEXEME_VARIABLES()),
@@ -428,7 +438,7 @@ QUEX_NAME(M_analyzer_function)(QUEX_TYPE_ANALYZER* me)
 #   define QUEX_LABEL_STATE_ROUTER $$QUEX_LABEL_STATE_ROUTER$$ 
 $$LOCAL_VARIABLES$$
 $$LEXEME_MACRO_SETUP$$
-    QUEX_TYPE_LEXATOM* count_reference_p = NULL;
+$$COUNTER_REFERENCE_P_DEF$$
 ENTRY:
     if( skip_irrelevant_characters(me) == false ) {
         goto $$TERMINAL_END_OF_STREAM$$;

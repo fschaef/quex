@@ -157,9 +157,6 @@ class CountActionMap(list):
     def clone(self):
         return CountActionMap.from_list([(x[0].clone(), x[1]) for x in self])
 
-    def pruned_clone(self, SubSet):
-        return CountActionMap.from_list(self.iterable_in_sub_set(SubSet))
-
     def prune(self, SuperSet):
         """Prune all NumberSets in the CountActionMap, so that they fit in the 
         'SuperSet'. If a NumberSets is not a subset of 'SuperSet' at all, then the

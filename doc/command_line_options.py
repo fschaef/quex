@@ -168,6 +168,14 @@ Option("count_column_number_f", None,
      """
      Lets quex generate an analyzer without internal column counting.
      """),
+Option("post_context_end_of_line_implies_end_of_stream_f", None,
+     """
+     Disables the implicit 'end-of-stream' condition when 'end-of-line' is specified.
+     """),
+Option("pre_context_begin_of_line_implies_begin_of_stream_f", None,
+     """
+     Disables the implicit 'begin-of-stream' condition when 'begin-of-line' is specified.
+     """),
 """
 For the support of derivation from the generated lexical analyzer class the
 following command line options can be used.

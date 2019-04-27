@@ -93,14 +93,12 @@ ________________________________________________________________________________
 from   quex.engine.operations.se_operations              import SeAccept, \
                                                                 SeStoreInputPosition
 from   quex.engine.misc.tree_walker                      import TreeWalker
-from   quex.engine.misc.tools                            import typed, \
-                                                                flatten_list_of_lists
+from   quex.engine.misc.tools                            import typed
 from   quex.engine.analyzer.trace_analysis.merged_traces import MergedTraces
 from   quex.constants                                    import E_IncidenceIDs, \
                                                                 E_TransitionN
 
 from   itertools   import izip
-from   operator    import attrgetter
 from   collections import namedtuple, defaultdict
 from   copy        import copy
 from   zlib        import crc32

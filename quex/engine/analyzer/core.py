@@ -27,38 +27,23 @@ _______________________________________________________________________________
 ABSOLUTELY NO WARRANTY
 _______________________________________________________________________________
 """
-from   quex.engine.analyzer.door_id_address_label   import DialDB
-import quex.engine.analyzer.trace_analysis.core                    as trace_analysis
-import quex.engine.analyzer.trace_analysis.position_register_map   as position_register_map
 from   quex.engine.analyzer.state.entry             import Entry
 from   quex.engine.analyzer.state.core              import Processor, \
-                                                           FSM_State, \
-                                                           ReloadState
-import quex.engine.operations.operation_list_on_drop_out  as operation_list_on_drop_out
+                                                           FSM_State
 from   quex.engine.analyzer.state.entry_action      import TransitionAction
 from   quex.engine.operations.operation_list        import Op, \
                                                            OpList
-import quex.engine.analyzer.mega_state.analyzer     as     mega_state_analyzer
-import quex.engine.analyzer.engine_supply_factory   as     engine
-import quex.engine.state_machine.construction.combination as     combination
 
 from   quex.engine.state_machine.core               import DFA
 from   quex.engine.state_machine.state.single_entry import SeAccept      
-import quex.engine.state_machine.algebra.reverse    as     reverse
-import quex.engine.misc.error                       as     error
 
 from   quex.engine.misc.tools                       import typed
-from   quex.blackboard  import setup as Setup, \
-                               signal_lexatoms
-from   quex.constants   import E_IncidenceIDs, \
-                               E_TransitionN, \
-                               E_Op, \
+from   quex.constants   import E_Op, \
                                E_R, \
                                E_StateIndices
 
-from   collections      import defaultdict
 import itertools
-from   operator         import attrgetter, itemgetter
+from   operator         import itemgetter
 
 class FSM:
     """A 'FSM', in Quex-Lingo, is a finite state automaton where entries 
@@ -129,8 +114,6 @@ class FSM:
     def mega_state_list(self):             return self.__mega_state_list
     @property
     def non_mega_state_index_set(self):    return self.__non_mega_state_index_set
-    @property
-    def trace_db_for_printing(self):       return self.__trace_db_for_printing
     @property
     def state_brief_db_for_printing(self): return self._state_brief_db_for_printing
     @property

@@ -1,7 +1,4 @@
-from   quex.engine.analyzer.door_id_address_label import DoorID
-from   quex.engine.operations.operation_list      import OpList, \
-                                                         Op
-from   quex.constants  import E_InputActions, E_R
+from quex.constants import E_InputActions
 
 class Base:
     def is_FORWARD(self):                  return False
@@ -18,8 +15,6 @@ class Base:
     def direction_str(self):               return None
 
     def input_action(self, InitStateF):    assert False
-
-    def create_DropOut(self, SM_State, dial_db):                assert False
 
 class Class_FORWARD(Base):
     def __init__(self):

@@ -249,6 +249,22 @@ Default: true (not disabled)
 
 Default: true (not disabled)
 
+.. cmdoption:: --not-eol-is-eos, --neie 
+
+    Disables the implicit 'end-of-stream' condition when 'end-of-line' is specified.  
+
+    
+
+Default: true (not disabled)
+
+.. cmdoption:: --not-bol-is-bos, --nbib 
+
+    Disables the implicit 'begin-of-stream' condition when 'begin-of-line' is specified.  
+
+    
+
+Default: true (not disabled)
+
 For the support of derivation from the generated lexical analyzer class the following command line 
 options can be used.  
 

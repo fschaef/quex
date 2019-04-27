@@ -1008,16 +1008,16 @@ quex/TESTS/bof-eos-context/TEST                                      <no date>
 quex/TESTS/code/TEST                                                 <no date>
 -------------------------------------------------------------------------------
  * Check that 'Lexeme' macro is not used.
-        no-use-of-lexeme-macro.sh ..................................[FAIL]
+        no-use-of-lexeme-macro.sh ....................................[OK]
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ..............................................[FAIL]
+        git-status.sh ................................................[OK]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .....................................[FAIL]
+                          real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ..........................................[FAIL]
+        pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1029,15 +1029,10 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] no-use-of-lexeme-macro.sh
-    [FAIL] git-status.sh
-    [FAIL] function-check.sh _ real
-    [FAIL] pyflakes-check.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1859,19 +1854,19 @@ quex/engine/loop/TEST                                                <no date>
  * Skip-NestedRange:
 
     Delimiters of different sizes
-        skip-nested_range.py one ...................................[FAIL]
-                             same-head .............................[FAIL]
-                             same-head-diff-length .................[FAIL]
-                             three .................................[FAIL]
-                             two ...................................[FAIL]
+        skip-nested_range.py one .....................................[OK]
+                             same-head ...............................[OK]
+                             same-head-diff-length ...................[OK]
+                             three ...................................[OK]
+                             two .....................................[OK]
 
  * Skip-Range:
 
     Varrying DelimiterLength (Buffer=length+3)
-        skip-range.py 1 ............................................[FAIL]
-                      2 ............................................[FAIL]
-                      3 ............................................[FAIL]
-                      4 ............................................[FAIL]
+        skip-range.py 1 ..............................................[OK]
+                      2 ..............................................[OK]
+                      3 ..............................................[OK]
+                      4 ..............................................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
@@ -1881,15 +1876,6 @@ quex/engine/loop/TEST                                                <no date>
                       \__ 6
                       \__ 7
                       \__ 8
-    [FAIL] skip-nested_range.py _ one
-                              \__ same-head
-                              \__ same-head-diff-length
-                              \__ three
-                              \__ two
-    [FAIL] skip-range.py _ 1
-                       \__ 2
-                       \__ 3
-                       \__ 4
 ===============================================================================
                                                                                
                     Miscellaneous Support Functions/Modules                    
@@ -2161,9 +2147,9 @@ quex/input/regular_expression/TEST                                   <no date>
  * Conditional Analysis:
 
     Begin of Line '^', End of Line '$'
-        test-bol-eol.py ............................................[FAIL]
+        test-bol-eol.py ..............................................[OK]
     End of Line '$' (with DOS/Windows '\r\n')
-        test-eol-carriage-return-newline.py ........................[FAIL]
+        test-eol-carriage-return-newline.py ..........................[OK]
     post conditions
         test-post-condition.py .......................................[OK]
     pre conditions
@@ -2195,13 +2181,10 @@ quex/input/regular_expression/TEST                                   <no date>
         test-properties-2.py .........................................[OK]
     Simple
         test-properties.py ...........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-bol-eol.py
-    [FAIL] test-eol-carriage-return-newline.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -3629,7 +3612,7 @@ SUMMARY:
            59      [OK] ..../Cpp/TEST                                                 
            19      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        4  10    [FAIL] ........../code/TEST                                          
+           10      [OK] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3665,7 +3648,7 @@ SUMMARY:
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-       13  32    [FAIL] .........../loop/TEST                                         
+        4  32    [FAIL] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
@@ -3681,18 +3664,18 @@ SUMMARY:
            62      [OK] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-        2  36    [FAIL] ........../regular_expression/TEST                            
+           36      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _   ___            
-    |  ___|_ _(_) |___     / | / _ \     __  __
-    | |_ / _` | | / __|    | || (_) |    \ \/ /
-    |  _| (_| | | \__ \    | | \__, |     >  < 
-    |_|  \__,_|_|_|___/    |_|   /_/     /_/\_\
+     _____     _ _          _  _            
+    |  ___|_ _(_) |___     | || |     __  __
+    | |_ / _` | | / __|    | || |_    \ \/ /
+    |  _| (_| | | \__ \    |__   _     >  < 
+    |_|  \__,_|_|_|___/       |_|     /_/\_\
                                                                    (1840 tests)
 
 ===============================================================================

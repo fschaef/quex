@@ -4,7 +4,7 @@ import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 import quex.engine.state_machine.cut.stem_and_branches as     stem_and_branches
-import quex.engine.state_machine.algebra.reverse     as     reverse
+import quex.engine.state_machine.algebra.reverse       as     reverse
 import quex.input.regular_expression.engine            as     core
 from   quex.blackboard                                 import setup as Setup
 from   quex.constants     import E_AcceptanceCondition

@@ -10,12 +10,8 @@ from   quex.engine.analyzer.door_id_address_label   import DialDB
 import quex.engine.analyzer.trace_analysis.core                    as trace_analysis
 import quex.engine.analyzer.trace_analysis.position_register_map   as position_register_map
 from   quex.engine.analyzer.core                    import FSM
-from   quex.engine.analyzer.state.entry             import Entry
-from   quex.engine.analyzer.state.core              import Processor, \
-                                                           FSM_State, \
-                                                           ReloadState
+from   quex.engine.analyzer.state.core              import ReloadState
 import quex.engine.operations.operation_list_on_drop_out  as operation_list_on_drop_out
-from   quex.engine.analyzer.state.entry_action      import TransitionAction
 from   quex.engine.operations.operation_list        import Op, \
                                                            OpList
 import quex.engine.analyzer.mega_state.analyzer     as     mega_state_analyzer
@@ -23,22 +19,14 @@ import quex.engine.analyzer.engine_supply_factory   as     engine
 import quex.engine.state_machine.construction.combination as     combination
 
 from   quex.engine.state_machine.core               import DFA
-from   quex.engine.state_machine.state.single_entry import SeAccept      
 import quex.engine.state_machine.algebra.reverse    as     reverse
 import quex.engine.misc.error                       as     error
 
 from   quex.engine.misc.tools                       import typed
 from   quex.blackboard  import setup as Setup, \
                                signal_lexatoms
-from   quex.constants   import E_IncidenceIDs, \
-                               E_TransitionN, \
-                               E_Op, \
-                               E_R, \
-                               E_StateIndices
-
-from   collections      import defaultdict
-import itertools
-from   operator         import attrgetter, itemgetter
+from   quex.constants   import E_StateIndices
+from   operator         import itemgetter
 
 @typed(dial_db=DialDB)
 def do(SmOrSmList, EngineType=engine.FORWARD, 
@@ -218,7 +206,6 @@ class FSM_Builder:
             goto terminal correspondent to the winning pattern (by acceptance_id).
         _______________________________________________________________________
         """
-        result = self.__r
         if state_brief.restore.acceptance_sequence is not None:
             # UNIFORM Acceptance scheme for all paths through the state.
             #     -- Apply the uniform accepter. 
@@ -255,7 +242,6 @@ class FSM_Builder:
            state paths from store to restore. Thus, some states may not have to
            store, and thus the lexical analyzer becomes a little faster.
         """
-        result = self.__r
         self._implement_required_acceptance_storage(state_info_db)
         self._implement_required_position_storage(state_info_db)
 

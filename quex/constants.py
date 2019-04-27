@@ -134,7 +134,6 @@ E_IncidenceIDs = Enum(
     "MATCH_FAILURE",
     "MODE_ENTRY",
     "MODE_EXIT",
-    "SKIP", 
     "SKIP_RANGE_OPEN",
     "RESTORE_ACCEPTANCE",
     "VOID",

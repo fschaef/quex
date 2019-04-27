@@ -1,7 +1,7 @@
 from quex.constants import E_TransitionN
 
 from collections import defaultdict
-from operator    import itemgetter, attrgetter
+from operator    import itemgetter
 
 def do(state_brief_db):
     """
