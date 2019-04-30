@@ -12,6 +12,8 @@ import quex.engine.analyzer.trace_analysis.position_register_map   as position_r
 from   quex.engine.analyzer.core                    import FSM
 from   quex.engine.analyzer.state.core              import ReloadState
 import quex.engine.operations.operation_list_on_drop_out  as operation_list_on_drop_out
+from   quex.engine.operations.se_operations         import SeAccept, \
+                                                           SeStoreInputPosition
 from   quex.engine.operations.operation_list        import Op, \
                                                            OpList
 import quex.engine.analyzer.mega_state.analyzer     as     mega_state_analyzer
@@ -25,7 +27,8 @@ import quex.engine.misc.error                       as     error
 from   quex.engine.misc.tools                       import typed
 from   quex.blackboard  import setup as Setup, \
                                signal_lexatoms
-from   quex.constants   import E_StateIndices
+from   quex.constants   import E_StateIndices, \
+                               E_TransitionN
 from   operator         import itemgetter
 
 @typed(dial_db=DialDB)
@@ -87,18 +90,25 @@ class FSM_Builder:
 
         result = self.__r
         result._prepare_states(SM, OnBeforeEntry)
+        result._position_register_map = None
+
         if   EngineType.is_BACKWARD_INPUT_POSITION():
             self.__prepare_entries_and_drop_out_without_position_recovery(EngineType, SM,
                                                  operation_list_on_drop_out.do_backward_input_position_detection)
         elif EngineType.is_BACKWARD_PRE_CONTEXT():
             self.__prepare_entries_and_drop_out_without_position_recovery(EngineType, SM,
                                                  operation_list_on_drop_out.do_backward_pre_context)
-        else:
-            # (*) PathTrace database
-            if MaintainRegistersF: state_info_db = trace_analysis.pseudo(SM, result._to_db)
-            else:                  state_info_db = trace_analysis.do(SM, result._to_db)
-
+        elif not MaintainRegistersF:
+            state_info_db = trace_analysis.do(SM, result._to_db)
             self.__prepare_entries_and_drop_out(EngineType, state_info_db, MaintainRegistersF)
+            # (*) Position Register Map (Used in 'optimizer.py')
+            if EngineType.requires_position_register_map():
+                result._position_register_map = position_register_map.do(state_info_db)
+
+        else:
+            self.__prepare_drop_outs_directly(EngineType, SM)
+            self.__prepare_entries_directly(EngineType, SM)
+            result._position_register_map = position_register_map.pseudo(SM)
 
         return self
 
@@ -158,6 +168,42 @@ class FSM_Builder:
                                                   
         result._position_register_map = None
 
+    def __prepare_entries_directly(self, EngineType, SM):
+        result = self.__r
+
+        for si, state in SM.states.iteritems():
+            entry = result.state_db[si].entry
+            for cmd in state.single_entry.get_iterable(SeAccept):
+                entry.add_Accepter_on_all(cmd.acceptance_condition_set(), 
+                                          cmd.acceptance_id())
+                if not cmd.restore_position_register_f():
+                    entry.add_StoreInputPosition_on_all(AccConditionSet  = cmd.acceptance_condition_set(),
+                                                        PositionRegister = cmd.acceptance_id(), 
+                                                        Offset           = -1)
+
+            for cmd in state.single_entry.get_iterable(SeStoreInputPosition):
+                entry.add_StoreInputPosition_on_all(AccConditionSet  = cmd.acceptance_condition_set(),
+                                                    PositionRegister = cmd.acceptance_id(), 
+                                                    Offset           = -1)
+
+    def __prepare_drop_outs_directly(self, EngineType, SM):
+        result = self.__r
+
+        # Upon drop-out: restore position of acceptance and goto terminal
+        # If acceptance, restore position, goto terminal
+        # UNIFORM Acceptance scheme for all paths through the state.
+        #     -- Apply the uniform accepter. 
+        #     -- No related state needs to store acceptance.
+        general_terminal_router = Op.RouterByLastAcceptance()
+        for acceptance_id in SM.acceptance_id_set():
+            general_terminal_router.content.add(acceptance_id, E_TransitionN.VOID)
+        general_cmd_list = operation_list_on_drop_out.do(None, general_terminal_router)
+
+        # Let all states use the same terminal router for drop-out
+        for si in SM.states:
+            result.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, si, 
+                                               general_cmd_list.clone())
+
     def __prepare_entries_and_drop_out(self, EngineType, state_info_db, MaintainRegistersF):
         """This is the 'heart' of the whole analysis.
         """
@@ -170,12 +216,6 @@ class FSM_Builder:
         # (*) Entry Behavior
         #     Implement the required entry actions.
         self._configure_all_entries(state_info_db) 
-
-        # (*) Position Register Map (Used in 'optimizer.py')
-        if EngineType.requires_position_register_map():
-            result._position_register_map = position_register_map.do(state_info_db)
-        else:
-            result._position_register_map = None
 
         # TODO: This belongs into the 'builder'
         result._state_brief_db_for_printing = state_info_db

@@ -25,10 +25,11 @@ def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, MaintainRegist
                 # Set '_lexeme_start_p' to position where new content is to be filled.
                 # Reset InputP to its old position.
                 Op.Assign(E_R.LoopRestartP,    E_R.InputP),
-                Op.Assign(E_R.InputP,          E_R.MinRequiredBufferPositionWithoutLexemeStartP),
-                Op.PasspartoutCounterCall(ModeName, E_R.InputP),
+                # Let 'InputP' point to begin (i.e. end) of character, before counting.
+                Op.PasspartoutCounterCall(ModeName, E_R.MinRequiredBufferPositionWithoutLexemeStartP),
+                # New lexeme start must point on begin of character, as stored in 'InputP'
+                Op.Assign(E_R.LexemeStartP,    E_R.InputP), # InputP points to 'MinRequiredBufferPositionWithoutLexemeStartP'
                 Op.Assign(E_R.InputP,          E_R.LoopRestartP),
-                Op.Assign(E_R.LexemeStartP,    E_R.InputP),
             )
 
     else:
