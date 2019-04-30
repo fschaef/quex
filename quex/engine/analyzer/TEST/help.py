@@ -63,7 +63,7 @@ def get_drop_out_string(analyzer, StateIndex):
     txt = ".drop_out:\n"
     if_str = "if"
     for cmd in analyzer.drop_out.entry.get_command_list(E_StateIndices.DROP_OUT, StateIndex):
-        if cmd.id == E_Op.IfPreContextSetPositionAndGoto:
+        if cmd.id == E_Op.IfAcceptanceConditionSetPositionAndGoto:
             for acceptance_condition_id in cmd.content.acceptance_condition_set:
                 if acceptance_condition_id in E_AcceptanceCondition:
                     txt += "%s %s: " % (if_str, acceptance_condition_id)

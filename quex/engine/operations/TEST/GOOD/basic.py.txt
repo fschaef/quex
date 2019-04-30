@@ -183,8 +183,8 @@ GotoDoorIdIfInputPNotEqualPointer
        if( me->buffer._read_p != loop_restart_p ) goto _0;
    }
 
-IfPreContextSetPositionAndGoto
-   <IfPreContextSetPositionAndGoto: { acceptance_condition_set=(24L,), router_element=case 66: pos -= 1;  goto Pattern66;,  }>
+IfAcceptanceConditionSetPositionAndGoto
+   <IfAcceptanceConditionSetPositionAndGoto: { acceptance_condition_set=(24L,), router_element=case 66: pos -= 1;  goto Pattern66;,  }>
    Registers:    InputP(wr),  PreContextFlags(r),  PositionRegister(r),  ThreadOfControl(w), 
    IsBranching: True
    Cost:         1

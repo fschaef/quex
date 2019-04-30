@@ -60,8 +60,8 @@ example_db = {
         Op.AssignConstant(E_R.CountReferenceP, 1), 
         Op.AssignConstant(E_R.Column, 2), 
     ],
-    E_Op.IfPreContextSetPositionAndGoto: [
-        Op.IfPreContextSetPositionAndGoto((24L,), RouterContentElement(66, 1)),
+    E_Op.IfAcceptanceConditionSetPositionAndGoto: [
+        Op.IfAcceptanceConditionSetPositionAndGoto((24L,), RouterContentElement(66, 1)),
     ],
     E_Op.IndentationHandlerCall: [ 
         Op.IndentationHandlerCall("SLEEPY"),

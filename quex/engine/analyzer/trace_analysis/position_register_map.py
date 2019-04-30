@@ -1,7 +1,9 @@
-from quex.constants import E_TransitionN
+from quex.constants import E_TransitionN, \
+                           E_IncidenceIDs
 
 from collections import defaultdict
 from operator    import itemgetter
+
 
 def do(state_brief_db):
     """
@@ -66,14 +68,12 @@ def do(state_brief_db):
     cannot_db       = get_cannot_db(state_brief_db)
     combinable_list = get_combinable_candidates(cannot_db)
 
-    if True:
-        result = get_mapping(combinable_list)
-    else:
-        # The 'Dumb' solution (for debugging)
-        # Each pattern gets is own position register.
-        result = dict((acceptance_id, i) for i, acceptance_id in enumerate(cannot_db.iterkeys()))
+    return get_mapping(combinable_list)
 
-    return result
+def pseudo(SM):
+    """Primitive solution: every acceptance id has its own position register.
+    """
+    return dict((acceptance_id, i) for i, acceptance_id in enumerate(SM.acceptance_id_set().union([E_IncidenceIDs.BAD_LEXATOM])))
 
 def get_cannot_db(state_brief_db):
     """

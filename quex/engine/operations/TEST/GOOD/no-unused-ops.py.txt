@@ -10,7 +10,7 @@ No output is good output
 ## GotoDoorId 18
 ## GotoDoorIdIfCounterEqualZero 2
 ## GotoDoorIdIfInputPNotEqualPointer 5
-## IfPreContextSetPositionAndGoto 2
+## IfAcceptanceConditionSetPositionAndGoto 2
 ## Increment 5
 ## IndentationHandlerCall 3
 ## InputPDereference 6

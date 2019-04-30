@@ -8,6 +8,8 @@ Next Release:
 ()  Check uniqueness of tag definitions
 ()  Or-able post-contexts: provide parser infrastructure.
 ()  Move LexatomConverters to 'libQuex'
+()  Sepearate SeAccept --> SeAccept, SeStoreInputPosition, SeRestoreInputPosition
+()  Make 'E_R.Accepter' --> list of if-else
 (w)  DFA for whitespace and badspace in <indentation: ...>
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.

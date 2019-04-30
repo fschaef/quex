@@ -538,12 +538,20 @@ class Language(dict):
                 )
             return "".join(txt)
 
+        elif Op.id == E_Op.IfAcceptanceConditionSetPositionAndGoto:
+            block = self.position_and_goto(Op.content.router_element, dial_db)
+            txt   = self.IF_ACCEPTANCE_CONDITION_SET(True, 
+                                                     Op.content.acceptance_condition_set,
+                                                     block)
+            return "".join(txt)
+
         elif Op.id == E_Op.RouterByLastAcceptance:
             case_list = [
                 (self.ACCEPTANCE(element.acceptance_id), 
                  self.position_and_goto(element, dial_db))
                 for element in Op.content
             ]
+
             txt = self.BRANCH_TABLE_ON_STRING("last_acceptance", case_list)
             result = "".join(self.GET_PLAIN_STRINGS(txt, dial_db))
             return result
@@ -562,13 +570,6 @@ class Language(dict):
             txt = self.BRANCH_TABLE(key_txt, case_list)
             result = "".join(self.GET_PLAIN_STRINGS(txt, dial_db))
             return result
-
-        elif Op.id == E_Op.IfPreContextSetPositionAndGoto:
-            block = self.position_and_goto(Op.content.router_element, dial_db)
-            txt   = self.IF_ACCEPTANCE_CONDITION_SET(True, 
-                                                     Op.content.acceptance_condition_set,
-                                                     block)
-            return "".join(txt)
 
         elif Op.id == E_Op.QuexDebug:
             return '__quex_debug("%s");\n' % Op.content.string
@@ -1260,8 +1261,9 @@ class Language(dict):
 
         def iterable(CaseList, DefaultConsequence):
             if not CaseList:
-                yield None, DefaultConsequence
-                return
+                if DefaultConsequence is not None:
+                    yield None, DefaultConsequence
+                    return
 
             item, effect = CaseList[0]
             for item_ahead, effect_ahead in CaseList[1:]:
@@ -1274,6 +1276,9 @@ class Language(dict):
             yield item, effect
             if DefaultConsequence is not None:
                 yield None, DefaultConsequence
+
+        if not CaseList and not DefaultConsequence:
+            return []
 
         # TODO: Express as 'CASE_SELECT'
         txt = [ "switch( %s ) {\n" % Selector ]

@@ -26,18 +26,19 @@ def do(TheAccepter, TheTerminalRouter):
         # considered.
         return OpList(TheAccepter, TheTerminalRouter)
 
-    def router_element(TerminalRouter, AcceptanceId):
-        for x in TerminalRouter:
-            if x.acceptance_id == AcceptanceId: return x
-        assert False  # There MUST be an element for each acceptance_id!
+    else:
+        def router_element(TerminalRouter, AcceptanceId):
+            for x in TerminalRouter:
+                if x.acceptance_id == AcceptanceId: return x
+            assert False  # There MUST be an element for each acceptance_id!
 
-    router = TheTerminalRouter.content
+        router = TheTerminalRouter.content
 
-    return OpList.from_iterable(
-        Op.IfPreContextSetPositionAndGoto(check.acceptance_condition_set, 
-                                          router_element(router, check.acceptance_id))
-        for check in TheAccepter.content
-    )
+        return OpList.from_iterable(
+            Op.IfAcceptanceConditionSetPositionAndGoto(check.acceptance_condition_set, 
+                                                       router_element(router, check.acceptance_id))
+            for check in TheAccepter.content
+        )
 
 def do_backward_pre_context(DFA_State, dial_db, IncidenceId=None):
     return OpList(Op.GotoDoorId(DoorID.global_end_of_pre_context_check(dial_db)))

@@ -215,11 +215,11 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
     
     @staticmethod
     @typed(AccConditionSet=tuple)
-    def IfPreContextSetPositionAndGoto(AccConditionSet, RouterElement):
+    def IfAcceptanceConditionSetPositionAndGoto(AccConditionSet, RouterElement):
         #if AccConditionSet empty and RouterElement.positioning == 0:
         #    return GotoDoorId(DoorID.incidence(RouterElement.acceptance_id))
             
-        return Op(E_Op.IfPreContextSetPositionAndGoto, AccConditionSet, RouterElement)
+        return Op(E_Op.IfAcceptanceConditionSetPositionAndGoto, AccConditionSet, RouterElement)
     
     @staticmethod
     def ColumnCountGridAdd(GridSize, StepN=1):
@@ -313,7 +313,7 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
     def is_conditionless_goto(self):
         if self.id == E_Op.GotoDoorId: 
             return True
-        elif self.id == E_Op.IfPreContextSetPositionAndGoto:
+        elif self.id == E_Op.IfAcceptanceConditionSetPositionAndGoto:
             return     not self.content.acceptance_condition_set \
                    and self.content.router_element.positioning == 0
         return False
@@ -519,9 +519,9 @@ def __configure():
     c(E_Op.GotoDoorIdIfCounterEqualZero,      ("door_id",),
                                                (E_R.ThreadOfControl,w), (E_R.Counter,r))
     #
-    c(E_Op.StoreInputPosition,               (               "acceptance_condition_set",        "position_register",       "offset"),
-                                              (E_R.InputP,r), (E_R.PreContextFlags,r), (E_R.PositionRegister,w,1)) # Argument '1' --> sub_id_reference
-    c(E_Op.IfPreContextSetPositionAndGoto,   ("acceptance_condition_set", "router_element"),
+    c(E_Op.StoreInputPosition,                (               "acceptance_condition_set",        "position_register",       "offset"),
+                                               (E_R.InputP,r), (E_R.PreContextFlags,r), (E_R.PositionRegister,w,1)) # Argument '1' --> sub_id_reference
+    c(E_Op.IfAcceptanceConditionSetPositionAndGoto,   ("acceptance_condition_set", "router_element"),
                                               (E_R.PreContextFlags, r), (E_R.PositionRegister, r), (E_R.ThreadOfControl, w), 
                                               (E_R.InputP, r+w))
     c(E_Op.InputPDereference,                None, (E_R.InputP,r), (E_R.Input,w))
@@ -641,6 +641,18 @@ class OpList(list):
         self.append(accepter)
         return accepter.content
 
+    def insert_StoreInputPositionUniquely(self, other):
+        assert other.id == E_Op.StoreInputPosition
+        # First check, whether there has not been inserted any of same kind before.
+        for cmd in self:
+            if   cmd.id                != E_Op.StoreInputPosition: continue
+            elif cmd.position_register != other.position_register: continue
+            assert cmd == other
+            return # No need to insert again.
+
+        # Not yet inserted => insert now
+        self.insert(0, other)
+
     def replace_position_registers(self, PositionRegisterMap):
         """Replace for any position register indices 'x' and 'y' given by
          
@@ -648,7 +660,7 @@ class OpList(list):
 
         replace register index 'x' by 'y'.
         """
-        if PositionRegisterMap is None or len(PositionRegisterMap) == 0: 
+        if not PositionRegisterMap: 
             return
 
         for i in xrange(len(self)):
@@ -659,7 +671,7 @@ class OpList(list):
                                                     PositionRegisterMap[cmd.content.position_register],
                                                     cmd.content.offset)
                 self[i] = new_command
-            elif cmd.id == E_Op.IfPreContextSetPositionAndGoto:
+            elif cmd.id == E_Op.IfAcceptanceConditionSetPositionAndGoto:
                 cmd.content.router_element.replace(PositionRegisterMap)
             elif cmd.id == E_Op.RouterByLastAcceptance:
                 cmd.content.replace(PositionRegisterMap)
