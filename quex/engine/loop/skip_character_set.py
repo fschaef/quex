@@ -67,7 +67,7 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
     # => calls 'Op.PasspartoutCounterCall()'
     count_cmd_factory.run_time_counter_f = True
 
-    analyzer = dfa_code_list_to_analyzer(dfa_code_list, LOOP_sm_id, 
+    analyzer, register_set = dfa_code_list_to_analyzer(dfa_code_list, LOOP_sm_id, 
                                          ON_RELOAD_FAILURE_door_id,
                                          ReloadState, dial_db, 
                                          OnBeforeEntry           = on_before_entry,
@@ -78,7 +78,7 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
     return [ analyzer ], \
            dfa_code_list_terminals(dfa_code_list, dial_db), \
            character_sets_of_common_count_actions_list, \
-           set() # set([E_R.CountReferenceP])
+           register_set
 
 # COMMENT: The following might actually be part of code-generation.
 # Assumption: during repetition same characters are more likely to appear.

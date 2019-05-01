@@ -86,14 +86,14 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
 
     reload_state = ReloadState
     # If the reload state is created, all analyzers shall use the same
-    INDENTATION_analyzer       = dfa_code_list_to_analyzer(INDENTATION_dfa_code_list, INDENTATION_sm_idx, 
+    INDENTATION_analyzer, register_set0       = dfa_code_list_to_analyzer(INDENTATION_dfa_code_list, INDENTATION_sm_idx, 
                                                            ON_RELOAD_FAILURE_door_id,
                                                            reload_state, dial_db, 
                                                            OnBeforeEntry  = on_before_entry,
                                                            ForgetLexemeUponReloadF = True,
                                                            ModeName = ModeName)
     reload_state               = INDENTATION_analyzer.reload_state
-    AFTER_INDENTATION_analyzer = dfa_code_list_to_analyzer(AFTER_INDENTATION_dfa_code_list, AFTER_INDENTATION_sm_idx, 
+    AFTER_INDENTATION_analyzer, register_set1 = dfa_code_list_to_analyzer(AFTER_INDENTATION_dfa_code_list, AFTER_INDENTATION_sm_idx, 
                                                            ON_RELOAD_FAILURE_door_id,
                                                            reload_state, dial_db, ModeName=ModeName)
 

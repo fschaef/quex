@@ -69,7 +69,7 @@ def do(ModeName, CaMap,
         Op.Assign(E_R.LexemeStartP, E_R.InputP),
     )
 
-    UNTIL_FIRST_analyzer = dfa_code_list_to_analyzer(UNTIL_FIRST_dfa_code_list, UNTIL_FIRST_sm_idx, 
+    UNTIL_FIRST_analyzer, register_set0 = dfa_code_list_to_analyzer(UNTIL_FIRST_dfa_code_list, UNTIL_FIRST_sm_idx, 
                                                      ON_RELOAD_FAILURE_door_id,
                                                      ReloadState, dial_db, 
                                                      OnBeforeEntry  = on_before_entry,
@@ -77,7 +77,7 @@ def do(ModeName, CaMap,
                                                      ModeName = ModeName)
 
     reload_state         = UNTIL_FIRST_analyzer.reload_state
-    DELIMITER_analyzer   = dfa_code_list_to_analyzer(DELIMITER_dfa_code_list, DELIMITER_sm_idx, 
+    DELIMITER_analyzer, register_set1   = dfa_code_list_to_analyzer(DELIMITER_dfa_code_list, DELIMITER_sm_idx, 
                                                      ON_RELOAD_FAILURE_door_id,
                                                      reload_state, dial_db, 
                                                      OnBeforeEntry  = on_before_entry, ModeName=ModeName)

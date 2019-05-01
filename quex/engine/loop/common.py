@@ -64,7 +64,7 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, Relo
                                      AlllowInitStateAcceptF = True,
                                      MaintainRegistersF     = MaintainRegistersF)
     assert analyzer.state_machine_id == DfaIndex
-    return analyzer
+    return analyzer, set()
 
 def insertCountCmdList(count_cmd_factory, DfaCodeList, BeatifyF=True):
     """For each entry in 'DfaCodeList' add the column-line number counting commands
