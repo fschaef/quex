@@ -61,7 +61,6 @@ def do(ModeName, CaMap,
                                           UNTIL_FIRST_door_id, DoorIdExit, 
                                           count_cmd_factory, dial_db, NestedF)
 
-    on_before_reload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName)
     # 'OpList_on_before_reload_if_lexeme_is_not_maintained()'
     # => calls 'Op.PasspartoutCounterCall()'
     count_cmd_factory.run_time_counter_f = True
@@ -74,13 +73,14 @@ def do(ModeName, CaMap,
                                                      ON_RELOAD_FAILURE_door_id,
                                                      ReloadState, dial_db, 
                                                      OnBeforeEntry  = on_before_entry,
-                                                     OnBeforeReload = on_before_reload)
+                                                     ForgetLexemeUponReloadF = True,
+                                                     ModeName = ModeName)
 
     reload_state         = UNTIL_FIRST_analyzer.reload_state
     DELIMITER_analyzer   = dfa_code_list_to_analyzer(DELIMITER_dfa_code_list, DELIMITER_sm_idx, 
                                                      ON_RELOAD_FAILURE_door_id,
                                                      reload_state, dial_db, 
-                                                     OnBeforeEntry  = on_before_entry)
+                                                     OnBeforeEntry  = on_before_entry, ModeName=ModeName)
 
     terminal_list = dfa_code_list_terminals(
         chain(UNTIL_FIRST_dfa_code_list, DELIMITER_dfa_code_list), dial_db)

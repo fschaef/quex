@@ -33,6 +33,7 @@ Next Release:
         (/) indentation count
         (/) precedence
         (w) pitfalls
+(/) Parallelized Unit Tests run in about 6min now.
 (/) Or-able post-contexts: let client code cope with with it (parse_multi_results())
 (/) new commands 'First', 'NotFirst', 'Prolix', 'InnerProlix'
 (/) suppressed closer for range skipping

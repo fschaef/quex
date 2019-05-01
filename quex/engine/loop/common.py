@@ -39,7 +39,7 @@ def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, MaintainRegist
 
 def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, ReloadState, 
                               dial_db, OnBeforeEntry=None, OnBeforeReload=None, Engine=None,
-                              MaintainRegistersF=False):
+                              MaintainRegistersF=False, ForgetLexemeUponReloadF=False, ModeName=None):
     if Engine is None: Engine = engine.Class_FORWARD()
 
     def _get_dfa_list(DfaCodeList):
@@ -48,12 +48,18 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, Relo
         assert all(dfa.is_DFA_compliant() for dfa in result)
         return result
 
-    analyzer = analyzer_generator.do(_get_dfa_list(DfaCodeList), Engine, 
+    if ForgetLexemeUponReloadF:
+        on_before_reload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName)
+    else:
+        on_before_reload = None
+
+    analyzer = analyzer_generator.do(_get_dfa_list(DfaCodeList), 
+                                     Engine, 
                                      ReloadStateExtern      = ReloadState, 
                                      dial_db                = dial_db,
                                      StateMachineId         = DfaIndex,
                                      OnBeforeEntry          = OnBeforeEntry,
-                                     OnBeforeReload         = OnBeforeReload,
+                                     OnBeforeReload         = on_before_reload,
                                      OnReloadFailureDoorId  = OnReloadFailureDoorId,
                                      AlllowInitStateAcceptF = True,
                                      MaintainRegistersF     = MaintainRegistersF)

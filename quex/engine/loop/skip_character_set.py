@@ -63,7 +63,6 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
         Op.Assign(E_R.LexemeStartP, E_R.InputP),
     )
 
-    on_before_reload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName)
     # 'OpList_on_before_reload_if_lexeme_is_not_maintained()'
     # => calls 'Op.PasspartoutCounterCall()'
     count_cmd_factory.run_time_counter_f = True
@@ -71,9 +70,10 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
     analyzer = dfa_code_list_to_analyzer(dfa_code_list, LOOP_sm_id, 
                                          ON_RELOAD_FAILURE_door_id,
                                          ReloadState, dial_db, 
-                                         OnBeforeEntry  = on_before_entry,
-                                         OnBeforeReload = on_before_reload,
-                                         Engine         = engine_type)
+                                         OnBeforeEntry           = on_before_entry,
+                                         ForgetLexemeUponReloadF = True,
+                                         ModeName                = ModeName,
+                                         Engine                  = engine_type)
 
     return [ analyzer ], \
            dfa_code_list_terminals(dfa_code_list, dial_db), \

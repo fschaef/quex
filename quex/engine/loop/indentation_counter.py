@@ -90,11 +90,12 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
                                                            ON_RELOAD_FAILURE_door_id,
                                                            reload_state, dial_db, 
                                                            OnBeforeEntry  = on_before_entry,
-                                                           OnBeforeReload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName))
+                                                           ForgetLexemeUponReloadF = True,
+                                                           ModeName = ModeName)
     reload_state               = INDENTATION_analyzer.reload_state
     AFTER_INDENTATION_analyzer = dfa_code_list_to_analyzer(AFTER_INDENTATION_dfa_code_list, AFTER_INDENTATION_sm_idx, 
                                                            ON_RELOAD_FAILURE_door_id,
-                                                           reload_state, dial_db)
+                                                           reload_state, dial_db, ModeName=ModeName)
 
     analyzer_list = [ INDENTATION_analyzer, AFTER_INDENTATION_analyzer ]
     terminal_list = dfa_code_list_terminals(
