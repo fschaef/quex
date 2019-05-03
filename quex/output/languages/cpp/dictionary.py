@@ -504,6 +504,7 @@ class Language(dict):
             E_R.LexemeEnd:       "LexemeEnd",
             E_R.Counter:         "counter",
             E_R.LoopRestartP:    "loop_restart_p",
+            E_R.BackupP:         "backup_p",
             E_R.LoadResult:      "load_result",
         }[Register]
 

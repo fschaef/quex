@@ -1,7 +1,6 @@
 from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.analyzer.terminal.factory                import CountCmdFactory
-from   quex.engine.loop.common                              import OpList_on_before_reload_if_lexeme_is_not_maintained, \
-                                                                   dfa_code_list_to_analyzer, \
+from   quex.engine.loop.common                              import dfa_code_list_to_analyzer, \
                                                                    insertCountCmdList, \
                                                                    dfa_code_list_terminals
 from   quex.engine.misc.tools                               import typed

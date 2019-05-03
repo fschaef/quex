@@ -155,6 +155,14 @@ class Entry(object):
             # Catch the accepter, if there is already one, if not create one.
             ta.command_list.insert_StoreInputPositionUniquely(cmd.clone())
 
+    def extend_OpList_on_all(self, op_list):
+        """Add an acceptance at the top of each accepter at every door. If there
+           is no accepter in a door it is created.
+        """
+        for ta in self.__db.itervalues():
+            # Catch the accepter, if there is already one, if not create one.
+            ta.command_list.extend(op_list)
+
     @typed(AccConditionSet=tuple)
     def add_StoreInputPosition(self, StateIndex, FromStateIndex, AccConditionSet, PositionRegister, Offset):
         """Add 'store input position' to specific door. See 'SeStoreInputPosition'

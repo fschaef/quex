@@ -6,11 +6,12 @@ import quex.engine.analyzer.engine_supply_factory     as     engine
 from   quex.constants                                 import E_R
 
 import quex.blackboard as blackboard
+from   quex.blackboard import setup as Setup
 
-def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, MaintainRegistersF=False):
+def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, UseLoopRestartF=False):
     if blackboard.required_counter():
-        if True or not MaintainRegistersF:
-            return OpList(
+        if not UseLoopRestartF:
+            cmd_list = OpList(
                 # Count from '_lexeme_start_p' to where reload is going to happen
                 # Temporarily set 'InputP' to the end position).
                 # Set '_lexeme_start_p' to position where new content is to be filled.
@@ -19,27 +20,42 @@ def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, MaintainRegist
                 Op.Assign(E_R.LexemeStartP, E_R.InputP),
             )
         else:
-            return OpList(
+            cmd_list = OpList(
                 # Count from '_lexeme_start_p' to where reload is going to happen
                 # Temporarily set 'InputP' to the end position).
                 # Set '_lexeme_start_p' to position where new content is to be filled.
                 # Reset InputP to its old position.
-                Op.Assign(E_R.LoopRestartP,    E_R.InputP),
-                # Let 'InputP' point to begin (i.e. end) of character, before counting.
-                Op.PasspartoutCounterCall(ModeName, E_R.MinRequiredBufferPositionWithoutLexemeStartP),
-                # New lexeme start must point on begin of character, as stored in 'InputP'
-                Op.Assign(E_R.LexemeStartP,    E_R.InputP), # InputP points to 'MinRequiredBufferPositionWithoutLexemeStartP'
-                Op.Assign(E_R.InputP,          E_R.LoopRestartP),
+                Op.Assign(E_R.BackupP, E_R.InputP), 
+                Op.PasspartoutCounterCall(ModeName, E_R.LoopRestartP),
+                Op.Assign(E_R.LexemeStartP, E_R.LoopRestartP), 
+                Op.Assign(E_R.InputP, E_R.BackupP), 
             )
 
     else:
-        return OpList(
+        cmd_list = OpList(
             Op.Assign(E_R.LexemeStartP, E_R.InputP)
         )
 
+    return cmd_list
+
+def _get_OnBeforeReload(dfa_list, ModeName, ForgetLexemeUponReloadF):
+    register_set = set()
+    if ForgetLexemeUponReloadF:
+        if False and any(Setup.buffer_encoding.lexatom_n_per_character_in_state_machine(dfa) != 1 for dfa in dfa_list):
+            result = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, 
+                                                                         UseLoopRestartF=True)
+            register_set.add(E_R.LoopRestartP)
+            register_set.add(E_R.BackupP)
+        else:
+            result = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName) 
+    else:
+		result = None
+
+    return result, register_set
+
 def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, ReloadState, 
                               dial_db, OnBeforeEntry=None, OnBeforeReload=None, Engine=None,
-                              MaintainRegistersF=False, ForgetLexemeUponReloadF=False, ModeName=None):
+                              ForgetLexemeUponReloadF=False, ModeName=None):
     if Engine is None: Engine = engine.Class_FORWARD()
 
     def _get_dfa_list(DfaCodeList):
@@ -48,12 +64,12 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, Relo
         assert all(dfa.is_DFA_compliant() for dfa in result)
         return result
 
-    if ForgetLexemeUponReloadF:
-        on_before_reload = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName)
-    else:
-        on_before_reload = None
+    dfa_list = _get_dfa_list(DfaCodeList)
 
-    analyzer = analyzer_generator.do(_get_dfa_list(DfaCodeList), 
+    on_before_reload, \
+    register_set      = _get_OnBeforeReload(dfa_list, ModeName, ForgetLexemeUponReloadF)
+
+    analyzer = analyzer_generator.do(dfa_list, 
                                      Engine, 
                                      ReloadStateExtern      = ReloadState, 
                                      dial_db                = dial_db,
@@ -61,10 +77,15 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, Relo
                                      OnBeforeEntry          = OnBeforeEntry,
                                      OnBeforeReload         = on_before_reload,
                                      OnReloadFailureDoorId  = OnReloadFailureDoorId,
-                                     AlllowInitStateAcceptF = True,
-                                     MaintainRegistersF     = MaintainRegistersF)
+                                     AlllowInitStateAcceptF = True)
+
+    if E_R.LoopRestartP in register_set:
+        analyzer.init_state().entry.extend_OpList_on_all(
+            OpList(Op.Assign(E_R.LoopRestartP, E_R.InputP))
+        )
+
     assert analyzer.state_machine_id == DfaIndex
-    return analyzer, set()
+    return analyzer, register_set
 
 def insertCountCmdList(count_cmd_factory, DfaCodeList, BeatifyF=True):
     """For each entry in 'DfaCodeList' add the column-line number counting commands

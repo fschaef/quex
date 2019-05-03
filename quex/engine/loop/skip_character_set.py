@@ -5,8 +5,7 @@ from   quex.engine.analyzer.terminal.factory      import CountCmdFactory
 from   quex.engine.analyzer.door_id_address_label import DoorID
 from   quex.engine.counter                        import CountActionMap
 from   quex.engine.misc.tools                     import typed
-from   quex.engine.loop.common                    import OpList_on_before_reload_if_lexeme_is_not_maintained, \
-                                                         insertCountCmdList, \
+from   quex.engine.loop.common                    import insertCountCmdList, \
                                                          dfa_code_list_to_analyzer, \
                                                          dfa_code_list_terminals
                                                          
@@ -46,8 +45,8 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
         # 'True', because 'cmd_list' cannot be applied. Here, a count action
         # for the repeated character set is required.
         (_one_or_any_repetition(character_set), "<skip terminal>", True, [
-           Op.Assign(E_R.LexemeStartP, E_R.InputP),
-           Op.GotoDoorId(LOOP_door_id)
+            Op.Assign(E_R.LexemeStartP, E_R.InputP),
+            Op.GotoDoorId(LOOP_door_id)
         ])
         for character_set in character_sets_of_common_count_actions_list
     ] 

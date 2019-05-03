@@ -280,9 +280,9 @@ TEST                                                                 <no date>
     298 Quex exception in loop generation.
         bug-298.sh ...................................................[OK]
     299 LoopRestartP -- generated code does not compile
-        bug-299.sh original ..........................................[OK]
-                   with-derivation ...................................[OK]
-                   without-derivation ................................[OK]
+        bug-299.sh original ........................................[FAIL]
+                   with-derivation .................................[FAIL]
+                   without-derivation ..............................[FAIL]
     300 Missing error message on non-existing mode.
         bug-300.sh ...................................................[OK]
 
@@ -491,10 +491,14 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-299.sh _ original
+                    \__ with-derivation
+                    \__ without-derivation
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -780,7 +784,7 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding (Example ISO8859-7)
         12-EngineEncoding.sh iso8859-7 ...............................[OK]
                              utf16-be ................................[OK]
-                             utf16-le ..............................[FAIL]
+                             utf16-le ................................[OK]
                              utf8 ....................................[OK]
 
  * 13-MultipleLexers:
@@ -813,12 +817,10 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 12-EngineEncoding.sh _ utf16-le
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1019,7 +1021,7 @@ quex/TESTS/code/TEST                                                 <no date>
         function-check.sh example ....................................[OK]
                           real .....................................[FAIL]
  * Code Check with pyflakes
-        pyflakes-check.sh ..........................................[FAIL]
+        pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1038,7 +1040,6 @@ quex/TESTS/code/TEST                                                 <no date>
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
     [FAIL] function-check.sh _ real
-    [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -3613,12 +3614,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           240     [OK] TEST                                                          
+        3  240   [FAIL] TEST                                                          
            59      [OK] demo/C/TEST                                                   
-        1  59    [FAIL] ..../Cpp/TEST                                                 
+           59      [OK] ..../Cpp/TEST                                                 
            19      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        3  10    [FAIL] ........../code/TEST                                          
+        2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3678,10 +3679,10 @@ SUMMARY:
 
 -------------------------------------------------------------------------------
      _____     _ _           ___            
-    |  ___|_ _(_) |___      ( _ )     __  __
-    | |_ / _` | | / __|     / _ \     \ \/ /
-    |  _| (_| | | \__ \    | (_) |     >  < 
-    |_|  \__,_|_|_|___/     \___/     /_/\_\
+    |  ___|_ _(_) |___      / _ \     __  __
+    | |_ / _` | | / __|    | (_) |    \ \/ /
+    |  _| (_| | | \__ \     \__, |     >  < 
+    |_|  \__,_|_|_|___/       /_/     /_/\_\
                                                                    (1840 tests)
 
 ===============================================================================

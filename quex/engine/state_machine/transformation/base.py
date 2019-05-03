@@ -38,6 +38,9 @@ class EncodingTrafo:
     def do_state_machine(self, sm):
         """Transforms a given state machine from 'Unicode Driven' to another
         character encoding type.
+
+        *** THE ORIGINAL STATE INDICES REMAIN IN PLACE, IF THEY ARE NOT ***
+        *** SUBJECT TO RANGE EXCEEDING.                                 ***
         
         RETURNS: 
            [0] Transformation complete (True->yes, False->not all transformed)
@@ -45,7 +48,7 @@ class EncodingTrafo:
                before if there was no transformation actually.
 
         It is ensured that the result of this function is a DFA compliant
-        state machine.
+        state machine. 
         """
         assert Setup.lexatom.type_range is not None
 
@@ -65,6 +68,7 @@ class EncodingTrafo:
 
         # NOTE: Not 'iteritems()', for some encodings intermediate states are 
         #       generated. Those shall not be subject to transformation.
+        _assert_original_state_index_set = set(sm.states.keys())
         for from_si, state in sm.states.items():
             if from_si == bad_lexatom_si: continue
             target_map = state.target_map.get_map()
@@ -89,6 +93,9 @@ class EncodingTrafo:
             # If there were intermediate states being generated, the error
             # error detection must have been implemented right then.
 
+        # Verify, that original states remained in place!
+        assert _assert_original_state_index_set.issubset(sm.states.keys())
+
         sm.delete_transitions_beyond_interval(Setup.lexatom.type_range)
 
         sm.delete_orphaned_states()
@@ -96,8 +103,9 @@ class EncodingTrafo:
         # AFTER: Whatever happend, the transitions in the state machine MUST
         #        lie in the drain_set.
         if not sm.is_DFA_compliant(): 
-            sm = nfa_to_dfa.do(sm)
+            sm = nfa_to_dfa.do(sm, CloneF=False)
         sm = hopcroft_minimization.do(sm, CreateNewStateMachineF=False)
+
         return all_complete_f, sm
 
     @typed(Code=(int, long))
