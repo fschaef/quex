@@ -71,7 +71,7 @@ TEST                                                                 <no date>
     3486388 0.61.2 Need better errmsg when incorrectly using 2 Lexers at once
         bug-3486388.sh ...............................................[OK]
     3495127 Event Handler on_after_match
-        feature-3495127.sh queue .....................................[OK]
+        feature-3495127.sh queue ...................................[FAIL]
     3503831 0.61.2 Missleading error message in anti-pattern A{foo$}
         bug-3503831.sh ...............................................[OK]
     3504730 0.61.2 Post condition with OR causes crash
@@ -88,13 +88,13 @@ TEST                                                                 <no date>
                        PathTemplateCompression .......................[OK]
                        TemplateCompression ...........................[OK]
     3392478 UTF-8 Backward Input Position Detection Error
-        bug-3392478.sh ...............................................[OK]
+        bug-3392478.sh .............................................[FAIL]
 
  * dlazesz:
 
     261 Track Analysis--dangerous paths.
-        bug-261.sh 1 .................................................[OK]
-                   2 .................................................[OK]
+        bug-261.sh 1 ...............................................[FAIL]
+                   2 ...............................................[FAIL]
     3510261 0.61.2 Failed ydd (0xFF) and begin of line pattern
         bug-3510261.sh ...............................................[OK]
 
@@ -160,9 +160,9 @@ TEST                                                                 <no date>
     3102035 0.55.1 Weird Setup causes Duplicate State Label
         bug-3102035.sh 1 .............................................[OK]
                        2 .............................................[OK]
-                       3 .............................................[OK]
-                       4 .............................................[OK]
-                       5 .............................................[OK]
+                       3 ...........................................[FAIL]
+                       4 ...........................................[FAIL]
+                       5 ...........................................[FAIL]
     3157923 Memory Leak by Components
         bug-3157923.sh ...............................................[OK]
     3513568 0.62.2 Memory Leak when using ICU
@@ -272,8 +272,8 @@ TEST                                                                 <no date>
  * otsakiridis:
 
     3075601 0.52.1 Pre-Context with Codec utf8
-        bug-3075601.sh utf16 .........................................[OK]
-                       utf8 ..........................................[OK]
+        bug-3075601.sh utf16 .......................................[FAIL]
+                       utf8 ........................................[FAIL]
 
  * patrikj-kt:
 
@@ -445,14 +445,14 @@ TEST                                                                 <no date>
  * wryun:
 
     2819022 0.41.2 Pre-condition match causes issues
-        bug-2819022.sh 0 .............................................[OK]
-                       1 .............................................[OK]
-                       2 .............................................[OK]
-                       3 .............................................[OK]
+        bug-2819022.sh 0 ...........................................[FAIL]
+                       1 ...........................................[FAIL]
+                       2 ...........................................[FAIL]
+                       3 ...........................................[FAIL]
     2819023 0.41.2 Valid pattern definition fails
         bug-2819023.sh ...............................................[OK]
     2819043 0.41.2 Infinite recursion error
-        bug-2819043.sh ...............................................[OK]
+        bug-2819043.sh .............................................[FAIL]
     2819045 0.41.2 Some internal assertion fails on...
         bug-2819045.sh 0 .............................................[OK]
                        1 .............................................[OK]
@@ -491,10 +491,25 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] feature-3495127.sh _ queue
+    [FAIL] bug-3392478.sh
+    [FAIL] bug-261.sh _ 1
+                    \__ 2
+    [FAIL] bug-3102035.sh _ 3
+                        \__ 4
+                        \__ 5
+    [FAIL] bug-3075601.sh _ utf16
+                        \__ utf8
+    [FAIL] bug-2819022.sh _ 0
+                        \__ 1
+                        \__ 2
+                        \__ 3
+    [FAIL] bug-2819043.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -518,7 +533,7 @@ demo/TEST                                                            <no date>
                               04-ConvertersAndBOM ....................[OK]
                               05-LexerForC ...........................[OK]
                               06-Include .............................[OK]
-                              07-TrailingPostContext .................[OK]
+                              07-TrailingPostContext ...............[FAIL]
                               08-DeletionAndPriorityMark .............[OK]
                               09-WithBisonParser .....................[OK]
                               10-SocketsAndTerminal ..................[OK]
@@ -532,7 +547,8 @@ demo/TEST                                                            <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] same-build-results.sh _ 11-ManualBufferFilling
+    [FAIL] same-build-results.sh _ 07-TrailingPostContext
+                               \__ 11-ManualBufferFilling
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -664,18 +680,21 @@ demo/C/TEST                                                          <no date>
  * demo/006:
 
     Pseudo Ambiguous Post Conditions
-        07-TrailingPostContext.sh asserts ............................[OK]
-                                  no-asserts .........................[OK]
+        07-TrailingPostContext.sh asserts ..........................[FAIL]
+                                  no-asserts .......................[FAIL]
 
  * demo/011b:
 
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 07-TrailingPostContext.sh _ asserts
+                                   \__ no-asserts
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -807,18 +826,21 @@ demo/Cpp/TEST                                                        <no date>
  * demo/006:
 
     Pseudo Ambiguous Post Conditions
-        07-TrailingPostContext.sh asserts ............................[OK]
-                                  no-asserts .........................[OK]
+        07-TrailingPostContext.sh asserts ..........................[FAIL]
+                                  no-asserts .......................[FAIL]
 
  * demo/011b:
 
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 07-TrailingPostContext.sh _ asserts
+                                   \__ no-asserts
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -990,19 +1012,28 @@ quex/input/TEST                                                      <no date>
 quex/TESTS/bof-eos-context/TEST                                      <no date>
 -------------------------------------------------------------------------------
  * explicit
-        explicit.exe bos-and-eos.txt .................................[OK]
-                     bos-eos.txt .....................................[OK]
-                     bos-x-x-eos.txt .................................[OK]
-                     not-bos-eos.txt .................................[OK]
+        explicit.exe bos-and-eos.txt ........................[MAKE FAILED]
+                     bos-eos.txt ............................[MAKE FAILED]
+                     bos-x-x-eos.txt ........................[MAKE FAILED]
+                     not-bos-eos.txt ........................[MAKE FAILED]
  * implicit
-        implicit.exe bos-and-eos.txt .................................[OK]
-                     bos-eos.txt .....................................[OK]
-                     bos-x-x-eos.txt .................................[OK]
-                     not-bos-eos.txt .................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        implicit.exe bos-and-eos.txt ........................[MAKE FAILED]
+                     bos-eos.txt ............................[MAKE FAILED]
+                     bos-x-x-eos.txt ........................[MAKE FAILED]
+                     not-bos-eos.txt ........................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] explicit.exe _ bos-and-eos.txt
+                      \__ bos-eos.txt
+                      \__ bos-x-x-eos.txt
+                      \__ not-bos-eos.txt
+    [FAIL] implicit.exe _ bos-and-eos.txt
+                      \__ bos-eos.txt
+                      \__ bos-x-x-eos.txt
+                      \__ not-bos-eos.txt
 ===============================================================================
                                                                                
                         Test Collection on Source Code                         
@@ -1413,13 +1444,16 @@ quex/TESTS/match-precedence/TEST                                     <no date>
                                                                                
 quex/TESTS/misc/TEST                                                 <no date>
 -------------------------------------------------------------------------------
+ * Assertion error -- please report a bug under
+        line-number-pragma.sh qx ...................................[FAIL]
+                              source ...............................[FAIL]
  * Challenges with Buffer Size 5
-        challenge-with-tiny-buffer-sizes.sh PRE_LONG_X ...............[OK]
-                                            PRE_LONG_X_DTC ...........[OK]
-                                            PRE_LONG_X_PC ............[OK]
-                                            PRE_X ....................[OK]
-                                            PRE_X_DTC ................[OK]
-                                            PRE_X_PC .................[OK]
+        challenge-with-tiny-buffer-sizes.sh PRE_LONG_X .............[FAIL]
+                                            PRE_LONG_X_DTC .........[FAIL]
+                                            PRE_LONG_X_PC ..........[FAIL]
+                                            PRE_X ..................[FAIL]
+                                            PRE_X_DTC ..............[FAIL]
+                                            PRE_X_PC ...............[FAIL]
  * Command '\plot' in section 'define'
         plot-command.sh ..............................................[OK]
  * Command '\run' in section 'define'
@@ -1441,33 +1475,52 @@ quex/TESTS/misc/TEST                                                 <no date>
  * Respect max. recursion depth upon base mode inclusion.
         huge-inheritance.sh ..........................................[OK]
  * Run with --config-by-cmake
-        cmake-example.sh .............................................[OK]
+        cmake-example.sh ...........................................[FAIL]
  * Test code comments
         comment.sh ...................................................[OK]
- * Testing the implementation of line number pragmas
-        line-number-pragma.sh qx .....................................[OK]
-                              source .................................[OK]
 
  * Challenges with Buffer Size 5:
 
     Extend on Overflow
-        challenge-with-tiny-buffer-sizes-overflow-error.sh PRE_LONG_X [OK]
-                                                           PRE_LONG_X_DTC [OK]
-                                                           PRE_LONG_X_PC [OK]
-                                                           PRE_X .....[OK]
-                                                           PRE_X_DTC .[OK]
-                                                           PRE_X_PC ..[OK]
+        challenge-with-tiny-buffer-sizes-overflow-error.sh PRE_LONG_X [FAIL]
+                                                           PRE_LONG_X_DTC [FAIL]
+                                                           PRE_LONG_X_PC [FAIL]
+                                                           PRE_X ...[FAIL]
+                                                           PRE_X_DTC [FAIL]
+                                                           PRE_X_PC [FAIL]
     Extend on Overflow
-        challenge-with-tiny-buffer-sizes-overflow.sh PRE_LONG_X ......[OK]
-                                                     PRE_LONG_X_DTC ..[OK]
-                                                     PRE_LONG_X_PC ...[OK]
-                                                     PRE_X ...........[OK]
-                                                     PRE_X_DTC .......[OK]
-                                                     PRE_X_PC ........[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        challenge-with-tiny-buffer-sizes-overflow.sh PRE_LONG_X ....[FAIL]
+                                                     PRE_LONG_X_DTC [FAIL]
+                                                     PRE_LONG_X_PC .[FAIL]
+                                                     PRE_X .........[FAIL]
+                                                     PRE_X_DTC .....[FAIL]
+                                                     PRE_X_PC ......[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] line-number-pragma.sh _ qx
+                               \__ source
+    [FAIL] challenge-with-tiny-buffer-sizes.sh _ PRE_LONG_X
+                                             \__ PRE_LONG_X_DTC
+                                             \__ PRE_LONG_X_PC
+                                             \__ PRE_X
+                                             \__ PRE_X_DTC
+                                             \__ PRE_X_PC
+    [FAIL] cmake-example.sh
+    [FAIL] challenge-with-tiny-buffer-sizes-overflow-error.sh _ PRE_LONG_X
+                                                            \__ PRE_LONG_X_DTC
+                                                            \__ PRE_LONG_X_PC
+                                                            \__ PRE_X
+                                                            \__ PRE_X_DTC
+                                                            \__ PRE_X_PC
+    [FAIL] challenge-with-tiny-buffer-sizes-overflow.sh _ PRE_LONG_X
+                                                      \__ PRE_LONG_X_DTC
+                                                      \__ PRE_LONG_X_PC
+                                                      \__ PRE_X
+                                                      \__ PRE_X_DTC
+                                                      \__ PRE_X_PC
 ===============================================================================
                                                                                
                                      Reset                                     
@@ -1529,27 +1582,18 @@ quex/TESTS/reset/TEST                                                <no date>
         codec-lexer 0 ................................................[OK]
                     1 ................................................[OK]
                     1000 .............................................[OK]
-                    134 .....................................[MAKE FAILED]
-                    135 .....................................[MAKE FAILED]
-                    136 .....................................[MAKE FAILED]
-                    2 .......................................[MAKE FAILED]
-                    20 ......................................[MAKE FAILED]
-                    3 .......................................[MAKE FAILED]
-                    30 ......................................[MAKE FAILED]
-                    50 ......................................[MAKE FAILED]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] codec-lexer _ 134
-                     \__ 135
-                     \__ 136
-                     \__ 2
-                     \__ 20
-                     \__ 3
-                     \__ 30
-                     \__ 50
+                    134 ..............................................[OK]
+                    135 ..............................................[OK]
+                    136 ..............................................[OK]
+                    2 ................................................[OK]
+                    20 ...............................................[OK]
+                    3 ................................................[OK]
+                    30 ...............................................[OK]
+                    50 ...............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                           Source Package Distribution                          
@@ -2210,32 +2254,32 @@ quex/output/core/TEST                                                <no date>
                              ANSI-C-CG ...............................[OK]
                              Cpp .....................................[OK]
  * Special Cases
-        challenge-with-tiny-buffer-sizes.py dtc-l2 ...................[OK]
-                                            dtc-l3 ...................[OK]
-                                            dtc-long-way-back ........[OK]
-                                            l2 .......................[OK]
-                                            l3 .......................[OK]
-                                            long-way-back ............[OK]
-                                            pc-l2 ....................[OK]
-                                            pc-l3 ....................[OK]
-                                            pc-long-way-back .........[OK]
+        challenge-with-tiny-buffer-sizes.py dtc-l2 .................[FAIL]
+                                            dtc-l3 .................[FAIL]
+                                            dtc-long-way-back ......[FAIL]
+                                            l2 .....................[FAIL]
+                                            l3 .....................[FAIL]
+                                            long-way-back ..........[FAIL]
+                                            pc-l2 ..................[FAIL]
+                                            pc-l3 ..................[FAIL]
+                                            pc-long-way-back .......[FAIL]
 
  * Buffer Reload:
 
     Backwards
-        test-backward_loading.py ANSI-C ..............................[OK]
-                                 ANSI-C-ASSERTS ......................[OK]
-                                 ANSI-C-CG ...........................[OK]
-                                 ANSI-C-PathTemplate .................[OK]
-                                 ANSI-C-PlainMemory ..................[OK]
-                                 Cpp .................................[OK]
-                                 Cpp-ASSERTS .........................[OK]
-                                 Cpp-Path ............................[OK]
-                                 Cpp-Path-CG .........................[OK]
-                                 Cpp-PathUniform .....................[OK]
-                                 Cpp-PathUniform-CG ..................[OK]
-                                 Cpp-Template ........................[OK]
-                                 Cpp-Template-CG .....................[OK]
+        test-backward_loading.py ANSI-C ............................[FAIL]
+                                 ANSI-C-ASSERTS ....................[FAIL]
+                                 ANSI-C-CG .........................[FAIL]
+                                 ANSI-C-PathTemplate ...............[FAIL]
+                                 ANSI-C-PlainMemory ................[FAIL]
+                                 Cpp ...............................[FAIL]
+                                 Cpp-ASSERTS .......................[FAIL]
+                                 Cpp-Path ..........................[FAIL]
+                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-PathUniform ...................[FAIL]
+                                 Cpp-PathUniform-CG ................[FAIL]
+                                 Cpp-Template ......................[FAIL]
+                                 Cpp-Template-CG ...................[FAIL]
     Forward Position Adaption
         test-position_adaption.py ANSI-C .............................[OK]
                                   ANSI-C-ASSERTS .....................[OK]
@@ -2252,20 +2296,20 @@ quex/output/core/TEST                                                <no date>
                                   Cpp-Template-CG ....................[OK]
                                   Cpp_StrangeStream ..................[OK]
     No Backward Reload -- Precondition at Border
-        test-no-backward-reloading.py ANSI-C .........................[OK]
-                                      ANSI-C-ASSERTS .................[OK]
-                                      ANSI-C-CG ......................[OK]
-                                      ANSI-C-PathTemplate ............[OK]
-                                      ANSI-C-PlainMemory .............[OK]
-                                      Cpp ............................[OK]
-                                      Cpp-ASSERTS ....................[OK]
-                                      Cpp-Path .......................[OK]
-                                      Cpp-Path-CG ....................[OK]
-                                      Cpp-PathUniform ................[OK]
-                                      Cpp-PathUniform-CG .............[OK]
-                                      Cpp-Template ...................[OK]
-                                      Cpp-Template-CG ................[OK]
-                                      Cpp_StrangeStream ..............[OK]
+        test-no-backward-reloading.py ANSI-C .......................[FAIL]
+                                      ANSI-C-ASSERTS ...............[FAIL]
+                                      ANSI-C-CG ....................[FAIL]
+                                      ANSI-C-PathTemplate ..........[FAIL]
+                                      ANSI-C-PlainMemory ...........[FAIL]
+                                      Cpp ..........................[FAIL]
+                                      Cpp-ASSERTS ..................[FAIL]
+                                      Cpp-Path .....................[FAIL]
+                                      Cpp-Path-CG ..................[FAIL]
+                                      Cpp-PathUniform ..............[FAIL]
+                                      Cpp-PathUniform-CG ...........[FAIL]
+                                      Cpp-Template .................[FAIL]
+                                      Cpp-Template-CG ..............[FAIL]
+                                      Cpp_StrangeStream ............[FAIL]
 
  * CONTINUE:
 
@@ -2310,83 +2354,83 @@ quex/output/core/TEST                                                <no date>
  * Pre Conditions:
 
     Multiple Identical Pre-Conditions
-        test-pre-conditions-3.py ANSI-C ..............................[OK]
-                                 ANSI-C-CG ...........................[OK]
-                                 ANSI-C-PathTemplate .................[OK]
-                                 ANSI-C-PlainMemory ..................[OK]
-                                 Cpp .................................[OK]
-                                 Cpp-Path ............................[OK]
-                                 Cpp-Path-CG .........................[OK]
-                                 Cpp-PathUniform .....................[OK]
-                                 Cpp-PathUniform-CG ..................[OK]
-                                 Cpp-Template ........................[OK]
-                                 Cpp-Template-CG .....................[OK]
-                                 Cpp_StrangeStream ...................[OK]
+        test-pre-conditions-3.py ANSI-C ............................[FAIL]
+                                 ANSI-C-CG .........................[FAIL]
+                                 ANSI-C-PathTemplate ...............[FAIL]
+                                 ANSI-C-PlainMemory ................[FAIL]
+                                 Cpp ...............................[FAIL]
+                                 Cpp-Path ..........................[FAIL]
+                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-PathUniform ...................[FAIL]
+                                 Cpp-PathUniform-CG ................[FAIL]
+                                 Cpp-Template ......................[FAIL]
+                                 Cpp-Template-CG ...................[FAIL]
+                                 Cpp_StrangeStream .................[FAIL]
     Part 2
-        test-pre-conditions-2.py ANSI-C ..............................[OK]
-                                 ANSI-C-CG ...........................[OK]
-                                 ANSI-C-PathTemplate .................[OK]
-                                 ANSI-C-PlainMemory ..................[OK]
-                                 Cpp .................................[OK]
-                                 Cpp-Path ............................[OK]
-                                 Cpp-Path-CG .........................[OK]
-                                 Cpp-PathUniform .....................[OK]
-                                 Cpp-PathUniform-CG ..................[OK]
-                                 Cpp-Template ........................[OK]
-                                 Cpp-Template-CG .....................[OK]
-                                 Cpp_StrangeStream ...................[OK]
+        test-pre-conditions-2.py ANSI-C ............................[FAIL]
+                                 ANSI-C-CG .........................[FAIL]
+                                 ANSI-C-PathTemplate ...............[FAIL]
+                                 ANSI-C-PlainMemory ................[FAIL]
+                                 Cpp ...............................[FAIL]
+                                 Cpp-Path ..........................[FAIL]
+                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-PathUniform ...................[FAIL]
+                                 Cpp-PathUniform-CG ................[FAIL]
+                                 Cpp-Template ......................[FAIL]
+                                 Cpp-Template-CG ...................[FAIL]
+                                 Cpp_StrangeStream .................[FAIL]
 
  * Pre- and Post- Conditions:
 
     Simple
-        test-pre-post-condition.py ANSI-C ............................[OK]
-                                   ANSI-C-CG .........................[OK]
-                                   ANSI-C-PathTemplate ...............[OK]
-                                   ANSI-C-PlainMemory ................[OK]
-                                   Cpp ...............................[OK]
-                                   Cpp-Path ..........................[OK]
-                                   Cpp-Path-CG .......................[OK]
-                                   Cpp-PathUniform ...................[OK]
-                                   Cpp-PathUniform-CG ................[OK]
-                                   Cpp-Template ......................[OK]
-                                   Cpp-Template-CG ...................[OK]
-                                   Cpp_StrangeStream .................[OK]
+        test-pre-post-condition.py ANSI-C ..........................[FAIL]
+                                   ANSI-C-CG .......................[FAIL]
+                                   ANSI-C-PathTemplate .............[FAIL]
+                                   ANSI-C-PlainMemory ..............[FAIL]
+                                   Cpp .............................[FAIL]
+                                   Cpp-Path ........................[FAIL]
+                                   Cpp-Path-CG .....................[FAIL]
+                                   Cpp-PathUniform .................[FAIL]
+                                   Cpp-PathUniform-CG ..............[FAIL]
+                                   Cpp-Template ....................[FAIL]
+                                   Cpp-Template-CG .................[FAIL]
+                                   Cpp_StrangeStream ...............[FAIL]
 
  * Pre-conditions:
 
     Test with UTF8
-        test-pre-conditions-5.py ANSI-C ..............................[OK]
-                                 Cpp-Path-CG .........................[OK]
-                                 Cpp-Template ........................[OK]
+        test-pre-conditions-5.py ANSI-C ............................[FAIL]
+                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-Template ......................[FAIL]
     The forth test
-        test-pre-conditions-4.py ANSI-C ..............................[OK]
-                                 Cpp-Path-CG .........................[OK]
-                                 Cpp-Template ........................[OK]
+        test-pre-conditions-4.py ANSI-C ............................[FAIL]
+                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-Template ......................[FAIL]
 
  * Pseudo Ambgiguous Post Condition:
 
     Part I
-        test-pseudo_ambiguous_post_conditions.py ANSI-C ..............[OK]
-                                                 ANSI-C-CG ...........[OK]
-                                                 ANSI-C-PathTemplate .[OK]
-                                                 ANSI-C-PlainMemory ..[OK]
-                                                 Cpp .................[OK]
-                                                 Cpp-Path ............[OK]
-                                                 Cpp-Path-CG .........[OK]
-                                                 Cpp-Template ........[OK]
-                                                 Cpp-Template-CG .....[OK]
-                                                 Cpp_StrangeStream ...[OK]
+        test-pseudo_ambiguous_post_conditions.py ANSI-C ............[FAIL]
+                                                 ANSI-C-CG .........[FAIL]
+                                                 ANSI-C-PathTemplate [FAIL]
+                                                 ANSI-C-PlainMemory [FAIL]
+                                                 Cpp ...............[FAIL]
+                                                 Cpp-Path ..........[FAIL]
+                                                 Cpp-Path-CG .......[FAIL]
+                                                 Cpp-Template ......[FAIL]
+                                                 Cpp-Template-CG ...[FAIL]
+                                                 Cpp_StrangeStream .[FAIL]
     Part II
-        test-pseudo_ambiguous_post_conditions-2.py ANSI-C ............[OK]
-                                                   ANSI-C-CG .........[OK]
-                                                   ANSI-C-PathTemplate [OK]
-                                                   ANSI-C-PlainMemory [OK]
-                                                   Cpp ...............[OK]
-                                                   Cpp-Path ..........[OK]
-                                                   Cpp-Path-CG .......[OK]
-                                                   Cpp-Template ......[OK]
-                                                   Cpp-Template-CG ...[OK]
-                                                   Cpp_StrangeStream .[OK]
+        test-pseudo_ambiguous_post_conditions-2.py ANSI-C ..........[FAIL]
+                                                   ANSI-C-CG .......[FAIL]
+                                                   ANSI-C-PathTemplate [FAIL]
+                                                   ANSI-C-PlainMemory [FAIL]
+                                                   Cpp .............[FAIL]
+                                                   Cpp-Path ........[FAIL]
+                                                   Cpp-Path-CG .....[FAIL]
+                                                   Cpp-Template ....[FAIL]
+                                                   Cpp-Template-CG .[FAIL]
+                                                   Cpp_StrangeStream [FAIL]
 
  * Simple:
 
@@ -2432,9 +2476,9 @@ quex/output/core/TEST                                                <no date>
                                           ANSI-C-CG ..................[OK]
                                           Cpp ........................[OK]
     Reload Init State
-        test-pre-conditions.py ANSI-C ................................[OK]
-                               ANSI-C-CG .............................[OK]
-                               Cpp ...................................[OK]
+        test-pre-conditions.py ANSI-C ..............................[FAIL]
+                               ANSI-C-CG ...........................[FAIL]
+                               Cpp .................................[FAIL]
     Reload Init State
         test-simple-3.py ANSI-C ......................................[OK]
                          ANSI-C-CG ...................................[OK]
@@ -2465,10 +2509,112 @@ quex/output/core/TEST                                                <no date>
                                          B-UTF8 ......................[OK]
                                          C ...........................[OK]
                                          C-UTF8 ......................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] challenge-with-tiny-buffer-sizes.py _ dtc-l2
+                                             \__ dtc-l3
+                                             \__ dtc-long-way-back
+                                             \__ l2
+                                             \__ l3
+                                             \__ long-way-back
+                                             \__ pc-l2
+                                             \__ pc-l3
+                                             \__ pc-long-way-back
+    [FAIL] test-backward_loading.py _ ANSI-C
+                                  \__ ANSI-C-ASSERTS
+                                  \__ ANSI-C-CG
+                                  \__ ANSI-C-PathTemplate
+                                  \__ ANSI-C-PlainMemory
+                                  \__ Cpp
+                                  \__ Cpp-ASSERTS
+                                  \__ Cpp-Path
+                                  \__ Cpp-Path-CG
+                                  \__ Cpp-PathUniform
+                                  \__ Cpp-PathUniform-CG
+                                  \__ Cpp-Template
+                                  \__ Cpp-Template-CG
+    [FAIL] test-no-backward-reloading.py _ ANSI-C
+                                       \__ ANSI-C-ASSERTS
+                                       \__ ANSI-C-CG
+                                       \__ ANSI-C-PathTemplate
+                                       \__ ANSI-C-PlainMemory
+                                       \__ Cpp
+                                       \__ Cpp-ASSERTS
+                                       \__ Cpp-Path
+                                       \__ Cpp-Path-CG
+                                       \__ Cpp-PathUniform
+                                       \__ Cpp-PathUniform-CG
+                                       \__ Cpp-Template
+                                       \__ Cpp-Template-CG
+                                       \__ Cpp_StrangeStream
+    [FAIL] test-pre-conditions-3.py _ ANSI-C
+                                  \__ ANSI-C-CG
+                                  \__ ANSI-C-PathTemplate
+                                  \__ ANSI-C-PlainMemory
+                                  \__ Cpp
+                                  \__ Cpp-Path
+                                  \__ Cpp-Path-CG
+                                  \__ Cpp-PathUniform
+                                  \__ Cpp-PathUniform-CG
+                                  \__ Cpp-Template
+                                  \__ Cpp-Template-CG
+                                  \__ Cpp_StrangeStream
+    [FAIL] test-pre-conditions-2.py _ ANSI-C
+                                  \__ ANSI-C-CG
+                                  \__ ANSI-C-PathTemplate
+                                  \__ ANSI-C-PlainMemory
+                                  \__ Cpp
+                                  \__ Cpp-Path
+                                  \__ Cpp-Path-CG
+                                  \__ Cpp-PathUniform
+                                  \__ Cpp-PathUniform-CG
+                                  \__ Cpp-Template
+                                  \__ Cpp-Template-CG
+                                  \__ Cpp_StrangeStream
+    [FAIL] test-pre-post-condition.py _ ANSI-C
+                                    \__ ANSI-C-CG
+                                    \__ ANSI-C-PathTemplate
+                                    \__ ANSI-C-PlainMemory
+                                    \__ Cpp
+                                    \__ Cpp-Path
+                                    \__ Cpp-Path-CG
+                                    \__ Cpp-PathUniform
+                                    \__ Cpp-PathUniform-CG
+                                    \__ Cpp-Template
+                                    \__ Cpp-Template-CG
+                                    \__ Cpp_StrangeStream
+    [FAIL] test-pre-conditions-5.py _ ANSI-C
+                                  \__ Cpp-Path-CG
+                                  \__ Cpp-Template
+    [FAIL] test-pre-conditions-4.py _ ANSI-C
+                                  \__ Cpp-Path-CG
+                                  \__ Cpp-Template
+    [FAIL] test-pseudo_ambiguous_post_conditions.py _ ANSI-C
+                                                  \__ ANSI-C-CG
+                                                  \__ ANSI-C-PathTemplate
+                                                  \__ ANSI-C-PlainMemory
+                                                  \__ Cpp
+                                                  \__ Cpp-Path
+                                                  \__ Cpp-Path-CG
+                                                  \__ Cpp-Template
+                                                  \__ Cpp-Template-CG
+                                                  \__ Cpp_StrangeStream
+    [FAIL] test-pseudo_ambiguous_post_conditions-2.py _ ANSI-C
+                                                    \__ ANSI-C-CG
+                                                    \__ ANSI-C-PathTemplate
+                                                    \__ ANSI-C-PlainMemory
+                                                    \__ Cpp
+                                                    \__ Cpp-Path
+                                                    \__ Cpp-Path-CG
+                                                    \__ Cpp-Template
+                                                    \__ Cpp-Template-CG
+                                                    \__ Cpp_StrangeStream
+    [FAIL] test-pre-conditions.py _ ANSI-C
+                                \__ ANSI-C-CG
+                                \__ Cpp
 ===============================================================================
                                                                                
                                    Code Base                                   
@@ -3621,11 +3767,11 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           240     [OK] TEST                                                          
-           59      [OK] demo/C/TEST                                                   
-           59      [OK] ..../Cpp/TEST                                                 
-        1  19    [FAIL] ..../TEST                                                     
-           8       [OK] quex/TESTS/bof-eos-context/TEST                               
+       14  240   [FAIL] TEST                                                          
+        2  59    [FAIL] demo/C/TEST                                                   
+        2  59    [FAIL] ..../Cpp/TEST                                                 
+        2  19    [FAIL] ..../TEST                                                     
+        8  8     [FAIL] quex/TESTS/bof-eos-context/TEST                               
         2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
@@ -3639,8 +3785,8 @@ SUMMARY:
            32      [OK] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
-           35      [OK] ........../misc/TEST                                          
-        8  55    [FAIL] ........../reset/TEST                                         
+       21  35    [FAIL] ........../misc/TEST                                          
+           55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            5       [OK] ........../token-class/TEST                                   
            2       [OK] ........../token-policies/TEST                                
@@ -3679,17 +3825,17 @@ SUMMARY:
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
            36      [OK] ........../regular_expression/TEST                            
-           208     [OK] ..../output/core/TEST                                         
+      101  208   [FAIL] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  ____             
-    |  ___|_ _(_) |___     / || ___|      __  __
-    | |_ / _` | | / __|    | ||___ \      \ \/ /
-    |  _| (_| | | \__ \    | | ___) |      >  < 
-    |_|  \__,_|_|_|___/    |_||____/      /_/\_\
+     _____     _ _          _  ____     __             
+    |  ___|_ _(_) |___     / || ___|   / /_      __  __
+    | |_ / _` | | / __|    | ||___ \  | '_ \     \ \/ /
+    |  _| (_| | | \__ \    | | ___) | | (_) |     >  < 
+    |_|  \__,_|_|_|___/    |_||____/   \___/     /_/\_\
                                                                    (1840 tests)
 
 ===============================================================================

@@ -35,15 +35,22 @@ from   operator         import itemgetter
 def do(SmOrSmList, EngineType=engine.FORWARD, 
        ReloadStateExtern=None, OnBeforeReload=None, OnAfterReload=None, 
        OnBeforeEntry=None, dial_db=None, OnReloadFailureDoorId=None, CutF=True, 
-       ReverseF=False, StateMachineId=None, AlllowInitStateAcceptF=False, MaintainRegistersF=False):
-    assert dial_db is not None
+       ReverseF=False, StateMachineId=None, AlllowInitStateAcceptF=False, TraceAnalysisF=True,
+       ReturnStateIndicesOfUntransformedSmF=False):
 
-    SM = _prepare(SmOrSmList, StateMachineId, ReverseF, AlllowInitStateAcceptF, CutF)
+    assert dial_db is not None
+    assert not ReturnStateIndicesOfUntransformedSmF or not ReverseF
+
+    SM, state_indices_of_untransformed_sm = _prepare(SmOrSmList, 
+                                                     StateMachineId, 
+                                                     ReverseF, 
+                                                     AlllowInitStateAcceptF, 
+                                                     CutF)
 
     # Generate FSM from DFA
     analyzer = FSM_Builder.do(SM, EngineType, ReloadStateExtern, 
                               OnBeforeEntry, dial_db=dial_db, 
-                              MaintainRegistersF=MaintainRegistersF, 
+                              TraceAnalysisF=TraceAnalysisF, 
                               OptimizeF=True,
                               PrepareReloadF=True,
                               OnBeforeReload=OnBeforeReload,
@@ -53,7 +60,10 @@ def do(SmOrSmList, EngineType=engine.FORWARD,
     # FSM_State.transition_map:        Interval --> DoorID
     # MegaState.transition_map:        Interval --> TargetByStateKey
     #                               or Interval --> DoorID
-    return analyzer
+    if ReturnStateIndicesOfUntransformedSmF:
+        return analyzer, state_indices_of_untransformed_sm
+    else:
+        return analyzer
 
 class FSM_Builder:
     def __init__(self, SM, EngineType, dial_db):
@@ -62,13 +72,13 @@ class FSM_Builder:
     @classmethod
     @typed(SM=DFA, EngineType=engine.Base, OnBeforeEntry=(OpList, None))
     def do(cls, SM, EngineType, ReloadStateExtern=None, OnBeforeEntry=None, dial_db=None, 
-           MaintainRegistersF=False, OptimizeF=False, PrepareReloadF=False, OnBeforeReload=None, 
+           TraceAnalysisF=True, OptimizeF=False, PrepareReloadF=False, OnBeforeReload=None, 
            OnAfterReload=None, OnReloadFailureDoorId=None):
         """ReloadStateExtern is only to be specified if the analyzer needs
         to be embedded in another one.
         """
         builder = cls(SM, EngineType, dial_db) \
-           .analyse_and_prepare_state_entries_and_drop_outs(SM, EngineType, OnBeforeEntry, MaintainRegistersF) 
+           .analyse_and_prepare_state_entries_and_drop_outs(SM, EngineType, OnBeforeEntry, TraceAnalysisF) 
 
         if OptimizeF:
            builder.optimize() 
@@ -85,7 +95,7 @@ class FSM_Builder:
     def result(self):
         return self.__r
 
-    def analyse_and_prepare_state_entries_and_drop_outs(self, SM, EngineType, OnBeforeEntry=None, MaintainRegistersF=False):
+    def analyse_and_prepare_state_entries_and_drop_outs(self, SM, EngineType, OnBeforeEntry=None, TraceAnalysisF=True):
         if OnBeforeEntry is None: OnBeforeEntry = OpList()
 
         result = self.__r
@@ -98,9 +108,9 @@ class FSM_Builder:
         elif EngineType.is_BACKWARD_PRE_CONTEXT():
             self.__prepare_entries_and_drop_out_without_position_recovery(EngineType, SM,
                                                  operation_list_on_drop_out.do_backward_pre_context)
-        elif not MaintainRegistersF:
+        elif TraceAnalysisF:
             state_info_db = trace_analysis.do(SM, result._to_db)
-            self.__prepare_entries_and_drop_out(EngineType, state_info_db, MaintainRegistersF)
+            self.__prepare_entries_and_drop_out(EngineType, state_info_db)
             # (*) Position Register Map (Used in 'optimizer.py')
             if EngineType.requires_position_register_map():
                 result._position_register_map = position_register_map.do(state_info_db)
@@ -204,7 +214,7 @@ class FSM_Builder:
             result.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, si, 
                                                general_cmd_list.clone())
 
-    def __prepare_entries_and_drop_out(self, EngineType, state_info_db, MaintainRegistersF):
+    def __prepare_entries_and_drop_out(self, EngineType, state_info_db):
         """This is the 'heart' of the whole analysis.
         """
         result = self.__r
@@ -396,39 +406,64 @@ def _prepare(SmOrSmList, StateMachineId, ReverseF, AlllowInitStateAcceptF, CutF)
         sm.set_id(backup_id)
         return sm
 
-    def _transform(sm):
+    def _transform(sm, OriginalSmList=None):
         backup_id = sm.get_id()
         ok_f, sm = Setup.buffer_encoding.do_state_machine(sm) 
         if not ok_f:
-            error.warning("Pattern contains elements not found in engine codec '%s'.\n" % Setup.buffer_encoding.name \
-                          + "(Buffer element size is %s [byte])" % Setup.lexatom.size_in_byte,
-                          sm.sr)
-
-        if CutF:
-            error_name = sm.delete_named_number_list(signal_lexatoms(Setup)) 
-            if error_name:
-                error.log("Pattern is empty after deletion of signal lexatom '%s'" % error_name,
-                          sm.sr)
-
+            _warn_transformation_incomplete(sm.sr, OriginalSmList)
         sm.set_id(backup_id)
         return sm
 
+    def _warn_transformation_incomplete(Sr, OriginalSmList):
+        if not OriginalSmList: 
+            error.warning("Pattern contains elements not found in engine codec '%s'.\n" % Setup.buffer_encoding.name \
+                          + "(Buffer element size is %s [byte])" % Setup.lexatom.size_in_byte,
+                          Sr)
+            return
+
+        # Find out which pattern violated the encoding
+        for sm_orig in OriginalSmList:
+            ok_f, dummy = Setup.buffer_encoding.do_state_machine(sm_orig)
+            if ok_f: continue
+            _warn_transformation_incomplete(sm_orig.sr, None)
+
     def _combine(sm_list):
-        return combination.do(sm_list, FilterDominatedOriginsF=False, 
-                              AlllowInitStateAcceptF=AlllowInitStateAcceptF)
+        sr = sm_list[0].sr
+        result = combination.do(sm_list, FilterDominatedOriginsF=False, 
+                                AlllowInitStateAcceptF=AlllowInitStateAcceptF)
+        result.sr = sr
+        return result
+
+    def _check(sm):
+        if not CutF: return
+        error_name = sm.delete_named_number_list(signal_lexatoms(Setup)) 
+        if not error_name: return
+        error.log("Pattern is empty after deletion of signal lexatom '%s'" % error_name, sm.sr)
+
+    assert SmOrSmList
 
     if ReverseF:
         if type(SmOrSmList) != list:
             SM = _reverse(_transform(SmOrSmList))
         else:
             SM = _combine([ _reverse(_transform(sm)) for sm in SmOrSmList ])
+
+        # Since transformation must happen before reversion, it is impossible to
+        # determine state indices of the untransformed sm.
+        # Such functionality is not required for reversed DFAs, anyway.
+        state_indices_of_untransformed_sm = None
     else:
         if type(SmOrSmList) != list:
-            SM = _transform(SmOrSmList)
+            state_indices_of_untransformed_sm = set(SmOrSmList.states.keys())
+            SM                                = _transform(SmOrSmList)
         else:
-            SM = _combine([ _transform(sm) for sm in SmOrSmList ])
+            combined_sm                       = _combine(SmOrSmList)
+            state_indices_of_untransformed_sm = set(combined_sm.states.keys())
+            SM                                = _transform(combined_sm, OriginalSmList=SmOrSmList)
         
     if StateMachineId is not None: SM.set_id(StateMachineId)
 
-    return SM
+    _check(SM)
+
+    return SM, state_indices_of_untransformed_sm
 
