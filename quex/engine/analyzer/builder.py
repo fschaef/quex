@@ -390,7 +390,13 @@ class FSM_Builder:
         return self
 
 def _prepare(SmOrSmList, StateMachineId, ReverseF, AlllowInitStateAcceptF, CutF):
-    def treat(sm, ReverseF):
+    def _reverse(sm):
+        backup_id = sm.get_id()
+        if ReverseF: sm = reverse.do(sm, EnsureDFA_f=True)
+        sm.set_id(backup_id)
+        return sm
+
+    def _transform(sm):
         backup_id = sm.get_id()
         ok_f, sm = Setup.buffer_encoding.do_state_machine(sm) 
         if not ok_f:
@@ -398,28 +404,31 @@ def _prepare(SmOrSmList, StateMachineId, ReverseF, AlllowInitStateAcceptF, CutF)
                           + "(Buffer element size is %s [byte])" % Setup.lexatom.size_in_byte,
                           sm.sr)
 
-        if ReverseF:
-            sm = reverse.do(sm, EnsureDFA_f=True)
+        if CutF:
+            error_name = sm.delete_named_number_list(signal_lexatoms(Setup)) 
+            if error_name:
+                error.log("Pattern is empty after deletion of signal lexatom '%s'" % error_name,
+                          sm.sr)
+
         sm.set_id(backup_id)
         return sm
 
-    if type(SmOrSmList) != list:
-        SM = treat(SmOrSmList, ReverseF)
+    def _combine(sm_list):
+        return combination.do(sm_list, FilterDominatedOriginsF=False, 
+                              AlllowInitStateAcceptF=AlllowInitStateAcceptF)
+
+    if ReverseF:
+        if type(SmOrSmList) != list:
+            SM = _reverse(_transform(SmOrSmList))
+        else:
+            SM = _combine([ _reverse(_transform(sm)) for sm in SmOrSmList ])
     else:
-        assert SmOrSmList
-        sm_list = [ treat(sm, ReverseF) for sm in SmOrSmList ]
-        SM = combination.do(sm_list, FilterDominatedOriginsF=False, 
-                            AlllowInitStateAcceptF=AlllowInitStateAcceptF)
-        SM.sr = sm_list[0].sr
-
-    if StateMachineId is not None:
-        SM.set_id(StateMachineId)
-
-    if CutF:
-        error_name = SM.delete_named_number_list(signal_lexatoms(Setup)) 
-        if error_name:
-            error.log("Pattern is empty after deletion of signal lexatom '%s'" % error_name,
-                      SM.sr)
+        if type(SmOrSmList) != list:
+            SM = _transform(SmOrSmList)
+        else:
+            SM = _combine([ _transform(sm) for sm in SmOrSmList ])
+        
+    if StateMachineId is not None: SM.set_id(StateMachineId)
 
     return SM
 
