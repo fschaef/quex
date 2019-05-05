@@ -37,22 +37,22 @@ def make(TriggerSet, BufferSize):
     exe_name, tmp_file_name = compile(Language, code)
     return exe_name, tmp_file_name
 
+def print_filter(aux, line):
+    if "_column_number_at_begin" not in line and "_line_number_at_begin" not in line: print line
+
 def core(Executable, BufferSize, TestStr):
     fh = open("test.txt", "wb")
     fh.write(TestStr)
     fh.close()
-    #os.system("ls test.txt -l")
-    run_this("./%s test.txt %i" % (Executable, BufferSize))
-    print "#RESET REMOVE"
-#os.remove("test.txt")
+    run_this("./%s test.txt %i" % (Executable, BufferSize), FilterFunc=print_filter)
+    os.remove("test.txt")
 
 exe_name, tmp_file = make(trigger_set, BS)
 
-## core(exe_name, BS, "語")
-## core(exe_name, BS, "سά")
+core(exe_name, BS, "語")
+core(exe_name, BS, "سά")
 core(exe_name, BS, "نض語")
-## core(exe_name, BS, "بحض-")
-## core(exe_name, BS, "ةنشر\n")
+core(exe_name, BS, "بحض-")
+core(exe_name, BS, "ةنشر\n")
 
-print "##RESET ALL TESTS"
 

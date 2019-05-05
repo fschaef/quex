@@ -63,23 +63,23 @@ def get(CaMap, ModeName):
     door_id_return = dial_db.new_door_id()
 
     if True:
-        analyzer_list,           \
-        terminal_list,           \
-        dummy_loop_map,          \
-        dummy_door_id_loop,      \
-        required_register_set,   \
-        dummy_run_time_counter_f = loop.do(CaMap, 
-                                           OnLoopExitDoorId   = door_id_return,
-                                           LexemeEndCheckF    = True,
-                                           EngineType         = engine.CHARACTER_COUNTER, 
-                                           dial_db            = dial_db,
-                                           ModeName           = ModeName, 
-                                           CutSignalLexatomsF = False)
+        analyzer_list,         \
+        terminal_list,         \
+        dummy,                 \
+        dummy,                 \
+        required_register_set, \
+        dummy                  = loop.do(CaMap, 
+                                         OnLoopExitDoorId   = door_id_return,
+                                         LexemeEndCheckF    = True,
+                                         EngineType         = engine.CHARACTER_COUNTER, 
+                                         dial_db            = dial_db,
+                                         ModeName           = ModeName, 
+                                         CutSignalLexatomsF = False)
 
     else:
-        analyzer_list,    \
-        terminal_list,    \
-        dummy_character_set_list,   \
+        analyzer_list,        \
+        terminal_list,        \
+        dummy,                \
         required_register_set = skip_character_set.do(ModeName, CaMap, 
                                                       ReloadState  = None,
                                                       CharacterSet = Setup.buffer_encoding.source_set, 

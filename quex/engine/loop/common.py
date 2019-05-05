@@ -8,7 +8,44 @@ from   quex.constants                                 import E_R
 import quex.blackboard as blackboard
 from   quex.blackboard import setup as Setup
 
-def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, UseLoopRestartF=False):
+def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, ReloadState, 
+                              dial_db, OnBeforeEntry=None, OnBeforeReload=None, Engine=None,
+                              ForgetLexemeUponReloadF=False, ModeName=None):
+    if Engine is None: Engine = engine.Class_FORWARD()
+
+    def _get_dfa_list(DfaCodeList):
+        result = [ dfa for dfa, name, code in DfaCodeList ]
+        assert not any(dfa.has_orphaned_states() for dfa in result)
+        assert all(dfa.is_DFA_compliant() for dfa in result)
+        return result
+
+    dfa_list = _get_dfa_list(DfaCodeList)
+
+    on_before_reload, \
+    register_set      = _get_OnBeforeReload(dfa_list, ModeName, ForgetLexemeUponReloadF)
+
+    analyzer, \
+    state_indices_before_transformation \
+        = analyzer_generator.do(dfa_list, 
+                                Engine, 
+                                ReloadStateExtern      = ReloadState, 
+                                dial_db                = dial_db,
+                                StateMachineId         = DfaIndex,
+                                OnBeforeEntry          = OnBeforeEntry,
+                                OnBeforeReload         = on_before_reload,
+                                OnReloadFailureDoorId  = OnReloadFailureDoorId,
+                                ReturnStateIndicesOfUntransformedSmF = True,
+                                AlllowInitStateAcceptF = True)
+
+
+    if E_R.LoopRestartP in register_set:
+        _assign_InputP_to_LoopStartP(analyzer, state_indices_before_transformation)
+
+    assert analyzer.state_machine_id == DfaIndex
+    return analyzer, register_set
+
+def _get_on_before_reload_OpList(ModeName, UseLoopRestartF):
+    register_set = set()
     if blackboard.required_counter():
         if not UseLoopRestartF:
             cmd_list = OpList(
@@ -30,62 +67,40 @@ def OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, UseLoopRestart
                 Op.Assign(E_R.LexemeStartP, E_R.LoopRestartP), 
                 Op.Assign(E_R.InputP, E_R.BackupP), 
             )
+            register_set.add(E_R.LoopRestartP)
+            register_set.add(E_R.BackupP)
 
     else:
         cmd_list = OpList(
             Op.Assign(E_R.LexemeStartP, E_R.InputP)
         )
 
-    return cmd_list
+    return cmd_list, register_set
 
 def _get_OnBeforeReload(dfa_list, ModeName, ForgetLexemeUponReloadF):
-    register_set = set()
     if ForgetLexemeUponReloadF:
-        if False and any(Setup.buffer_encoding.lexatom_n_per_character_in_state_machine(dfa) != 1 for dfa in dfa_list):
-            result = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName, 
-                                                                         UseLoopRestartF=True)
-            register_set.add(E_R.LoopRestartP)
-            register_set.add(E_R.BackupP)
-        else:
-            result = OpList_on_before_reload_if_lexeme_is_not_maintained(ModeName) 
+        use_LoopRestartP_f = any(Setup.buffer_encoding.lexatom_n_per_character_in_state_machine(dfa) != 1 
+                                 for dfa in dfa_list)
+        result,      \
+        register_set = _get_on_before_reload_OpList(ModeName, use_LoopRestartP_f)
     else:
-		result = None
+        result       = None
+        register_set = set()
 
     return result, register_set
 
-def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, ReloadState, 
-                              dial_db, OnBeforeEntry=None, OnBeforeReload=None, Engine=None,
-                              ForgetLexemeUponReloadF=False, ModeName=None):
-    if Engine is None: Engine = engine.Class_FORWARD()
-
-    def _get_dfa_list(DfaCodeList):
-        result = [ dfa for dfa, name, code in DfaCodeList ]
-        assert not any(dfa.has_orphaned_states() for dfa in result)
-        assert all(dfa.is_DFA_compliant() for dfa in result)
-        return result
-
-    dfa_list = _get_dfa_list(DfaCodeList)
-
-    on_before_reload, \
-    register_set      = _get_OnBeforeReload(dfa_list, ModeName, ForgetLexemeUponReloadF)
-
-    analyzer = analyzer_generator.do(dfa_list, 
-                                     Engine, 
-                                     ReloadStateExtern      = ReloadState, 
-                                     dial_db                = dial_db,
-                                     StateMachineId         = DfaIndex,
-                                     OnBeforeEntry          = OnBeforeEntry,
-                                     OnBeforeReload         = on_before_reload,
-                                     OnReloadFailureDoorId  = OnReloadFailureDoorId,
-                                     AlllowInitStateAcceptF = True)
-
-    if E_R.LoopRestartP in register_set:
-        analyzer.init_state().entry.extend_OpList_on_all(
-            OpList(Op.Assign(E_R.LoopRestartP, E_R.InputP))
-        )
-
-    assert analyzer.state_machine_id == DfaIndex
-    return analyzer, register_set
+def _assign_InputP_to_LoopStartP(analyzer, state_indices_before_transformation):
+    iterable = [
+        # Sometimes, it is not possible to implement all characters.
+        # According states are then removed. 
+        # States that correlate to implemented character transitions remain!
+        analyzer.state_db[si].entry
+        for si in state_indices_before_transformation
+        if si in analyzer.state_db
+    ]
+    cmd_set_loop_restart_p = OpList(Op.Assign(E_R.LoopRestartP, E_R.InputP))
+    for entry in iterable:
+        entry.extend_OpList_on_all(cmd_set_loop_restart_p.clone())
 
 def insertCountCmdList(count_cmd_factory, DfaCodeList, BeatifyF=True):
     """For each entry in 'DfaCodeList' add the column-line number counting commands
@@ -131,3 +146,4 @@ def dfa_code_list_terminals(code_list_iterable, dial_db):
         TerminalCmdList(dfa.get_id(), code, name, dial_db)
         for dfa, name, code in code_list_iterable
     ]
+

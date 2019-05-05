@@ -250,59 +250,59 @@ def do(SM, ToDB):
     trace_result = __do_core(SM, ToDB)
     return TA_StateInfoDb.from_Traces(trace_result, SM.get_predecessor_db(), ToDB)
 
-def DELETED_pseudo(SM, ToDB):
-    """Creates a 'TA_StateInfoDb' without any trace analysis. That is, at every
-    drop-out, acceptance and input positions are restored. Respectively, no 
-    storage of acceptance or input positions is spared.
-    """
-    def _get_acceptance_sequence(state):
-        return sorted(
-            cmd.acceptance_id()
-            for cmd in state.single_entry.get_iterable(SeAccept))
-
-    def _get_acceptance_condition_db(SM):
-        return dict(
-            (cmd.acceptance_id(), cmd.acceptance_condition_set())
-            for state in SM.states.itervalues()
-            for cmd in state.single_entry.get_iterable(SeAccept))
-
-    def _get_store_position_db(state, si, ToDb):
-        return dict(
-            (cmd.acceptance_id(), ToDb[si])
-            for cmd in state.single_entry
-            if    (cmd.__class__ == SeStoreInputPosition) \
-               or (cmd.__class__ == SeAccept and not cmd.restore_position_register_f()))
-
-    def _get_general_store_information(SM, ToDb):
-        return dict((si, _get_store_position_db(state, si, ToDb))
-                    for si, state in SM.states.iteritems())
-
-    def _get_general_position_restore_db(SM, all_store_position_db):
-        acceptance_id_to_storing_si_set_db = defaultdict(set) 
-        for si in SM.states:
-            for acceptance_id in all_store_position_db:
-                acceptance_id_to_storing_si_set_db[acceptance_id].add(si)
-
-        return dict(
-            (acceptance_id, 
-             T_RestorePosition(acceptance_id_to_storing_si_set_db[acceptance_id], 
-                               E_TransitionN.VOID))
-            for acceptance_id in sorted(SM.acceptance_id_set()))
-
-    all_store_position_db       = _get_general_store_information(SM, ToDB)
-
-    general_position_restore_db = _get_general_position_restore_db(SM,
-                                                                   all_store_position_db)
-
-    _iterable_si_state_info = (
-        (si, TA_StateInfo(store_acceptance_sequence   = _get_acceptance_sequence(state),
-                          store_position_db           = all_store_position_db[si],
-                          restore_acceptance_sequence = None,
-                          restore_position_db         = general_position_restore_db))
-        for si, state in SM.states.iteritems())
-
-    return TA_StateInfoDb(_iterable_si_state_info, 
-                          _get_acceptance_condition_db(SM))
+## def DELETED_pseudo(SM, ToDB):
+##     """Creates a 'TA_StateInfoDb' without any trace analysis. That is, at every
+##     drop-out, acceptance and input positions are restored. Respectively, no 
+##     storage of acceptance or input positions is spared.
+##     """
+##     def _get_acceptance_sequence(state):
+##         return sorted(
+##             cmd.acceptance_id()
+##             for cmd in state.single_entry.get_iterable(SeAccept))
+## 
+##     def _get_acceptance_condition_db(SM):
+##         return dict(
+##             (cmd.acceptance_id(), cmd.acceptance_condition_set())
+##             for state in SM.states.itervalues()
+##             for cmd in state.single_entry.get_iterable(SeAccept))
+## 
+##     def _get_store_position_db(state, si, ToDb):
+##         return dict(
+##             (cmd.acceptance_id(), ToDb[si])
+##             for cmd in state.single_entry
+##             if    (cmd.__class__ == SeStoreInputPosition) \
+##                or (cmd.__class__ == SeAccept and not cmd.restore_position_register_f()))
+## 
+##     def _get_general_store_information(SM, ToDb):
+##         return dict((si, _get_store_position_db(state, si, ToDb))
+##                     for si, state in SM.states.iteritems())
+## 
+##     def _get_general_position_restore_db(SM, all_store_position_db):
+##         acceptance_id_to_storing_si_set_db = defaultdict(set) 
+##         for si in SM.states:
+##             for acceptance_id in all_store_position_db:
+##                 acceptance_id_to_storing_si_set_db[acceptance_id].add(si)
+## 
+##         return dict(
+##             (acceptance_id, 
+##              T_RestorePosition(acceptance_id_to_storing_si_set_db[acceptance_id], 
+##                                E_TransitionN.VOID))
+##             for acceptance_id in sorted(SM.acceptance_id_set()))
+## 
+##     all_store_position_db       = _get_general_store_information(SM, ToDB)
+## 
+##     general_position_restore_db = _get_general_position_restore_db(SM,
+##                                                                    all_store_position_db)
+## 
+##     _iterable_si_state_info = (
+##         (si, TA_StateInfo(store_acceptance_sequence   = _get_acceptance_sequence(state),
+##                           store_position_db           = all_store_position_db[si],
+##                           restore_acceptance_sequence = None,
+##                           restore_position_db         = general_position_restore_db))
+##         for si, state in SM.states.iteritems())
+## 
+##     return TA_StateInfoDb(_iterable_si_state_info, 
+##                           _get_acceptance_condition_db(SM))
 
 def __do_core(SM, ToDB):
     """RETURNS: Acceptance trace database:

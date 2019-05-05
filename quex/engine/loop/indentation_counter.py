@@ -100,7 +100,9 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     terminal_list = dfa_code_list_terminals(
         chain(INDENTATION_dfa_code_list, AFTER_INDENTATION_dfa_code_list), dial_db)
 
-    return analyzer_list, terminal_list, set(), count_cmd_factory.run_time_counter_f
+    return analyzer_list, terminal_list, \
+           register_set0.union(register_set1), \
+           count_cmd_factory.run_time_counter_f
         
 def _until_first_non_whitspace(badspace, whitespace, ModeName, AFTER_INDENTATION_door_id, count_cmd_factory, dial_db):
     result = []

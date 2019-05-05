@@ -84,10 +84,8 @@ def do(ModeName, CaMap,
     terminal_list = dfa_code_list_terminals(
         chain(UNTIL_FIRST_dfa_code_list, DELIMITER_dfa_code_list), dial_db)
 
-    if NestedF: required_register_set = set([E_R.Counter])
-    else:       required_register_set = set()
-
-    # required_register_set.add(E_R.LoopRestartP)
+    required_register_set = register_set0.union(register_set1)
+    if NestedF: required_register_set.add(E_R.Counter)
 
     return [ UNTIL_FIRST_analyzer, DELIMITER_analyzer ], \
            terminal_list, \
