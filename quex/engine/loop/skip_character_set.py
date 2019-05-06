@@ -16,7 +16,7 @@ from   quex.constants  import E_R
 def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None, LexemeBorderF=False):
     def _one_or_any_repetition(CharacterSet):
         dfa = DFA()
-        si = dfa.add_transition(dfa.init_state_index, CharacterSet, AcceptanceF=True)
+        si  = dfa.add_transition(dfa.init_state_index, CharacterSet, AcceptanceF=True)
         dfa.add_transition(si, CharacterSet, si)
         return dfa
 

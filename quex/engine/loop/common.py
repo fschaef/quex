@@ -35,7 +35,8 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, Relo
                                 OnBeforeReload         = on_before_reload,
                                 OnReloadFailureDoorId  = OnReloadFailureDoorId,
                                 ReturnStateIndicesOfUntransformedSmF = True,
-                                AlllowInitStateAcceptF = True)
+                                AlllowInitStateAcceptF = True,
+                                CutF                   = not LexemeBorderF)
 
     if LexemeBorderF:
         cmd = Op.GotoDoorIdIfInputPEqualPointer(self.Lazy_DoorIdLoop, E_R.LexemeEnd)
