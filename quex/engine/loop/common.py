@@ -10,7 +10,7 @@ from   quex.blackboard import setup as Setup
 
 def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, ReloadState, 
                               dial_db, OnBeforeEntry=None, OnBeforeReload=None, Engine=None,
-                              ForgetLexemeUponReloadF=False, ModeName=None):
+                              ForgetLexemeUponReloadF=False, ModeName=None, LexemeBorderF=False):
     if Engine is None: Engine = engine.Class_FORWARD()
 
     def _get_dfa_list(DfaCodeList):
@@ -37,9 +37,13 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, Relo
                                 ReturnStateIndicesOfUntransformedSmF = True,
                                 AlllowInitStateAcceptF = True)
 
+    if LexemeBorderF:
+        cmd = Op.GotoDoorIdIfInputPEqualPointer(self.Lazy_DoorIdLoop, E_R.LexemeEnd)
+        _append_Op_to_original_entries(analyzer, cmd, state_indices_before_transformation)
 
     if E_R.LoopRestartP in register_set:
-        _assign_InputP_to_LoopStartP(analyzer, state_indices_before_transformation)
+        cmd = Op.Assign(E_R.LoopRestartP, E_R.InputP)
+        _append_Op_to_original_entries(analyzer, cmd, state_indices_before_transformation)
 
     assert analyzer.state_machine_id == DfaIndex
     return analyzer, register_set
@@ -89,18 +93,23 @@ def _get_OnBeforeReload(dfa_list, ModeName, ForgetLexemeUponReloadF):
 
     return result, register_set
 
-def _assign_InputP_to_LoopStartP(analyzer, state_indices_before_transformation):
+def _append_Op_to_original_entries(analyzer, cmd, state_indices_before_transformation):
+    """Only act on 'untransformed states'. During transformation of the DFA 
+    to a specific encoding extra states may have been introduced. However, the
+    original states represent the borders of characters. The are the places
+    where character-related operations shall happen.
+    """
+    # Sometimes, it is not possible to implement all characters in an encoding.
+    # The according states of un-implemented characters were then removed upon 
+    # transformation into encoding. 
+    # States that correlate to implemented character transitions always remain!
     iterable = [
-        # Sometimes, it is not possible to implement all characters.
-        # According states are then removed. 
-        # States that correlate to implemented character transitions remain!
         analyzer.state_db[si].entry
         for si in state_indices_before_transformation
         if si in analyzer.state_db
     ]
-    cmd_set_loop_restart_p = OpList(Op.Assign(E_R.LoopRestartP, E_R.InputP))
     for entry in iterable:
-        entry.extend_OpList_on_all(cmd_set_loop_restart_p.clone())
+        entry.append_Op_on_all(cmd.clone())
 
 def insertCountCmdList(count_cmd_factory, DfaCodeList, BeatifyF=True):
     """For each entry in 'DfaCodeList' add the column-line number counting commands

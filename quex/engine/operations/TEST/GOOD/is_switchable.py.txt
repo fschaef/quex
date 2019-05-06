@@ -76,12 +76,22 @@
    is_switchable:  False
 
    A: GotoDoorId: { door_id=DoorID(s=2, d=2),  }
+   B: GotoDoorIdIfInputPEqualPointer: { door_id=DoorID(s=1, d=1), pointer=CountReferenceP,  }
+
+   is_switchable:  False
+
+   A: GotoDoorId: { door_id=DoorID(s=2, d=2),  }
    B: GotoDoorId: { door_id=DoorID(s=1, d=1),  }
 
    is_switchable:  False
 
    A: GotoDoorIdIfInputPNotEqualPointer: { door_id=DoorID(s=2, d=2), pointer=CountReferenceP,  }
    B: GotoDoorIdIfInputPNotEqualPointer: { door_id=DoorID(s=1, d=1), pointer=CountReferenceP,  }
+
+   is_switchable:  False
+
+   A: GotoDoorIdIfInputPEqualPointer: { door_id=DoorID(s=2, d=2), pointer=CountReferenceP,  }
+   B: GotoDoorIdIfInputPEqualPointer: { door_id=DoorID(s=1, d=1), pointer=CountReferenceP,  }
 
    is_switchable:  False
 

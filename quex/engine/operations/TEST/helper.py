@@ -52,8 +52,10 @@ example_db = {
     ## The column number is set to 1 at the newline.
     ## So, no the delta add 'column += (p - reference_p) * c' is not necessary.
     E_Op.GotoDoorId:                        [ Op.GotoDoorId(DoorID(33, 44, dial_db)) ],
-    E_Op.GotoDoorIdIfInputPNotEqualPointer: [ Op.GotoDoorIdIfInputPNotEqualPointer(DoorID(33,44, dial_db), 
-                                                                                   E_R.LoopRestartP) ],
+    E_Op.GotoDoorIdIfInputPEqualPointer:    [ Op.GotoDoorIdIfInputPEqualPointer(DoorID(33,44, dial_db), 
+                                                                                E_R.LoopRestartP) ],
+    E_Op.GotoDoorIdIfInputPNotEqualPointer:    [ Op.GotoDoorIdIfInputPNotEqualPointer(DoorID(33,44, dial_db), 
+                                                                                      E_R.LoopRestartP) ],
     E_Op.Assign:                            [ Op.Assign(E_R.InputP, E_R.LexemeStartP) ],
     E_Op.AssignConstant: [ 
         Op.AssignConstant(E_R.InputP, 0), 

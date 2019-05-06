@@ -79,7 +79,11 @@ print
 test(Op.GotoDoorId(DoorID(2,2, dial_db)),
      Op.GotoDoorIdIfInputPNotEqualPointer(DoorID(1,1, dial_db), E_R.CountReferenceP))                
 test(Op.GotoDoorId(DoorID(2,2, dial_db)),
+     Op.GotoDoorIdIfInputPEqualPointer(DoorID(1,1, dial_db), E_R.CountReferenceP))                
+test(Op.GotoDoorId(DoorID(2,2, dial_db)),
      Op.GotoDoorId(DoorID(1,1, dial_db)))                
 test(Op.GotoDoorIdIfInputPNotEqualPointer(DoorID(2,2, dial_db), E_R.CountReferenceP),               
      Op.GotoDoorIdIfInputPNotEqualPointer(DoorID(1,1, dial_db), E_R.CountReferenceP))                
+test(Op.GotoDoorIdIfInputPEqualPointer(DoorID(2,2, dial_db), E_R.CountReferenceP),               
+     Op.GotoDoorIdIfInputPEqualPointer(DoorID(1,1, dial_db), E_R.CountReferenceP))                
 

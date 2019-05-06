@@ -246,6 +246,10 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
         return Op(E_Op.GotoDoorIdIfInputPNotEqualPointer, DoorId, Pointer)
     
     @staticmethod
+    def GotoDoorIdIfInputPEqualPointer(DoorId, Pointer):
+        return Op(E_Op.GotoDoorIdIfInputPEqualPointer, DoorId, Pointer)
+    
+    @staticmethod
     def Assign(TargetRegister, SourceRegister, Condition=None):
         return Op(E_Op.Assign, TargetRegister, SourceRegister, Condition)
     
@@ -515,6 +519,8 @@ def __configure():
     c(E_Op.GotoDoorId,                        ("door_id",), 
                                                (E_R.ThreadOfControl,w))
     c(E_Op.GotoDoorIdIfInputPNotEqualPointer, ("door_id",                              "pointer"),
+                                               (E_R.ThreadOfControl,w), (E_R.InputP,r), (1,r))
+    c(E_Op.GotoDoorIdIfInputPEqualPointer,    ("door_id",                              "pointer"),
                                                (E_R.ThreadOfControl,w), (E_R.InputP,r), (1,r))
     c(E_Op.GotoDoorIdIfCounterEqualZero,      ("door_id",),
                                                (E_R.ThreadOfControl,w), (E_R.Counter,r))
