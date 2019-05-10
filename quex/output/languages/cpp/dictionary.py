@@ -593,7 +593,7 @@ class Language(dict):
                                             self.REGISTER_NAME(Op.content.pointer), 
                                             self.GOTO(Op.content.door_id, dial_db))
         elif Op.id == E_Op.GotoDoorIdIfInputPEqualPointer:
-            return "if( %s != %s ) %s\n" % (self.INPUT_P(), 
+            return "if( %s == %s ) %s\n" % (self.INPUT_P(), 
                                             self.REGISTER_NAME(Op.content.pointer), 
                                             self.GOTO(Op.content.door_id, dial_db))
 

@@ -13,7 +13,7 @@ from   quex.blackboard import Lng
 from   quex.constants  import E_R
 
 @typed(CaMap=CountActionMap)
-def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None, LexemeBorderF=False):
+def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None):
     def _one_or_any_repetition(CharacterSet):
         dfa = DFA()
         si  = dfa.add_transition(dfa.init_state_index, CharacterSet, AcceptanceF=True)
