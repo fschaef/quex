@@ -66,21 +66,22 @@ referenced by ``./``.
 
     ...
     quex_Converter*  converter = quex_Converter_IConv_new("UTF8", NULL);
-    LexerUnicode            lex("example.txt", converter);
+    LexerUnicode     lex("example.txt", converter);
     LexerUnicode_from_file_name(&lex, "example.txt", converter);
     ...
 
-The converter is allocated and constructed by a dedicated ``_new``. It receives
-the input encoding as well as the output encoding name. Once created, a pointer to 
-a ``Converter`` can be passed to the constructor of the lexer. The only difference
-in C is the explicit constructor call, i.e.
+A converter is allocated and constructed by a dedicated ``*_new`` function
+which operates analogously to the C++ new-operator.  It receives the input
+encoding as well as the output encoding name. Once created, a pointer to a
+``Converter`` can be passed to the constructor of the lexer. The only
+difference in C is the explicit constructor call, i.e.
 
 .. code-block:: cpp
     ...
     LexerUnicode_from_file_name(&lex, "example.txt", converter);
     ...
 
-As mentioned earlier, passing a ``NULL`` or a ``nullptr`` instead of a 
+Passing a ``NULL`` or a ``nullptr`` instead of a 
 converter, lets the lexer use a plain lexatom loader. Assuming that
 the engine for ``LexerUtf8`` has been generated with ``--encoding UTF8``,
 then ``LexerUtf8`` can consume the same input relying on plain
