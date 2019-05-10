@@ -30,7 +30,7 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None, Lex
     LOOP_door_id              = DoorID.state_machine_entry(LOOP_sm_id, dial_db)
     ON_RELOAD_FAILURE_door_id = None # Nothing special to be done
     # If nothing matches, leave the skipping loop.
-    EXIT_door_id              = DoorID.continue_without_on_after_match(dial_db)
+    EXIT_door_id = DoorID.continue_without_on_after_match(dial_db)
 
     Lng.debug_unit_name_set("%s:skip" % ModeName)
 
@@ -66,14 +66,14 @@ def do(ModeName, CaMap, CharacterSet, ReloadState, dial_db, EngineType=None, Lex
     # => calls 'Op.PasspartoutCounterCall()'
     count_cmd_factory.run_time_counter_f = True
 
-    analyzer, register_set = dfa_code_list_to_analyzer(dfa_code_list, LOOP_sm_id, 
-                                         ON_RELOAD_FAILURE_door_id,
-                                         ReloadState, dial_db, 
-                                         OnBeforeEntry           = on_before_entry,
-                                         ForgetLexemeUponReloadF = True,
-                                         ModeName                = ModeName,
-                                         Engine                  = engine_type,
-                                         LexemeBorderF           = LexemeBorderF)
+    analyzer, \
+    register_set = dfa_code_list_to_analyzer(dfa_code_list, LOOP_sm_id, 
+                                             ON_RELOAD_FAILURE_door_id,
+                                             ReloadState, dial_db, 
+                                             OnBeforeEntry            = on_before_entry,
+                                             ForgetLexemeUponReloadF  = True,
+                                             ModeName                 = ModeName,
+                                             Engine                   = engine_type)
 
     return [ analyzer ], \
            dfa_code_list_terminals(dfa_code_list, dial_db), \

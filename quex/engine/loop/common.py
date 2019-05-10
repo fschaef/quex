@@ -1,4 +1,5 @@
 from   quex.engine.operations.operation_list          import Op, OpList
+from   quex.engine.analyzer.door_id_address_label     import DoorID
 from   quex.engine.analyzer.terminal.core             import TerminalCmdList
 import quex.engine.state_machine.algorithm.beautifier as     beautifier
 import quex.engine.analyzer.builder                   as     analyzer_generator
@@ -10,7 +11,7 @@ from   quex.blackboard import setup as Setup
 
 def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, ReloadState, 
                               dial_db, OnBeforeEntry=None, OnBeforeReload=None, Engine=None,
-                              ForgetLexemeUponReloadF=False, ModeName=None, LexemeBorderF=False):
+                              ForgetLexemeUponReloadF=False, ModeName=None):
     if Engine is None: Engine = engine.Class_FORWARD()
 
     def _get_dfa_list(DfaCodeList):
@@ -22,7 +23,7 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, Relo
     dfa_list = _get_dfa_list(DfaCodeList)
 
     on_before_reload, \
-    register_set      = _get_OnBeforeReload(dfa_list, ModeName, ForgetLexemeUponReloadF)
+    register_set      = _get_OnBeforeReload(Engine, dfa_list, ModeName, ForgetLexemeUponReloadF)
 
     analyzer, \
     state_indices_before_transformation \
@@ -36,11 +37,12 @@ def dfa_code_list_to_analyzer(DfaCodeList, DfaIndex, OnReloadFailureDoorId, Relo
                                 OnReloadFailureDoorId  = OnReloadFailureDoorId,
                                 ReturnStateIndicesOfUntransformedSmF = True,
                                 AlllowInitStateAcceptF = True,
-                                CutF                   = not LexemeBorderF)
+                                CutF                   = OnReloadFailureDoorId is None)
 
-    if LexemeBorderF:
-        cmd = Op.GotoDoorIdIfInputPEqualPointer(self.Lazy_DoorIdLoop, E_R.LexemeEnd)
-        _append_Op_to_original_entries(analyzer, cmd, state_indices_before_transformation)
+    if Engine.is_CHARACTER_COUNTER():
+        _append_GotoDropOutOnLexemeEnd_to_original_entries(analyzer, 
+                                                           state_indices_before_transformation, 
+                                                           dial_db)
 
     if E_R.LoopRestartP in register_set:
         cmd = Op.Assign(E_R.LoopRestartP, E_R.InputP)
@@ -82,17 +84,39 @@ def _get_on_before_reload_OpList(ModeName, UseLoopRestartF):
 
     return cmd_list, register_set
 
-def _get_OnBeforeReload(dfa_list, ModeName, ForgetLexemeUponReloadF):
-    if ForgetLexemeUponReloadF:
+def _get_OnBeforeReload(Engine, dfa_list, ModeName, ForgetLexemeUponReloadF):
+    if Engine.is_CHARACTER_COUNTER() or not ForgetLexemeUponReloadF:
+        result       = None
+        register_set = set()
+    else:
         use_LoopRestartP_f = any(Setup.buffer_encoding.lexatom_n_per_character_in_state_machine(dfa) != 1 
                                  for dfa in dfa_list)
         result,      \
         register_set = _get_on_before_reload_OpList(ModeName, use_LoopRestartP_f)
-    else:
-        result       = None
-        register_set = set()
 
     return result, register_set
+
+def _append_GotoDropOutOnLexemeEnd_to_original_entries(analyzer, 
+                                                       state_indices_before_transformation,
+                                                       dial_db):
+    """Only act on 'untransformed states'. During transformation of the DFA 
+    to a specific encoding extra states may have been introduced. However, the
+    original states represent the borders of characters. The are the places
+    where character-related operations shall happen.
+    """
+    # Sometimes, it is not possible to implement all characters in an encoding.
+    # The according states of un-implemented characters were then removed upon 
+    # transformation into encoding. 
+    # States that correlate to implemented character transitions always remain!
+    iterable = [
+        (si, analyzer.state_db[si].entry)
+        for si in state_indices_before_transformation
+        if si in analyzer.state_db
+    ]
+    for si, entry in iterable:
+        door_id = analyzer.drop_out_DoorID(si)
+        cmd     = Op.GotoDoorIdIfInputPEqualPointer(door_id, E_R.LexemeEnd)
+        entry.append_Op_on_all(cmd.clone())
 
 def _append_Op_to_original_entries(analyzer, cmd, state_indices_before_transformation):
     """Only act on 'untransformed states'. During transformation of the DFA 
