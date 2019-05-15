@@ -374,10 +374,10 @@ def my_own_mr_unit_test_function(SourceCode, EndStr,
     else:
         counter_print_str = ""
 
-    if CounterReferencePDefF:
-        counter_reference_p_def = "QUEX_TYPE_LEXATOM* count_reference_p = NULL;"
-    else:
-        counter_reference_p_def = ""
+#if CounterReferencePDefF:
+    counter_reference_p_def = "QUEX_TYPE_LEXATOM* count_reference_p = NULL;"
+#    else:
+#        counter_reference_p_def = ""
 
 
 

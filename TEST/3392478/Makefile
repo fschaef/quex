@@ -4,7 +4,7 @@ include ../Makefile.lexer
 .SECONDARY:Simple/Simple.c 
 
 test: Simple/Simple.c ../lexer.c
-	$(LDC) $^ -o $@ -DPRINT_LINE_COLUMN_NUMBER -DPRINT_TOKEN                  
+	$(LDC) -ggdb $^ -o $@ -DPRINT_LINE_COLUMN_NUMBER -DPRINT_TOKEN                  
 
 Simple/Simple.c: test.qx
 	$(QUEX_PATH)/quex-exe.py \

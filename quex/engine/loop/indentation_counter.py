@@ -88,13 +88,14 @@ def do(ModeName, CaMap, IndentationSetup, ReloadState, dial_db):
     INDENTATION_analyzer, register_set0       = dfa_code_list_to_analyzer(INDENTATION_dfa_code_list, INDENTATION_sm_idx, 
                                                            ON_RELOAD_FAILURE_door_id,
                                                            reload_state, dial_db, 
-                                                           OnBeforeEntry  = on_before_entry,
+                                                           OnBeforeEntry           = on_before_entry,
                                                            ForgetLexemeUponReloadF = True,
-                                                           ModeName = ModeName)
+                                                           ModeName                = ModeName)
     reload_state               = INDENTATION_analyzer.reload_state
     AFTER_INDENTATION_analyzer, register_set1 = dfa_code_list_to_analyzer(AFTER_INDENTATION_dfa_code_list, AFTER_INDENTATION_sm_idx, 
                                                            ON_RELOAD_FAILURE_door_id,
-                                                           reload_state, dial_db, ModeName=ModeName)
+                                                           reload_state, dial_db, 
+                                                           ModeName=ModeName)
 
     analyzer_list = [ INDENTATION_analyzer, AFTER_INDENTATION_analyzer ]
     terminal_list = dfa_code_list_terminals(

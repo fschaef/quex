@@ -1,13 +1,12 @@
 /* analyzer_function */ Simple_Y_analyzer_function
 /* analyzer_function */ Simple_X_analyzer_function
-__quex_debug_template_state("Y::Counter", 360, state_key);
+__quex_debug_template_state("Y:skip", 377, state_key);
 Simple_Y_analyzer_function(struct Simple_tag* me) 
-__quex_debug_path_walker_state("Y:Core", 381, path_walker_381_path_base, path_iterator);
-__quex_debug_template_state("Y:Core", 382, state_key);
+__quex_debug_path_walker_state("Y:Core", 397, path_walker_397_path_base, path_iterator);
+__quex_debug_template_state("Y:Core", 398, state_key);
 Simple_X_analyzer_function(struct Simple_tag* me) 
-__quex_debug_path_walker_state("X:Core", 463, path_walker_463_path_base, path_iterator);
-__quex_debug_path_walker_state("X:Core", 464, path_walker_464_path_base, path_iterator);
-__quex_debug_path_walker_state("X:Core", 465, path_walker_465_path_base, path_iterator);
-__quex_debug_template_state("X:Core", 466, state_key);
-__quex_debug_template_state("X:Core", 467, state_key);
+__quex_debug_path_walker_state("X:Core", 479, path_walker_479_path_base, path_iterator);
+__quex_debug_path_walker_state("X:Core", 480, path_walker_480_path_base, path_iterator);
+__quex_debug_path_walker_state("X:Core", 481, path_walker_481_path_base, path_iterator);
+__quex_debug_template_state("X:Core", 485, state_key);
 ## Compile: No output is good output

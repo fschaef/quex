@@ -62,7 +62,7 @@ def get(CaMap, ModeName):
 
     door_id_return = dial_db.new_door_id()
 
-    if True:
+    if False:
         analyzer_list,         \
         terminal_list,         \
         dummy,                 \
@@ -81,10 +81,12 @@ def get(CaMap, ModeName):
         terminal_list,        \
         dummy,                \
         required_register_set = skip_character_set.do(ModeName, CaMap, 
-                                                      ReloadState  = None,
-                                                      CharacterSet = Setup.buffer_encoding.source_set, 
-                                                      dial_db      = dial_db,
-                                                      EngineType   = engine.CHARACTER_COUNTER)
+                                                      ReloadState   = None,
+                                                      CharacterSet  = Setup.buffer_encoding.source_set, 
+                                                      dial_db       = dial_db,
+                                                      EngineType    = engine.CHARACTER_COUNTER, 
+                                                      EXIT_door_id  = door_id_return,
+                                                      EnforceConstCountTermsF = True)
 
     code = generator.do_analyzer_list(analyzer_list)
 
@@ -119,18 +121,26 @@ def __frame(FunctionName, CodeTxt, IteratorName, DoorIdReturn, dial_db):
 
         # Following function refers to the global 'variable_db'
         txt.append(Lng.VARIABLE_DEFINITIONS(variable_db))
-        txt.extend([
-            "#ifdef QUEX_OPTION_DEBUG_SHOW_EXT\n",
-            "    QUEX_TYPE_LEXATOM** position = (QUEX_TYPE_LEXATOM**)0;\n",
-            "    const size_t        PositionRegisterN = 0;\n",
-            "#endif\n"
-        ])
+
+        if "PositionRegisterN" not in variable_db.get():
+            txt.extend([
+                "#ifdef QUEX_OPTION_DEBUG_SHOW_EXT\n",
+                "    QUEX_TYPE_LEXATOM** position = (QUEX_TYPE_LEXATOM**)0;\n",
+                "    const size_t        PositionRegisterN = 0;\n",
+                "#endif\n"
+            ])
+            txt.extend([
+                "    (void)me;\n",
+                "#ifdef QUEX_OPTION_DEBUG_SHOW_EXT\n",
+                "    (void)position; (void)PositionRegisterN;\n",
+                "#endif\n",
+            ])
+        else:
+            txt.append(
+                "    (void)position; (void)PositionRegisterN;\n"
+            )
 
         txt.extend([
-            "    (void)me;\n",
-            "#ifdef QUEX_OPTION_DEBUG_SHOW_EXT\n",
-            "    (void)position; (void)PositionRegisterN;\n",
-            "#endif\n",
              Lng.COUNTER_SHIFT_VALUES(),
             "%s" % Lng.ML_COMMENT("Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)\n"
                                   "=> Caller does not need to check\n"
@@ -168,6 +178,7 @@ def __frame(FunctionName, CodeTxt, IteratorName, DoorIdReturn, dial_db):
              "%s\n" % Lng.LABEL(DoorIdReturn)
            + "%s\n" % Lng.COMMENT("Assert: lexeme in codec's character boundaries.") \
            + "     __quex_assert(%s == LexemeEnd);\n" % IteratorName \
+           + "    me->buffer._lexeme_start_p = LexemeBegin;\n" \
            + "    return;\n" \
            + "".join(generator.do_state_router(dial_db)) \
            + "%s\n" % Lng.UNDEFINE("self")

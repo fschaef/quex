@@ -56,22 +56,25 @@ aux_db = {
 }
 
 class CountCmdFactory(object):
-    __slots__ = ("run_time_counter_f", "mode_name", "ca_map", "allow_constant_terms_f")
+    __slots__ = ("run_time_counter_f", "mode_name", "ca_map", 
+                 "allow_constant_terms_f", "insert_shift_commands_f")
     @typed(ModeName=(str, unicode), ExcludeConstTermsF=bool)
-    def __init__(self, ModeName, CaMap, AllowConstTermsF):
-        self.run_time_counter_f     = False
-        self.mode_name              = ModeName
-        self.ca_map                 = CaMap
-        self.allow_constant_terms_f = AllowConstTermsF
+    def __init__(self, ModeName, CaMap, AllowConstTermsF, InsertShiftCommandsF=True):
+        self.run_time_counter_f      = False
+        self.mode_name               = ModeName
+        self.ca_map                  = CaMap
+        self.allow_constant_terms_f  = AllowConstTermsF
+        self.insert_shift_commands_f = InsertShiftCommandsF
 
-    def get(self, Dfa):
+    def get(self, Dfa, InsertShiftCommandsF=True):
         if Dfa is None: return []
         lcci                = SmLineColumnCountInfo(self.ca_map, Dfa, False, 
                                                     Setup.buffer_encoding,
                                                     AllowConstTermsF=self.allow_constant_terms_f)
         run_time_counter_f, \
         cmd_list            = SmLineColumnCountInfo.get_OpList(lcci, 
-                                                               ModeName=self.mode_name)
+                                                               ModeName=self.mode_name, 
+                                                               InsertShiftCommandsF=self.insert_shift_commands_f)
         self.run_time_counter_f |= run_time_counter_f
         return cmd_list
 

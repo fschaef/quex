@@ -120,20 +120,18 @@ class SmLineColumnCountInfo(object):
             self.grid_step_size_by_lexeme_length     = 0
             self.run_time_counter_required_f         = False
         else:
-            def _real(Object, ValueOfVirginity=0):
+            def _real(Object, ValueOfVirginity):
                 if   Object.value == E_Count.VIRGIN: return ValueOfVirginity
                 elif Object.value == E_Count.NONE:   return 0
                 return Object.value
 
-            self.line_n_increment                    = _real(result.line_n_increment)
-            self.line_n_increment_by_lexeme_length   = _real(Count.line_n_increment_by_lexeme_length)
-            self.column_index                        = _real(result.column_index, 
-                                                             ValueOfVirginity=E_Count.VOID)
-            self.column_n_increment                  = _real(result.column_n_increment)
-            self.column_n_increment_by_lexeme_length = _real(Count.column_n_increment_by_lexeme_length)
-            self.grid_step_n                         = _real(result.grid_step_n)
-            self.grid_step_size_by_lexeme_length     = _real(Count.grid_step_size_by_lexeme_length,
-                                                             ValueOfVirginity=E_Count.VOID)
+            self.line_n_increment                    = _real(result.line_n_increment,                   0)
+            self.line_n_increment_by_lexeme_length   = _real(Count.line_n_increment_by_lexeme_length,   0)
+            self.column_index                        = _real(result.column_index,                       E_Count.VOID)
+            self.column_n_increment                  = _real(result.column_n_increment,                 0)
+            self.column_n_increment_by_lexeme_length = _real(Count.column_n_increment_by_lexeme_length, 0)
+            self.grid_step_n                         = _real(result.grid_step_n,                        0)
+            self.grid_step_size_by_lexeme_length     = _real(Count.grid_step_size_by_lexeme_length,     E_Count.VOID)
 
             if CodecTrafoInfo is not None and CodecTrafoInfo.variable_character_sizes_f():
                 self._consider_variable_character_sizes(SM, CodecTrafoInfo)
@@ -141,6 +139,9 @@ class SmLineColumnCountInfo(object):
             self.run_time_counter_required_f = self.__run_time_counter_required_f()
 
     def __run_time_counter_required_f(self):
+        if (    self.grid_step_size_by_lexeme_length != 0 \
+            and self.grid_step_size_by_lexeme_length != E_Count.VOID):
+            return False
         if (    self.line_n_increment_by_lexeme_length     == E_Count.VOID \
             and self.line_n_increment                      == E_Count.VOID):
             return True
@@ -152,7 +153,7 @@ class SmLineColumnCountInfo(object):
             return False
 
     @classmethod
-    def get_OpList(cls, LCCI, ModeName):
+    def get_OpList(cls, LCCI, ModeName, InsertShiftCommandsF=True):
         """RETURN: [0] Verdict
                    [1] CounterCode
 
@@ -189,7 +190,9 @@ class SmLineColumnCountInfo(object):
         # Column and line counts must be shifted (begin=end) even if only
         # columns are counted. For example, even if only columns are modified
         # the old line_number_at_begin must be adapted to the current.
-        cmd_list = [ Op.ColumnCountShift() , Op.LineCountShift() ]
+        cmd_list = []
+        if InsertShiftCommandsF:
+            cmd_list.extend([Op.ColumnCountShift() , Op.LineCountShift()])
 
         # -- Line Number Count
         offset, factor = get_offset(LCCI.line_n_increment, 
@@ -219,7 +222,6 @@ class SmLineColumnCountInfo(object):
                 cmd_list.append(Op.ColumnCountAdd(offset, factor))
 
         return False, cmd_list
-
 
     def _consider_variable_character_sizes(self, SM, CodecTrafoInfo):
         """UTF8 and UTF16 counters may have different numbers of chunks that

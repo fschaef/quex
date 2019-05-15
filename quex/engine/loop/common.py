@@ -1,7 +1,8 @@
 from   quex.engine.operations.operation_list          import Op, OpList
-from   quex.engine.analyzer.door_id_address_label     import DoorID
 from   quex.engine.analyzer.terminal.core             import TerminalCmdList
+from   quex.engine.misc.tools                         import typed
 import quex.engine.state_machine.algorithm.beautifier as     beautifier
+from   quex.engine.analyzer.terminal.factory          import CountCmdFactory
 import quex.engine.analyzer.builder                   as     analyzer_generator
 import quex.engine.analyzer.engine_supply_factory     as     engine
 from   quex.constants                                 import E_R
@@ -136,6 +137,7 @@ def _append_Op_to_original_entries(analyzer, cmd, state_indices_before_transform
     for entry in iterable:
         entry.append_Op_on_all(cmd.clone())
 
+@typed(count_cmd_factory=CountCmdFactory)
 def insertCountCmdList(count_cmd_factory, DfaCodeList, BeatifyF=True):
     """For each entry in 'DfaCodeList' add the column-line number counting commands
     to the list which are appropriate for the according DFA. 
