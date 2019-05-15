@@ -147,15 +147,11 @@ class CountAction(namedtuple("CountAction", ("cc_type", "value", "extra_value", 
 class CountActionMap(list):
     """Map: NumberSet --> CountAction
     """
-    @staticmethod
-    def from_list(NsCaList):
+    def clone(self):
         result = CountActionMap()
-        for entry in NsCaList:
+        for entry in self:
             result.append(entry)
         return result
-
-    def clone(self):
-        return CountActionMap.from_list([(x[0].clone(), x[1]) for x in self])
 
     def prune(self, SuperSet):
         """Prune all NumberSets in the CountActionMap, so that they fit in the 

@@ -200,14 +200,13 @@ class IndentationCount_Prep(CountBase_Prep):
     def specify(self, identifier, pattern, sr):
         sm = pattern.extract_sm()
         if   identifier == "whitespace": 
-            self.__specify(self.sm_whitespace, sm, E_CharacterCountType.WHITESPACE, sr)
+            self.__specify(self.sm_whitespace, sm, sr)
         elif identifier == "bad":        
-            self.__specify(self.sm_badspace, sm, E_CharacterCountType.BAD, sr)
+            self.__specify(self.sm_badspace, sm, sr)
         elif identifier == "newline":    
-            self.__specify(self.sm_newline, sm, E_CharacterCountType.X_BEGIN_NEWLINE, sr)
+            self.__specify(self.sm_newline, sm, sr)
         elif identifier == "suppressor": 
-            self.__specify(self.sm_newline_suppressor, sm, 
-                           E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR, sr)
+            self.__specify(self.sm_newline_suppressor, sm , sr)
         elif identifier == "suspend":    
             self.__specify_suspend(sm, sr)
         else:                            
@@ -215,7 +214,7 @@ class IndentationCount_Prep(CountBase_Prep):
         return True
 
     @typed(sr=SourceRef)
-    def __specify(self, member_ref, Sm, CountType, sr):
+    def __specify(self, member_ref, Sm, sr):
         assert Sm is not None 
         _error_if_defined_before(member_ref, sr)
 
@@ -231,7 +230,7 @@ class IndentationCount_Prep(CountBase_Prep):
             error.log("at this place.", before.sr)
 
         sm_suspend = SourceRefObject("suspend", None)
-        self.__specify(sm_suspend, Sm, E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE, sr)
+        self.__specify(sm_suspend, Sm, sr)
         self.sm_suspend_list.append(sm_suspend)
 
     def __sm_newline_default(self):
@@ -366,23 +365,6 @@ class CountActionMap_Prep(object):
         self.__map  = CountActionMap()
         self.__else = None
 
-    def finalize(self, GlobalMin, GlobalMax, SourceReference, ForLineColumnCountF=False):
-        """After all count commands have been assigned to characters, the 
-        remaining character set can be associated with the 'else-CountAction'.
-        """
-        if self.__else is None: 
-            else_cmd = CountAction(E_CharacterCountType.COLUMN, 1, SourceRef_DEFAULT)
-            error.warning("No '\else' defined in counter setup. Assume '\else => columns 1;'", SourceReference, 
-                          SuppressCode=NotificationDB.warning_counter_setup_without_else)
-        else:                   
-            else_cmd = self.__else
-        
-        remaining_set = self.get_remaining_set(GlobalMin, GlobalMax)
-        if not remaining_set.is_empty():
-            self.__map.append((remaining_set, else_cmd))
-
-        return self.__map
-
     @typed(sr=SourceRef, Identifier=E_CharacterCountType)
     def define_else(self, CC_Type, Value, sr):
         """Define the '\else' character set which is resolved AFTER everything has been 
@@ -444,6 +426,23 @@ class CountActionMap_Prep(object):
             elif not character_set.has_intersection(CharSet): continue
             return before
         return None
+
+    def finalize(self, GlobalMin, GlobalMax, SourceReference, ForLineColumnCountF=False):
+        """After all count commands have been assigned to characters, the 
+        remaining character set can be associated with the 'else-CountAction'.
+        """
+        if self.__else is None: 
+            else_cmd = CountAction(E_CharacterCountType.COLUMN, 1, SourceRef_DEFAULT)
+            error.warning("No '\else' defined in counter setup. Assume '\else => columns 1;'", SourceReference, 
+                          SuppressCode=NotificationDB.warning_counter_setup_without_else)
+        else:                   
+            else_cmd = self.__else
+        
+        remaining_set = self.get_remaining_set(GlobalMin, GlobalMax)
+        if not remaining_set.is_empty():
+            self.__map.append((remaining_set, else_cmd))
+
+        return self.__map
 
     def __get_remaining_set(self):
         ignored = (E_CharacterCountType.BAD, 
