@@ -269,11 +269,6 @@ class CountActionMap(list):
         else:
             return float(column_incr_per_character) / chunk_n_per_character
 
-    def union_of_all(self):
-        return NumberSet.from_union_of_iterable(
-            number_set for number_set, ca in self
-        )
-
     def is_equal(self, Other):
         if len(self) != len(Other):
             return False

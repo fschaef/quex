@@ -801,10 +801,6 @@ class DFA(object):
         if max_length == -1: return None
         else:                return max_length
 
-    def iterable_init_state_transitions(self):
-        for target_si, trigger_set in self.get_init_state().target_map:
-            yield target_si, trigger_set
-
     def clean_up(self):
         # Delete states which are not connected from the init state.
         self.delete_orphaned_states()

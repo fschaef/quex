@@ -1,3 +1,23 @@
+# PURPOSE: Skipper for range limitted regions in the input stream
+#
+# This module generates skippers which are determined by patterns that open
+# and close nested ranges of skipped characters.
+#
+# Skipping can happen either from an opening delimiter to a closing delimiter
+# (e.g '/*' to '*/' in the C-Language), or even nested ranges are admissible.
+# Without nesting, only closing delimiters are considered and the skipping ends
+# as soon as such a closing delimiter is found.  With nested ranges, opening 
+# delimiters are detected and increment the 'nesting level'. Closing delimiters
+# decrement the nesting level. With nested range skipping, the skipping only 
+# stops when the nesting level is zero.
+#
+# Additionally, 'suppressor' patterns can be specified. If a 'suppressor'
+# pattern appears before an opener or a closer, it is ignored. For example
+# given a suppressor '\' and a closer '\n' (newline), skipping only stops
+# at newline, if and only if it is not preceeded by '\'.
+#
+# (C) Frank-Rene Schaefer; Licence MIT
+#______________________________________________________________________________
 from   quex.engine.analyzer.terminal.factory                import CountCmdFactory
 from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.loop.common                              import dfa_code_list_to_analyzer, \
@@ -24,11 +44,17 @@ def do(ModeName, CaMap,
        OpenerSuppressorPattern, CloserSuppressorPattern,
        DoorIdExit, ReloadState, dial_db, 
        NestedF=True):
+    """
+    RETURNS: [0][0] Analyzer that eats the first character of an opener/closer
+                     or iterates on remaining characters.
+             [0][1] Analyzer that detects delimiters. 
+             [1] Terminals
+             [2] Required set of registers
+             [3] Flag, indiciating whether dynamic run-time counting is required.
+    """
 
-    if NestedF:
-        Lng.debug_unit_name_set("%s:skip_nested_range" % ModeName)
-    else:
-        Lng.debug_unit_name_set("%s:skip_range" % ModeName)
+    if NestedF: Lng.debug_unit_name_set("%s:skip_nested_range" % ModeName)
+    else:       Lng.debug_unit_name_set("%s:skip_range" % ModeName)
 
     def _get_finalized_sm(P, CaMap):
         if P is None: return

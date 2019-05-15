@@ -137,7 +137,7 @@ def _get_dfa_code_list(multi_step_character_set_list,
                        LOOP_door_id,
                        EXIT_door_id, 
                        name):
-    """Generate a list of (dfa, code
+    """Generate a list of (dfa, name, count_flag, cmd_list)
     """
     def _one_or_any_repetition(CharacterSet):
         dfa = DFA()

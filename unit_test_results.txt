@@ -1823,21 +1823,6 @@ quex/engine/loop/TEST                                                <no date>
                        InAndOut ......................................[OK]
                        NoDents .......................................[OK]
 
- * Loop:
-
-    Get All Analyzers.
-        loop-get_analazer_list.py appendix ...........................[OK]
-                                  appendix-wot .......................[OK]
-                                  loop ...............................[OK]
-                                  non-const ..........................[OK]
-    Get Loop Map.
-        loop-get_loop_map.py AppendixI ...............................[OK]
-                             AppendixNoI .............................[OK]
-                             Plain ...................................[OK]
-                             Split ...................................[OK]
-    combine_intersecting_character_sets
-        loop-combine_intersecting_character_sets.py ..................[OK]
-
  * Skip-Characters:
 
     UTF8 Engine -- Varrying Buffer Size
@@ -3645,7 +3630,7 @@ SUMMARY:
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-           32      [OK] .........../loop/TEST                                         
+           23      [OK] .........../loop/TEST                                         
            14      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
@@ -3673,6 +3658,6 @@ SUMMARY:
     | |_ / _` | | / __| | | | | '_ \ / __/ _ \
     |  _| (_| | | \__ \ | |_| | | | | (_|  __/
     |_|  \__,_|_|_|___/  \___/|_| |_|\___\___|
-                                                                   (1840 tests)
+                                                                   (1831 tests)
 
 ===============================================================================

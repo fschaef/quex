@@ -3,7 +3,6 @@
 _______________________________________________________________________________
 """
 import quex.output.core.base                        as     generator
-import quex.engine.loop.core                        as     loop
 import quex.engine.analyzer.engine_supply_factory   as     engine
 
 from   quex.output.core.variable_db                 import variable_db
@@ -62,31 +61,16 @@ def get(CaMap, ModeName):
 
     door_id_return = dial_db.new_door_id()
 
-    if False:
-        analyzer_list,         \
-        terminal_list,         \
-        dummy,                 \
-        dummy,                 \
-        required_register_set, \
-        dummy                  = loop.do(CaMap, 
-                                         OnLoopExitDoorId   = door_id_return,
-                                         LexemeEndCheckF    = True,
-                                         EngineType         = engine.CHARACTER_COUNTER, 
-                                         dial_db            = dial_db,
-                                         ModeName           = ModeName, 
-                                         CutSignalLexatomsF = False)
-
-    else:
-        analyzer_list,        \
-        terminal_list,        \
-        dummy,                \
-        required_register_set = skip_character_set.do(ModeName, CaMap, 
-                                                      ReloadState   = None,
-                                                      CharacterSet  = Setup.buffer_encoding.source_set, 
-                                                      dial_db       = dial_db,
-                                                      EngineType    = engine.CHARACTER_COUNTER, 
-                                                      EXIT_door_id  = door_id_return,
-                                                      EnforceConstCountTermsF = True)
+    analyzer_list,        \
+    terminal_list,        \
+    dummy,                \
+    required_register_set = skip_character_set.do(ModeName, CaMap, 
+                                                  ReloadState   = None,
+                                                  CharacterSet  = Setup.buffer_encoding.source_set, 
+                                                  dial_db       = dial_db,
+                                                  EngineType    = engine.CHARACTER_COUNTER, 
+                                                  EXIT_door_id  = door_id_return,
+                                                  EnforceConstCountTermsF = True)
 
     code = generator.do_analyzer_list(analyzer_list)
 
