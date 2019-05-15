@@ -430,13 +430,8 @@ class CountActionMap_Prep(object):
         return self.__map
 
     def __get_remaining_set(self):
-        ignored = (E_CharacterCountType.BAD, 
-                   E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR, 
-                   E_CharacterCountType.X_BEGIN_NEWLINE, 
-                   E_CharacterCountType.X_END_NEWLINE) 
         result  = NumberSet()
         for character_set, info in self.__map:
-            if info.cc_type in ignored: continue
             result.unite_with(character_set)
         return result.get_complement(Setup.buffer_encoding.source_set)
 
@@ -520,19 +515,10 @@ def LineColumnCount_Default():
 def _error_set_intersection(CcType, Before, sr):
     global cc_type_name_db
 
-    note_f = False
-    if    CcType         == E_CharacterCountType.X_END_NEWLINE \
-       or Before.cc_type == E_CharacterCountType.X_END_NEWLINE:
-        note_f = True
-
     error.log("The character set defined in '%s' intersects" % (cc_type_name_db[CcType]),
               sr, DontExitF=True, WarningF=False)
     error.log("with '%s' at this place." % cc_type_name_db[Before.cc_type], 
-              Before.sr, DontExitF=note_f, WarningF=False)
-
-    if note_f:
-        error.log("Note, for example, 'newline' cannot end with a character which is subject\n"
-                  "to indentation counting (i.e. 'space' or 'grid').", sr)
+              Before.sr, DontExitF=False, WarningF=False)
 
 def _error_if_defined_before(Before, sr):
     if not Before.set_f(): return
