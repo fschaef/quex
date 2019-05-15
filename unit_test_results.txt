@@ -912,7 +912,7 @@ quex/input/TEST                                                      <no date>
                      smt .............................................[OK]
  * Parse Counter Setup
         counter_setup.py basic .......................................[OK]
-                         intersection ................................[OK]
+                         intersection ..............................[FAIL]
                          intersection-2 ..............................[OK]
                          non-numeric .................................[OK]
                          twice .......................................[OK]
@@ -979,10 +979,12 @@ quex/input/TEST                                                      <no date>
                         Some-2 .......................................[OK]
                         Twice ........................................[OK]
                         Twice-2 ......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] counter_setup.py _ intersection
 ===============================================================================
                                                                                
                   Acceptance Conditions: Begin/End of Stream                   
@@ -1012,14 +1014,14 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that 'Lexeme' macro is not used.
         no-use-of-lexeme-macro.sh ....................................[OK]
  * Check that there are no trailing unused Enum Values
-        no-unused-enum-values.py .....................................[OK]
+        no-unused-enum-values.py ...................................[FAIL]
  * Checking GIT status
         git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ............................................[OK]
+        pyflakes-check.sh ..........................................[FAIL]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1036,7 +1038,9 @@ quex/TESTS/code/TEST                                                 <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
+    [FAIL] no-unused-enum-values.py
     [FAIL] git-status.sh
+    [FAIL] pyflakes-check.sh
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -3596,7 +3600,7 @@ SUMMARY:
         1  59    [FAIL] ..../Cpp/TEST                                                 
            19      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        1  10    [FAIL] ........../code/TEST                                          
+        3  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3646,7 +3650,7 @@ SUMMARY:
            39      [OK] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
-           58      [OK] ..../input/TEST                                               
+        1  58    [FAIL] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
            36      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
@@ -3655,11 +3659,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _       _____          _          
-    |  ___|_ _(_) |___  |_   _|_      _(_) ___ ___ 
-    | |_ / _` | | / __|   | | \ \ /\ / / |/ __/ _ \
-    |  _| (_| | | \__ \   | |  \ V  V /| | (__| __/
-    |_|  \__,_|_|_|___/   |_|   \_/\_/ |_|\___\___|
+     _____     _ _          ____             
+    |  ___|_ _(_) |___     | ___|      __  __
+    | |_ / _` | | / __|    |___ \      \ \/ /
+    |  _| (_| | | \__ \     ___) |      >  < 
+    |_|  \__,_|_|_|___/    |____/      /_/\_\
                                                                    (1831 tests)
 
 ===============================================================================

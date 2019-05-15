@@ -31,26 +31,14 @@ from   operator        import itemgetter
 from   itertools       import izip
 
 cc_type_db = {
-    "columns":                   E_CharacterCountType.COLUMN,
-    "lines":                     E_CharacterCountType.LINE,
-    "space":                     E_CharacterCountType.COLUMN,  # still needed?
-    "grid":                      E_CharacterCountType.GRID,
-    "newline":                   E_CharacterCountType.LINE,
-    "bad":                       E_CharacterCountType.BAD,
-    "whitespace":                E_CharacterCountType.WHITESPACE,
-    # Following are only webbed into the 'CA_Map' to detect overlaps:
-    "begin(newline suppressor)": E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR,
-    "begin(newline)":            E_CharacterCountType.X_BEGIN_NEWLINE,
-    "suspend trigger":           E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE,
-    "end(newline)":              E_CharacterCountType.X_END_NEWLINE,
+    "columns":  E_CharacterCountType.COLUMN,
+    "lines":    E_CharacterCountType.LINE,
+    "grid":     E_CharacterCountType.GRID,
 }
 
 cc_type_name_db = dict((value, key) for key, value in cc_type_db.iteritems())
 
 count_operation_db_without_reference = {
-    E_CharacterCountType.BAD:    lambda Parameter, Dummy=None, Dummy2=None: [ 
-        Op.GotoDoorId(Parameter)
-    ],
     E_CharacterCountType.COLUMN: lambda Parameter, Dummy=None, Dummy2=None: [
         Op.ColumnCountAdd(Parameter)
     ],
@@ -61,25 +49,9 @@ count_operation_db_without_reference = {
         Op.LineCountAdd(Parameter),
         Op.AssignConstant(E_R.Column, 1),
     ],
-    E_CharacterCountType.LOOP_ENTRY: lambda Parameter, Dummy=None, Dummy2=None: [ 
-    ],
-    E_CharacterCountType.LOOP_EXIT: lambda Parameter, Dummy=None, Dummy2=None: [ 
-    ],
-    E_CharacterCountType.COLUMN_BEFORE_APPENDIX_SM: lambda Parameter, ColumnNPerCodeUnit, ColumnAdd: [
-        Op.ColumnCountAdd(ColumnAdd)
-    ],
-    E_CharacterCountType.BEFORE_RELOAD: lambda Parameter, Dummy=None, Dummy2=None: [ 
-    ],
-    E_CharacterCountType.AFTER_RELOAD: lambda Parameter, Dummy=None, Dummy2=None: [ 
-    ],
 }
 
 count_operation_db_with_reference = {
-    E_CharacterCountType.BAD:    lambda Parameter, ColumnNPerCodeUnit, Dummy=None: [
-        Op.ColumnCountReferencePDeltaAdd(E_R.InputP, ColumnNPerCodeUnit, False),
-        Op.ColumnCountReferencePSet(E_R.InputP),
-        Op.GotoDoorId(Parameter) 
-    ],
     E_CharacterCountType.COLUMN: lambda Parameter, ColumnNPerCodeUnit, Dummy=None: [
     ],
     E_CharacterCountType.GRID:   lambda Parameter, ColumnNPerCodeUnit, Dummy=None: [
@@ -91,36 +63,6 @@ count_operation_db_with_reference = {
         Op.LineCountAdd(Parameter),
         Op.AssignConstant(E_R.Column, 1),
         Op.ColumnCountReferencePSet(E_R.InputP)
-    ],
-    E_CharacterCountType.LOOP_ENTRY: lambda Parameter, ColumnNPerCodeUnit, Dummy=None: [ 
-        Op.ColumnCountReferencePSet(Parameter) 
-    ],
-    E_CharacterCountType.LOOP_EXIT: lambda Parameter, ColumnNPerCodeUnit, Dummy=None: [ 
-        Op.ColumnCountReferencePDeltaAdd(Parameter, ColumnNPerCodeUnit, False) 
-    ],
-    E_CharacterCountType.COLUMN_BEFORE_APPENDIX_SM: lambda Parameter, ColumnNPerCodeUnit, Dummy=None: [
-        Op.ColumnCountReferencePDeltaAdd(Parameter, ColumnNPerCodeUnit, False),
-        Op.ColumnCountReferencePSet(E_R.InputP)
-    ],
-    # BEFORE RELOAD:                                            input_p
-    #                                                           |
-    #                [ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]
-    #                                            |
-    #                                            reference_p
-    #    
-    #     column_n += (input_p - reference_p) * ColumnNPerCodeUnit
-    #
-    #  AFTER RELOAD:  input_p
-    #                 |
-    #                [ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]
-    #                 |
-    #                 reference_p                                   
-    #       
-    E_CharacterCountType.BEFORE_RELOAD: lambda Parameter, ColumnNPerCodeUnit, Dummy=None: [ 
-        Op.ColumnCountReferencePDeltaAdd(Parameter, ColumnNPerCodeUnit, False) 
-    ],
-    E_CharacterCountType.AFTER_RELOAD: lambda Parameter, ColumnNPerCodeUnit, Dummy=None: [ 
-        Op.ColumnCountReferencePSet(Parameter) 
     ],
 }
 

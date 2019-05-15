@@ -390,22 +390,8 @@ class CountActionMap_Prep(object):
         of the new candidate certain count commands may be tolerated, i.e. 
         their intersection is not considered.
         """
-        intersection_tolerated = {
-            E_CharacterCountType.COLUMN:                     (),
-            E_CharacterCountType.GRID:                       (),
-            E_CharacterCountType.LINE:                       (),
-            E_CharacterCountType.WHITESPACE:                 (),
-            E_CharacterCountType.BAD:                        (), 
-            # Only to detect interference
-            E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR: (),
-            E_CharacterCountType.X_BEGIN_NEWLINE:            (E_CharacterCountType.X_END_NEWLINE,),
-            E_CharacterCountType.X_END_NEWLINE:              (E_CharacterCountType.X_BEGIN_NEWLINE,),
-            E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE: (), 
-        }[CcType]
-
-        interferer = self.find_occupier(CharSet, Tolerated=intersection_tolerated)
-        if interferer is None:
-            return
+        interferer = self.find_occupier(CharSet)
+        if interferer is None: return
         _error_set_intersection(CcType, interferer, sr)
 
     def get_remaining_set(self, GlobalMin, GlobalMax):
@@ -417,13 +403,12 @@ class CountActionMap_Prep(object):
         result.cut_greater_or_equal(GlobalMax)
         return result
 
-    def find_occupier(self, CharSet, Tolerated):
+    def find_occupier(self, CharSet):
         """Find a command that occupies the given CharSet, at least partly.
            RETURN: None, if no such occupier exists.
         """
         for character_set, before in self.__map:
-            if   before.cc_type in Tolerated:                 continue
-            elif not character_set.has_intersection(CharSet): continue
+            if not character_set.has_intersection(CharSet): continue
             return before
         return None
 
@@ -540,19 +525,7 @@ def _error_set_intersection(CcType, Before, sr):
        or Before.cc_type == E_CharacterCountType.X_END_NEWLINE:
         note_f = True
 
-    prefix = {
-        E_CharacterCountType.COLUMN:                     "",
-        E_CharacterCountType.GRID:                       "",
-        E_CharacterCountType.LINE:                       "",
-        E_CharacterCountType.BAD:                        "",
-        E_CharacterCountType.WHITESPACE:                 "",
-        E_CharacterCountType.X_BEGIN_NEWLINE_SUPPRESSOR: "beginning ",
-        E_CharacterCountType.X_BEGIN_COMMENT_TO_NEWLINE: "beginning ",
-        E_CharacterCountType.X_BEGIN_NEWLINE:            "beginning ",
-        E_CharacterCountType.X_END_NEWLINE:              "ending ",
-    }[CcType]
-
-    error.log("The %scharacter set defined in '%s' intersects" % (prefix, cc_type_name_db[CcType]),
+    error.log("The character set defined in '%s' intersects" % (cc_type_name_db[CcType]),
               sr, DontExitF=True, WarningF=False)
     error.log("with '%s' at this place." % cc_type_name_db[Before.cc_type], 
               Before.sr, DontExitF=note_f, WarningF=False)
