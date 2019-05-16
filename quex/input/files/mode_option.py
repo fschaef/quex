@@ -345,11 +345,11 @@ def parse(fh, new_mode):
         value = __parse_range_skipper_option(fh, identifier, new_mode)
         
     elif identifier == "indentation":
-        value = counter.IndentationCount_Prep(fh).parse()
+        value = counter.parse_IndentationSetup(fh)
         blackboard.required_support_indentation_count_set()
 
     elif identifier == "counter":
-        value = counter.LineColumnCount_Prep(fh).parse()
+        value = counter.parse_CountActionMap(fh)
 
     elif identifier in ("entry", "exit"):
         value = read_option_value(fh, ListF=True) # A 'list' of strings

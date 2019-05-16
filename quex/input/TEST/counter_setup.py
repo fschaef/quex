@@ -38,10 +38,10 @@ def test(Text):
     descr = None
     if "debug" in sys.argv and "%s" % count_n == sys.argv[3]:
         # Try beyond an exception catcher
-        descr = counter.LineColumnCount_Prep(sh).parse()
+        descr = counter.parse_CountActionMap(sh)
 
     try:    
-        descr = counter.LineColumnCount_Prep(sh).parse()
+        descr = counter.parse_CountActionMap(sh)
 
     except EndOfStreamException:
         error.log("End of file reached while parsing 'counter' section.", sh, DontExitF=True)

@@ -8,7 +8,7 @@
 -- E_Count.NONE: No output is good output --
 -- E_Compression.PATH: No output is good output --
 -- E_Commonality.A_IN_B: No output is good output --
--- E_CharacterCountType.AFTER_RELOAD: No output is good output --
+-- E_CharacterCountType.COLUMN: No output is good output --
 -- E_Op.Accepter: No output is good output --
 -- E_StateIndices.AFTER_PATH_WALK: No output is good output --
 -- E_InputActions.DECREMENT: No output is good output --

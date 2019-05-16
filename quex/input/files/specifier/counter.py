@@ -17,10 +17,9 @@ import quex.engine.state_machine.check.tail           as     tail
 from   quex.engine.misc.tools                         import typed
 from   quex.engine.misc.interval_handling             import NumberSet
 from   quex.engine.counter                            import IndentationCount_Pre, \
-                                                             CountAction, \
-                                                             CountActionMap, \
                                                              cc_type_name_db, \
                                                              cc_type_db
+from   quex.engine.counter_builder                    import CountActionMap_Builder
 import quex.engine.misc.error                         as     error
 import quex.engine.misc.error_check                   as     error_check
 from   quex.engine.misc.file_in                       import check, \
@@ -31,78 +30,77 @@ from   quex.engine.misc.file_in                       import check, \
 from   quex.constants  import E_CharacterCountType
 from   quex.blackboard import setup as Setup
 
-from   collections import defaultdict
-from   operator    import itemgetter
+def parse_CountActionMap(fh):
+    return _base_parse(fh, CountActionMapFromParser_Builder(fh))
 
-class CountBase_Prep:
-    @typed(sr=SourceRef)
-    def __init__(self, sr, Name, IdentifierList):
-        self.sr                = sr
-        self.name              = Name
-        self.identifier_list   = IdentifierList
+def parse_IndentationSetup(fh):
+    return _base_parse(fh, IndentationSetup_Builder(fh))
 
-    def _base_parse(self, fh, IndentationSetupF=False):
-        """Parses pattern definitions of the form:
-       
-              [ \t]                                       => grid 4;
-              [:intersection([:alpha:], [\X064-\X066]):]  => space 1;
+def _base_parse(fh, builder, IndentationSetupF=False):
+    """Parses pattern definitions of the form:
+   
+          [ \t]                                       => grid 4;
+          [:intersection([:alpha:], [\X064-\X066]):]  => space 1;
 
-        In other words the right hand side *must* be a character set.
+    In other words the right hand side *must* be a character set.
 
-        ADAPTS: result to contain parsing information.
-        """
+    ADAPTS: result to contain parsing information.
+    """
 
-        # NOTE: Catching of EOF happens in caller: parse_section(...)
-        #
-        while 1 + 1 == 2:
-            skip_whitespace(fh)
-            if check(fh, ">"): 
-                break
-            
-            # A regular expression state machine
-            pattern, identifier, sr = _parse_definition_head(fh, self.identifier_list)
-            if pattern is None and IndentationSetupF:
-                error.log("Keyword '\\else' cannot be used in indentation setup.", fh)
+    # NOTE: Catching of EOF happens in caller: parse_section(...)
+    #
+    while 1 + 1 == 2:
+        skip_whitespace(fh)
+        if check(fh, ">"): 
+            break
+        
+        # A regular expression state machine
+        pattern, identifier, sr = _parse_definition_head(fh, builder.identifier_list)
+        if pattern is None and not builder.keyword_else_f:
+            error.log("Keyword '\\else' cannot be used in indentation setup.", fh)
 
-            # '_parse_definition_head()' ensures that only identifiers mentioned in 
-            # 'result' are accepted. 
-            if self.requires_count():
-                count = _read_value_specifier(fh, identifier, 1)
-                self.specify(identifier, pattern, count, sr)
-            else:
-                self.specify(identifier, pattern, sr)
+        # '_parse_definition_head()' ensures that only identifiers mentioned in 
+        # 'result' are accepted. 
+        if builder.requires_count():
+            count = _read_value_specifier(fh, identifier, 1)
+            builder.specify(identifier, pattern, count, sr)
+        else:
+            builder.specify(identifier, pattern, sr)
 
-            if not check(fh, ";"):
-                error.log("Missing ';' after '%s' specification." % identifier, fh)
+        if not check(fh, ";"):
+            error.log("Missing ';' after '%s' specification." % identifier, fh)
 
-        return # Must be followed by 'finalization'
+    return builder.finalize() 
 
-class LineColumnCount_Prep(CountBase_Prep):
+class CharacterSetVsAction_BuilderBase:
+    def __init__(self, IdentifierList, KeywordElseAdmissibleF):
+        self.identifier_list = IdentifierList
+        self.keyword_else_f  = KeywordElseAdmissibleF
+
+class CountActionMapFromParser_Builder(CharacterSetVsAction_BuilderBase):
     """Line/column number count specification.
     ___________________________________________________________________________
     The main result of the parsing the the Base's .count_command_map which is 
-    an instance of CountActionMap_Prep.
+    an instance of CountActionMap_Builder.
     ____________________________________________________________________________
     """
     @typed(sr=SourceRef)
     def __init__(self, fh):
-        sr                     = SourceRef.from_FileHandle(fh)
-        self.__fh              = fh
-        self._ca_map_specifier = CountActionMap_Prep()
-        CountBase_Prep.__init__(self, sr, 
-                                "Line/column counter", 
-                                ("columns", "grid", "lines")) 
+        self.sr              = SourceRef.from_FileHandle(fh)
+        self.__fh            = fh
+        self._ca_map_builder = CountActionMap_Builder()
+        CharacterSetVsAction_BuilderBase.__init__(self, 
+                                                  ("columns", "grid", "lines"), 
+                                                  KeywordElseAdmissibleF=True) 
 
-    def parse(self):
-        self._base_parse(self.__fh, IndentationSetupF=False)
-
+    def finalize(self):
         # Finalize / Produce 'LineColumnCount' object.
         # 
-        ca_map = self._ca_map_specifier.finalize(
+        ca_map = self._ca_map_builder.finalize(
                               Setup.buffer_encoding.source_set.minimum(), 
                               Setup.buffer_encoding.source_set.least_greater_bound(), 
                               self.sr)
-        check_grid_values_integer_multiples(ca_map)
+        _check_grid_values_integer_multiples(ca_map)
         check_defined(ca_map, self.sr, E_CharacterCountType.LINE)
         return ca_map 
 
@@ -112,12 +110,12 @@ class LineColumnCount_Prep(CountBase_Prep):
     @typed(sr=SourceRef, Identifier=(str,unicode))
     def specify(self, Identifier, Pattern, Count, sr):
         if Pattern is None:
-            self._ca_map_specifier.define_else(cc_type_db[Identifier], Count, sr)
+            self._ca_map_builder.define_else(cc_type_db[Identifier], Count, sr)
         else:
-            trigger_set = extract_trigger_set(sr, Identifier, Pattern) 
-            self._ca_map_specifier.add(trigger_set, cc_type_db[Identifier], Count, sr)
+            trigger_set = _extract_trigger_set(sr, Identifier, Pattern) 
+            self._ca_map_builder.add(trigger_set, cc_type_db[Identifier], Count, sr)
 
-class IndentationCount_Prep(CountBase_Prep):
+class IndentationSetup_Builder(CharacterSetVsAction_BuilderBase):
     """Indentation counter specification.
     ____________________________________________________________________________
     The base's .count_command_map contains information about how to count the 
@@ -150,14 +148,13 @@ class IndentationCount_Prep(CountBase_Prep):
         self.sm_newline_suppressor = SourceRefObject("suppressor", None)
         self.sm_suspend_list       = []
 
-        if fh == -1: sr = SourceRef_DEFAULT
-        else:        sr = SourceRef.from_FileHandle(self.__fh)
-        CountBase_Prep.__init__(self, sr, "Indentation counter", 
-                                ("whitespace", "suspend", "newline", "suppressor", "bad"))
+        if fh == -1: self.sr = SourceRef_DEFAULT
+        else:        self.sr = SourceRef.from_FileHandle(self.__fh)
+        CharacterSetVsAction_BuilderBase.__init__(self,
+                                                  ("whitespace", "suspend", "newline", "suppressor", "bad"),
+                                         KeywordElseAdmissibleF=False) 
 
-    def parse(self):
-        self._base_parse(self.__fh, IndentationSetupF=True)
-
+    def finalize(self):
         # Finalize / Produce 'IndentationCount' object.
         # 
         if self.sm_whitespace.get() is None:
@@ -342,128 +339,6 @@ class IndentationCount_Prep(CountBase_Prep):
                 _error("'%s' may outrun '%s'.", first_sro, second_sro)
 
 
-class CountActionMap_Prep(object):
-    """Association of character sets with triggered count commands.
-    ___________________________________________________________________________
-
-                   list: (character set, CountAction)
-
-    where the 'character set' specifies a subset of characters for which there
-    is a definition by the given 'parameter'. The character sets are disjoint.
-
-    This map is used to determine whether actions on character sets are defined 
-    more than once. The CountAction contains source references. This allows
-    for detailed error messages.
-    ___________________________________________________________________________
-    """
-    __slots__ = ("__map", "__else")
-    def __init__(self):
-        """Primarily, the '__map' member stores the list of associations between
-        character sets and the count command entry. The '__else' contains the 
-        count command which waits to be applied to the remaining set of characters.
-        """
-        self.__map  = CountActionMap()
-        self.__else = None
-
-    @typed(sr=SourceRef, Identifier=E_CharacterCountType)
-    def define_else(self, CC_Type, Value, sr):
-        """Define the '\else' character set which is resolved AFTER everything has been 
-        defined.
-        """
-        if self.__else is not None:
-            error.log("'\\else has been defined more than once.", sr, 
-                      DontExitF=True)
-            error.log("Previously, defined here.", self.__else.sr)
-        self.__else = CountAction(CC_Type, Value, sr)
-
-    def add(self, CharSet, CC_Type, Value, sr):
-        if CharSet.is_empty(): 
-            error.log("Empty character set found for '%s'." % cc_type_name_db[CC_Type], sr)
-        elif CC_Type == E_CharacterCountType.GRID:
-            self.check_grid_specification(Value, sr)
-        self.check_intersection(CC_Type, CharSet, sr)
-        self.__map.append((CharSet, CountAction(CC_Type, Value, sr)))
-
-    def check_intersection(self, CcType, CharSet, sr):
-        """Check whether the given character set 'CharSet' intersects with 
-        a character set already mentioned in the map. Depending on the CcType
-        of the new candidate certain count commands may be tolerated, i.e. 
-        their intersection is not considered.
-        """
-        interferer = self.find_occupier(CharSet)
-        if interferer is None: return
-        _error_set_intersection(CcType, interferer, sr)
-
-    def get_remaining_set(self, GlobalMin, GlobalMax):
-        """Return the set of characters which are not associated with count commands.
-        Restrict the operation to characters from GlobalMin to GlobalMax (inclusively).
-        """
-        result = self.__get_remaining_set()
-        result.cut_lesser(GlobalMin)
-        result.cut_greater_or_equal(GlobalMax)
-        return result
-
-    def find_occupier(self, CharSet):
-        """Find a command that occupies the given CharSet, at least partly.
-           RETURN: None, if no such occupier exists.
-        """
-        for character_set, before in self.__map:
-            if not character_set.has_intersection(CharSet): continue
-            return before
-        return None
-
-    def finalize(self, GlobalMin, GlobalMax, SourceReference, ForLineColumnCountF=False):
-        """After all count commands have been assigned to characters, the 
-        remaining character set can be associated with the 'else-CountAction'.
-        """
-        if self.__else is None: 
-            else_cmd = CountAction(E_CharacterCountType.COLUMN, 1, SourceRef_DEFAULT)
-            error.warning("No '\else' defined in counter setup. Assume '\else => columns 1;'", SourceReference, 
-                          SuppressCode=NotificationDB.warning_counter_setup_without_else)
-        else:                   
-            else_cmd = self.__else
-        
-        remaining_set = self.get_remaining_set(GlobalMin, GlobalMax)
-        if not remaining_set.is_empty():
-            self.__map.append((remaining_set, else_cmd))
-
-        return self.__map
-
-    def __get_remaining_set(self):
-        result  = NumberSet()
-        for character_set, info in self.__map:
-            result.unite_with(character_set)
-        return result.get_complement(Setup.buffer_encoding.source_set)
-
-    def check_grid_specification(self, Value, sr):
-        if   Value == 0: 
-            error.log("A grid count of 0 is nonsense. May be define a space count of 0.", sr)
-        elif Value == 1:
-            error.warning("Indentation grid counts of '1' are equivalent of to a space\n" + \
-                          "count of '1'. The latter is faster to compute.",
-                          sr)
-
-    def __str__(self):
-        def _db_to_text(title, CountOpInfoList):
-            txt = "%s:\n" % title
-            for character_set, info in sorted(CountOpInfoList, key=lambda x: x[0].minimum()):
-                if type(info.value) in [str, unicode]:
-                    txt += "    %s by %s\n" % (info.value, character_set.get_utf8_string())
-                else:
-                    txt += "    %3i by %s\n" % (info.value, character_set.get_utf8_string())
-            return txt
-
-        db_by_name = defaultdict(list)
-        for character_set, info in self.__map:
-            name = cc_type_name_db[info.cc_type]
-            db_by_name[name].append((character_set, info))
-
-        txt = [
-            _db_to_text(cname, count_command_info_list)
-            for cname, count_command_info_list in sorted(db_by_name.iteritems(), key=itemgetter(0))
-        ]
-        return "".join(txt)
-
 def _parse_definition_head(fh, IdentifierList):
 
     if check(fh, "\\default"): 
@@ -497,28 +372,21 @@ def _read_value_specifier(fh, Keyword, Default=None):
 
     error.log("Missing integer or variable name after keyword '%s'." % Keyword, fh) 
 
-_ca_map_default = None
+__CountActionMap_DEFAULT = None
 def LineColumnCount_Default():
-    global _ca_map_default
+    global __CountActionMap_DEFAULT
 
-    if _ca_map_default is None:
-        specifier = CountActionMap_Prep()
-        specifier.add(NumberSet(ord('\n')), E_CharacterCountType.LINE, 1, SourceRef_DEFAULT)
-        specifier.add(NumberSet(ord('\t')), E_CharacterCountType.GRID, 4, SourceRef_DEFAULT)
-        specifier.define_else(E_CharacterCountType.COLUMN,   1, SourceRef_DEFAULT)     # Define: "\else"
-        _ca_map_default = specifier.finalize(Setup.buffer_encoding.source_set.minimum(), 
-                                             Setup.buffer_encoding.source_set.least_greater_bound(), # Apply:  "\else"
-                                             SourceRef_DEFAULT) 
-    return _ca_map_default
+    if __CountActionMap_DEFAULT is None:
+        builder = CountActionMap_Builder()
+        builder.add(NumberSet(ord('\n')), E_CharacterCountType.LINE, 1, SourceRef_DEFAULT)
+        builder.add(NumberSet(ord('\t')), E_CharacterCountType.GRID, 4, SourceRef_DEFAULT)
+        builder.define_else(E_CharacterCountType.COLUMN,   1, SourceRef_DEFAULT)     # Define: "\else"
+        __CountActionMap_DEFAULT = builder.finalize(
+                                      Setup.buffer_encoding.source_set.minimum(), 
+                                      Setup.buffer_encoding.source_set.least_greater_bound(), # Apply:  "\else"
+                                      SourceRef_DEFAULT) 
+    return __CountActionMap_DEFAULT
 
-
-def _error_set_intersection(CcType, Before, sr):
-    global cc_type_name_db
-
-    error.log("The character set defined in '%s' intersects" % (cc_type_name_db[CcType]),
-              sr, DontExitF=True, WarningF=False)
-    error.log("with '%s' at this place." % cc_type_name_db[Before.cc_type], 
-              Before.sr, DontExitF=False, WarningF=False)
 
 def _error_if_defined_before(Before, sr):
     if not Before.set_f(): return
@@ -527,7 +395,7 @@ def _error_if_defined_before(Before, sr):
               DontExitF=True)
     error.log("at this place.", Before.sr)
 
-def extract_trigger_set(sr, Keyword, Pattern):
+def _extract_trigger_set(sr, Keyword, Pattern):
     if Pattern is None:
         return None
     elif isinstance(Pattern, NumberSet):
@@ -561,7 +429,7 @@ def extract_trigger_set(sr, Keyword, Pattern):
     assert len(transition_map) == 1
     return transition_map.values()[0]
 
-def check_grid_values_integer_multiples(CaMap):
+def _check_grid_values_integer_multiples(CaMap):
     """If there are no spaces and the grid is on a homogeneous scale,
        => then the grid can be transformed into 'easy-to-compute' spaces.
     """

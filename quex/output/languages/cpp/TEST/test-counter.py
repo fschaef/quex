@@ -253,7 +253,7 @@ def determine_ca_map(without_reference_p_f, UsedCharacterSet):
 
     fh      = StringIO(spec_txt.encode("utf8"))
     fh.name = "<string>"
-    ca_map  = counter.LineColumnCount_Prep(fh).parse()
+    ca_map  = counter.parse_CountActionMap(fh)
 
     return ca_map
 

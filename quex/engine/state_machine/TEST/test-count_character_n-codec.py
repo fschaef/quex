@@ -22,7 +22,7 @@ spec_txt = """
 
 fh = StringIO(spec_txt)
 fh.name = "<string>"
-ca_map  = counter.LineColumnCount_Prep(fh).parse()
+ca_map  = counter.parse_CountActionMap(fh)
 
 def test(TestString):
     TestString = TestString.replace("\n", "\\n").replace("\t", "\\t")

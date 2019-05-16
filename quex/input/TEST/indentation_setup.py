@@ -32,12 +32,12 @@ def test(Text):
     if "debug" in sys.argv:
         if "%s" % count_n == sys.argv[3]:
             # Try beyond an exception catcher
-            descr = counter.IndentationCount_Prep(sh).parse()
+            descr = counter.parse_IndentationSetup(sh)
         else:
             return
 
     try:    
-        descr = counter.IndentationCount_Prep(sh).parse()
+        descr = counter.parse_IndentationSetup(sh)
 
     except EndOfStreamException:
         error.log("End of file reached while parsing 'indentation' section.", sh, DontExitF=True)
