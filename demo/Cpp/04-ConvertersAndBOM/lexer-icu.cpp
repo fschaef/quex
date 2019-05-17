@@ -1,6 +1,6 @@
 #include "Easy/Easy"
-#include <Easy/lib/buffer/lexatoms/converter/icu/Converter_ICU>
-#include <Easy/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>         
+#include <Easy/lib/quex/converter/icu/Converter_ICU>
+#include <Easy/lib/quex/converter/icu/Converter_ICU.i>         
 
 #include <stdio.h>    
 
@@ -12,9 +12,9 @@ main(int argc, char** argv)
 {        
 
 
-    const char*      FileName  = (argc < 2) ? "example.txt" : argv[1];
-    Easy_Converter*  converter = Easy_Converter_ICU_new("UTF8", NULL); 
-    Easy             qlex(FileName, converter);
+    const char*       FileName  = (argc < 2) ? "example.txt" : argv[1];
+    quex::Converter*  converter = quex::Converter_ICU_new("UTF8", NULL); 
+    Easy              qlex(FileName, converter);
 
     qlex.run(self_print_token, true);
 

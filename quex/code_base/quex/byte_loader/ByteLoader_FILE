@@ -17,7 +17,7 @@ extern "C" {
 
 typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT { 
     QUEX_GNAME_LIB(ByteLoader)  base;
-    FILE*                  input_handle;
+    FILE*                       input_handle;
 } QUEX_NAME_LIB(ByteLoader_FILE);
 
 extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_FILE_new)(FILE* fh, bool BinaryModeF);

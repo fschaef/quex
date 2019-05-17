@@ -293,10 +293,10 @@ for the 'buffer._memory.ownership' before reload!
 
 -- Use of converters => include
 
-    #include <quex/code_base/buffer/lexatoms/converter/iconv/Converter_IConv>
-    #include <quex/code_base/buffer/lexatoms/converter/iconv/Converter_IConv.i>
-    #include <quex/code_base/buffer/lexatoms/converter/icu/Converter_ICU>
-    #include <quex/code_base/buffer/lexatoms/converter/icu/Converter_ICU.i>
+    #include <quex/code_base/quex/converter/iconv/Converter_IConv>
+    #include <quex/code_base/quex/converter/iconv/Converter_IConv.i>
+    #include <quex/code_base/quex/converter/icu/Converter_ICU>
+    #include <quex/code_base/quex/converter/icu/Converter_ICU.i>
 
 -- On error in analyzer function --> TKN_TERMINATION + error message.
    + error_code

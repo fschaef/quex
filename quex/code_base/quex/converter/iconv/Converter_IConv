@@ -4,22 +4,22 @@
 #define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICONV__CONVERTER_ICONV
 
 $$INC: definitions$$
-$$INC: buffer/lexatoms/converter/Converter$$
-$$INC: buffer/lexatoms/converter/iconv/special_headers.h$$
+$$INC: quex/converter/Converter$$
+$$INC: quex/converter/iconv/special_headers.h$$
 
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
 typedef QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT struct {
-    QUEX_NAME(Converter)  base;
+    QUEX_GNAME_LIB(Converter)  base;
 
     iconv_t               handle;
 
-} QUEX_NAME(Converter_IConv);
+} QUEX_NAME_LIB(Converter_IConv);
 
-QUEX_INLINE QUEX_NAME(Converter)* QUEX_NAME(Converter_IConv_new)(const char* FromCodec, 
-                                                                 const char* ToCodec);
+QUEX_INLINE QUEX_GNAME_LIB(Converter)* QUEX_NAME_LIB(Converter_IConv_new)(const char* FromCodec, 
+                                                                          const char* ToCodec);
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE
 
 #endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICONV__CONVERTER_ICONV */

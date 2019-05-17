@@ -13,7 +13,7 @@
 #ifndef  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__SPECIAL_HEADERS_H
 #define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__SPECIAL_HEADERS_H
    
-$$INC: buffer/lexatoms/converter/Converter$$
+$$INC: quex/converter/Converter$$
 
 $$<Cpp>------------------------------------------------------------------------
 extern "C" {

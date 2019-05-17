@@ -3,26 +3,26 @@
 #ifndef  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__CONVERTER_I
 #define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__CONVERTER_I
 
-$$INC: buffer/lexatoms/converter/Converter$$
+$$INC: quex/converter/Converter$$
 $$INC: quex/MemoryManager$$
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
 QUEX_INLINE bool
-QUEX_NAME(Converter_construct)(QUEX_NAME(Converter)* me,
-                               const char*  FromCodec, const char* ToCodec,
-                               bool         (*initialize)(QUEX_NAME(Converter)*, 
-                                                          const char* FromCodingName, 
-                                                          const char* ToCodingName),  
-                               bool         (*initialize_by_bom_id)(QUEX_NAME(Converter)*, 
-                                                                    E_ByteOrderMark),
-                               E_LoadResult (*convert)(QUEX_NAME(Converter)*, 
-                                                       uint8_t**             source, const uint8_t*             SourceEnd, 
-                                                       QUEX_TYPE_LEXATOM** drain,  const QUEX_TYPE_LEXATOM* DrainEnd),
-                               void         (*delete_self)(QUEX_NAME(Converter)*),
-                               ptrdiff_t    (*stomach_byte_n)(QUEX_NAME(Converter)*),
-                               void         (*stomach_clear)(QUEX_NAME(Converter)*),
-                               void         (*print_this)(QUEX_NAME(Converter)*))
+QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
+                                   const char*  FromCodec, const char* ToCodec,
+                                   bool         (*initialize)(QUEX_GNAME_LIB(Converter)*, 
+                                                              const char* FromCodingName, 
+                                                              const char* ToCodingName),  
+                                   bool         (*initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)*, 
+                                                                        E_ByteOrderMark),
+                                   E_LoadResult (*convert)(QUEX_GNAME_LIB(Converter)*, 
+                                                           uint8_t**      source, const uint8_t* SourceEnd, 
+                                                           void** drain,  const void*            DrainEnd),
+                                   void         (*delete_self)(QUEX_GNAME_LIB(Converter)*),
+                                   ptrdiff_t    (*stomach_byte_n)(QUEX_GNAME_LIB(Converter)*),
+                                   void         (*stomach_clear)(QUEX_GNAME_LIB(Converter)*),
+                                   void         (*print_this)(QUEX_GNAME_LIB(Converter)*))
 /* If 'FromCodec == 0': The converter is expected to adapt to a BOM (byte order
  *                      mark *later*. 'initialize' is expected to mark the 
  *                      derived class' as 'not-initialized'.
@@ -65,14 +65,14 @@ QUEX_NAME(Converter_construct)(QUEX_NAME(Converter)* me,
 }
 
 QUEX_INLINE void
-QUEX_NAME(Converter_reset)(QUEX_NAME(Converter)* me)
+QUEX_NAME_LIB(Converter_reset)(QUEX_GNAME_LIB(Converter)* me)
 {
     me->stomach_clear(me);
     me->virginity_f = true;
 }
 
 QUEX_INLINE void
-QUEX_NAME(Converter_print_this)(QUEX_NAME(Converter)* me)
+QUEX_NAME_LIB(Converter_print_this)(QUEX_GNAME_LIB(Converter)* me)
 {
     QUEX_DEBUG_PRINT("      converter: ");
     if( ! me ) {
@@ -90,6 +90,6 @@ QUEX_NAME(Converter_print_this)(QUEX_NAME(Converter)* me)
 }
 
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE
 
 #endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__CONVERTER_I     */

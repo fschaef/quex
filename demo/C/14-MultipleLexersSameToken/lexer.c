@@ -1,14 +1,14 @@
 #include<stdio.h> 
 
 #include "moritz/moritz_Lexer.h"
-#include "moritz/lib/buffer/lexatoms/converter/icu/Converter_ICU"
-#include "moritz/lib/buffer/lexatoms/converter/icu/Converter_ICU.i"
+#include "moritz/lib/quex/converter/icu/Converter_ICU"
+#include "moritz/lib/quex/converter/icu/Converter_ICU.i"
 #include "max/max_Lexer.h"
-#include "max/lib/buffer/lexatoms/converter/icu/Converter_ICU"
-#include "max/lib/buffer/lexatoms/converter/icu/Converter_ICU.i"
+#include "max/lib/quex/converter/icu/Converter_ICU"
+#include "max/lib/quex/converter/icu/Converter_ICU.i"
 #include "boeck/boeck_Lexer.h"
-#include "boeck/lib/buffer/lexatoms/converter/icu/Converter_ICU"
-#include "boeck/lib/buffer/lexatoms/converter/icu/Converter_ICU.i"
+#include "boeck/lib/quex/converter/icu/Converter_ICU"
+#include "boeck/lib/quex/converter/icu/Converter_ICU.i"
 
 int 
 main(int argc, char** argv) 

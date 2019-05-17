@@ -2,10 +2,10 @@
 #include<iostream> 
 
 #include <Simple/Simple>
-#include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
-#include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU>
-#include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>
+#include <Simple/lib/quex/converter/iconv/Converter_IConv>
+#include <Simple/lib/quex/converter/iconv/Converter_IConv.i>
+#include <Simple/lib/quex/converter/icu/Converter_ICU>
+#include <Simple/lib/quex/converter/icu/Converter_ICU.i>
 #include <Simple/lib/quex/StrangeStream>
 
 #ifndef    CONVERTER

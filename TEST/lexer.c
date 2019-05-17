@@ -1,11 +1,11 @@
 #include "Simple/Simple.h"
 #ifdef  QUEX_OPTION_CONVERTER_ICONV
-#   include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#   include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#   include <Simple/lib/quex/converter/iconv/Converter_IConv>
+#   include <Simple/lib/quex/converter/iconv/Converter_IConv.i>
 #endif
 #ifdef  QUEX_OPTION_CONVERTER_ICU
-#   include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU>
-#   include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>
+#   include <Simple/lib/quex/converter/icu/Converter_ICU>
+#   include <Simple/lib/quex/converter/icu/Converter_ICU.i>
 #endif
 
 #ifndef    PRINT_TOKEN_FIRST_NUMBER 
@@ -41,9 +41,9 @@ main(int argc, char** argv)
     quex_ByteLoader*   byte_loader = quex_ByteLoader_FILE_new_from_file_name(file_name);
 
 #   if   defined(QUEX_OPTION_CONVERTER_ICONV)
-    Simple_Converter*    converter = Simple_Converter_IConv_new("UTF8", NULL);
+    quex_Converter*    converter = quex_Converter_IConv_new("UTF8", NULL);
 #   elif defined(QUEX_OPTION_CONVERTER_ICU)
-    Simple_Converter*    converter = Simple_Converter_ICU_new("UTF8", NULL);
+    quex_Converter*    converter = quex_Converter_ICU_new("UTF8", NULL);
 #   else
 #   define               converter NULL
 #   endif

@@ -30,10 +30,10 @@
  * (C) 2017 Frank-Rene Schaefer                                               */
 #include <test_c/TestAnalyzer.h>
 #include "test_c/lib/quex/MemoryManager"
-#include "test_c/lib/buffer/lexatoms/converter/iconv/Converter_IConv"
-#include "test_c/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
-#include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU"
-#include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU.i"
+#include "test_c/lib/quex/converter/iconv/Converter_IConv"
+#include "test_c/lib/quex/converter/iconv/Converter_IConv.i"
+#include "test_c/lib/quex/converter/icu/Converter_ICU"
+#include "test_c/lib/quex/converter/icu/Converter_ICU.i"
 #include "test_c/lib/quex/MemoryManager_UnitTest.i"
 #include <hwut_unit.h>
 #include <common.h>

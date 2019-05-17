@@ -15,7 +15,7 @@ QUEX_NAMESPACE_MAIN_OPEN
  *                                                                           */
 QUEX_INLINE bool QUEX_NAME(MF_include_push_file_name)(QUEX_TYPE_ANALYZER*   me,
                                                    const char*           Filename, 
-                                                   QUEX_NAME(Converter)* converter);
+                                                   QUEX_GNAME_LIB(Converter)* converter);
 
 /* Level (3) __________________________________________________________________
  *                                                                           */
@@ -23,7 +23,7 @@ QUEX_INLINE bool QUEX_NAME(MF_include_push_ByteLoader)(
                            QUEX_TYPE_ANALYZER*    me,
                            const char*            InputName,
                            QUEX_GNAME_LIB(ByteLoader)* byte_loader,
-                           QUEX_NAME(Converter)*  converter);
+                           QUEX_GNAME_LIB(Converter)*  converter);
 
 /* Level (5) __________________________________________________________________
  *                                                                           */

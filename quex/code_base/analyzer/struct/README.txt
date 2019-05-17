@@ -134,7 +134,7 @@ A dedicated buffer filler can be constructed by
 
     QUEX_INLINE X_LexatomLoader*
     X_LexatomLoader_new(byte_loader, 
-                       QUEX_NAME(Converter)* (*converters_new)(void),
+                       QUEX_GNAME_LIB(Converter)* (*converters_new)(void),
                        CodecName,
                        TranslationBufferSize,
                        ByteOrderReversionF)

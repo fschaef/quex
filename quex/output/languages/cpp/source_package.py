@@ -48,16 +48,6 @@ dir_db = {
         "LexatomLoader_Converter",
         "LexatomLoader_Converter.i",
         "LexatomLoader_Converter_RawBuffer.i",
-        "converter/Converter",
-        "converter/Converter.i",
-        "converter/iconv/Converter_IConv",
-        "converter/iconv/Converter_IConv.i",
-        "converter/iconv/special_headers.h",
-        "converter/icu/Converter_ICU",
-        "converter/icu/Converter_ICU.i",
-        "converter/icu/special_headers.h",
-        "converter/recode/Converter_Recode",
-        "converter/recode/Converter_Recode.i",
     ],
     "buffer/": [
         "asserts",
@@ -130,6 +120,14 @@ dir_db = {
         "ByteLoader_wstream", "ByteLoader_wstream.i",
         "ByteLoader_Memory",  "ByteLoader_Memory.i",
         "ByteLoader_Probe",   "ByteLoader_Probe.i",
+    ],
+    "quex/converter/": [
+        "Converter",               "Converter.i",
+        "iconv/Converter_IConv",   "iconv/Converter_IConv.i",
+        "icu/Converter_ICU",       "icu/Converter_ICU.i",
+        "recode/Converter_Recode", "recode/Converter_Recode.i",
+        "icu/special_headers.h",
+        "iconv/special_headers.h",
     ],
     # "lexeme_converter/": [ ], DEPRECATED ...
 }

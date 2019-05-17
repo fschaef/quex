@@ -43,8 +43,8 @@
 #   include <lex_ascii/Lexer.h>
 #else
 #   include <lex_utf8/Lexer.h>
-#   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#   include <lex_utf8/lib/quex/converter/iconv/Converter_IConv>
+#   include <lex_utf8/lib/quex/converter/iconv/Converter_IConv.i>
 #endif
 
 static void  print_token(Lexer_Token*  token);
@@ -61,9 +61,9 @@ main(int argc, char** argv)
     (void)argc; (void)argv;
 
 #if defined(WITH_UTF8)
-    Lexer_Converter*   converter = Lexer_Converter_IConv_new("UTF8", NULL);
+    quex_Converter*   converter = quex_Converter_IConv_new("UTF8", NULL);
 #   else
-    Lexer_Converter*   converter = NULL;
+    quex_Converter*   converter = NULL;
 #endif
     Lexer_from_ByteLoader(&qlex, NULL, converter);
 

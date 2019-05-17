@@ -45,7 +45,7 @@ QUEX_INLINE void   QUEX_NAME(Asserts_construct)();
 QUEX_INLINE void
 QUEX_NAME(from_file_name)(QUEX_TYPE_ANALYZER*     me,
                           const char*             FileName, 
-                          QUEX_NAME(Converter)*   converter /* = 0 */)
+                          QUEX_GNAME_LIB(Converter)*   converter /* = 0 */)
 {
     QUEX_GNAME_LIB(ByteLoader)*   new_byte_loader;
 
@@ -91,7 +91,7 @@ ERROR_0:
 QUEX_INLINE void
 QUEX_NAME(from_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
                            QUEX_GNAME_LIB(ByteLoader)*  byte_loader,
-                           QUEX_NAME(Converter)*   converter /* = 0 */)
+                           QUEX_GNAME_LIB(Converter)*   converter /* = 0 */)
 {
     QUEX_NAME(LexatomLoader)* new_filler;
     QUEX_TYPE_LEXATOM*        new_memory;

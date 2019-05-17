@@ -1,10 +1,10 @@
 
 #include "moritz/moritz.h"
-#include "moritz/lib/buffer/lexatoms/converter/iconv/Converter_IConv"
-#include "moritz/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
+#include "moritz/lib/quex/converter/iconv/Converter_IConv"
+#include "moritz/lib/quex/converter/iconv/Converter_IConv.i"
 #include "max/max.h"
-#include "max/lib/buffer/lexatoms/converter/iconv/Converter_IConv"
-#include "max/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
+#include "max/lib/quex/converter/iconv/Converter_IConv"
+#include "max/lib/quex/converter/iconv/Converter_IConv.i"
 #include "boeck/boeck.h"
 
 #include <stdio.h> 

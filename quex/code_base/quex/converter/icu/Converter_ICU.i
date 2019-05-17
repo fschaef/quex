@@ -4,45 +4,45 @@
 #define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__CONVERTER_ICU_I
 
 $$INC: definitions$$
-$$INC: buffer/lexatoms/converter/icu/Converter_ICU$$
+$$INC: quex/converter/icu/Converter_ICU$$
 $$INC: quex/compatibility/stdint.h$$
 $$INC: quex/MemoryManager$$
 
 $$INC: analyzer/configuration/validation$$
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
 QUEX_INLINE bool
-QUEX_NAME(Converter_ICU_initialize)(QUEX_NAME(Converter)* me, 
+QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* me, 
                                     const char*           FromCoding, 
                                     const char*           ToCoding);
 QUEX_INLINE bool    
-QUEX_NAME(Converter_ICU_initialize_by_bom_id)(QUEX_NAME(Converter)* me,
+QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* me,
                                               E_ByteOrderMark         BomId);
 
 QUEX_INLINE E_LoadResult
-QUEX_NAME(Converter_ICU_convert)(QUEX_NAME(Converter)*       me, 
-                                 uint8_t**                   source, 
-                                 const uint8_t*              SourceEnd, 
-                                 QUEX_TYPE_LEXATOM**       drain,  
-                                 const QUEX_TYPE_LEXATOM*  DrainEnd);
+QUEX_NAME_LIB(Converter_ICU_convert)(QUEX_GNAME_LIB(Converter)*     me, 
+                                 uint8_t**       source, 
+                                 const uint8_t*  SourceEnd, 
+                                 void**          drain,  
+                                 const void*     DrainEnd);
 QUEX_INLINE void
-QUEX_NAME(Converter_ICU_delete_self)(QUEX_NAME(Converter)* me);
+QUEX_NAME_LIB(Converter_ICU_delete_self)(QUEX_GNAME_LIB(Converter)* me);
 
 QUEX_INLINE ptrdiff_t 
-QUEX_NAME(Converter_ICU_stomach_byte_n)(QUEX_NAME(Converter)* me);
+QUEX_NAME_LIB(Converter_ICU_stomach_byte_n)(QUEX_GNAME_LIB(Converter)* me);
 
 QUEX_INLINE void 
-QUEX_NAME(Converter_ICU_stomach_clear)(QUEX_NAME(Converter)* me);
+QUEX_NAME_LIB(Converter_ICU_stomach_clear)(QUEX_GNAME_LIB(Converter)* me);
 
 QUEX_INLINE void 
-QUEX_NAME(Converter_ICU_print_this)(QUEX_NAME(Converter)* me);
+QUEX_NAME_LIB(Converter_ICU_print_this)(QUEX_GNAME_LIB(Converter)* me);
 
-QUEX_INLINE QUEX_NAME(Converter)*
-QUEX_NAME(Converter_ICU_new)(const char* FromCoding, const char* ToCoding)
+QUEX_INLINE QUEX_GNAME_LIB(Converter)*
+QUEX_NAME_LIB(Converter_ICU_new)(const char* FromCoding, const char* ToCoding)
 {
-    QUEX_NAME(Converter_ICU)*  me = \
-         (QUEX_NAME(Converter_ICU)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_NAME(Converter_ICU)),
+    QUEX_NAME_LIB(Converter_ICU)*  me = \
+         (QUEX_NAME_LIB(Converter_ICU)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_NAME_LIB(Converter_ICU)),
                                                                    E_MemoryObjectType_CONVERTER);
 
     me->to_handle   = 0x0;
@@ -53,24 +53,24 @@ QUEX_NAME(Converter_ICU_new)(const char* FromCoding, const char* ToCoding)
     me->pivot.target = &me->pivot.buffer[0];
     me->reset_upon_next_conversion_f = TRUE;
 
-    if( ! QUEX_NAME(Converter_construct)(&me->base,
+    if( ! QUEX_NAME_LIB(Converter_construct)(&me->base,
                                          FromCoding, ToCoding,
-                                         QUEX_NAME(Converter_ICU_initialize),
-                                         QUEX_NAME(Converter_ICU_initialize_by_bom_id),
-                                         QUEX_NAME(Converter_ICU_convert),
-                                         QUEX_NAME(Converter_ICU_delete_self),
-                                         QUEX_NAME(Converter_ICU_stomach_byte_n),
-                                         QUEX_NAME(Converter_ICU_stomach_clear),
-                                         QUEX_NAME(Converter_ICU_print_this)) ) {
+                                         QUEX_NAME_LIB(Converter_ICU_initialize),
+                                         QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id),
+                                         QUEX_NAME_LIB(Converter_ICU_convert),
+                                         QUEX_NAME_LIB(Converter_ICU_delete_self),
+                                         QUEX_NAME_LIB(Converter_ICU_stomach_byte_n),
+                                         QUEX_NAME_LIB(Converter_ICU_stomach_clear),
+                                         QUEX_NAME_LIB(Converter_ICU_print_this)) ) {
         QUEX_GNAME_LIB(MemoryManager_free)((void*)me, E_MemoryObjectType_CONVERTER);
-        return (QUEX_NAME(Converter)*)0;
+        return (QUEX_GNAME_LIB(Converter)*)0;
     }
 
     return &me->base;
 }
 
 QUEX_INLINE bool
-QUEX_NAME(Converter_ICU_initialize)(QUEX_NAME(Converter)* alter_ego, 
+QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego, 
                                     const char*           FromCoding, 
                                     const char*           ToCoding)
 /* Initializes the converter, or in case that 'FromCodec == 0', it marks
@@ -79,7 +79,7 @@ QUEX_NAME(Converter_ICU_initialize)(QUEX_NAME(Converter)* alter_ego,
  *
  * RETURNS: true, if success. false, else.                                    */
 {
-    QUEX_NAME(Converter_ICU)* me = (QUEX_NAME(Converter_ICU)*)alter_ego;
+    QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
     const bool                little_endian_f = QUEX_GNAME_LIB(system_is_little_endian)();
     const void*               oldContext;
     UConverterFromUCallback   oldFromAction;
@@ -165,10 +165,10 @@ ERROR:
 }
 
 QUEX_INLINE bool    
-QUEX_NAME(Converter_ICU_initialize_by_bom_id)(QUEX_NAME(Converter)* alter_ego,
+QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* alter_ego,
                                               E_ByteOrderMark         BomId)
 {
-    QUEX_NAME(Converter_ICU)* me = (QUEX_NAME(Converter_ICU)*)alter_ego;
+    QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
     const char* name;
 
     if( me->from_handle ) ucnv_close(me->from_handle); 
@@ -201,20 +201,20 @@ QUEX_NAME(Converter_ICU_initialize_by_bom_id)(QUEX_NAME(Converter)* alter_ego,
     case QUEX_BOM_NONE:            return false;
     }
 
-    return QUEX_NAME(Converter_ICU_initialize)(alter_ego, name, NULL);
+    return QUEX_NAME_LIB(Converter_ICU_initialize)(alter_ego, name, NULL);
 }
 
 QUEX_INLINE E_LoadResult
-QUEX_NAME(Converter_ICU_convert)(QUEX_NAME(Converter)*       alter_ego, 
-                                 uint8_t**                   source, 
-                                 const uint8_t*              SourceEnd, 
-                                 QUEX_TYPE_LEXATOM**       drain,  
-                                 const QUEX_TYPE_LEXATOM*  DrainEnd)
+QUEX_NAME_LIB(Converter_ICU_convert)(QUEX_GNAME_LIB(Converter)*  alter_ego, 
+                                 uint8_t**              source, 
+                                 const uint8_t*         SourceEnd, 
+                                 void**                 drain,  
+                                 const void*            DrainEnd)
 /* RETURNS: 'true'  if the drain was completely filled.
  *          'false' if the drain could not be filled completely and 
  *                  more source bytes are required.                      */
 {
-    QUEX_NAME(Converter_ICU)* me          = (QUEX_NAME(Converter_ICU)*)alter_ego;
+    QUEX_NAME_LIB(Converter_ICU)* me          = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
     uint8_t*                  SourceBegin = *source;
     (void)SourceBegin;
 
@@ -251,7 +251,7 @@ QUEX_NAME(Converter_ICU_convert)(QUEX_NAME(Converter)*       alter_ego,
 }
 
 QUEX_INLINE ptrdiff_t 
-QUEX_NAME(Converter_ICU_stomach_byte_n)(QUEX_NAME(Converter)* alter_ego)
+QUEX_NAME_LIB(Converter_ICU_stomach_byte_n)(QUEX_GNAME_LIB(Converter)* alter_ego)
 /* To compute the source bytes which have not been converted during the last
  * conversion the 3-buffer setup must be considered. First, ICU converts the
  * source data into a pivot buffer encoded in UTF16. The the content of the
@@ -277,7 +277,7 @@ QUEX_NAME(Converter_ICU_stomach_byte_n)(QUEX_NAME(Converter)* alter_ego)
  * number <fschaef 2015y10m24d>
  * => Only report, if nothing left in pivot buffer.                          */
 {
-    QUEX_NAME(Converter_ICU)* me = (QUEX_NAME(Converter_ICU)*)alter_ego;
+    QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
 
 #   if 0
     /* If things go really bad; set the above to '#if 1'; Then the ICU never
@@ -292,9 +292,9 @@ QUEX_NAME(Converter_ICU_stomach_byte_n)(QUEX_NAME(Converter)* alter_ego)
 }
 
 QUEX_INLINE void 
-QUEX_NAME(Converter_ICU_stomach_clear)(QUEX_NAME(Converter)* alter_ego)
+QUEX_NAME_LIB(Converter_ICU_stomach_clear)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
-    QUEX_NAME(Converter_ICU)* me = (QUEX_NAME(Converter_ICU)*)alter_ego;
+    QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
 
     // if( me->from_handle ) ucnv_reset(me->from_handle);
     // if( me->to_handle )   ucnv_reset(me->to_handle);
@@ -308,9 +308,9 @@ QUEX_NAME(Converter_ICU_stomach_clear)(QUEX_NAME(Converter)* alter_ego)
 }
 
 QUEX_INLINE void
-QUEX_NAME(Converter_ICU_delete_self)(QUEX_NAME(Converter)* alter_ego)
+QUEX_NAME_LIB(Converter_ICU_delete_self)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
-    QUEX_NAME(Converter_ICU)* me = (QUEX_NAME(Converter_ICU)*)alter_ego;
+    QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
 
     if( me->from_handle ) ucnv_close(me->from_handle);
     if( me->to_handle )   ucnv_close(me->to_handle);
@@ -323,9 +323,9 @@ QUEX_NAME(Converter_ICU_delete_self)(QUEX_NAME(Converter)* alter_ego)
 }
 
 QUEX_INLINE void 
-QUEX_NAME(Converter_ICU_print_this)(QUEX_NAME(Converter)* alter_ego)
+QUEX_NAME_LIB(Converter_ICU_print_this)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
-    QUEX_NAME(Converter_ICU)* me = (QUEX_NAME(Converter_ICU)*)alter_ego;
+    QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
     const void*  PivotBegin = (const void*)&me->pivot.buffer[0];
     const void*  PivotEnd   = (const void*)&me->pivot.buffer[QUEX_SETTING_ICU_PIVOT_BUFFER_SIZE];
 
@@ -350,6 +350,6 @@ QUEX_NAME(Converter_ICU_print_this)(QUEX_NAME(Converter)* alter_ego)
     QUEX_DEBUG_PRINT("        }\n");
 }
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE
 
 #endif /* __INCLUDE_GUARD__QUEX_BUFFER__CONVERTER_ICU_I__ */

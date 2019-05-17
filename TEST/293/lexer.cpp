@@ -10,8 +10,8 @@
 #include <sstream> 
 #include "IConv/Lexer"
 /* Include after 'IConv_Lexer' to ensure they 'land' in  correct namespace.   */
-#include <IConv/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <IConv/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#include <IConv/lib/quex/converter/iconv/Converter_IConv>
+#include <IConv/lib/quex/converter/iconv/Converter_IConv.i>
 
 #include "Codec/Lexer"
 

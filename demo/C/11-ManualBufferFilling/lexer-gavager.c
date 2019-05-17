@@ -2,8 +2,8 @@
 
 #ifdef QUEX_DEMO_WITH_CONVERTER
 #   include "converter/Lexer.h"
-#   include "converter/lib/buffer/lexatoms/converter/iconv/Converter_IConv"
-#   include "converter/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
+#   include "converter/lib/quex/converter/iconv/Converter_IConv"
+#   include "converter/lib/quex/converter/iconv/Converter_IConv.i"
 #   include "converter/lib/analyzer/adaptors/Gavager.i"
 #   include "converter/lib/buffer/Buffer_print"
 #else
@@ -21,13 +21,13 @@ static void show_buffer(Lexer* lexer,
 int 
 main(int argc, char** argv) 
 {        
-    Lexer_Token*        token;
+    Lexer_Token*       token;
 #   if   defined(QUEX_DEMO_OPTION_CONVERTER_ICONV)
-    Lexer_Converter*    converter = Lexer_Converter_IConv_new("UTF8", NULL);
+    quex_Converter*    converter = quex_Converter_IConv_new("UTF8", NULL);
 #   elif defined(QUEX_DEMO_OPTION_CONVERTER_ICU)
-    Lexer_Converter*    converter = Lexer_Converter_ICU_new("UTF8", NULL);
+    quex_Converter*    converter = quex_Converter_ICU_new("UTF8", NULL);
 #   else
-#   define              converter NULL
+#   define             converter NULL
 #   endif
     Lexer           lexer;
     Lexer_Gavager   gavager;

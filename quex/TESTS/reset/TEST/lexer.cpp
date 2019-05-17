@@ -3,10 +3,10 @@
 
 // (*) include lexical analyser header
 #include "Simple/Simple"
-#include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
-#include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU>
-#include <Simple/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>
+#include <Simple/lib/quex/converter/iconv/Converter_IConv>
+#include <Simple/lib/quex/converter/iconv/Converter_IConv.i>
+#include <Simple/lib/quex/converter/icu/Converter_ICU>
+#include <Simple/lib/quex/converter/icu/Converter_ICU.i>
 
 using namespace std;
 
@@ -21,9 +21,9 @@ main(int argc, char** argv)
     const char*    file_name = "example.txt";
 #   endif
 #   if defined(QUEX_UT_OPTION_CONVERTER_ICONV)
-    Simple_Converter*  converter = Simple_Converter_IConv_new("UTF8", NULL);
+    quex::Converter*  converter = quex::Converter_IConv_new("UTF8", NULL);
 #   elif defined(QUEX_UT_OPTION_CONVERTER_ICU)
-    Simple_Converter*  converter = Simple_Converter_ICU_new("UTF8", NULL);
+    quex::Converter*  converter = quex::Converter_ICU_new("UTF8", NULL);
 #   else
 #   define             converter NULL
 #   endif

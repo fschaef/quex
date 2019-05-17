@@ -65,7 +65,7 @@ def declare_member_functions(Txt):
         txt.append(Txt[last_i:begin_i])
         decl_txt = Lng.MEMBER_FUNCTION_DECLARATION(signature)
         decl_txt = decl_txt.replace("QUEX_NAME_Mode_", "QUEX_NAME(Mode)")
-        decl_txt = decl_txt.replace("QUEX_NAME_Converter_", "QUEX_NAME(Converter)")
+        decl_txt = decl_txt.replace("QUEX_NAME_Converter_", "QUEX_GNAME_LIB(Converter)")
         decl_txt = decl_txt.replace("QUEX_NAME_ByteLoader_", "QUEX_NAME_LIB(ByteLoader)")
         decl_txt = decl_txt.replace("QUEX_NAME_callback_on_token_type_", "QUEX_NAME(callback_on_token_type)")
         txt.append(decl_txt)

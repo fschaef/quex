@@ -33,10 +33,10 @@
 #include "commonly_pasted.c"
 #include "test_c/lib/buffer/lexatoms/LexatomLoader.i"
 #include "test_c/lib/buffer/lexatoms/LexatomLoader_Converter.i"
-#include "test_c/lib/buffer/lexatoms/converter/iconv/Converter_IConv"
-#include "test_c/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
-#include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU"
-#include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU.i"
+#include "test_c/lib/quex/converter/iconv/Converter_IConv"
+#include "test_c/lib/quex/converter/iconv/Converter_IConv.i"
+#include "test_c/lib/quex/converter/icu/Converter_ICU"
+#include "test_c/lib/quex/converter/icu/Converter_ICU.i"
 
 typedef enum {
     E_LexatomLoader_ICU,
@@ -50,7 +50,7 @@ static struct {
     QUEX_NAME(Buffer)             buffer;
     QUEX_GNAME_LIB(ByteLoader_Memory)  byte_loader;
     QUEX_NAME(LexatomLoader)*     lexatom_loader;
-    QUEX_NAME(Converter)*         converter;
+    QUEX_GNAME_LIB(Converter)*         converter;
     QUEX_TYPE_LEXATOM_EXT             memory[BufferElementN + 2]; 
     SomethingContainingABuffer_t  the_aux;
 } self;
@@ -118,25 +118,25 @@ self_setup(ptrdiff_t       LexemePOffset,  /* = LexemeP - Buffer's Front */
      *                                                                        */
     switch( LexatomLoaderType ) {
     case E_LexatomLoader_ICU:
-        self.converter      = QUEX_NAME(Converter_ICU_new)("UTF-8", 0);
+        self.converter      = QUEX_NAME_LIB(Converter_ICU_new)("UTF-8", 0);
         self.lexatom_loader = QUEX_NAME(LexatomLoader_new)(&self.byte_loader.base, 
                                                            self.converter);
         break;
 
     case E_LexatomLoader_IConv:
-        self.converter      = QUEX_NAME(Converter_IConv_new)("UTF-8", 0);
+        self.converter      = QUEX_NAME_LIB(Converter_IConv_new)("UTF-8", 0);
         self.lexatom_loader = QUEX_NAME(LexatomLoader_new)(&self.byte_loader.base, 
                                                            self.converter);
         break;
 
     case E_LexatomLoader_Plain:
-        self.converter      = (QUEX_NAME(Converter)*)0; 
+        self.converter      = (QUEX_GNAME_LIB(Converter)*)0; 
         self.lexatom_loader = QUEX_NAME(LexatomLoader_new)(&self.byte_loader.base, 
                                                            self.converter);
         break;
 
     case E_LexatomLoader_NoByteLoader:
-        self.converter      = (QUEX_NAME(Converter)*)0; 
+        self.converter      = (QUEX_GNAME_LIB(Converter)*)0; 
         self.lexatom_loader = QUEX_NAME(LexatomLoader_new)(&self.byte_loader.base, 
                                                            self.converter);
         self.lexatom_loader->byte_loader = (QUEX_GNAME_LIB(ByteLoader)*)0;

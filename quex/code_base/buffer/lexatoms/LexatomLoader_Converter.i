@@ -13,7 +13,7 @@ QUEX_NAMESPACE_MAIN_OPEN
 QUEX_INLINE void
 QUEX_NAME(LexatomLoader_Converter_construct)(QUEX_NAME(LexatomLoader_Converter)* me, 
                                              QUEX_GNAME_LIB(ByteLoader)*              byte_loader,
-                                             QUEX_NAME(Converter)*               converter,
+                                             QUEX_GNAME_LIB(Converter)*               converter,
                                              size_t                              RawMemorySize);
 
 QUEX_INLINE void   
@@ -75,7 +75,7 @@ QUEX_NAME(RawBuffer_load)(QUEX_NAME(RawBuffer)*   me,
 
 QUEX_INLINE QUEX_NAME(LexatomLoader)*
 QUEX_NAME(LexatomLoader_Converter_new)(QUEX_GNAME_LIB(ByteLoader)* byte_loader,
-                                       QUEX_NAME(Converter)*  converter)
+                                       QUEX_GNAME_LIB(Converter)*  converter)
 { 
     QUEX_NAME(LexatomLoader_Converter)*  me;
     /* UTF-8 char can be 6 bytes long => min. size of translation buffer.    */
@@ -113,7 +113,7 @@ QUEX_NAME(LexatomLoader_Converter_new)(QUEX_GNAME_LIB(ByteLoader)* byte_loader,
 QUEX_INLINE void
 QUEX_NAME(LexatomLoader_Converter_construct)(QUEX_NAME(LexatomLoader_Converter)* me, 
                                              QUEX_GNAME_LIB(ByteLoader)*              byte_loader,
-                                             QUEX_NAME(Converter)*               converter,
+                                             QUEX_GNAME_LIB(Converter)*               converter,
                                              size_t                              RawMemorySize)
 {
     /* A linear relationship between stream position and lexatom index 
@@ -186,7 +186,7 @@ QUEX_NAME(LexatomLoader_Converter_stomach_clear)(QUEX_NAME(LexatomLoader)* alter
 {
     QUEX_NAME(LexatomLoader_Converter)* me = (QUEX_NAME(LexatomLoader_Converter)*)alter_ego;
     QUEX_NAME(RawBuffer_init)(&me->raw_buffer, 0, 0);
-    QUEX_NAME(Converter_reset)(me->converter);
+    QUEX_NAME_LIB(Converter_reset)(me->converter);
 }
 
 QUEX_INLINE void   
@@ -380,7 +380,7 @@ QUEX_NAME(LexatomLoader_call_converter)(QUEX_NAME(LexatomLoader_Converter)* me,
 
     load_result = me->converter->convert(me->converter, 
                                          &raw->next_to_convert_p, raw->fill_end_p,
-                                         insertion_p, RegionEndP);
+                                         (void**)insertion_p, (void*)RegionEndP);
 
     /* A converter does not load => It cannot report 'end of stream'     */
     __quex_assert(   load_result == E_LoadResult_COMPLETE
@@ -426,13 +426,13 @@ QUEX_NAME(LexatomLoader_Converter_print_this)(QUEX_NAME(LexatomLoader)* alter_eg
 
     QUEX_DEBUG_PRINT("      type:                           converter;\n");
     QUEX_NAME(RawBuffer_print_this)(&me->raw_buffer);
-    QUEX_NAME(Converter_print_this)(me->converter);
+    QUEX_NAME_LIB(Converter_print_this)(me->converter);
 }
 
 QUEX_NAMESPACE_MAIN_CLOSE
 
 $$INC: buffer/lexatoms/LexatomLoader.i$$
 $$INC: buffer/lexatoms/LexatomLoader_Converter_RawBuffer.i$$
-$$INC: buffer/lexatoms/converter/Converter.i$$
+$$INC: quex/converter/Converter.i$$
 
 #endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__LEXATOM_LOADER_CONVERTER_I */

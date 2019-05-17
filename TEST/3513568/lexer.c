@@ -1,6 +1,6 @@
 #include "Lexer/Lexer.h"
-#include <Lexer/lib/buffer/lexatoms/converter/icu/Converter_ICU>
-#include <Lexer/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>
+
+#include <Lexer/lib/quex/converter/icu/Converter_ICU.i>
 
 int 
 main(int argc, char** argv) 

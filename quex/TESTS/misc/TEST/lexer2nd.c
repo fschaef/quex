@@ -1,8 +1,8 @@
 #include <stdio.h>    
 
 #include "EHLexer/EHLexer.h"
-#include <EHLexer/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <EHLexer/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#include <EHLexer/lib/quex/converter/iconv/Converter_IConv>
+#include <EHLexer/lib/quex/converter/iconv/Converter_IConv.i>
 
 
 static void print_token(EHLexer_Token* token_p);

@@ -1,9 +1,9 @@
 
 #include "EHLexer/EHLexer.h"
-#include <EHLexer/lib/buffer/lexatoms/converter/icu/Converter_ICU>
-#include <EHLexer/lib/buffer/lexatoms/converter/icu/Converter_ICU.i>         
-#include <EHLexer/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <EHLexer/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>         
+#include <EHLexer/lib/quex/converter/icu/Converter_ICU>
+#include <EHLexer/lib/quex/converter/icu/Converter_ICU.i>         
+#include <EHLexer/lib/quex/converter/iconv/Converter_IConv>
+#include <EHLexer/lib/quex/converter/iconv/Converter_IConv.i>         
 
 #include <stdio.h>    
 

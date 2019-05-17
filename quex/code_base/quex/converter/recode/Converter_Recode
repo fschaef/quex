@@ -24,7 +24,7 @@ $$<C>--------------------------------------------------------------------------
 $$-----------------------------------------------------------------------------
 
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
     typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
         QuexConverter  base;
@@ -35,6 +35,6 @@ QUEX_NAMESPACE_MAIN_OPEN
 
     QUEX_INLINE QuexConverter* QuexConverter_Recode_new();
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE
 
 #endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__RECODE__CONVERTER_RECODE */

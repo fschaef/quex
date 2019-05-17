@@ -8,8 +8,8 @@ TEST                                                                 <no date>
  * Dizzzy:
 
     293 0.66.5: Encoding running on wchar_t
-        bug-293.sh bad ...............................................[OK]
-                   good ..............................................[OK]
+        bug-293.sh bad .............................................[FAIL]
+                   good ............................................[FAIL]
                    invokation ........................................[OK]
 
  * alexeevm:
@@ -48,7 +48,7 @@ TEST                                                                 <no date>
     2619679 QUEX_BUFFER_ASSERT_CONTENT_CONSISTENCY redefined
         bug-2619679.sh ...............................................[OK]
     286 Maintaining character index during manual buffer filling.
-        bug-286.sh ...................................................[OK]
+        bug-286.sh ............................................[NO OUTPUT]
     2937342 0.47.3 Regular expression parsing -- closing bracket.
         bug-2937342.sh 1 .............................................[OK]
                        2 .............................................[OK]
@@ -69,7 +69,7 @@ TEST                                                                 <no date>
     3485516 0.60.1 0.60.1 Exception Handling Disorder
         bug-3485516.sh ...............................................[OK]
     3486388 0.61.2 Need better errmsg when incorrectly using 2 Lexers at once
-        bug-3486388.sh ...............................................[OK]
+        bug-3486388.sh .............................................[FAIL]
     3495127 Event Handler on_after_match
         feature-3495127.sh queue .....................................[OK]
     3503831 0.61.2 Missleading error message in anti-pattern A{foo$}
@@ -144,10 +144,10 @@ TEST                                                                 <no date>
         bug-2277660.sh ...............................................[OK]
     2349109 0.33.5 Line and Column number counts with Set skippers
         bug-2349109.sh newline-skipper ...............................[OK]
-                       newline-skipper-utf8 ..........................[OK]
+                       newline-skipper-utf8 ........................[FAIL]
                        non-newline-skipper ...........................[OK]
     2635012 0.36.4 Include Stack Disablement
-        bug-2635012.sh ...............................................[OK]
+        bug-2635012.sh .............................................[FAIL]
     297 r4678(trunk): Memory leak in Token Class
         bug-297.sh C .................................................[OK]
                    Cpp ...............................................[OK]
@@ -166,7 +166,7 @@ TEST                                                                 <no date>
     3157923 Memory Leak by Components
         bug-3157923.sh ...............................................[OK]
     3513568 0.62.2 Memory Leak when using ICU
-        bug-3513568.sh ...............................................[OK]
+        bug-3513568.sh .............................................[FAIL]
 
  * inhenriksen:
 
@@ -491,10 +491,18 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-293.sh _ bad
+                    \__ good
+    [FAIL] bug-286.sh
+    [FAIL] bug-3486388.sh
+    [FAIL] bug-2349109.sh _ newline-skipper-utf8
+    [FAIL] bug-2635012.sh
+    [FAIL] bug-3513568.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -515,22 +523,27 @@ demo/TEST                                                            <no date>
                               01-Trivial .............................[OK]
                               02-ModesAndStuff .......................[OK]
                               03-Indentation .........................[OK]
-                              04-ConvertersAndBOM ....................[OK]
+                              04-ConvertersAndBOM ....[KEYBOARD_INTERRUPT]
                               05-LexerForC ...........................[OK]
                               06-Include .............................[OK]
                               07-TrailingPostContext .................[OK]
                               08-DeletionAndPriorityMark .............[OK]
                               09-WithBisonParser .....................[OK]
                               10-SocketsAndTerminal ..................[OK]
-                              11-ManualBufferFilling .................[OK]
+                              11-ManualBufferFilling ...............[FAIL]
                               12-EngineEncoding ......................[OK]
-                              13-MultipleLexers ......................[OK]
-                              14-MultipleLexersSameToken .............[OK]
+                              13-MultipleLexers ....................[FAIL]
+                              14-MultipleLexersSameToken ...........[FAIL]
                               15-FuzzyMatch ..........................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh _ 04-ConvertersAndBOM
+                               \__ 11-ManualBufferFilling
+                               \__ 13-MultipleLexers
+                               \__ 14-MultipleLexersSameToken
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -643,14 +656,14 @@ demo/C/TEST                                                          <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
-                             no-asserts ..............................[OK]
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ............................[FAIL]
 
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -670,10 +683,15 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 13-MultipleLexers.sh _ asserts
+                              \__ no-asserts
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -769,9 +787,9 @@ demo/Cpp/TEST                                                        <no date>
  * 11-ManualBufferFilling:
 
     Manual Buffer Filling (w/o Converter)
-        11-ManualBufferFilling.sh feeder-converter ...................[OK]
+        11-ManualBufferFilling.sh feeder-converter .................[FAIL]
                                   feeder-plain .......................[OK]
-                                  gavager-converter ..................[OK]
+                                  gavager-converter ................[FAIL]
                                   gavager-plain ......................[OK]
                                   point-plain ........................[OK]
 
@@ -786,14 +804,14 @@ demo/Cpp/TEST                                                        <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
-                             no-asserts ..............................[OK]
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ............................[FAIL]
 
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -813,10 +831,17 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 11-ManualBufferFilling.sh _ feeder-converter
+                                   \__ gavager-converter
+    [FAIL] 13-MultipleLexers.sh _ asserts
+                              \__ no-asserts
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1021,7 +1046,7 @@ quex/TESTS/code/TEST                                                 <no date>
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
-        include_guard.py convention ..................................[OK]
+        include_guard.py convention ................................[FAIL]
  * Main data member consistency for C and C++
         class-data-member-consistency.sh .............................[OK]
 
@@ -1029,10 +1054,12 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] include_guard.py _ convention
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1203,8 +1230,8 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                     utf8-skip-range-end-2nd ..........[OK]
                                     utf8-skip-range-end-3rd ..........[OK]
     on_bad_lexatom (With Converter ICU/IConv)
-        on_bad_lexatom-converter.qx iconv-bad-utf8-2nd ...............[OK]
-                                    icu-bad-utf8-2nd .................[OK]
+        on_bad_lexatom-converter.qx iconv-bad-utf8-2nd .............[FAIL]
+                                    icu-bad-utf8-2nd ...............[FAIL]
 
  * Indentation:
 
@@ -1233,10 +1260,13 @@ quex/TESTS/event-handling/TEST                                       <no date>
                       2 ..............................................[OK]
                       3 ..............................................[OK]
                       error ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] on_bad_lexatom-converter.qx _ iconv-bad-utf8-2nd
+                                     \__ icu-bad-utf8-2nd
 ===============================================================================
                                                                                
                                  Include Stack                                 
@@ -2472,24 +2502,36 @@ quex/code_base/TESTS/general/TEST                                    <no date>
 quex/code_base/analyzer/struct/TEST                                  <no date>
 -------------------------------------------------------------------------------
  * Constructor
-        test-constructor.exe byte-loader .............................[OK]
-                             file-name ...............................[OK]
-                             memory ..................................[OK]
+        test-constructor.exe byte-loader ....................[MAKE FAILED]
+                             file-name ......................[MAKE FAILED]
+                             memory .........................[MAKE FAILED]
  * Include Push/Pop
-        test-include_push.exe byte-loader ............................[OK]
-                              file-name ..............................[OK]
-                              memory .................................[OK]
+        test-include_push.exe byte-loader ...................[MAKE FAILED]
+                              file-name .....................[MAKE FAILED]
+                              memory ........................[MAKE FAILED]
  * Include Push/Pop Deep
-        test-include-deep.exe ........................................[OK]
+        test-include-deep.exe ...............................[MAKE FAILED]
  * Reset
-        test-reset.exe byte-loader ...................................[OK]
-                       file-name .....................................[OK]
-                       memory ........................................[OK]
-                       plain .........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-reset.exe byte-loader ..........................[MAKE FAILED]
+                       file-name ............................[MAKE FAILED]
+                       memory ...............................[MAKE FAILED]
+                       plain ................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-constructor.exe _ byte-loader
+                              \__ file-name
+                              \__ memory
+    [FAIL] test-include_push.exe _ byte-loader
+                               \__ file-name
+                               \__ memory
+    [FAIL] test-include-deep.exe
+    [FAIL] test-reset.exe _ byte-loader
+                        \__ file-name
+                        \__ memory
+                        \__ plain
 ===============================================================================
                                                                                
                       <no file 'hwut-info.dat', no title>                      
@@ -3004,10 +3046,10 @@ quex/code_base/buffer/TESTS/load/TEST                                <no date>
  * API:
 
     load_forward
-        forward-api.exe BAD_LEXATOM ..................................[OK]
-                        DONE .........................................[OK]
-                        NO_MORE_DATA .................................[OK]
-                        NO_SPACE_FOR_LOAD ............................[OK]
+        forward-api.exe BAD_LEXATOM .........................[MAKE FAILED]
+                        DONE ................................[MAKE FAILED]
+                        NO_MORE_DATA ........................[MAKE FAILED]
+                        NO_SPACE_FOR_LOAD ...................[MAKE FAILED]
 
  * Buffer_load_backward:
 
@@ -3036,10 +3078,15 @@ quex/code_base/buffer/TESTS/load/TEST                                <no date>
         forward-fb2.exe BufferSize-5 .................................[OK]
     (BPC=4, FB=2)
         forward-fb2-32.exe BufferSize-5 ..............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] forward-api.exe _ BAD_LEXATOM
+                         \__ DONE
+                         \__ NO_MORE_DATA
+                         \__ NO_SPACE_FOR_LOAD
 ===============================================================================
                                                                                
                      Include and buffer nesting scenarios                      
@@ -3255,6 +3302,118 @@ quex/code_base/buffer/TESTS/navigation/TEST                          <no date>
                                                                    \___/|_|\_) 
 ===============================================================================
                                                                                
+                           IConv Converter Interface                           
+                                                                               
+quex/code_base/quex/converter/iconv/TEST                             <no date>
+-------------------------------------------------------------------------------
+
+ * Convert all in one beat:
+
+    uint16_t
+        one-beat-2.exe ......................................[MAKE FAILED]
+    uint32_t
+        one-beat-4.exe ......................................[MAKE FAILED]
+    uint8_t
+        one-beat-1.exe ......................................[MAKE FAILED]
+    wchar_t
+        one-beat-WC.exe .....................................[MAKE FAILED]
+
+ * Convert drain character by drain character:
+
+    uint16_t
+        stepwise-drain-2.exe ................................[MAKE FAILED]
+    uint32_t
+        stepwise-drain-4.exe ................................[MAKE FAILED]
+    uint8_t
+        stepwise-drain-1.exe ................................[MAKE FAILED]
+    wchar_t
+        stepwise-drain-WC.exe ...............................[MAKE FAILED]
+
+ * Convert source byte by source byte:
+
+    uint16_t
+        stepwise-source-2.exe ...............................[MAKE FAILED]
+    uint32_t
+        stepwise-source-4.exe ...............................[MAKE FAILED]
+    uint8_t
+        stepwise-source-1.exe ...............................[MAKE FAILED]
+    wchar_t
+        stepwise-source-WC.exe ..............................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] one-beat-2.exe
+    [FAIL] one-beat-4.exe
+    [FAIL] one-beat-1.exe
+    [FAIL] one-beat-WC.exe
+    [FAIL] stepwise-drain-2.exe
+    [FAIL] stepwise-drain-4.exe
+    [FAIL] stepwise-drain-1.exe
+    [FAIL] stepwise-drain-WC.exe
+    [FAIL] stepwise-source-2.exe
+    [FAIL] stepwise-source-4.exe
+    [FAIL] stepwise-source-1.exe
+    [FAIL] stepwise-source-WC.exe
+===============================================================================
+                                                                               
+                            ICU Converter Interface                            
+                                                                               
+quex/code_base/quex/converter/icu/TEST                               <no date>
+-------------------------------------------------------------------------------
+
+ * Convert all in one beat:
+
+    uint16_t
+        one-beat-2.exe ......................................[MAKE FAILED]
+    uint32_t
+        one-beat-4.exe ......................................[MAKE FAILED]
+    uint8_t
+        one-beat-1.exe ......................................[MAKE FAILED]
+    wchar_t
+        one-beat-WC.exe .....................................[MAKE FAILED]
+
+ * Convert drain character by drain character:
+
+    uint16_t
+        stepwise-drain-2.exe ................................[MAKE FAILED]
+    uint32_t
+        stepwise-drain-4.exe ................................[MAKE FAILED]
+    uint8_t
+        stepwise-drain-1.exe ................................[MAKE FAILED]
+    wchar_t
+        stepwise-drain-WC.exe ...............................[MAKE FAILED]
+
+ * Convert source byte by source byte:
+
+    uint16_t
+        stepwise-source-2.exe ...............................[MAKE FAILED]
+    uint32_t
+        stepwise-source-4.exe ...............................[MAKE FAILED]
+    uint8_t
+        stepwise-source-1.exe ...............................[MAKE FAILED]
+    wchar_t
+        stepwise-source-WC.exe ..............................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] one-beat-2.exe
+    [FAIL] one-beat-4.exe
+    [FAIL] one-beat-1.exe
+    [FAIL] one-beat-WC.exe
+    [FAIL] stepwise-drain-2.exe
+    [FAIL] stepwise-drain-4.exe
+    [FAIL] stepwise-drain-1.exe
+    [FAIL] stepwise-drain-WC.exe
+    [FAIL] stepwise-source-2.exe
+    [FAIL] stepwise-source-4.exe
+    [FAIL] stepwise-source-1.exe
+    [FAIL] stepwise-source-WC.exe
+===============================================================================
+                                                                               
                        Pathwalker DFA_State Construction                       
                                                                                
 quex/engine/analyzer/mega_state/path_walker/TEST                     <no date>
@@ -3386,92 +3545,6 @@ quex/output/core/state/transition_map/TEST                           <no date>
                                                                    \___/|_|\_) 
 ===============================================================================
                                                                                
-                           IConv Converter Interface                           
-                                                                               
-quex/code_base/buffer/lexatoms/converter/iconv/TEST                  <no date>
--------------------------------------------------------------------------------
-
- * Convert all in one beat:
-
-    uint16_t
-        one-beat-2.exe ...............................................[OK]
-    uint32_t
-        one-beat-4.exe ...............................................[OK]
-    uint8_t
-        one-beat-1.exe ...............................................[OK]
-    wchar_t
-        one-beat-WC.exe ..............................................[OK]
-
- * Convert drain character by drain character:
-
-    uint16_t
-        stepwise-drain-2.exe .........................................[OK]
-    uint32_t
-        stepwise-drain-4.exe .........................................[OK]
-    uint8_t
-        stepwise-drain-1.exe .........................................[OK]
-    wchar_t
-        stepwise-drain-WC.exe ........................................[OK]
-
- * Convert source byte by source byte:
-
-    uint16_t
-        stepwise-source-2.exe ........................................[OK]
-    uint32_t
-        stepwise-source-4.exe ........................................[OK]
-    uint8_t
-        stepwise-source-1.exe ........................................[OK]
-    wchar_t
-        stepwise-source-WC.exe .......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
-===============================================================================
-                                                                               
-                            ICU Converter Interface                            
-                                                                               
-quex/code_base/buffer/lexatoms/converter/icu/TEST                    <no date>
--------------------------------------------------------------------------------
-
- * Convert all in one beat:
-
-    uint16_t
-        one-beat-2.exe ...............................................[OK]
-    uint32_t
-        one-beat-4.exe ...............................................[OK]
-    uint8_t
-        one-beat-1.exe ...............................................[OK]
-    wchar_t
-        one-beat-WC.exe ..............................................[OK]
-
- * Convert drain character by drain character:
-
-    uint16_t
-        stepwise-drain-2.exe .........................................[OK]
-    uint32_t
-        stepwise-drain-4.exe .........................................[OK]
-    uint8_t
-        stepwise-drain-1.exe .........................................[OK]
-    wchar_t
-        stepwise-drain-WC.exe ........................................[OK]
-
- * Convert source byte by source byte:
-
-    uint16_t
-        stepwise-source-2.exe ........................................[OK]
-    uint32_t
-        stepwise-source-4.exe ........................................[OK]
-    uint8_t
-        stepwise-source-1.exe ........................................[OK]
-    wchar_t
-        stepwise-source-WC.exe .......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
-===============================================================================
-                                                                               
                                   DFA Algebra                                  
                                                                                
 quex/engine/state_machine/algebra/TESTS/additional_laws/TEST         <no date>
@@ -3587,12 +3660,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           240     [OK] TEST                                                          
-           59      [OK] demo/C/TEST                                                   
-           59      [OK] ..../Cpp/TEST                                                 
-           19      [OK] ..../TEST                                                     
+        7  240   [FAIL] TEST                                                          
+        4  59    [FAIL] demo/C/TEST                                                   
+        6  59    [FAIL] ..../Cpp/TEST                                                 
+        4  19    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-           10      [OK] ........../code/TEST                                          
+        1  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3600,7 +3673,7 @@ SUMMARY:
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-           48      [OK] ........../event-handling/TEST                                
+        2  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
            32      [OK] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
@@ -3612,17 +3685,17 @@ SUMMARY:
            2       [OK] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
-           11      [OK] ......................./struct/TEST                           
-           18      [OK] ............../buffer/TESTS/load/TEST                         
+       11  11    [FAIL] ......................./struct/TEST                           
+        4  18    [FAIL] ............../buffer/TESTS/load/TEST                         
            11      [OK] .........................../misc/TEST                         
            26      [OK] .........................../move/TEST                         
            96      [OK] .........................../navigation/TEST                   
-           12      [OK] ...................../lexatoms/converter/iconv/TEST           
-           12      [OK] ......................................../icu/TEST             
            5       [OK] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
            10      [OK] ............../lexeme_converter/TEST                          
            12      [OK] ............../quex/byte_loader/TEST                          
+       12  12    [FAIL] .................../converter/iconv/TEST                      
+       12  12    [FAIL] ............................./icu/TEST                        
            3       [OK] ............../token/TEST                                     
            42      [OK] ..../engine/TEST                                              
            112     [OK] .........../analyzer/TEST                                     
@@ -3651,11 +3724,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     ___  _ _   _  __                        _      _ 
-    / _ \| | | | |/ /___  _ __ _ __ ___  ___| |_   | |
-   | | | | | | | ' // _ \| '__| '__/ _ \/ __| __|  | |
-   | |_| | | | | . \ (_) | |  | | |  __/ (__| |_   |_|
-    \___/|_|_| |_|\_\___/|_|  |_|  \___|\___|\__|  (_)
+     _____     _ _           __    _____           
+    |  ___|_ _(_) |___      / /_  |___ /     __  __
+    | |_ / _` | | / __|    | '_ \   |_ \     \ \/ /
+    |  _| (_| | | \__ \    | (_) | ___) |     >  < 
+    |_|  \__,_|_|_|___/     \___/ |____/     /_/\_\
                                                                    (1831 tests)
 
 ===============================================================================

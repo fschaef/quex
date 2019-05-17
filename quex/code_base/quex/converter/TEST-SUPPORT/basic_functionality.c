@@ -8,7 +8,7 @@
 #define REFERENCE_DIR    "../../../../TESTS/navigation/TEST/examples/"
 #define ARRAY_ELEMENT_N  65536
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
 typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
    const char* reference_file; 
@@ -26,13 +26,13 @@ static const char*  file_get_input(const char* Codec);
 static const char*  file_get_reference(const char* file_stem);
 static size_t       file_load(const char* FileName, void* buffer, size_t Size);
 
-static void         verify_completion(QUEX_NAME(Converter)* converter, 
+static void         verify_completion(QUEX_GNAME_LIB(Converter)* converter, 
                                       uint8_t* source_p, QUEX_TYPE_LEXATOM_EXT* drain_p);
 static void         verify_source_content(uint8_t*       SourceP, 
                                           const uint8_t* SourceEndP);
 static void         verify_drain_content(QUEX_TYPE_LEXATOM_EXT*       Drain, 
                                          const QUEX_TYPE_LEXATOM_EXT* DrainEndP);
-static void         verify_call_to_convert(QUEX_NAME(Converter)*    converter,
+static void         verify_call_to_convert(QUEX_GNAME_LIB(Converter)*    converter,
                                            uint8_t**                source_pp, 
                                            const uint8_t*           SourceEndP,
                                            QUEX_TYPE_LEXATOM_EXT**      drain_pp,  
@@ -50,10 +50,10 @@ int                 drain_character_n;
 /* Following function is converter specific and must be defined in 
  * a file such as 'basic_functionality-CONVERTER.c'.                         */
 extern void 
-test_this(const char* Codec, void (*test)(QUEX_NAME(Converter)*, const char*));
+test_this(const char* Codec, void (*test)(QUEX_GNAME_LIB(Converter)*, const char*));
 
 void 
-test_with_available_codecs(void (*test)(QUEX_NAME(Converter)*, const char*))
+test_with_available_codecs(void (*test)(QUEX_GNAME_LIB(Converter)*, const char*))
 {
     if(    strcmp(STR(QUEX_TYPE_LEXATOM_EXT), "uint8_t")  == 0 
         || strcmp(STR(QUEX_TYPE_LEXATOM_EXT), "uint16_t") == 0 
@@ -90,7 +90,7 @@ print_result(const char* Codec)
 }
 
 void
-test_conversion_in_one_beat(QUEX_NAME(Converter)* converter, const char* CodecName)
+test_conversion_in_one_beat(QUEX_GNAME_LIB(Converter)* converter, const char* CodecName)
 {
     uint8_t*              s_p;
     QUEX_TYPE_LEXATOM_EXT*  d_p;
@@ -116,7 +116,7 @@ test_conversion_in_one_beat(QUEX_NAME(Converter)* converter, const char* CodecNa
 }
 
 void
-test_conversion_stepwise_source(QUEX_NAME(Converter)* converter, 
+test_conversion_stepwise_source(QUEX_GNAME_LIB(Converter)* converter, 
                                 const char*           CodecName)
 {
     uint8_t*              s_p;
@@ -143,7 +143,7 @@ test_conversion_stepwise_source(QUEX_NAME(Converter)* converter,
 }
 
 void
-test_conversion_stepwise_drain(QUEX_NAME(Converter)* converter, 
+test_conversion_stepwise_drain(QUEX_GNAME_LIB(Converter)* converter, 
                                const char*           CodecName)
 {
     uint8_t*              s_p;
@@ -272,7 +272,7 @@ file_load(const char* FileName, void* buffer, size_t Size)
 }
 
 static void
-verify_completion(QUEX_NAME(Converter)* converter, 
+verify_completion(QUEX_GNAME_LIB(Converter)* converter, 
                   uint8_t* source_p, QUEX_TYPE_LEXATOM_EXT* drain_p)
 {
     /* Nothing shall be left in stomach. */
@@ -306,7 +306,7 @@ poison_drain_buffer()
 }
 
 static void
-verify_call_to_convert(QUEX_NAME(Converter)* converter,
+verify_call_to_convert(QUEX_GNAME_LIB(Converter)* converter,
                        uint8_t**             source_pp, const uint8_t*             SourceEndP,
                        QUEX_TYPE_LEXATOM_EXT**   drain_pp,  const QUEX_TYPE_LEXATOM_EXT* DrainEndP,
                        E_LoadResult          DrainFilledF)
@@ -364,4 +364,4 @@ verify_drain_content(QUEX_TYPE_LEXATOM_EXT* DrainP,
     );
 }
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE

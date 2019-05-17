@@ -6,7 +6,7 @@
 $$INC: quex/compatibility/stdint.h$$
 $$INC: quex/MemoryManager$$
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
     QUEX_INLINE void
     QuexConverter_ICU_open(QuexConverter* alter_ego, 
@@ -145,7 +145,7 @@ QUEX_NAMESPACE_MAIN_OPEN
     QuexConverter_ICU_new()
     {
         QuexConverter_ICU*  me = \
-             (QUEX_NAME(Converter_ICU)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_NAME(Converter_ICU)),
+             (QUEX_NAME_LIB(Converter_ICU)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_NAME_LIB(Converter_ICU)),
                                                                        E_MemoryObjectType_CONVERTER);
 
         me->base.open        = QuexConverter_ICU_open;
@@ -160,7 +160,7 @@ QUEX_NAMESPACE_MAIN_OPEN
         return (QuexConverter*)me;
     }
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE
 
 
 $$INC: buffer/lexatoms/LexatomLoader.i$$

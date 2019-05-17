@@ -2,8 +2,8 @@
 
 #ifdef QUEX_DEMO_WITH_CONVERTER
 #   include "converter/Lexer"
-#   include "converter/lib/buffer/lexatoms/converter/iconv/Converter_IConv"
-#   include "converter/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
+#   include "converter/lib/quex/converter/iconv/Converter_IConv"
+#   include "converter/lib/quex/converter/iconv/Converter_IConv.i"
 #   include "converter/lib/analyzer/adaptors/Gavager.i"
 #else
 #   include "plain/Lexer"

@@ -11,7 +11,7 @@ $$INC: quex/MemoryManager$$
 QUEX_NAMESPACE_MAIN_OPEN
 
 QUEX_INLINE bool       QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
-                                                                                 QUEX_NAME(Converter)*   converter);
+                                                                                 QUEX_GNAME_LIB(Converter)*   converter);
 QUEX_INLINE bool       QUEX_NAME(LexatomLoader_lexatom_index_seek)(QUEX_NAME(LexatomLoader)*         me, 
                                                                     const QUEX_TYPE_STREAM_POSITION  LexatomIndex);
 QUEX_INLINE QUEX_TYPE_STREAM_POSITION 
@@ -26,7 +26,7 @@ QUEX_INLINE void       QUEX_NAME(LexatomLoader_delete_self)(QUEX_NAME(LexatomLoa
                        
 QUEX_INLINE QUEX_NAME(LexatomLoader)*
 QUEX_NAME(LexatomLoader_new)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
-                             QUEX_NAME(Converter)*   converter)
+                             QUEX_GNAME_LIB(Converter)*   converter)
 {
     QUEX_NAME(LexatomLoader)* filler;
 
@@ -46,7 +46,7 @@ QUEX_NAME(LexatomLoader_new)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader,
 
 QUEX_INLINE bool
 QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
-                                                          QUEX_NAME(Converter)*   converter)
+                                                          QUEX_GNAME_LIB(Converter)*   converter)
 {
     if( ! byte_loader ) {
         return true;

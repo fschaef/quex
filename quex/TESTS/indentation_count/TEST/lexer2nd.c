@@ -1,8 +1,8 @@
 #include <stdio.h>    
 
 #include "Simple/Simple.h"
-#include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#include <Simple/lib/quex/converter/iconv/Converter_IConv>
+#include <Simple/lib/quex/converter/iconv/Converter_IConv.i>
 
 
 static void print_token(Simple_Token* token_p);

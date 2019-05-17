@@ -5,8 +5,8 @@
 #define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__CONVERTER_ICU
 
 $$INC: definitions$$
-$$INC: buffer/lexatoms/converter/Converter$$
-$$INC: buffer/lexatoms/converter/icu/special_headers.h$$
+$$INC: quex/converter/Converter$$
+$$INC: quex/converter/icu/special_headers.h$$
 
 #if  defined(QUEX_SETTING_ICU_PIVOT_BUFFER_SIZE_EXT)
 #    define QUEX_SETTING_ICU_PIVOT_BUFFER_SIZE  QUEX_SETTING_ICU_PIVOT_BUFFER_SIZE_EXT
@@ -14,10 +14,10 @@ $$INC: buffer/lexatoms/converter/icu/special_headers.h$$
 #    define QUEX_SETTING_ICU_PIVOT_BUFFER_SIZE                               (64)
 #endif
 
-QUEX_NAMESPACE_MAIN_OPEN
+QUEX_NAMESPACE_QUEX_OPEN
 
     typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
-        QUEX_NAME(Converter)  base;
+        QUEX_GNAME_LIB(Converter)  base;
 
         UConverter*  from_handle;
         UConverter*  to_handle;
@@ -31,11 +31,11 @@ QUEX_NAMESPACE_MAIN_OPEN
             UChar*   target;
         } pivot;
 
-    } QUEX_NAME(Converter_ICU);
+    } QUEX_NAME_LIB(Converter_ICU);
 
-    QUEX_INLINE QUEX_NAME(Converter)* QUEX_NAME(Converter_ICU_new)(const char* FromCodec, 
+    QUEX_INLINE QUEX_GNAME_LIB(Converter)* QUEX_NAME_LIB(Converter_ICU_new)(const char* FromCodec, 
                                                                    const char* ToCodec);
 
-QUEX_NAMESPACE_MAIN_CLOSE
+QUEX_NAMESPACE_QUEX_CLOSE
 
 #endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__CONVERTER_ICU */

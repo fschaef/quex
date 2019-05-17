@@ -32,10 +32,10 @@
 #include <hwut_unit.h>
 #include <basic_functionality.h>
 #include "test_c/lib/buffer/Buffer.i"
-#include "test_c/lib/buffer/lexatoms/converter/iconv/Converter_IConv"
-#include "test_c/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
-#include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU"
-#include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU.i"
+#include "test_c/lib/quex/converter/iconv/Converter_IConv"
+#include "test_c/lib/quex/converter/iconv/Converter_IConv.i"
+#include "test_c/lib/quex/converter/icu/Converter_ICU"
+#include "test_c/lib/quex/converter/icu/Converter_ICU.i"
 #include "test_c/lib/quex/byte_loader/ByteLoader_Memory"
 #include "test_c/lib/quex/byte_loader/ByteLoader_Memory.i"
 // #include "test_c/lib/MemoryManager.i"
@@ -45,7 +45,7 @@ typedef enum { TEST_ICU, TEST_ICONV } E_ConverterTestType;
 
 static void      test(E_ConverterTestType CTT, bool LinearF, bool ClueLessStomachF, size_t BPC);
 static void      test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLessStomachF, const char* FileName, const char* FileStem);
-static ptrdiff_t clueless_stomach_byte_n(QUEX_NAME(Converter)* me);
+static ptrdiff_t clueless_stomach_byte_n(QUEX_GNAME_LIB(Converter)* me);
 
 QUEX_NAMESPACE_MAIN_CLOSE
 
@@ -101,7 +101,7 @@ static void
 test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLessStomachF, const char* FileName, const char* FileStem)
 {
     QUEX_NAME(Buffer)         buffer;
-    QUEX_NAME(Converter)*     converter;
+    QUEX_GNAME_LIB(Converter)*     converter;
     /* With 'LexatomLoader_Plain()' no conversion takes place. Thus, the file
      * containing the REFERENCE data and the INPUT file are the SAME.        */
     const char*               ref_file_name = find_reference(FileStem); 
@@ -115,8 +115,8 @@ test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLes
     QUEX_NAME(LexatomLoader)* filler;  
 
     switch( CTT ) {
-    case TEST_ICU:   converter = QUEX_NAME(Converter_ICU_new)(Codec, 0); break;
-    case TEST_ICONV: converter = QUEX_NAME(Converter_IConv_new)(Codec, 0); break;
+    case TEST_ICU:   converter = QUEX_GNAME_LIB(Converter_ICU_new)(Codec, 0); break;
+    case TEST_ICONV: converter = QUEX_GNAME_LIB(Converter_IConv_new)(Codec, 0); break;
     default:         __quex_assert(false); 
     }
     __quex_assert(converter);
@@ -160,7 +160,7 @@ test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLes
 }
 
 static ptrdiff_t
-clueless_stomach_byte_n(QUEX_NAME(Converter)* me)
+clueless_stomach_byte_n(QUEX_GNAME_LIB(Converter)* me)
 { 
     /* A '-1' tells the caller that the converter has no clue about the number
      * of bytes in its stomach.                                              */

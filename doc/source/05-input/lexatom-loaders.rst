@@ -155,8 +155,8 @@ conversion function, namely
      *                     converted lexatoms.
      *           false --> More source bytes are needed to fill drain buffer. */
 
-    ptrdiff_t (*stomach_byte_n)(struct QUEX_NAME(Converter_tag)*);
-    void      (*stomach_clear)(struct QUEX_NAME(Converter_tag)*);
+    ptrdiff_t (*stomach_byte_n)(struct QUEX_NAME_LIB(Converter_tag)*);
+    void      (*stomach_clear)(struct QUEX_NAME_LIB(Converter_tag)*);
     /* [OPTIONAL] can be set to '0x0'. 
      *
      * This function is called whenever a conversion discontinuity appears.
@@ -170,21 +170,21 @@ conversion function, namely
      * for introducing the function pointer was the strange behavior of the 
      * ICU Converters of IBM(R).                                              */
 
-    bool    (*initialize)(struct QUEX_NAME(Converter_tag)*, 
+    bool    (*initialize)(struct QUEX_NAME_LIB(Converter_tag)*, 
                           const char* FromCodingName, 
                           const char* ToCodingName);
     /* Allows a 'delayed' initialization. E.g., if 'initialize_by_bom_id()' 
      * failed, a default 'FromCodingName' may be applied.                     */
 
-    bool    (*initialize_by_bom_id)(struct QUEX_NAME(Converter_tag)* me,
+    bool    (*initialize_by_bom_id)(struct QUEX_NAME_LIB(Converter_tag)* me,
                                     E_ByteOrderMark                    BomId);
     /* Initializes the converter according the given BomId. An error during is 
      * reported as 'false'.                                                   */
 
-    void    (*print_this)(struct QUEX_NAME(Converter_tag)*);
+    void    (*print_this)(struct QUEX_NAME_LIB(Converter_tag)*);
     /* Prints current state of 'this' converter.                              */
 
-    void    (*delete_self)(struct QUEX_NAME(Converter_tag)*);
+    void    (*delete_self)(struct QUEX_NAME_LIB(Converter_tag)*);
     /* Closes the conversion handle produced with initialize(...).      
      * Deletes the object of the derived class.                               */
 

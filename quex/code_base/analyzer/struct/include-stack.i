@@ -58,7 +58,7 @@ QUEX_NAME(Memento_construct)(QUEX_TYPE_MEMENTO* memento,
 QUEX_INLINE bool
 QUEX_NAME(MF_include_push_file_name)(QUEX_TYPE_ANALYZER*     me,
                                   const char*             FileName, 
-                                  QUEX_NAME(Converter)*   new_converter /* = 0 */)
+                                  QUEX_GNAME_LIB(Converter)*   new_converter /* = 0 */)
 {
     QUEX_GNAME_LIB(ByteLoader)*  new_byte_loader;
 
@@ -90,7 +90,7 @@ QUEX_INLINE bool
 QUEX_NAME(MF_include_push_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
                                       const char*             InputName,
                                       QUEX_GNAME_LIB(ByteLoader)*  new_byte_loader,
-                                      QUEX_NAME(Converter)*   new_converter /* = 0 */)
+                                      QUEX_GNAME_LIB(Converter)*   new_converter /* = 0 */)
 {
     QUEX_NAME(LexatomLoader)* new_filler;
 
