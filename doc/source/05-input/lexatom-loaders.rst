@@ -27,28 +27,16 @@ numbers according to a fixed encoding, such as Unicode. A *converting
 lexatom loader*, then, translates the incoming data before filling the lexer's
 buffer. This approach is more flexible, since one and the same engine may be
 fed with a variety of encodings only by switching the converter's source
-encoding. 
+encoding. The decision about which lexatom loader is instantiated is made
+based on the fact whether a ``Converter`` is provided.
 
-The interface by which the lexer loads lexatoms is defined by the class
-``LexatomLoader``.  The two approaches of plain lexatom loading and converting
-lexatom loading manifest in two derived classes namely:
-
-.. describe:: ``LexatomLoader_Plain`` 
-
-   This class only passes data trough and does not maintain any particular
-   member object.
-
-.. describe:: ``LexatomLoader_Converter``
-
-   The converting lexatom loader, however, contains a ``Converter``
-   object which does conversions and a stomach buffer to temporarily store data
-   to be converted.
-
-The essential process of non-plain lexatom loading happens inside an object
-defined by an interface called ``Converter``. A converting lexatom
-loader uses it to prepare the data for a lexer's buffer. A derived converter
-either implements its own conversions or accesses an existing library. Quex
-provides pre-cooked converters for the GNU IConv library and IBM's ICU library.
+A ``Converter`` implements the conversion of a plain byte stream into a stream
+of lexatoms based on some conversion rules, such as encoding conversion, for
+example. The lexatoms are then filled by the lexatom loader into the lexer's
+buffer. A ``Converter`` is, basically, an interface definition. A derived
+converter either implements its own conversions or accesses an existing
+library. Quex provides two pre-cooked converters applying the GNU IConv library
+and IBM's ICU library.
 
 Factually, a lexatom loader's constructor receives pointers to a ``ByteLoader``
 and a ``Converter`` object. For the lexer's user, though, the process is much
