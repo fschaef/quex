@@ -1,7 +1,7 @@
 /* -*- C++ -*-  vim: set syntax=cpp:
  * (C) 2007-2008 Frank-Rene Schaefer  */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICONV__CONVERTER_ICONV_I
-#define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICONV__CONVERTER_ICONV_I
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICONV__CONVERTER_ICONV_I
+#define  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICONV__CONVERTER_ICONV_I
 
 $$<Cpp>--------------------------------------------------------------------------
 #include <cerrno>
@@ -21,11 +21,12 @@ QUEX_NAMESPACE_QUEX_OPEN
 
 QUEX_INLINE bool 
 QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter)* me,
-                                const char* FromCodec, const char* ToCodec);
+                                          const char* FromCodec, 
+                                          const char* ToCodec);
 
 QUEX_INLINE bool    
 QUEX_NAME_LIB(Converter_IConv_initialize_by_bom_id)(struct QUEX_NAME_LIB(Converter_tag)* me,
-                                                E_ByteOrderMark                    BomId);
+                                                    E_ByteOrderMark                      BomId);
 
 QUEX_INLINE E_LoadResult 
 QUEX_NAME_LIB(Converter_IConv_convert)(QUEX_GNAME_LIB(Converter)* me, 
@@ -46,7 +47,7 @@ QUEX_INLINE void
 QUEX_NAME_LIB(Converter_IConv_print_this)(QUEX_GNAME_LIB(Converter)* me);
 
 QUEX_INLINE QUEX_GNAME_LIB(Converter)*
-QUEX_NAME_LIB(Converter_IConv_new)(const char* FromCodec, const char* ToCodec)
+QUEX_NAME_LIB(Converter_IConv_new)(size_t LexatomSize_bit, const char* FromCodec, const char* ToCodec)
 {
     QUEX_NAME_LIB(Converter_IConv)*  me = \
        (QUEX_NAME_LIB(Converter_IConv)*)
@@ -58,6 +59,7 @@ QUEX_NAME_LIB(Converter_IConv_new)(const char* FromCodec, const char* ToCodec)
 
     me->handle = (iconv_t)-1;
     if( ! QUEX_NAME_LIB(Converter_construct)(&me->base,
+                                         LexatomSize_bit,
                                          FromCodec, ToCodec,
                                          QUEX_NAME_LIB(Converter_IConv_initialize),
                                          QUEX_NAME_LIB(Converter_IConv_initialize_by_bom_id),
@@ -84,7 +86,7 @@ QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego,
  * RETURNS: true, if success. false, else.                                    */
 {
     QUEX_NAME_LIB(Converter_IConv)* me              = (QUEX_NAME_LIB(Converter_IConv)*)alter_ego;
-    const bool                  little_endian_f = QUEX_GNAME_LIB(system_is_little_endian)();
+    const bool                      little_endian_f = QUEX_GNAME_LIB(system_is_little_endian)();
 
     if( ! FromCodec ) {
         me->handle = (iconv_t)-1;               /* mark 'not-initialized'.    */
@@ -93,10 +95,10 @@ QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego,
 
     /* Setup conversion handle */
     if( ! ToCodec ) {
-        switch( sizeof(QUEX_TYPE_LEXATOM) ) {
-        case 4:  ToCodec = little_endian_f ? "UCS-4LE" : "UCS-4BE"; break;
-        case 2:  ToCodec = little_endian_f ? "UCS-2LE" : "UCS-2BE"; break;
-        case 1:  ToCodec = "ASCII"; break;
+        switch( me->base.lexatom_size_bit ) {
+        case 32: ToCodec = little_endian_f ? "UCS-4LE" : "UCS-4BE"; break;
+        case 16: ToCodec = little_endian_f ? "UCS-2LE" : "UCS-2BE"; break;
+        case 8:  ToCodec = "ASCII"; break;
         default:  __quex_assert(false); return false;
         }
     } 
@@ -277,4 +279,4 @@ QUEX_NAME_LIB(Converter_IConv_print_this)(QUEX_GNAME_LIB(Converter)* alter_ego)
 QUEX_NAMESPACE_QUEX_CLOSE
 
 
-#endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICONV__CONVERTER_ICONV_I */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICONV__CONVERTER_ICONV_I */

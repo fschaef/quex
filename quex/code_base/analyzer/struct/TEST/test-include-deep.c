@@ -124,7 +124,7 @@ static bool
 self_include_push(uint32_t n)
 {
     quex_ByteLoader* byte_loader;
-    TestAnalyzer_Converter*  converter;
+    quex_Converter*  converter;
     TestAnalyzer_Buffer_event_callbacks backup_callbacks = lx->buffer.event; 
     TestAnalyzer_lexatom_t*     new_memory = (TestAnalyzer_lexatom_t*)0;
     TestAnalyzer_lexatom_t*     new_memory_end = (TestAnalyzer_lexatom_t*)0;
@@ -139,8 +139,8 @@ self_include_push(uint32_t n)
 
     case 0:
         n = hwut_random_next(n);
-        converter = n % 2 ? TestAnalyzer_Converter_IConv_new("UTF8", NULL)
-                          : (TestAnalyzer_Converter*)0;
+        converter = n % 2 ? quex_Converter_IConv_new(sizeof(TestAnalyzer_lexatom_t)<<3, "UTF8", NULL)
+                          : (quex_Converter*)0;
         lx->include_push_file_name(lx, "file-that-exists.txt", converter);
         self_include_file_name_n += 1;
         break;
@@ -149,8 +149,8 @@ self_include_push(uint32_t n)
         byte_loader = n % 2 ? quex_ByteLoader_FILE_new_from_file_name("file-that-exists.txt")
                             : (quex_ByteLoader*)0;
         n = hwut_random_next(n);
-        converter   = n % 2 ? TestAnalyzer_Converter_IConv_new("UTF8", NULL)
-                            : (TestAnalyzer_Converter*)0;
+        converter   = n % 2 ? quex_Converter_IConv_new(sizeof(TestAnalyzer_lexatom_t)<<3, "UTF8", NULL)
+                            : (quex_Converter*)0;
         lx->include_push_ByteLoader(lx, "byte-loader", byte_loader, converter);
         self_include_byte_loader_n += 1;
         break;

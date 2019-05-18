@@ -24,9 +24,9 @@ main(int argc, char** argv)
     size_t        i = 0;
     (void)argc; (void)argv;
 
-    max_Lexer_Converter*    max_converter    = max_Lexer_Converter_ICU_new("UCS4", NULL);
-    moritz_Lexer_Converter* moritz_converter = moritz_Lexer_Converter_ICU_new("UCS4", NULL);
-    boeck_Lexer_Converter*  boeck_converter  = boeck_Lexer_Converter_ICU_new("UCS4", NULL);
+    max_Lexer_Converter*    max_converter    = quex_Converter_ICU_new(sizeof(max_lexatom_t)<<3, "UCS4", NULL);
+    moritz_Lexer_Converter* moritz_converter = quex_Converter_ICU_new(sizeof(moritz_lexatom_t)<<3, "UCS4", NULL);
+    boeck_Lexer_Converter*  boeck_converter  = quex_Converter_ICU_new(sizeof(boeck_lexatom_t)<<3, "UCS4", NULL);
 
     max_Lexer_from_file_name(&max_lex,       "ucs4.txt", max_converter);
     moritz_Lexer_from_file_name(&moritz_lex, "ucs4.txt", moritz_converter);

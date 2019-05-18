@@ -10,8 +10,8 @@
  *   (C) 2009-2018 Frank-Rene Schaefer
  *
  *   ABSOLUTELY NO WARRANTY                                                                 */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__SPECIAL_HEADERS_H
-#define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__SPECIAL_HEADERS_H
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__SPECIAL_HEADERS_H
+#define  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__SPECIAL_HEADERS_H
    
 $$INC: quex/converter/Converter$$
 
@@ -35,4 +35,4 @@ $$-----------------------------------------------------------------------------
 #include "unicode/uloc.h"
 #include "unicode/uclean.h"
 
-#endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__SPECIAL_HEADERS_H */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__SPECIAL_HEADERS_H */

@@ -10,6 +10,10 @@ Next Release:
 ()  Move LexatomConverters to 'libQuex'
 ()  Sepearate SeAccept --> SeAccept, SeStoreInputPosition, SeRestoreInputPosition
 ()  Make 'E_R.Accepter' --> list of if-else
+()  Type definitions in C++: inside class, e.g. Lexer::lexatom_t
+                        C:   with prefix, e.g. Lexer_lexatom_t
+()  Template compression: Define number of desired states
+(w) Extract 'Converter' to common libQuex
 (w)  DFA for whitespace and badspace in <indentation: ...>
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.

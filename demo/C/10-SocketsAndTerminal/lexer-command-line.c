@@ -61,7 +61,7 @@ main(int argc, char** argv)
     (void)argc; (void)argv;
 
 #if defined(WITH_UTF8)
-    quex_Converter*   converter = quex_Converter_IConv_new("UTF8", NULL);
+    quex_Converter*   converter = quex_Converter_IConv_new(sizeof(Lexer_lexatom_t)<<3, "UTF8", NULL);
 #   else
     quex_Converter*   converter = NULL;
 #endif

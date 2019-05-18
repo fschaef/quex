@@ -41,9 +41,9 @@ main(int argc, char** argv)
     quex_ByteLoader*   byte_loader = quex_ByteLoader_FILE_new_from_file_name(file_name);
 
 #   if   defined(QUEX_OPTION_CONVERTER_ICONV)
-    quex_Converter*    converter = quex_Converter_IConv_new("UTF8", NULL);
+    quex_Converter*    converter = quex_Converter_IConv_new(sizeof(Simple_lexatom_t) << 3, "UTF8", NULL);
 #   elif defined(QUEX_OPTION_CONVERTER_ICU)
-    quex_Converter*    converter = quex_Converter_ICU_new("UTF8", NULL);
+    quex_Converter*    converter = quex_Converter_ICU_new(sizeof(Simple_lexatom_t) << 3, "UTF8", NULL);
 #   else
 #   define               converter NULL
 #   endif

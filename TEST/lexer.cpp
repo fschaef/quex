@@ -34,9 +34,9 @@ int main(int argc, char** argv)
     //
     // (*) create the lexical analyser
 #   if defined(QUEX_OPTION_CONVERTER_ICONV)
-    quex::Converter*    converter = quex::Converter_IConv_new("UTF8", NULL);
+    quex::Converter*     converter = quex::Converter_IConv_new(sizeof(Simple_lexatom_t) << 3, "UTF8", NULL);
 #   elif defined(QUEX_OPTION_CONVERTER_ICU)
-    quex::Converter*    converter = quex::Converter_ICU_new("UTF8", NULL);
+    quex::Converter*     converter = quex::Converter_ICU_new(sizeof(Simple_lexatom_t) << 3, "UTF8", NULL);
 #   else
 #   define               converter NULL
 #   endif

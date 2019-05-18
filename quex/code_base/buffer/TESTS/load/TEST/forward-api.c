@@ -118,13 +118,13 @@ self_setup(ptrdiff_t       LexemePOffset,  /* = LexemeP - Buffer's Front */
      *                                                                        */
     switch( LexatomLoaderType ) {
     case E_LexatomLoader_ICU:
-        self.converter      = QUEX_NAME_LIB(Converter_ICU_new)("UTF-8", 0);
+        self.converter      = QUEX_GNAME_LIB(Converter_ICU_new)(sizeof(QUEX_TYPE_LEXATOM_EXT)<<3, "UTF-8", 0);
         self.lexatom_loader = QUEX_NAME(LexatomLoader_new)(&self.byte_loader.base, 
                                                            self.converter);
         break;
 
     case E_LexatomLoader_IConv:
-        self.converter      = QUEX_NAME_LIB(Converter_IConv_new)("UTF-8", 0);
+        self.converter      = QUEX_GNAME_LIB(Converter_IConv_new)(sizeof(QUEX_TYPE_LEXATOM_EXT)<<3, "UTF-8", 0);
         self.lexatom_loader = QUEX_NAME(LexatomLoader_new)(&self.byte_loader.base, 
                                                            self.converter);
         break;

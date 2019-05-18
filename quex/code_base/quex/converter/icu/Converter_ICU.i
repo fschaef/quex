@@ -1,7 +1,7 @@
 /* -*- C++ -*-  vim: set syntax=cpp:
  * (C) 2007-2008 Frank-Rene Schaefer  */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__CONVERTER_ICU_I
-#define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__CONVERTER_ICU_I
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU_I
+#define  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU_I
 
 $$INC: definitions$$
 $$INC: quex/converter/icu/Converter_ICU$$
@@ -14,8 +14,8 @@ QUEX_NAMESPACE_QUEX_OPEN
 
 QUEX_INLINE bool
 QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* me, 
-                                    const char*           FromCoding, 
-                                    const char*           ToCoding);
+                                    const char*  FromCoding, 
+                                    const char*  ToCoding);
 QUEX_INLINE bool    
 QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* me,
                                               E_ByteOrderMark         BomId);
@@ -39,7 +39,7 @@ QUEX_INLINE void
 QUEX_NAME_LIB(Converter_ICU_print_this)(QUEX_GNAME_LIB(Converter)* me);
 
 QUEX_INLINE QUEX_GNAME_LIB(Converter)*
-QUEX_NAME_LIB(Converter_ICU_new)(const char* FromCoding, const char* ToCoding)
+QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, const char* FromCoding, const char* ToCoding)
 {
     QUEX_NAME_LIB(Converter_ICU)*  me = \
          (QUEX_NAME_LIB(Converter_ICU)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_NAME_LIB(Converter_ICU)),
@@ -54,9 +54,9 @@ QUEX_NAME_LIB(Converter_ICU_new)(const char* FromCoding, const char* ToCoding)
     me->reset_upon_next_conversion_f = TRUE;
 
     if( ! QUEX_NAME_LIB(Converter_construct)(&me->base,
-                                         FromCoding, ToCoding,
-                                         QUEX_NAME_LIB(Converter_ICU_initialize),
-                                         QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id),
+                                             LexatomSize_bit, FromCoding, ToCoding,
+                                             QUEX_NAME_LIB(Converter_ICU_initialize),
+                                             QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id),
                                          QUEX_NAME_LIB(Converter_ICU_convert),
                                          QUEX_NAME_LIB(Converter_ICU_delete_self),
                                          QUEX_NAME_LIB(Converter_ICU_stomach_byte_n),
@@ -71,8 +71,8 @@ QUEX_NAME_LIB(Converter_ICU_new)(const char* FromCoding, const char* ToCoding)
 
 QUEX_INLINE bool
 QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego, 
-                                    const char*           FromCoding, 
-                                    const char*           ToCoding)
+                                        const char*                FromCoding, 
+                                        const char*                ToCoding)
 /* Initializes the converter, or in case that 'FromCodec == 0', it marks
  * the object as 'not-initialized'. 'Converter_IConv_initialize_by_bom_id()'
  * will act upon that information.  
@@ -129,10 +129,10 @@ QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego,
           * UTF-16's Base Multilingual Plane (BMP). The notion of UCS-2 is
           * deprecated and dead. Unicode 2.0 in 1996 changed its default
           * encoding to UTF-16." (userguide.icu-project.org/icufaq)           */
-        switch( sizeof(QUEX_TYPE_LEXATOM) ) {
-        case 4:  ToCoding = little_endian_f ? "UTF32-LE" : "UTF32-LE"; break;
-        case 2:  ToCoding = little_endian_f ? "UTF16-LE" : "UTF16-LE"; break;
-        case 1:  ToCoding = "ISO-8859-1"; break;
+        switch( me->base.lexatom_size_bit ) {
+        case 32:  ToCoding = little_endian_f ? "UTF32-LE" : "UTF32-LE"; break;
+        case 16:  ToCoding = little_endian_f ? "UTF16-LE" : "UTF16-LE"; break;
+        case 8:   ToCoding = "ISO-8859-1"; break;
         default:  __quex_assert(false); goto ERROR_1;
         }
     } 
@@ -352,4 +352,4 @@ QUEX_NAME_LIB(Converter_ICU_print_this)(QUEX_GNAME_LIB(Converter)* alter_ego)
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-#endif /* __INCLUDE_GUARD__QUEX_BUFFER__CONVERTER_ICU_I__ */
+#endif /* QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU_I */

@@ -115,8 +115,8 @@ test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLes
     QUEX_NAME(LexatomLoader)* filler;  
 
     switch( CTT ) {
-    case TEST_ICU:   converter = QUEX_GNAME_LIB(Converter_ICU_new)(Codec, 0); break;
-    case TEST_ICONV: converter = QUEX_GNAME_LIB(Converter_IConv_new)(Codec, 0); break;
+    case TEST_ICU:   converter = QUEX_GNAME_LIB(Converter_ICU_new)(sizeof(QUEX_TYPE_LEXATOM_EXT)<<3, Codec, 0); break;
+    case TEST_ICONV: converter = QUEX_GNAME_LIB(Converter_IConv_new)(sizeof(QUEX_TYPE_LEXATOM_EXT)<<3, Codec, 0); break;
     default:         __quex_assert(false); 
     }
     __quex_assert(converter);

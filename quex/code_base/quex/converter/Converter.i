@@ -1,7 +1,7 @@
 /* -*- C++ -*-  vim: set syntax=cpp:
  * (C) 2007-2008 Frank-Rene Schaefer  */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__CONVERTER_I
-#define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__CONVERTER_I
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__CONVERTER_I
+#define  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__CONVERTER_I
 
 $$INC: quex/converter/Converter$$
 $$INC: quex/MemoryManager$$
@@ -10,6 +10,7 @@ QUEX_NAMESPACE_QUEX_OPEN
 
 QUEX_INLINE bool
 QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
+                                   size_t       LexatomSize_bit,
                                    const char*  FromCodec, const char* ToCodec,
                                    bool         (*initialize)(QUEX_GNAME_LIB(Converter)*, 
                                                               const char* FromCodingName, 
@@ -51,6 +52,7 @@ QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
 
     me->virginity_f          = true;
     me->byte_n_per_lexatom   = -1;         /* No fixed ratio 'byte_n/lexatom' */
+    me->lexatom_size_bit     = LexatomSize_bit;
     me->input_code_unit_size = -1;         /* Unknown input code unit size.   */
 
     /* Opens internally a conversion handle for the conversion from 'FromCodec'
@@ -92,4 +94,4 @@ QUEX_NAME_LIB(Converter_print_this)(QUEX_GNAME_LIB(Converter)* me)
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-#endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__CONVERTER_I     */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__CONVERTER_I     */

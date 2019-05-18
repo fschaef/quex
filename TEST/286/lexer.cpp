@@ -8,7 +8,7 @@ int main(int argc, char** argv)
 	using namespace std;
 
 	tokenizer_it_Token*   token_p;
-    tokenizer_it_Converter* converter = tokenizer_it_Converter_IConv_new("UTF8", NULL);
+    tokenizer_it_Converter* converter = tokenizer_it_Converter_IConv_new(sizeof(tokenizer_lexatom_t)<<3, "UTF8", NULL);
 	tokenizer_it          qlex((quex::ByteLoader*)NULL, converter); 
     uint8_t*              begin_p;
     const uint8_t*        end_p;

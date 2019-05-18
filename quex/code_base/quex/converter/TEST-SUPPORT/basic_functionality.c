@@ -5,10 +5,10 @@
 #   include "test_c/lib/quex/MemoryManager.i"
 #endif
 #include <hwut_unit.h>
-#define REFERENCE_DIR    "../../../../TESTS/navigation/TEST/examples/"
+#define REFERENCE_DIR    "../../../../buffer/TESTS/navigation/TEST/examples/"
 #define ARRAY_ELEMENT_N  65536
 
-QUEX_NAMESPACE_QUEX_OPEN
+QUEX_NAMESPACE_MAIN_OPEN
 
 typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
    const char* reference_file; 
@@ -317,7 +317,7 @@ verify_call_to_convert(QUEX_GNAME_LIB(Converter)* converter,
     E_LoadResult       result;
 
     result = converter->convert(converter, source_pp, SourceEndP, 
-                                drain_pp, DrainEndP); 
+                                (void**)drain_pp, (const void*)DrainEndP); 
     self.total_converter_call_n += 1;
     for(p=d_p_before; p != *drain_pp ; ++p) {
         self.checksum = (self.checksum << 5) % 997 + *p;
@@ -364,4 +364,4 @@ verify_drain_content(QUEX_TYPE_LEXATOM_EXT* DrainP,
     );
 }
 
-QUEX_NAMESPACE_QUEX_CLOSE
+QUEX_NAMESPACE_MAIN_CLOSE

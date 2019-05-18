@@ -121,8 +121,8 @@ test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLes
     byte_loader->binary_mode_f = false;
 
     switch( CTT ) {
-    case TEST_ICU:   converter = quex::Converter_ICU_new(Codec, 0); break;
-    case TEST_ICONV: converter = quex::Converter_IConv_new(Codec, 0); break;
+    case TEST_ICU:   converter = quex::Converter_ICU_new(sizeof(QUEX_TYPE_LEXATOM_EXT)<<3, Codec, 0); break;
+    case TEST_ICONV: converter = quex::Converter_IConv_new(sizeof(QUEX_TYPE_LEXATOM_EXT)<<3, Codec, 0); break;
     default:         __quex_assert(false); 
     }
     __quex_assert(converter);

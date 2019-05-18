@@ -23,9 +23,9 @@ main(int argc, char** argv)
 {        
     Lexer_Token*       token;
 #   if   defined(QUEX_DEMO_OPTION_CONVERTER_ICONV)
-    quex_Converter*    converter = quex_Converter_IConv_new("UTF8", NULL);
+    quex_Converter*    converter = quex_Converter_IConv_new(sizeof(Lexer_lexatom_t)<<3, "UTF8", NULL);
 #   elif defined(QUEX_DEMO_OPTION_CONVERTER_ICU)
-    quex_Converter*    converter = quex_Converter_ICU_new("UTF8", NULL);
+    quex_Converter*    converter = quex_Converter_ICU_new(sizeof(Lexer_lexatom_t)<<3, "UTF8", NULL);
 #   else
 #   define             converter NULL
 #   endif

@@ -1,8 +1,8 @@
 /* -*- C++ -*- vim: set syntax=cpp: 
  * (C) 2009 Frank-Rene Schaefer
  * NO WARRANTY */
-#ifndef  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__CONVERTER_ICU
-#define  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__CONVERTER_ICU
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU
+#define  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU
 
 $$INC: definitions$$
 $$INC: quex/converter/Converter$$
@@ -16,26 +16,27 @@ $$INC: quex/converter/icu/special_headers.h$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-    typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
-        QUEX_GNAME_LIB(Converter)  base;
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    QUEX_GNAME_LIB(Converter)  base;
 
-        UConverter*  from_handle;
-        UConverter*  to_handle;
-        UErrorCode   status;
+    UConverter*  from_handle;
+    UConverter*  to_handle;
+    UErrorCode   status;
 
-        UBool        reset_upon_next_conversion_f;
+    UBool        reset_upon_next_conversion_f;
 
-        struct {
-            UChar    buffer[QUEX_SETTING_ICU_PIVOT_BUFFER_SIZE];
-            UChar*   source;
-            UChar*   target;
-        } pivot;
+    struct {
+        UChar    buffer[QUEX_SETTING_ICU_PIVOT_BUFFER_SIZE];
+        UChar*   source;
+        UChar*   target;
+    } pivot;
 
-    } QUEX_NAME_LIB(Converter_ICU);
+} QUEX_NAME_LIB(Converter_ICU);
 
-    QUEX_INLINE QUEX_GNAME_LIB(Converter)* QUEX_NAME_LIB(Converter_ICU_new)(const char* FromCodec, 
-                                                                   const char* ToCodec);
+QUEX_INLINE QUEX_GNAME_LIB(Converter)* QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, 
+                                                                        const char* FromCodec, 
+                                                                        const char* ToCodec);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-#endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__CONVERTER__ICU__CONVERTER_ICU */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU */

@@ -18,7 +18,7 @@ main(int argc, char** argv)
 
     /* The lexer must be constructed AFTER the BOM-cut                        */
     quex_ByteLoader*    byte_loader = quex_ByteLoader_FILE_new(fh, true);
-    quex_Converter*     converter   = quex_Converter_IConv_new(NULL, NULL);
+    quex_Converter*     converter   = quex_Converter_IConv_new(sizeof(Easy_lexatom_t)<<3, NULL, NULL);
     /* QUEX_GNAME_LIB(Converter)*  converter   = QUEX_NAME_LIB(Converter_ICU_new)(NULL, NULL); */
     E_ByteOrderMark       bom_id    = quex_bom_snap(fh);
 

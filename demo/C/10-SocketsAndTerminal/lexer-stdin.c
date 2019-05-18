@@ -43,7 +43,7 @@ main(int argc, char** argv)
     Lexer_Token*      token;
     Lexer             qlex;   
 #if defined(WITH_UTF8)
-    quex_Converter*  converter = quex_Converter_IConv_new("UTF8", NULL);
+    quex_Converter*  converter = quex_Converter_IConv_new(sizeof(Lexer_lexatom_t)<<3, "UTF8", NULL);
 #   else
 #   define            converter NULL
 #endif

@@ -13,7 +13,7 @@ main(int argc, char** argv)
 {        
     Easy             qlex;
     const char*      FileName  = (argc < 2) ? "example.txt" : argv[1];
-    quex_Converter*  converter = quex_Converter_IConv_new("UTF8", NULL);
+    quex_Converter*  converter = quex_Converter_IConv_new(sizeof(Easy_lexatom_t)<<3, "UTF8", NULL);
 
     Easy_from_file_name(&qlex, FileName, converter); 
 

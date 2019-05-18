@@ -15,8 +15,8 @@ int
 main(int argc, char** argv) 
 {        
     // we want to have error outputs in stdout, so that the unit test could see it.
-    lexer::max     max_lex("example-utf16.txt",   lexer::max_Converter_IConv_new("UTF16", NULL));
-    lexer::moritz  moritz_lex("example-ucs2.txt", lexer::moritz_Converter_IConv_new("UCS-2", NULL));
+    lexer::max     max_lex("example-utf16.txt",   quex::Converter_IConv_new(sizeof(lexer::max_lexatom_t)<<3, "UTF16", NULL));
+    lexer::moritz  moritz_lex("example-ucs2.txt", quex::Converter_IConv_new(sizeof(lexer::moritz_lexatom_t)<<3, "UCS-2", NULL));
     lexer::boeck   boeck_lex("example-utf8.txt");
     lexer::max_Token*     max_token    = 0x0;
     lexer::moritz_Token*  moritz_token = 0x0;

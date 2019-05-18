@@ -29,10 +29,10 @@ main(int argc, char** argv)
     quex::ByteLoader*       byte_loader = quex::ByteLoader_FILE_new_from_file_name(file_name);
 #   endif
 
-#   if   defined(QUEX_OPTION_CONVERTER_ICONV)
-    Simple_Converter*       converter = Simple_Converter_IConv_new("UTF8", NULL);
+#   if defined(QUEX_OPTION_CONVERTER_ICONV)
+    quex::Converter*        converter = quex::Converter_IConv_new(sizeof(Simple_lexatom_t) << 3, "UTF8", NULL);
 #   elif defined(QUEX_OPTION_CONVERTER_ICU)
-    Simple_Converter*       converter = Simple_Converter_ICU_new("UTF8", NULL);
+    quex::Converter*        converter = quex::Converter_ICU_new(sizeof(Simple_lexatom_t) << 3, "UTF8", NULL);
 #   else
 #   define                  converter NULL
 #   endif

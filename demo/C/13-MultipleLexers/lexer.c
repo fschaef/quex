@@ -1,10 +1,8 @@
 
 #include "moritz/moritz.h"
-#include "moritz/lib/quex/converter/iconv/Converter_IConv"
-#include "moritz/lib/quex/converter/iconv/Converter_IConv.i"
 #include "max/max.h"
-#include "max/lib/quex/converter/iconv/Converter_IConv"
-#include "max/lib/quex/converter/iconv/Converter_IConv.i"
+#include "boeck/lib/quex/converter/iconv/Converter_IConv"
+#include "boeck/lib/quex/converter/iconv/Converter_IConv.i"
 #include "boeck/boeck.h"
 
 #include <stdio.h> 
@@ -23,8 +21,8 @@ main(int argc, char** argv)
     size_t        i, preL, L;
     (void)argc; (void)argv;
 
-    max_Converter*    converter_utf16 = max_Converter_IConv_new("UTF16", NULL);
-    moritz_Converter* converter_ucs2  = moritz_Converter_IConv_new("UCS-2", NULL);
+    quex_Converter*  converter_utf16 = quex_Converter_IConv_new(sizeof(max_lexatom_t)<<3, "UTF16", NULL);
+    quex_Converter*  converter_ucs2  = quex_Converter_IConv_new(sizeof(moritz_lexatom_t)<<3, "UCS-2", NULL);
 
     max_from_file_name(&max_lex,       "example-utf16.txt", converter_utf16);
     moritz_from_file_name(&moritz_lex, "example-ucs2.txt",  converter_ucs2);
