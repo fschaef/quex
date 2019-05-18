@@ -103,7 +103,7 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LI
 
 } QUEX_NAME_LIB(Converter);
 
-QUEX_INLINE bool QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
+extern bool QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
                                                 size_t       LexatomSize_bit,
                                                 const char*  FromCodec, const char* ToCodec,
                                                 bool         (*initialize)(QUEX_GNAME_LIB(Converter)*, 
@@ -121,8 +121,8 @@ QUEX_INLINE bool QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* m
                                                 void         (*stomach_clear)(QUEX_GNAME_LIB(Converter)*),
                                                 void         (*print_this)(QUEX_GNAME_LIB(Converter)*));
 
-QUEX_INLINE void QUEX_NAME_LIB(Converter_reset)(QUEX_GNAME_LIB(Converter)* me);
-QUEX_INLINE void QUEX_NAME_LIB(Converter_print_this)(QUEX_GNAME_LIB(Converter)* me);
+extern void QUEX_NAME_LIB(Converter_reset)(QUEX_GNAME_LIB(Converter)* me);
+extern void QUEX_NAME_LIB(Converter_print_this)(QUEX_GNAME_LIB(Converter)* me);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 

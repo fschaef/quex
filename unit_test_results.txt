@@ -516,19 +516,19 @@ demo/TEST                                                            <no date>
         makefile-diff.sh .............................................[OK]
     Same build results Makefile vs. CMakeLists.txt
         same-build-results.sh 00-Minimalist ..........................[OK]
-                              01-Trivial ...........................[FAIL]
-                              02-ModesAndStuff .....................[FAIL]
-                              03-Indentation .......................[FAIL]
-                              04-ConvertersAndBOM ..................[FAIL]
-                              05-LexerForC .........................[FAIL]
-                              06-Include ...........................[FAIL]
-                              07-TrailingPostContext ...............[FAIL]
-                              08-DeletionAndPriorityMark ...........[FAIL]
+                              01-Trivial .............................[OK]
+                              02-ModesAndStuff .......................[OK]
+                              03-Indentation .........................[OK]
+                              04-ConvertersAndBOM ....................[OK]
+                              05-LexerForC ...........................[OK]
+                              06-Include .............................[OK]
+                              07-TrailingPostContext .................[OK]
+                              08-DeletionAndPriorityMark .............[OK]
                               09-WithBisonParser .....................[OK]
-                              10-SocketsAndTerminal ................[FAIL]
-                              11-ManualBufferFilling ...............[FAIL]
-                              12-EngineEncoding ....................[FAIL]
-                              13-MultipleLexers ....................[FAIL]
+                              10-SocketsAndTerminal ..................[OK]
+                              11-ManualBufferFilling .................[OK]
+                              12-EngineEncoding ......................[OK]
+                              13-MultipleLexers ......................[OK]
                               14-MultipleLexersSameToken ...........[FAIL]
                               15-FuzzyMatch ..........................[OK]
                                                            ___   _    _   _    
@@ -536,19 +536,7 @@ demo/TEST                                                            <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] same-build-results.sh _ 01-Trivial
-                               \__ 02-ModesAndStuff
-                               \__ 03-Indentation
-                               \__ 04-ConvertersAndBOM
-                               \__ 05-LexerForC
-                               \__ 06-Include
-                               \__ 07-TrailingPostContext
-                               \__ 08-DeletionAndPriorityMark
-                               \__ 10-SocketsAndTerminal
-                               \__ 11-ManualBufferFilling
-                               \__ 12-EngineEncoding
-                               \__ 13-MultipleLexers
-                               \__ 14-MultipleLexersSameToken
+    [FAIL] same-build-results.sh _ 14-MultipleLexersSameToken
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -661,8 +649,8 @@ demo/C/TEST                                                          <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts ...............................[FAIL]
-                             no-asserts ............................[FAIL]
+        13-MultipleLexers.sh asserts .................................[OK]
+                             no-asserts ..............................[OK]
 
  * 14-MultipleLexersSameToken:
 
@@ -693,8 +681,6 @@ demo/C/TEST                                                          <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] 13-MultipleLexers.sh _ asserts
-                              \__ no-asserts
     [FAIL] 14-MultipleLexersSameToken.sh _ asserts
                                        \__ no-asserts
 ===============================================================================
@@ -792,9 +778,9 @@ demo/Cpp/TEST                                                        <no date>
  * 11-ManualBufferFilling:
 
     Manual Buffer Filling (w/o Converter)
-        11-ManualBufferFilling.sh feeder-converter .................[FAIL]
+        11-ManualBufferFilling.sh feeder-converter ...................[OK]
                                   feeder-plain .......................[OK]
-                                  gavager-converter ................[FAIL]
+                                  gavager-converter ..................[OK]
                                   gavager-plain ......................[OK]
                                   point-plain ........................[OK]
 
@@ -809,8 +795,8 @@ demo/Cpp/TEST                                                        <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts ...............................[FAIL]
-                             no-asserts ............................[FAIL]
+        13-MultipleLexers.sh asserts .................................[OK]
+                             no-asserts ..............................[OK]
 
  * 14-MultipleLexersSameToken:
 
@@ -841,10 +827,6 @@ demo/Cpp/TEST                                                        <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] 11-ManualBufferFilling.sh _ feeder-converter
-                                   \__ gavager-converter
-    [FAIL] 13-MultipleLexers.sh _ asserts
-                              \__ no-asserts
     [FAIL] 14-MultipleLexersSameToken.sh _ asserts
                                        \__ no-asserts
 ===============================================================================
@@ -3624,9 +3606,9 @@ SUMMARY:
     Fails: N:  Verdict: Directory:                                                    
 
         3  240   [FAIL] TEST                                                          
-        4  59    [FAIL] demo/C/TEST                                                   
-        6  59    [FAIL] ..../Cpp/TEST                                                 
-       13  19    [FAIL] ..../TEST                                                     
+        2  59    [FAIL] demo/C/TEST                                                   
+        2  59    [FAIL] ..../Cpp/TEST                                                 
+        1  19    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
@@ -3687,11 +3669,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _____   ___            
-    |  ___|_ _(_) |___     |___ /  / _ \     __  __
-    | |_ / _` | | / __|      |_ \ | | | |    \ \/ /
-    |  _| (_| | | \__ \     ___) || |_| |     >  < 
-    |_|  \__,_|_|_|___/    |____/  \___/     /_/\_\
+     _____     _ _          _  ____            
+    |  ___|_ _(_) |___     / ||___ \     __  __
+    | |_ / _` | | / __|    | |  __) |    \ \/ /
+    |  _| (_| | | \__ \    | | / __/      >  < 
+    |_|  \__,_|_|_|___/    |_||_____|    /_/\_\
                                                                    (1831 tests)
 
 ===============================================================================

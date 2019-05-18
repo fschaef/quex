@@ -12,33 +12,33 @@ $$INC: analyzer/configuration/validation$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-QUEX_INLINE bool
+extern bool
 QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* me, 
                                     const char*  FromCoding, 
                                     const char*  ToCoding);
-QUEX_INLINE bool    
+extern bool    
 QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* me,
                                               E_ByteOrderMark         BomId);
 
-QUEX_INLINE E_LoadResult
+extern E_LoadResult
 QUEX_NAME_LIB(Converter_ICU_convert)(QUEX_GNAME_LIB(Converter)*     me, 
                                  uint8_t**       source, 
                                  const uint8_t*  SourceEnd, 
                                  void**          drain,  
                                  const void*     DrainEnd);
-QUEX_INLINE void
+extern void
 QUEX_NAME_LIB(Converter_ICU_delete_self)(QUEX_GNAME_LIB(Converter)* me);
 
-QUEX_INLINE ptrdiff_t 
+extern ptrdiff_t 
 QUEX_NAME_LIB(Converter_ICU_stomach_byte_n)(QUEX_GNAME_LIB(Converter)* me);
 
-QUEX_INLINE void 
+extern void 
 QUEX_NAME_LIB(Converter_ICU_stomach_clear)(QUEX_GNAME_LIB(Converter)* me);
 
-QUEX_INLINE void 
+extern void 
 QUEX_NAME_LIB(Converter_ICU_print_this)(QUEX_GNAME_LIB(Converter)* me);
 
-QUEX_INLINE QUEX_GNAME_LIB(Converter)*
+QUEX_GNAME_LIB(Converter)*
 QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, const char* FromCoding, const char* ToCoding)
 {
     QUEX_NAME_LIB(Converter_ICU)*  me = \
@@ -69,7 +69,7 @@ QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, const char* FromCoding,
     return &me->base;
 }
 
-QUEX_INLINE bool
+bool
 QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego, 
                                         const char*                FromCoding, 
                                         const char*                ToCoding)
@@ -164,7 +164,7 @@ ERROR:
     return false;
 }
 
-QUEX_INLINE bool    
+bool    
 QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* alter_ego,
                                               E_ByteOrderMark         BomId)
 {
@@ -204,7 +204,7 @@ QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* alt
     return QUEX_NAME_LIB(Converter_ICU_initialize)(alter_ego, name, NULL);
 }
 
-QUEX_INLINE E_LoadResult
+E_LoadResult
 QUEX_NAME_LIB(Converter_ICU_convert)(QUEX_GNAME_LIB(Converter)*  alter_ego, 
                                  uint8_t**              source, 
                                  const uint8_t*         SourceEnd, 
@@ -250,7 +250,7 @@ QUEX_NAME_LIB(Converter_ICU_convert)(QUEX_GNAME_LIB(Converter)*  alter_ego,
                               : E_LoadResult_INCOMPLETE;
 }
 
-QUEX_INLINE ptrdiff_t 
+ptrdiff_t 
 QUEX_NAME_LIB(Converter_ICU_stomach_byte_n)(QUEX_GNAME_LIB(Converter)* alter_ego)
 /* To compute the source bytes which have not been converted during the last
  * conversion the 3-buffer setup must be considered. First, ICU converts the
@@ -291,7 +291,7 @@ QUEX_NAME_LIB(Converter_ICU_stomach_byte_n)(QUEX_GNAME_LIB(Converter)* alter_ego
     return ucnv_toUCountPending(me->from_handle, &me->status);
 }
 
-QUEX_INLINE void 
+void 
 QUEX_NAME_LIB(Converter_ICU_stomach_clear)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
     QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
@@ -307,7 +307,7 @@ QUEX_NAME_LIB(Converter_ICU_stomach_clear)(QUEX_GNAME_LIB(Converter)* alter_ego)
     me->status = U_ZERO_ERROR;
 }
 
-QUEX_INLINE void
+void
 QUEX_NAME_LIB(Converter_ICU_delete_self)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
     QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
@@ -322,7 +322,7 @@ QUEX_NAME_LIB(Converter_ICU_delete_self)(QUEX_GNAME_LIB(Converter)* alter_ego)
     u_cleanup();
 }
 
-QUEX_INLINE void 
+void 
 QUEX_NAME_LIB(Converter_ICU_print_this)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
     QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;

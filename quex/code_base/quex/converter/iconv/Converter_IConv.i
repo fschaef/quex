@@ -19,34 +19,34 @@ $$INC: quex/MemoryManager$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-QUEX_INLINE bool 
+extern bool 
 QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter)* me,
                                           const char* FromCodec, 
                                           const char* ToCodec);
 
-QUEX_INLINE bool    
+extern bool    
 QUEX_NAME_LIB(Converter_IConv_initialize_by_bom_id)(struct QUEX_NAME_LIB(Converter_tag)* me,
                                                     E_ByteOrderMark                      BomId);
 
-QUEX_INLINE E_LoadResult 
+extern E_LoadResult 
 QUEX_NAME_LIB(Converter_IConv_convert)(QUEX_GNAME_LIB(Converter)* me, 
                                    uint8_t**             source, 
                                    const uint8_t*        SourceEnd,
                                    void**                drain,  
                                    const void*           DrainEnd);
-QUEX_INLINE void 
+extern void 
 QUEX_NAME_LIB(Converter_IConv_delete_self)(QUEX_GNAME_LIB(Converter)* me);
 
-QUEX_INLINE ptrdiff_t 
+extern ptrdiff_t 
 QUEX_NAME_LIB(Converter_IConv_stomach_byte_n)(QUEX_GNAME_LIB(Converter)* me);
 
-QUEX_INLINE void 
+extern void 
 QUEX_NAME_LIB(Converter_IConv_stomach_clear)(QUEX_GNAME_LIB(Converter)* me);
 
-QUEX_INLINE void 
+extern void 
 QUEX_NAME_LIB(Converter_IConv_print_this)(QUEX_GNAME_LIB(Converter)* me);
 
-QUEX_INLINE QUEX_GNAME_LIB(Converter)*
+extern QUEX_GNAME_LIB(Converter)*
 QUEX_NAME_LIB(Converter_IConv_new)(size_t LexatomSize_bit, const char* FromCodec, const char* ToCodec)
 {
     QUEX_NAME_LIB(Converter_IConv)*  me = \
@@ -75,7 +75,7 @@ QUEX_NAME_LIB(Converter_IConv_new)(size_t LexatomSize_bit, const char* FromCodec
     return &me->base;
 }
 
-QUEX_INLINE bool 
+bool 
 QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego,
                                       const char*           FromCodec, 
                                       const char*           ToCodec)
@@ -132,7 +132,7 @@ QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego,
     return true;
 }
 
-QUEX_INLINE bool    
+bool    
 QUEX_NAME_LIB(Converter_IConv_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* alter_ego,
                                                 E_ByteOrderMark         BomId)
 {
@@ -196,7 +196,7 @@ $$<C>--------------------------------------------------------------------------
 $$-----------------------------------------------------------------------------
 #endif
 
-QUEX_INLINE E_LoadResult 
+E_LoadResult 
 QUEX_NAME_LIB(Converter_IConv_convert)(QUEX_GNAME_LIB(Converter)* alter_ego, 
                                    uint8_t**             source, 
                                    const uint8_t*        SourceEnd,
@@ -250,15 +250,15 @@ QUEX_NAME_LIB(Converter_IConv_convert)(QUEX_GNAME_LIB(Converter)* alter_ego,
     }
 }
 
-QUEX_INLINE ptrdiff_t 
+ptrdiff_t 
 QUEX_NAME_LIB(Converter_IConv_stomach_byte_n)(QUEX_GNAME_LIB(Converter)* me)
 { (void)me; return 0; }
 
-QUEX_INLINE void 
+void 
 QUEX_NAME_LIB(Converter_IConv_stomach_clear)(QUEX_GNAME_LIB(Converter)* me)
 { (void)me; }
 
-QUEX_INLINE void 
+void 
 QUEX_NAME_LIB(Converter_IConv_delete_self)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
     QUEX_NAME_LIB(Converter_IConv)* me = (QUEX_NAME_LIB(Converter_IConv)*)alter_ego;
@@ -267,7 +267,7 @@ QUEX_NAME_LIB(Converter_IConv_delete_self)(QUEX_GNAME_LIB(Converter)* alter_ego)
     QUEX_GNAME_LIB(MemoryManager_free)((void*)me, E_MemoryObjectType_CONVERTER);
 }
 
-QUEX_INLINE void 
+void 
 QUEX_NAME_LIB(Converter_IConv_print_this)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
     QUEX_NAME_LIB(Converter_IConv)* me = (QUEX_NAME_LIB(Converter_IConv)*)alter_ego;

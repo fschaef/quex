@@ -433,6 +433,5 @@ QUEX_NAMESPACE_MAIN_CLOSE
 
 $$INC: buffer/lexatoms/LexatomLoader.i$$
 $$INC: buffer/lexatoms/LexatomLoader_Converter_RawBuffer.i$$
-$$INC: quex/converter/Converter.i$$
 
 #endif /*  QUEX_INCLUDE_GUARD__BUFFER__LEXATOMS__LEXATOM_LOADER_CONVERTER_I */

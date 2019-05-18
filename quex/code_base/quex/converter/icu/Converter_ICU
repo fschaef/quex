@@ -33,7 +33,7 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
 
 } QUEX_NAME_LIB(Converter_ICU);
 
-QUEX_INLINE QUEX_GNAME_LIB(Converter)* QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, 
+extern QUEX_GNAME_LIB(Converter)* QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, 
                                                                         const char* FromCodec, 
                                                                         const char* ToCodec);
 

@@ -8,7 +8,7 @@ $$INC: quex/MemoryManager$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-QUEX_INLINE bool
+bool
 QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
                                    size_t       LexatomSize_bit,
                                    const char*  FromCodec, const char* ToCodec,
@@ -66,14 +66,14 @@ QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
     return initialize(me, FromCodec, ToCodec);
 }
 
-QUEX_INLINE void
+void
 QUEX_NAME_LIB(Converter_reset)(QUEX_GNAME_LIB(Converter)* me)
 {
     me->stomach_clear(me);
     me->virginity_f = true;
 }
 
-QUEX_INLINE void
+void
 QUEX_NAME_LIB(Converter_print_this)(QUEX_GNAME_LIB(Converter)* me)
 {
     QUEX_DEBUG_PRINT("      converter: ");
