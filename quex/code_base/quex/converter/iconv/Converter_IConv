@@ -3,7 +3,6 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICONV__CONVERTER_ICONV
 #define  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICONV__CONVERTER_ICONV
 
-$$INC: definitions$$
 $$INC: quex/converter/Converter$$
 $$INC: quex/converter/iconv/special_headers.h$$
 

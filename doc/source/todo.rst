@@ -4,6 +4,11 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+.. Converter: must define somewhere
+
+#include <lib/quex/converter/icu/Converter_ICU.i>
+#include <lib/quex/converter/Converter.i>
+
 -- Talk about:
     token { X; }
 

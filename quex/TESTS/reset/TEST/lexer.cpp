@@ -3,10 +3,13 @@
 
 // (*) include lexical analyser header
 #include "Simple/Simple"
-#include <Simple/lib/quex/converter/iconv/Converter_IConv>
-#include <Simple/lib/quex/converter/iconv/Converter_IConv.i>
-#include <Simple/lib/quex/converter/icu/Converter_ICU>
-#include <Simple/lib/quex/converter/icu/Converter_ICU.i>
+#   if defined(QUEX_UT_OPTION_CONVERTER_ICONV)
+#   include <Simple/lib/quex/converter/iconv/Converter_IConv>
+#   include <Simple/lib/quex/converter/iconv/Converter_IConv.i>
+#elif defined(QUEX_UT_OPTION_CONVERTER_ICU)
+#   include <Simple/lib/quex/converter/icu/Converter_ICU>
+#   include <Simple/lib/quex/converter/icu/Converter_ICU.i>
+#endif
 
 using namespace std;
 

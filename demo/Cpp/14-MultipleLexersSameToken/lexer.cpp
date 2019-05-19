@@ -1,25 +1,22 @@
 #include<stdio.h> 
 
 #include "moritz/Lexer"
-#include "moritz/lib/quex/converter/icu/Converter_ICU"
-#include "moritz/lib/quex/converter/icu/Converter_ICU.i"
 #include "max/Lexer"
-#include "max/lib/quex/converter/icu/Converter_ICU"
-#include "max/lib/quex/converter/icu/Converter_ICU.i"
 #include "boeck/Lexer"
-#include "boeck/lib/quex/converter/icu/Converter_ICU"
-#include "boeck/lib/quex/converter/icu/Converter_ICU.i"
+#include "A_B_C/lib/quex/converter/icu/Converter_ICU"
+#include "A_B_C/lib/quex/converter/icu/Converter_ICU.i"
+#include "A_B_C/lib/quex/converter/Converter.i"
 
 int 
 main(int argc, char** argv) 
 {        
     using namespace std;
 
-    max::Lexer      max_lex("ucs4.txt", max::Lexer_Converter_ICU_new(sizeof(max_lexatom_t)<<3, "UCS4", NULL));
+    max::Lexer      max_lex("ucs4.txt", quex::Converter_ICU_new(sizeof(max::Lexer_lexatom_t)<<3, "UCS4", NULL));
     Common::Token*  max_token    = 0x0;
-    moritz::Lexer   moritz_lex("ucs4.txt", moritz::Lexer_Converter_ICU_new(sizeof(moritz_lexatom_t)<<3, "UCS4", NULL));
+    moritz::Lexer   moritz_lex("ucs4.txt", quex::Converter_ICU_new(sizeof(moritz::Lexer_lexatom_t)<<3, "UCS4", NULL));
     Common::Token*  moritz_token = 0x0;
-    boeck::Lexer    boeck_lex("ucs4.txt", boeck::Lexer_Converter_ICU_new(sizeof(boeck_lexatom_t)<<3, "UCS4", NULL));
+    boeck::Lexer    boeck_lex("ucs4.txt", quex::Converter_ICU_new(sizeof(boeck::Lexer_lexatom_t)<<3, "UCS4", NULL));
     Common::Token*  boeck_token  = 0x0;
     (void)argc; (void)argv;
 

@@ -4,7 +4,6 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU
 #define  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU
 
-$$INC: definitions$$
 $$INC: quex/converter/Converter$$
 $$INC: quex/converter/icu/special_headers.h$$
 

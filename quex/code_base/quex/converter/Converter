@@ -3,7 +3,6 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__CONVERTER
 #define  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__CONVERTER
 
-$$INC: definitions$$
 $$INC: quex/MemoryManager$$
 $$INC: quex/bom$$
 

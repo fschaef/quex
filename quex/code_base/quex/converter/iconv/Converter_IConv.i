@@ -10,9 +10,7 @@ $$<C>--------------------------------------------------------------------------
 #include <errno.h>
 $$-----------------------------------------------------------------------------
 
-$$INC: definitions$$
-$$INC: analyzer/configuration/validation$$
-
+$$INC: quex/asserts$$
 $$INC: quex/converter/iconv/Converter_IConv$$
 $$INC: quex/MemoryManager$$
 
@@ -230,7 +228,7 @@ QUEX_NAME_LIB(Converter_IConv_convert)(QUEX_GNAME_LIB(Converter)* alter_ego,
 
     switch( errno ) {
     default:
-        QUEX_ERROR_EXIT("Unexpected setting of 'errno' after call to GNU's iconv().");
+        return E_LoadResult_ENCODING_ERROR;
 
     case EILSEQ:
         return E_LoadResult_ENCODING_ERROR;

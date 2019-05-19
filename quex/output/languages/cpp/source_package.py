@@ -125,7 +125,6 @@ dir_db = {
         "Converter",               "Converter.i",
         "iconv/Converter_IConv",   "iconv/Converter_IConv.i",
         "icu/Converter_ICU",       "icu/Converter_ICU.i",
-        "recode/Converter_Recode", "recode/Converter_Recode.i",
         "icu/special_headers.h",
         "iconv/special_headers.h",
     ],

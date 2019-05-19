@@ -3,12 +3,10 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU_I
 #define  QUEX_INCLUDE_GUARD__QUEX__CONVERTER__ICU__CONVERTER_ICU_I
 
-$$INC: definitions$$
+$$INC: quex/asserts$$
 $$INC: quex/converter/icu/Converter_ICU$$
 $$INC: quex/compatibility/stdint.h$$
 $$INC: quex/MemoryManager$$
-
-$$INC: analyzer/configuration/validation$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 

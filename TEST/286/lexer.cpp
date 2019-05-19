@@ -7,12 +7,12 @@ int main(int argc, char** argv)
 {
 	using namespace std;
 
-	tokenizer_it_Token*   token_p;
-    tokenizer_it_Converter* converter = tokenizer_it_Converter_IConv_new(sizeof(tokenizer_lexatom_t)<<3, "UTF8", NULL);
-	tokenizer_it          qlex((quex::ByteLoader*)NULL, converter); 
-    uint8_t*              begin_p;
-    const uint8_t*        end_p;
-    size_t                received_n;
+	tokenizer_it_Token* token_p;
+    quex::Converter*    converter = quex::Converter_IConv_new(sizeof(tokenizer_it_lexatom_t)<<3, "UTF8", NULL);
+	tokenizer_it        qlex((quex::ByteLoader*)NULL, converter); 
+    uint8_t*            begin_p;
+    const uint8_t*      end_p;
+    size_t              received_n;
 
 	while (cin) {
 		qlex.buffer.fill_prepare(&qlex.buffer, (void**)&begin_p, (const void**)&end_p);

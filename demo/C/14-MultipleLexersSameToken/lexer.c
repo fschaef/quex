@@ -1,14 +1,11 @@
 #include<stdio.h> 
 
 #include "moritz/moritz_Lexer.h"
-#include "moritz/lib/quex/converter/icu/Converter_ICU"
-#include "moritz/lib/quex/converter/icu/Converter_ICU.i"
 #include "max/max_Lexer.h"
-#include "max/lib/quex/converter/icu/Converter_ICU"
-#include "max/lib/quex/converter/icu/Converter_ICU.i"
 #include "boeck/boeck_Lexer.h"
-#include "boeck/lib/quex/converter/icu/Converter_ICU"
-#include "boeck/lib/quex/converter/icu/Converter_ICU.i"
+#include "A_B_C/lib/quex/converter/icu/Converter_ICU"
+#include "A_B_C/lib/quex/converter/icu/Converter_ICU.i"
+#include "A_B_C/lib/quex/converter/Converter.i"
 
 int 
 main(int argc, char** argv) 
@@ -24,9 +21,9 @@ main(int argc, char** argv)
     size_t        i = 0;
     (void)argc; (void)argv;
 
-    max_Lexer_Converter*    max_converter    = quex_Converter_ICU_new(sizeof(max_lexatom_t)<<3, "UCS4", NULL);
-    moritz_Lexer_Converter* moritz_converter = quex_Converter_ICU_new(sizeof(moritz_lexatom_t)<<3, "UCS4", NULL);
-    boeck_Lexer_Converter*  boeck_converter  = quex_Converter_ICU_new(sizeof(boeck_lexatom_t)<<3, "UCS4", NULL);
+    quex_Converter*  max_converter    = quex_Converter_ICU_new(sizeof(max_Lexer_lexatom_t)<<3, "UCS4", NULL);
+    quex_Converter*  moritz_converter = quex_Converter_ICU_new(sizeof(moritz_Lexer_lexatom_t)<<3, "UCS4", NULL);
+    quex_Converter*  boeck_converter  = quex_Converter_ICU_new(sizeof(boeck_Lexer_lexatom_t)<<3, "UCS4", NULL);
 
     max_Lexer_from_file_name(&max_lex,       "ucs4.txt", max_converter);
     moritz_Lexer_from_file_name(&moritz_lex, "ucs4.txt", moritz_converter);

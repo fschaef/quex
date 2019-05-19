@@ -23,32 +23,26 @@ translation is required. Then, the *plain lexatom loader* can be applied which
 solely passes the data from the byte loader into the lexer's buffer.  
 
 Alternatively, Quex may generate a lexer with state transitions triggering on
-numbers according to a fixed encoding, such as Unicode. A *converting
-lexatom loader*, then, translates the incoming data before filling the lexer's
-buffer. This approach is more flexible, since one and the same engine may be
-fed with a variety of encodings only by switching the converter's source
-encoding. 
+numbers according to a fixed-size code unit encoding, such as ASCII or UTF32. A
+*converting lexatom loader*, then, translates the incoming data before filling
+the lexer's buffer. This approach is more flexible, since one and the same
+engine may be fed with a variety of encodings only by switching the converter's
+source encoding. 
 
-The interface by which the lexer loads lexatoms is defined by the class
-``LexatomLoader``.  The two approaches of plain lexatom loading and converting
-lexatom loading manifest in two derived classes namely:
+The core procedure of translating a byte stream into a stream of lexatoms
+happens inside an object defined by an interface called ``Converter``. The
+lexatom loader manages the placement of the ``Converter``\ s output, i.e. the
+lexatoms, into the lexer's buffer.
 
-.. describe:: ``LexatomLoader_Plain`` 
+A
+derived converter either implements its own conversions or accesses an existing
+library. Quex provides pre-cooked converters for the GNU IConv library and
+IBM's ICU library.
 
-   This class only passes data trough and does not maintain any particular
-   member object.
-
-.. describe:: ``LexatomLoader_Converter``
-
-   The converting lexatom loader, however, contains a ``Converter``
-   object which does conversions and a stomach buffer to temporarily store data
-   to be converted.
-
-The essential process of non-plain lexatom loading happens inside an object
-defined by an interface called ``Converter``. A converting lexatom
-loader uses it to prepare the data for a lexer's buffer. A derived converter
-either implements its own conversions or accesses an existing library. Quex
-provides pre-cooked converters for the GNU IConv library and IBM's ICU library.
+Behind the curtain, the two approaches of loading lexatoms are implemented in
+two classes derived from a common base class named ``LexatomLoader``. The
+particularities of their implementation, though, are irrelevant for any
+customization. 
 
 Factually, a lexatom loader's constructor receives pointers to a ``ByteLoader``
 and a ``Converter`` object. For the lexer's user, though, the process is much

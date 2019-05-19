@@ -8,6 +8,7 @@
 #include "test_c/lib/quex/MemoryManager"
 #include "test_c/lib/quex/MemoryManager.i"
 #include "test_c/lib/quex/byte_loader/ByteLoader.i"
+#include "test_c/lib/quex/converter/Converter.i"
 #include <hwut_unit.h>
 
 typedef struct {
