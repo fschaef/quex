@@ -22,53 +22,62 @@ for encodings where a character corresponds 1 to 1 to its code units, then no
 translation is required. Then, the *plain lexatom loader* can be applied which
 solely passes the data from the byte loader into the lexer's buffer.  
 
-Alternatively, Quex may generate a lexer with state transitions triggering on
-numbers according to a fixed encoding, such as Unicode. A *converting
-lexatom loader*, then, translates the incoming data before filling the lexer's
-buffer. This approach is more flexible, since one and the same engine may be
-fed with a variety of encodings only by switching the converter's source
-encoding. The decision about which lexatom loader is instantiated is made
-based on the fact whether a ``Converter`` is provided.
+Alternatively, Quex may generate a DFA with state transitions triggering on
+numbers according to a fixed-size code unit encoding, such as ASCII or UTF32. A
+*converting lexatom loader*, then, translates the incoming data before filling
+the lexer's buffer. This approach is more flexible, since one and the same
+engine may be fed with a variety of encodings only by switching the converter's
+source encoding.  The core procedure of translating a byte stream into a stream
+of lexatoms happens inside an object defined by the interface class called
+``Converter``. The converting lexatom loader manages the placement of the
+``Converter``\ s output, i.e. the lexatoms, into the lexer's buffer. Any 
+implementation of a conversion must happen in a derived class of ``Converter``.
+Quex provides pre-cooked converters for the GNU IConv library and
+IBM's ICU library.
 
-A ``Converter`` implements the conversion of a plain byte stream into a stream
-of lexatoms based on some conversion rules, such as encoding conversion, for
-example. The lexatoms are then filled by the lexatom loader into the lexer's
-buffer. A ``Converter`` is, basically, an interface definition. A derived
-converter either implements its own conversions or accesses an existing
-library. Quex provides two pre-cooked converters applying the GNU IConv library
-and IBM's ICU library.
+A lexer's constructor receives pointers to a ``ByteLoader`` and a ``Converter``
+object. If a ``NULL``, ``nullptr``, or ``0`` is passed as ``Converter`` pointer
+to the constructor, then plain lexatom loading is applied. It takes the
+converter and plugs it into a converting lexatom loader to provide the lexer
+buffer's input.  A lexer operating on the plain byte stream, is therefore
+specified as shown in the example below.
 
-Factually, a lexatom loader's constructor receives pointers to a ``ByteLoader``
-and a ``Converter`` object. For the lexer's user, though, the process is much
-simpler. If a ``NULL`` pointer is passed instead of a converter, a plain
-lexatom loader is initialized.
+
 
 In the following example, a lexer is provided with a converting lexatom loader
-based on IBM's ICU library setup to decode UTF8 data streams to Unicode.
-``LexerUnicode`` shall represent the name of the generated lexer in the directory
-referenced by ``./``.
+based on GNU's IConv library setup to decode UTF8 data streams to Unicode.
+``LexerUnicode`` shall represent the name of the generated lexer in the
+directory referenced by ``./``.
 
 .. code-block:: cpp
-    #include <./lib/quex/converter/iconv/Converter_IConv>
-    #include <./lib/quex/converter/iconv/Converter_IConv.i>
+    #include <LexerUnicode>  
+    #include <./lib/quex/converter/iconv/Converter_IConv>  
+    #include <./lib/quex/converter/iconv/Converter_IConv.i> 
+    #include <./lib/quex/converter/iconv/Converter.i>       
 
     ...
-    quex_Converter*  converter = quex_Converter_IConv_new("UTF8", NULL);
+    size_t           lexatomBitN = sizeof(LexerUnicode_lexatom_t)<<3;
+    quex_Converter*  converter = quex_Converter_IConv_new(LextomBitN, "UTF8", NULL);
     LexerUnicode     lex("example.txt", converter);
     LexerUnicode_from_file_name(&lex, "example.txt", converter);
     ...
 
-A converter is allocated and constructed by a dedicated ``*_new`` function
-which operates analogously to the C++ new-operator.  It receives the input
-encoding as well as the output encoding name. Once created, a pointer to a
-``Converter`` can be passed to the constructor of the lexer. The only
-difference in C is the explicit constructor call, i.e.
+After the inclusion of the lexer's header ``LexerUnicode``, the required header
+for the IConv converter is included. The next two includes paste the
+implementation of the IConv converter and the base class ``Converter`` into the
+current file.  The converter is allocated and constructed by a dedicated
+``*_new`` function which operates analogously to the C++ new-operator.  It
+receives the input encoding as well as the output encoding name. Once created,
+         a pointer to a ``Converter`` can be passed to the constructor of the
+         lexer. The only difference in C is the explicit constructor call, i.e.
 
 .. code-block:: cpp
     ...
     LexerUnicode_from_file_name(&lex, "example.txt", converter);
     ...
 
+When the lexer shall operate directly on the incoming byte stream, the
+call is simply 
 Passing a ``NULL`` or a ``nullptr`` instead of a 
 converter, lets the lexer use a plain lexatom loader. Assuming that
 the engine for ``LexerUtf8`` has been generated with ``--encoding UTF8``,
@@ -143,8 +152,8 @@ conversion function, namely
      *                     converted lexatoms.
      *           false --> More source bytes are needed to fill drain buffer. */
 
-    ptrdiff_t (*stomach_byte_n)(struct QUEX_NAME(Converter_tag)*);
-    void      (*stomach_clear)(struct QUEX_NAME(Converter_tag)*);
+    ptrdiff_t (*stomach_byte_n)(struct QUEX_NAME_LIB(Converter_tag)*);
+    void      (*stomach_clear)(struct QUEX_NAME_LIB(Converter_tag)*);
     /* [OPTIONAL] can be set to '0x0'. 
      *
      * This function is called whenever a conversion discontinuity appears.
@@ -158,21 +167,21 @@ conversion function, namely
      * for introducing the function pointer was the strange behavior of the 
      * ICU Converters of IBM(R).                                              */
 
-    bool    (*initialize)(struct QUEX_NAME(Converter_tag)*, 
+    bool    (*initialize)(struct QUEX_NAME_LIB(Converter_tag)*, 
                           const char* FromCodingName, 
                           const char* ToCodingName);
     /* Allows a 'delayed' initialization. E.g., if 'initialize_by_bom_id()' 
      * failed, a default 'FromCodingName' may be applied.                     */
 
-    bool    (*initialize_by_bom_id)(struct QUEX_NAME(Converter_tag)* me,
+    bool    (*initialize_by_bom_id)(struct QUEX_NAME_LIB(Converter_tag)* me,
                                     E_ByteOrderMark                    BomId);
     /* Initializes the converter according the given BomId. An error during is 
      * reported as 'false'.                                                   */
 
-    void    (*print_this)(struct QUEX_NAME(Converter_tag)*);
+    void    (*print_this)(struct QUEX_NAME_LIB(Converter_tag)*);
     /* Prints current state of 'this' converter.                              */
 
-    void    (*delete_self)(struct QUEX_NAME(Converter_tag)*);
+    void    (*delete_self)(struct QUEX_NAME_LIB(Converter_tag)*);
     /* Closes the conversion handle produced with initialize(...).      
      * Deletes the object of the derived class.                               */
 
