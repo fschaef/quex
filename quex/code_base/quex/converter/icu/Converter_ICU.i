@@ -8,12 +8,24 @@ $$INC: quex/converter/icu/Converter_ICU$$
 $$INC: quex/compatibility/stdint.h$$
 $$INC: quex/MemoryManager$$
 
+$$<Cpp>--------------------------------------------------------------------------
+#define BASE (*me)
+$$-----------------------------------------------------------------------------
+$$<C>--------------------------------------------------------------------------
+#define BASE me->base
+$$-----------------------------------------------------------------------------
+
 QUEX_NAMESPACE_QUEX_OPEN
 
 extern bool
+QUEX_NAME_LIB(Converter_ICU_construct)(QUEX_GNAME_LIB(Converter_ICU)* me, 
+                                         size_t LexatomSize_bit, 
+                                         const char* FromEncoding, const char* ToEncoding);
+
+extern bool
 QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* me, 
-                                    const char*  FromCoding, 
-                                    const char*  ToCoding);
+                                    const char*  FromEncoding, 
+                                    const char*  ToEncoding);
 extern bool    
 QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* me,
                                               E_ByteOrderMark         BomId);
@@ -36,13 +48,34 @@ QUEX_NAME_LIB(Converter_ICU_stomach_clear)(QUEX_GNAME_LIB(Converter)* me);
 extern void 
 QUEX_NAME_LIB(Converter_ICU_print_this)(QUEX_GNAME_LIB(Converter)* me);
 
+$$<Cpp>------------------------------------------------------------------------
+QUEX_NAME_LIB(Converter_ICU)::QUEX_NAME_LIB(Converter_ICU)(size_t LexatomSize_bit,
+                                                           const char* FromEncoding, 
+                                                           const char* ToEncoding)
+{
+    QUEX_NAME_LIB(Converter_ICU_construct)(this, LexatomSize_bit, FromEncoding, ToEncoding);
+}
+$$-----------------------------------------------------------------------------
+
 QUEX_GNAME_LIB(Converter)*
-QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, const char* FromCoding, const char* ToCoding)
+QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding)
 {
     QUEX_NAME_LIB(Converter_ICU)*  me = \
          (QUEX_NAME_LIB(Converter_ICU)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_NAME_LIB(Converter_ICU)),
                                                                    E_MemoryObjectType_CONVERTER);
 
+    if( ! QUEX_NAME_LIB(Converter_ICU_construct)(me, LexatomSize_bit, FromEncoding, ToEncoding) ) {
+        return (QUEX_GNAME_LIB(Converter)*)0;
+    }
+    $$<Cpp>return me;$$
+    $$<C>return &me->base;$$
+    
+}
+
+bool
+QUEX_NAME_LIB(Converter_ICU_construct)(QUEX_GNAME_LIB(Converter_ICU)* me, 
+                                       size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding)
+{
     me->to_handle   = 0x0;
     me->from_handle = 0x0;
     me->status      = U_ZERO_ERROR;
@@ -51,28 +84,28 @@ QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, const char* FromCoding,
     me->pivot.target = &me->pivot.buffer[0];
     me->reset_upon_next_conversion_f = TRUE;
 
-    if( ! QUEX_NAME_LIB(Converter_construct)(&me->base,
-                                             LexatomSize_bit, FromCoding, ToCoding,
+    if( ! QUEX_NAME_LIB(Converter_construct)(&BASE,
+                                             LexatomSize_bit, FromEncoding, ToEncoding,
                                              QUEX_NAME_LIB(Converter_ICU_initialize),
                                              QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id),
-                                         QUEX_NAME_LIB(Converter_ICU_convert),
-                                         QUEX_NAME_LIB(Converter_ICU_delete_self),
-                                         QUEX_NAME_LIB(Converter_ICU_stomach_byte_n),
-                                         QUEX_NAME_LIB(Converter_ICU_stomach_clear),
-                                         QUEX_NAME_LIB(Converter_ICU_print_this)) ) {
+                                             QUEX_NAME_LIB(Converter_ICU_convert),
+                                             QUEX_NAME_LIB(Converter_ICU_delete_self),
+                                             QUEX_NAME_LIB(Converter_ICU_stomach_byte_n),
+                                             QUEX_NAME_LIB(Converter_ICU_stomach_clear),
+                                             QUEX_NAME_LIB(Converter_ICU_print_this)) ) {
         QUEX_GNAME_LIB(MemoryManager_free)((void*)me, E_MemoryObjectType_CONVERTER);
-        return (QUEX_GNAME_LIB(Converter)*)0;
+        return false;
     }
 
-    return &me->base;
+    return true;
 }
 
 bool
 QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego, 
-                                        const char*                FromCoding, 
-                                        const char*                ToCoding)
-/* Initializes the converter, or in case that 'FromCodec == 0', it marks
- * the object as 'not-initialized'. 'Converter_IConv_initialize_by_bom_id()'
+                                        const char*                FromEncoding, 
+                                        const char*                ToEncoding)
+/* Initializes the converter, or in case that 'FromEncoding == 0', it marks
+ * the object as 'not-initialized'. 'Converter_ICU_initialize_by_bom_id()'
  * will act upon that information.  
  *
  * RETURNS: true, if success. false, else.                                    */
@@ -85,7 +118,7 @@ QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego,
 
     me->from_handle = 0x0;
     me->to_handle   = 0x0; 
-    if( ! FromCoding ) {
+    if( ! FromEncoding ) {
         /* me->from_handle = 0; mark as 'not-initialized'.                    */
         return true;                            /* still, nothing went wrong. */
     }
@@ -93,50 +126,50 @@ QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego,
     __quex_assert(me);
 
     /* Default: assume input encoding to have dynamic lexatom sizes.          */
-    if( ucnv_compareNames(FromCoding, "UTF32") == 0 ) {
-        FromCoding = "UTF32_PlatformEndian";
+    if( ucnv_compareNames(FromEncoding, "UTF32") == 0 ) {
+        FromEncoding = "UTF32_PlatformEndian";
     }
-    else if( ucnv_compareNames(FromCoding, "UTF16") == 0 ) {
-        FromCoding = "UTF16_PlatformEndian";
+    else if( ucnv_compareNames(FromEncoding, "UTF16") == 0 ) {
+        FromEncoding = "UTF16_PlatformEndian";
     }
 
     /* Open conversion handles                                                */
     me->status      = U_ZERO_ERROR;
-    me->from_handle = ucnv_open(FromCoding, &me->status);
+    me->from_handle = ucnv_open(FromEncoding, &me->status);
     if( me->from_handle == NULL || ! U_SUCCESS(me->status) ) {
         goto ERROR;
     }
     /* ByteN / Character:                                               */
     else if( ucnv_isFixedWidth(me->from_handle, &me->status) && U_SUCCESS(me->status) ) {
-        me->base.byte_n_per_lexatom = ucnv_getMaxCharSize(me->from_handle);
+        BASE.byte_n_per_lexatom = ucnv_getMaxCharSize(me->from_handle);
     }
     else {
-        me->base.byte_n_per_lexatom = -1;
+        BASE.byte_n_per_lexatom = -1;
     }
-    if( __QUEX_STD_strcmp(FromCoding, "UTF16") == 0 ) {
-        me->base.input_code_unit_size = 2;
+    if( __QUEX_STD_strcmp(FromEncoding, "UTF16") == 0 ) {
+        BASE.input_code_unit_size = 2;
     }
-    else if( __QUEX_STD_strcmp(FromCoding, "UTF8") == 0 ) {
-        me->base.input_code_unit_size = 1;
+    else if( __QUEX_STD_strcmp(FromEncoding, "UTF8") == 0 ) {
+        BASE.input_code_unit_size = 1;
     }
 
-    if( ! ToCoding ) {
+    if( ! ToEncoding ) {
          /* From the ICU Documentation: "ICU does not use UCS-2. UCS-2 is a
           * subset of UTF-16. UCS-2 does not support surrogates, and UTF-16
           * does support surrogates. This means that UCS-2 only supports
           * UTF-16's Base Multilingual Plane (BMP). The notion of UCS-2 is
           * deprecated and dead. Unicode 2.0 in 1996 changed its default
           * encoding to UTF-16." (userguide.icu-project.org/icufaq)           */
-        switch( me->base.lexatom_size_bit ) {
-        case 32:  ToCoding = little_endian_f ? "UTF32-LE" : "UTF32-LE"; break;
-        case 16:  ToCoding = little_endian_f ? "UTF16-LE" : "UTF16-LE"; break;
-        case 8:   ToCoding = "ISO-8859-1"; break;
+        switch( BASE.lexatom_size_bit ) {
+        case 32:  ToEncoding = little_endian_f ? "UTF32-LE" : "UTF32-LE"; break;
+        case 16:  ToEncoding = little_endian_f ? "UTF16-LE" : "UTF16-LE"; break;
+        case 8:   ToEncoding = "ISO-8859-1"; break;
         default:  __quex_assert(false); goto ERROR_1;
         }
     } 
 
     me->status = U_ZERO_ERROR;
-    me->to_handle = ucnv_open(ToCoding, &me->status);
+    me->to_handle = ucnv_open(ToEncoding, &me->status);
     if( me->to_handle == NULL || ! U_SUCCESS(me->status) ) goto ERROR_1;
 
     /* Setup the pivot buffer                                                 */

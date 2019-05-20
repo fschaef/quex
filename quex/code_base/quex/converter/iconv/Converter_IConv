@@ -9,16 +9,30 @@ $$INC: quex/converter/iconv/special_headers.h$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-typedef QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT struct {
+$$<Cpp>------------------------------------------------------------------------
+struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Converter_IConv 
+: public Converter {
+    iconv_t                    handle;
+    QUEX_NAME_LIB(Converter_IConv)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding);
+};
+$$-----------------------------------------------------------------------------
+
+$$<C>--------------------------------------------------------------------------
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
     QUEX_GNAME_LIB(Converter)  base;
-
-    iconv_t               handle;
-
+    iconv_t                    handle;
 } QUEX_NAME_LIB(Converter_IConv);
+$$-----------------------------------------------------------------------------
 
-extern QUEX_GNAME_LIB(Converter)* QUEX_NAME_LIB(Converter_IConv_new)(size_t      LexatomSize_bit,
-                                                                          const char* FromCodec, 
-                                                                          const char* ToCodec);
+extern QUEX_GNAME_LIB(Converter)* 
+QUEX_NAME_LIB(Converter_IConv_new)(size_t      LexatomSize_bit,
+                                   const char* FromEncoding, 
+                                   const char* ToEncoding);
+extern bool 
+QUEX_NAME_LIB(Converter_IConv_construct)(QUEX_GNAME_LIB(Converter_IConv)* me, 
+                                         size_t                           LexatomSize_bit, 
+                                         const char*                      FromEncoding, 
+                                         const char*                      ToEncoding);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 

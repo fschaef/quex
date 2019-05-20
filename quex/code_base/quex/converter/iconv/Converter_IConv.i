@@ -5,9 +5,11 @@
 
 $$<Cpp>--------------------------------------------------------------------------
 #include <cerrno>
+#define BASE (*me)
 $$-----------------------------------------------------------------------------
 $$<C>--------------------------------------------------------------------------
 #include <errno.h>
+#define BASE me->base
 $$-----------------------------------------------------------------------------
 
 $$INC: quex/asserts$$
@@ -17,10 +19,14 @@ $$INC: quex/MemoryManager$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
+extern bool
+QUEX_NAME_LIB(Converter_IConv_construct)(QUEX_GNAME_LIB(Converter_IConv)* me, 
+                                         size_t LexatomSize_bit, 
+                                         const char* FromEncoding, const char* ToEncoding);
 extern bool 
 QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter)* me,
-                                          const char* FromCodec, 
-                                          const char* ToCodec);
+                                          const char* FromEncoding, 
+                                          const char* ToEncoding);
 
 extern bool    
 QUEX_NAME_LIB(Converter_IConv_initialize_by_bom_id)(struct QUEX_NAME_LIB(Converter_tag)* me,
@@ -44,8 +50,17 @@ QUEX_NAME_LIB(Converter_IConv_stomach_clear)(QUEX_GNAME_LIB(Converter)* me);
 extern void 
 QUEX_NAME_LIB(Converter_IConv_print_this)(QUEX_GNAME_LIB(Converter)* me);
 
-extern QUEX_GNAME_LIB(Converter)*
-QUEX_NAME_LIB(Converter_IConv_new)(size_t LexatomSize_bit, const char* FromCodec, const char* ToCodec)
+$$<Cpp>------------------------------------------------------------------------
+QUEX_NAME_LIB(Converter_IConv)::QUEX_NAME_LIB(Converter_IConv)(size_t LexatomSize_bit,
+                                                               const char* FromEncoding, 
+                                                               const char* ToEncoding)
+{
+    QUEX_NAME_LIB(Converter_IConv_construct)(this, LexatomSize_bit, FromEncoding, ToEncoding);
+}
+$$-----------------------------------------------------------------------------
+
+QUEX_GNAME_LIB(Converter)*
+QUEX_NAME_LIB(Converter_IConv_new)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding)
 {
     QUEX_NAME_LIB(Converter_IConv)*  me = \
        (QUEX_NAME_LIB(Converter_IConv)*)
@@ -55,10 +70,21 @@ QUEX_NAME_LIB(Converter_IConv_new)(size_t LexatomSize_bit, const char* FromCodec
         return (QUEX_GNAME_LIB(Converter)*)0;
     }
 
+    if( ! QUEX_NAME_LIB(Converter_IConv_construct)(me, LexatomSize_bit, FromEncoding, ToEncoding) ) {
+        return (QUEX_GNAME_LIB(Converter)*)0;
+    }
+    $$<Cpp>return me;$$
+    $$<C>return &me->base;$$
+}
+
+bool
+QUEX_NAME_LIB(Converter_IConv_construct)(QUEX_GNAME_LIB(Converter_IConv)* me, 
+                                         size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding)
+{
     me->handle = (iconv_t)-1;
-    if( ! QUEX_NAME_LIB(Converter_construct)(&me->base,
+    if( ! QUEX_NAME_LIB(Converter_construct)((QUEX_GNAME_LIB(Converter)*)me,
                                          LexatomSize_bit,
-                                         FromCodec, ToCodec,
+                                         FromEncoding, ToEncoding,
                                          QUEX_NAME_LIB(Converter_IConv_initialize),
                                          QUEX_NAME_LIB(Converter_IConv_initialize_by_bom_id),
                                          QUEX_NAME_LIB(Converter_IConv_convert),
@@ -67,17 +93,16 @@ QUEX_NAME_LIB(Converter_IConv_new)(size_t LexatomSize_bit, const char* FromCodec
                                          QUEX_NAME_LIB(Converter_IConv_stomach_clear),
                                          QUEX_NAME_LIB(Converter_IConv_print_this)) ) {
         QUEX_GNAME_LIB(MemoryManager_free)((void*)me, E_MemoryObjectType_CONVERTER);
-        return (QUEX_GNAME_LIB(Converter)*)0;
+        return false;
     }
-
-    return &me->base;
+    return true;
 }
 
 bool 
 QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego,
-                                      const char*           FromCodec, 
-                                      const char*           ToCodec)
-/* Initializes the converter, or in case that 'FromCodec == 0', it marks
+                                      const char*           FromEncoding, 
+                                      const char*           ToEncoding)
+/* Initializes the converter, or in case that 'FromEncoding == 0', it marks
  * the object as 'not-initialized'. 'Converter_IConv_initialize_by_bom_id()'
  * will act upon that information.  
  *
@@ -86,45 +111,45 @@ QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego,
     QUEX_NAME_LIB(Converter_IConv)* me              = (QUEX_NAME_LIB(Converter_IConv)*)alter_ego;
     const bool                      little_endian_f = QUEX_GNAME_LIB(system_is_little_endian)();
 
-    if( ! FromCodec ) {
+    if( ! FromEncoding ) {
         me->handle = (iconv_t)-1;               /* mark 'not-initialized'.    */
         return true;                            /* still, nothing went wrong. */
     }
 
     /* Setup conversion handle */
-    if( ! ToCodec ) {
-        switch( me->base.lexatom_size_bit ) {
-        case 32: ToCodec = little_endian_f ? "UCS-4LE" : "UCS-4BE"; break;
-        case 16: ToCodec = little_endian_f ? "UCS-2LE" : "UCS-2BE"; break;
-        case 8:  ToCodec = "ASCII"; break;
+    if( ! ToEncoding ) {
+        switch( BASE.lexatom_size_bit ) {
+        case 32: ToEncoding = little_endian_f ? "UCS-4LE" : "UCS-4BE"; break;
+        case 16: ToEncoding = little_endian_f ? "UCS-2LE" : "UCS-2BE"; break;
+        case 8:  ToEncoding = "ASCII"; break;
         default:  __quex_assert(false); return false;
         }
     } 
-    me->handle = iconv_open(ToCodec, FromCodec);
+    me->handle = iconv_open(ToEncoding, FromEncoding);
     if( me->handle == (iconv_t)-1 ) return false;
     
     /* ByteN / Character:
      * IConv does not provide something like 'isFixedWidth()'. So, the 
      * safe assumption "byte_n/lexatom != const" is made, except for some
      * well-known examples.                                              */
-    me->base.byte_n_per_lexatom = -1;
-    if(    __QUEX_STD_strcmp(FromCodec, "UCS-4LE") == 0 
-        || __QUEX_STD_strcmp(FromCodec, "UCS-4BE")  == 0) {
-        me->base.byte_n_per_lexatom   = 4;
-        me->base.input_code_unit_size = 4;
+    BASE.byte_n_per_lexatom = -1;
+    if(    __QUEX_STD_strcmp(FromEncoding, "UCS-4LE") == 0 
+        || __QUEX_STD_strcmp(FromEncoding, "UCS-4BE")  == 0) {
+        BASE.byte_n_per_lexatom   = 4;
+        BASE.input_code_unit_size = 4;
     }
-    else if(   __QUEX_STD_strcmp(FromCodec, "UCS-2LE") == 0 
-            || __QUEX_STD_strcmp(FromCodec, "UCS-2BE")  == 0) {
-        me->base.byte_n_per_lexatom   = 2;
-        me->base.input_code_unit_size = 2;
+    else if(   __QUEX_STD_strcmp(FromEncoding, "UCS-2LE") == 0 
+            || __QUEX_STD_strcmp(FromEncoding, "UCS-2BE")  == 0) {
+        BASE.byte_n_per_lexatom   = 2;
+        BASE.input_code_unit_size = 2;
     }
-    else if( __QUEX_STD_strcmp(FromCodec, "UTF16") == 0 ) {
-        me->base.byte_n_per_lexatom   = -1;
-        me->base.input_code_unit_size = 2;
+    else if( __QUEX_STD_strcmp(FromEncoding, "UTF16") == 0 ) {
+        BASE.byte_n_per_lexatom   = -1;
+        BASE.input_code_unit_size = 2;
     }
-    else if( __QUEX_STD_strcmp(FromCodec, "UTF8") == 0 ) {
-        me->base.byte_n_per_lexatom   = -1;
-        me->base.input_code_unit_size = 1;
+    else if( __QUEX_STD_strcmp(FromEncoding, "UTF8") == 0 ) {
+        BASE.byte_n_per_lexatom   = -1;
+        BASE.input_code_unit_size = 1;
     }
 
     return true;
@@ -168,7 +193,7 @@ QUEX_NAME_LIB(Converter_IConv_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* a
     case QUEX_BOM_NONE:            return false;
     }
 
-    return me->base.initialize(alter_ego, name, NULL);
+    return BASE.initialize(alter_ego, name, NULL);
 }
 
 #ifndef QUEX_ADAPTER_ICONV_2ND_ARG_DEFINITION_DONE

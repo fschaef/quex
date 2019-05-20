@@ -15,8 +15,15 @@ $$INC: quex/converter/icu/special_headers.h$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
+$$<Cpp>------------------------------------------------------------------------
+typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Converter_ICU 
+    : public Converter {
+    QUEX_NAME_LIB(Converter_ICU)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding);
+$$-----------------------------------------------------------------------------
+$$<C>--------------------------------------------------------------------------
 typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
     QUEX_GNAME_LIB(Converter)  base;
+$$-----------------------------------------------------------------------------
 
     UConverter*  from_handle;
     UConverter*  to_handle;
@@ -30,11 +37,22 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
         UChar*   target;
     } pivot;
 
+$$<Cpp>--------------------------------------------------------------------------
+};
+$$-----------------------------------------------------------------------------
+$$<C>--------------------------------------------------------------------------
 } QUEX_NAME_LIB(Converter_ICU);
+$$-----------------------------------------------------------------------------
 
-extern QUEX_GNAME_LIB(Converter)* QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, 
-                                                                        const char* FromCodec, 
-                                                                        const char* ToCodec);
+extern QUEX_GNAME_LIB(Converter)* 
+QUEX_NAME_LIB(Converter_ICU_new)(size_t      LexatomSize_bit, 
+                                 const char* FromEncoding, 
+                                 const char* ToEncoding);
+extern bool 
+QUEX_NAME_LIB(Converter_ICU_construct)(QUEX_GNAME_LIB(Converter_ICU)* me, 
+                                       size_t                         LexatomSize_bit, 
+                                       const char*                    FromEncoding, 
+                                       const char*                    ToEncoding);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
