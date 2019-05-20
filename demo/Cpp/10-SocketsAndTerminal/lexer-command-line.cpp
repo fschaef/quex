@@ -43,8 +43,8 @@
 #   include <lex_ascii/Lexer>
 #else
 #   include <lex_utf8/Lexer>
-#   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#   include <lex_utf8/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#   include <lex_utf8/lib/quex/converter/iconv/Converter_IConv>
+#   include <lex_utf8/lib/quex/converter/iconv/Converter_IConv.i>
 #endif
 
 
@@ -59,7 +59,7 @@ main(int argc, char** argv)
     ssize_t       received_n;
     (void)argc; (void)argv;
 #if defined(WITH_UTF8)
-    Lexer_Converter*    converter = Lexer_Converter_IConv_new("UTF8", NULL);
+    quex::Converter*    converter = quex::Converter_IConv_new(sizeof(Lexer_lexatom_t)<<3, "UTF8", NULL);
 #   else
 #   define              converter NULL
 #endif

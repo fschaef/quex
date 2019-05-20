@@ -42,8 +42,6 @@ converter and plugs it into a converting lexatom loader to provide the lexer
 buffer's input.  A lexer operating on the plain byte stream, is therefore
 specified as shown in the example below.
 
-
-
 In the following example, a lexer is provided with a converting lexatom loader
 based on GNU's IConv library setup to decode UTF8 data streams to Unicode.
 ``LexerUnicode`` shall represent the name of the generated lexer in the

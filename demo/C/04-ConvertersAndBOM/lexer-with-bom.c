@@ -1,6 +1,6 @@
 #include "Easy/Easy.h"
-#include <Easy/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <Easy/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#include <Easy/lib/quex/converter/iconv/Converter_IConv>
+#include <Easy/lib/quex/converter/iconv/Converter_IConv.i>
 #include <Easy/lib/quex/bom.i>
 #include <stdio.h>    
 
@@ -18,8 +18,8 @@ main(int argc, char** argv)
 
     /* The lexer must be constructed AFTER the BOM-cut                        */
     quex_ByteLoader*    byte_loader = quex_ByteLoader_FILE_new(fh, true);
-    Easy_Converter*     converter   = Easy_Converter_IConv_new(NULL, NULL);
-    /* QUEX_NAME(Converter)*  converter   = QUEX_NAME(Converter_ICU_new)(NULL, NULL); */
+    quex_Converter*     converter   = quex_Converter_IConv_new(sizeof(Easy_lexatom_t)<<3, NULL, NULL);
+    /* QUEX_GNAME_LIB(Converter)*  converter   = QUEX_NAME_LIB(Converter_ICU_new)(NULL, NULL); */
     E_ByteOrderMark       bom_id    = quex_bom_snap(fh);
 
     printf("Found BOM: %s\n", quex_bom_name(bom_id));

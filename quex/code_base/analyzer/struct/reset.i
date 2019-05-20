@@ -76,7 +76,7 @@ ERROR_0:
 QUEX_INLINE bool
 QUEX_NAME(MF_reset_file_name)(QUEX_TYPE_ANALYZER*   me, 
                            const char*           FileName, 
-                           QUEX_NAME(Converter)* new_converter /* = 0 */)
+                           QUEX_GNAME_LIB(Converter)* new_converter /* = 0 */)
 /* Reset on file 'FileName' as C-Standard Lib 'FILE'. 
  *
  *                OWNERSHIP OF 'converter' IS TAKEN OVER!
@@ -124,7 +124,7 @@ ERROR_0:
 QUEX_INLINE bool
 QUEX_NAME(MF_reset_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
                             QUEX_GNAME_LIB(ByteLoader)*  new_byte_loader,
-                            QUEX_NAME(Converter)*   new_converter /* = 0 */)
+                            QUEX_GNAME_LIB(Converter)*   new_converter /* = 0 */)
 /* Resets the 'filler' to a new 'new_byte_loader' and 'new_converter'. If it fails
  * the 'filler' is freed and set to NULL. '.error_code' contains the code of
  * the error that occurred.

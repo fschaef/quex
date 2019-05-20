@@ -1,7 +1,7 @@
 
 #include "Easy/Easy"
-#include <Easy/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <Easy/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#include <Easy/lib/quex/converter/iconv/Converter_IConv>
+#include <Easy/lib/quex/converter/iconv/Converter_IConv.i>
 
 #include <stdio.h>    
 
@@ -12,9 +12,9 @@ int
 main(int argc, char** argv) 
 {        
 
-    const char*      FileName  = (argc < 2) ? "example.txt" : argv[1];
-    Easy_Converter*  converter = Easy_Converter_IConv_new("UTF8", NULL);
-    Easy             qlex(FileName, converter);
+    const char*       FileName  = (argc < 2) ? "example.txt" : argv[1];
+    quex::Converter*  converter = quex::Converter_IConv_new(sizeof(Easy_lexatom_t)<<3, "UTF8", NULL);
+    Easy              qlex(FileName, converter);
 
     qlex.run(self_print_token, true);
 

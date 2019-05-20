@@ -10,8 +10,8 @@
 #include <sstream> 
 #include "IConv/Lexer"
 /* Include after 'IConv_Lexer' to ensure they 'land' in  correct namespace.   */
-#include <IConv/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <IConv/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#include <Codec/lib/quex/converter/iconv/Converter_IConv>
+#include <Codec/lib/quex/converter/iconv/Converter_IConv.i>
 
 #include "Codec/Lexer"
 
@@ -23,8 +23,9 @@ int main(int argc, char** argv)
     std::wstringstream* istr = new std::wstringstream(str);
 
     if( argc > 1 && strcmp(argv[1], "bad") == 0 ) {
-        quex::ByteLoader*         byte_loader = quex::ByteLoader_wstream_new(istr);
-        IConv::Lexer_Converter*   converter = IConv::Lexer_Converter_IConv_new("UTF8", NULL);
+        quex::ByteLoader*   byte_loader = quex::ByteLoader_wstream_new(istr);
+        quex::Converter*    converter   = quex::Converter_IConv_new(sizeof(IConv::Lexer_lexatom_t) << 3, 
+                                                                    "UTF8", NULL);
         IConv::Lexer lex(byte_loader, converter); // Should break HERE!
     }
     else /* 'good' */ {

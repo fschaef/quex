@@ -33,11 +33,13 @@
 #   include "test_cpp/lib/quex/byte_loader/ByteLoader.i"
 #   include "test_cpp/lib/quex/byte_loader/ByteLoader_FILE.i"
 #   include "test_cpp/lib/quex/byte_loader/ByteLoader_stream.i"
+#   include "test_cpp/lib/quex/converter/Converter.i"
 #else
 #   include "test_c/lib/quex/MemoryManager.i"
 #   include "test_c/lib/lexeme/converter-from-lexeme.i"
 #   include "test_c/lib/quex/byte_loader/ByteLoader.i"
 #   include "test_c/lib/quex/byte_loader/ByteLoader_FILE.i"
+#   include "test_c/lib/quex/converter/Converter.i"
 #endif
 
 //#include "test_c/lib/buffer/asserts.i"

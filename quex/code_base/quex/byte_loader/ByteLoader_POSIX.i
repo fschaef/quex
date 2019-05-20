@@ -5,7 +5,6 @@
 
 $$INC: quex/MemoryManager$$
 $$INC: quex/byte_loader/ByteLoader_POSIX$$
-$$INC: definitions$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 

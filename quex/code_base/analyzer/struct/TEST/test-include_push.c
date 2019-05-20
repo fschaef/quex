@@ -30,10 +30,10 @@
  * (C) 2017 Frank-Rene Schaefer                                               */
 #include <test_c/TestAnalyzer.h>
 #include "test_c/lib/quex/MemoryManager"
-#include "test_c/lib/buffer/lexatoms/converter/iconv/Converter_IConv"
-#include "test_c/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i"
-#include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU"
-#include "test_c/lib/buffer/lexatoms/converter/icu/Converter_ICU.i"
+#include "test_c/lib/quex/converter/iconv/Converter_IConv"
+#include "test_c/lib/quex/converter/iconv/Converter_IConv.i"
+#include "test_c/lib/quex/converter/icu/Converter_ICU"
+#include "test_c/lib/quex/converter/icu/Converter_ICU.i"
 #include "test_c/lib/quex/MemoryManager_UnitTest.i"
 #include <hwut_unit.h>
 #include <common.h>
@@ -227,7 +227,7 @@ static void
 self_byte_loader_core(E_Error ExpectedError)
 {
     quex_ByteLoader* byte_loader;
-    TestAnalyzer_Converter*  converter;
+    quex_Converter*  converter;
 
     switch( ExpectedError ) {
     case E_Error_Allocation_ByteLoader_Failed:
@@ -256,7 +256,7 @@ self_byte_loader_core(E_Error ExpectedError)
     backup = *lx;
     {
         byte_loader = quex_ByteLoader_FILE_new_from_file_name("file-that-exists.txt");
-        converter   = TestAnalyzer_Converter_IConv_new("UTF8", NULL);
+        converter   = quex_Converter_IConv_new(sizeof(TestAnalyzer_lexatom_t)<<3, "UTF8", NULL);
         lx->include_push_ByteLoader(lx, "UT Input0", byte_loader, converter);
         self_assert(lx, ExpectedError);
     }
@@ -272,7 +272,7 @@ self_byte_loader_core(E_Error ExpectedError)
     backup = *lx;
     {
         byte_loader = NULL;
-        converter   = TestAnalyzer_Converter_IConv_new("UTF8", NULL);
+        converter   = quex_Converter_IConv_new(sizeof(TestAnalyzer_lexatom_t)<<3, "UTF8", NULL);
         lx->include_push_ByteLoader(lx, "UT Input2", byte_loader, converter);
         self_assert(lx, ExpectedError);
     }

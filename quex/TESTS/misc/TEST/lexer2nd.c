@@ -1,8 +1,8 @@
 #include <stdio.h>    
 
 #include "EHLexer/EHLexer.h"
-#include <EHLexer/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <EHLexer/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#include <EHLexer/lib/quex/converter/iconv/Converter_IConv>
+#include <EHLexer/lib/quex/converter/iconv/Converter_IConv.i>
 
 
 static void print_token(EHLexer_Token* token_p);
@@ -15,9 +15,9 @@ main(int argc, char** argv)
     EHLexer         qlex;
     const char*     FileName = (argc == 1) ? "example.txt" : argv[1];
 #   if   defined(QUEX_OPTION_CONVERTER_ICONV)
-    EHLexer_Converter*    converter = EHLexer_Converter_IConv_new("UTF8", NULL);
+    EHLexer_Converter*    converter = EHLexer_Converter_IConv_new(sizeof(Simple_lexatom_t)<<3, "UTF8", NULL);
 #   elif defined(QUEX_OPTION_CONVERTER_ICU)
-    EHLexer_Converter*    converter = EHLexer_Converter_ICU_new("UTF8", NULL);
+    EHLexer_Converter*    converter = EHLexer_Converter_ICU_new(sizeof(Simple_lexatom_t)<<3, "UTF8", NULL);
 #   else
 #   define                converter NULL
 #   endif

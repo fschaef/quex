@@ -3255,6 +3255,92 @@ quex/code_base/buffer/TESTS/navigation/TEST                          <no date>
                                                                    \___/|_|\_) 
 ===============================================================================
                                                                                
+                           IConv Converter Interface                           
+                                                                               
+quex/code_base/quex/converter/iconv/TEST                             <no date>
+-------------------------------------------------------------------------------
+
+ * Convert all in one beat:
+
+    uint16_t
+        one-beat-2.exe ...............................................[OK]
+    uint32_t
+        one-beat-4.exe ...............................................[OK]
+    uint8_t
+        one-beat-1.exe ...............................................[OK]
+    wchar_t
+        one-beat-WC.exe ..............................................[OK]
+
+ * Convert drain character by drain character:
+
+    uint16_t
+        stepwise-drain-2.exe .........................................[OK]
+    uint32_t
+        stepwise-drain-4.exe .........................................[OK]
+    uint8_t
+        stepwise-drain-1.exe .........................................[OK]
+    wchar_t
+        stepwise-drain-WC.exe ........................................[OK]
+
+ * Convert source byte by source byte:
+
+    uint16_t
+        stepwise-source-2.exe ........................................[OK]
+    uint32_t
+        stepwise-source-4.exe ........................................[OK]
+    uint8_t
+        stepwise-source-1.exe ........................................[OK]
+    wchar_t
+        stepwise-source-WC.exe .......................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                            ICU Converter Interface                            
+                                                                               
+quex/code_base/quex/converter/icu/TEST                               <no date>
+-------------------------------------------------------------------------------
+
+ * Convert all in one beat:
+
+    uint16_t
+        one-beat-2.exe ...............................................[OK]
+    uint32_t
+        one-beat-4.exe ...............................................[OK]
+    uint8_t
+        one-beat-1.exe ...............................................[OK]
+    wchar_t
+        one-beat-WC.exe ..............................................[OK]
+
+ * Convert drain character by drain character:
+
+    uint16_t
+        stepwise-drain-2.exe .........................................[OK]
+    uint32_t
+        stepwise-drain-4.exe .........................................[OK]
+    uint8_t
+        stepwise-drain-1.exe .........................................[OK]
+    wchar_t
+        stepwise-drain-WC.exe ........................................[OK]
+
+ * Convert source byte by source byte:
+
+    uint16_t
+        stepwise-source-2.exe ........................................[OK]
+    uint32_t
+        stepwise-source-4.exe ........................................[OK]
+    uint8_t
+        stepwise-source-1.exe ........................................[OK]
+    wchar_t
+        stepwise-source-WC.exe .......................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
                        Pathwalker DFA_State Construction                       
                                                                                
 quex/engine/analyzer/mega_state/path_walker/TEST                     <no date>
@@ -3380,92 +3466,6 @@ quex/output/core/state/transition_map/TEST                           <no date>
                                     C-4-fw ...........................[OK]
                                     C-5-bw ...........................[OK]
                                     C-5-fw ...........................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
-===============================================================================
-                                                                               
-                           IConv Converter Interface                           
-                                                                               
-quex/code_base/buffer/lexatoms/converter/iconv/TEST                  <no date>
--------------------------------------------------------------------------------
-
- * Convert all in one beat:
-
-    uint16_t
-        one-beat-2.exe ...............................................[OK]
-    uint32_t
-        one-beat-4.exe ...............................................[OK]
-    uint8_t
-        one-beat-1.exe ...............................................[OK]
-    wchar_t
-        one-beat-WC.exe ..............................................[OK]
-
- * Convert drain character by drain character:
-
-    uint16_t
-        stepwise-drain-2.exe .........................................[OK]
-    uint32_t
-        stepwise-drain-4.exe .........................................[OK]
-    uint8_t
-        stepwise-drain-1.exe .........................................[OK]
-    wchar_t
-        stepwise-drain-WC.exe ........................................[OK]
-
- * Convert source byte by source byte:
-
-    uint16_t
-        stepwise-source-2.exe ........................................[OK]
-    uint32_t
-        stepwise-source-4.exe ........................................[OK]
-    uint8_t
-        stepwise-source-1.exe ........................................[OK]
-    wchar_t
-        stepwise-source-WC.exe .......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
-===============================================================================
-                                                                               
-                            ICU Converter Interface                            
-                                                                               
-quex/code_base/buffer/lexatoms/converter/icu/TEST                    <no date>
--------------------------------------------------------------------------------
-
- * Convert all in one beat:
-
-    uint16_t
-        one-beat-2.exe ...............................................[OK]
-    uint32_t
-        one-beat-4.exe ...............................................[OK]
-    uint8_t
-        one-beat-1.exe ...............................................[OK]
-    wchar_t
-        one-beat-WC.exe ..............................................[OK]
-
- * Convert drain character by drain character:
-
-    uint16_t
-        stepwise-drain-2.exe .........................................[OK]
-    uint32_t
-        stepwise-drain-4.exe .........................................[OK]
-    uint8_t
-        stepwise-drain-1.exe .........................................[OK]
-    wchar_t
-        stepwise-drain-WC.exe ........................................[OK]
-
- * Convert source byte by source byte:
-
-    uint16_t
-        stepwise-source-2.exe ........................................[OK]
-    uint32_t
-        stepwise-source-4.exe ........................................[OK]
-    uint8_t
-        stepwise-source-1.exe ........................................[OK]
-    wchar_t
-        stepwise-source-WC.exe .......................................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
@@ -3617,12 +3617,12 @@ SUMMARY:
            11      [OK] .........................../misc/TEST                         
            26      [OK] .........................../move/TEST                         
            96      [OK] .........................../navigation/TEST                   
-           12      [OK] ...................../lexatoms/converter/iconv/TEST           
-           12      [OK] ......................................../icu/TEST             
            5       [OK] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
            10      [OK] ............../lexeme_converter/TEST                          
            12      [OK] ............../quex/byte_loader/TEST                          
+           12      [OK] .................../converter/iconv/TEST                      
+           12      [OK] ............................./icu/TEST                        
            3       [OK] ............../token/TEST                                     
            42      [OK] ..../engine/TEST                                              
            112     [OK] .........../analyzer/TEST                                     

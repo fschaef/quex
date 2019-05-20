@@ -10,7 +10,7 @@ main(int argc, char** argv)
 {        
     // we want to have error outputs in stdout, so that the unit test could see it.
     ifstream      istr("example.txt");
-    Simple        qlex(quex::ByteLoader_stream_new(&istr), (Simple_Converter*)0);
+    Simple        qlex(quex::ByteLoader_stream_new(&istr), nullptr);
     Simple_Token  Token;
 
     qlex._parent_memento = 0;

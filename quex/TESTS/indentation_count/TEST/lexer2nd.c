@@ -1,8 +1,8 @@
 #include <stdio.h>    
 
 #include "Simple/Simple.h"
-#include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv>
-#include <Simple/lib/buffer/lexatoms/converter/iconv/Converter_IConv.i>
+#include <Simple/lib/quex/converter/iconv/Converter_IConv>
+#include <Simple/lib/quex/converter/iconv/Converter_IConv.i>
 
 
 static void print_token(Simple_Token* token_p);
@@ -15,9 +15,9 @@ main(int argc, char** argv)
     size_t               number_of_tokens = 0;
     const char*          FileName = (argc == 1) ? "example.txt" : argv[1];
 #   if   defined(QUEX_OPTION_CONVERTER_ICONV_EXT)
-    Simple_Converter*    converter = Simple_Converter_IConv_new("UTF8", NULL);
+    Simple_Converter*    converter = Simple_Converter_IConv_new(sizeof(Simple_lexatom_t)<<3, "UTF8", NULL);
 #   elif defined(QUEX_OPTION_CONVERTER_ICU_EXT)
-    Simple_Converter*    converter = Simple_Converter_ICU_new("UTF8", NULL);
+    Simple_Converter*    converter = Simple_Converter_ICU_new(sizeof(Simple_lexatom_t)<<3, "UTF8", NULL);
 #   else
 #   define               converter NULL
 #   endif
