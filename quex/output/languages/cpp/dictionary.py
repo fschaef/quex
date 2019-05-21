@@ -58,6 +58,8 @@ class Language(dict):
     Match_QUEX_SETTING        = re.compile(r"\bQUEX_SETTING_([A-Z_0-9]+)\b")
     Match_QUEX_PURE_SETTING   = re.compile(r"\bQUEX_<PURE>SETTING_([A-Z_0-9]+)\b")
     Match_QUEX_OPTION         = re.compile(r"\bQUEX_OPTION_([A-Z_0-9]+)\b")
+    Match_QUEX_CLASS_BEGIN    = re.compile(r"\bQUEX_CLASS_BEGIN\(([A-Z_a-z0-9]+),([A-Z_a-z0-9]+)\)")
+    Match_QUEX_CLASS_END      = re.compile(r"\bQUEX_CLASS_END\(([A-Z_a-z0-9]+)\)")
     # Note: When the first two are replaced, the last cannot match anymore.
     Match_QUEX_INCLUDE_GUARD_LEXEME_CONVERTER = re.compile(r"\bQUEX_LC_INCLUDE_GUARD__([a-zA-Z_0-9]+)\b")
     Match_QUEX_INCLUDE_GUARD_TOKEN            = re.compile(r"\bQUEX_TOKEN_INCLUDE_GUARD__([a-zA-Z_0-9]+)\b")
@@ -1579,6 +1581,8 @@ class Language(dict):
 
         txt = blue_print(Txt, replacements, CommonStart="QUEX_")
 
+        txt = self.replace_class_definitions(txt)
+
         txt = self.Match_QUEX_SETTING.sub(r"QUEX_%s_SETTING_\1" % Setup.analyzer_name_safe, txt)
         txt = self.Match_QUEX_PURE_SETTING.sub(r"QUEX_SETTING_\1", txt)
         # txt = self.Match_QUEX_OPTION.sub(r"%s_OPTION_\1" % Setup.analyzer_class_name, txt)
@@ -1599,6 +1603,11 @@ class Language(dict):
         # (Cannot change previous include guards)
         txt = self.Match_QUEX_INCLUDE_GUARD.sub(r"QUEX_INCLUDE_GUARD_%s__\1"              
                                                 % Setup.analyzer_name_safe, txt)
+        return txt
+
+    def replace_class_definitions(self, txt):
+        txt = self.Match_QUEX_CLASS_BEGIN.sub(r"struct \1 QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT : public \2 {", txt)
+        txt = self.Match_QUEX_CLASS_END.sub(r"};", txt)
         return txt
 
     def replace_naming(self, txt):

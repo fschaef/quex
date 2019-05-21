@@ -15,14 +15,9 @@ $$INC: quex/converter/icu/special_headers.h$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
+QUEX_CLASS_BEGIN(Converter_ICU,Converter) 
 $$<Cpp>------------------------------------------------------------------------
-typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Converter_ICU 
-    : public Converter {
     QUEX_NAME_LIB(Converter_ICU)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding);
-$$-----------------------------------------------------------------------------
-$$<C>--------------------------------------------------------------------------
-typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
-    QUEX_GNAME_LIB(Converter)  base;
 $$-----------------------------------------------------------------------------
 
     UConverter*  from_handle;
@@ -37,12 +32,7 @@ $$-----------------------------------------------------------------------------
         UChar*   target;
     } pivot;
 
-$$<Cpp>--------------------------------------------------------------------------
-};
-$$-----------------------------------------------------------------------------
-$$<C>--------------------------------------------------------------------------
-} QUEX_NAME_LIB(Converter_ICU);
-$$-----------------------------------------------------------------------------
+QUEX_CLASS_END(Converter_ICU)
 
 extern QUEX_GNAME_LIB(Converter)* 
 QUEX_NAME_LIB(Converter_ICU_new)(size_t      LexatomSize_bit, 

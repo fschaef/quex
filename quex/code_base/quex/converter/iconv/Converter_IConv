@@ -9,20 +9,12 @@ $$INC: quex/converter/iconv/special_headers.h$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-$$<Cpp>------------------------------------------------------------------------
-struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Converter_IConv 
-: public Converter {
-    iconv_t                    handle;
-    QUEX_NAME_LIB(Converter_IConv)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding);
-};
-$$-----------------------------------------------------------------------------
+QUEX_CLASS_BEGIN(Converter_IConv,Converter) 
 
-$$<C>--------------------------------------------------------------------------
-typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
-    QUEX_GNAME_LIB(Converter)  base;
     iconv_t                    handle;
-} QUEX_NAME_LIB(Converter_IConv);
-$$-----------------------------------------------------------------------------
+    $$<Cpp> QUEX_NAME_LIB(Converter_IConv)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding);$$
+
+QUEX_CLASS_END(Converter_IConv)
 
 extern QUEX_GNAME_LIB(Converter)* 
 QUEX_NAME_LIB(Converter_IConv_new)(size_t      LexatomSize_bit,
