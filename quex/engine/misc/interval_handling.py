@@ -19,7 +19,7 @@
 import quex.engine.misc.utf8  as     utf8
 from   quex.engine.misc.tools import r_enumerate, \
                                      typed, \
-                                     flatten_list_of_lists
+                                     flatten
 from   quex.constants         import INTEGER_MAX
 
 from   copy      import copy
@@ -1060,7 +1060,7 @@ class NumberSet(object):
         elif self.__intervals[0].begin == -INTEGER_MAX: return None
         elif self.__intervals[-1].end == INTEGER_MAX:   return None
 
-        return flatten_list_of_lists(
+        return flatten(
             xrange(interval.begin, interval.end)
             for interval in self.__intervals
         )

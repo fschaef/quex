@@ -20,7 +20,7 @@ main(int argc, char** argv)
     hwut_if_choice("basic")    verify_basic_functionality(me);
     hwut_if_choice("init-pos") initial_position(me);
 
-    me->delete_self(me);
+    me->destruct(me);
 
     return 0;
 }

@@ -3,6 +3,13 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_MEMORY_I
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_MEMORY_I
 
+$$<Cpp>--------------------------------------------------------------------------
+#define BASE (*me)
+$$-----------------------------------------------------------------------------
+$$<C>--------------------------------------------------------------------------
+#define BASE me->base
+$$-----------------------------------------------------------------------------
+
 $$INC: quex/MemoryManager$$
 $$INC: quex/byte_loader/ByteLoader_Memory$$
 $$INC: quex/asserts$$
@@ -20,30 +27,72 @@ extern size_t                     QUEX_NAME_LIB(ByteLoader_Memory_load)(QUEX_GNA
                                                                         void*                  buffer, 
                                                                         const size_t           ByteN, 
                                                                         bool*                  end_of_stream_f);
-extern void                       QUEX_NAME_LIB(ByteLoader_Memory_delete_self)(QUEX_GNAME_LIB(ByteLoader)* me);
+extern void                       QUEX_NAME_LIB(ByteLoader_Memory_destruct)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern void                       QUEX_NAME_LIB(ByteLoader_Memory_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern bool                       QUEX_NAME_LIB(ByteLoader_Memory_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                                                                    const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B);
 
+$$<Cpp>------------------------------------------------------------------------
+QUEX_NAME_LIB(ByteLoader_Memory)::QUEX_NAME_LIB(ByteLoader_Memory)(FILE* fh, bool BinaryModeF)
+{
+    (void)QUEX_NAME_LIB(ByteLoader_Memory_construct)(this, fh, BinaryModeF);
+}
+QUEX_NAME_LIB(ByteLoader_Memory)::QUEX_NAME_LIB(ByteLoader_Memory)(const char* FileName)
+{
+    (void)QUEX_NAME_LIB(ByteLoader_Memory_construct_from_file_name)(this, FileName);
+}
+$$-----------------------------------------------------------------------------
+
 QUEX_GNAME_LIB(ByteLoader)*    
 QUEX_NAME_LIB(ByteLoader_Memory_new)(const uint8_t*  BeginP,
-                                 const uint8_t*  EndP)
+                                     const uint8_t*  EndP)
 {
     QUEX_GNAME_LIB(ByteLoader_Memory)* me;
    
-    if( ! BeginP || ! EndP ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    if( ! BeginP || ! EndP ) {
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
 
     me = (QUEX_GNAME_LIB(ByteLoader_Memory)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_Memory)),
                                                                        E_MemoryObjectType_BYTE_LOADER);
-    if( ! me ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
-
-    QUEX_GNAME_LIB(ByteLoader_Memory_construct)(me, BeginP, EndP);
-
-    return &me->base;
+    if( ! me ) {
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else if( ! QUEX_GNAME_LIB(ByteLoader_Memory_construct)(me, BeginP, EndP) ) {
+        QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else {
+        return &BASE;
+    }
 }
 
 QUEX_GNAME_LIB(ByteLoader)*    
 QUEX_NAME_LIB(ByteLoader_Memory_new_from_file_name)(const char* FileName)
+{
+    QUEX_GNAME_LIB(ByteLoader_Memory)* me;
+   
+    if( ! BeginP || ! EndP ) {
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+
+    me = (QUEX_GNAME_LIB(ByteLoader_Memory)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_Memory)),
+                                                                       E_MemoryObjectType_BYTE_LOADER);
+    if( ! me ) {
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else if( ! QUEX_GNAME_LIB(ByteLoader_Memory_construct_from_file_name)(me, FileName) ) {
+        QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else {
+        return &BASE;
+    }
+}
+
+bool
+QUEX_NAME_LIB(ByteLoader_Memory_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoader_Memory)* me, 
+                                                          const char*                        FileName)
 {
     size_t                  size;
     uint8_t*                begin_p;
@@ -51,61 +100,61 @@ QUEX_NAME_LIB(ByteLoader_Memory_new_from_file_name)(const char* FileName)
 
     /* Determine size of file                                                */;
     FILE* fh = fopen(FileName, "rb"); 
-    if( ! fh ) return me;
-        
+    if( ! fh ) {
+        return false;
+    }
     if( fseek(fh, 0, SEEK_END) ) {
         fclose(fh);
-        return me;
+        return false;
     }
     size = (size_t)ftell(fh);
-
     if( fseek(fh, 0, SEEK_SET) ) {
         fclose(fh);
-        return me;
+        return false;
     }
 
     /* Load the file's content into some memory.                             */
     begin_p = (uint8_t*)QUEX_GNAME_LIB(MemoryManager_allocate)(size, E_MemoryObjectType_BUFFER_MEMORY);
     if( size != fread(begin_p, 1, size, fh) ) {
         QUEX_GNAME_LIB(MemoryManager_free)(begin_p, E_MemoryObjectType_BUFFER_MEMORY);
-        return me;
+        fclose(fh);
+        return false;
     }
-
-    /* Call the main new operator to allocate the byte loader.               */
-    me = QUEX_GNAME_LIB(ByteLoader_Memory_new)(begin_p, &begin_p[size]);
-    if( ! me ) {
+    else if( ! QUEX_GNAME_LIB(ByteLoader_Memory_construct)(me, begin_p, &begin_p[size])) {
         QUEX_GNAME_LIB(MemoryManager_free)(begin_p, E_MemoryObjectType_BUFFER_MEMORY);
+        fclose(fh);
+        return false;
     }
     else {
         /* Mark memory ownership => destructor deletes it.                   */
         ((QUEX_GNAME_LIB(ByteLoader_Memory)*)me)->memory_ownership = E_Ownership_LEXICAL_ANALYZER;
+        fclose(fh);
+        return true;
     }
-
-    return me;
 }
 
 void
 QUEX_NAME_LIB(ByteLoader_Memory_construct)(QUEX_GNAME_LIB(ByteLoader_Memory)* me, 
-                                       const uint8_t*                BeginP,
-                                       const uint8_t*                EndP)
+                                           const uint8_t*                BeginP,
+                                           const uint8_t*                EndP)
 {
     __quex_assert(EndP >= BeginP);
     me->byte_array.begin_p  = BeginP;
     me->byte_array.position = BeginP;
     me->byte_array.end_p    = EndP;
-    QUEX_GNAME_LIB(ByteLoader_construct)(&me->base,
+    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE,
                          QUEX_GNAME_LIB(ByteLoader_Memory_tell),
                          QUEX_GNAME_LIB(ByteLoader_Memory_seek),
                          QUEX_GNAME_LIB(ByteLoader_Memory_load),
-                         QUEX_GNAME_LIB(ByteLoader_Memory_delete_self),
+                         QUEX_GNAME_LIB(ByteLoader_Memory_destruct),
                          QUEX_GNAME_LIB(ByteLoader_Memory_print_this),
                          QUEX_GNAME_LIB(ByteLoader_Memory_compare_handle));
-    me->base.binary_mode_f = true;
-    me->memory_ownership   = E_Ownership_EXTERNAL; /* Default */
+    BASE.binary_mode_f   = true;
+    me->memory_ownership = E_Ownership_EXTERNAL; /* Default */
 }
 
 void    
-QUEX_NAME_LIB(ByteLoader_Memory_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
+QUEX_NAME_LIB(ByteLoader_Memory_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     /* NOTE: The momory's ownership remains in the hand of the one who
      *       constructed this object.                                        */
@@ -115,9 +164,6 @@ QUEX_NAME_LIB(ByteLoader_Memory_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_e
         QUEX_GNAME_LIB(MemoryManager_free)((void*)&me->byte_array.begin_p[0], 
                                    E_MemoryObjectType_BUFFER_MEMORY);
     }
-
-    QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
-
 }
 
 QUEX_TYPE_STREAM_POSITION    

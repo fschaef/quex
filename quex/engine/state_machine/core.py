@@ -8,7 +8,7 @@ from   quex.engine.state_machine.state.single_entry import SeAccept
 from   quex.input.code.base                         import SourceRef_VOID
 
 from   quex.engine.misc.tree_walker  import TreeWalker, TreeIterator
-from   quex.engine.misc.tools  import typed, flatten_it_list_of_lists
+from   quex.engine.misc.tools  import typed, flatten
 from   quex.constants          import E_IncidenceIDs, \
                                       E_AcceptanceCondition, \
                                       E_StateIndices, \
@@ -439,7 +439,7 @@ class DFA(object):
         ]
 
     def acceptance_id_set(self):
-        return set(flatten_it_list_of_lists( 
+        return set(flatten( 
             state.acceptance_id_set() for state in self.states.itervalues() 
             if state.is_acceptance() 
         ))

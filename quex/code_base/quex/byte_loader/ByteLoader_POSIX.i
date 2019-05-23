@@ -3,22 +3,39 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_POSIX_I
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_POSIX_I
 
+$$<Cpp>--------------------------------------------------------------------------
+#define BASE (*me)
+$$-----------------------------------------------------------------------------
+$$<C>--------------------------------------------------------------------------
+#define BASE me->base
+$$-----------------------------------------------------------------------------
+
 $$INC: quex/MemoryManager$$
 $$INC: quex/byte_loader/ByteLoader_POSIX$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, int fd);
 extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        QUEX_TYPE_STREAM_POSITION Pos);
 extern size_t                     QUEX_NAME_LIB(ByteLoader_POSIX_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        void* buffer, const size_t ByteN, 
                                                                        bool*);
-extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_delete_self)(QUEX_GNAME_LIB(ByteLoader)* me);
+extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_destruct)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern bool                       QUEX_NAME_LIB(ByteLoader_POSIX_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                                                        const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B);
+
+$$<Cpp>------------------------------------------------------------------------
+QUEX_NAME_LIB(ByteLoader_POSIX)::QUEX_NAME_LIB(ByteLoader_POSIX)(int fd)
+{
+    (void)QUEX_NAME_LIB(ByteLoader_POSIX_construct)(this, fh, BinaryModeF);
+}
+QUEX_NAME_LIB(ByteLoader_POSIX)::QUEX_NAME_LIB(ByteLoader_POSIX)(const char* FileName)
+{
+    (void)QUEX_NAME_LIB(ByteLoader_POSIX_construct_from_file_name)(this, FileName); 
+}
+$$-----------------------------------------------------------------------------
 
 QUEX_GNAME_LIB(ByteLoader)*    
 QUEX_NAME_LIB(ByteLoader_POSIX_new)(int fd)
@@ -28,59 +45,83 @@ QUEX_NAME_LIB(ByteLoader_POSIX_new)(int fd)
     if( fd == -1 ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
     me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_POSIX)),
                                                            E_MemoryObjectType_BYTE_LOADER);
-    if( ! me ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
-    QUEX_GNAME_LIB(ByteLoader_POSIX_construct)(me, fd);
-    return &me->base;
+    if( ! me ) {
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else if( ! QUEX_GNAME_LIB(ByteLoader_POSIX_construct)(me, fd) ) {
+        QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else {
+        return &BASE;
+    }
 }
 
 QUEX_GNAME_LIB(ByteLoader)*    
 QUEX_NAME_LIB(ByteLoader_POSIX_new_from_file_name)(const char* FileName)
 {
-    QUEX_GNAME_LIB(ByteLoader)*  alter_ego;
-    int                     fd = open(FileName, O_RDONLY);
+    QUEX_GNAME_LIB(ByteLoader_POSIX)* me;
 
-    if( fd == -1 ) {
+    me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_POSIX)),
+                                                           E_MemoryObjectType_BYTE_LOADER);
+    if( ! me ) {
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
-    alter_ego = QUEX_GNAME_LIB(ByteLoader_POSIX_new)(fd);
-    if( ! alter_ego ) {
+    else if( ! QUEX_GNAME_LIB(ByteLoader_POSIX_construct_from_file_name)(me, FileName) ) {
+        QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
-
-    /* ByteLoader from file name *must* be owned by lexical analyzer, 
-     * to ensure automatic closure and deletion.                              */
-    alter_ego->handle_ownership = E_Ownership_LEXICAL_ANALYZER;
-    return alter_ego;
+    else {
+        return &BASE;
+    }
 }
 
-void
+bool
+QUEX_NAME_LIB(ByteLoader_POSIX_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, 
+                                                         const char*                       FileName)
+{
+    int fd = open(FileName, O_RDONLY);
+
+    if( fd == -1 ) {
+        return false;
+    }
+    else if( ! QUEX_GNAME_LIB(ByteLoader_POSIX_construct)(me, fd) ) {
+        return false;
+    }
+    else {
+        return true;
+    }
+}
+
+bool
 QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, int fd)
 {
     /* IMPORTANT: fd must be set BEFORE call to constructor!
      *            Constructor does call 'tell()'                             */
     me->fd = fd;
 
-    QUEX_GNAME_LIB(ByteLoader_construct)(&me->base,
+    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE,
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_tell),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_seek),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_load),
-                                    QUEX_GNAME_LIB(ByteLoader_POSIX_delete_self),
+                                    QUEX_GNAME_LIB(ByteLoader_POSIX_destruct),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_print_this),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_compare_handle));
 
     /* A POSIX file handle is always in binary mode.                         */
-    me->base.binary_mode_f = true;
+    BASE.binary_mode_f = true;
+
+    return true;
 }
 
 void    
-QUEX_NAME_LIB(ByteLoader_POSIX_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
+QUEX_NAME_LIB(ByteLoader_POSIX_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
 
-    if( me->fd && me->base.handle_ownership == E_Ownership_LEXICAL_ANALYZER ) {
+    if( me->fd && BASE.handle_ownership == E_Ownership_LEXICAL_ANALYZER ) {
         close(me->fd);
     }
-    QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
 }
 
 QUEX_TYPE_STREAM_POSITION    

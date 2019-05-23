@@ -6,7 +6,7 @@ from   quex.input.code.base                  import SourceRef
 import quex.engine.state_machine.algebra.intersection as intersection
 from   quex.engine.misc.tools                import all_isinstance
 from   quex.engine.misc.tools                import typed, \
-                                                    flatten_list_of_lists
+                                                    flatten
 import quex.engine.misc.error                as     error
 from   quex.engine.misc.file_in              import check, \
                                                     skip_whitespace, \
@@ -208,7 +208,7 @@ class OptionDB(dict):
         # Entry from base includes entry permission from derived.
         entry_mode_name_list = list(set(
               self.value_list("entry") 
-            + flatten_list_of_lists(
+            + flatten(
                 DerivedModeNameDb[mode_name] for mode_name in self.value_list("entry")
                 if mode_name in DerivedModeNameDb
             )
@@ -302,7 +302,7 @@ class OptionDB(dict):
 
         info = mode_option_info_db[Name]
         if info.content_is_list():
-            result = flatten_list_of_lists(
+            result = flatten(
                 x.value for x in setting_list
             )
         else:

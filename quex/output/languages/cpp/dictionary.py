@@ -16,7 +16,7 @@ import quex.engine.misc.error                            as     error
 from   quex.engine.misc.tools                            import typed, \
                                                                 do_and_delete_if, \
                                                                 none_isinstance, \
-                                                                flatten_list_of_lists
+                                                                flatten
 import quex.output.languages.cpp.templates               as     templates
 
 from   quex.DEFINITIONS  import QUEX_PATH
@@ -1141,7 +1141,7 @@ class Language(dict):
 
     def CONDITION_SEQUENCE(self, ConditionList, ConsequenceList, ElseConsequence=None):
         assert all(type(condition) == list for condition in ConditionList)
-        txt = flatten_list_of_lists(
+        txt = flatten(
             self.IF_PLAIN((i==0), cc[0], Consequence=cc[1])
             for i, cc in enumerate(izip(ConditionList, ConsequenceList))
         )
@@ -1290,7 +1290,7 @@ class Language(dict):
         # TODO: Express as 'CASE_SELECT'
         txt = [ "switch( %s ) {\n" % Selector ]
         txt.extend(
-            flatten_list_of_lists(
+            flatten(
                 get_case(item, text, get_content)
                 for item, text in iterable(CaseList, DefaultConsequence)
             )

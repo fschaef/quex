@@ -1,7 +1,7 @@
 from quex.engine.analyzer.examine.state_info import *
 from quex.engine.analyzer.examine.acceptance import *
 from quex.engine.operations.se_operations    import SeAccept, SeStoreInputPosition
-from quex.engine.misc.tools                  import flatten_list_of_lists
+from quex.engine.misc.tools                  import flatten
 from quex.constants                         import E_AcceptanceCondition, E_R, E_IncidenceIDs
 
 from copy import deepcopy, copy
@@ -198,7 +198,7 @@ def print_acceptance_scheme(info, Prefix=""):
 def print_ip_offset_scheme(info, Prefix=""):
     print Prefix + "Input Pointer Offset Schemes:"
 
-    all_set = set(flatten_list_of_lists(
+    all_set = set(flatten(
         entry_recipe.ip_offset_db.keys()
         for entry_recipe in info.entry_recipe_db.values()
     ))
@@ -223,7 +223,7 @@ def print_ip_offset_scheme(info, Prefix=""):
 def print_snapshot_map_scheme(info, Prefix=""):
     print Prefix + "Snapshot Map Schemes:"
 
-    all_set = set(flatten_list_of_lists(
+    all_set = set(flatten(
         entry_recipe.snapshot_map.keys()
         for entry_recipe in info.entry_recipe_db.values()
     ))

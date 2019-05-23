@@ -3,7 +3,7 @@
 from   quex.engine.analyzer.door_id_address_label import get_plain_strings
 from   quex.engine.misc.tools                     import all_isinstance, \
                                                          typed, \
-                                                         flatten_list_of_lists
+                                                         flatten
 from   quex.output.core.variable_db               import variable_db
 import quex.output.core.base                      as     generator
 import quex.output.counter.run_time               as     run_time_counter
@@ -56,7 +56,7 @@ def do_core(Mode):
     OnAfterMatchCode   = Mode.incidence_db.get_CodeTerminal(E_IncidenceIDs.AFTER_MATCH)
     dial_db            = Mode.dial_db
 
-    variable_db.require_registers(flatten_list_of_lists(
+    variable_db.require_registers(flatten(
         terminal.required_register_set()
         for terminal in TerminalDb.itervalues()
     ))

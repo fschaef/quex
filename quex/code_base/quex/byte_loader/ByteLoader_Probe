@@ -58,8 +58,9 @@ $$INC: quex/MemoryManager$$
 }
 #endif
 
-typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LIB(ByteLoader_Probe_tag) { 
-    QUEX_GNAME_LIB(ByteLoader)  base;
+QUEX_CLASS_BEGIN(ByteLoader_Probe,ByteLoader)
+    $$<Cpp>QUEX_NAME_LIB(ByteLoader_Probe)(QUEX_NAME_LIB(ByteLoader*);$$
+
     QUEX_GNAME_LIB(ByteLoader)* source;
 
     ptrdiff_t                   load_n;
@@ -86,12 +87,12 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LI
                                                void*        buffer, 
                                                const size_t LoadedN, 
                                                bool*        end_of_stream_f);
-    void                      (*on_delete_self)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*);
+    void                      (*on_destruct)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*);
 
-} QUEX_NAME_LIB(ByteLoader_Probe);
+QUEX_CLASS_END(ByteLoader_Probe)
 
 extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Probe_new)(QUEX_GNAME_LIB(ByteLoader)* source,
-                                                                               void*                  reference_object);
+                                                                          void*                       reference_object);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 

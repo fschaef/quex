@@ -24,7 +24,7 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
                      QUEX_TYPE_STREAM_POSITION  (*tell)(QUEX_GNAME_LIB(ByteLoader)* me),
                      void                       (*seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos),
                      size_t                     (*load)(QUEX_GNAME_LIB(ByteLoader)*, void*, const size_t, bool*),
-                     void                       (*delete_self)(QUEX_GNAME_LIB(ByteLoader)*),
+                     void                       (*destruct)(QUEX_GNAME_LIB(ByteLoader)*),
                      void                       (*print_this)(QUEX_GNAME_LIB(ByteLoader)*),
                      bool                       (*compare_handle)(const QUEX_GNAME_LIB(ByteLoader)*, 
                                                                   const QUEX_GNAME_LIB(ByteLoader)*))
@@ -37,16 +37,17 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
     me->derived.seek       = seek;
     me->derived.load       = load;
     me->derived.print_this = print_this;
-    me->delete_self        = delete_self;
+    me->destruct           = destruct;
     me->compare_handle     = compare_handle;
     me->on_nothing         = (bool  (*)(struct QUEX_GNAME_LIB(ByteLoader_tag)*, size_t, size_t))0;
 
-    me->handle_ownership = E_Ownership_EXTERNAL; /* Default                  */
+    me->handle_ownership   = E_Ownership_EXTERNAL; /* Default                  */
+    me->ownership          = E_Ownership_EXTERNAL; /* Default                  */
 
-    me->initial_position = tell(me);
+    me->initial_position   = tell(me);
 
-    me->binary_mode_f    = false;                /* Default: 'false' is SAFE */
-    me->element_size     = 1;                    /* Default: 1 [byte]        */
+    me->binary_mode_f      = false;                /* Default: 'false' is SAFE */
+    me->element_size       = 1;                    /* Default: 1 [byte]        */
 }
 
 QUEX_TYPE_STREAM_POSITION
@@ -147,8 +148,15 @@ QUEX_NAME_LIB(ByteLoader_is_equivalent)(const QUEX_GNAME_LIB(ByteLoader)* A,
 void  
 QUEX_NAME_LIB(ByteLoader_delete)(QUEX_GNAME_LIB(ByteLoader)** me)
 {
-    if( ! *me )                   return;
-    else if( (*me)->delete_self ) (*me)->delete_self(*me);
+    if( ! *me ) {
+        return;
+    }
+    else if( (*me)->destruct ) {
+        (*me)->destruct(*me);
+    }
+    else if( (*me)->ownership == E_Ownership_LEXICAL_ANALYZER ) {
+        QUEX_NAME_LIB(MemoryManager_free)((void*)*me, E_MemoryObjectType_BYTE_LOADER);
+    }
     (*me) = (QUEX_GNAME_LIB(ByteLoader)*)0;
 }
 

@@ -1,4 +1,4 @@
-from quex.engine.misc.tools import flatten_it_list_of_lists
+from quex.engine.misc.tools import flatten
 
 class StateInfo(object):
     """Base class for state informations with respect to 'recipes' and the
@@ -145,7 +145,7 @@ def SnapshotSetDb(dict):
         """
         db = SnapshotSetDb()
         db.update(
-            (variable_id, set(flatten_it_list_of_lists(
+            (variable_id, set(flatten(
                      recipe.snapshot_set_db[variable_id]
                      for recipe in Mouth.entry_recipe_db.itervalues()))
             )

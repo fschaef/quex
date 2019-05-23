@@ -16,7 +16,7 @@ matches lexemes produced from up to 'N' operations.
 """
 from   quex.engine.misc.tools                              import iterator_N_on_M_slots, \
                                                                   iterator_N_on_M_slots_multiple_occupancy, \
-                                                                  flatten_list_of_lists
+                                                                  flatten
 from   quex.engine.state_machine.core                      import DFA
 import quex.engine.state_machine.index                     as     index
 import quex.engine.state_machine.algorithm.beautifier      as     beautifier
@@ -80,7 +80,7 @@ def _apply(Dfa, ed_operation):
 
     RETURNS: New DFA
     """
-    path_list = flatten_list_of_lists(
+    path_list = flatten(
         _generate_adapted_paths(ed_operation, path) 
         for path in Dfa.iterable_paths(1) if len(path) > ed_operation.min_step_n
     )

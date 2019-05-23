@@ -1,5 +1,5 @@
 from   quex.engine.misc.interval_handling  import NumberSet, Interval
-from   quex.engine.misc.tools              import flatten_list_of_lists
+from   quex.engine.misc.tools              import flatten
 from   quex.constants import E_Border
 
 from   collections import defaultdict
@@ -136,7 +136,7 @@ def get_intersection_line_up_2(TargetMapList):
     return result.iteritems()
 
 def _get_plain_line_up(TargetMapList):
-    return sorted(flatten_list_of_lists(target_map.get_trigger_set_line_up(Key=i)
+    return sorted(flatten(target_map.get_trigger_set_line_up(Key=i)
                                         for i, target_map in enumerate(TargetMapList)), 
                   key=lambda x: (x.position, x.change, x.target_idx))
 

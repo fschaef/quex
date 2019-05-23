@@ -10,7 +10,7 @@ from   quex.input.code.base                    import SourceRef
 from   quex.input.setup                        import SETUP_INFO,               \
                                                       SetupParTypes,            \
                                                       NotificationDB
-from   quex.engine.misc.tools                  import flatten_list_of_lists
+from   quex.engine.misc.tools                  import flatten
 import quex.engine.misc.error                  as     error
 from   quex.engine.misc.file_operations        import open_file_or_die
 from   quex.engine.misc.file_in                import get_integer_parameter_value
@@ -290,7 +290,7 @@ def argv_ufo_detections(Cl):
     pre_filter_flag_info = [ 
         info for info in SETUP_INFO.itervalues() if info 
     ]
-    all_flag_list = flatten_list_of_lists(
+    all_flag_list = flatten(
         flag_list for flag_list, dummy in pre_filter_flag_info
     )
     ufo = ufo_list[0]

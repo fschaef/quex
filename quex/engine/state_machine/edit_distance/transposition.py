@@ -1,4 +1,4 @@
-from   quex.engine.misc.tools                          import flatten_list_of_lists
+from   quex.engine.misc.tools                          import flatten
 from   quex.engine.state_machine.core                  import DFA
 import quex.engine.state_machine.algorithm.beautifier  as     beautifier
 
@@ -55,7 +55,7 @@ def do_upto(Dfa, N, ConcernedCharacterSet):
     return beautifier.do(DFA.from_path_list(all_path_list))
 
 def _next_path_list(iterable, ConcernedCharacterSet):
-    return flatten_list_of_lists(
+    return flatten(
         _generate_adapted_paths_on_pivots(path, ConcernedCharacterSet)
         for path in iterable if len(path) > 2
     )

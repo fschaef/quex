@@ -28,7 +28,7 @@ _______________________________________________________________________________
 """
 from   quex.engine.analyzer.door_id_address_label import IfDoorIdReferencedLabel
 from   quex.engine.operations.tree                import CommandTree
-from   quex.engine.misc.tools                     import flatten_list_of_lists, \
+from   quex.engine.misc.tools                     import flatten, \
                                                          typed
 from   quex.blackboard                            import Lng
 
@@ -96,7 +96,7 @@ def do_leafs(TheState, OpTree, done_set):
         txt_list.append(branch_txt)
 
     # Flatten the list of lists, where the longest list has to come last.
-    result = flatten_list_of_lists(sorted(txt_list, key=lambda x: len(x)))
+    result = flatten(sorted(txt_list, key=lambda x: len(x)))
     return result
 
 def do_from_leaf_to_root(TheState, OpTree, LeafDoorId, done_set, GlobalEntryF=False):
@@ -117,7 +117,7 @@ def do_from_leaf_to_root(TheState, OpTree, LeafDoorId, done_set, GlobalEntryF=Fa
         txt.append("\n\n    %s\n" % Lng.UNREACHABLE)
 
     txt.extend( 
-        flatten_list_of_lists(
+        flatten(
             __code(node, TheState, done_set, GlobalEntryF)
             for node in OpTree.iterable_to_root(LeafDoorId, done_set)
         )

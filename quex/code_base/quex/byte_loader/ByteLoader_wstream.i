@@ -20,7 +20,7 @@ extern size_t                     QUEX_NAME_LIB(ByteLoader_wstream_load)(QUEX_GN
                                                                          void*                  buffer, 
                                                                          const size_t           ByteN, 
                                                                          bool*                  end_of_stream_f);
-extern void                       QUEX_NAME_LIB(ByteLoader_wstream_delete_self)(QUEX_GNAME_LIB(ByteLoader)* me);
+extern void                       QUEX_NAME_LIB(ByteLoader_wstream_destruct)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern void                       QUEX_NAME_LIB(ByteLoader_wstream_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern bool                       QUEX_NAME_LIB(ByteLoader_wstream_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                                                                     const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B);
@@ -38,7 +38,7 @@ QUEX_NAME_LIB(ByteLoader_wstream_new)(std::wistream* sh)
     if( ! me ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
 
     QUEX_GNAME_LIB(ByteLoader_wstream_construct)(me, sh);
-    return &me->base;
+    return me;
 }
 
 QUEX_GNAME_LIB(ByteLoader)*    
@@ -63,31 +63,30 @@ QUEX_NAME_LIB(ByteLoader_wstream_new_from_file_name)(const char* FileName)
 
 void
 QUEX_NAME_LIB(ByteLoader_wstream_construct)(QUEX_GNAME_LIB(ByteLoader_wstream)* me, 
-                                        std::wistream*                 sh)
+                                            std::wistream*                 sh)
 {
     /* IMPORTANT: input_handle must be set BEFORE call to constructor!
      *            Constructor does call 'tell()'                             */
     me->input_handle = sh;
 
-    QUEX_GNAME_LIB(ByteLoader_construct)(&me->base,
+    QUEX_GNAME_LIB(ByteLoader_construct)(me,
                          QUEX_GNAME_LIB(ByteLoader_wstream_tell),
                          QUEX_GNAME_LIB(ByteLoader_wstream_seek),
                          QUEX_GNAME_LIB(ByteLoader_wstream_load),
-                         QUEX_GNAME_LIB(ByteLoader_wstream_delete_self),
+                         QUEX_GNAME_LIB(ByteLoader_wstream_destruct),
                          QUEX_GNAME_LIB(ByteLoader_wstream_print_this),
                          QUEX_GNAME_LIB(ByteLoader_wstream_compare_handle));
-    me->base.element_size = sizeof(wchar_t);
+    me->element_size = sizeof(wchar_t);
 }
 
 void
-QUEX_NAME_LIB(ByteLoader_wstream_delete_self)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
+QUEX_NAME_LIB(ByteLoader_wstream_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_wstream)* me = (QUEX_GNAME_LIB(ByteLoader_wstream)*)alter_ego;
 
-    if( me->input_handle && me->base.handle_ownership == E_Ownership_LEXICAL_ANALYZER ) {
+    if( me->input_handle && me->handle_ownership == E_Ownership_LEXICAL_ANALYZER ) {
         delete me->input_handle;
     }
-    QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
 }
 
 /* The 'char_type' of a stream determines the atomic size of elements which are
