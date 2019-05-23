@@ -1,6 +1,6 @@
 from   quex.engine.misc.file_operations import open_file_or_die, \
                                                write_safely_and_close 
-from   quex.engine.misc.tools           import flatten_list_of_lists
+from   quex.engine.misc.tools           import flatten
 import quex.output.analyzer.adapt       as     adapt
 from   quex.blackboard                  import Lng, setup as Setup
 from   quex.DEFINITIONS                 import QUEX_PATH
@@ -152,7 +152,7 @@ def __collect_files(DirList):
     if not Setup.implement_lib_lexeme_f:
         dir_list = [ d for d in dir_list if not d.startswith("lexeme/") ]
 
-    result = set(flatten_list_of_lists(
+    result = set(flatten(
         dir_db_get_files(d) for d in dir_list
     ))
 

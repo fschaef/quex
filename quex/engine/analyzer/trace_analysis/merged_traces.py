@@ -1,4 +1,4 @@
-from quex.engine.misc.tools import flatten_list_of_lists
+from quex.engine.misc.tools import flatten
 from quex.constants  import E_IncidenceIDs, E_TransitionN
 
 from collections     import namedtuple
@@ -138,7 +138,7 @@ class MergedTraces:
         return self.__list[0]
 
     def accepting_state_index_list(self):
-        return flatten_list_of_lists(
+        return flatten(
             (x.accepting_state_index for x in acceptance_sequence)
             for acceptance_sequence in self.__list
         )

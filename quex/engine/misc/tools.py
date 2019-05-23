@@ -1,7 +1,9 @@
 from quex.engine.misc.enum  import Enum
 from quex.DEFINITIONS       import QUEX_PATH
 
-from   itertools   import izip, islice, chain, combinations
+from   itertools   import izip, islice, combinations
+import functools
+from   operator    import iconcat
 from   collections import deque
 import sys
 import os
@@ -78,7 +80,7 @@ def concatinate(one_list, other_list):
     if other_list is not None: return one_list + other_list
     else:                      return one_list
 
-def flatten_list_of_lists(ListOfListsIterable):
+def flatten(ListOfListsIterable):
     """The very fastest way to flatten a list of lists of objects into a list
     of objects.
 
@@ -87,12 +89,8 @@ def flatten_list_of_lists(ListOfListsIterable):
 
     RETURNS: List of objects.
     """
-    return list(chain.from_iterable(ListOfListsIterable))
-
-def flatten_it_list_of_lists(ListOfListsIterable):
-    """Same as 'flatten_list_of_lists' only that an iterable is returned.
-    """
-    return chain.from_iterable(ListOfListsIterable)
+    # By far the fastest method: (do not change, except after careful benchmark)!
+    return functools.reduce(iconcat, ListOfListsIterable, [])
 
 class UniformObject(object):
     __slots__ = ("_content", "_equal")

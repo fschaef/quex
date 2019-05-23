@@ -83,7 +83,7 @@ FUNCTIONS:
 _______________________________________________________________________________
 """
 import quex.engine.operations.shared_tail         as     shared_tail
-from   quex.engine.misc.tools                     import flatten_list_of_lists
+from   quex.engine.misc.tools                     import flatten
 
 from   quex.engine.misc.tools import typed 
 
@@ -476,7 +476,7 @@ class SharedTailDB:
         if Node is None: 
             Node = self.root
 
-        txt = flatten_list_of_lists(
+        txt = flatten(
             self.get_tree_text(CommandAliasDb, self.door_db[door_id], Depth+1)
             for door_id in sorted(Node.child_set)
         )

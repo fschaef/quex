@@ -95,7 +95,7 @@ import quex.engine.state_machine.transformation.base as     base
 import quex.engine.state_machine.index               as     state_machine_index
 from   quex.engine.misc.interval_handling            import NumberSet
 
-from   quex.engine.misc.tools import flatten_list_of_lists
+from   quex.engine.misc.tools import flatten
 from   collections import defaultdict
 
 class EncodingTrafoBySplit(base.EncodingTrafo):
@@ -130,7 +130,7 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
             del from_target_map[ToSi]
             return False, None
 
-        transformed_interval_sequence_list = flatten_list_of_lists(
+        transformed_interval_sequence_list = flatten(
             self.get_interval_sequences(interval)
             for interval in number_set.get_intervals(PromiseToTreatWellF=True)
         )

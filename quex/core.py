@@ -2,7 +2,7 @@
 import quex.input.files.core                     as     quex_file_parser
 import quex.input.files.mode                     as     mode
 #                                                
-from   quex.engine.misc.tools                    import flatten_list_of_lists
+from   quex.engine.misc.tools                    import flatten
 import quex.engine.misc.error                    as     error
 from   quex.engine.misc.file_operations          import write_safely_and_close
 #
@@ -167,7 +167,7 @@ def _get_analyzers(mode_db):
 def _analyzer_functions_get(ModeDB):
     mode_name_list = ModeDB.keys()  
 
-    code = flatten_list_of_lists( 
+    code = flatten( 
         engine_generator.do_with_counter(mode, mode_name_list) for mode in ModeDB.itervalues() 
     )
 
