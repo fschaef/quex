@@ -8,11 +8,14 @@
 #include <sstream> 
 #include <string> 
 
-static void
-check_memory_ownership(quex::ByteLoader* ownedByLexer, 
-                       quex::ByteLoader* localVariable,
-                       quex::ByteLoader* allocatedByCppNew,
-                       quex::ByteLoader* constructedByPlacementNew);
+static int  check_memory_count_n = 0;
+static void check_memory_ownership_LEXER(quex::ByteLoader* me); 
+static void check_memory_ownership_EXTERNAL(quex::ByteLoader* me);
+static void check_memory_ownership(quex::ByteLoader* byLexer, 
+                                   quex::ByteLoader* byExt1,
+                                   quex::ByteLoader* byExt2,
+                                   quex::ByteLoader* byExt3,
+                                   quex::ByteLoader* byExt4);
 
 int
 main(int argc, char** argv)
@@ -29,7 +32,7 @@ main(int argc, char** argv)
     std::string         sbuffer(tmp_buffer);
     std::istringstream  sstr(sbuffer);
     std::istringstream  sstr0;
-    quex::ByteLoader*   me    = quex::ByteLoader_stream_new(&sstr);
+    quex::ByteLoader*   me = quex::ByteLoader_stream_new(&sstr);
 
     hwut_if_choice("basic") {
         verify_basic_functionality(me);
@@ -38,53 +41,83 @@ main(int argc, char** argv)
         initial_position(me);
     }
     hwut_if_choice("ownership") {
-        std::istringstream                   sstr1;
-        quex::ByteLoader*                    test1 = new quex::ByteLoader_stream<std::istringstream>(sstr1);
-        std::istringstream                   sstr2;
-        quex::ByteLoader_stream<std::istringstream> test2(sstr1);
-        uint8_t                              chunk[sizeof(quex::ByteLoader_stream<std::istringstream>)];
-        std::istringstream                   sstr3;
+        // Construct with 'stream' argument
+        {
+            quex::ByteLoader*                           newed = new quex::ByteLoader_stream<std::istringstream>(sstr);
+            quex::ByteLoader_stream<std::istringstream> local(sstr);
+            uint8_t                                     chunk[sizeof(quex::ByteLoader_stream<std::istringstream>)];
+            uint8_t                                     constructed[sizeof(quex::ByteLoader_stream<std::istringstream>)];
 
-        // Also, ...
-        hwut_verify(quex::ByteLoader_stream_new((std::stringstream*)0) == (quex::ByteLoader*)0);
+            new (&chunk[0]) quex::ByteLoader_stream<std::istringstream> (sstr);
+            quex::ByteLoader_stream_construct((quex::ByteLoader_stream<std::istringstream>*)&constructed[0], &sstr);
 
-        new (&chunk[0]) quex::ByteLoader_stream<std::istringstream> (sstr3);
-        check_memory_ownership(me, test1, &test2, (quex::ByteLoader*)chunk);
+            hwut_verify(quex::ByteLoader_stream_new((std::stringstream*)0) == (quex::ByteLoader*)0);
+
+            check_memory_ownership(me, 
+                                   newed, &local, 
+                                   (quex::ByteLoader_stream<std::istringstream>*)&constructed[0], 
+                                   (quex::ByteLoader_stream<std::istringstream>*)&chunk[0]);
+        }
+
+        // Construct with 'file name' argument
+        {
+            quex::ByteLoader*                           me2nd = quex::ByteLoader_stream_new_from_file_name(__FILE__);
+            quex::ByteLoader*                           newed2nd = new quex::ByteLoader_stream<std::ifstream>(__FILE__);
+            quex::ByteLoader_stream<std::ifstream>      local2nd(__FILE__);
+            uint8_t                                     chunk2nd[sizeof(quex::ByteLoader_stream<std::istringstream>)];
+            uint8_t                                     constructed2nd[sizeof(quex::ByteLoader_stream<std::istringstream>)];
+
+            new (&chunk2nd[0]) quex::ByteLoader_stream<std::ifstream> (__FILE__);
+            quex::ByteLoader_stream_construct_from_file_name((quex::ByteLoader_stream<std::ifstream>*)&constructed2nd[0], __FILE__);
+
+            hwut_verify(quex::ByteLoader_stream_new_from_file_name((const char*)0) == (quex::ByteLoader*)0);
+
+            check_memory_ownership(me2nd, 
+                                   newed2nd, &local2nd, 
+                                   (quex::ByteLoader_stream<std::istringstream>*)&constructed2nd[0], 
+                                   (quex::ByteLoader_stream<std::istringstream>*)&chunk2nd[0]);
+        }
+        printf("<terminated: %i>\n", (int)check_memory_count_n);
     }
 
     return 0;
 }
 
-static void
-check_memory_ownership(quex::ByteLoader* ownedByLexer, 
-                       quex::ByteLoader* localVariable,
-                       quex::ByteLoader* allocatedByCppNew,
-                       quex::ByteLoader* constructedByPlacementNew)
+static void 
+check_memory_ownership(quex::ByteLoader* byLexer, 
+                       quex::ByteLoader* byExt1,
+                       quex::ByteLoader* byExt2,
+                       quex::ByteLoader* byExt3,
+                       quex::ByteLoader* byExt4)
 {
-    quex::ByteLoader* backup;
+    check_memory_ownership_LEXER(byLexer);
+    check_memory_ownership_EXTERNAL(byExt1);
+    check_memory_ownership_EXTERNAL(byExt2);
+    check_memory_ownership_EXTERNAL(byExt3);
+    check_memory_ownership_EXTERNAL(byExt4);
+}
 
-    hwut_verify(ownedByLexer->ownership              == E_Ownership_LEXICAL_ANALYZER);
-    hwut_verify(localVariable->ownership             == E_Ownership_EXTERNAL);
-    hwut_verify(allocatedByCppNew->ownership         == E_Ownership_EXTERNAL);
-    hwut_verify(constructedByPlacementNew->ownership == E_Ownership_EXTERNAL);
+static void 
+check_memory_ownership_LEXER(quex::ByteLoader* me)
+{
+    quex::ByteLoader* dummy = me;
+    hwut_verify(me->ownership == E_Ownership_LEXICAL_ANALYZER);
+    quex::ByteLoader_delete(&dummy);
+    hwut_verify(me == nullptr);
+    // If it was not deleted, a memory whole will be detected by valgrind.
 
-    backup = ownedByLexer;
-    quex::ByteLoader_delete(&backup);
-    hwut_verify(ownedByLexer == nullptr);
+    ++check_memory_count_n;
+}
 
-    backup = localVariable;
-    quex::ByteLoader_delete(&backup);  // shall not delete test1
-    hwut_verify(backup == nullptr);
-    delete localVariable;              // shall not cause segmentation fault
+static void 
+check_memory_ownership_EXTERNAL(quex::ByteLoader* me)
+{
+    quex::ByteLoader* dummy = me;
+    hwut_verify(me->ownership == E_Ownership_EXTERNAL);
+    quex::ByteLoader_delete(&dummy);  // shall not delete
+    hwut_verify(dummy == nullptr);
+    delete me;              // shall not cause segmentation fault
 
-    backup = allocatedByCppNew;
-    quex::ByteLoader_delete(&backup); // shall not delete test2
-    hwut_verify(backup == nullptr);
-    delete allocatedByCppNew;         // shall not cause segmentation fault
-
-    backup = constructedByPlacementNew;
-    quex::ByteLoader_delete(&backup); // shall not delete test2
-    hwut_verify(backup == nullptr);
-    delete constructedByPlacementNew; // shall not cause segmentation fault
+    ++check_memory_count_n;
 }
 
