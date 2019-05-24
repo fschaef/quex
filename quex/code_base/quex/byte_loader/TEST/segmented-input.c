@@ -152,7 +152,7 @@ reader_process(int fd, int ReadChunkSize,
         exit(-1);
     }
 
-    loader->delete_self(loader);
+    loader->destruct(loader);
 }
 
 static bool 

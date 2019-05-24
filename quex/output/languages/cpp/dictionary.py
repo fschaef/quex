@@ -1606,7 +1606,7 @@ class Language(dict):
         return txt
 
     def replace_class_definitions(self, txt):
-        txt = self.Match_QUEX_CLASS_BEGIN.sub(r"struct \1 QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT : public \2 {", txt)
+        txt = self.Match_QUEX_CLASS_BEGIN.sub(r"class \1 QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT : public \2 {\npublic:\n", txt)
         txt = self.Match_QUEX_CLASS_END.sub(r"};", txt)
         return txt
 

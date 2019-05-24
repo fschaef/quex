@@ -10,9 +10,9 @@
 
 static void
 check_memory_ownership(quex::ByteLoader* ownedByLexer, 
-                       quex::ByteLoader* ownedExternally1,
-                       quex::ByteLoader* ownedExternally2,
-                       quex::ByteLoader* ownedExternally3);
+                       quex::ByteLoader* localVariable,
+                       quex::ByteLoader* allocatedByCppNew,
+                       quex::ByteLoader* constructedByPlacementNew);
 
 int
 main(int argc, char** argv)
@@ -38,18 +38,18 @@ main(int argc, char** argv)
         initial_position(me);
     }
     hwut_if_choice("ownership") {
-        std::istringstream  sstr1;
-        quex::ByteLoader*   test1 = new quex::ByteLoader_stream(sstr0);
-        std::istringstream  sstr2;
-        quex::ByteLoader    test2(&sstr1);
-        uint8_t             chunk[sizeof(quex::ByteLoader_stream)];
-        std::istringstream  sstr3;
+        std::istringstream                   sstr1;
+        quex::ByteLoader*                    test1 = new quex::ByteLoader_stream<std::istringstream>(sstr1);
+        std::istringstream                   sstr2;
+        quex::ByteLoader_stream<std::istringstream> test2(sstr1);
+        uint8_t                              chunk[sizeof(quex::ByteLoader_stream<std::istringstream>)];
+        std::istringstream                   sstr3;
 
         // Also, ...
         hwut_verify(quex::ByteLoader_stream_new((std::stringstream*)0) == (quex::ByteLoader*)0);
 
-        new (&chunk) quex::ByteLoader_stream (sstr3);
-        check_memory_ownership(me, test1, test2, (quex::ByteLoader*)chunk);
+        new (&chunk[0]) quex::ByteLoader_stream<std::istringstream> (sstr3);
+        check_memory_ownership(me, test1, &test2, (quex::ByteLoader*)chunk);
     }
 
     return 0;
@@ -57,29 +57,34 @@ main(int argc, char** argv)
 
 static void
 check_memory_ownership(quex::ByteLoader* ownedByLexer, 
-                       quex::ByteLoader* ownedExternally1,
-                       quex::ByteLoader* ownedExternally2,
-                       quex::ByteLoader* ownedExternally3)
+                       quex::ByteLoader* localVariable,
+                       quex::ByteLoader* allocatedByCppNew,
+                       quex::ByteLoader* constructedByPlacementNew)
 {
-    hwut_verify(ownedByLexer->ownership  == E_Ownership_LEXICAL_ANALYZER);
-    hwut_verify(ownedByLexer1->ownership == E_Ownership_LEXICAL_ANALYZER);
-    hwut_verify(ownedByLexer2->ownership == E_Ownership_LEXICAL_ANALYZER);
-    hwut_verify(ownedByLexer3->ownership == E_Ownership_LEXICAL_ANALYZER);
+    quex::ByteLoader* backup;
 
-    QUEX_GNAME_LIB(ByteLoader_delete)(&me);
-    hwut_verify(me == nullptr);
+    hwut_verify(ownedByLexer->ownership              == E_Ownership_LEXICAL_ANALYZER);
+    hwut_verify(localVariable->ownership             == E_Ownership_EXTERNAL);
+    hwut_verify(allocatedByCppNew->ownership         == E_Ownership_EXTERNAL);
+    hwut_verify(constructedByPlacementNew->ownership == E_Ownership_EXTERNAL);
 
-    quex::ByteLoader* backup = test1;
-    QUEX_GNAME_LIB(ByteLoader_delete)(&test1); // shall not delete test1
-    hwut_verify(test1 == nullptr);
-    delete test1;                              // shall not cause segmentation fault
+    backup = ownedByLexer;
+    quex::ByteLoader_delete(&backup);
+    hwut_verify(ownedByLexer == nullptr);
 
-    quex::ByteLoader* backup = test2;
-    QUEX_GNAME_LIB(ByteLoader_delete)(&test2); // shall not delete test2
-    hwut_verify(test2 == nullptr);
-    delete test2;                              // shall not cause segmentation fault
+    backup = localVariable;
+    quex::ByteLoader_delete(&backup);  // shall not delete test1
+    hwut_verify(backup == nullptr);
+    delete localVariable;              // shall not cause segmentation fault
 
-    quex::ByteLoader* backup = test3;
-    QUEX_GNAME_LIB(ByteLoader_delete)(test2); // shall not delete test2
+    backup = allocatedByCppNew;
+    quex::ByteLoader_delete(&backup); // shall not delete test2
+    hwut_verify(backup == nullptr);
+    delete allocatedByCppNew;         // shall not cause segmentation fault
+
+    backup = constructedByPlacementNew;
+    quex::ByteLoader_delete(&backup); // shall not delete test2
+    hwut_verify(backup == nullptr);
+    delete constructedByPlacementNew; // shall not cause segmentation fault
 }
 
