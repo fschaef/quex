@@ -14,7 +14,7 @@ main(int argc, char** argv)
     char               tmp_buffer[1024];
     std::ifstream      fstr("test.txt", std::ios::in);
 
-    hwut_info("ByteLoader_stream: std::stringstream seek, tell, and load;\n"
+    hwut_info("ByteLoader_stream: Seek, tell, and load;\n"
               "CHOICES: basic, init-pos;");
 
     fstr.read(&tmp_buffer[0], TEST_FILE_SIZE);

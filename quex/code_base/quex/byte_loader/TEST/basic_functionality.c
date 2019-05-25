@@ -182,12 +182,18 @@ check_memory_ownership(const char*       Name,
     check_memory_ownership_LEXER(full_name, expected_hande_ownership, byLexer);
     sprintf(&full_name[0], "%s/%s", Name, "*_construct(...)");
     check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt1);
-    sprintf(&full_name[0], "%s/%s", Name, "local variable");
-    check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt2);
-    sprintf(&full_name[0], "%s/%s", Name, "operator new");
-    check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt3);
-    sprintf(&full_name[0], "%s/%s", Name, "placement new");
-    check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt4);
+    if( byExt2 ) {
+        sprintf(&full_name[0], "%s/%s", Name, "local variable");
+        check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt2);
+    }
+    if( byExt3 ) {
+        sprintf(&full_name[0], "%s/%s", Name, "operator new");
+        check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt3);
+    }
+    if( byExt4 ) {
+        sprintf(&full_name[0], "%s/%s", Name, "placement new");
+        check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt4);
+    }
 }
 
 static void 

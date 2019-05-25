@@ -1,9 +1,12 @@
 TESTS := test-FILE.exe \
 	     test-POSIX.exe \
+	     test-POSIX-ownership.exe \
 	     test-Memory.exe \
 	     test-fstream.exe \
 	     test-stringstream.exe \
-	     test-stringstream-ownership.exe \
+	     test-stream-ownership.exe \
+	     test-FILE-ownership.exe \
+	     test-FILE-ownership-cpp.exe \
 		 segmented-input.exe
 
 FLAGS    :=  -ggdb -Wall -Werror \

@@ -25,7 +25,7 @@
 int
 main(int argc, char** argv)
 {
-    hwut_info("ByteLoader_stream: std::stringstream on memory ownership;\n"
+    hwut_info("ByteLoader_stream: Memory ownership;\n"
               "CHOICES: stringstream, file-name;");
 
     std::string         sbuffer("hallo");

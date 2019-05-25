@@ -10,7 +10,7 @@ int
 main(int argc, char** argv)
 {
     quex_ByteLoader*  me;
-    hwut_info("quex_ByteLoader: FILE;\n"
+    hwut_info("ByteLoader_FILE: Seek, tell, and load;\n"
               "CHOICES: basic, init-pos;");
 
     hwut_verify(quex_ByteLoader_FILE_new_from_file_name("not-existing-file.txt") == (quex_ByteLoader*)0);
