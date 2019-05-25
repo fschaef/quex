@@ -3,6 +3,7 @@ TESTS := test-FILE.exe \
 	     test-Memory.exe \
 	     test-fstream.exe \
 	     test-stringstream.exe \
+	     test-stringstream-ownership.exe \
 		 segmented-input.exe
 
 FLAGS    :=  -ggdb -Wall -Werror \

@@ -63,10 +63,17 @@ QUEX_NAME_LIB(ByteLoader_stream_new)(StreamType* sh)
     me = (QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>),
                                                                         E_MemoryObjectType_BYTE_LOADER);
 
-    if( ! me ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
-
-    QUEX_GNAME_LIB(ByteLoader_stream_construct)(me, sh);
-    return me;
+    if( ! me ) {
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    } 
+    else if( ! QUEX_GNAME_LIB(ByteLoader_stream_construct)(me, sh) ) {
+        QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else {
+        me->ownership = E_Ownership_LEXICAL_ANALYZER;
+        return me;
+    }
 }
 
 inline QUEX_GNAME_LIB(ByteLoader)*    
@@ -77,10 +84,17 @@ QUEX_NAME_LIB(ByteLoader_stream_new_from_file_name)(const char* FileName)
     me = (QUEX_GNAME_LIB(ByteLoader_stream)<std::ifstream>*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_stream)<std::ifstream>),
                                                                            E_MemoryObjectType_BYTE_LOADER);
 
-    if( ! me ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
-
-    QUEX_GNAME_LIB(ByteLoader_stream_construct_from_file_name)(me, FileName);
-    return me;
+    if( ! me ) {
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else if( ! QUEX_GNAME_LIB(ByteLoader_stream_construct_from_file_name)(me, FileName) ) {
+        QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else {
+        me->ownership = E_Ownership_LEXICAL_ANALYZER;
+        return me;
+    }
 }
 
 inline bool
@@ -93,8 +107,7 @@ QUEX_NAME_LIB(ByteLoader_stream_construct_from_file_name)(QUEX_NAME_LIB(ByteLoad
 
     (void)QUEX_GNAME_LIB(ByteLoader_stream_construct)<std::ifstream>(me, sh);
 
-    /* ByteLoader from file name *must* be owned by lexical analyzer, 
-     * to ensure automatic closure and deletion.                              */
+    /* Upon deletion, the handle is deleted, since it was created internally  */
     me->handle_ownership = E_Ownership_LEXICAL_ANALYZER;
     return true;
 }
@@ -115,6 +128,9 @@ QUEX_NAME_LIB(ByteLoader_stream_construct)(QUEX_GNAME_LIB(ByteLoader_stream)<Str
                          QUEX_GNAME_LIB(ByteLoader_stream_print_this)<StreamType>,
                          QUEX_GNAME_LIB(ByteLoader_stream_compare_handle)<StreamType>);
     me->element_size = sizeof(typename StreamType::char_type);
+
+    me->handle_ownership = E_Ownership_EXTERNAL;
+    me->ownership        = E_Ownership_EXTERNAL;
     return true;
 }
 
@@ -144,7 +160,7 @@ QUEX_NAME_LIB(ByteLoader_stream_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 
 template <class StreamType>  inline void    
 QUEX_NAME_LIB(ByteLoader_stream_seek)(QUEX_GNAME_LIB(ByteLoader)*    alter_ego, 
-                                  QUEX_TYPE_STREAM_POSITION Pos) 
+                                      QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>*       me = (QUEX_GNAME_LIB(ByteLoader_stream)<StreamType>*)alter_ego;
     const QUEX_TYPE_STREAM_POSITION      CharSize = \
