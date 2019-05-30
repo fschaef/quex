@@ -29,7 +29,7 @@ extern bool                       QUEX_NAME_LIB(ByteLoader_POSIX_compare_handle)
 $$<Cpp>------------------------------------------------------------------------
 QUEX_NAME_LIB(ByteLoader_POSIX)::QUEX_NAME_LIB(ByteLoader_POSIX)(int fd)
 {
-    (void)QUEX_NAME_LIB(ByteLoader_POSIX_construct)(this, fh, BinaryModeF);
+    (void)QUEX_NAME_LIB(ByteLoader_POSIX_construct)(this, fd);
 }
 QUEX_NAME_LIB(ByteLoader_POSIX)::QUEX_NAME_LIB(ByteLoader_POSIX)(const char* FileName)
 {
@@ -53,6 +53,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_new)(int fd)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
+        BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
         return &BASE;
     }
 }
@@ -72,6 +73,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_new_from_file_name)(const char* FileName)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
+        BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
         return &BASE;
     }
 }
@@ -89,6 +91,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoad
         return false;
     }
     else {
+        BASE.handle_ownership = E_Ownership_LEXICAL_ANALYZER;
         return true;
     }
 }
@@ -111,6 +114,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, 
     /* A POSIX file handle is always in binary mode.                         */
     BASE.binary_mode_f = true;
 
+    BASE.ownership = E_Ownership_EXTERNAL;
     return true;
 }
 

@@ -3,8 +3,6 @@
 
 $$INC: quex/byte_loader/ByteLoader$$
 
-QUEX_NAMESPACE_QUEX_OPEN
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -15,6 +13,7 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
+QUEX_NAMESPACE_QUEX_OPEN
 
 QUEX_CLASS_BEGIN(ByteLoader_POSIX,ByteLoader)
     $$<Cpp>QUEX_NAME_LIB(ByteLoader_POSIX)(int fd);$$

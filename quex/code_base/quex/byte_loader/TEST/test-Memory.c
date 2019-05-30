@@ -21,7 +21,7 @@ int
 main(int argc, char** argv)
 {
     quex_ByteLoader*  me;
-    hwut_info("quex_ByteLoader): Memory;\n"
+    hwut_info("ByteLoader_Memory: Seek, tell, and load;\n"
               "CHOICES: basic, init-pos;");
 
     hwut_verify(quex_ByteLoader_Memory_new(NULL, false) == (quex_ByteLoader*)0);

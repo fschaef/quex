@@ -30,8 +30,6 @@
 
 $$INC: quex/byte_loader/ByteLoader$$
 
-QUEX_NAMESPACE_QUEX_OPEN
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -40,6 +38,8 @@ $$INC: quex/MemoryManager$$
 #ifdef __cplusplus
 }
 #endif
+
+QUEX_NAMESPACE_QUEX_OPEN
 
 QUEX_CLASS_BEGIN(ByteLoader_Memory,ByteLoader)
     $$<Cpp>QUEX_NAME_LIB(ByteLoader_Memory)(const uint8_t* BeginP, const uint8_t* EndP);$$
@@ -59,8 +59,8 @@ extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Memory_new)(const
 extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Memory_new_from_file_name)(const char*);
 
 extern bool    QUEX_NAME_LIB(ByteLoader_Memory_construct)(QUEX_GNAME_LIB(ByteLoader_Memory)* me,
-                                                          const uint8_t*                BeginP,
-                                                          const uint8_t*                EndP);
+                                                          const uint8_t*                     BeginP,
+                                                          const uint8_t*                     EndP);
 extern bool    QUEX_NAME_LIB(ByteLoader_Memory_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoader_Memory)* me, 
                                                                          const char*                        FileName);
 

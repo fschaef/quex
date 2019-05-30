@@ -103,8 +103,9 @@ QUEX_NAME_LIB(ByteLoader_FILE_construct)(QUEX_GNAME_LIB(ByteLoader_FILE)* me, FI
     }
     /* IMPORTANT: input_handle must be set BEFORE call to base constructor!
      *            Constructor does call 'tell()'                             */
-    me->input_handle = fh;
-    BASE.binary_mode_f = BinaryModeF;
+    me->input_handle      = fh;
+    BASE.handle_ownership = E_Ownership_EXTERNAL;
+    BASE.binary_mode_f    = BinaryModeF;
 
     QUEX_GNAME_LIB(ByteLoader_construct)(&BASE,
                          QUEX_GNAME_LIB(ByteLoader_FILE_tell),

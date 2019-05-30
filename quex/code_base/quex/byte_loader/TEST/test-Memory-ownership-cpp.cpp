@@ -1,0 +1,76 @@
+/* PURPOSE: 'Testing ByteLoader_Memory' on memory ownership assignments (in C++)
+ *
+ * Memory ownership decides whether the lexical analyzer can de-allocate an 
+ * object if it is no longer required. Dependent on the construction type,
+ * memory ownership shall be different.
+ *
+ * Only those ByteLoader objects which are constructed by "*_new" functions
+ * are supposed to be owned by the lexical analyzer. Further, when a ByteLoader
+ * is generated from a file name, the automatically generated file handle must
+ * be owned by the lexical analyzer.
+ *
+ * This test needs to be executed in a 'valgrind-monitored' environment, so that
+ * possible memory leaks are observed.
+ *
+ * AUTHOR: Frank-Rene Schaefer, License MIT.                                  */
+#include <basic_functionality.h>
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_Memory"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_Memory.i"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader.i"
+#include "test_cpp/lib/quex/MemoryManager.i"
+#include <hwut_unit.h>
+
+int
+main(int argc, char** argv)
+{
+    const uint8_t  array[] = { 0x30, 0x31, 0x32, 0x33, };
+    const uint8_t* begin = &array[0];
+    const uint8_t* end   = &array[sizeof(array)];
+
+    hwut_info("ByteLoader_Memory: Memory ownership (in C++);\n"
+              "CHOICES: direct, file-name;");
+
+    hwut_if_choice("direct") {
+        quex::ByteLoader*       me = quex::ByteLoader_Memory_new(begin, end);
+        quex::ByteLoader*       newed = new quex::ByteLoader_Memory(begin, end);
+        quex::ByteLoader_Memory local(begin, end);
+        uint8_t                 chunk[sizeof(quex::ByteLoader_Memory)];
+        uint8_t                 constructed[sizeof(quex::ByteLoader_Memory)];
+
+        new (&chunk[0]) quex::ByteLoader_Memory(begin, end);
+        quex::ByteLoader_Memory_construct((quex::ByteLoader_Memory*)&constructed[0], begin, end);
+
+        // hwut_verify(quex::ByteLoader_Memory_new(end, begin) == (quex::ByteLoader*)0);
+
+        check_memory_ownership("from Memory*", 
+                               /* handle_ownership */E_Ownership_EXTERNAL,
+                               me,
+                               (quex::ByteLoader_Memory*)&constructed[0], 
+                               newed, &local, 
+                               (quex::ByteLoader_Memory*)&chunk[0]);
+    }
+
+    hwut_if_choice("file-name") {
+        quex::ByteLoader*       me2nd  = quex::ByteLoader_Memory_new_from_file_name(__FILE__);
+        quex::ByteLoader*       newed2nd = new quex::ByteLoader_Memory(__FILE__);
+        quex::ByteLoader_Memory local2nd(__FILE__);
+        uint8_t                 chunk2nd[sizeof(quex::ByteLoader_Memory)];
+        uint8_t                 constructed2nd[sizeof(quex::ByteLoader_Memory)];
+
+        new (&chunk2nd[0]) quex::ByteLoader_Memory(__FILE__);
+        quex::ByteLoader_Memory_construct_from_file_name((quex::ByteLoader_Memory*)&constructed2nd[0], __FILE__);
+
+        hwut_verify(quex::ByteLoader_Memory_new_from_file_name((const char*)0) == (quex::ByteLoader*)0);
+
+        check_memory_ownership("from file name", 
+                               /* handle_ownership */E_Ownership_LEXICAL_ANALYZER,
+                               me2nd,
+                               (quex::ByteLoader_Memory*)&constructed2nd[0], 
+                               newed2nd, &local2nd, 
+                               (quex::ByteLoader_Memory*)&chunk2nd[0]);
+    }
+    printf("<terminated: %i>\n", (int)check_memory_count_n);
+
+    return 0;
+}
+

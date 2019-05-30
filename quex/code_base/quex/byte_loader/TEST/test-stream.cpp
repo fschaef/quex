@@ -1,0 +1,56 @@
+/* PURPOSE: See comment in file 'basic_functionality.c'                      */
+#include <basic_functionality.h>
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_stream"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader_stream.i"
+#include "test_cpp/lib/quex/byte_loader/ByteLoader.i"
+#include "test_cpp/lib/quex/MemoryManager.i"
+#include <hwut_unit.h>
+#include <sstream> 
+#include <string> 
+
+int
+main(int argc, char** argv)
+{
+
+    hwut_info("ByteLoader_stream: Seek, tell, and load;\n"
+              "CHOICES: stringstream-basic, stringstream-init-pos, fstream-basic, fstream-init-pos;");
+
+    hwut_if_choice("stringstream-basic") {
+        char               tmp_buffer[1024];
+        std::ifstream      fstr("test.txt", std::ios::in);
+        fstr.read(&tmp_buffer[0], TEST_FILE_SIZE);
+        tmp_buffer[TEST_FILE_SIZE] = '\0';
+        std::string         sbuffer(tmp_buffer);
+        std::istringstream  sstr(sbuffer);
+
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new(&sstr);
+        verify_basic_functionality(me);
+    }
+    hwut_if_choice("stringstream-init-pos") {
+        char               tmp_buffer[1024];
+        std::ifstream      fstr("test.txt", std::ios::in);
+        fstr.read(&tmp_buffer[0], TEST_FILE_SIZE);
+        tmp_buffer[TEST_FILE_SIZE] = '\0';
+        std::string         sbuffer(tmp_buffer);
+        std::istringstream  sstr(sbuffer);
+
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new(&sstr);
+        initial_position(me);
+    }
+
+    hwut_if_choice("fstream-basic") {
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name("test.txt");
+        hwut_verify(quex::ByteLoader_stream_new_from_file_name("not-existing-file.txt") == (quex::ByteLoader*)0);
+        hwut_verify(quex::ByteLoader_stream_new((std::ifstream*)0) == (quex::ByteLoader*)0);
+        verify_basic_functionality(me);
+    }
+    hwut_if_choice("fstream-init-pos") { 
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name("test.txt");
+        hwut_verify(quex::ByteLoader_stream_new_from_file_name("not-existing-file.txt") == (quex::ByteLoader*)0);
+        hwut_verify(quex::ByteLoader_stream_new((std::ifstream*)0) == (quex::ByteLoader*)0);
+        initial_position(me);
+    }
+
+    return 0;
+}
+

@@ -24,16 +24,14 @@ int
 main(int argc, char** argv)
 {
     hwut_info("ByteLoader_POSIX: Memory ownership (in C);\n"
-              "CHOICES: POSIX, file-name;");
+              "CHOICES: file-descriptor, file-name;");
 
-    hwut_if_choice("POSIX") {
+    hwut_if_choice("file-descriptor") {
         int                   fh = open(__FILE__, O_RDONLY);
         quex_ByteLoader*      me = quex_ByteLoader_POSIX_new(fh);
         uint8_t               constructed[sizeof(quex_ByteLoader_POSIX)];
 
         quex_ByteLoader_POSIX_construct((quex_ByteLoader_POSIX*)&constructed[0], fh);
-
-        hwut_verify(quex_ByteLoader_POSIX_new(0) == (quex_ByteLoader*)0);
 
         check_memory_ownership("from POSIX*", /* handle_ownership */E_Ownership_EXTERNAL,
                                me, (quex_ByteLoader*)&constructed[0], NULL, NULL, NULL);

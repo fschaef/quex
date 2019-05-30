@@ -5,14 +5,21 @@
 
 #if defined(__cplusplus) && ! defined(QUEX_OPTION_WCHAR_T_DISABLED_EXT)
 
+
+$$<Cpp>--------------------------------------------------------------------------
+#define BASE (*me)
+$$-----------------------------------------------------------------------------
+$$<C>--------------------------------------------------------------------------
+#define BASE me->base
+$$-----------------------------------------------------------------------------
+
+#include <locale>
 #include <fstream>
 #include <sstream>
 $$INC: quex/byte_loader/ByteLoader_wstream$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-extern void                       QUEX_NAME_LIB(ByteLoader_wstream_construct)(QUEX_GNAME_LIB(ByteLoader_wstream)* me, 
-                                                                              std::wistream*                 sh);
 extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_wstream_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern void                       QUEX_NAME_LIB(ByteLoader_wstream_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                          QUEX_TYPE_STREAM_POSITION Pos);
@@ -25,6 +32,18 @@ extern void                       QUEX_NAME_LIB(ByteLoader_wstream_print_this)(Q
 extern bool                       QUEX_NAME_LIB(ByteLoader_wstream_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                                                                     const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B);
 
+$$<Cpp>------------------------------------------------------------------------
+QUEX_NAME_LIB(ByteLoader_wstream)::QUEX_NAME_LIB(ByteLoader_wstream)(std::wistream* sh)
+{
+    (void)QUEX_NAME_LIB(ByteLoader_wstream_construct)(this, sh);
+}
+QUEX_NAME_LIB(ByteLoader_wstream)::QUEX_NAME_LIB(ByteLoader_wstream)(const char*        FileName,
+                                                                     const std::locale* locale /* = nullptr */)
+{
+    (void)QUEX_NAME_LIB(ByteLoader_wstream_construct_from_file_name)(this, FileName, locale); 
+}
+$$-----------------------------------------------------------------------------
+
 QUEX_GNAME_LIB(ByteLoader)*
 QUEX_NAME_LIB(ByteLoader_wstream_new)(std::wistream* sh)
 {
@@ -34,34 +53,65 @@ QUEX_NAME_LIB(ByteLoader_wstream_new)(std::wistream* sh)
 
     me = (QUEX_GNAME_LIB(ByteLoader_wstream)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_wstream)),
                                                                        E_MemoryObjectType_BYTE_LOADER);
-
-    if( ! me ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
-
-    QUEX_GNAME_LIB(ByteLoader_wstream_construct)(me, sh);
-    return me;
+    if( ! me ) {
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    } 
+    else if( ! QUEX_GNAME_LIB(ByteLoader_wstream_construct)(me, sh) ) {
+        QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
+        return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    }
+    else {
+        BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        return me;
+    }
 }
 
 QUEX_GNAME_LIB(ByteLoader)*    
-QUEX_NAME_LIB(ByteLoader_wstream_new_from_file_name)(const char* FileName)
+QUEX_NAME_LIB(ByteLoader_wstream_new_from_file_name)(const char*        FileName, 
+                                                     const std::locale* locale /* = nullptr */)
 {
-    std::wifstream*        sh = new std::wifstream(FileName, std::ios_base::binary | std::ios::in);
-    QUEX_GNAME_LIB(ByteLoader)* alter_ego;
+    QUEX_GNAME_LIB(ByteLoader_wstream)* me;
 
-    if( ! sh || ! *sh ) {
+    me = (QUEX_GNAME_LIB(ByteLoader_wstream)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_wstream)),
+                                                                     E_MemoryObjectType_BYTE_LOADER);
+    if( ! me ) {
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
-    alter_ego = QUEX_GNAME_LIB(ByteLoader_wstream_new)(sh);
-    if( ! alter_ego ) {
+    else if( ! QUEX_GNAME_LIB(ByteLoader_wstream_construct_from_file_name)(me, FileName, locale) ) {
+        QUEX_GNAME_LIB(MemoryManager_free)(me, E_MemoryObjectType_BYTE_LOADER);
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
-
-    /* ByteLoader from file name *must* be owned by lexical analyzer, 
-     * to ensure automatic closure and deletion.                              */
-    alter_ego->handle_ownership = E_Ownership_LEXICAL_ANALYZER;
-    return alter_ego;
+    else {
+        me->ownership = E_Ownership_LEXICAL_ANALYZER;
+        return me;
+    }
 }
 
-void
+bool
+QUEX_NAME_LIB(ByteLoader_wstream_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoader_wstream)* me, 
+                                                           const char*                         FileName, 
+                                                           const std::locale*                  locale /* = nullptr */)
+{
+    std::wifstream*  sh = new std::wifstream;
+    if( locale ) {
+        sh->imbue(*locale);
+    }
+
+    sh->open(FileName, std::ios_base::binary | std::ios::in);
+
+    if( ! QUEX_GNAME_LIB(ByteLoader_wstream_construct)(me, sh) ) {
+        if( sh ) {
+            sh->close();
+        }
+        return false;
+    }
+    else {
+        BASE.handle_ownership = E_Ownership_LEXICAL_ANALYZER;
+        return true;
+    }
+}
+
+bool
 QUEX_NAME_LIB(ByteLoader_wstream_construct)(QUEX_GNAME_LIB(ByteLoader_wstream)* me, 
                                             std::wistream*                 sh)
 {
@@ -69,6 +119,8 @@ QUEX_NAME_LIB(ByteLoader_wstream_construct)(QUEX_GNAME_LIB(ByteLoader_wstream)* 
      *            Constructor does call 'tell()'                             */
     me->input_handle = sh;
 
+    /* Set at least the member functions.
+     * => The object is functional to a minimum.                             */
     QUEX_GNAME_LIB(ByteLoader_construct)(me,
                          QUEX_GNAME_LIB(ByteLoader_wstream_tell),
                          QUEX_GNAME_LIB(ByteLoader_wstream_seek),
@@ -76,7 +128,16 @@ QUEX_NAME_LIB(ByteLoader_wstream_construct)(QUEX_GNAME_LIB(ByteLoader_wstream)* 
                          QUEX_GNAME_LIB(ByteLoader_wstream_destruct),
                          QUEX_GNAME_LIB(ByteLoader_wstream_print_this),
                          QUEX_GNAME_LIB(ByteLoader_wstream_compare_handle));
+    if( ! sh ) {
+        return false;
+    }
+    if( ! *sh ) { 
+        return false;
+    }
+    
     me->element_size = sizeof(wchar_t);
+
+    return true;
 }
 
 void

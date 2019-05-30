@@ -30,9 +30,9 @@ extern bool                       QUEX_NAME_LIB(ByteLoader_Memory_compare_handle
                                                                                    const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B);
 
 $$<Cpp>------------------------------------------------------------------------
-QUEX_NAME_LIB(ByteLoader_Memory)::QUEX_NAME_LIB(ByteLoader_Memory)(FILE* fh, bool BinaryModeF)
+QUEX_NAME_LIB(ByteLoader_Memory)::ByteLoader_Memory(const uint8_t* BeginP, const uint8_t* EndP)
 {
-    (void)QUEX_NAME_LIB(ByteLoader_Memory_construct)(this, fh, BinaryModeF);
+    (void)QUEX_NAME_LIB(ByteLoader_Memory_construct)(this, BeginP, EndP);
 }
 QUEX_NAME_LIB(ByteLoader_Memory)::QUEX_NAME_LIB(ByteLoader_Memory)(const char* FileName)
 {
@@ -56,6 +56,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_new)(const uint8_t*  BeginP,
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
+        BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
         return &BASE;
     }
 }
@@ -75,6 +76,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_new_from_file_name)(const char* FileName)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
+        BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
         return &BASE;
     }
 }
@@ -117,6 +119,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoa
         /* Mark memory ownership => destructor deletes it.                   */
         ((QUEX_GNAME_LIB(ByteLoader_Memory)*)me)->memory_ownership = E_Ownership_LEXICAL_ANALYZER;
         fclose(fh);
+        BASE.handle_ownership = E_Ownership_LEXICAL_ANALYZER;
         return true;
     }
 }

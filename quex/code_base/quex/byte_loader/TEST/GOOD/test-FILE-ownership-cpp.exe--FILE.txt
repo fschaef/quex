@@ -1,0 +1,21 @@
+from FILE*/*_new(...)
+   basic_functionality.c:       [OK] me->ownership == E_Ownership_LEXICAL_ANALYZER
+   basic_functionality.c:       [OK] me->handle_ownership == expected_hande_ownership
+   basic_functionality.c:       [OK] dummy == (void*)0
+from FILE*/*_construct(...)
+   basic_functionality.c:       [OK] me->ownership == E_Ownership_EXTERNAL
+   basic_functionality.c:       [OK] me->handle_ownership == expected_hande_ownership
+   basic_functionality.c:       [OK] dummy == (void*)0
+from FILE*/local variable
+   basic_functionality.c:       [OK] me->ownership == E_Ownership_EXTERNAL
+   basic_functionality.c:       [OK] me->handle_ownership == expected_hande_ownership
+   basic_functionality.c:       [OK] dummy == (void*)0
+from FILE*/operator new
+   basic_functionality.c:       [OK] me->ownership == E_Ownership_EXTERNAL
+   basic_functionality.c:       [OK] me->handle_ownership == expected_hande_ownership
+   basic_functionality.c:       [OK] dummy == (void*)0
+from FILE*/placement new
+   basic_functionality.c:       [OK] me->ownership == E_Ownership_EXTERNAL
+   basic_functionality.c:       [OK] me->handle_ownership == expected_hande_ownership
+   basic_functionality.c:       [OK] dummy == (void*)0
+<terminated: 5>
