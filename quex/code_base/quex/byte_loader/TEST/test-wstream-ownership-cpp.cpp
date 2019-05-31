@@ -36,28 +36,30 @@ main(int argc, char** argv)
 
     hwut_if_choice("file-handle") {
 
-        std::wifstream  sh; 
-        sh.imbue(locale);
-        sh.open("test-utf8.txt", std::ios_base::binary | std::ios::in);
-        assert(sh.is_open());
-        assert(sh);
-        quex::ByteLoader*        me = quex::ByteLoader_wstream_new(&sh);
-        quex::ByteLoader*        newed = new quex::ByteLoader_wstream(&sh);
-        quex::ByteLoader_wstream local(&sh);
+        std::wifstream  sh1; sh1.imbue(locale); sh1.open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        std::wifstream  sh2; sh2.imbue(locale); sh2.open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        std::wifstream  sh3; sh3.imbue(locale); sh3.open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        std::wifstream  sh4; sh4.imbue(locale); sh4.open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        std::wifstream  sh5; sh5.imbue(locale); sh5.open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        assert(sh1.is_open()); assert(sh1);
+        quex::ByteLoader*        me = quex::ByteLoader_wstream_new(&sh1);
+        quex::ByteLoader*        newed = new quex::ByteLoader_wstream(&sh2);
+        quex::ByteLoader_wstream local(&sh3);
         uint8_t                  chunk[sizeof(quex::ByteLoader_wstream)];
         uint8_t                  constructed[sizeof(quex::ByteLoader_wstream)];
 
-        new (&chunk[0]) quex::ByteLoader_wstream(&sh);
-        quex::ByteLoader_wstream_construct((quex::ByteLoader_wstream*)&constructed[0], &sh);
+        new (&chunk[0]) quex::ByteLoader_wstream(&sh4);
+        quex::ByteLoader_wstream_construct((quex::ByteLoader_wstream*)&constructed[0], &sh5);
 
         hwut_verify(quex::ByteLoader_wstream_new((std::wifstream*)0) == (quex::ByteLoader*)0);
 
         check_memory_ownership("from std::stringwstream", 
-                               /* handle_ownership */E_Ownership_EXTERNAL,
                                me,
                                (quex::ByteLoader_wstream*)&constructed[0], 
                                newed, &local, 
                                (quex::ByteLoader_wstream*)&chunk[0]);
+        quex::MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
+        delete newed;
     }
 
     hwut_if_choice("file-name") {
@@ -75,11 +77,12 @@ main(int argc, char** argv)
         hwut_verify(quex::ByteLoader_wstream_new_from_file_name((const char*)0) == (quex::ByteLoader*)0);
 
         check_memory_ownership("from file name", 
-                               /* handle_ownership */E_Ownership_LEXICAL_ANALYZER,
                                me2nd,
                                (quex::ByteLoader*)&constructed2nd[0], 
                                newed2nd,          &local2nd, 
                                (quex::ByteLoader*)&chunk2nd[0]);
+        quex::MemoryManager_free(me2nd, E_MemoryObjectType_BYTE_LOADER);
+        delete newed2nd;
     }
     printf("<terminated: %i>\n", (int)check_memory_count_n);
 

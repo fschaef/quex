@@ -32,6 +32,8 @@ main(int argc, char** argv)
         initial_position(me);
     }
 
+    me->destruct(me);
+    quex::MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
     return 0;
 }
 

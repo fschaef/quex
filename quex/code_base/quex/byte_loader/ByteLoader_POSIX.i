@@ -83,17 +83,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoad
                                                          const char*                       FileName)
 {
     int fd = open(FileName, O_RDONLY);
-
-    if( fd == -1 ) {
-        return false;
-    }
-    else if( ! QUEX_GNAME_LIB(ByteLoader_POSIX_construct)(me, fd) ) {
-        return false;
-    }
-    else {
-        BASE.handle_ownership = E_Ownership_LEXICAL_ANALYZER;
-        return true;
-    }
+    return QUEX_GNAME_LIB(ByteLoader_POSIX_construct)(me, fd);
 }
 
 bool
@@ -102,6 +92,10 @@ QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, 
     /* IMPORTANT: fd must be set BEFORE call to constructor!
      *            Constructor does call 'tell()'                             */
     me->fd = fd;
+
+    if( fd == -1 ) {
+        return false;
+    }
 
     QUEX_GNAME_LIB(ByteLoader_construct)(&BASE,
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_tell),
@@ -123,8 +117,9 @@ QUEX_NAME_LIB(ByteLoader_POSIX_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
 
-    if( me->fd && BASE.handle_ownership == E_Ownership_LEXICAL_ANALYZER ) {
+    if( me->fd != -1 ) {
         close(me->fd);
+        me->fd = -1;
     }
 }
 

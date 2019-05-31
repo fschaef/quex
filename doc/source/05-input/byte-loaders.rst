@@ -51,14 +51,43 @@ straightforward.
     ``ByteLoader_Probe``     Pass through and probe.
    ======================== ============================================
 
-The particularities of a byte loader are configured via the constructor.
-Naturally, the constructors for each class vary. Some provide 'named
-constructors' that mentioned the basis from which the byte loader is built.
-Named constructors contain the ``from_`` prefix plus some string that tells
-what the argument list describes. A constructor solely initializes a
-chunk of memory which has been reserved for a byte loader. A correspondent
-allocator (``new`` in C++) additionally allocates memory, before it calls
-the constructor. 
+Byte loaders may be allocated and constructed in different ways. Each byte
+loader provides a couple of functions with a ``_new`` keyword in their name.
+These functions *allocate memory and initialize* objects which are supposed to
+be *owned* by the lexical analyzer. In particular in environments where the
+lexer runs on nested included files, it is the lexer who can make the best
+decision about the time when the object is to be released. Any other
+method of allocation or initialization leaves the ownership with the user.
+
+When memory is allready provided, constructors may be used. In C++, byte
+loaders may have a set of constructors with varrying argument lists.  Named
+constructor functions, to be used mainly in C, contain the ``_construct``
+keyword in their name.  A constructor *solely initializes* a chunk of memory
+which has been previously allocated. 
+
+Byte loaders can also be created via the C++ ``new`` operator, or as
+local variables with the class's constructors, or by placement new, or a
+call to a ``ByteLoader``'s ``*_construct`` function. However, in that case,
+the ownership over the byte loader's ownership is not with the lexer. The
+user needs to take care of it.
+
+.. warning::
+
+   Whenever an input handle of some kind is provided, the byte loader takes
+   ownership over it.  It is the byte loader that decides when to close the
+   file and when to delete the handle. Consequently, it is not possible to pass
+   a pointer to a local variable, such as a ``std::ifstream`` in C++, to a byte
+   loader constructor. It would be destructed and deallocated twice: once when
+   the lexer destroys the object and second when the variable runs out of
+   scope.
+
+   The ``ByteLoader_Probe`` takes another byte loader to be monitored. This
+   monitored byte loader is considered a 'handle' and destroyed along with 
+   a destructor call. 
+   
+   The ``ByteLoader_Memory`` behaves differently! It does not dare to
+   deallocate the memory which has been pointed to from extern. The memory 
+   remains in the user's ownership.
 
 Below is a list of constructors and allocators for the byte loaders from table
 :ref:`tab_byte_loaders`. The argument ``me`` is a pointer to the particular
@@ -70,9 +99,10 @@ allocated object, or ``NULL`` in case of failure.
 
 .. describe:: File handles of type ``FILE`` from Standard C ``stdio.h``. 
 
-.. function:: LEXER_ByteLoader_FILE_construct(me, FILE* fh)
-.. function:: LEXER_ByteLoader_FILE_new_from_file_name(const char* FileName);
-.. function:: LEXER_ByteLoader_FILE_new(FILE* fh, bool BinaryModeF);
+.. function:: quex_ByteLoader_FILE_construct(me, FILE* fh)
+.. function:: quex_ByteLoader_FILE_construct_from_file_name(me, FILE* fh)
+.. function:: quex_ByteLoader_FILE_new(FILE* fh, bool BinaryModeF);
+.. function:: quex_ByteLoader_FILE_new_from_file_name(const char* FileName);
 
    The file handle can be passed directly. For convenience, an allocator
    receives a file name which is then opened to generate a file handle. By
@@ -82,9 +112,9 @@ allocated object, or ``NULL`` in case of failure.
 
 .. describe:: POSIX file descriptors.
 
-.. function:: LEXER_ByteLoader_POSIX_construct(me, int fd);
-.. function:: LEXER_ByteLoader_POSIX_new(int fd);
-.. function:: LEXER_ByteLoader_POSIX_new_from_file_name(const char*);
+.. function:: quex_ByteLoader_POSIX_construct(me, int fd);
+.. function:: quex_ByteLoader_POSIX_new(int fd);
+.. function:: quex_ByteLoader_POSIX_new_from_file_name(const char*);
 
     Low-level interaction for the POSIX Portable Operating System Interface
     :cite:`ISO1993posix`.  This interface can be used on a large variety of

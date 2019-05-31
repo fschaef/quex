@@ -27,16 +27,18 @@ main(int argc, char** argv)
               "CHOICES: FILE, file-name;");
 
     hwut_if_choice("FILE") {
-        FILE*                 fh = fopen(__FILE__, "rb");
-        quex_ByteLoader*      me = quex_ByteLoader_FILE_new(fh, true);
+        FILE*                 fh1 = fopen(__FILE__, "rb");
+        FILE*                 fh2 = fopen(__FILE__, "rb");
+        quex_ByteLoader*      me = quex_ByteLoader_FILE_new(fh1, true);
         uint8_t               constructed[sizeof(quex_ByteLoader_FILE)];
 
-        quex_ByteLoader_FILE_construct((quex_ByteLoader_FILE*)&constructed[0], fh, true);
+        quex_ByteLoader_FILE_construct((quex_ByteLoader_FILE*)&constructed[0], fh2, true);
 
         hwut_verify(quex_ByteLoader_FILE_new((FILE*)0, true) == (quex_ByteLoader*)0);
 
-        check_memory_ownership("from FILE*", /* handle_ownership */E_Ownership_EXTERNAL,
-                               me, (quex_ByteLoader*)&constructed[0], NULL, NULL, NULL);
+        check_memory_ownership("from FILE*", me, (quex_ByteLoader*)&constructed[0], NULL, NULL, NULL);
+
+        quex_ByteLoader_delete(&me);
     }
 
     hwut_if_choice("file-name") {
@@ -47,8 +49,9 @@ main(int argc, char** argv)
 
         hwut_verify(quex_ByteLoader_FILE_new_from_file_name((const char*)0) == (quex_ByteLoader*)0);
 
-        check_memory_ownership("from file name", /* handle_ownership */E_Ownership_LEXICAL_ANALYZER,
-                               me2nd, (quex_ByteLoader*)&constructed2nd[0], NULL, NULL, NULL);
+        check_memory_ownership("from file name", me2nd, (quex_ByteLoader*)&constructed2nd[0], NULL, NULL, NULL);
+
+        quex_ByteLoader_delete(&me2nd);
     }
     printf("<terminated: %i>\n", (int)check_memory_count_n);
 

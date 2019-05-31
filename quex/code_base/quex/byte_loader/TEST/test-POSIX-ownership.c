@@ -27,14 +27,16 @@ main(int argc, char** argv)
               "CHOICES: file-descriptor, file-name;");
 
     hwut_if_choice("file-descriptor") {
-        int                   fh = open(__FILE__, O_RDONLY);
-        quex_ByteLoader*      me = quex_ByteLoader_POSIX_new(fh);
+        int                   fh1 = open(__FILE__, O_RDONLY);
+        int                   fh2 = open(__FILE__, O_RDONLY);
+        quex_ByteLoader*      me = quex_ByteLoader_POSIX_new(fh1);
         uint8_t               constructed[sizeof(quex_ByteLoader_POSIX)];
 
-        quex_ByteLoader_POSIX_construct((quex_ByteLoader_POSIX*)&constructed[0], fh);
+        quex_ByteLoader_POSIX_construct((quex_ByteLoader_POSIX*)&constructed[0], fh2);
 
-        check_memory_ownership("from POSIX*", /* handle_ownership */E_Ownership_EXTERNAL,
+        check_memory_ownership("from POSIX*", 
                                me, (quex_ByteLoader*)&constructed[0], NULL, NULL, NULL);
+        quex_MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
     }
 
     hwut_if_choice("file-name") {
@@ -45,8 +47,9 @@ main(int argc, char** argv)
 
         hwut_verify(quex_ByteLoader_POSIX_new_from_file_name((const char*)0) == (quex_ByteLoader*)0);
 
-        check_memory_ownership("from file name", /* handle_ownership */E_Ownership_LEXICAL_ANALYZER,
+        check_memory_ownership("from file name", 
                                me2nd, (quex_ByteLoader*)&constructed2nd[0], NULL, NULL, NULL);
+        quex_MemoryManager_free(me2nd, E_MemoryObjectType_BYTE_LOADER);
     }
     printf("<terminated: %i>\n", (int)check_memory_count_n);
 

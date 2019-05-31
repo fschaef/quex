@@ -27,10 +27,9 @@ static void  print_difference(const uint8_t* content, int Offset, int N,
                               QUEX_TYPE_STREAM_POSITION position_limit);
 
 int  check_memory_count_n = 0;
-static void check_memory_ownership_LEXER(const char*, E_Ownership, quex_ByteLoader*); 
-static void check_memory_ownership_EXTERNAL(const char*, E_Ownership, quex_ByteLoader*);
+static void check_memory_ownership_LEXER(const char*, quex_ByteLoader*); 
+static void check_memory_ownership_EXTERNAL(const char*, quex_ByteLoader*);
 extern void check_memory_ownership(const char*       Name, 
-                                   E_Ownership       expected_hande_ownership,
                                    quex_ByteLoader* byLexer, 
                                    quex_ByteLoader* byExt1,
                                    quex_ByteLoader* byExt2,
@@ -170,7 +169,6 @@ print_difference(const uint8_t* content, int Offset, int loaded_n, QUEX_TYPE_STR
 
 void 
 check_memory_ownership(const char*       Name,
-                       E_Ownership       expected_hande_ownership,
                        quex_ByteLoader* byLexer, 
                        quex_ByteLoader* byExt1,
                        quex_ByteLoader* byExt2,
@@ -179,33 +177,31 @@ check_memory_ownership(const char*       Name,
 {
     char full_name[128];
     sprintf(&full_name[0], "%s/%s", Name, "*_new(...)");
-    check_memory_ownership_LEXER(full_name, expected_hande_ownership, byLexer);
+    check_memory_ownership_LEXER(full_name, byLexer);
     sprintf(&full_name[0], "%s/%s", Name, "*_construct(...)");
-    check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt1);
+    check_memory_ownership_EXTERNAL(&full_name[0], byExt1);
     if( byExt2 ) {
         sprintf(&full_name[0], "%s/%s", Name, "local variable");
-        check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt2);
+        check_memory_ownership_EXTERNAL(&full_name[0], byExt2);
     }
     if( byExt3 ) {
         sprintf(&full_name[0], "%s/%s", Name, "operator new");
-        check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt3);
+        check_memory_ownership_EXTERNAL(&full_name[0], byExt3);
     }
     if( byExt4 ) {
         sprintf(&full_name[0], "%s/%s", Name, "placement new");
-        check_memory_ownership_EXTERNAL(&full_name[0], expected_hande_ownership, byExt4);
+        check_memory_ownership_EXTERNAL(&full_name[0], byExt4);
     }
 }
 
 static void 
 check_memory_ownership_LEXER(const char* Name, 
-                             E_Ownership expected_hande_ownership, 
                              quex_ByteLoader* me)
 {
     quex_ByteLoader* dummy = me;
     printf("%s\n   ", Name);
     hwut_verify_verbose(me->ownership == E_Ownership_LEXICAL_ANALYZER);
     printf("   ");
-    hwut_verify_verbose(me->handle_ownership == expected_hande_ownership);
     quex_ByteLoader_delete(&dummy);
     printf("   ");
     hwut_verify_verbose(dummy == (void*)0);
@@ -215,14 +211,12 @@ check_memory_ownership_LEXER(const char* Name,
 
 static void 
 check_memory_ownership_EXTERNAL(const char* Name, 
-                                E_Ownership expected_hande_ownership, 
                                 quex_ByteLoader* me)
 {
     quex_ByteLoader* dummy = me;
     printf("%s\n   ", Name);
     hwut_verify_verbose(me->ownership == E_Ownership_EXTERNAL);
     printf("   ");
-    hwut_verify_verbose(me->handle_ownership == expected_hande_ownership);
     quex_ByteLoader_delete(&dummy);  // shall not delete
     printf("   ");
     hwut_verify_verbose(dummy == (void*)0);

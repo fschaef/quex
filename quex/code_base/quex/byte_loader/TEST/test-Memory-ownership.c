@@ -39,8 +39,9 @@ main(int argc, char** argv)
 
         // hwut_verify(quex_ByteLoader_Memory_new(end, begin) == (quex_ByteLoader*)0);
 
-        check_memory_ownership("from Memory*", /* handle_ownership */E_Ownership_EXTERNAL,
+        check_memory_ownership("from Memory*", 
                                me, (quex_ByteLoader*)&constructed[0], NULL, NULL, NULL);
+        quex_MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
     }
 
     hwut_if_choice("file-name") {
@@ -49,8 +50,9 @@ main(int argc, char** argv)
 
         quex_ByteLoader_Memory_construct_from_file_name((quex_ByteLoader_Memory*)&constructed2nd[0], __FILE__);
 
-        check_memory_ownership("from file name", /* handle_ownership */E_Ownership_LEXICAL_ANALYZER,
+        check_memory_ownership("from file name", 
                                me2nd, (quex_ByteLoader*)&constructed2nd[0], NULL, NULL, NULL);
+        quex_MemoryManager_free(me2nd, E_MemoryObjectType_BYTE_LOADER);
     }
     printf("<terminated: %i>\n", (int)check_memory_count_n);
 

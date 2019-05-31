@@ -27,22 +27,27 @@ main(int argc, char** argv)
               "CHOICES: file-descriptor, file-name;");
 
     hwut_if_choice("file-descriptor") {
-        int                   fd = open(__FILE__, O_RDONLY);
-        quex::ByteLoader*     me = quex::ByteLoader_POSIX_new(fd);
-        quex::ByteLoader*     newed = new quex::ByteLoader_POSIX(fd);
-        quex::ByteLoader_POSIX local(fd);
+        int                   fd1 = open(__FILE__, O_RDONLY);
+        int                   fd2 = open(__FILE__, O_RDONLY);
+        int                   fd3 = open(__FILE__, O_RDONLY);
+        int                   fd4 = open(__FILE__, O_RDONLY);
+        int                   fd5 = open(__FILE__, O_RDONLY);
+        quex::ByteLoader*     me = quex::ByteLoader_POSIX_new(fd1);
+        quex::ByteLoader*     newed = new quex::ByteLoader_POSIX(fd2);
+        quex::ByteLoader_POSIX local(fd3);
         uint8_t               chunk[sizeof(quex::ByteLoader_POSIX)];
         uint8_t               constructed[sizeof(quex::ByteLoader_POSIX)];
 
-        new (&chunk[0]) quex::ByteLoader_POSIX(fd);
-        quex::ByteLoader_POSIX_construct((quex::ByteLoader_POSIX*)&constructed[0], fd);
+        new (&chunk[0]) quex::ByteLoader_POSIX(fd4);
+        quex::ByteLoader_POSIX_construct((quex::ByteLoader_POSIX*)&constructed[0], fd5);
 
         check_memory_ownership("from POSIX*", 
-                               /* handle_ownership */E_Ownership_EXTERNAL,
                                me,
                                (quex::ByteLoader_POSIX*)&constructed[0], 
                                newed, &local, 
                                (quex::ByteLoader_POSIX*)&chunk[0]);
+        quex::MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
+        delete newed;
     }
 
     hwut_if_choice("file-name") {
@@ -58,11 +63,12 @@ main(int argc, char** argv)
         hwut_verify(quex::ByteLoader_POSIX_new_from_file_name((const char*)0) == (quex::ByteLoader*)0);
 
         check_memory_ownership("from file name", 
-                               /* handle_ownership */E_Ownership_LEXICAL_ANALYZER,
                                me2nd,
                                (quex::ByteLoader_POSIX*)&constructed2nd[0], 
                                newed2nd, &local2nd, 
                                (quex::ByteLoader_POSIX*)&chunk2nd[0]);
+        quex::MemoryManager_free(me2nd, E_MemoryObjectType_BYTE_LOADER);
+        delete newed2nd;
     }
     printf("<terminated: %i>\n", (int)check_memory_count_n);
 

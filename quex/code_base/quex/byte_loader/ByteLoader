@@ -68,7 +68,6 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LI
      *    end of stream has been reached.                                     */
     bool  (*on_nothing)(struct QUEX_GNAME_LIB(ByteLoader_tag)*, size_t TryN, size_t RequestN);
 
-    E_Ownership               handle_ownership;
     E_Ownership               ownership;
 
     /* Upon construction, the stream handle may be setup to a particular 

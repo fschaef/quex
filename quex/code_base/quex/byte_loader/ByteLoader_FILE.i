@@ -80,18 +80,7 @@ QUEX_NAME_LIB(ByteLoader_FILE_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoade
 {
     FILE*  fh = fopen(FileName, "rb");
 
-    if( ! QUEX_GNAME_LIB(ByteLoader_FILE_construct)(me, fh, true) ) {
-        if( fh ) {
-            __QUEX_STD_fclose(fh);
-        }
-        return false;
-    }
-    else {
-        /* ByteLoader from file name *must* be owned by lexical analyzer, 
-         * to ensure automatic closure and deletion.                          */
-        BASE.handle_ownership = E_Ownership_LEXICAL_ANALYZER;
-        return true;
-    }
+    return QUEX_GNAME_LIB(ByteLoader_FILE_construct)(me, fh, true);
 }
 
 bool
@@ -103,9 +92,8 @@ QUEX_NAME_LIB(ByteLoader_FILE_construct)(QUEX_GNAME_LIB(ByteLoader_FILE)* me, FI
     }
     /* IMPORTANT: input_handle must be set BEFORE call to base constructor!
      *            Constructor does call 'tell()'                             */
-    me->input_handle      = fh;
-    BASE.handle_ownership = E_Ownership_EXTERNAL;
-    BASE.binary_mode_f    = BinaryModeF;
+    me->input_handle   = fh;
+    BASE.binary_mode_f = BinaryModeF;
 
     QUEX_GNAME_LIB(ByteLoader_construct)(&BASE,
                          QUEX_GNAME_LIB(ByteLoader_FILE_tell),
@@ -122,8 +110,9 @@ QUEX_NAME_LIB(ByteLoader_FILE_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_FILE)* me = (QUEX_GNAME_LIB(ByteLoader_FILE)*)(alter_ego);
 
-    if( me->input_handle && BASE.handle_ownership == E_Ownership_LEXICAL_ANALYZER ) {
+    if( me->input_handle ) {
         __QUEX_STD_fclose(me->input_handle);
+        me->input_handle = (FILE*)0;
     }
 }
 

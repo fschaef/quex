@@ -1,4 +1,11 @@
 ByteLoaders
 ------------------
-*.exe
+segmented-input.exe
+test-FILE.exe
+test-Memory.exe
+test-POSIX.exe
+test-stream.exe
+test-wstream.exe
+
+bash ./valgrindily.sh *-ownership*.exe
 ------------------

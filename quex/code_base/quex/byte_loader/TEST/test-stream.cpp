@@ -21,10 +21,12 @@ main(int argc, char** argv)
         fstr.read(&tmp_buffer[0], TEST_FILE_SIZE);
         tmp_buffer[TEST_FILE_SIZE] = '\0';
         std::string         sbuffer(tmp_buffer);
-        std::istringstream  sstr(sbuffer);
+        std::istringstream* sstr = new std::istringstream(sbuffer);
 
-        quex::ByteLoader*   me = quex::ByteLoader_stream_new(&sstr);
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new(sstr);
         verify_basic_functionality(me);
+
+        quex::ByteLoader_delete(&me);
     }
     hwut_if_choice("stringstream-init-pos") {
         char               tmp_buffer[1024];
@@ -32,10 +34,11 @@ main(int argc, char** argv)
         fstr.read(&tmp_buffer[0], TEST_FILE_SIZE);
         tmp_buffer[TEST_FILE_SIZE] = '\0';
         std::string         sbuffer(tmp_buffer);
-        std::istringstream  sstr(sbuffer);
+        std::istringstream* sstr = new std::istringstream(sbuffer);
 
-        quex::ByteLoader*   me = quex::ByteLoader_stream_new(&sstr);
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new(sstr);
         initial_position(me);
+        quex::ByteLoader_delete(&me);
     }
 
     hwut_if_choice("fstream-basic") {
@@ -43,12 +46,14 @@ main(int argc, char** argv)
         hwut_verify(quex::ByteLoader_stream_new_from_file_name("not-existing-file.txt") == (quex::ByteLoader*)0);
         hwut_verify(quex::ByteLoader_stream_new((std::ifstream*)0) == (quex::ByteLoader*)0);
         verify_basic_functionality(me);
+        quex::ByteLoader_delete(&me);
     }
     hwut_if_choice("fstream-init-pos") { 
         quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name("test.txt");
         hwut_verify(quex::ByteLoader_stream_new_from_file_name("not-existing-file.txt") == (quex::ByteLoader*)0);
         hwut_verify(quex::ByteLoader_stream_new((std::ifstream*)0) == (quex::ByteLoader*)0);
         initial_position(me);
+        quex::ByteLoader_delete(&me);
     }
 
     return 0;

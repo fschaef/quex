@@ -152,7 +152,7 @@ reader_process(int fd, int ReadChunkSize,
         exit(-1);
     }
 
-    loader->destruct(loader);
+    quex_ByteLoader_delete(&loader);
 }
 
 static bool 

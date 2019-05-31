@@ -21,6 +21,7 @@ main(int argc, char** argv)
     hwut_if_choice("init-pos") initial_position(me);
 
     me->destruct(me);
+    quex_MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
 
     return 0;
 }

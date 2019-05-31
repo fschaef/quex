@@ -41,7 +41,6 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
     me->compare_handle     = compare_handle;
     me->on_nothing         = (bool  (*)(struct QUEX_GNAME_LIB(ByteLoader_tag)*, size_t, size_t))0;
 
-    me->handle_ownership   = E_Ownership_EXTERNAL; /* Default                  */
     me->ownership          = E_Ownership_EXTERNAL; /* Default                  */
 
     me->initial_position   = tell(me);
@@ -154,7 +153,8 @@ QUEX_NAME_LIB(ByteLoader_delete)(QUEX_GNAME_LIB(ByteLoader)** me)
     else if( (*me)->destruct ) {
         (*me)->destruct(*me);
     }
-    else if( (*me)->ownership == E_Ownership_LEXICAL_ANALYZER ) {
+    /* NO 'else if'! */
+    if( (*me)->ownership == E_Ownership_LEXICAL_ANALYZER ) {
         QUEX_NAME_LIB(MemoryManager_free)((void*)*me, E_MemoryObjectType_BYTE_LOADER);
     }
     (*me) = (QUEX_GNAME_LIB(ByteLoader)*)0;
@@ -164,7 +164,6 @@ void
 QUEX_NAME_LIB(ByteLoader_print_this)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
     QUEX_DEBUG_PRINT("      byte_loader: {\n");
-    QUEX_DEBUG_PRINT1("        handle_ownership: %s;\n", E_Ownership_NAME(me->handle_ownership));
     QUEX_DEBUG_PRINT1("        binary_mode_f:    %s;\n", E_Boolean_NAME(me->binary_mode_f));
     QUEX_DEBUG_PRINT1("        element_size:     %i;\n", (int)me->element_size); 
     QUEX_DEBUG_PRINT1("        initial_position: %i;\n", (int)me->initial_position); 

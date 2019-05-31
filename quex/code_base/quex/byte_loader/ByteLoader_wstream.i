@@ -96,29 +96,27 @@ QUEX_NAME_LIB(ByteLoader_wstream_construct_from_file_name)(QUEX_GNAME_LIB(ByteLo
     if( locale ) {
         sh->imbue(*locale);
     }
-
     sh->open(FileName, std::ios_base::binary | std::ios::in);
 
-    if( ! QUEX_GNAME_LIB(ByteLoader_wstream_construct)(me, sh) ) {
-        if( sh ) {
-            sh->close();
-        }
-        return false;
-    }
-    else {
-        BASE.handle_ownership = E_Ownership_LEXICAL_ANALYZER;
-        return true;
-    }
+    return QUEX_GNAME_LIB(ByteLoader_wstream_construct)(me, sh);
 }
 
 bool
 QUEX_NAME_LIB(ByteLoader_wstream_construct)(QUEX_GNAME_LIB(ByteLoader_wstream)* me, 
-                                            std::wistream*                 sh)
+                                            std::wistream*                      sh)
 {
     /* IMPORTANT: input_handle must be set BEFORE call to constructor!
      *            Constructor does call 'tell()'                             */
     me->input_handle = sh;
 
+    if( ! sh ) {
+        return false;
+    }
+    else if( ! *sh ) { 
+        delete sh;
+        return false;
+    }
+    
     /* Set at least the member functions.
      * => The object is functional to a minimum.                             */
     QUEX_GNAME_LIB(ByteLoader_construct)(me,
@@ -128,13 +126,6 @@ QUEX_NAME_LIB(ByteLoader_wstream_construct)(QUEX_GNAME_LIB(ByteLoader_wstream)* 
                          QUEX_GNAME_LIB(ByteLoader_wstream_destruct),
                          QUEX_GNAME_LIB(ByteLoader_wstream_print_this),
                          QUEX_GNAME_LIB(ByteLoader_wstream_compare_handle));
-    if( ! sh ) {
-        return false;
-    }
-    if( ! *sh ) { 
-        return false;
-    }
-    
     me->element_size = sizeof(wchar_t);
 
     return true;
@@ -145,8 +136,9 @@ QUEX_NAME_LIB(ByteLoader_wstream_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego
 {
     QUEX_GNAME_LIB(ByteLoader_wstream)* me = (QUEX_GNAME_LIB(ByteLoader_wstream)*)alter_ego;
 
-    if( me->input_handle && me->handle_ownership == E_Ownership_LEXICAL_ANALYZER ) {
+    if( me->input_handle ) {
         delete me->input_handle;
+        me->input_handle = nullptr;
     }
 }
 

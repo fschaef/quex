@@ -119,7 +119,6 @@ QUEX_NAME_LIB(ByteLoader_Memory_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoa
         /* Mark memory ownership => destructor deletes it.                   */
         ((QUEX_GNAME_LIB(ByteLoader_Memory)*)me)->memory_ownership = E_Ownership_LEXICAL_ANALYZER;
         fclose(fh);
-        BASE.handle_ownership = E_Ownership_LEXICAL_ANALYZER;
         return true;
     }
 }

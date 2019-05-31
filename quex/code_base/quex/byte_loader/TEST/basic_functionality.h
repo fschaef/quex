@@ -19,7 +19,6 @@ typedef long TestAnalyzer_stream_position_t;
 extern void verify_basic_functionality(quex_ByteLoader* me);
 extern void initial_position(quex_ByteLoader* me);
 extern void check_memory_ownership(const char*      Name, 
-                                   E_Ownership      expected_hande_ownership,
                                    quex_ByteLoader* byLexer, 
                                    quex_ByteLoader* byExt1,
                                    quex_ByteLoader* byExt2,

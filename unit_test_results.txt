@@ -1,3 +1,1723 @@
+===============================================================================
+                                                                               
+               Regression Tests and Feature Implementation Tests               
+                                                                               
+TEST                                                                 <no date>
+-------------------------------------------------------------------------------
+
+ * Dizzzy:
+
+    293 0.66.5: Encoding running on wchar_t
+        bug-293.sh bad .............................................[FAIL]
+                   good ............................................[FAIL]
+                   invokation ........................................[OK]
+
+ * alexeevm:
+
+    3022603 0.49.2 Using external buffer with Quex lexer
+        bug-3022603.sh .............................................[FAIL]
+    3025173 0.49.2 Custom Token struct for quex
+        bug-3025173.sh .............................................[FAIL]
+    3032877 -b, --buffer-element-size enhancement
+        feature-3032877.sh codec .....................................[OK]
+                           normal ....................................[OK]
+
+ * attardi:
+
+    2001602 RE matching UTF8 l quote uno
+        bug-2001602.sh codec ..................................[NO OUTPUT]
+                       iconv ..................................[NO OUTPUT]
+                       icu ....................................[NO OUTPUT]
+    2001787 RE Problem with inverted whitespace
+        bug-2001787.sh iconv .......................................[FAIL]
+                       icu .........................................[FAIL]
+    2002070 Output buffer overflow
+        bug-2002070.sh iconv ..................................[NO OUTPUT]
+                       icu ....................................[NO OUTPUT]
+    2002474 Segmentation Fault while UTF-8 Decoding
+        bug-2002474.sh codec .......................................[FAIL]
+                       codec_c .......................................[OK]
+                       iconv .......................................[FAIL]
+                       iconv_c .......................................[OK]
+                       icu .........................................[FAIL]
+                       icu_c .........................................[OK]
+    2004927 UTF-8 RE Extra Comma Matched
+        bug-2004927.sh codec ..................................[NO OUTPUT]
+                       iconv ..................................[NO OUTPUT]
+                       icu ....................................[NO OUTPUT]
+    2619679 QUEX_BUFFER_ASSERT_CONTENT_CONSISTENCY redefined
+        bug-2619679.sh .............................................[FAIL]
+    286 Maintaining character index during manual buffer filling.
+        bug-286.sh ............................................[NO OUTPUT]
+    2937342 0.47.3 Regular expression parsing -- closing bracket.
+        bug-2937342.sh 1 .............................................[OK]
+                       2 .............................................[OK]
+                       3 .............................................[OK]
+                       4 .............................................[OK]
+                       5 .............................................[OK]
+    3025852 0.49.2 Instatiation of inheritable-only-modes
+        bug-3025852.sh .............................................[FAIL]
+
+ * clemwang:
+
+    3474524 0.62.3 Escape characters in --language dot plot of [:space:]
+        bug-3474524.sh ...............................................[OK]
+    3478018 0.62.3 errmsg about missing { when missing }
+        bug-3478018.sh ...............................................[OK]
+    3479354 Reversed (right to left) Pattern Definition
+        bug-3479354.sh ...............................................[OK]
+    3485516 0.60.1 0.60.1 Exception Handling Disorder
+        bug-3485516.sh ...............................................[OK]
+    3486388 0.61.2 Need better errmsg when incorrectly using 2 Lexers at once
+        bug-3486388.sh ...............................................[OK]
+    3495127 Event Handler on_after_match
+        feature-3495127.sh queue .....................................[OK]
+    3503831 0.61.2 Missleading error message in anti-pattern A{foo$}
+        bug-3503831.sh ...............................................[OK]
+    3504730 0.61.2 Post condition with OR causes crash
+        bug-3504730.sh more ..........................................[OK]
+                       simple ........................................[OK]
+
+ * denkfix:
+
+    3354250 Issue in Hopcroft-Minimization
+        bug-3354250.sh ...............................................[OK]
+    3357694 Matches too long when using certain post condition
+        bug-3357694.sh Normal ........................................[OK]
+                       PathCompression ...............................[OK]
+                       PathTemplateCompression .......................[OK]
+                       TemplateCompression ...........................[OK]
+    3392478 UTF-8 Backward Input Position Detection Error
+        bug-3392478.sh ...............................................[OK]
+
+ * dlazesz:
+
+    261 Track Analysis--dangerous paths.
+        bug-261.sh 1 .................................................[OK]
+                   2 .................................................[OK]
+    3510261 0.61.2 Failed ydd (0xFF) and begin of line pattern
+        bug-3510261.sh ...............................................[OK]
+
+ * eabrams:
+
+    patch-16 Compile error when indentation based without token queue
+        patch-16.sh ..................................................[OK]
+
+ * enmarabrams:
+
+    257 Hang-up on recursive --foreign-token-id-file
+        bug-257.sh ...................................................[OK]
+
+ * fschaef:
+
+    1948456 (feature) Inheritance Info
+        feature-1948456.sh ...........................................[OK]
+    1952133 0.24.11 Crash in Buffer Handling with tiny buffer size
+        bug-1952133.sh 127 .........................................[FAIL]
+                       128 .........................................[FAIL]
+                       129 .........................................[FAIL]
+                       2499 ........................................[FAIL]
+                       2500 ........................................[FAIL]
+                       2501 ........................................[FAIL]
+                       2502 ........................................[FAIL]
+                       29 ..........................................[FAIL]
+                       30 ..........................................[FAIL]
+    1952747 TKN_TERMINATION
+        bug-1952747.sh ...............................................[OK]
+    2078087 (feature) Mode transition shortcuts GOTO, GOSUB, RETURN
+        feature-2078087.sh GOSUB ...................................[FAIL]
+                           GOSUB-2 .................................[FAIL]
+                           GOTO ....................................[FAIL]
+                           GOTO-2 ..................................[FAIL]
+    2161098 0.32.1 Nested-Range Skipper Line Number Counter
+        bug-2161098-x.sh c_comments ................................[FAIL]
+                         funny_comments ............................[FAIL]
+                         shell_comments ............................[FAIL]
+    2161098 0.32.1 Range Skipper Line Number Counter
+        bug-2161098.sh c_comments .............................[NO OUTPUT]
+                       funny_comments .........................[NO OUTPUT]
+                       shell_comments .........................[NO OUTPUT]
+    2209142 0.33.1-pre-release: RE not suited for comment elimination
+        bug-2209142.sh error .......................................[FAIL]
+                       good ........................................[FAIL]
+    2277660 character count pre-determination
+        bug-2277660.sh ...............................................[OK]
+    2349109 0.33.5 Line and Column number counts with Set skippers
+        bug-2349109.sh newline-skipper .............................[FAIL]
+                       newline-skipper-utf8 ........................[FAIL]
+                       non-newline-skipper .........................[FAIL]
+    2635012 0.36.4 Include Stack Disablement
+        bug-2635012.sh .............................................[FAIL]
+    297 r4678(trunk): Memory leak in Token Class
+        bug-297.sh C ...............................................[FAIL]
+                   Cpp .............................................[FAIL]
+    3038088 token_id = numeric value
+        feature-3038088.sh ...........................................[OK]
+    3039173 On Mismatch: abort()
+        feature-3039173.sh .........................................[FAIL]
+    3082041 0.52.4 Buffer Memory Size not Accepted
+        bug-3082041.sh .............................................[FAIL]
+    3102035 0.55.1 Weird Setup causes Duplicate State Label
+        bug-3102035.sh 1 .............................................[OK]
+                       2 .............................................[OK]
+                       3 .............................................[OK]
+                       4 .............................................[OK]
+                       5 .............................................[OK]
+    3157923 Memory Leak by Components
+        bug-3157923.sh .............................................[FAIL]
+    3513568 0.62.2 Memory Leak when using ICU
+        bug-3513568.sh ...............................................[OK]
+
+ * inhenriksen:
+
+    3164355 C with whitespace character gives bad exception
+        bug-3164355.sh ...............................................[OK]
+
+ * jdavidberger:
+
+    264 0.64.6 Incorrect column numbering with post conditions
+        bug-264.sh ...................................................[OK]
+
+ * jmarsik:
+
+    0.58.2 history effect in UCS database interface: 3235790
+        bug-3235790.sh ...............................................[OK]
+    3115741 0.55.4 move_backward triggers assert
+        bug-3115741.sh general .......................................[OK]
+                       undo-line-colum-count .........................[OK]
+    3307919 Support for more general Unicode categories
+        feature-3307919.sh C .........................................[OK]
+                           L .........................................[OK]
+                           LC ........................................[OK]
+                           M .........................................[OK]
+                           N .........................................[OK]
+                           Number ....................................[OK]
+                           Other .....................................[OK]
+                           P .........................................[OK]
+                           S .........................................[OK]
+                           Z .........................................[OK]
+
+ * kromaks:
+
+    2971198 0.48.1 Parsing long REs
+        bug-2971198.sh ...............................................[OK]
+
+ * liancheng:
+
+    3515838 0.62.5 Namespace specifications cause errors
+        bug-3515838.sh C .............................................[OK]
+                       Cpp ...........................................[OK]
+    3526210 0.62.4 Accumulator misbehaviour when no text is to be flushed
+        bug-3526210.sh ...............................................[OK]
+
+ * mabraham:
+
+    3109479 0.55.2 Error Transition to Forward Init State
+        bug-3109479.sh 1 .............................................[OK]
+                       2 .............................................[OK]
+                       3 .............................................[OK]
+                       4 .............................................[OK]
+
+ * marcoantonelli:
+
+    2219383 Parse foreign token id file
+        feature-2219383.sh ...........................................[OK]
+    2251359 (feature) Single-character token without name
+        feature-2251359.sh 1 .........................................[OK]
+                           2 .........................................[OK]
+                           3 .........................................[OK]
+                           4 .........................................[OK]
+                           5 .........................................[OK]
+                           6 .........................................[OK]
+                           good ......................................[OK]
+    2257908 Quex does not terminate lexer generation
+        bug-2257908.sh ...............................................[OK]
+    2262537 (feature) Allow Nothing is fine in define section
+        feature-2262537.sh ...........................................[OK]
+
+ * nazim-can-bedir:
+
+    2896732 0.46.2 - Memory leak
+        bug-2896732.sh .............................................[FAIL]
+
+ * nobody:
+
+    2395200 assert  in QuexLexatomLoader_load_forward (The StrangeStream Issue)
+        bug-2395200.sh lexer .......................................[FAIL]
+    2841726 0.44.2 Unknown exception on unicode properties
+        bug-2841726.sh ...............................................[OK]
+    2891125 0.45.1 bug in -- version
+        bug-2891125.sh ...............................................[OK]
+    2894648 0.46.2 Backslashed . is unknown to quex
+        bug-2894648.sh ...............................................[OK]
+
+ * ollydbg:
+
+    3142578 Output token identifier definition
+        feature-3142578.sh ...........................................[OK]
+    3402386 Option --language dot
+        feature-3402386.sh hex .......................................[OK]
+                           utf8 ......................................[OK]
+    3403249 0.61.2 Non UTF8 encoding for *.qx files not detected.
+        bug-3403249.sh GBK ...........................................[OK]
+                       utf16 .........................................[OK]
+                       utf16-with-bom ................................[OK]
+                       utf8 ..........................................[OK]
+                       utf8-error ....................................[OK]
+                       utf8-with-bom .................................[OK]
+    3512806 0.62.2 build error
+        bug-3512806.sh C .............................................[OK]
+                       Cpp .........................................[FAIL]
+
+ * otsakiridis:
+
+    3075601 0.52.1 Pre-Context with Codec utf8
+        bug-3075601.sh utf16 .........................................[OK]
+                       utf8 ..........................................[OK]
+
+ * patrikj-kt:
+
+    298 Quex exception in loop generation.
+        bug-298.sh ...................................................[OK]
+    299 LoopRestartP -- generated code does not compile
+        bug-299.sh original ........................................[FAIL]
+                   with-derivation .................................[FAIL]
+                   without-derivation ..............................[FAIL]
+    300 Missing error message on non-existing mode.
+        bug-300.sh ...................................................[OK]
+
+ * petulda:
+
+    3178600 0.58.1 Last appeared char not stored when switching modes
+        bug-3178600.sh ...............................................[OK]
+
+ * prade2p:
+
+    2914877 0.47.3 RE Exception on [10000-10FFFF]
+        bug-2914877.sh ...............................................[OK]
+
+ * rami-al-rafou:
+
+    3476232 0.62.1 Slow C code generation (unicode)
+        bug-3476232.sh ...............................................[OK]
+
+ * raphamiard:
+
+    185 0.66.5 Stable output for distinct token fields
+        feature-185.sh ...............................................[OK]
+
+ * rayhayes:
+
+    284 Assert on '--version' (also check for '--help')
+        bug-284.sh ...................................................[OK]
+
+ * remcobloemen1:
+
+    3295781 Duplicate label with Template and Path Compression
+        bug-3295781.sh ...............................................[OK]
+
+ * rmanoj-oss:
+
+    3079986 Allow namespace delimiter in --token-id-prefix for C++
+        feature-3079986.sh ccc .....................................[FAIL]
+                           ncc .....................................[FAIL]
+                           nnc .....................................[FAIL]
+                           nnn .....................................[FAIL]
+
+ * rofr3:
+
+    3009642 0.48.3 Begin of Line Precondition flag
+        bug-3009642.sh ...............................................[OK]
+
+ * sbellon:
+
+    265 Modification time change on input file.
+        bug-265.sh ...................................................[OK]
+    3524729 0.62.4 token_type distinct members cause overloading error
+        bug-3524729.sh .............................................[FAIL]
+    3538026 Handling of spurious transition in PathWalkerState
+        bug-3538026.sh ...............................................[OK]
+
+ * sphericalcow:
+
+    1885304 Problems with files with DOS CR/LF line endings
+        bug-1885304.sh ...............................................[OK]
+    1885846 Empty RE in define section
+        bug-1885846.sh ...............................................[OK]
+    1885855 P{ ...} syntax does not work outside of [:...:]
+        bug-1885855.sh ...............................................[OK]
+    1887163 Single state mode causes quex to crash
+        bug-1887163.sh ...............................................[OK]
+    1889086 Single state mode causes quex to crash
+        bug-1889086.sh ...............................................[OK]
+    1889089 Single state mode causes quex to crash
+        bug-1889089.sh ...............................................[OK]
+    1889321 Quex does not handle actions including quote literal
+        bug-1889321.sh ...............................................[OK]
+    1889692 0.19.4 does not gracefully handle unbalanced quotations
+        bug-1889692.sh ...............................................[OK]
+    1889702 0.19.4 forbids derived modes that only add event handlers
+        bug-1889702.sh ...............................................[OK]
+    1889871 0.19.4 crashes if [] expression contains unescaped -
+        bug-1889871.sh ...............................................[OK]
+    1889877 '*' or '+' without prececing expression crashes 0.19.4
+        bug-1889877.sh ...............................................[OK]
+    1889892 x, X or followed by a non-hex digit crashes 0.19.4
+        bug-1889892.sh ...............................................[OK]
+    1890828 0.19.9 crashes trying to call error handler in several cases
+        bug-1890828.sh ...............................................[OK]
+    1890876 {} handled oddly in define blocks in 0.19.9
+        bug-1890876.sh ...............................................[OK]
+    1891254 Lone ? as regex does not give an error in 0.19.9
+        bug-1891254.sh ...............................................[OK]
+    1892227 accepted as identifiers in def
+        bug-1892227.sh ...............................................[OK]
+    1892809 0.20.4 \x, \X, \U accept too many digits
+        bug-1892809.sh .............................................[FAIL]
+    1893849 0.20.5 allows engine names that are not valid identifiers
+        bug-1893849.sh ...............................................[OK]
+    1893874 Missing colon in mode definition crashes 0.20.5
+        bug-1893874.sh ...............................................[OK]
+    1893880 0.20.5 allows inheritable: only start mode
+        bug-1893880.sh ...............................................[OK]
+    1894130 0.20.6 can list wrong mode as circuluar inheritance
+        bug-1894130.sh ...............................................[OK]
+    1894185 Unbalanced quote and double quote in header/init/body blocks in 0.20.6
+        bug-1894185.sh ...............................................[OK]
+    1894578 header block not added to -core-engine.cpp file in 0.20.6
+        bug-1894578.sh .............................................[FAIL]
+    1895066 0.20.8 #line directive after header contents missing
+        bug-1895066.sh ...............................................[OK]
+    1895500 assertion error running generated 0.20.8 lexer with Unicode
+        bug-1895500.sh iconv ..................................[NO OUTPUT]
+                       icu ....................................[NO OUTPUT]
+    1898125 invalid argument for --token-id-offset can crash 0.21.4
+        bug-1898125.sh ...............................................[OK]
+    1900391 malformed --set-by-expression can crash 0.21.8
+        bug-1900391.sh ...............................................[OK]
+    1902175 invalid escape in character set expression crashes 0.21.12
+        bug-1902175.sh ...............................................[OK]
+    1905768 0.22.9 doesn't create analyzer function for event only modes
+        bug-1905768.sh ...............................................[OK]
+    1908092 0.23.5 uses --token-class without --token-class-file
+        bug-1908092.sh ...............................................[OK]
+    1908436 0.23.6 rule precedence reversed for identical patterns
+        bug-1908436.sh ...............................................[OK]
+    1935701 0.24.7 buffer handling size mismatch
+        bug-1935701.sh FILE ........................................[FAIL]
+                       fstream .....................................[FAIL]
+    1936707 0.24.10 --plot flag doesnt seem to work
+        bug-1936707.sh ...............................................[OK]
+    1969629 0.25.4 token list with just TERMINATION treated empty
+        bug-1969629.sh ...............................................[OK]
+    2087087 0.31.1 --set-by switches suppress command error diagnostics
+        bug-2087087.sh ...............................................[OK]
+    2095970 0.31.3 Mode change without immediate return
+        bug-2095970.sh CONTINUE ....................................[FAIL]
+                       CONTINUE_w_Asserts ............................[OK]
+                       DEFAULT .....................................[FAIL]
+                       DEFAULT_w_Asserts ...........................[FAIL]
+                       RETURN ......................................[FAIL]
+                       RETURN_w_Asserts ............................[FAIL]
+    2796383 0.39.3 does not handle token_type without distinct section
+        bug-2796383.sh case-1 ........................................[OK]
+                       case-2 ........................................[OK]
+                       case-3 ........................................[OK]
+                       case-4 ........................................[OK]
+                       case-5 ........................................[OK]
+    2798423 0.39.4 token_type default __copy function does not compile
+        bug-2798423.sh .............................................[FAIL]
+    2799244 0.39.5 attempts to call unimplemented token set() function
+        bug-2799244.sh error .........................................[OK]
+                       good-1 ........................................[OK]
+                       good-2 ........................................[OK]
+
+ * the-user-k:
+
+    3021502 0.49.2 Buffer-size gets ignored
+        bug-3021502.sh ...............................................[OK]
+
+ * timdawborn:
+
+    3106424 0.55.2 --set-by-expression with inverse fails
+        bug-3106424.sh ...............................................[OK]
+
+ * wryun:
+
+    2819022 0.41.2 Pre-condition match causes issues
+        bug-2819022.sh 0 ...........................................[FAIL]
+                       1 ...........................................[FAIL]
+                       2 ...........................................[FAIL]
+                       3 ...........................................[FAIL]
+    2819023 0.41.2 Valid pattern definition fails
+        bug-2819023.sh ...............................................[OK]
+    2819043 0.41.2 Infinite recursion error
+        bug-2819043.sh ...............................................[OK]
+    2819045 0.41.2 Some internal assertion fails on...
+        bug-2819045.sh 0 .............................................[OK]
+                       1 .............................................[OK]
+                       2 .............................................[OK]
+                       3 .............................................[OK]
+
+ * yaroslav_xp:
+
+    2146712 (feature) output directory parameter for the command line
+        feature-2146712.sh NoWrite ...................................[OK]
+                           Normal ....................................[OK]
+                           NotExist ..................................[OK]
+    2163753 0.32.1 Incorrect on_failure behavior
+        bug-2163753.sh ...............................................[OK]
+
+ * yaroslavkrv:
+
+    3097431 0.54.1 Line-Column numbers
+        bug-3097431.sh .............................................[FAIL]
+
+ * ymarkovitch:
+
+    3030640 0.50.1 Adding .hpp extension to generated headers
+        feature-3030640.sh ++ ........................................[OK]
+                           ErrorC ....................................[OK]
+                           ErrorCpp ..................................[OK]
+                           PlainC ....................................[OK]
+                           PlainCpp ..................................[OK]
+                           cc ........................................[OK]
+                           pp ........................................[OK]
+                           xx ........................................[OK]
+    3077292 0.52.3 Compilation Error With DEBUG_MODE_TRANSITIONS
+        bug-3077292.sh ...............................................[OK]
+
+ * yoavg:
+
+    2974074 0.48.1 union modifies its arguments
+        bug-2974074.sh .............................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-293.sh _ bad
+                    \__ good
+    [FAIL] bug-3022603.sh
+    [FAIL] bug-3025173.sh
+    [FAIL] bug-2001602.sh _ codec
+                        \__ iconv
+                        \__ icu
+    [FAIL] bug-2001787.sh _ iconv
+                        \__ icu
+    [FAIL] bug-2002070.sh _ iconv
+                        \__ icu
+    [FAIL] bug-2002474.sh _ codec
+                        \__ iconv
+                        \__ icu
+    [FAIL] bug-2004927.sh _ codec
+                        \__ iconv
+                        \__ icu
+    [FAIL] bug-2619679.sh
+    [FAIL] bug-286.sh
+    [FAIL] bug-3025852.sh
+    [FAIL] bug-1952133.sh _ 127
+                        \__ 128
+                        \__ 129
+                        \__ 2499
+                        \__ 2500
+                        \__ 2501
+                        \__ 2502
+                        \__ 29
+                        \__ 30
+    [FAIL] feature-2078087.sh _ GOSUB
+                            \__ GOSUB-2
+                            \__ GOTO
+                            \__ GOTO-2
+    [FAIL] bug-2161098-x.sh _ c_comments
+                          \__ funny_comments
+                          \__ shell_comments
+    [FAIL] bug-2161098.sh _ c_comments
+                        \__ funny_comments
+                        \__ shell_comments
+    [FAIL] bug-2209142.sh _ error
+                        \__ good
+    [FAIL] bug-2349109.sh _ newline-skipper
+                        \__ newline-skipper-utf8
+                        \__ non-newline-skipper
+    [FAIL] bug-2635012.sh
+    [FAIL] bug-297.sh _ C
+                    \__ Cpp
+    [FAIL] feature-3039173.sh
+    [FAIL] bug-3082041.sh
+    [FAIL] bug-3157923.sh
+    [FAIL] bug-2896732.sh
+    [FAIL] bug-2395200.sh _ lexer
+    [FAIL] bug-3512806.sh _ Cpp
+    [FAIL] bug-299.sh _ original
+                    \__ with-derivation
+                    \__ without-derivation
+    [FAIL] feature-3079986.sh _ ccc
+                            \__ ncc
+                            \__ nnc
+                            \__ nnn
+    [FAIL] bug-3524729.sh
+    [FAIL] bug-1892809.sh
+    [FAIL] bug-1894578.sh
+    [FAIL] bug-1895500.sh _ iconv
+                        \__ icu
+    [FAIL] bug-1935701.sh _ FILE
+                        \__ fstream
+    [FAIL] bug-2095970.sh _ CONTINUE
+                        \__ DEFAULT
+                        \__ DEFAULT_w_Asserts
+                        \__ RETURN
+                        \__ RETURN_w_Asserts
+    [FAIL] bug-2798423.sh
+    [FAIL] bug-2819022.sh _ 0
+                        \__ 1
+                        \__ 2
+                        \__ 3
+    [FAIL] bug-3097431.sh
+    [FAIL] bug-2974074.sh
+===============================================================================
+                                                                               
+                   Testing the Consistency of the Demo-Tests                   
+                                                                               
+demo/TEST                                                            <no date>
+-------------------------------------------------------------------------------
+ * List all GOOD files which are identical
+        good-files-identity.sh .......................................[OK]
+
+ * Demo Consistency:
+
+    C and C++ CMakeLists.txt-s
+        cmakeliststxt-diff.sh ........................................[OK]
+    C and C++ Makefiles
+        makefile-diff.sh .............................................[OK]
+    Same build results Makefile vs. CMakeLists.txt
+        same-build-results.sh 00-Minimalist ........................[FAIL]
+                              01-Trivial ...........................[FAIL]
+                              02-ModesAndStuff .....................[FAIL]
+                              03-Indentation .......................[FAIL]
+                              04-ConvertersAndBOM ..................[FAIL]
+                              05-LexerForC .........................[FAIL]
+                              06-Include ...........................[FAIL]
+                              07-TrailingPostContext ...............[FAIL]
+                              08-DeletionAndPriorityMark ...........[FAIL]
+                              09-WithBisonParser ...................[FAIL]
+                              10-SocketsAndTerminal ................[FAIL]
+                              11-ManualBufferFilling ...............[FAIL]
+                              12-EngineEncoding ....................[FAIL]
+                              13-MultipleLexers ....................[FAIL]
+                              14-MultipleLexersSameToken ...........[FAIL]
+                              15-FuzzyMatch ........................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh _ 00-Minimalist
+                               \__ 01-Trivial
+                               \__ 02-ModesAndStuff
+                               \__ 03-Indentation
+                               \__ 04-ConvertersAndBOM
+                               \__ 05-LexerForC
+                               \__ 06-Include
+                               \__ 07-TrailingPostContext
+                               \__ 08-DeletionAndPriorityMark
+                               \__ 09-WithBisonParser
+                               \__ 10-SocketsAndTerminal
+                               \__ 11-ManualBufferFilling
+                               \__ 12-EngineEncoding
+                               \__ 13-MultipleLexers
+                               \__ 14-MultipleLexersSameToken
+                               \__ 15-FuzzyMatch
+===============================================================================
+                                                                               
+                                  Demos for C                                  
+                                                                               
+demo/C/TEST                                                          <no date>
+-------------------------------------------------------------------------------
+ * 00-Minimalist
+        00-Minimalist.sh .............................................[OK]
+ * No references to Cpp demos
+        no-references-to-cpp.sh ......................................[OK]
+
+ * 01-Trivial:
+
+    Single Mode Example
+        01-Trivial.sh asserts ......................................[FAIL]
+                      no-asserts ...................................[FAIL]
+
+ * 02-ModesAndStuff:
+
+    Multiple Modes, Mode Transitions
+        02-ModesAndStuff.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
+
+ * 03-Indentation:
+
+    Off-side rule
+        03-Indentation.sh asserts ..................................[FAIL]
+                          no-asserts ...............................[FAIL]
+    Off-side rule (second case)
+        03-Indentation-2.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
+
+ * 04-ConvertersAndBOM:
+
+    Analysis with GNU IConv Converter (asserts active)
+        04-ConvertersAndBOM.sh BPC=2 ...............................[FAIL]
+                               BPC=4 ...............................[FAIL]
+                               BPC=wchar_t .........................[FAIL]
+    Analysis with GNU IConv Converter (no asserts)
+        04-ConvertersAndBOM-no-asserts.sh BPC=2 ....................[FAIL]
+                                          BPC=4 ....................[FAIL]
+                                          BPC=wchar_t ..............[FAIL]
+    Analysis with IBM's ICU Converter (asserts)
+        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
+                                   BPC=4 ...........................[FAIL]
+                                   BPC=wchar_t .....................[FAIL]
+
+ * 04-ConvertersAndBOM-bom:
+
+    Lexer with converter that detects BOM
+        04-ConvertersAndBOM-bom.sh EBCDIC ..........................[FAIL]
+                                   UTF16BE .........................[FAIL]
+                                   UTF7 ............................[FAIL]
+                                   UTF8 ............................[FAIL]
+                                   Without .........................[FAIL]
+
+ * 05-LexerForC:
+
+    A C-Lexical Analyser
+        05-LexerForC.sh DEBUG ......................................[FAIL]
+                        NDEBUG .....................................[FAIL]
+
+ * 06-Include:
+
+    From within reception lexer (very simple)
+        06-Include-2.sh deep .......................................[FAIL]
+                        shallow ....................................[FAIL]
+    From within reception loop (complicated)
+        06-Include.sh deep .........................................[FAIL]
+                      shallow ......................................[FAIL]
+
+ * 08-DeletionAndPriorityMark:
+
+    Priorization
+        08-DeletionAndPriorityMark.sh ..............................[FAIL]
+
+ * 09-WithBisonParser:
+
+    Linking Lexical Analysis to Bison Parser
+        09-WithBisonParser.sh asserts ..............................[FAIL]
+                              no-asserts ...........................[FAIL]
+
+ * 10-SocketsAndTerminal:
+
+    Lexers on pipes, sockets, and the command line.
+        10-SocketsAndTerminal.sh command-line ........................[OK]
+                                 command-line-utf8 ...................[OK]
+                                 socket ............................[FAIL]
+                                 socket-utf8 .......................[FAIL]
+                                 stdin .............................[FAIL]
+                                 stdin-utf8 ........................[FAIL]
+
+ * 11-ManualBufferFilling:
+
+    Manual Buffer Filling (w/o Converter)
+        11-ManualBufferFilling.sh feeder-converter ...................[OK]
+                                  feeder-plain .......................[OK]
+                                  gavager-converter ..................[OK]
+                                  gavager-plain ......................[OK]
+                                  point-plain ........................[OK]
+
+ * 12-EngineEncoding:
+
+    Engine Encoding (Example ISO8859-7)
+        12-EngineEncoding.sh iso8859-7 .............................[FAIL]
+                             utf16-be ..............................[FAIL]
+                             utf16-le ..............................[FAIL]
+                             utf8 ..................................[FAIL]
+
+ * 13-MultipleLexers:
+
+    Single Application/Multiple Lexical Analyzers
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ............................[FAIL]
+
+ * 14-MultipleLexersSameToken:
+
+    Multiple Lexical Analyzers -- shared token
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
+
+ * 15-FuzzyMatch:
+
+    Fuzzy match with Levenshtein and Pseudo-Damerau
+        15-FuzzyMatch.sh dna_statistics ............................[FAIL]
+                         spelling ..................................[FAIL]
+                         vowel_tolerance ...........................[FAIL]
+
+ * demo/006:
+
+    Pseudo Ambiguous Post Conditions
+        07-TrailingPostContext.sh asserts ..........................[FAIL]
+                                  no-asserts .......................[FAIL]
+
+ * demo/011b:
+
+    Engine Encoding UTF16
+        12-EngineEncoding-2nd.sh BE ................................[FAIL]
+                                 LE ................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 01-Trivial.sh _ asserts
+                       \__ no-asserts
+    [FAIL] 02-ModesAndStuff.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 03-Indentation.sh _ asserts
+                           \__ no-asserts
+    [FAIL] 03-Indentation-2.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 04-ConvertersAndBOM.sh _ BPC=2
+                                \__ BPC=4
+                                \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-no-asserts.sh _ BPC=2
+                                           \__ BPC=4
+                                           \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
+                                    \__ BPC=4
+                                    \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-bom.sh _ EBCDIC
+                                    \__ UTF16BE
+                                    \__ UTF7
+                                    \__ UTF8
+                                    \__ Without
+    [FAIL] 05-LexerForC.sh _ DEBUG
+                         \__ NDEBUG
+    [FAIL] 06-Include-2.sh _ deep
+                         \__ shallow
+    [FAIL] 06-Include.sh _ deep
+                       \__ shallow
+    [FAIL] 08-DeletionAndPriorityMark.sh
+    [FAIL] 09-WithBisonParser.sh _ asserts
+                               \__ no-asserts
+    [FAIL] 10-SocketsAndTerminal.sh _ socket
+                                  \__ socket-utf8
+                                  \__ stdin
+                                  \__ stdin-utf8
+    [FAIL] 12-EngineEncoding.sh _ iso8859-7
+                              \__ utf16-be
+                              \__ utf16-le
+                              \__ utf8
+    [FAIL] 13-MultipleLexers.sh _ asserts
+                              \__ no-asserts
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
+    [FAIL] 15-FuzzyMatch.sh _ dna_statistics
+                          \__ spelling
+                          \__ vowel_tolerance
+    [FAIL] 07-TrailingPostContext.sh _ asserts
+                                   \__ no-asserts
+    [FAIL] 12-EngineEncoding-2nd.sh _ BE
+                                  \__ LE
+===============================================================================
+                                                                               
+                                 Demos for Cpp                                 
+                                                                               
+demo/Cpp/TEST                                                        <no date>
+-------------------------------------------------------------------------------
+ * 00-Minimalist
+        00-Minimalist.sh .............................................[OK]
+ * No references to C demos
+        no-references-to-c.sh ........................................[OK]
+
+ * 01-Trivial:
+
+    Single Mode Example
+        01-Trivial.sh asserts ......................................[FAIL]
+                      no-asserts ...................................[FAIL]
+
+ * 02-ModesAndStuff:
+
+    Multiple Modes, Mode Transitions
+        02-ModesAndStuff.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
+
+ * 03-Indentation:
+
+    Off-side rule
+        03-Indentation.sh asserts ..................................[FAIL]
+                          no-asserts ...............................[FAIL]
+    Off-side rule (second case)
+        03-Indentation-2.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
+
+ * 04-ConvertersAndBOM:
+
+    Analysis with GNU IConv Converter (asserts active)
+        04-ConvertersAndBOM.sh BPC=2 ...............................[FAIL]
+                               BPC=4 ...............................[FAIL]
+                               BPC=wchar_t .........................[FAIL]
+    Analysis with GNU IConv Converter (no asserts)
+        04-ConvertersAndBOM-no-asserts.sh BPC=2 ....................[FAIL]
+                                          BPC=4 ....................[FAIL]
+                                          BPC=wchar_t ..............[FAIL]
+    Analysis with IBM's ICU Converter (asserts)
+        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
+                                   BPC=4 ...........................[FAIL]
+                                   BPC=wchar_t .....................[FAIL]
+
+ * 04-ConvertersAndBOM-bom:
+
+    Lexer with converter that detects BOM
+        04-ConvertersAndBOM-bom.sh EBCDIC ..........................[FAIL]
+                                   UTF16BE .........................[FAIL]
+                                   UTF7 ............................[FAIL]
+                                   UTF8 ............................[FAIL]
+                                   Without .........................[FAIL]
+
+ * 05-LexerForC:
+
+    A C-Lexical Analyser
+        05-LexerForC.sh DEBUG ......................................[FAIL]
+                        NDEBUG .....................................[FAIL]
+
+ * 06-Include:
+
+    From within reception lexer (very simple)
+        06-Include-2.sh deep .......................................[FAIL]
+                        shallow ....................................[FAIL]
+    From within reception loop (complicated)
+        06-Include.sh deep .........................................[FAIL]
+                      shallow ......................................[FAIL]
+
+ * 08-DeletionAndPriorityMark:
+
+    Priorization
+        08-DeletionAndPriorityMark.sh ..............................[FAIL]
+
+ * 09-WithBisonParser:
+
+    Linking Lexical Analysis to Bison Parser
+        09-WithBisonParser.sh asserts ..............................[FAIL]
+                              no-asserts ...........................[FAIL]
+
+ * 10-SocketsAndTerminal:
+
+    Lexers on pipes, sockets, and the command line.
+        10-SocketsAndTerminal.sh command-line ........................[OK]
+                                 command-line-utf8 ...................[OK]
+                                 socket ............................[FAIL]
+                                 socket-utf8 .......................[FAIL]
+                                 stdin .............................[FAIL]
+                                 stdin-utf8 ........................[FAIL]
+
+ * 11-ManualBufferFilling:
+
+    Manual Buffer Filling (w/o Converter)
+        11-ManualBufferFilling.sh feeder-converter ...................[OK]
+                                  feeder-plain .......................[OK]
+                                  gavager-converter ..................[OK]
+                                  gavager-plain ......................[OK]
+                                  point-plain ........................[OK]
+
+ * 12-EngineEncoding:
+
+    Engine Encoding (Example ISO8859-7)
+        12-EngineEncoding.sh iso8859-7 .............................[FAIL]
+                             utf16-be ..............................[FAIL]
+                             utf16-le ..............................[FAIL]
+                             utf8 ..................................[FAIL]
+
+ * 13-MultipleLexers:
+
+    Single Application/Multiple Lexical Analyzers
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ............................[FAIL]
+
+ * 14-MultipleLexersSameToken:
+
+    Multiple Lexical Analyzers -- shared token
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
+
+ * 15-FuzzyMatch:
+
+    Fuzzy match with Levenshtein and Pseudo-Damerau
+        15-FuzzyMatch.sh dna_statistics ............................[FAIL]
+                         spelling ..................................[FAIL]
+                         vowel_tolerance ...........................[FAIL]
+
+ * demo/006:
+
+    Pseudo Ambiguous Post Conditions
+        07-TrailingPostContext.sh asserts ..........................[FAIL]
+                                  no-asserts .......................[FAIL]
+
+ * demo/011b:
+
+    Engine Encoding UTF16
+        12-EngineEncoding-2nd.sh BE ................................[FAIL]
+                                 LE ................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 01-Trivial.sh _ asserts
+                       \__ no-asserts
+    [FAIL] 02-ModesAndStuff.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 03-Indentation.sh _ asserts
+                           \__ no-asserts
+    [FAIL] 03-Indentation-2.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 04-ConvertersAndBOM.sh _ BPC=2
+                                \__ BPC=4
+                                \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-no-asserts.sh _ BPC=2
+                                           \__ BPC=4
+                                           \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
+                                    \__ BPC=4
+                                    \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-bom.sh _ EBCDIC
+                                    \__ UTF16BE
+                                    \__ UTF7
+                                    \__ UTF8
+                                    \__ Without
+    [FAIL] 05-LexerForC.sh _ DEBUG
+                         \__ NDEBUG
+    [FAIL] 06-Include-2.sh _ deep
+                         \__ shallow
+    [FAIL] 06-Include.sh _ deep
+                       \__ shallow
+    [FAIL] 08-DeletionAndPriorityMark.sh
+    [FAIL] 09-WithBisonParser.sh _ asserts
+                               \__ no-asserts
+    [FAIL] 10-SocketsAndTerminal.sh _ socket
+                                  \__ socket-utf8
+                                  \__ stdin
+                                  \__ stdin-utf8
+    [FAIL] 12-EngineEncoding.sh _ iso8859-7
+                              \__ utf16-be
+                              \__ utf16-le
+                              \__ utf8
+    [FAIL] 13-MultipleLexers.sh _ asserts
+                              \__ no-asserts
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
+    [FAIL] 15-FuzzyMatch.sh _ dna_statistics
+                          \__ spelling
+                          \__ vowel_tolerance
+    [FAIL] 07-TrailingPostContext.sh _ asserts
+                                   \__ no-asserts
+    [FAIL] 12-EngineEncoding-2nd.sh _ BE
+                                  \__ LE
+===============================================================================
+                                                                               
+                                  Core Engine                                  
+                                                                               
+quex/engine/TEST                                                     <no date>
+-------------------------------------------------------------------------------
+
+ * NumberSet:
+
+    Add Interval
+        test-NumberSet-add_interval.py ...............................[OK]
+    Algebraic Relations
+        test-algebraic-relations.py binary ...........................[OK]
+                                    unary ............................[OK]
+    Cut
+        test-NumberSet-cut.py 1 ......................................[OK]
+                              1b .....................................[OK]
+                              2 ......................................[OK]
+                              2b .....................................[OK]
+                              3 ......................................[OK]
+                              3b .....................................[OK]
+                              empty ..................................[OK]
+    Cut Interval
+        test-NumberSet-cut_interval.py ...............................[OK]
+    Difference
+        test-NumberSet-difference.py .................................[OK]
+    Intersection
+        test-NumberSet-intersection.py ...............................[OK]
+    Interval comparison
+        test-Interval-cmp.py normal ..................................[OK]
+                             special .................................[OK]
+    Inverse
+        test-NumberSet-inverse.py 1 ..................................[OK]
+                                  2 ..................................[OK]
+                                  serious ............................[OK]
+    Massive Mutual Consistency Check
+        test-NumberSet-mmcc.py difference ............................[OK]
+                               intersection ..........................[OK]
+                               is_superset ...........................[OK]
+                               symmetric_difference ..................[OK]
+                               union .................................[OK]
+    Super Set
+        test-NumberSet-is_superset.py Examples .......................[OK]
+                                      Normal .........................[OK]
+    Transform
+        test-NumberSet-transform.py 1 ................................[OK]
+                                    2 ................................[OK]
+                                    3 ................................[OK]
+    Transform Codec cp037
+        test-NumberSet-transform-cp037.py 1 ..........................[OK]
+                                          all ........................[OK]
+                                          some .......................[OK]
+    Transform Large NumberSets / Transformations
+        test-NumberSet-transform-x.py 10 .............................[OK]
+                                      100 ............................[OK]
+                                      1000 ...........................[OK]
+                                      2000 ...........................[OK]
+                                      250 ............................[OK]
+                                      3000 ...........................[OK]
+                                      500 ............................[OK]
+    Union
+        test-NumberSet-union.py ......................................[OK]
+
+ * UTF16:
+
+    Conversion from and to byte sequences
+        test-utf16-byte-sequences.py .................................[OK]
+
+ * UTF8:
+
+    Conversion from and to byte sequences
+        test-utf8-byte-sequences.py ..................................[OK]
+    Map UTF8 String To Unicode Values
+        test-utf8-UCS-to-UTF8.py .....................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                                     Input                                     
+                                                                               
+quex/input/TEST                                                      <no date>
+-------------------------------------------------------------------------------
+ * Case Folding based on Unicode Database
+        case_fold.py m_multi .........................................[OK]
+                     m_multi_turkish .................................[OK]
+                     s_simple ........................................[OK]
+                     s_simple_turkish ................................[OK]
+                     sm ..............................................[OK]
+                     smt .............................................[OK]
+ * Parse Counter Setup
+        counter_setup.py basic .......................................[OK]
+                         intersection ................................[OK]
+                         intersection-2 ..............................[OK]
+                         non-numeric .................................[OK]
+                         twice .......................................[OK]
+ * Parse Indentation Setup
+        indentation_setup.py basic ...................................[OK]
+                             intersection ............................[OK]
+                             intersection-2 ..........................[OK]
+                             non-numeric .............................[OK]
+                             twice ...................................[OK]
+
+ * Quex Queries:
+
+    Character Sets for Property Settings
+        test-query-character-set.py ..................................[OK]
+    Character Sets for Property Settings II
+        test-query-character-set-by-expression.py ....................[OK]
+    Information about Properties
+        test-query.py CodecInfo ......................................[OK]
+                      CodecList ......................................[OK]
+                      PropertyInfo ...................................[OK]
+                      PropertyList ...................................[OK]
+    Wildcard Property Values
+        test-query-property-wildcard-values.py .......................[OK]
+
+ * token_type:
+
+    Buildt-In Members
+        token_type-1.py All ..........................................[OK]
+                        Error ........................................[OK]
+                        Error-2 ......................................[OK]
+                        Forbidden ....................................[OK]
+                        Forbidden-2 ..................................[OK]
+                        None .........................................[OK]
+                        One ..........................................[OK]
+                        Twice ........................................[OK]
+    Class Name and Namespace
+        token_type-5.py 0 ............................................[OK]
+                        1 ............................................[OK]
+                        2 ............................................[OK]
+                        3 ............................................[OK]
+                        4 ............................................[OK]
+                        5 ............................................[OK]
+                        6 ............................................[OK]
+    Constructor, Copy, Destructor
+        token_type-4.py Constructor ..................................[OK]
+                        Constructor-1 ................................[OK]
+                        Constructor-2 ................................[OK]
+                        Copy .........................................[OK]
+                        Destructor ...................................[OK]
+    Distinct Members
+        token_type-2.py Error ........................................[OK]
+                        Forbidden ....................................[OK]
+                        None .........................................[OK]
+                        One ..........................................[OK]
+                        Some .........................................[OK]
+                        Twice ........................................[OK]
+    Union Members
+        token_type-3.py Error ........................................[OK]
+                        Forbidden ....................................[OK]
+                        None .........................................[OK]
+                        One ..........................................[OK]
+                        One-2 ........................................[OK]
+                        Some .........................................[OK]
+                        Some-2 .......................................[OK]
+                        Twice ........................................[OK]
+                        Twice-2 ......................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                  Acceptance Conditions: Begin/End of Stream                   
+                                                                               
+quex/TESTS/bof-eos-context/TEST                                      <no date>
+-------------------------------------------------------------------------------
+ * explicit
+        explicit.exe bos-and-eos.txt .................................[OK]
+                     bos-eos.txt .....................................[OK]
+                     bos-x-x-eos.txt .................................[OK]
+                     not-bos-eos.txt .................................[OK]
+ * implicit
+        implicit.exe bos-and-eos.txt .................................[OK]
+                     bos-eos.txt .....................................[OK]
+                     bos-x-x-eos.txt .................................[OK]
+                     not-bos-eos.txt .................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                        Test Collection on Source Code                         
+                                                                               
+quex/TESTS/code/TEST                                                 <no date>
+-------------------------------------------------------------------------------
+ * Check that 'Lexeme' macro is not used.
+        no-use-of-lexeme-macro.sh ....................................[OK]
+ * Check that there are no trailing unused Enum Values
+        no-unused-enum-values.py .....................................[OK]
+ * Checking GIT status
+        git-status.sh ..............................................[FAIL]
+ * Checking for defined but unused functions.
+        function-check.sh example ....................................[OK]
+                          real .......................................[OK]
+ * Code Check with pyflakes
+        pyflakes-check.sh ..........................................[FAIL]
+ * Double Check that Exception Handlers are in place
+        test-exceptions-in-place.sh ..................................[OK]
+ * Include Guards for C/C++
+        include_guard.py convention ..................................[OK]
+ * Main data member consistency for C and C++
+        class-data-member-consistency.sh .............................[OK]
+
+ * User defined token id file:
+
+    __parse_token_id_file
+        test-token_id_file-find_ids.py ...............................[OK]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] git-status.sh
+    [FAIL] pyflakes-check.sh
+===============================================================================
+                                                                               
+                              Command Line Checks                              
+                                                                               
+quex/TESTS/command-line/TEST                                         <no date>
+-------------------------------------------------------------------------------
+ * Detect lower prio-patterns outrun higher-prio patterns
+        outrun.sh ....................................................[OK]
+ * Disable several error messages.
+        no-error-flags.sh ............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+Error: Directory: /home/fschaef/prj/quex/git/quex/TESTS/counter/TEST
+Error:
+Error:     Makefile: no response on 'make hwut-info'.
+Error:
+===============================================================================
+                                                                               
+                            The <counter: ...> tag                             
+                                                                               
+quex/TESTS/counter/TEST                                              <no date>
+-------------------------------------------------------------------------------
+ * Sample counter definition
+        trivial.qx INDENTATION .......................................[OK]
+                   MATCHER ...........................................[OK]
+                   SKIP ..............................................[OK]
+                   SKIP_NESTED_RANGE .................................[OK]
+                   SKIP_RANGE ........................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                         Check Lexical Similarity FSM                          
+                                                                               
+quex/TESTS/did-you-mean/TEST                                         <no date>
+-------------------------------------------------------------------------------
+ * Command line arguments
+        command-line-args.sh .........................................[OK]
+ * Explicit Token Type Member Assignment
+        token_type-member-name.sh ....................................[OK]
+ * UCS Character Code Names
+        ucs-character-name.sh 1 ......................................[OK]
+                              2 ......................................[OK]
+                              3 ......................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                             Documentation Checks                              
+                                                                               
+quex/TESTS/documentation/TEST                                        <no date>
+-------------------------------------------------------------------------------
+ * Command Line Option Documentation
+        command_line_options-verify-doc.py man .......................[OK]
+                                           sphinx ....................[OK]
+ * Completeness of Event Handler description
+        event_handlers.py error-flags ................................[OK]
+                          existing ...................................[OK]
+                          mentioned ..................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                                   Drop Out                                    
+                                                                               
+quex/TESTS/drop-outs/TEST                                            <no date>
+-------------------------------------------------------------------------------
+ * Testing states with no hole in transition map
+        lexer BEGIN-1 ................................................[OK]
+              BEGIN-many .............................................[OK]
+              END-1 ..................................................[OK]
+              END-many ...............................................[OK]
+              MIDDLE-1 ...............................................[OK]
+              MIDDLE-many ............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                Mode Transition Permissions 'entry' and 'exit'                 
+                                                                               
+quex/TESTS/entry-exit/TEST                                           <no date>
+-------------------------------------------------------------------------------
+ * Inheritance and transitions
+        inheritance.sh @destination ..................................[OK]
+                       @start ........................................[OK]
+ * With Errors
+        bad.sh .......................................................[OK]
+ * Without Errors
+        good.sh ......................................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                              Errors and Warnings                              
+                                                                               
+quex/TESTS/errors-warnings/TEST                                      <no date>
+-------------------------------------------------------------------------------
+ * Token identifier definition and orthography.
+        token_identifier.sh ..........................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+Error: Directory: /home/fschaef/prj/quex/git/quex/TESTS/event-handling/TEST
+Error:
+Error:     Makefile: no response on 'make hwut-info'.
+Error:
+===============================================================================
+                                                                               
+                                Event Handling                                 
+                                                                               
+quex/TESTS/event-handling/TEST                                       <no date>
+-------------------------------------------------------------------------------
+ * Check whether all event handlers from 'blackboard.py' are tested.
+        all_event_handlers_checked.sh ................................[OK]
+ * Customized 'on_buffer_before_change' event.
+        on_buffer_before_change.qx empty .............................[OK]
+                                   twice .............................[OK]
+
+ * Errors:
+
+    'on_buffer_overflow'
+        on_buffer_overflow.qx empty ..................................[OK]
+                              trigger ..............................[FAIL]
+    Customized 'on_skip_range_open' event
+        on_skip_range_open-customized.qx customized ................[FAIL]
+    Default 'on_skip_range_open' event
+        on_skip_range_open.qx default ..............................[FAIL]
+    on_bad_lexatom (Encoding CP1006 (table based))
+        on_bad_lexatom-table-cp1006.qx bad-cp1006 ..................[FAIL]
+    on_bad_lexatom (Encoding UTF16)
+        on_bad_lexatom.qx bad-utf16-1st ............................[FAIL]
+                          bad-utf16-2nd ............................[FAIL]
+                          good-utf16 .................................[OK]
+    on_bad_lexatom (Encoding UTF8)
+        on_bad_lexatom-utf8.qx bad-utf8-1st ........................[FAIL]
+                               bad-utf8-2nd ........................[FAIL]
+                               bad-utf8-3rd ........................[FAIL]
+                               bad-utf8-4th ........................[FAIL]
+                               good-utf8 .............................[OK]
+    on_bad_lexatom (Encoding UTF8) -- in loop
+        on_bad_lexatom-utf8-loop.qx utf8-indent-bad-2nd ............[FAIL]
+                                    utf8-indent-bad-3rd ............[FAIL]
+                                    utf8-indent-comment ............[FAIL]
+                                    utf8-indent-newline ............[FAIL]
+                                    utf8-indent-suppressed .........[FAIL]
+                                    utf8-indent-whitespace-2nd .....[FAIL]
+                                    utf8-indent-whitespace-3rd .....[FAIL]
+                                    utf8-skip ......................[FAIL]
+                                    utf8-skip-nested-range-begin-2nd [FAIL]
+                                    utf8-skip-nested-range-begin-3rd [FAIL]
+                                    utf8-skip-nested-range-end-2nd .[FAIL]
+                                    utf8-skip-nested-range-end-3rd .[FAIL]
+                                    utf8-skip-range-begin-2nd ......[FAIL]
+                                    utf8-skip-range-begin-3rd ......[FAIL]
+                                    utf8-skip-range-end-2nd ........[FAIL]
+                                    utf8-skip-range-end-3rd ........[FAIL]
+    on_bad_lexatom (With Converter ICU/IConv)
+        on_bad_lexatom-converter.qx iconv-bad-utf8-2nd .............[FAIL]
+                                    icu-bad-utf8-2nd ...............[FAIL]
+
+ * Indentation:
+
+    With N x DEDENT
+        on_indentation-2.qx n-dedent .................................[OK]
+    Without N x DEDENT
+        on_indentation-1.qx ind-bad ................................[FAIL]
+                            ind-bad-dedent .........................[FAIL]
+                            ind-good .................................[OK]
+
+ * Matching:
+
+    on_failure, on_match, on_after_match
+        on_match.qx failure ..........................................[OK]
+                    match ............................................[OK]
+
+ * Mode Transitions:
+
+    more on on_entry, on_exit
+        transition-x.qx 1 ..........................................[FAIL]
+                        2 ..........................................[FAIL]
+                        3 ..........................................[FAIL]
+                        error ......................................[FAIL]
+    on_entry, on_exit
+        transition.qx 1 ..............................................[OK]
+                      2 ..............................................[OK]
+                      3 ..............................................[OK]
+                      error ........................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] on_buffer_overflow.qx _ trigger
+    [FAIL] on_skip_range_open-customized.qx _ customized
+    [FAIL] on_skip_range_open.qx _ default
+    [FAIL] on_bad_lexatom-table-cp1006.qx _ bad-cp1006
+    [FAIL] on_bad_lexatom.qx _ bad-utf16-1st
+                           \__ bad-utf16-2nd
+    [FAIL] on_bad_lexatom-utf8.qx _ bad-utf8-1st
+                                \__ bad-utf8-2nd
+                                \__ bad-utf8-3rd
+                                \__ bad-utf8-4th
+    [FAIL] on_bad_lexatom-utf8-loop.qx _ utf8-indent-bad-2nd
+                                     \__ utf8-indent-bad-3rd
+                                     \__ utf8-indent-comment
+                                     \__ utf8-indent-newline
+                                     \__ utf8-indent-suppressed
+                                     \__ utf8-indent-whitespace-2nd
+                                     \__ utf8-indent-whitespace-3rd
+                                     \__ utf8-skip
+                                     \__ utf8-skip-nested-range-begin-2nd
+                                     \__ utf8-skip-nested-range-begin-3rd
+                                     \__ utf8-skip-nested-range-end-2nd
+                                     \__ utf8-skip-nested-range-end-3rd
+                                     \__ utf8-skip-range-begin-2nd
+                                     \__ utf8-skip-range-begin-3rd
+                                     \__ utf8-skip-range-end-2nd
+                                     \__ utf8-skip-range-end-3rd
+    [FAIL] on_bad_lexatom-converter.qx _ iconv-bad-utf8-2nd
+                                     \__ icu-bad-utf8-2nd
+    [FAIL] on_indentation-1.qx _ ind-bad
+                             \__ ind-bad-dedent
+    [FAIL] transition-x.qx _ 1
+                         \__ 2
+                         \__ 3
+                         \__ error
+    [FAIL] transition.qx _ error
+===============================================================================
+                                                                               
+                                 Include Stack                                 
+                                                                               
+quex/TESTS/include-stack/TEST                                        <no date>
+-------------------------------------------------------------------------------
+
+ * Include Stack:
+
+    Misc Scenarios
+        queue.exe 1 ..................................................[OK]
+                  2 ..................................................[OK]
+                  20 .................................................[OK]
+                  3 ..................................................[OK]
+                  4 ..................................................[OK]
+                  5 ..................................................[OK]
+                  empty ..............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                       Indentation Counter / Birds View                        
+                                                                               
+quex/TESTS/indentation_count/TEST                                    <no date>
+-------------------------------------------------------------------------------
+ * Bad character detection.
+        bad.sh customized ............................................[OK]
+               customized-2 ..........................................[OK]
+               default .............................................[FAIL]
+ * Commonalities of Indentation Counter vs. Patterns
+        commonalities.sh 1 ...........................................[OK]
+                         2 ...........................................[OK]
+                         3 ...........................................[OK]
+                         4 ...........................................[OK]
+                         5 ...........................................[OK]
+                         5b ..........................................[OK]
+                         6 ...........................................[OK]
+ * Customized Event Handlers
+        handlers.sh check-eof ........................................[OK]
+                    empty-lines ......................................[OK]
+                    on_dedent ........................................[OK]
+                    on_indentation_misfit ............................[OK]
+                    on_n_dedent ......................................[OK]
+ * Indentation Counting and Range Skipper
+        with-skip-range.sh nested_range ..............................[OK]
+                           range .....................................[OK]
+                           range-2 ...................................[OK]
+ * Indentation counting with comments
+        comment.sh bash ..............................................[OK]
+                   c .................................................[OK]
+                   mix ...............................................[OK]
+ * Indentation counting with comments (2nd)
+        comment-2nd.sh CloseMultiple .................................[OK]
+                       Comments ......................................[OK]
+                       Mixed .........................................[OK]
+                       NewlineTerminted ..............................[OK]
+                       NoDents .......................................[OK]
+                       NotNewlineTerminated ..........................[OK]
+                       SuppressedNewline .............................[OK]
+ * Indentation counting with comments and tabulator
+        comment-w-tabs.sh Back .......................................[OK]
+                          Front ......................................[OK]
+                          InComment ..................................[OK]
+                          Potpourri ..................................[OK]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bad.sh _ default
+===============================================================================
+                                                                               
+                    Testing general patterns for 'loopers'                     
+                                                                               
+quex/TESTS/loop/TEST                                                 <no date>
+-------------------------------------------------------------------------------
+
+ * skip-nested-range:
+
+    Concurrent regular expressions
+        skip_nested_range.qx multi-length-end ........................[OK]
+                             multi-length-end-2 ......................[OK]
+                             multiple ................................[OK]
+                             whitespace ..............................[OK]
+
+ * skip-range:
+
+    Concurrent regular expressions
+        skip_range-with-suppressor.qx multi-length-end ...............[OK]
+                                      multi-length-end-2 .............[OK]
+                                      multiple .......................[OK]
+                                      whitespace .....................[OK]
+    Concurrent regular expressions
+        skip_range.qx multi-length-end ...............................[OK]
+                      multi-length-end-2 .............................[OK]
+                      multiple .......................................[OK]
+                      whitespace .....................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                               Match Precedence                                
+                                                                               
+quex/TESTS/match-precedence/TEST                                     <no date>
+-------------------------------------------------------------------------------
+ * Checking DELETE marks internally.
+        deletion.py 1 ................................................[OK]
+                    2-begin ..........................................[OK]
+                    2-end ............................................[OK]
+                    3-begin ..........................................[OK]
+                    3-end ............................................[OK]
+                    3-mid ............................................[OK]
+                    Nonsense .........................................[OK]
+                    before ...........................................[OK]
+                    derived-1 ........................................[OK]
+                    derived-2-begin ..................................[OK]
+                    derived-2-end ....................................[OK]
+                    derived-3-begin ..................................[OK]
+                    derived-3-end ....................................[OK]
+                    derived-3-mid ....................................[OK]
+                    derived-Nonsense .................................[OK]
+                    derived-before ...................................[OK]
+                    derived-deeply ...................................[OK]
+                    subset ...........................................[OK]
+                    superset .........................................[OK]
+ * Checking DEMOTION internally.
+        priority.py 1 ................................................[OK]
+                    2-begin ..........................................[OK]
+                    2-end ............................................[OK]
+                    3-begin ..........................................[OK]
+                    3-end ............................................[OK]
+                    3-mid ............................................[OK]
+                    Nonsense .........................................[OK]
+                    before ...........................................[OK]
+                    derived-1 ........................................[OK]
+                    derived-2-begin ..................................[OK]
+                    derived-2-end ....................................[OK]
+                    derived-3-begin ..................................[OK]
+                    derived-3-end ....................................[OK]
+                    derived-3-mid ....................................[OK]
+                    derived-Nonsense .................................[OK]
+                    derived-before ...................................[OK]
+                    derived-deeply ...................................[OK]
+                    subset ...........................................[OK]
+                    superset .........................................[OK]
+ * DEMOTION or DELETION on not existing pattern.
+        unvalid-marks.sh DELETION-fail ...............................[OK]
+                         DELETION-good ...............................[OK]
+                         PRIORITY-fail ...............................[OK]
+                         PRIORITY-good ...............................[OK]
+ * Local variables.
+        local-variables.sh ...........................................[OK]
+
+ * Precedence:
+
+    Derived before Base
+        derived-before-base.sh .......................................[OK]
+    Larger Inheritance Tree
+        large-tree.sh ................................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                                     Misc                                      
+                                                                               
+quex/TESTS/misc/TEST                                                 <no date>
+-------------------------------------------------------------------------------
+ * Challenges with Buffer Size 5
+        challenge-with-tiny-buffer-sizes.sh PRE_LONG_X ...............[OK]
+                                            PRE_LONG_X_DTC ...........[OK]
+                                            PRE_LONG_X_PC ............[OK]
+                                            PRE_X ....................[OK]
+                                            PRE_X_DTC ................[OK]
+                                            PRE_X_PC .................[OK]
+ * Command '\plot' in section 'define'
+        plot-command.sh ..............................................[OK]
+ * Command '\run' in section 'define'
+        run-command.sh ...............................................[OK]
+ * Customized codec files (option --encoding-file)
+        customized_codec.sh ..........................................[OK]
+ * FSM DFA_State Tracer
+        debug_show.sh ................................................[OK]
+ * Inadmissible commonalities
+        commonality.sh indentation-newline ...........................[OK]
+                       mix ...........................................[OK]
+                       mix2 ..........................................[OK]
+                       skip ..........................................[OK]
+                       skip_nested_range .............................[OK]
+                       skip_range ....................................[OK]
+ * Provoque overflow and automatic buffer resize
+        overflow-and-reallocate.sh included ........................[FAIL]
+                                   plain ...........................[FAIL]
+ * Respect max. recursion depth upon base mode inclusion.
+        huge-inheritance.sh ..........................................[OK]
+ * Run with --config-by-cmake
+        cmake-example.sh .............................................[OK]
+ * Test code comments
+        comment.sh ...................................................[OK]
+ * Testing the implementation of line number pragmas
+        line-number-pragma.sh qx .....................................[OK]
+                              source .................................[OK]
+
+ * Challenges with Buffer Size 5:
+
+    Extend on Overflow
+        challenge-with-tiny-buffer-sizes-overflow-error.sh PRE_LONG_X [OK]
+                                                           PRE_LONG_X_DTC [OK]
+                                                           PRE_LONG_X_PC [OK]
+                                                           PRE_X .....[OK]
+                                                           PRE_X_DTC .[OK]
+                                                           PRE_X_PC ..[OK]
+    Extend on Overflow
+        challenge-with-tiny-buffer-sizes-overflow.sh PRE_LONG_X ....[FAIL]
+                                                     PRE_LONG_X_DTC [FAIL]
+                                                     PRE_LONG_X_PC .[FAIL]
+                                                     PRE_X .........[FAIL]
+                                                     PRE_X_DTC .....[FAIL]
+                                                     PRE_X_PC ......[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] overflow-and-reallocate.sh _ included
+                                    \__ plain
+    [FAIL] challenge-with-tiny-buffer-sizes-overflow.sh _ PRE_LONG_X
+                                                      \__ PRE_LONG_X_DTC
+                                                      \__ PRE_LONG_X_PC
+                                                      \__ PRE_X
+                                                      \__ PRE_X_DTC
+                                                      \__ PRE_X_PC
+===============================================================================
+                                                                               
+                                     Reset                                     
+                                                                               
+quex/TESTS/reset/TEST                                                <no date>
+-------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
         ( ) )                          ____                 ____             _ 
