@@ -36,43 +36,42 @@ main(int argc, char** argv)
         std::istringstream  sstr3(sbuffer);
         std::istringstream  sstr4(sbuffer);
         std::istringstream  sstr5(sbuffer);
-        quex::ByteLoader*                           me = quex::ByteLoader_stream_new(&sstr1);
-        quex::ByteLoader*                           newed = new quex::ByteLoader_stream<std::istringstream>(sstr2);
-        quex::ByteLoader_stream<std::istringstream> local(sstr3);
-        uint8_t                                     chunk[sizeof(quex::ByteLoader_stream<std::istringstream>)];
-        uint8_t                                     constructed[sizeof(quex::ByteLoader_stream<std::istringstream>)];
+        quex::ByteLoader*             me = quex::ByteLoader_stream_new(&sstr1);
+        quex::ByteLoader*             newed = new quex::ByteLoader_stream<char>(sstr2);
+        quex::ByteLoader_stream<char> local(sstr3);
+        uint8_t                       chunk[sizeof(quex::ByteLoader_stream<char>)];
+        uint8_t                       constructed[sizeof(quex::ByteLoader_stream<char>)];
 
-        new (&chunk[0]) quex::ByteLoader_stream<std::istringstream> (sstr4);
-        quex::ByteLoader_stream_construct((quex::ByteLoader_stream<std::istringstream>*)&constructed[0], &sstr5);
+        new (&chunk[0]) quex::ByteLoader_stream<char> (sstr4);
+        quex::ByteLoader_stream_construct((quex::ByteLoader_stream<char>*)&constructed[0], &sstr5);
 
         hwut_verify(quex::ByteLoader_stream_new((std::stringstream*)0) == (quex::ByteLoader*)0);
 
-        check_memory_ownership("from std::stringstream", 
-                               me,
-                               (quex::ByteLoader_stream<std::istringstream>*)&constructed[0], 
+        check_memory_ownership("from std::stringstream", me,
+                               (quex::ByteLoader_stream<char>*)&constructed[0], 
                                newed, &local, 
-                               (quex::ByteLoader_stream<std::istringstream>*)&chunk[0]);
+                               (quex::ByteLoader_stream<char>*)&chunk[0]);
         quex::MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
         delete newed;
     }
 
     hwut_if_choice("file-name") {
-        quex::ByteLoader*                           me2nd = quex::ByteLoader_stream_new_from_file_name(__FILE__);
-        quex::ByteLoader*                           newed2nd = new quex::ByteLoader_stream<std::ifstream>(__FILE__);
-        quex::ByteLoader_stream<std::ifstream>      local2nd(__FILE__);
-        uint8_t                                     chunk2nd[sizeof(quex::ByteLoader_stream<std::istringstream>)];
-        uint8_t                                     constructed2nd[sizeof(quex::ByteLoader_stream<std::istringstream>)];
+        quex::ByteLoader*              me2nd = quex::ByteLoader_stream_new_from_file_name<char>(__FILE__);
+        quex::ByteLoader*              newed2nd = new quex::ByteLoader_stream<char>(__FILE__);
+        quex::ByteLoader_stream<char>  local2nd(__FILE__);
+        uint8_t                        chunk2nd[sizeof(quex::ByteLoader_stream<char>)];
+        uint8_t                        constructed2nd[sizeof(quex::ByteLoader_stream<char>)];
 
-        new (&chunk2nd[0]) quex::ByteLoader_stream<std::ifstream> (__FILE__);
-        quex::ByteLoader_stream_construct_from_file_name((quex::ByteLoader_stream<std::ifstream>*)&constructed2nd[0], __FILE__);
+        new (&chunk2nd[0]) quex::ByteLoader_stream<char> (__FILE__);
+        quex::ByteLoader_stream_construct_from_file_name<char>((quex::ByteLoader_stream<char>*)&constructed2nd[0], __FILE__);
 
-        hwut_verify(quex::ByteLoader_stream_new_from_file_name((const char*)0) == (quex::ByteLoader*)0);
+        hwut_verify(quex::ByteLoader_stream_new_from_file_name<char>((const char*)0) == (quex::ByteLoader*)0);
 
         check_memory_ownership("from file name", 
                                me2nd,
-                               (quex::ByteLoader_stream<std::istringstream>*)&constructed2nd[0], 
+                               (quex::ByteLoader_stream<char>*)&constructed2nd[0], 
                                newed2nd, &local2nd, 
-                               (quex::ByteLoader_stream<std::istringstream>*)&chunk2nd[0]);
+                               (quex::ByteLoader_stream<char>*)&chunk2nd[0]);
         quex::MemoryManager_free(me2nd, E_MemoryObjectType_BYTE_LOADER);
         delete newed2nd;
     }

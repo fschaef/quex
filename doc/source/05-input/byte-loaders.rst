@@ -89,6 +89,24 @@ user needs to take care of it.
    deallocate the memory which has been pointed to from extern. The memory 
    remains in the user's ownership.
 
+.. note::
+
+   A byte loader created with the ``_new`` functions should normally be passed
+   to a lexer which would decide about its deletion. In cases, where such a byte
+   loader is not passed to a lexer and needs to be delete manually the following
+   function may be applied in C++:
+
+   .. code-block::cpp
+      quex::ByteLoader_delete(ByteLoader** me);
+
+    Respectively in C:
+
+   .. code-block::cpp
+      quex_ByteLoader_delete(ByteLoader** me);
+
+   The function sets the pointer to zero, as soon as the byte loader is deleted.
+   If the byte loader pointer is already zero, nothing happens.
+
 Below is a list of constructors and allocators for the byte loaders from table
 :ref:`tab_byte_loaders`. The argument ``me`` is a pointer to the particular
 byte loader class/struct. All remaining arguments are listed together with

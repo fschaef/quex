@@ -21,7 +21,7 @@ extern void                       QUEX_NAME_LIB(ByteLoader_Probe_construct)(QUEX
                                                                             QUEX_GNAME_LIB(ByteLoader)*       source,
                                                                             void*                        reference_object);
 extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Probe_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
-extern void                       QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)*     me, 
+extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)*     me, 
                                                                        QUEX_TYPE_STREAM_POSITION  Pos);
 extern size_t                     QUEX_NAME_LIB(ByteLoader_Probe_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        void*                  buffer, 
@@ -66,7 +66,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_construct)(QUEX_GNAME_LIB(ByteLoader_Probe)* me,
     me->source           = source;
     me->reference_object = reference_object;
 
-    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE,
+    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE, source->binary_mode_f,
                          QUEX_GNAME_LIB(ByteLoader_Probe_tell),
                          QUEX_GNAME_LIB(ByteLoader_Probe_seek),
                          QUEX_GNAME_LIB(ByteLoader_Probe_load),
@@ -105,11 +105,12 @@ QUEX_NAME_LIB(ByteLoader_Probe_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     return position;
 }
 
-void    
+QUEX_TYPE_STREAM_POSITION
 QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_Probe)* me = (QUEX_GNAME_LIB(ByteLoader_Probe)*)(alter_ego);
     QUEX_TYPE_STREAM_POSITION    position;
+    QUEX_TYPE_STREAM_POSITION    result_position;
 
     if( me->on_seek ) {
         position = me->on_seek(me, Pos);
@@ -118,10 +119,12 @@ QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX
         position = Pos;
     }
 
-    me->source->seek(me->source, position);
+    result_position = me->source->seek(me->source, position);
 
     ++(me->seek_n);
     me->position_last_seek = position;
+
+    return result_position;
 }
 
 size_t  

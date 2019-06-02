@@ -7,13 +7,15 @@
 #include <hwut_unit.h>
 #include <sstream> 
 #include <string> 
+#include <codecvt> 
+#include <locale> 
 
 int
 main(int argc, char** argv)
 {
 
     hwut_info("ByteLoader_stream: Seek, tell, and load;\n"
-              "CHOICES: stringstream-basic, stringstream-init-pos, fstream-basic, fstream-init-pos;");
+              "CHOICES: stringstream-basic, stringstream-init-pos, fstream-basic, fstream-init-pos, wifstream-basic, wifstream-init-pos;");
 
     hwut_if_choice("stringstream-basic") {
         char               tmp_buffer[1024];
@@ -23,7 +25,7 @@ main(int argc, char** argv)
         std::string         sbuffer(tmp_buffer);
         std::istringstream* sstr = new std::istringstream(sbuffer);
 
-        quex::ByteLoader*   me = quex::ByteLoader_stream_new(sstr);
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new<char>(sstr);
         verify_basic_functionality(me);
 
         quex::ByteLoader_delete(&me);
@@ -42,18 +44,34 @@ main(int argc, char** argv)
     }
 
     hwut_if_choice("fstream-basic") {
-        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name("test.txt");
-        hwut_verify(quex::ByteLoader_stream_new_from_file_name("not-existing-file.txt") == (quex::ByteLoader*)0);
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name<char>("test.txt");
+        hwut_verify(quex::ByteLoader_stream_new_from_file_name<char>("not-existing-file.txt") == (quex::ByteLoader*)0);
         hwut_verify(quex::ByteLoader_stream_new((std::ifstream*)0) == (quex::ByteLoader*)0);
         verify_basic_functionality(me);
         quex::ByteLoader_delete(&me);
     }
     hwut_if_choice("fstream-init-pos") { 
-        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name("test.txt");
-        hwut_verify(quex::ByteLoader_stream_new_from_file_name("not-existing-file.txt") == (quex::ByteLoader*)0);
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name<char>("test.txt");
+        hwut_verify(quex::ByteLoader_stream_new_from_file_name<char>("not-existing-file.txt") == (quex::ByteLoader*)0);
         hwut_verify(quex::ByteLoader_stream_new((std::ifstream*)0) == (quex::ByteLoader*)0);
         initial_position(me);
         quex::ByteLoader_delete(&me);
+    }
+    hwut_if_choice("wifstream-basic") {
+        static std::locale  empty;
+        std::locale         locale(empty, new std::codecvt_utf8<wchar_t>);
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name<wchar_t>("test-utf8.txt", &locale);
+
+        verify_basic_functionality(me);
+    }
+    hwut_if_choice("wifstream-init-pos") { 
+        static std::locale  empty;
+        std::locale         locale(empty, new std::codecvt_utf8<wchar_t>);
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name<wchar_t>("test-utf8.txt", &locale);
+
+        hwut_verify(quex::ByteLoader_stream_new_from_file_name<wchar_t>("not-existing-file.txt") == (quex::ByteLoader*)0);
+        hwut_verify(quex::ByteLoader_stream_new((std::wifstream*)0) == (quex::ByteLoader*)0);
+        initial_position(me);
     }
 
     return 0;

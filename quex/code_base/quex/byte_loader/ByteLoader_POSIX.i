@@ -16,7 +16,7 @@ $$INC: quex/byte_loader/ByteLoader_POSIX$$
 QUEX_NAMESPACE_QUEX_OPEN
 
 extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
-extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
+extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        QUEX_TYPE_STREAM_POSITION Pos);
 extern size_t                     QUEX_NAME_LIB(ByteLoader_POSIX_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        void* buffer, const size_t ByteN, 
@@ -97,16 +97,14 @@ QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, 
         return false;
     }
 
-    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE,
+    /* A POSIX file handle is always in binary mode.                         */
+    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE, true,
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_tell),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_seek),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_load),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_destruct),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_print_this),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_compare_handle));
-
-    /* A POSIX file handle is always in binary mode.                         */
-    BASE.binary_mode_f = true;
 
     BASE.ownership = E_Ownership_EXTERNAL;
     return true;
@@ -131,12 +129,12 @@ QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     return (QUEX_TYPE_STREAM_POSITION)lseek(me->fd, 0, SEEK_CUR); 
 }
 
-void    
+QUEX_TYPE_STREAM_POSITION
 QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)*    alter_ego, 
                                  QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
-    lseek(me->fd, (long)Pos, SEEK_SET); 
+    return (QUEX_TYPE_STREAM_POSITION)lseek(me->fd, (long)Pos, SEEK_SET); 
 }
 
 size_t  

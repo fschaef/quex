@@ -18,12 +18,12 @@ $$INC: quex/asserts$$
 QUEX_NAMESPACE_QUEX_OPEN
 
 extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Memory_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
-extern void                       QUEX_NAME_LIB(ByteLoader_Memory_seek)(QUEX_GNAME_LIB(ByteLoader)*    me, 
-                                                                        QUEX_TYPE_STREAM_POSITION Pos);
+extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Memory_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
+                                                                        QUEX_TYPE_STREAM_POSITION   Pos);
 extern size_t                     QUEX_NAME_LIB(ByteLoader_Memory_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
-                                                                        void*                  buffer, 
-                                                                        const size_t           ByteN, 
-                                                                        bool*                  end_of_stream_f);
+                                                                        void*                       buffer, 
+                                                                        const size_t                ByteN, 
+                                                                        bool*                       end_of_stream_f);
 extern void                       QUEX_NAME_LIB(ByteLoader_Memory_destruct)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern void                       QUEX_NAME_LIB(ByteLoader_Memory_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern bool                       QUEX_NAME_LIB(ByteLoader_Memory_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
@@ -137,7 +137,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_construct)(QUEX_GNAME_LIB(ByteLoader_Memory)* me
     me->byte_array.begin_p  = BeginP;
     me->byte_array.position = BeginP;
     me->byte_array.end_p    = EndP;
-    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE,
+    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE, true,
                          QUEX_GNAME_LIB(ByteLoader_Memory_tell),
                          QUEX_GNAME_LIB(ByteLoader_Memory_seek),
                          QUEX_GNAME_LIB(ByteLoader_Memory_load),
@@ -170,13 +170,18 @@ QUEX_NAME_LIB(ByteLoader_Memory_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     return me->byte_array.position - me->byte_array.begin_p;
 }
 
-void    
+QUEX_TYPE_STREAM_POSITION
 QUEX_NAME_LIB(ByteLoader_Memory_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_Memory)* me = (QUEX_GNAME_LIB(ByteLoader_Memory)*)(alter_ego);
 
-    if( Pos > me->byte_array.end_p -  me->byte_array.begin_p ) return;
+    if( Pos > me->byte_array.end_p -  me->byte_array.begin_p ) {
+        me->byte_array.position = &me->byte_array.begin_p[0];
+        return (QUEX_TYPE_STREAM_POSITION)-1;
+    }
     me->byte_array.position = &me->byte_array.begin_p[(ptrdiff_t)Pos];
+
+    return (QUEX_TYPE_STREAM_POSITION)(me->byte_array.position - me->byte_array.begin_p);
 }
 
 size_t  

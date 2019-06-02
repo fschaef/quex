@@ -23,7 +23,8 @@
 static bool  verify_load(quex_ByteLoader* me, int Offset, int N, 
                          QUEX_TYPE_STREAM_POSITION position_limit);
 static bool  test(quex_ByteLoader* me, int LoadN);
-static void  print_difference(const uint8_t* content, int Offset, int N, 
+static void  print_difference(const uint8_t* content, QUEX_TYPE_STREAM_POSITION position, 
+                              int Offset, int N, 
                               QUEX_TYPE_STREAM_POSITION position_limit);
 
 int  check_memory_count_n = 0;
@@ -56,19 +57,26 @@ test(quex_ByteLoader* me, int LoadN)
 {
     int  i;
     QUEX_TYPE_STREAM_POSITION position = 0;
+    QUEX_TYPE_STREAM_POSITION position_told = 0;
     QUEX_TYPE_STREAM_POSITION position_limit;
     QUEX_TYPE_STREAM_POSITION previous;
     bool                      end_of_stream_f;
 
+#   ifdef TEST_FILE_GRANULARITY
+    LoadN *= (QUEX_TYPE_STREAM_POSITION)(TEST_FILE_GRANULARITY);
+#   endif
     me->seek(me, 0);
-    hwut_verify(TEST_FILE_SIZE == me->load(me, reference, TEST_FILE_SIZE, &end_of_stream_f));
-    position_limit = TEST_FILE_SIZE;
+    position_limit = (QUEX_TYPE_STREAM_POSITION)me->load(me, reference, TEST_FILE_SIZE, &end_of_stream_f);
+    hwut_verify(position_limit == TEST_FILE_SIZE);
 
     for(i=0; i < 65536 ; ++i) {
         /* Choose a position from 0 to size + 3. Choose a position beyond the
          * possible maximum, so that the error handling check is included.   */
         previous = position;
         position = ((position + (QUEX_TYPE_STREAM_POSITION)i) * 997) % (position_limit + (QUEX_TYPE_STREAM_POSITION)3);
+#       ifdef TEST_FILE_GRANULARITY
+        position = (QUEX_TYPE_STREAM_POSITION)((long)position*(long)TEST_FILE_GRANULARITY);
+#       endif
 
         /* printf("%i %i\n", (int)position, (int)(position - previous));     */
         /* Investigate with gnuplot:
@@ -84,7 +92,8 @@ test(quex_ByteLoader* me, int LoadN)
         if( position > position_limit ) continue;
 
         /* TELL */
-        hwut_verify(position == me->tell(me));
+        position_told = me->tell(me);
+        hwut_verify(position == position_told);
 
         /* LOAD */
         if( ! verify_load(me, position, LoadN, position_limit) ) return false;
@@ -99,10 +108,11 @@ verify_load(quex_ByteLoader* me, int Offset, int N, QUEX_TYPE_STREAM_POSITION po
 /* Loads 'N' bytes and compares the loaded content with what is stored 
  * in the reference storage.                                                 */
 {                                                                            
-    uint8_t     buffer[4096];                                  
+    uint8_t     buffer[65536];                                  
     uint8_t*    content = &buffer[4];                          
     ptrdiff_t   loaded_n;                                      
     bool        end_of_stream_f;
+    QUEX_TYPE_STREAM_POSITION before, after;
 
     hwut_verify(N < 4096);                                                   
                                                                              
@@ -119,21 +129,26 @@ verify_load(quex_ByteLoader* me, int Offset, int N, QUEX_TYPE_STREAM_POSITION po
     hwut_verify(content[N+2] == 0x5A);
     hwut_verify(content[N+3] == 0x5A);
 
+    before   = me->tell(me);
     loaded_n = me->load(me, content, N, &end_of_stream_f);
-    /* (i)  The 'end_of_stream_f' does not have to be set. 
-     * (ii) But it MUST NOT be set if there is no end of stream!             */
+    after    = me->tell(me);
+
     if( (QUEX_TYPE_STREAM_POSITION)(Offset + N) < position_limit ) {
         hwut_verify(! end_of_stream_f);
     }
+    if( ! end_of_stream_f && loaded_n ) {
+        hwut_verify(after >= before);
+        if( me->binary_mode_f ) {
+            hwut_verify(after - before == (QUEX_TYPE_STREAM_POSITION)loaded_n);
+            hwut_verify(Offset + loaded_n == me->tell(me));
+        }
+    }
 
     hwut_verify(loaded_n <= QUEX_MIN(position_limit, (QUEX_TYPE_STREAM_POSITION)N));
-    if( me->binary_mode_f ) {
-        hwut_verify(Offset + loaded_n == me->tell(me));
-    }
 
     /* Make sure that the content corresponds to the reference data.         */
     if( memcmp((void*)&reference[Offset], (void*)content, (size_t)loaded_n) != 0) {
-        print_difference(content, Offset, loaded_n, position_limit);
+        print_difference(content, me->tell(me), Offset, loaded_n, position_limit);
         return false;
     }
 
@@ -150,19 +165,22 @@ verify_load(quex_ByteLoader* me, int Offset, int N, QUEX_TYPE_STREAM_POSITION po
 }
 
 static void
-print_difference(const uint8_t* content, int Offset, int loaded_n, QUEX_TYPE_STREAM_POSITION position_limit)
+print_difference(const uint8_t* content, QUEX_TYPE_STREAM_POSITION position, 
+                 int Offset, int loaded_n, QUEX_TYPE_STREAM_POSITION position_limit)
 {
     int i=0;
-    printf("offset: %-3i; loaded_n: %-2i; ", Offset, loaded_n);
+    printf("position: %-3i; offset: %-3i; loaded_n: %-2i; ", (int)position, Offset, loaded_n);
     for(i=0; i <loaded_n; ++i) printf("%02X.", content[i]);
     printf("\n");
     printf("                           ");
     for(i=0; i <loaded_n; ++i) printf("%02X.", reference[Offset+i]);
     printf("\n");
-    printf("complete reference:\n");
+    printf("complete reference:\n%04i: ", 0);
     for(i=0; (QUEX_TYPE_STREAM_POSITION)i <= position_limit; ++i) {
-        printf("%02X.", reference[i]);
-        if( i % 10 == 9 ) printf("\n");
+        printf("%02X", reference[i]);
+        if     ( i % 16 == 15 ) printf("\n%04i: ", i+1);
+        else if( i % 4  == 3 )  printf(":");
+        else                    printf(".");
     }
     printf("\n");
 }
