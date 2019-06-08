@@ -2,8 +2,9 @@
 #define QUEX_INCLUDE_GUARD__QUEX__OPERATIONS
 
 
-#define QUEX_MIN(X, Y)  ((X) < (Y) ? (X) : (Y))
-#define QUEX_MAX(X, Y)  ((X) > (Y) ? (X) : (Y))
+#define QUEX_MIN(X, Y)    ((X) < (Y) ? (X) : (Y))
+#define QUEX_MAX(X, Y)    ((X) > (Y) ? (X) : (Y))
+#define QUEX_RANGE(X, FRONT, BACK)  QUEX_MAX(FRONT, QUEX_MIN(X, BACK))
 
 /* Hash Function:
  *

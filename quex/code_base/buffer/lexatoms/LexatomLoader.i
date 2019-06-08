@@ -54,12 +54,12 @@ QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoa
     else if( converter->input_code_unit_size == -1 ) {
         return true;
     }
-    else if( converter->input_code_unit_size >= (int)byte_loader->element_size ) {
+    else if( converter->input_code_unit_size >= (int)byte_loader->chunk_size_in_bytes ) {
         return true;
     }
     else {
         QUEX_DEBUG_PRINT1("Error: The specified byte loader provides elements of size %i.\n", 
-                          (int)byte_loader->element_size);
+                          (int)byte_loader->chunk_size_in_bytes);
         QUEX_DEBUG_PRINT1("Error: The converter requires input elements of size <= %i.\n", 
                           (int)converter->input_code_unit_size);
         QUEX_DEBUG_PRINT("Error: This happens, for example, when using 'wistream' input\n"

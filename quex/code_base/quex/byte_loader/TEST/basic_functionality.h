@@ -16,7 +16,12 @@ typedef long TestAnalyzer_stream_position_t;
 #define quex_ByteLoader_delete quex::ByteLoader_delete
 #endif
 
-extern void verify_basic_functionality(quex_ByteLoader* me);
+typedef enum {
+    E_TestFileID_test_txt,
+    E_TestFileID_test_utf8_txt_with_wchar_t,
+} E_TestFileID;
+
+extern void verify_basic_functionality(quex_ByteLoader* me, E_TestFileID);
 extern void initial_position(quex_ByteLoader* me);
 extern void check_memory_ownership(const char*      Name, 
                                    quex_ByteLoader* byLexer, 

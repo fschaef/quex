@@ -21,28 +21,34 @@
 #include <hwut_unit.h>
 #include <sstream> 
 #include <string> 
+#include <codecvt> 
+#include <locale> 
 
 int
 main(int argc, char** argv)
 {
     hwut_info("ByteLoader_stream: Memory ownership;\n"
-              "CHOICES: stringstream, file-name;");
+              "CHOICES: wifstream, stringstream, file-name;");
 
 
     hwut_if_choice("stringstream") {
-        std::string         sbuffer("hallo");
-        std::istringstream  sstr1(sbuffer);
-        std::istringstream  sstr2(sbuffer);
-        std::istringstream  sstr3(sbuffer);
-        std::istringstream  sstr4(sbuffer);
-        std::istringstream  sstr5(sbuffer);
+        std::string         sbuffer1("hallo");
+        std::string         sbuffer2("hallo");
+        std::string         sbuffer3("hallo");
+        std::string         sbuffer4("hallo");
+        std::string         sbuffer5("hallo");
+        std::istringstream  sstr1(sbuffer1);
+        std::istringstream  sstr2(sbuffer2);
+        std::istringstream  sstr3(sbuffer3);
+        std::istringstream  sstr4(sbuffer4);
+        std::istringstream  sstr5(sbuffer5);
         quex::ByteLoader*             me = quex::ByteLoader_stream_new(&sstr1);
-        quex::ByteLoader*             newed = new quex::ByteLoader_stream<char>(sstr2);
-        quex::ByteLoader_stream<char> local(sstr3);
+        quex::ByteLoader*             newed = new quex::ByteLoader_stream<char>(&sstr2);
+        quex::ByteLoader_stream<char> local(&sstr3);
         uint8_t                       chunk[sizeof(quex::ByteLoader_stream<char>)];
         uint8_t                       constructed[sizeof(quex::ByteLoader_stream<char>)];
 
-        new (&chunk[0]) quex::ByteLoader_stream<char> (sstr4);
+        new (&chunk[0]) quex::ByteLoader_stream<char> (&sstr4);
         quex::ByteLoader_stream_construct((quex::ByteLoader_stream<char>*)&constructed[0], &sstr5);
 
         hwut_verify(quex::ByteLoader_stream_new((std::stringstream*)0) == (quex::ByteLoader*)0);
@@ -51,6 +57,36 @@ main(int argc, char** argv)
                                (quex::ByteLoader_stream<char>*)&constructed[0], 
                                newed, &local, 
                                (quex::ByteLoader_stream<char>*)&chunk[0]);
+        quex::MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
+        delete newed;
+    }
+
+    hwut_if_choice("wifstream") {
+        std::codecvt_utf8<wchar_t>*  codecvt = new std::codecvt_utf8<wchar_t>;
+        static std::locale           empty;
+        std::locale                  locale(empty, codecvt); // locale takes ownership of 'codecvt'
+        std::wifstream*  sh1 = new std::wifstream(); sh1->imbue(locale); sh1->open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        std::wifstream*  sh2 = new std::wifstream(); sh2->imbue(locale); sh2->open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        std::wifstream*  sh3 = new std::wifstream(); sh3->imbue(locale); sh3->open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        std::wifstream*  sh4 = new std::wifstream(); sh4->imbue(locale); sh4->open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        std::wifstream*  sh5 = new std::wifstream(); sh5->imbue(locale); sh5->open("test-utf8.txt", std::ios_base::binary | std::ios::in);
+        assert(sh1->is_open()); assert(*sh1);
+        quex::ByteLoader*                me = quex::ByteLoader_stream_new<wchar_t>(sh1);
+        quex::ByteLoader*                newed = new quex::ByteLoader_stream<wchar_t>(sh2);
+        quex::ByteLoader_stream<wchar_t> local(sh3);
+        uint8_t                          chunk[sizeof(quex::ByteLoader_stream<wchar_t>)];
+        uint8_t                          constructed[sizeof(quex::ByteLoader_stream<wchar_t>)];
+
+        new (&chunk[0]) quex::ByteLoader_stream<wchar_t>(sh4);
+        quex::ByteLoader_stream_construct<wchar_t>((quex::ByteLoader_stream<wchar_t>*)&constructed[0], sh5);
+
+        hwut_verify(quex::ByteLoader_stream_new((std::wifstream*)0) == (quex::ByteLoader*)0);
+
+        check_memory_ownership("from std::wifstream", 
+                               me,
+                               (quex::ByteLoader*)&constructed[0], 
+                               newed, &local, 
+                               (quex::ByteLoader*)&chunk[0]);
         quex::MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
         delete newed;
     }

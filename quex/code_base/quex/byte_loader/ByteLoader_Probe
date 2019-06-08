@@ -77,7 +77,7 @@ QUEX_CLASS_BEGIN(ByteLoader_Probe,ByteLoader)
     QUEX_TYPE_STREAM_POSITION (*on_tell)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*  me,
                                          QUEX_TYPE_STREAM_POSITION                Position);
 
-    QUEX_TYPE_STREAM_POSITION (*on_seek)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)* me, 
+    void                      (*on_seek)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)* me, 
                                          QUEX_TYPE_STREAM_POSITION Pos);
 
     size_t                    (*on_before_load)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*, 

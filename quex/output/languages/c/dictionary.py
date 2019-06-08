@@ -74,6 +74,9 @@ class Language(LanguageCpp):
     def MODE_RETURN(self):
         return "self.pop_mode(&self);"
 
+    def replace_base_reference(self, txt):
+        return self.Match_QUEX_BASE.sub("(me->base)", txt) 
+
     def replace_class_definitions(self, txt):
         txt = self.Match_QUEX_CLASS_BEGIN.sub(
                 r"typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {\n    QUEX_NAME_LIB(\2) base;\n", txt)

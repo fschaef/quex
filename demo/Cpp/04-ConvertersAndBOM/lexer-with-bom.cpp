@@ -18,7 +18,7 @@ main(int argc, char** argv)
     FILE*        fh               = fopen(argc > 1 ? argv[1] : "example.txt", "rb");
 
     /* The lexer must be constructed AFTER the BOM-cut                        */
-    quex::ByteLoader*   byte_loader = new quex::ByteLoader_FILE(fh, true);
+    quex::ByteLoader*   byte_loader = quex::ByteLoader_FILE_new(fh, true);
     quex::Converter*    converter   = new quex::Converter_IConv(sizeof(Easy_lexatom_t)<<3, NULL, NULL);
     E_ByteOrderMark     bom_id      = quex::bom_snap(fh);
 
@@ -32,7 +32,7 @@ main(int argc, char** argv)
         printf("Cannot treat encoding given by BOM.\n");
         fclose(fh);
         converter->delete_self(converter);
-        byte_loader->delete_self(byte_loader);
+        quex::ByteLoader_delete(&byte_loader);
         return 0;
     }
 

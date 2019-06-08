@@ -44,5 +44,6 @@ main(int argc, char** argv)
     } while( token->id != TKN_TERMINATION );
 
     delete qlex;
+    delete byte_loader;
     return 0;
 }

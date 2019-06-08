@@ -3,20 +3,13 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_POSIX_I
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_POSIX_I
 
-$$<Cpp>--------------------------------------------------------------------------
-#define BASE (*me)
-$$-----------------------------------------------------------------------------
-$$<C>--------------------------------------------------------------------------
-#define BASE me->base
-$$-----------------------------------------------------------------------------
-
 $$INC: quex/MemoryManager$$
 $$INC: quex/byte_loader/ByteLoader_POSIX$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
 extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
-extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
+extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        QUEX_TYPE_STREAM_POSITION Pos);
 extern size_t                     QUEX_NAME_LIB(ByteLoader_POSIX_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        void* buffer, const size_t ByteN, 
@@ -53,8 +46,8 @@ QUEX_NAME_LIB(ByteLoader_POSIX_new)(int fd)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
-        return &BASE;
+        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        return &QUEX_BASE;
     }
 }
 
@@ -73,8 +66,8 @@ QUEX_NAME_LIB(ByteLoader_POSIX_new_from_file_name)(const char* FileName)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
-        return &BASE;
+        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        return &QUEX_BASE;
     }
 }
 
@@ -89,16 +82,14 @@ QUEX_NAME_LIB(ByteLoader_POSIX_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoad
 bool
 QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, int fd)
 {
-    /* IMPORTANT: fd must be set BEFORE call to constructor!
-     *            Constructor does call 'tell()'                             */
+    QUEX_TYPE_STREAM_POSITION chunk_position_zero = (fd != -1) ? (QUEX_TYPE_STREAM_POSITION)lseek(fd, 0, SEEK_CUR) 
+                                                               : (QUEX_TYPE_STREAM_POSITION)0;
     me->fd = fd;
 
-    if( fd == -1 ) {
-        return false;
-    }
-
     /* A POSIX file handle is always in binary mode.                         */
-    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE, true,
+    QUEX_GNAME_LIB(ByteLoader_construct)(&QUEX_BASE, true,
+                                    /* ChunkSizeInBytes */ 1,
+                                    /* ChunkPositionOfReadByteIdxZero */ chunk_position_zero,
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_tell),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_seek),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_load),
@@ -106,8 +97,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, 
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_print_this),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_compare_handle));
 
-    BASE.ownership = E_Ownership_EXTERNAL;
-    return true;
+    return fd == -1 ?  false : true;
 }
 
 void    
@@ -129,12 +119,12 @@ QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     return (QUEX_TYPE_STREAM_POSITION)lseek(me->fd, 0, SEEK_CUR); 
 }
 
-QUEX_TYPE_STREAM_POSITION
+void                      
 QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)*    alter_ego, 
                                  QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
-    return (QUEX_TYPE_STREAM_POSITION)lseek(me->fd, (long)Pos, SEEK_SET); 
+    (void)lseek(me->fd, (long)Pos, SEEK_SET); 
 }
 
 size_t  

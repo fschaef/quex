@@ -27,7 +27,7 @@ main(int argc, char** argv)
     hwut_verify(quex_ByteLoader_Memory_new(NULL, false) == (quex_ByteLoader*)0);
     me = quex_ByteLoader_Memory_new(&ByteArray[0], &ByteArray[sizeof(ByteArray)]); 
 
-    hwut_if_choice("basic")    verify_basic_functionality(me);
+    hwut_if_choice("basic")    verify_basic_functionality(me, E_TestFileID_test_txt);
     hwut_if_choice("init-pos") initial_position(me);
 
     me->destruct(me);

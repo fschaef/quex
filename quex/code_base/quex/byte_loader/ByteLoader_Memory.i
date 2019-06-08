@@ -3,13 +3,6 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_MEMORY_I
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_MEMORY_I
 
-$$<Cpp>--------------------------------------------------------------------------
-#define BASE (*me)
-$$-----------------------------------------------------------------------------
-$$<C>--------------------------------------------------------------------------
-#define BASE me->base
-$$-----------------------------------------------------------------------------
-
 $$INC: quex/MemoryManager$$
 $$INC: quex/byte_loader/ByteLoader_Memory$$
 $$INC: quex/asserts$$
@@ -18,7 +11,7 @@ $$INC: quex/asserts$$
 QUEX_NAMESPACE_QUEX_OPEN
 
 extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Memory_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
-extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Memory_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
+extern void                       QUEX_NAME_LIB(ByteLoader_Memory_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                         QUEX_TYPE_STREAM_POSITION   Pos);
 extern size_t                     QUEX_NAME_LIB(ByteLoader_Memory_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                         void*                       buffer, 
@@ -56,8 +49,8 @@ QUEX_NAME_LIB(ByteLoader_Memory_new)(const uint8_t*  BeginP,
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
-        return &BASE;
+        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        return &QUEX_BASE;
     }
 }
 
@@ -76,8 +69,8 @@ QUEX_NAME_LIB(ByteLoader_Memory_new_from_file_name)(const char* FileName)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
-        return &BASE;
+        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        return &QUEX_BASE;
     }
 }
 
@@ -130,23 +123,20 @@ QUEX_NAME_LIB(ByteLoader_Memory_construct)(QUEX_GNAME_LIB(ByteLoader_Memory)* me
 {
     __quex_assert(EndP >= BeginP);
 
-    if( ! BeginP || ! EndP || BeginP > EndP ) {
-        return false;
-    }
-
     me->byte_array.begin_p  = BeginP;
     me->byte_array.position = BeginP;
     me->byte_array.end_p    = EndP;
-    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE, true,
-                         QUEX_GNAME_LIB(ByteLoader_Memory_tell),
-                         QUEX_GNAME_LIB(ByteLoader_Memory_seek),
-                         QUEX_GNAME_LIB(ByteLoader_Memory_load),
-                         QUEX_GNAME_LIB(ByteLoader_Memory_destruct),
-                         QUEX_GNAME_LIB(ByteLoader_Memory_print_this),
-                         QUEX_GNAME_LIB(ByteLoader_Memory_compare_handle));
-    BASE.binary_mode_f   = true;
-    me->memory_ownership = E_Ownership_EXTERNAL; /* Default */
-    return true;
+    QUEX_GNAME_LIB(ByteLoader_construct)(&QUEX_BASE, true,
+                                         /* ChunkSizeInBytes */1,
+                                         /* ChunkPositionOfReadByteIdxZero */0,
+                                         QUEX_GNAME_LIB(ByteLoader_Memory_tell),
+                                         QUEX_GNAME_LIB(ByteLoader_Memory_seek),
+                                         QUEX_GNAME_LIB(ByteLoader_Memory_load),
+                                         QUEX_GNAME_LIB(ByteLoader_Memory_destruct),
+                                         QUEX_GNAME_LIB(ByteLoader_Memory_print_this),
+                                         QUEX_GNAME_LIB(ByteLoader_Memory_compare_handle));
+
+    return (! BeginP || ! EndP || BeginP > EndP) ? false : true;
 }
 
 void    
@@ -170,18 +160,17 @@ QUEX_NAME_LIB(ByteLoader_Memory_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     return me->byte_array.position - me->byte_array.begin_p;
 }
 
-QUEX_TYPE_STREAM_POSITION
+void                      
 QUEX_NAME_LIB(ByteLoader_Memory_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_Memory)* me = (QUEX_GNAME_LIB(ByteLoader_Memory)*)(alter_ego);
 
     if( Pos > me->byte_array.end_p -  me->byte_array.begin_p ) {
         me->byte_array.position = &me->byte_array.begin_p[0];
-        return (QUEX_TYPE_STREAM_POSITION)-1;
     }
-    me->byte_array.position = &me->byte_array.begin_p[(ptrdiff_t)Pos];
-
-    return (QUEX_TYPE_STREAM_POSITION)(me->byte_array.position - me->byte_array.begin_p);
+    else {
+        me->byte_array.position = &me->byte_array.begin_p[(ptrdiff_t)Pos];
+    }
 }
 
 size_t  

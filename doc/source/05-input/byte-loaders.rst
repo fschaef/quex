@@ -92,8 +92,8 @@ user needs to take care of it.
 .. note::
 
    A byte loader created with the ``_new`` functions should normally be passed
-   to a lexer which would decide about its deletion. In cases, where such a byte
-   loader is not passed to a lexer and needs to be delete manually the following
+   to a lexer which would decide about its deletion. When a byte loader is not
+   passed to a lexer and, therefore, needs to be delete manually the following
    function may be applied in C++:
 
    .. code-block::cpp
@@ -105,7 +105,10 @@ user needs to take care of it.
       quex_ByteLoader_delete(ByteLoader** me);
 
    The function sets the pointer to zero, as soon as the byte loader is deleted.
-   If the byte loader pointer is already zero, nothing happens.
+   If the byte loader pointer is already zero, nothing happens. A typical case
+   is the stepwise construction of components of a lexer. When a failure prevents
+   the construction of a lexer, but the byte loader has already been created,
+   the deletion must be accomplished outside the lexer.
 
 Below is a list of constructors and allocators for the byte loaders from table
 :ref:`tab_byte_loaders`. The argument ``me`` is a pointer to the particular
@@ -360,7 +363,12 @@ All are implemented as function pointers in a ``ByteLoader`` struct.
 .. function:: void seek(ByteLoader* me, STREAM_POSITION position);
 
    Sets the input position in the stream from where the next loading will 
-   happen.
+   happen. This function must at least be able to set the stream to 
+   the initial position, if provided. In that case, it can only handle
+   'binary' input streams.
+
+   If this function is not provided, navigation, or loading backwards is
+   not possible.
 
 Each byte loader implementation must further provide a means to construct
 and destruct it. For example, the byte loader for C standard I/O provides

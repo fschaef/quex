@@ -110,14 +110,18 @@ test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLes
     /* With 'LexatomLoader_Plain()' no conversion takes place. Thus, the file
      * containing the REFERENCE data and the INPUT file are the SAME.        */
     std::ifstream                 istr(FileName, std::fstream::in);
-    StrangeStream<std::ifstream>  sh(&istr);
+    StrangeStream<std::ifstream>* sh = new StrangeStream<std::ifstream>(&istr);
     const char*                   ref_file_name = find_reference(FileStem); 
     const size_t                  MemorySize    = true ? 5 : 16;
     QUEX_TYPE_LEXATOM_EXT             memory[MemorySize];
     QUEX_NAME(LexatomLoader)*     filler;  
     QUEX_GNAME_LIB(ByteLoader)*        byte_loader;
 
-    byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(&sh);
+    hwut_verify(istr);
+    hwut_verify(! sh->fail());
+
+    byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(sh);
+    hwut_verify(byte_loader);
     byte_loader->binary_mode_f = false;
 
     switch( CTT ) {

@@ -3,13 +3,6 @@
 #ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE_I
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE_I
 
-$$<Cpp>--------------------------------------------------------------------------
-#define BASE (*me)
-$$-----------------------------------------------------------------------------
-$$<C>--------------------------------------------------------------------------
-#define BASE me->base
-$$-----------------------------------------------------------------------------
-
 $$INC: quex/MemoryManager$$
 $$INC: quex/byte_loader/ByteLoader_Probe$$
 #include "quex/byte_loader/ByteLoader_Probe"
@@ -21,7 +14,7 @@ extern void                       QUEX_NAME_LIB(ByteLoader_Probe_construct)(QUEX
                                                                             QUEX_GNAME_LIB(ByteLoader)*       source,
                                                                             void*                        reference_object);
 extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Probe_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
-extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)*     me, 
+extern void                       QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)*     me, 
                                                                        QUEX_TYPE_STREAM_POSITION  Pos);
 extern size_t                     QUEX_NAME_LIB(ByteLoader_Probe_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        void*                  buffer, 
@@ -55,7 +48,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_new)(QUEX_GNAME_LIB(ByteLoader)* source,
 
     QUEX_GNAME_LIB(ByteLoader_Probe_construct)(me, source, reference_object);
 
-    return &BASE;
+    return &QUEX_BASE;
 }
 
 void
@@ -65,14 +58,18 @@ QUEX_NAME_LIB(ByteLoader_Probe_construct)(QUEX_GNAME_LIB(ByteLoader_Probe)* me,
 {
     me->source           = source;
     me->reference_object = reference_object;
-
-    QUEX_GNAME_LIB(ByteLoader_construct)(&BASE, source->binary_mode_f,
-                         QUEX_GNAME_LIB(ByteLoader_Probe_tell),
-                         QUEX_GNAME_LIB(ByteLoader_Probe_seek),
-                         QUEX_GNAME_LIB(ByteLoader_Probe_load),
-                         QUEX_GNAME_LIB(ByteLoader_Probe_destruct),
-                         QUEX_GNAME_LIB(ByteLoader_Probe_print_this),
-                         QUEX_GNAME_LIB(ByteLoader_Probe_compare_handle));
+    QUEX_TYPE_STREAM_POSITION chunk_size_in_bytes = source ? source->chunk_size_in_bytes : 0;
+    QUEX_TYPE_STREAM_POSITION chunk_position_zero = source ? source->chunk_position_of_read_byte_i_zero : 0;
+ 
+    QUEX_GNAME_LIB(ByteLoader_construct)(&QUEX_BASE, source->binary_mode_f,
+                                         chunk_size_in_bytes,
+                                         chunk_position_of_read_byte_i_zero,
+                                         QUEX_GNAME_LIB(ByteLoader_Probe_tell),
+                                         QUEX_GNAME_LIB(ByteLoader_Probe_seek),
+                                         QUEX_GNAME_LIB(ByteLoader_Probe_load),
+                                         QUEX_GNAME_LIB(ByteLoader_Probe_destruct),
+                                         QUEX_GNAME_LIB(ByteLoader_Probe_print_this),
+                                         QUEX_GNAME_LIB(ByteLoader_Probe_compare_handle));
 }
 
 void    
@@ -105,7 +102,7 @@ QUEX_NAME_LIB(ByteLoader_Probe_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     return position;
 }
 
-QUEX_TYPE_STREAM_POSITION
+void                      
 QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_Probe)* me = (QUEX_GNAME_LIB(ByteLoader_Probe)*)(alter_ego);
@@ -119,12 +116,10 @@ QUEX_NAME_LIB(ByteLoader_Probe_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX
         position = Pos;
     }
 
-    result_position = me->source->seek(me->source, position);
+    me->source->seek(me->source, position);
 
     ++(me->seek_n);
     me->position_last_seek = position;
-
-    return result_position;
 }
 
 size_t  
