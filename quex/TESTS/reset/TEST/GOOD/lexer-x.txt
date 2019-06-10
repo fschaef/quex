@@ -28,7 +28,7 @@ AFTER Reset:
       type:                           plain;
       byte_loader: {
         binary_mode_f:    true;
-        element_size:     1;
+        chunk_size_in_bytes:     1;
         initial_position: 0;
         current_position: 0;
         type:             FILE;

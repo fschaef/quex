@@ -299,7 +299,6 @@ seek_forward(QUEX_NAME(Buffer)* me, TestAnalyzer_stream_position_t PositionLimit
 /* Seek in steps of 1 backward until 0 is reached and try again.              */
 {
     ptrdiff_t count_n;
-    printf("#-----\n");
     for(count_n = 0; count_n != PositionLimit-1; ++count_n ) {
         if( count_n < PositionLimit ) {
             hwut_verify(count_n == QUEX_NAME(Buffer_tell(me)));
@@ -307,10 +306,8 @@ seek_forward(QUEX_NAME(Buffer)* me, TestAnalyzer_stream_position_t PositionLimit
         if( ! verify_content(me, QUEX_NAME(Buffer_tell)(me), PositionLimit) ) {
             return false;
         }
-        printf("count_n: %i;\n", (int)count_n);
         hwut_verify(QUEX_NAME(Buffer_seek_forward)(me, 1));
     }
-    printf("#-----<<\n");
     hwut_verify(QUEX_NAME(Buffer_tell)(me) == PositionLimit - 1);
     /* Position limit has been reached. 
      * Position here: right before PositionLimit.                             */
