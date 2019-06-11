@@ -56,7 +56,7 @@ verify_basic_functionality(quex_ByteLoader* me, E_TestFileID test_file_id)
         position_db    = (QUEX_TYPE_STREAM_POSITION*)0;
         break;
     case E_TestFileID_test_utf8_txt_with_wchar_t:
-        test_file_size = 9088; /* unit: sizeof(wchar_t) == 4 on unix */
+        test_file_size = 9087; /* unit: sizeof(wchar_t) == 4 on unix */
         position_db    = position_db_test_utf8_wchar_t;
         break;
     }
@@ -93,7 +93,7 @@ test(quex_ByteLoader* me, int LoadN, size_t test_file_size)
         previous = position;
         position = ((position + (QUEX_TYPE_STREAM_POSITION)i) * 997) % (position_limit + (QUEX_TYPE_STREAM_POSITION)3);
         if( position_db ) {
-            position = position_db[position];
+            position = position * me->chunk_size_in_bytes;
         }
 
         /* printf("%i %i\n", (int)position, (int)(position - previous));     */

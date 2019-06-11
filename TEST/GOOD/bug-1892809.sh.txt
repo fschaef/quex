@@ -44,9 +44,8 @@ F
       _byte_order_reversion_active_f: false;
       type:                           plain;
       byte_loader: {
-        handle_ownership: LEXICAL_ANALYZER;
         binary_mode_f:    true;
-        element_size:     1;
+        chunk_size_in_bytes:     1;
         initial_position: 0;
         current_position: 7;
         type:             FILE;

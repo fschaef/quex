@@ -38,8 +38,8 @@ self_test(const char* CharFilename)
 {
     string         Directory("example/");
     string         Filename(CharFilename);
-    ifstream       istr((Directory + Filename + ".txt").c_str());
-    Simple         qlex(quex::ByteLoader_stream_new(&istr), NULL);
+    ifstream*      istr = new::ifstream((Directory + Filename + ".txt").c_str());
+    Simple         qlex(quex::ByteLoader_stream_new(istr), NULL);
     Simple_Token*   token_p = 0x0;
 
 

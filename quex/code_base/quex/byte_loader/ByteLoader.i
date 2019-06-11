@@ -147,7 +147,7 @@ QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, co
         if( loaded_n ) {
             /* If at least some bytes could be loaded, return 'success'.     */
             me->read_byte_i += (QUEX_TYPE_STREAM_POSITION)(loaded_n * me->chunk_size_in_bytes);
-            return loaded_n;
+            return loaded_n * me->chunk_size_in_bytes;
         }
 
     } while( me->on_nothing && me->on_nothing(me, (size_t)try_n, N) );

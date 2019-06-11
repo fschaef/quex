@@ -26,8 +26,8 @@ main(int argc, char** argv)
 
 #   ifdef STRANGE_STREAM
     ifstream                istr(file_name);
-    StrangeStream<ifstream> strange_stream(&istr);
-    quex::ByteLoader*       byte_loader = quex::ByteLoader_stream_new(&strange_stream);
+    StrangeStream<ifstream>* strange_stream = new StrangeStream<ifstream>(&istr);
+    quex::ByteLoader*       byte_loader = quex::ByteLoader_stream_new(strange_stream);
 #   else
     quex::ByteLoader*       byte_loader = quex::ByteLoader_FILE_new_from_file_name(file_name);
 #   endif

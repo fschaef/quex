@@ -58,9 +58,8 @@ LETTER '4'
         handle:               ((0x555ec1007660));
       }
       byte_loader: {
-        handle_ownership: LEXICAL_ANALYZER;
         binary_mode_f:    true;
-        element_size:     1;
+        chunk_size_in_bytes:     1;
         initial_position: 0;
         current_position: 28;
         type:             FILE;
@@ -94,8 +93,8 @@ _________________________________________________________________
                                            [1FFFD] 0x00FF
                                            [1FFFE] 0x00FF
    buffer back---------------------------->[1FFFF] 0x0000
+
+
 _________________________________________________________________
-
-
 | [END] number of token = 10
 `------------------------------------------------------------------------------------
