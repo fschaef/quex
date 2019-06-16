@@ -116,6 +116,7 @@ QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 { 
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
     /* Use 'lseek(current position + 0)' to get the current position.        */
+    if( me->fd == -1 ) { return (QUEX_TYPE_STREAM_POSITION)0; }
     return (QUEX_TYPE_STREAM_POSITION)lseek(me->fd, 0, SEEK_CUR); 
 }
 
@@ -124,19 +125,25 @@ QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)*    alter_ego,
                                  QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
+    if( me->fd == -1 ) { return; }
     (void)lseek(me->fd, (long)Pos, SEEK_SET); 
 }
 
 size_t  
 QUEX_NAME_LIB(ByteLoader_POSIX_load)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, 
-                                 void*                  buffer, 
-                                 const size_t           ByteN, 
-                                 bool*                  end_of_stream_f) 
+                                     void*                       buffer, 
+                                     const size_t                ByteN, 
+                                     bool*                       end_of_stream_f) 
 /* The POSIX interface does not allow to detect end of file upon reading.
  * The caller will realize end of stream by a return of zero bytes.          */
 { 
     QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
-    ssize_t                      n  = read(me->fd, buffer, ByteN); 
+    ssize_t                      n;
+
+    if( me->fd == -1 ) { *end_of_stream_f = true; return 0; }
+
+    n = read(me->fd, buffer, ByteN); 
+
     /* Theoretically, a last 'terminating zero' might be send over socket 
      * connections. Make sure, that this does not appear in the stream.      */
     if( n && ((uint8_t*)buffer)[n-1] == 0x0 ) {

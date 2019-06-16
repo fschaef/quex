@@ -5,6 +5,7 @@
 
 $$INC: quex/byte_loader/ByteLoader$$
 $$INC: quex/operations$$
+$$INC: quex/asserts$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
@@ -75,11 +76,15 @@ QUEX_NAME_LIB(ByteLoader_seek_is_enabled)(QUEX_GNAME_LIB(ByteLoader)* me)
 void                      
 QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION ReadByteIdx)
 {
-    ptrdiff_t                 block_size = 1024;
-    uint8_t*                  tmp_buffer;
-    ptrdiff_t                 loaded_n;
-    bool                      end_of_stream_f = false;
+    uint8_t*      tmp_buffer;
+    size_t        loaded_n;                                    /* [byte] */
+    size_t        block_size = 1024 * me->chunk_size_in_bytes; /* [byte] */
+    bool          end_of_stream_f = false;
     QUEX_TYPE_STREAM_POSITION TargetChunkIdx = ReadByteIdx / (QUEX_TYPE_STREAM_POSITION)me->chunk_size_in_bytes; 
+
+    /* Current implementation: only load a multiple of 'chunk_size_in_bytes'.
+     * => only seek to positions which are multiples of 'chunk_size_in_bytes'.*/
+    __quex_assert(ReadByteIdx % me->chunk_size_in_bytes == 0);
 
     /* "x < 0": 
      * expressed in a safe manner for any integer type, signed or unsigned:  */
@@ -96,16 +101,17 @@ QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_
         return;
     }
     else {
-        me->derived.seek(me, me->chunk_position_of_read_byte_i_zero / (QUEX_TYPE_STREAM_POSITION)me->chunk_size_in_bytes);
-        /* There is no other way, then to read until the position.           */
-        tmp_buffer = (uint8_t*)QUEX_NAME_LIB(MemoryManager_allocate)((size_t)block_size * me->chunk_size_in_bytes, 
+        /* No reliable seek: 
+         * Reset the stream, then read until the requested position.          */
+        me->derived.seek(me, me->chunk_position_of_read_byte_i_zero);
+        tmp_buffer = (uint8_t*)QUEX_NAME_LIB(MemoryManager_allocate)((size_t)block_size, 
                                                                      E_MemoryObjectType_TEXT);
 
         me->read_byte_i = 0;
         while( me->read_byte_i != ReadByteIdx ) {
-            block_size = QUEX_RANGE(block_size, (ptrdiff_t)1, (ptrdiff_t)(ReadByteIdx - me->read_byte_i));
-            loaded_n = (ptrdiff_t)me->derived.load(me, tmp_buffer, (size_t)block_size, &end_of_stream_f);
-            me->read_byte_i += (QUEX_TYPE_STREAM_POSITION)(loaded_n * (ptrdiff_t)me->chunk_size_in_bytes);
+            block_size = QUEX_RANGE(block_size, me->chunk_size_in_bytes, (size_t)(ReadByteIdx - me->read_byte_i));
+            loaded_n   = me->load(me, tmp_buffer, block_size, &end_of_stream_f);
+            /* 'load()' increments '.read_byte_i'                             */
             if( loaded_n != block_size || end_of_stream_f ) {
                 break;
             }
@@ -130,9 +136,13 @@ QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, co
  * before actually reading zero bytes. It may spare a unnecessary load-cycle
  * which ends up with no load at all.                                        */
 {
-    size_t    loaded_n;
+    size_t    loaded_chunk_n;
     ptrdiff_t try_n = 0;
    
+    /* Current implementation: only load a multiple of 'chunk_size_in_bytes'.
+     * => only seek to positions which are multiples of 'chunk_size_in_bytes'.*/
+    __quex_assert(N % me->chunk_size_in_bytes == 0);
+
     *end_of_stream_f = false;
 
     if( ! N ) {
@@ -143,11 +153,11 @@ QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, co
         ++try_n;
 
         /* Try to load 'N' bytes.                                            */
-        loaded_n = me->derived.load(me, begin_p, N / me->chunk_size_in_bytes, end_of_stream_f);
-        if( loaded_n ) {
+        loaded_chunk_n = me->derived.load(me, begin_p, N / me->chunk_size_in_bytes, end_of_stream_f);
+        if( loaded_chunk_n ) {
             /* If at least some bytes could be loaded, return 'success'.     */
-            me->read_byte_i += (QUEX_TYPE_STREAM_POSITION)(loaded_n * me->chunk_size_in_bytes);
-            return loaded_n * me->chunk_size_in_bytes;
+            me->read_byte_i += (QUEX_TYPE_STREAM_POSITION)(loaded_chunk_n * me->chunk_size_in_bytes);
+            return loaded_chunk_n * me->chunk_size_in_bytes;
         }
 
     } while( me->on_nothing && me->on_nothing(me, (size_t)try_n, N) );

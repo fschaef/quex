@@ -22,7 +22,7 @@ typedef enum {
 } E_TestFileID;
 
 extern void verify_basic_functionality(quex_ByteLoader* me, E_TestFileID);
-extern void initial_position(quex_ByteLoader* me);
+extern void initial_position(quex_ByteLoader* me, QUEX_TYPE_STREAM_POSITION test_file_size);
 extern void check_memory_ownership(const char*      Name, 
                                    quex_ByteLoader* byLexer, 
                                    quex_ByteLoader* byExt1,

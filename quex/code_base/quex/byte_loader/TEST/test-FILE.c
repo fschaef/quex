@@ -18,7 +18,7 @@ main(int argc, char** argv)
     me = quex_ByteLoader_FILE_new_from_file_name("test.txt");
 
     hwut_if_choice("basic")    verify_basic_functionality(me, E_TestFileID_test_txt);
-    hwut_if_choice("init-pos") initial_position(me);
+    hwut_if_choice("init-pos") initial_position(me, 100);
 
     quex_ByteLoader_delete(&me);
 

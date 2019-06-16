@@ -40,7 +40,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_new)(const uint8_t*  BeginP,
     QUEX_GNAME_LIB(ByteLoader_Memory)* me;
    
     me = (QUEX_GNAME_LIB(ByteLoader_Memory)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_Memory)),
-                                                                       E_MemoryObjectType_BYTE_LOADER);
+                                                                                    E_MemoryObjectType_BYTE_LOADER);
     if( ! me ) {
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
@@ -166,7 +166,8 @@ QUEX_NAME_LIB(ByteLoader_Memory_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUE
     QUEX_GNAME_LIB(ByteLoader_Memory)* me = (QUEX_GNAME_LIB(ByteLoader_Memory)*)(alter_ego);
 
     if( Pos > me->byte_array.end_p -  me->byte_array.begin_p ) {
-        me->byte_array.position = &me->byte_array.begin_p[0];
+        /* Make sure, that the 'load()' will not provide data!                */
+        me->byte_array.position = &me->byte_array.end_p[0];
     }
     else {
         me->byte_array.position = &me->byte_array.begin_p[(ptrdiff_t)Pos];

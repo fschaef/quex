@@ -25,7 +25,7 @@ piece of memory, or by adaptors that use the loader infrastructure.
 Byte loaders, lexatom loaders and adaptors may be configured in an arbitrary
 manner so that one and the same generated lexer can be fed in a large variety
 of input environments. The input infrastructure is, actually, the *only
-dependency* of a generated lexer [#2]_. Any library required, even standard
+dependency* of a generated lexer [#f2]_. Any library required, even standard
 libraries, solely become necessary for composition of the input process.
 
 The initialization of a lexical analyzer, i.e. the preparation for running an
@@ -34,7 +34,7 @@ starting mode of analysis. This process takes place at four occasions, namely:
 *construction*, *reset*, *inclusion*, and *return from inclusion*.  The final
 subject to be explored in this chapter is *stream navigation*. It is shown how
 to easily maneuver the lexer's input position in the context of arbitrary
-configurations of byte loaders and lexatom loaders. 
+configurations of byte loaders and lexatom loaders [#f3]_. 
 
 While this chapter explores the opportunities of the flexible input process
 design, the default application relying the the standard library remains
@@ -89,7 +89,6 @@ and in C++ by means of the constructor.
 
 ..
 
-
 .. rubrik:: Footnotes
 
    [#f1] For example, ASCII characters are usually stored in single bytes. UTF16 
@@ -107,3 +106,10 @@ and in C++ by means of the constructor.
          are header files that define standard type names for integers (``int16_t``, 
          etc.) and bool values (``true``, ``false``) in C.
 
+   [#f3] The roles of *byte loaders* and *lexatom loaders* are similar to the roles
+         of a ``std::basic_streambuf`` (reading bytes) and ``std::basic_istream`` 
+         (evaluating format) in the Standard C++ library :cite:`Josuttis2012`.  
+         The latter exposes dozens of low-level, almost assembler-level, functions 
+         which require in-depth knowledge of the communication between devices and buffers.
+         This complexity can be avoided by using Quex's byte loaders and lexatom loaders
+         which rely on minimalist APIs with a handful of trivial functions. 

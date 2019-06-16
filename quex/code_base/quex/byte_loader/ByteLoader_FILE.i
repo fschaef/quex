@@ -122,6 +122,7 @@ void
 QUEX_NAME_LIB(ByteLoader_FILE_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_FILE)* me = (QUEX_GNAME_LIB(ByteLoader_FILE)*)(alter_ego);
+    if( ! me->input_handle ) return;
     (void)fseek(me->input_handle, (long)Pos, SEEK_SET); 
 }
 
@@ -132,13 +133,11 @@ QUEX_NAME_LIB(ByteLoader_FILE_load)(QUEX_GNAME_LIB(ByteLoader)* alter_ego,
                                 bool*                  end_of_stream_f) 
 { 
     QUEX_GNAME_LIB(ByteLoader_FILE)* me = (QUEX_GNAME_LIB(ByteLoader_FILE)*)(alter_ego);
-    size_t                      loaded_byte_n = fread(buffer, 1, ByteN, me->input_handle); 
-#   if 0
-    int    i;
-    printf("#load @%i:         [", (int)ftell(me->input_handle));
-    for(i=0; i<(int)loaded_byte_n; ++i) printf("%02X.", ((uint8_t*)buffer)[i]);
-    printf("]\n");
-#   endif
+    size_t                      loaded_byte_n;
+
+    if( ! me->input_handle ) { *end_of_stream_f = true; return 0; }
+
+    loaded_byte_n = fread(buffer, 1, ByteN, me->input_handle); 
     *end_of_stream_f = feof(me->input_handle) ? true : false;
     return loaded_byte_n;
 }
