@@ -158,11 +158,11 @@ TEST                                                                 <no date>
     3082041 0.52.4 Buffer Memory Size not Accepted
         bug-3082041.sh ...............................................[OK]
     3102035 0.55.1 Weird Setup causes Duplicate State Label
-        bug-3102035.sh 1 ...........................................[FAIL]
+        bug-3102035.sh 1 .............................................[OK]
                        2 .............................................[OK]
-                       3 ...........................................[FAIL]
-                       4 ...........................................[FAIL]
-                       5 ...........................................[FAIL]
+                       3 .............................................[OK]
+                       4 .............................................[OK]
+                       5 .............................................[OK]
     3157923 Memory Leak by Components
         bug-3157923.sh ...............................................[OK]
     3513568 0.62.2 Memory Leak when using ICU
@@ -183,8 +183,8 @@ TEST                                                                 <no date>
     0.58.2 history effect in UCS database interface: 3235790
         bug-3235790.sh ...............................................[OK]
     3115741 0.55.4 move_backward triggers assert
-        bug-3115741.sh general .....................................[FAIL]
-                       undo-line-colum-count .......................[FAIL]
+        bug-3115741.sh general .......................................[OK]
+                       undo-line-colum-count .........................[OK]
     3307919 Support for more general Unicode categories
         feature-3307919.sh C .........................................[OK]
                            L .........................................[OK]
@@ -491,17 +491,10 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] bug-3102035.sh _ 1
-                        \__ 3
-                        \__ 4
-                        \__ 5
-    [FAIL] bug-3115741.sh _ general
-                        \__ undo-line-colum-count
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -519,38 +512,25 @@ demo/TEST                                                            <no date>
         makefile-diff.sh .............................................[OK]
     Same build results Makefile vs. CMakeLists.txt
         same-build-results.sh 00-Minimalist ..........................[OK]
-                              01-Trivial ...........................[FAIL]
-                              02-ModesAndStuff .....................[FAIL]
-                              03-Indentation .......................[FAIL]
-                              04-ConvertersAndBOM ..................[FAIL]
-                              05-LexerForC .........................[FAIL]
-                              06-Include ...........................[FAIL]
-                              07-TrailingPostContext ...............[FAIL]
-                              08-DeletionAndPriorityMark ...........[FAIL]
+                              01-Trivial .............................[OK]
+                              02-ModesAndStuff .......................[OK]
+                              03-Indentation .........................[OK]
+                              04-ConvertersAndBOM ....................[OK]
+                              05-LexerForC ...........................[OK]
+                              06-Include .............................[OK]
+                              07-TrailingPostContext .................[OK]
+                              08-DeletionAndPriorityMark .............[OK]
                               09-WithBisonParser .....................[OK]
-                              10-SocketsAndTerminal ................[FAIL]
-                              11-ManualBufferFilling ...............[FAIL]
-                              12-EngineEncoding ....................[FAIL]
-                              13-MultipleLexers ....................[FAIL]
+                              10-SocketsAndTerminal ..................[OK]
+                              11-ManualBufferFilling .................[OK]
+                              12-EngineEncoding ......................[OK]
+                              13-MultipleLexers ......................[OK]
                               14-MultipleLexersSameToken .............[OK]
                               15-FuzzyMatch ..........................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] same-build-results.sh _ 01-Trivial
-                               \__ 02-ModesAndStuff
-                               \__ 03-Indentation
-                               \__ 04-ConvertersAndBOM
-                               \__ 05-LexerForC
-                               \__ 06-Include
-                               \__ 07-TrailingPostContext
-                               \__ 08-DeletionAndPriorityMark
-                               \__ 10-SocketsAndTerminal
-                               \__ 11-ManualBufferFilling
-                               \__ 12-EngineEncoding
-                               \__ 13-MultipleLexers
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -565,38 +545,38 @@ demo/C/TEST                                                          <no date>
  * 01-Trivial:
 
     Single Mode Example
-        01-Trivial.sh asserts ......................................[FAIL]
+        01-Trivial.sh asserts ........................................[OK]
                       no-asserts .....................................[OK]
 
  * 02-ModesAndStuff:
 
     Multiple Modes, Mode Transitions
-        02-ModesAndStuff.sh asserts ................................[FAIL]
+        02-ModesAndStuff.sh asserts ..................................[OK]
                             no-asserts ...............................[OK]
 
  * 03-Indentation:
 
     Off-side rule
-        03-Indentation.sh asserts ..................................[FAIL]
+        03-Indentation.sh asserts ....................................[OK]
                           no-asserts .................................[OK]
     Off-side rule (second case)
-        03-Indentation-2.sh asserts ................................[FAIL]
+        03-Indentation-2.sh asserts ..................................[OK]
                             no-asserts ...............................[OK]
 
  * 04-ConvertersAndBOM:
 
     Analysis with GNU IConv Converter (asserts active)
-        04-ConvertersAndBOM.sh BPC=2 ...............................[FAIL]
-                               BPC=4 ...............................[FAIL]
-                               BPC=wchar_t .........................[FAIL]
+        04-ConvertersAndBOM.sh BPC=2 .................................[OK]
+                               BPC=4 .................................[OK]
+                               BPC=wchar_t ...........................[OK]
     Analysis with GNU IConv Converter (no asserts)
         04-ConvertersAndBOM-no-asserts.sh BPC=2 ......................[OK]
                                           BPC=4 ......................[OK]
                                           BPC=wchar_t ................[OK]
     Analysis with IBM's ICU Converter (asserts)
-        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
-                                   BPC=4 ...........................[FAIL]
-                                   BPC=wchar_t .....................[FAIL]
+        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
+                                   BPC=4 .............................[OK]
+                                   BPC=wchar_t .......................[OK]
 
  * 04-ConvertersAndBOM-bom:
 
@@ -610,8 +590,8 @@ demo/C/TEST                                                          <no date>
  * 05-LexerForC:
 
     A C-Lexical Analyser
-        05-LexerForC.sh DEBUG ......................................[FAIL]
-                        NDEBUG .....................................[FAIL]
+        05-LexerForC.sh DEBUG ........................................[OK]
+                        NDEBUG .......................................[OK]
 
  * 06-Include:
 
@@ -625,7 +605,7 @@ demo/C/TEST                                                          <no date>
  * 08-DeletionAndPriorityMark:
 
     Priorization
-        08-DeletionAndPriorityMark.sh ..............................[FAIL]
+        08-DeletionAndPriorityMark.sh ................................[OK]
 
  * 09-WithBisonParser:
 
@@ -636,40 +616,40 @@ demo/C/TEST                                                          <no date>
  * 10-SocketsAndTerminal:
 
     Lexers on pipes, sockets, and the command line.
-        10-SocketsAndTerminal.sh command-line ......................[FAIL]
-                                 command-line-utf8 .................[FAIL]
-                                 socket ............................[FAIL]
-                                 socket-utf8 .......................[FAIL]
-                                 stdin .............................[FAIL]
-                                 stdin-utf8 ........................[FAIL]
+        10-SocketsAndTerminal.sh command-line ........................[OK]
+                                 command-line-utf8 ...................[OK]
+                                 socket ..............................[OK]
+                                 socket-utf8 .........................[OK]
+                                 stdin ...............................[OK]
+                                 stdin-utf8 ..........................[OK]
 
  * 11-ManualBufferFilling:
 
     Manual Buffer Filling (w/o Converter)
-        11-ManualBufferFilling.sh feeder-converter .................[FAIL]
-                                  feeder-plain .....................[FAIL]
-                                  gavager-converter ................[FAIL]
-                                  gavager-plain ....................[FAIL]
-                                  point-plain ......................[FAIL]
+        11-ManualBufferFilling.sh feeder-converter ...................[OK]
+                                  feeder-plain .......................[OK]
+                                  gavager-converter ..................[OK]
+                                  gavager-plain ......................[OK]
+                                  point-plain ........................[OK]
 
  * 12-EngineEncoding:
 
     Engine Encoding (Example ISO8859-7)
-        12-EngineEncoding.sh iso8859-7 .............................[FAIL]
-                             utf16-be ..............................[FAIL]
-                             utf16-le ..............................[FAIL]
-                             utf8 ..................................[FAIL]
+        12-EngineEncoding.sh iso8859-7 ...............................[OK]
+                             utf16-be ................................[OK]
+                             utf16-le ................................[OK]
+                             utf8 ....................................[OK]
 
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts ...............................[FAIL]
+        13-MultipleLexers.sh asserts .................................[OK]
                              no-asserts ..............................[OK]
 
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+        14-MultipleLexersSameToken.sh asserts ........................[OK]
                                       no-asserts .....................[OK]
 
  * 15-FuzzyMatch:
@@ -682,52 +662,18 @@ demo/C/TEST                                                          <no date>
  * demo/006:
 
     Pseudo Ambiguous Post Conditions
-        07-TrailingPostContext.sh asserts ..........................[FAIL]
+        07-TrailingPostContext.sh asserts ............................[OK]
                                   no-asserts .........................[OK]
 
  * demo/011b:
 
     Engine Encoding UTF16
-        12-EngineEncoding-2nd.sh BE ................................[FAIL]
-                                 LE ................................[FAIL]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 01-Trivial.sh _ asserts
-    [FAIL] 02-ModesAndStuff.sh _ asserts
-    [FAIL] 03-Indentation.sh _ asserts
-    [FAIL] 03-Indentation-2.sh _ asserts
-    [FAIL] 04-ConvertersAndBOM.sh _ BPC=2
-                                \__ BPC=4
-                                \__ BPC=wchar_t
-    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
-                                    \__ BPC=4
-                                    \__ BPC=wchar_t
-    [FAIL] 05-LexerForC.sh _ DEBUG
-                         \__ NDEBUG
-    [FAIL] 08-DeletionAndPriorityMark.sh
-    [FAIL] 10-SocketsAndTerminal.sh _ command-line
-                                  \__ command-line-utf8
-                                  \__ socket
-                                  \__ socket-utf8
-                                  \__ stdin
-                                  \__ stdin-utf8
-    [FAIL] 11-ManualBufferFilling.sh _ feeder-converter
-                                   \__ feeder-plain
-                                   \__ gavager-converter
-                                   \__ gavager-plain
-                                   \__ point-plain
-    [FAIL] 12-EngineEncoding.sh _ iso8859-7
-                              \__ utf16-be
-                              \__ utf16-le
-                              \__ utf8
-    [FAIL] 13-MultipleLexers.sh _ asserts
-    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
-    [FAIL] 07-TrailingPostContext.sh _ asserts
-    [FAIL] 12-EngineEncoding-2nd.sh _ BE
-                                  \__ LE
+        12-EngineEncoding-2nd.sh BE ..................................[OK]
+                                 LE ..................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -833,7 +779,7 @@ demo/Cpp/TEST                                                        <no date>
 
     Engine Encoding (Example ISO8859-7)
         12-EngineEncoding.sh iso8859-7 ...............................[OK]
-                             utf16-be ..............................[FAIL]
+                             utf16-be ................................[OK]
                              utf16-le ................................[OK]
                              utf8 ....................................[OK]
 
@@ -867,12 +813,10 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 12-EngineEncoding.sh _ utf16-be
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1063,23 +1007,21 @@ quex/TESTS/bof-eos-context/TEST                                      <no date>
                                                                                
 quex/TESTS/code/TEST                                                 <no date>
 -------------------------------------------------------------------------------
- * 
-        tmp.sh .............................................[NO GOOD FILE]
  * Check that 'Lexeme' macro is not used.
         no-use-of-lexeme-macro.sh ....................................[OK]
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ..............................................[FAIL]
+        git-status.sh ................................................[OK]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ......................................[TIME_OUT]
+        pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
-        include_guard.py convention ................................[FAIL]
+        include_guard.py convention ..................................[OK]
  * Main data member consistency for C and C++
         class-data-member-consistency.sh .............................[OK]
 
@@ -1087,15 +1029,10 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] tmp.sh
-    [FAIL] git-status.sh
-    [FAIL] pyflakes-check.sh
-    [FAIL] include_guard.py _ convention
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -2279,7 +2216,7 @@ quex/output/core/TEST                                                <no date>
                                   Cpp-PathUniform-CG .................[OK]
                                   Cpp-Template .......................[OK]
                                   Cpp-Template-CG ....................[OK]
-                                  Cpp_StrangeStream ................[FAIL]
+                                  Cpp_StrangeStream ..................[OK]
     No Backward Reload -- Precondition at Border
         test-no-backward-reloading.py ANSI-C .........................[OK]
                                       ANSI-C-ASSERTS .................[OK]
@@ -2294,7 +2231,7 @@ quex/output/core/TEST                                                <no date>
                                       Cpp-PathUniform-CG .............[OK]
                                       Cpp-Template ...................[OK]
                                       Cpp-Template-CG ................[OK]
-                                      Cpp_StrangeStream ............[FAIL]
+                                      Cpp_StrangeStream ..............[OK]
 
  * CONTINUE:
 
@@ -2310,7 +2247,7 @@ quex/output/core/TEST                                                <no date>
                                         Cpp-PathUniform-CG ...........[OK]
                                         Cpp-Template .................[OK]
                                         Cpp-Template-CG ..............[OK]
-                                        Cpp_StrangeStream ..........[FAIL]
+                                        Cpp_StrangeStream ............[OK]
 
  * Post Conditions:
 
@@ -2326,7 +2263,7 @@ quex/output/core/TEST                                                <no date>
                                   Cpp-PathUniform-CG .................[OK]
                                   Cpp-Template .......................[OK]
                                   Cpp-Template-CG ....................[OK]
-                                  Cpp_StrangeStream ................[FAIL]
+                                  Cpp_StrangeStream ..................[OK]
     Part I
         test-post-conditions.py ANSI-C ...............................[OK]
                                 ANSI-C-CG ............................[OK]
@@ -2350,7 +2287,7 @@ quex/output/core/TEST                                                <no date>
                                  Cpp-PathUniform-CG ..................[OK]
                                  Cpp-Template ........................[OK]
                                  Cpp-Template-CG .....................[OK]
-                                 Cpp_StrangeStream .................[FAIL]
+                                 Cpp_StrangeStream ...................[OK]
     Part 2
         test-pre-conditions-2.py ANSI-C ..............................[OK]
                                  ANSI-C-CG ...........................[OK]
@@ -2363,7 +2300,7 @@ quex/output/core/TEST                                                <no date>
                                  Cpp-PathUniform-CG ..................[OK]
                                  Cpp-Template ........................[OK]
                                  Cpp-Template-CG .....................[OK]
-                                 Cpp_StrangeStream .................[FAIL]
+                                 Cpp_StrangeStream ...................[OK]
 
  * Pre- and Post- Conditions:
 
@@ -2379,7 +2316,7 @@ quex/output/core/TEST                                                <no date>
                                    Cpp-PathUniform-CG ................[OK]
                                    Cpp-Template ......................[OK]
                                    Cpp-Template-CG ...................[OK]
-                                   Cpp_StrangeStream ...............[FAIL]
+                                   Cpp_StrangeStream .................[OK]
 
  * Pre-conditions:
 
@@ -2404,7 +2341,7 @@ quex/output/core/TEST                                                <no date>
                                                  Cpp-Path-CG .........[OK]
                                                  Cpp-Template ........[OK]
                                                  Cpp-Template-CG .....[OK]
-                                                 Cpp_StrangeStream .[FAIL]
+                                                 Cpp_StrangeStream ...[OK]
     Part II
         test-pseudo_ambiguous_post_conditions-2.py ANSI-C ............[OK]
                                                    ANSI-C-CG .........[OK]
@@ -2415,7 +2352,7 @@ quex/output/core/TEST                                                <no date>
                                                    Cpp-Path-CG .......[OK]
                                                    Cpp-Template ......[OK]
                                                    Cpp-Template-CG ...[OK]
-                                                   Cpp_StrangeStream [FAIL]
+                                                   Cpp_StrangeStream .[OK]
 
  * Simple:
 
@@ -2431,7 +2368,7 @@ quex/output/core/TEST                                                <no date>
                         Cpp-PathUniform-CG ...........................[OK]
                         Cpp-Template .................................[OK]
                         Cpp-Template-CG ..............................[OK]
-                        Cpp_StrangeStream ..........................[FAIL]
+                        Cpp_StrangeStream ............................[OK]
     Keywords 'for', 'forest', 'forester', and 'formidable'
         test-simple-5.py ANSI-C ......................................[OK]
                          ANSI-C-CG ...................................[OK]
@@ -2442,7 +2379,7 @@ quex/output/core/TEST                                                <no date>
                          Cpp-Path-CG .................................[OK]
                          Cpp-Template ................................[OK]
                          Cpp-Template-CG .............................[OK]
-                         Cpp_StrangeStream .........................[FAIL]
+                         Cpp_StrangeStream ...........................[OK]
     Maximum Length Match
         test-simple-2.py ANSI-C ......................................[OK]
                          ANSI-C-CG ...................................[OK]
@@ -2455,7 +2392,7 @@ quex/output/core/TEST                                                <no date>
                          Cpp-PathUniform-CG ..........................[OK]
                          Cpp-Template ................................[OK]
                          Cpp-Template-CG .............................[OK]
-                         Cpp_StrangeStream .........................[FAIL]
+                         Cpp_StrangeStream ...........................[OK]
     Reload Init State
         test-continue-without-return-2.py ANSI-C .....................[OK]
                                           ANSI-C-CG ..................[OK]
@@ -2483,7 +2420,7 @@ quex/output/core/TEST                                                <no date>
                        Cpp-PathUniform-CG ............................[OK]
                        Cpp-Template ..................................[OK]
                        Cpp-Template-CG ...............................[OK]
-                       Cpp_StrangeStream ...........................[FAIL]
+                       Cpp_StrangeStream .............................[OK]
 
  * Single DFA_State:
 
@@ -2494,24 +2431,10 @@ quex/output/core/TEST                                                <no date>
                                          B-UTF8 ......................[OK]
                                          C ...........................[OK]
                                          C-UTF8 ......................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-position_adaption.py _ Cpp_StrangeStream
-    [FAIL] test-no-backward-reloading.py _ Cpp_StrangeStream
-    [FAIL] test-continue-without-return.py _ Cpp_StrangeStream
-    [FAIL] test-post-conditions-2.py _ Cpp_StrangeStream
-    [FAIL] test-pre-conditions-3.py _ Cpp_StrangeStream
-    [FAIL] test-pre-conditions-2.py _ Cpp_StrangeStream
-    [FAIL] test-pre-post-condition.py _ Cpp_StrangeStream
-    [FAIL] test-pseudo_ambiguous_post_conditions.py _ Cpp_StrangeStream
-    [FAIL] test-pseudo_ambiguous_post_conditions-2.py _ Cpp_StrangeStream
-    [FAIL] test-bol-eol.py _ Cpp_StrangeStream
-    [FAIL] test-simple-5.py _ Cpp_StrangeStream
-    [FAIL] test-simple-2.py _ Cpp_StrangeStream
-    [FAIL] test-simple.py _ Cpp_StrangeStream
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                    Code Base                                   
@@ -2697,14 +2620,13 @@ quex/code_base/quex/byte_loader/TEST                                 <no date>
                         stringstream-basic ...........................[OK]
                         stringstream-init-pos ........................[OK]
                         wifstream-basic ..............................[OK]
-                        wifstream-init-pos ..................[MAKE FAILED]
+                        wifstream-init-pos ...........................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] test-stream.exe _ StrangeStream-init-pos
-                         \__ wifstream-init-pos
 ===============================================================================
                                                                                
                             DFA related Algorithms                             
@@ -3034,7 +2956,7 @@ quex/engine/state_machine/transformation/TEST                        <no date>
 quex/output/languages/cpp/TEST                                       <no date>
 -------------------------------------------------------------------------------
  * Files for Packaging vs. Files in Code Base
-        package-file-db.py .........................................[FAIL]
+        package-file-db.py ...........................................[OK]
  * Name and Namespace Replacement
         name_replacement.py C ........................................[OK]
                             C++ ......................................[OK]
@@ -3079,12 +3001,10 @@ quex/output/languages/cpp/TEST                                       <no date>
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] package-file-db.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                        Code Generation for Graphviz/Dot                        
@@ -3351,25 +3271,18 @@ quex/code_base/buffer/TESTS/navigation/TEST                          <no date>
         test-Plain-4-2.exe linear ....................................[OK]
                            stepping ..................................[OK]
     LexatomLoader_Plain wiostream (BPC=4, FALLBACK=0)
-        test-Plain-wiostream-wchar_t-0.exe linear .............[NO OUTPUT]
-                                           stepping ...........[NO OUTPUT]
+        test-Plain-wiostream-wchar_t-0.exe linear ....................[OK]
+                                           stepping ..................[OK]
     LexatomLoader_Plain wiostream (BPC=4, FALLBACK=1)
-        test-Plain-wiostream-wchar_t-1.exe linear .............[NO OUTPUT]
-                                           stepping ...........[NO OUTPUT]
+        test-Plain-wiostream-wchar_t-1.exe linear ....................[OK]
+                                           stepping ..................[OK]
     LexatomLoader_Plain wiostream (BPC=4, FALLBACK=2)
-        test-Plain-wiostream-wchar_t-2.exe linear .............[NO OUTPUT]
-                                           stepping ...........[NO OUTPUT]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-Plain-wiostream-wchar_t-0.exe _ linear
-                                            \__ stepping
-    [FAIL] test-Plain-wiostream-wchar_t-1.exe _ linear
-                                            \__ stepping
-    [FAIL] test-Plain-wiostream-wchar_t-2.exe _ linear
-                                            \__ stepping
+        test-Plain-wiostream-wchar_t-2.exe linear ....................[OK]
+                                           stepping ..................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                            IConv Converter Interface                           
@@ -3698,7 +3611,6 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
-    [NO GOOD FILE] tmp.sh
     [NO GOOD FILE] test-stream.exe _ StrangeStream-init-pos
 ===============================================================================
 
@@ -3706,12 +3618,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-        6  240   [FAIL] TEST                                                          
-       33  59    [FAIL] demo/C/TEST                                                   
-        1  59    [FAIL] ..../Cpp/TEST                                                 
-       12  19    [FAIL] ..../TEST                                                     
+           240     [OK] TEST                                                          
+           59      [OK] demo/C/TEST                                                   
+           59      [OK] ..../Cpp/TEST                                                 
+           19      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        4  11    [FAIL] ........../code/TEST                                          
+           10      [OK] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3735,11 +3647,11 @@ SUMMARY:
            18      [OK] ............../buffer/TESTS/load/TEST                         
            11      [OK] .........................../misc/TEST                         
            26      [OK] .........................../move/TEST                         
-        6  96    [FAIL] .........................../navigation/TEST                   
+           96      [OK] .........................../navigation/TEST                   
            5       [OK] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
            10      [OK] ............../lexeme_converter/TEST                          
-        2  31    [FAIL] ............../quex/byte_loader/TEST                          
+        1  31    [FAIL] ............../quex/byte_loader/TEST                          
            12      [OK] .................../converter/iconv/TEST                      
            12      [OK] ............................./icu/TEST                        
            3       [OK] ............../token/TEST                                     
@@ -3764,17 +3676,17 @@ SUMMARY:
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
            36      [OK] ........../regular_expression/TEST                            
-       13  208   [FAIL] ..../output/core/TEST                                         
+           208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
-        1  33    [FAIL] .........../languages/cpp/TEST                                
+           33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _____   ___            
-    |  ___|_ _(_) |___     |___  | ( _ )     __  __
-    | |_ / _` | | / __|       / /  / _ \     \ \/ /
-    |  _| (_| | | \__ \      / /  | (_) |     >  < 
-    |_|  \__,_|_|_|___/     /_/    \___/     /_/\_\
-                                                                   (1851 tests)
+     _____     _ _        ___                 
+    |  ___|_ _(_) |___   / _ \ _ __   ___ ___ 
+    | |_ / _` | | / __| | | | | '_ \ / __/ _ \
+    |  _| (_| | | \__ \ | |_| | | | | (_|  __/
+    |_|  \__,_|_|_|___/  \___/|_| |_|\___\___|
+                                                                   (1850 tests)
 
 ===============================================================================
