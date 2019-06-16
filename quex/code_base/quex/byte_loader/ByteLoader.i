@@ -84,7 +84,7 @@ QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_
 
     /* Current implementation: only load a multiple of 'chunk_size_in_bytes'.
      * => only seek to positions which are multiples of 'chunk_size_in_bytes'.*/
-    __quex_assert(ReadByteIdx % me->chunk_size_in_bytes == 0);
+    __quex_assert(ReadByteIdx % (QUEX_TYPE_STREAM_POSITION)me->chunk_size_in_bytes == 0);
 
     /* "x < 0": 
      * expressed in a safe manner for any integer type, signed or unsigned:  */

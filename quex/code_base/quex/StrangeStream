@@ -10,8 +10,7 @@ $$INC: quex/compatibility/stdint.h$$
 
 QUEX_NAMESPACE_MAIN_OPEN
 
-template <class StdStreamType> class StrangeStream : 
-    public std::basic_istream<typename StdStreamType::char_type, typename StdStreamType::traits_type> {
+template <class StdStreamType> class StrangeStream  {
 /* PURPOSE: Implementing a class that does not increment the stream position
  * according to the number of bytes being transferred. Instead, it increments
  * it deterministically in a strange manner.
@@ -49,9 +48,9 @@ public:
 
     StrangeStream(StdStreamType*);
 
-    pos_type   tellg();
-    void       seekg(pos_type);
-    void       read(char_type* buffer, size_t Size);
+    pos_type   tellg()                              { return __map_real_to_strange_position(sh->tellg()); }
+    void       seekg(pos_type P)                    { sh->seekg(__map_strange_to_real_position(P)); }
+    void       read(char_type* buffer, size_t Size) { sh->read(buffer, Size); }
     
     size_t gcount()      { return sh->gcount(); }
     bool   eof() const   { return sh->eof(); }
@@ -103,20 +102,6 @@ StrangeStream<StdStreamType>::__map_strange_to_real_position(typename StrangeStr
         if( strange_pos > Pos ) return i;
     }
 }
-
-TEMPLATE_IN typename StrangeStream<StdStreamType>::pos_type
-StrangeStream<StdStreamType>::tellg()
-{ return __map_real_to_strange_position(sh->tellg()); }
-
-TEMPLATE_IN void
-StrangeStream<StdStreamType>::seekg(typename StrangeStream<StdStreamType>::pos_type Position)
-{ sh->seekg(__map_strange_to_real_position(Position)); }
-
-TEMPLATE_IN void   
-StrangeStream<StdStreamType>::read(typename StrangeStream<StdStreamType>::char_type* buffer, size_t Size)
-{ sh->read(buffer, Size); }
-
-
 
 #   undef TEMPLATE_IN
 QUEX_NAMESPACE_MAIN_CLOSE

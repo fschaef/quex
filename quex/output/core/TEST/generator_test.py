@@ -732,7 +732,7 @@ test_program_db = {
 
         istringstream                  istr("$$TEST_STRING$$");
         StrangeStream<istringstream>*  strange_stream = new StrangeStream<istringstream>(&istr);
-        quex::ByteLoader*              byte_loader = quex::ByteLoader_stream_new<char>(strange_stream);
+        quex::ByteLoader*              byte_loader = quex::ByteLoader_stream_new<StrangeStream<istringstream> >(strange_stream);
 
         $$COMPUTED_GOTOS_CHECK$$;
         lexer_state = TestAnalyzer::from_ByteLoader(byte_loader, 0x0);

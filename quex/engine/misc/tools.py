@@ -1,7 +1,7 @@
 from quex.engine.misc.enum  import Enum
 from quex.DEFINITIONS       import QUEX_PATH
 
-from   itertools   import izip, islice, chain, combinations
+from   itertools   import izip, islice, combinations
 import functools
 from   operator    import iconcat
 from   collections import deque

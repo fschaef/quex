@@ -77,14 +77,14 @@ main(int argc, char** argv)
     hwut_if_choice("StrangeStream-basic") {
         std::ifstream                  fstr("test.txt", std::ios::in);
         StrangeStream<std::ifstream>*  sh = new StrangeStream<std::ifstream>(&fstr);
-        quex::ByteLoader*              me = new quex::ByteLoader_stream<std::istream>(sh, false);
+        quex::ByteLoader*              me = new quex::ByteLoader_stream<StrangeStream<std::ifstream> >(sh, false);
 
         verify_basic_functionality(me, E_TestFileID_test_txt);
     }
     hwut_if_choice("StrangeStream-init-pos") { 
         std::ifstream                  fstr("test.txt", std::ios::in);
         StrangeStream<std::ifstream>*  sh = new StrangeStream<std::ifstream>(&fstr);
-        quex::ByteLoader*              me = new quex::ByteLoader_stream<std::istream>(sh, false);
+        quex::ByteLoader*              me = new quex::ByteLoader_stream<StrangeStream<std::ifstream> >(sh, false);
 
         hwut_verify(quex::ByteLoader_stream_new_from_file_name<char>("not-existing-file.txt") == (quex::ByteLoader*)0);
         hwut_verify(quex::ByteLoader_stream_new((std::wifstream*)0) == (quex::ByteLoader*)0);
