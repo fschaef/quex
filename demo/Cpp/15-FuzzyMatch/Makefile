@@ -1,4 +1,4 @@
-all: vowel_tolerance dna_statistics spelling measure_edit_distance
+all: vowel_tolerance dna_statistics spelling # measure_edit_distance
 
 CC := g++ -Wall -Werror
 
@@ -19,4 +19,4 @@ measure_edit_distance: measure_edit_distance.cpp measure_edit_distance.qx
 	$(CC)  -I. $< EdLex/EdLex.cpp -o $@ -ggdb
 	
 clean:
-	rm -rf vowel_tolerance TolerantLex dna_statistics DnaLex spelling SpellLex build
+	rm -rf vowel_tolerance TolerantLex dna_statistics DnaLex spelling SpellLex build EdLex measure_edit_distance

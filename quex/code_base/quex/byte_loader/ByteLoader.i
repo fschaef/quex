@@ -26,7 +26,6 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
                      bool                       BinaryModeF,
                      size_t                     ChunkSizeInBytes,
                      QUEX_TYPE_STREAM_POSITION  ChunkPositionOfReadByteIdxZero,
-                     QUEX_TYPE_STREAM_POSITION  (*tell)(QUEX_GNAME_LIB(ByteLoader)* me),
                      void                       (*seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos),
                      size_t                     (*load)(QUEX_GNAME_LIB(ByteLoader)*, void*, const size_t, bool*),
                      void                       (*destruct)(QUEX_GNAME_LIB(ByteLoader)*),
@@ -38,7 +37,6 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
     me->seek               = QUEX_GNAME_LIB(ByteLoader_seek);
     me->load               = QUEX_GNAME_LIB(ByteLoader_load);
     me->print_this         = QUEX_GNAME_LIB(ByteLoader_print_this);
-    me->derived.tell       = tell;
     me->derived.seek       = seek;
     me->derived.load       = load;
     me->derived.print_this = print_this;
@@ -58,7 +56,7 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
 QUEX_TYPE_STREAM_POSITION
 QUEX_NAME_LIB(ByteLoader_tell)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
-    return me->read_byte_i; /* me->derived.tell(me); */
+    return me->read_byte_i; 
 }
 
 void

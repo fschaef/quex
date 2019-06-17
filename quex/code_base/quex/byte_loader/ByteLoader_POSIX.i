@@ -8,7 +8,6 @@ $$INC: quex/byte_loader/ByteLoader_POSIX$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-extern QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern void                       QUEX_NAME_LIB(ByteLoader_POSIX_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        QUEX_TYPE_STREAM_POSITION Pos);
 extern size_t                     QUEX_NAME_LIB(ByteLoader_POSIX_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
@@ -90,7 +89,6 @@ QUEX_NAME_LIB(ByteLoader_POSIX_construct)(QUEX_GNAME_LIB(ByteLoader_POSIX)* me, 
     QUEX_GNAME_LIB(ByteLoader_construct)(&QUEX_BASE, true,
                                     /* ChunkSizeInBytes */ 1,
                                     /* ChunkPositionOfReadByteIdxZero */ chunk_position_zero,
-                                    QUEX_GNAME_LIB(ByteLoader_POSIX_tell),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_seek),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_load),
                                     QUEX_GNAME_LIB(ByteLoader_POSIX_destruct),
@@ -109,15 +107,6 @@ QUEX_NAME_LIB(ByteLoader_POSIX_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
         close(me->fd);
         me->fd = -1;
     }
-}
-
-QUEX_TYPE_STREAM_POSITION    
-QUEX_NAME_LIB(ByteLoader_POSIX_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)            
-{ 
-    QUEX_GNAME_LIB(ByteLoader_POSIX)* me = (QUEX_GNAME_LIB(ByteLoader_POSIX)*)(alter_ego);
-    /* Use 'lseek(current position + 0)' to get the current position.        */
-    if( me->fd == -1 ) { return (QUEX_TYPE_STREAM_POSITION)0; }
-    return (QUEX_TYPE_STREAM_POSITION)lseek(me->fd, 0, SEEK_CUR); 
 }
 
 void                      

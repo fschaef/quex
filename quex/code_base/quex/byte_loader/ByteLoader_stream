@@ -40,7 +40,6 @@ QUEX_NAME_LIB(ByteLoader_stream_construct_from_file_name)(QUEX_NAME_LIB(ByteLoad
 //_____________________________________________________________________________
 // TEMPLATE IMPLEMENTATION (inline functions done in header)
 //
-template <class StreamT> inline QUEX_TYPE_STREAM_POSITION  QUEX_NAME_LIB(ByteLoader_stream_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
 template <class StreamT> inline void                       QUEX_NAME_LIB(ByteLoader_stream_seek)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                                                     QUEX_TYPE_STREAM_POSITION   Pos);
 template <class StreamT> inline size_t                     QUEX_NAME_LIB(ByteLoader_stream_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
@@ -151,7 +150,6 @@ QUEX_NAME_LIB(ByteLoader_stream_construct)(QUEX_GNAME_LIB(ByteLoader_stream)<Str
     QUEX_GNAME_LIB(ByteLoader_construct)(me, BinaryModeF,
                                          /* ChunkSizeInBytes */ sizeof(typename StreamT::char_type),
                                          chunk_position_zero,
-                                         QUEX_GNAME_LIB(ByteLoader_stream_tell)<StreamT>,
                                          QUEX_GNAME_LIB(ByteLoader_stream_seek)<StreamT>,
                                          QUEX_GNAME_LIB(ByteLoader_stream_load)<StreamT>,
                                          QUEX_GNAME_LIB(ByteLoader_stream_destruct)<StreamT>,
@@ -182,22 +180,6 @@ QUEX_NAME_LIB(ByteLoader_stream_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
         delete me->input_handle;
         me->input_handle = nullptr;
     }
-}
-
-/* The 'char_type' of a stream determines the atomic size of elements which are
- * read from the stream. It is unrelated to QUEX_TYPE_LEXATOM which
- * determines the size of a buffer element.                                  */
-template <class StreamT>  QUEX_TYPE_STREAM_POSITION    
-QUEX_NAME_LIB(ByteLoader_stream_tell)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)            
-{ 
-    QUEX_GNAME_LIB(ByteLoader_stream)<StreamT>* me = (QUEX_GNAME_LIB(ByteLoader_stream)<StreamT>*)alter_ego;
-
-    /* 'tell' might be called without input handle. */
-    if( ! me->input_handle ) return (QUEX_TYPE_STREAM_POSITION)-1;
-
-    typename StreamT::pos_type       Position = me->input_handle->tellg();
-
-    return (QUEX_TYPE_STREAM_POSITION)(Position); 
 }
 
 template <class StreamT>  inline void                      
