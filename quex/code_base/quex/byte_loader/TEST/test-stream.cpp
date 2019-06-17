@@ -88,7 +88,7 @@ main(int argc, char** argv)
 
         hwut_verify(quex::ByteLoader_stream_new_from_file_name<char>("not-existing-file.txt") == (quex::ByteLoader*)0);
         hwut_verify(quex::ByteLoader_stream_new((std::wifstream*)0) == (quex::ByteLoader*)0);
-        initial_position(me, 9087 * 4);
+        initial_position(me, 100);
     }
 
     return 0;
