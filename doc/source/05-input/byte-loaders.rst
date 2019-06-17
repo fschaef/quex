@@ -25,10 +25,19 @@ provides data. The required API is specified as a base class/struct
 
     TODO: Figure
 
-The byte loader interface, mainly, implements the functions *tell()* the
-delivers current position in the stream to be read, *seek()* that navigates to
-a specific position, and *load()* which reads a chunk of data from an input
-source. The set of byte loaders delivered along with Quex, is shown in table
+A byte loader provides data in the form of a byte stream. The position of a
+byte in the stream is denoted as an integer, where zero indicates the first
+position. If a byte at position *i* is followed by another byte, then the
+latter is associated with position *i+1*. This very essential feature seems
+trivial. However, in the context of general I/O libraries its implementation
+required extra effort [#f0]_. In analogy to C-arrays, a byte's *position* may also be
+called a byte's *index*.
+
+The byte loader interface, mainly, implements the functions *tell()* 
+which delivers the intex of the next byte to be loaded from the stream.
+*seek()* sets a specific load position. *load()* loads a consecutive 
+sequence of bytes from the stream starting at the byte with the current byte index. 
+The set of byte loaders delivered along with Quex, is shown in table
 :ref:`tab_byte_loaders`. Their according APIs are either identical or close to
 the 'tell-seek-load' scheme. Implementations of a ``ByteLoader`` derivate
 are, therefore, trivial and creating a new customized derivate is likely to be
@@ -389,6 +398,12 @@ for reading and stream navigation are sufficient to provide the lexatom loader
 with content, as explained in the upcoming section.
 
 .. rubric:: Footnotes
+
+   [#f0] Examples, where this does not hold are C-Standard library I/O
+         functions when a file is not opened in binary mode in the 
+         context of DOS vs. Unix newline definitions. Also, C++ streams
+         with ``imbue``-ed decoders may behave anything but linear or
+         sequential with respect to an input's position.
 
    [#f1] Section :ref:`sec_manual_buffer_filling` explains manual buffer
          filling, i.e. where user interaction is required.
