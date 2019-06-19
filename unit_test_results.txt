@@ -294,7 +294,7 @@ TEST                                                                 <no date>
  * prade2p:
 
     2914877 0.47.3 RE Exception on [10000-10FFFF]
-        bug-2914877.sh ...............................................[OK]
+        bug-2914877.sh .............................................[FAIL]
 
  * rami-al-rafou:
 
@@ -491,10 +491,12 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-2914877.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -781,7 +783,7 @@ demo/Cpp/TEST                                                        <no date>
         12-EngineEncoding.sh iso8859-7 ...............................[OK]
                              utf16-be ................................[OK]
                              utf16-le ................................[OK]
-                             utf8 ....................................[OK]
+                             utf8 ..................................[FAIL]
 
  * 13-MultipleLexers:
 
@@ -813,10 +815,12 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 12-EngineEncoding.sh _ utf8
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1012,7 +1016,7 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ................................................[OK]
+        git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .......................................[OK]
@@ -1021,7 +1025,7 @@ quex/TESTS/code/TEST                                                 <no date>
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
-        include_guard.py convention ..................................[OK]
+        include_guard.py convention ................................[FAIL]
  * Main data member consistency for C and C++
         class-data-member-consistency.sh .............................[OK]
 
@@ -1029,10 +1033,13 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] git-status.sh
+    [FAIL] include_guard.py _ convention
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -2954,7 +2961,7 @@ quex/engine/state_machine/transformation/TEST                        <no date>
 quex/output/languages/cpp/TEST                                       <no date>
 -------------------------------------------------------------------------------
  * Files for Packaging vs. Files in Code Base
-        package-file-db.py ...........................................[OK]
+        package-file-db.py .........................................[FAIL]
  * Name and Namespace Replacement
         name_replacement.py C ........................................[OK]
                             C++ ......................................[OK]
@@ -2999,10 +3006,12 @@ quex/output/languages/cpp/TEST                                       <no date>
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] package-file-db.py
 ===============================================================================
                                                                                
                        Code Generation for Graphviz/Dot                        
@@ -3615,12 +3624,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           240     [OK] TEST                                                          
+        1  240   [FAIL] TEST                                                          
            59      [OK] demo/C/TEST                                                   
-           59      [OK] ..../Cpp/TEST                                                 
+        1  59    [FAIL] ..../Cpp/TEST                                                 
            19      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-           10      [OK] ........../code/TEST                                          
+        2  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3675,15 +3684,15 @@ SUMMARY:
            36      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
-           33      [OK] .........../languages/cpp/TEST                                
+        1  33    [FAIL] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     ___  _ _   _  __                        _      _ 
-    / _ \| | | | |/ /___  _ __ _ __ ___  ___| |_   | |
-   | | | | | | | ' // _ \| '__| '__/ _ \/ __| __|  | |
-   | |_| | | | | . \ (_) | |  | | |  __/ (__| |_   |_|
-    \___/|_|_| |_|\_\___/|_|  |_|  \___|\___|\__|  (_)
+     _____     _ _          ____             
+    |  ___|_ _(_) |___     | ___|      __  __
+    | |_ / _` | | / __|    |___ \      \ \/ /
+    |  _| (_| | | \__ \     ___) |      >  < 
+    |_|  \__,_|_|_|___/    |____/      /_/\_\
                                                                    (1850 tests)
 
 ===============================================================================

@@ -58,8 +58,8 @@ $$INC: quex/MemoryManager$$
 }
 #endif
 
-QUEX_CLASS_BEGIN(ByteLoader_Probe,ByteLoader)
-    $$<Cpp>QUEX_NAME_LIB(ByteLoader_Probe)(QUEX_NAME_LIB(ByteLoader*);$$
+QUEX_CLASS_BEGIN(ByteLoader_Monitor,ByteLoader)
+    $$<Cpp>QUEX_NAME_LIB(ByteLoader_Monitor)(QUEX_NAME_LIB(ByteLoader*);$$
 
     QUEX_GNAME_LIB(ByteLoader)* source;
 
@@ -74,24 +74,24 @@ QUEX_CLASS_BEGIN(ByteLoader_Probe,ByteLoader)
     void*     reference_object; /* User specified reference object.           */
     
     /* User callbacks:                                                        */
-    QUEX_TYPE_STREAM_POSITION (*on_tell)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*  me,
+    QUEX_TYPE_STREAM_POSITION (*on_tell)(struct QUEX_GNAME_LIB(ByteLoader_Monitor_tag)*  me,
                                          QUEX_TYPE_STREAM_POSITION                Position);
 
-    void                      (*on_seek)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)* me, 
+    void                      (*on_seek)(struct QUEX_GNAME_LIB(ByteLoader_Monitor_tag)* me, 
                                          QUEX_TYPE_STREAM_POSITION Pos);
 
-    size_t                    (*on_before_load)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*, 
+    size_t                    (*on_before_load)(struct QUEX_GNAME_LIB(ByteLoader_Monitor_tag)*, 
                                                 const size_t ByteN);
 
-    size_t                    (*on_after_load)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*, 
+    size_t                    (*on_after_load)(struct QUEX_GNAME_LIB(ByteLoader_Monitor_tag)*, 
                                                void*        buffer, 
                                                const size_t LoadedN, 
                                                bool*        end_of_stream_f);
-    void                      (*on_destruct)(struct QUEX_GNAME_LIB(ByteLoader_Probe_tag)*);
+    void                      (*on_destruct)(struct QUEX_GNAME_LIB(ByteLoader_Monitor_tag)*);
 
-QUEX_CLASS_END(ByteLoader_Probe)
+QUEX_CLASS_END(ByteLoader_Monitor)
 
-extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Probe_new)(QUEX_GNAME_LIB(ByteLoader)* source,
+extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Monitor_new)(QUEX_GNAME_LIB(ByteLoader)* source,
                                                                           void*                       reference_object);
 
 QUEX_NAMESPACE_QUEX_CLOSE

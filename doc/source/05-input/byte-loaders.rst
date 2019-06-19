@@ -6,7 +6,7 @@ way to a lexatom loader.  A byte loader can load consecutive equal-sized byte
 chunks into a memory section. Naturally, a chunk is of one byte in size.
 However, there are APIs where bytes can only be loaded in terms of two or even
 four bytes [#f0]_. Despite being possibly only able to load chunks, a byte
-loader associates each byte it loads with a *byte index*, or a position. The
+loader associates each byte it loads with a *byte index*, or a *position*. The
 byte index of the first byte in the stream is *zero*. For any two consecutive
 bytes it holds that if the position of the front byte is *i*, the position of
 the subsequent byte is *i+1* [#f1]_. The granularity of positioning, however,
@@ -41,7 +41,7 @@ along with Quex, is shown in table :ref:`tab_byte_loaders`.
     ``ByteLoader_stream``    C++ Standard I/O for type ``char``.
     ``ByteLoader_wstream``   C++ Standard I/O for type ``wchar_t``.
     ``ByteLoader_Memory``    Fast loading from plain memory.
-    ``ByteLoader_Probe``     Pass through and probe.
+    ``ByteLoader_Monitor``   Pass through and monitor interactions.
    ======================== ============================================
 
 A byte loader is best allocated and initialized with a the *new* functions
@@ -67,7 +67,7 @@ In general, a byte loader takes over ownership over any non-constant argument
 passed to the constructor or new function. That is for example, file handles
 are being closed upon a byte loader's destruction. The user must not close any
 file handle being plugged into a byte loader. Stream handles are closed,
-destructed and de-allocated in the same way.  The ``ByteLoader_Probe``
+destructed and de-allocated in the same way.  The ``ByteLoader_Monitor``
 takes another byte loader to be monitored. This monitored byte loader is
 destructed along with a the probe byte loader's destructor call.  However,
 the ``ByteLoader_Memory`` behaves differently! It does not dare to
@@ -126,48 +126,52 @@ implementation of a ``ByteLoader`` basically passes arguments through to
 low-level APIs and returns what the low-level API returns.
 
 
-``ByteLoader_Probe``
+``ByteLoader_Monitor``
 ====================
 
-The byte loading process can be probed by means of a ``ByteLoader_Probe``.  For
-that, a byte loader ``ByteLoader_XYZ`` to be probed must be replaced by a
-``ByteLoader_Probe`` object that comprises a ``ByteLoader_XYZ``. The probing
+The byte loading process can be monitored by means of a ``ByteLoader_Monitor``.
+For that, a byte loader ``ByteLoader_XYZ`` to be probed must be replaced by a
+``ByteLoader_Monitor`` object that inhibits a ``ByteLoader_XYZ``. The probing
 byte loader satisfies the calls to ``tell()``, ``seek()``, and ``load()`` by
 calling the referred byte loader's API. However, a call to any of these
 functions triggers the call to customizable callback functions. By means of
 these callbacks the byte loading interactions can be monitored and possibly
-distorted. These features make it is a useful tool for tracing and
-testing of a low-level functionality that completely takes place behind 
-the scenes.
+distorted (for testing purposes). These features make it is a useful tool for
+tracing and testing of a low-level functionality that completely takes place
+behind the scenes. The ``_new`` function is
 
-.. function:: LEXER_ByteLoader_Probe_construct)(me, ByteLoader* source, void* reference_object);
-.. function:: LEXER_ByteLoader_Probe_new)(ByteLoader* source, void* reference_object);
+.. function:: quex::ByteLoader_Monitor_new)(ByteLoader* subject, void* reference_object);
 
-   Create a byte loader that mimics the byte loader ``source``. The ``source``
-   byte loader is exclusively owned by the probing byte loader. Optionally,
-   a pointer to a reference object may be passed, or ``NULL``. The member
-   callback functions can access this object as ``me->reference_object``.
+    The function creates a byte loader that mimics the byte loader ``subject``.
+    The monitoring byte loader takes over the ownership over the ``subject``.
+    Optionally, a pointer to a reference object may be passed, or a null
+    pointer. The member callback functions can access this object as
+    ``me->reference_object`` and may cast it to a particular type.
 
-The configurable member function pointers are the following.
+For C, the namespace specifier ``quex::`` is replaced by a prefix ``quex_``. A
+monitoring byte loader contains a set of callback member functions which can be 
+set to trigger upon specific events. They are listed below. ``pos_type`` shall be
+ a placeholder for ``QUEX_TYPE_STREAM_POSITION``. ``me`` is a pointer to the
+ byte loader itself. A function pointer which is not configured, remains a null 
+ pointer and no according reporting action is applied.
 
-.. function:: STREAM_POSITION on_tell(me, STREAM_POSITION Position);
+.. function:: pos_type on_tell(me, pos_type P);
 
-   If set, this function is called upon a call to ``tell()``. 
-   ``Position`` carries the value source's ``tell()`` function returned.
-   The value returned by this function is the position that is finally
-   returned. This might be different from ``Position`` if one desires to
-   simulate deviating behavior.
+   The function is called upon a call to ``tell()``.  ``P`` carries the
+   byte index return by the subject's ``tell()`` function.  The monitoring
+   byte loader finally returns what this callback returns. So, by means of
+   this callback, the return value of ``tell()`` can be controlled.
 
-.. function:: STREAM_POSITION on_seek(me, STREAM_POSITION Position);
+.. function:: pos_type on_seek(me, pos_type P);
 
-   This function is called upon a call to ``seek()``. ``Position`` is 
-   the position that was requested from the caller of ``seek()``. The
-   return value of this function tells what actual position is to be
-   seeked in the input stream.
+   This function is called upon a call to ``seek()`` where ``P`` is 
+   the position that was requested from the caller. This return value
+   of this callback is taken as the actual position to be seeked by 
+   the monitored byte loader.
    
 .. function:: size_t   on_before_load(me, const size_t ByteN);
    
-   When ``load()`` function is called, before the actual load happens. ``ByteN``
+   When ``load()`` function is called, before the load happens. ``ByteN``
    the requested number of bytes. The return value determines the number of
    bytes that will be actually requested.
    
@@ -176,22 +180,21 @@ The configurable member function pointers are the following.
    When ``load()`` finished, this function is called. ``buffer`` is a pointer
    to the memory region to fill. ``LoadedN`` is the number of bytes which the
    ``load()`` loaded. ``end_of_stream_f`` is ``true`` if an end of stream has
-   been detected. This can be modified, if deviation behavior is intended.  The
-   return value of this callback is the number that will be reported to have
-   been loaded.
+   been detected. The return value of this callback is the number that will 
+   be reported to have been loaded.
 
 The following example traces the byte loading process into a file. First, the
 tracing callbacks need to be defined.
 
 .. code-block::cpp
 
-   STREAM_POSITION MyTracer_on_tell(me, STREAM_POSITION Position);
+   pos_type MyTracer_on_tell(me, pos_type Position);
    { 
      FIILE fh = (FILE*)me->reference_object;
      fprintf(fh, "%s: tell() -> %li\n", asciitime(), Position);
      return Position;
    }
-   STREAM_POSITION MyTracer_on_seek(me, STREAM_POSITION Position);
+   pos_type MyTracer_on_seek(me, pos_type Position);
    { 
      FIILE fh = (FILE*)me->reference_object;
      fprintf(fh, "%s: seek() %li\n", asciitime(), Position);
@@ -208,7 +211,7 @@ tracing callbacks need to be defined.
    { 
      FIILE fh = (FILE*)me->reference_object;
      fprintf(fh, "%s: load() loaded %li [bytes]%s\n", asciitime(), LoadedN, 
-             *end_of_stream_f ? " (eof)" : "");
+             *end_of_stream_f ? " (eof)" : "(*)");
      return ByteN;
    }
 
@@ -218,26 +221,26 @@ is created and a byte loading prober is initialized to trace it.
 
 .. code-block:: cpp
 
-   LEXER_ByteLoader* subject  = LEXER_ByteLoader_FILE_new("example.txt", true);
+   quex::_ByteLoader* subject  = quex::_ByteLoader_FILE_new("example.txt", true);
    FILE*             trace_fh = fopen("trace.log", "wb");
-   LEXER_ByteLoader* tracer   = LEXER_ByteLoader_Probe_new(subject, trace_fh);
+   quex::_ByteLoader* monitor  = quex::_ByteLoader_Monitor_new(subject, trace_fh);
 
 All that remains now is to set the member function callbacks to the
 aforementioned functions.
 
 .. code-block:: cpp
 
-   tracer->on_tell        = MyTracer_on_tell;
-   tracer->on_seek        = MyTracer_on_seek;
-   tracer->on_before_load = MyTracer_on_before_load;
-   tracer->on_after_load  = MyTracer_on_after_load;
+   monitor->on_tell        = MyTracer_on_tell;
+   monitor->on_seek        = MyTracer_on_seek;
+   monitor->on_before_load = MyTracer_on_before_load;
+   monitor->on_after_load  = MyTracer_on_after_load;
 
 This probing byte loader can be plugged into the lexical analyzer's
 input chain.
 
 .. code-block:: cpp
 
-   LEXER_from_ByteLoader(&myLexer, tracer, NULL);
+   MyLexer  lexer(monitor, nullptr);
 
 The only interaction that the client has with the lexer is to call the
 ``.receiver()`` member function. All stream navigation, loading and converting
@@ -251,7 +254,7 @@ The byte loader's API
 The byte loader's API towards its input source is indeterminate, so that it may
 be adapted to a large variety of input sources. A byte loader's client is the
 lexatom loader. It interacts with the byte loader throug a specific interface.
-The discussion of ``ByteLoader_Probe`` already revealed the core mechanisms,
+The discussion of ``ByteLoader_Monitor`` already revealed the core mechanisms,
 namely the mandatory procedure of *loading data*, and the optional
 procedure of *input stream navigation*, i.e. reading and setting the
 stream's input position. 
@@ -271,12 +274,12 @@ All are implemented as function pointers in a ``ByteLoader`` struct.
    is detected the flag ``*eos_f`` is set to true. The return value is the number
    of bytes that have been loaded.
 
-.. function:: STREAM_POSITION tell(ByteLoader* me);
+.. function:: pos_type tell(ByteLoader* me);
 
    Returns an integer value indicating the position in the stream from where the
    next loading will happen.
 
-.. function:: void seek(ByteLoader* me, STREAM_POSITION position);
+.. function:: void seek(ByteLoader* me, pos_type position);
 
    Sets the input position in the stream from where the next loading will 
    happen. This function must at least be able to set the stream to 

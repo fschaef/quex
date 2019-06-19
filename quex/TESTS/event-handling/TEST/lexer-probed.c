@@ -2,19 +2,19 @@
 #include<stdio.h>
 
 #include "EHLexer.h"
-#include "quex/code_base/buffer/bytes/ByteLoader_Probe.i"
+#include "quex/code_base/buffer/bytes/ByteLoader_Monitor.i"
 #include "quex/code_base/buffer/bytes/ByteLoader_Memory.i"
 
 #define FLUSH() do { fflush(stdout); fflush(stderr); } while(0)
 
-static size_t self_on_after_load_forward(struct       EHLexer_ByteLoader_Probe_tag*, 
+static size_t self_on_after_load_forward(struct       EHLexer_ByteLoader_Monitor_tag*, 
                                          void*        buffer, 
                                          const size_t LoadedN, 
                                          bool*        end_of_stream_f);
 static QUEX_TYPE_STREAM_POSITION 
-              self_on_seek_backward(struct EHLexer_ByteLoader_Probe_tag* me, 
+              self_on_seek_backward(struct EHLexer_ByteLoader_Monitor_tag* me, 
                                     QUEX_TYPE_STREAM_POSITION            Pos);
-static size_t self_on_after_load_backward(struct EHLexer_ByteLoader_Probe_tag*, 
+static size_t self_on_after_load_backward(struct EHLexer_ByteLoader_Monitor_tag*, 
                                           void*        buffer, 
                                           const size_t LoadedN, 
                                           bool*        end_of_stream_f);
@@ -38,7 +38,7 @@ main(int argc, char** argv)
     extra_t             extra;
 
     EHLexer_ByteLoader_Memory* blm = (EHLexer_ByteLoader_Memory*)EHLexer_ByteLoader_Memory_new(BeginP, EndP);
-    EHLexer_ByteLoader_Probe*  blp = (EHLexer_ByteLoader_Probe*)EHLexer_ByteLoader_Probe_new((EHLexer_ByteLoader*)blm, 
+    EHLexer_ByteLoader_Monitor*  blp = (EHLexer_ByteLoader_Monitor*)EHLexer_ByteLoader_Monitor_new((EHLexer_ByteLoader*)blm, 
                                                                                              (void*)&extra);
 
     extra.lexer           = &qlex;
@@ -84,7 +84,7 @@ main(int argc, char** argv)
 }
 
 size_t
-self_on_after_load_forward(struct QUEX_NAME_LIB(ByteLoader_Probe_tag)* me, 
+self_on_after_load_forward(struct QUEX_NAME_LIB(ByteLoader_Monitor_tag)* me, 
                            void*        buffer, 
                            const size_t LoadedN, 
                            bool*        end_of_stream_f)
@@ -97,7 +97,7 @@ self_on_after_load_forward(struct QUEX_NAME_LIB(ByteLoader_Probe_tag)* me,
 }
 
 QUEX_TYPE_STREAM_POSITION
-self_on_seek_backward(struct QUEX_NAME_LIB(ByteLoader_Probe_tag)* me,
+self_on_seek_backward(struct QUEX_NAME_LIB(ByteLoader_Monitor_tag)* me,
                       QUEX_TYPE_STREAM_POSITION               Position)
 {
     QUEX_TYPE_STREAM_POSITION current_position = me->source->tell((QUEX_NAME_LIB(ByteLoader)*)me);
@@ -110,7 +110,7 @@ self_on_seek_backward(struct QUEX_NAME_LIB(ByteLoader_Probe_tag)* me,
 }
 
 size_t
-self_on_after_load_backward(struct QUEX_NAME_LIB(ByteLoader_Probe_tag)* me, 
+self_on_after_load_backward(struct QUEX_NAME_LIB(ByteLoader_Monitor_tag)* me, 
                             void*        buffer, 
                             const size_t LoadedN, 
                             bool*        end_of_stream_f)
