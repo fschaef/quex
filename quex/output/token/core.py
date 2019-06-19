@@ -140,7 +140,6 @@ $$INC: <token-class-only && lib-quex>                   quex/MemoryManager.i$$
 $$INC: <token-class-only && lib-quex>                   quex/byte_loader/ByteLoader.i$$
 $$INC: <token-class-only && lib-quex && std-lib>        quex/byte_loader/ByteLoader_FILE.i$$
 $$INC: <token-class-only && lib-quex && std-lib && Cpp> quex/byte_loader/ByteLoader_stream.i$$
-$$INC: <token-class-only && lib-quex && std-lib && Cpp> quex/byte_loader/ByteLoader_wstream.i$$
 $$INC: <token-class-only && lib-quex>                   quex/bom.i$$
 
 $$<token-class-only && lexeme-null>--------------------------------------------

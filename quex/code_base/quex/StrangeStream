@@ -10,7 +10,7 @@ $$INC: quex/compatibility/stdint.h$$
 
 QUEX_NAMESPACE_MAIN_OPEN
 
-template <class StdStreamType> class StrangeStream {
+template <class StdStreamType> class StrangeStream  {
 /* PURPOSE: Implementing a class that does not increment the stream position
  * according to the number of bytes being transferred. Instead, it increments
  * it deterministically in a strange manner.
@@ -48,15 +48,19 @@ public:
 
     StrangeStream(StdStreamType*);
 
-    pos_type   tellg();
-    void       seekg(pos_type);
-    void       read(char_type* buffer, size_t Size);
-    size_t     gcount();
+    pos_type   tellg()                              { return __map_real_to_strange_position(sh->tellg()); }
+    void       seekg(pos_type P)                    { sh->seekg(__map_strange_to_real_position(P)); }
+    void       read(char_type* buffer, size_t Size) { sh->read(buffer, Size); }
     
-    bool   eof();
-    bool   bad();
-    void   clear();
-    bool   fail();
+    size_t gcount()      { return sh->gcount(); }
+    bool   eof() const   { return sh->eof(); }
+    bool   bad() const   { return sh->bad(); }
+    void   clear()       { return sh->clear(); }
+    bool   fail() const  { return sh->fail(); }
+
+    explicit operator void*() const { return ! fail() ? this : nullptr; }
+    explicit operator bool() const { return ! fail(); }
+    // bool operator !() const { return fail(); }
 
 private:
     intern_pos_type  __map_strange_to_real_position(pos_type Pos);
@@ -98,25 +102,6 @@ StrangeStream<StdStreamType>::__map_strange_to_real_position(typename StrangeStr
         if( strange_pos > Pos ) return i;
     }
 }
-
-TEMPLATE_IN typename StrangeStream<StdStreamType>::pos_type
-StrangeStream<StdStreamType>::tellg()
-{ return __map_real_to_strange_position(sh->tellg()); }
-
-TEMPLATE_IN void
-StrangeStream<StdStreamType>::seekg(typename StrangeStream<StdStreamType>::pos_type Position)
-{ sh->seekg(__map_strange_to_real_position(Position)); }
-
-TEMPLATE_IN void   
-StrangeStream<StdStreamType>::read(typename StrangeStream<StdStreamType>::char_type* buffer, size_t Size)
-{ sh->read(buffer, Size); }
-
-TEMPLATE_IN size_t StrangeStream<StdStreamType>::gcount() { return sh->gcount(); }
-TEMPLATE_IN bool   StrangeStream<StdStreamType>::eof()    { return sh->eof(); }
-TEMPLATE_IN bool   StrangeStream<StdStreamType>::bad()    { return sh->bad(); }
-TEMPLATE_IN void   StrangeStream<StdStreamType>::clear()  { return sh->clear(); }
-TEMPLATE_IN bool   StrangeStream<StdStreamType>::fail()   { return sh->fail(); }
-
 
 #   undef TEMPLATE_IN
 QUEX_NAMESPACE_MAIN_CLOSE

@@ -12,12 +12,25 @@ typedef long TestAnalyzer_stream_position_t;
 #endif
 
 #ifdef __cplusplus
-extern void verify_basic_functionality(quex::ByteLoader* me);
-extern void initial_position(quex::ByteLoader* me);
-#else
-extern void verify_basic_functionality(quex_ByteLoader* me);
-extern void initial_position(quex_ByteLoader* me);
+#define quex_ByteLoader        quex::ByteLoader
+#define quex_ByteLoader_delete quex::ByteLoader_delete
 #endif
+
+typedef enum {
+    E_TestFileID_test_txt,
+    E_TestFileID_test_utf8_txt_with_wchar_t,
+} E_TestFileID;
+
+extern void verify_basic_functionality(quex_ByteLoader* me, E_TestFileID);
+extern void initial_position(quex_ByteLoader* me, QUEX_TYPE_STREAM_POSITION test_file_size);
+extern void check_memory_ownership(const char*      Name, 
+                                   quex_ByteLoader* byLexer, 
+                                   quex_ByteLoader* byExt1,
+                                   quex_ByteLoader* byExt2,
+                                   quex_ByteLoader* byExt3,
+                                   quex_ByteLoader* byExt4);
+
+extern int  check_memory_count_n;
 
 #endif  /* INCLUDE_GUARD_QUEX_BASIC_FUNCTIONALITY_H */
 

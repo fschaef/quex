@@ -30,8 +30,6 @@
 
 $$INC: quex/byte_loader/ByteLoader$$
 
-QUEX_NAMESPACE_QUEX_OPEN
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -41,19 +39,30 @@ $$INC: quex/MemoryManager$$
 }
 #endif
 
-typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT { 
-    QUEX_GNAME_LIB(ByteLoader)  base;
+QUEX_NAMESPACE_QUEX_OPEN
+
+QUEX_CLASS_BEGIN(ByteLoader_Memory,ByteLoader)
+    $$<Cpp>QUEX_NAME_LIB(ByteLoader_Memory)(const uint8_t* BeginP, const uint8_t* EndP);$$
+    $$<Cpp>QUEX_NAME_LIB(ByteLoader_Memory)(const char* FileName);$$
+
     struct {
         const uint8_t*     begin_p;
         const uint8_t*     end_p;
         const uint8_t*     position;
     } byte_array;
     E_Ownership            memory_ownership;
-} QUEX_NAME_LIB(ByteLoader_Memory);
+
+QUEX_CLASS_END(ByteLoader_Memory)
 
 extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Memory_new)(const uint8_t*  BeginP,
-                                                                                const uint8_t*  EndP);
+                                                                           const uint8_t*  EndP);
 extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Memory_new_from_file_name)(const char*);
+
+extern bool    QUEX_NAME_LIB(ByteLoader_Memory_construct)(QUEX_GNAME_LIB(ByteLoader_Memory)* me,
+                                                          const uint8_t*                     BeginP,
+                                                          const uint8_t*                     EndP);
+extern bool    QUEX_NAME_LIB(ByteLoader_Memory_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoader_Memory)* me, 
+                                                                         const char*                        FileName);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 

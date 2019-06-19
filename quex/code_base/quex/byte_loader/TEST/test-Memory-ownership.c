@@ -1,0 +1,61 @@
+/* PURPOSE: 'Testing ByteLoader_Memory' on memory ownership assignments (in C)
+ *
+ * Memory ownership decides whether the lexical analyzer can de-allocate an 
+ * object if it is no longer required. Dependent on the construction type,
+ * memory ownership shall be different.
+ *
+ * Only those ByteLoader objects which are constructed by "*_new" functions
+ * are supposed to be owned by the lexical analyzer. Further, when a ByteLoader
+ * is generated from a file name, the automatically generated file handle must
+ * be owned by the lexical analyzer.
+ *
+ * This test needs to be executed in a 'valgrind-monitored' environment, so that
+ * possible memory leaks are observed.
+ *
+ * AUTHOR: Frank-Rene Schaefer, License MIT.                                  */
+#include <basic_functionality.h>
+#include "test_c/lib/quex/byte_loader/ByteLoader_Memory"
+#include "test_c/lib/quex/byte_loader/ByteLoader_Memory.i"
+#include "test_c/lib/quex/byte_loader/ByteLoader.i"
+#include "test_c/lib/quex/MemoryManager.i"
+#include <hwut_unit.h>
+
+
+int
+main(int argc, char** argv)
+{
+    const uint8_t  array[] = { 0x30, 0x31, 0x32, 0x33, };
+    const uint8_t* begin = &array[0];
+    const uint8_t* end   = &array[sizeof(array)];
+
+    hwut_info("ByteLoader_Memory: Memory ownership;\n"
+              "CHOICES: direct, file-name;");
+
+    hwut_if_choice("direct") {
+        quex_ByteLoader*      me = quex_ByteLoader_Memory_new(begin, end);
+        uint8_t               constructed[sizeof(quex_ByteLoader_Memory)];
+
+        quex_ByteLoader_Memory_construct((quex_ByteLoader_Memory*)&constructed[0], begin, end);
+
+        // hwut_verify(quex_ByteLoader_Memory_new(end, begin) == (quex_ByteLoader*)0);
+
+        check_memory_ownership("from Memory*", 
+                               me, (quex_ByteLoader*)&constructed[0], NULL, NULL, NULL);
+        quex_MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
+    }
+
+    hwut_if_choice("file-name") {
+        quex_ByteLoader*      me2nd = quex_ByteLoader_Memory_new_from_file_name(__FILE__);
+        uint8_t               constructed2nd[sizeof(quex_ByteLoader_Memory)];
+
+        quex_ByteLoader_Memory_construct_from_file_name((quex_ByteLoader_Memory*)&constructed2nd[0], __FILE__);
+
+        check_memory_ownership("from file name", 
+                               me2nd, (quex_ByteLoader*)&constructed2nd[0], NULL, NULL, NULL);
+        quex_MemoryManager_free(me2nd, E_MemoryObjectType_BYTE_LOADER);
+    }
+    printf("<terminated: %i>\n", (int)check_memory_count_n);
+
+    return 0;
+}
+

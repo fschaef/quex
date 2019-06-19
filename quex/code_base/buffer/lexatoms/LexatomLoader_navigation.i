@@ -75,9 +75,7 @@ QUEX_NAME(LexatomLoader_lexatom_index_seek)(QUEX_NAME(LexatomLoader)*         me
     if( me->byte_n_per_lexatom != -1 ) {
         /* LINEAR RELATION between lexatom index and stream position       
          * (It is not safe to assume that it can be computed)                */
-        target_byte_pos =   CharacterIndex * me->byte_n_per_lexatom
-                          + me->byte_loader->initial_position;
-
+        target_byte_pos = CharacterIndex * me->byte_n_per_lexatom;
         me->byte_loader->seek(me->byte_loader, target_byte_pos);
         if( me->byte_loader->tell(me->byte_loader) != target_byte_pos ) {
             me->byte_loader->seek(me->byte_loader, backup_byte_loader_position);
@@ -120,8 +118,8 @@ QUEX_NAME(LexatomLoader_lexatom_index_reset)(QUEX_NAME(LexatomLoader)* me)
  *          false, if positioning failed.                                    */
 {
     if( me->byte_loader ) {
-        me->byte_loader->seek(me->byte_loader, me->byte_loader->initial_position);
-        if( me->byte_loader->tell(me->byte_loader) != me->byte_loader->initial_position ) {
+        me->byte_loader->seek(me->byte_loader, 0);
+        if( me->byte_loader->tell(me->byte_loader) != (QUEX_TYPE_STREAM_POSITION)0 ) {
             QUEX_ERROR_EXIT("QUEX_GNAME_LIB(ByteLoader )failed to seek to initial position.\n");
             return false;
         }

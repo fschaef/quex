@@ -32,7 +32,7 @@ main(int argc, char** argv)
         printf("Cannot treat encoding given by BOM.\n");
         fclose(fh);
         converter->delete_self(converter);
-        byte_loader->delete_self(byte_loader);
+        quex_ByteLoader_delete(&byte_loader);
         return 0;
     }
     Easy_from_ByteLoader(&qlex, byte_loader, converter);

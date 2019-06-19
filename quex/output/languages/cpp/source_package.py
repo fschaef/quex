@@ -117,7 +117,6 @@ dir_db = {
         "ByteLoader_FILE",    "ByteLoader_FILE.i",
         "ByteLoader_POSIX",   "ByteLoader_POSIX.i",
         "ByteLoader_stream",  "ByteLoader_stream.i",
-        "ByteLoader_wstream", "ByteLoader_wstream.i",
         "ByteLoader_Memory",  "ByteLoader_Memory.i",
         "ByteLoader_Probe",   "ByteLoader_Probe.i",
     ],

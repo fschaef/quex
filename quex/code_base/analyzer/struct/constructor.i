@@ -138,7 +138,7 @@ ERROR_1:
     QUEX_NAME(MF_resources_absent_mark)(me);
     return;
 ERROR_0:
-    if( byte_loader ) byte_loader->delete_self(byte_loader);
+    if( byte_loader ) QUEX_NAME_LIB(ByteLoader_delete)(&byte_loader);
     if( converter )   converter->delete_self(converter);
     QUEX_NAME(MF_resources_absent_mark)(me);
     return;

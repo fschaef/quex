@@ -18,7 +18,7 @@ main(int argc, char** argv)
 
     bool                BigEndianF  = (strcmp(argv[1], "BE") == 0); 
     const char*         file_name   = BigEndianF ? "example-utf16be.txt" : "example-utf16le.txt";
-    quex::ByteLoader*   byte_loader = quex::ByteLoader_FILE_new_from_file_name(file_name);
+    quex::ByteLoader*   byte_loader = new quex::ByteLoader_FILE(file_name);
     UTF16Lex*           qlex;
     UTF16Lex_Token*     token;
 
@@ -41,5 +41,6 @@ main(int argc, char** argv)
     } while( token->id != TKN_TERMINATION );
 
     delete qlex;
+    delete byte_loader;
     return 0;
 }

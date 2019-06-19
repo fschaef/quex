@@ -117,7 +117,7 @@ ERROR_1:
     if( new_filler ) new_filler->delete_self(new_filler);
     return false;
 ERROR_0:
-    if( new_byte_loader ) new_byte_loader->delete_self(new_byte_loader);
+    if( new_byte_loader ) QUEX_NAME_LIB(ByteLoader_delete)(&new_byte_loader);
     if( new_converter )   new_converter->delete_self(new_converter);
     return false;
 }

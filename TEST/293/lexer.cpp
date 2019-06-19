@@ -23,13 +23,13 @@ int main(int argc, char** argv)
     std::wstringstream* istr = new std::wstringstream(str);
 
     if( argc > 1 && strcmp(argv[1], "bad") == 0 ) {
-        quex::ByteLoader*   byte_loader = quex::ByteLoader_wstream_new(istr);
+        quex::ByteLoader*   byte_loader = quex::ByteLoader_stream_new(istr);
         quex::Converter*    converter   = quex::Converter_IConv_new(sizeof(IConv::Lexer_lexatom_t) << 3, 
                                                                     "UTF8", NULL);
         IConv::Lexer lex(byte_loader, converter); // Should break HERE!
     }
     else /* 'good' */ {
-        quex::ByteLoader*   byte_loader = quex::ByteLoader_wstream_new(istr);
+        quex::ByteLoader*   byte_loader = quex::ByteLoader_stream_new(istr);
         Codec::Lexer        lex(byte_loader, NULL); 
         Codec::Lexer_Token* token;
 

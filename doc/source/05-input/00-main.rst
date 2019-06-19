@@ -7,51 +7,43 @@
 Input
 =====
 
-Lexical analysis requires an input stream provided as a sequence of unsigned integer
-values, *lexatoms*, that trigger a DFA along its graph. For efficiency,
-lexatoms are stored in a piece of memory close to the CPU. These integer
-triggers are lined up in sequential memory chunks of equal size [#f1]_.
-The container of these chunks, the so called *buffer*, is the object on
-which a lexer operates.  The original source of input may be manigfold,
-such as a file, some socket connection, or a messaging interface. To handle
-different raw-data APIs there is the concept of a *byte loader*. The
-raw-data itself might not be suited for direct interpretation. The
-preparation of raw-data into lexatoms is accomplished by the *lexatom
-loader*. A practical application of a lexatom loader 
-converting encoded input into a Unicode data stream. 
-Additionally, the buffer can be filled manually, either by pointing to a 
-piece of memory, or by adaptors that use the loader infrastructure. 
+A lexer evaluates a sequence of lexatoms which trigger state transitions in its
+DFA in the exact order that they appear.  For efficiency, lexatoms
+are represented as integers and stored in a sequence of cells of equal-size in
+a piece of memory close to the CPU, namely *the buffer* [#f1]_.  The original source
+of input may be manigfold. It may be, for example, a file, some socket
+connection, or a communication interface. To aquire raw data in normalized format
+through a variety of APIs, there is the concept of a *byte loader*.  The
+raw-data is then prepared and stored in the buffer by means of the *lexatom
+loader*.  A practical application of a lexatom loader is the conversion of
+encoded input into a Unicode data stream. It is through the design of *byte
+loaders* and *lexatom loaders* that Quex generated code can be used on any
+operating system, any system library, while input can still be profoundly 
+be prepared before analysis [#f3]_.
 
-Byte loaders, lexatom loaders and adaptors may be configured in an arbitrary
-manner so that one and the same generated lexer can be fed in a large variety
-of input environments. The input infrastructure is, actually, the *only
-dependency* of a generated lexer [#2]_. Any library required, even standard
-libraries, solely become necessary for composition of the input process.
+The first sections deal with byte loader and lexatom loaders. In particular,
+the next section explains how to get 'usual' things done quickly. Manual
+buffer loading, as an alternative method is explained in a separate
+section. The input stream of a lexer is only provided at four occassions,
+namely *construction*, *reset*, *inclusion*, and *return from inclusion*.
+A dedicated section explains these procedures.
+The final subject to be explored in this chapter is *stream navigation*. It is
+shown how to ``tell()`` and ``seek()`` the lexer's input position on a lexatom
+level in arbitrary configurations of byte loaders and lexatom loader. 
 
-The initialization of a lexical analyzer, i.e. the preparation for running an
-analysis consists of two operations: input configuration and assignment of the
-starting mode of analysis. This process takes place at four occasions, namely:
-*construction*, *reset*, *inclusion*, and *return from inclusion*.  The final
-subject to be explored in this chapter is *stream navigation*. It is shown how
-to easily maneuver the lexer's input position in the context of arbitrary
-configurations of byte loaders and lexatom loaders. 
+Figure :ref:`fig_loading_process` shows the process of buffer loading.  When
+the lexer runs out of data, it requests more from the lexatom loader. The
+lexatom loader, then requests more input from the byte loader. The byte loader
+interacts with the input source to get new data. The raw data is, finally,
+passed to the lexatom loader who prepares it for the lexer and stores
+it in the buffer. 
 
-While this chapter explores the opportunities of the flexible input process
-design, the default application relying the the standard library remains
-trivial. In C, the initialization of the lexer follows the scheme below.
+.. _fig_loading_process:
 
-.. code-block:: cpp
-
-     Lexer_from_file_name(&tlex, "example.txt", /* Converter */NULL);
-
-and in C++ by means of the constructor.
-
-.. code-block:: cpp
-
-     Lexer tlex("example.txt", /* Converter */NULL);
 
 .. toctree::
 
+   00-make-it.rst
    byte-loaders.rst
    lexatom-loaders.rst
    manual-buffer-filling.rst
@@ -89,7 +81,6 @@ and in C++ by means of the constructor.
 
 ..
 
-
 .. rubrik:: Footnotes
 
    [#f1] For example, ASCII characters are usually stored in single bytes. UTF16 
@@ -101,9 +92,11 @@ and in C++ by means of the constructor.
          the subsequent trigger.  The addition of a constant is accomplished very 
          efficiently by modern CPUs. 
 
-   [#f2] The only other potential dependency comes through a customized token 
-         class definition. The default token class, though, solely depends on 
-         the target programming language's features. Excempted from this statement
-         are header files that define standard type names for integers (``int16_t``, 
-         etc.) and bool values (``true``, ``false``) in C.
-
+   [#f3] The roles of *byte loaders* and *lexatom loaders* are similar to the roles
+         of ``std::basic_streambuf`` (which reads bytes) and ``std::basic_istream`` 
+         (which evaluates format) in the Standard C++ library :cite:`Josuttis2012`.  
+         The Standard C++ I/O library, though, exposes dozens of low-level, almost 
+         assembler-level, functions which require in-depth knowledge of the 
+         communication between devices and buffers.  This complexity can be avoided 
+         by using Quex's byte loaders and lexatom loaders which rely on minimalist 
+         APIs with a handful of trivial functions. 

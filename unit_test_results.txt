@@ -2570,29 +2570,57 @@ quex/code_base/quex/byte_loader/TEST                                 <no date>
         segmented-input.exe Handler ..................................[OK]
                             Normal ...................................[OK]
 
- * QUEX_GNAME_LIB(ByteLoader):
+ * ByteLoader_FILE:
 
-    std::stringstream
-        test-stringstream.exe basic ..................................[OK]
-                              init-pos ...............................[OK]
-
- * quex_ByteLoader:
-
-    FILE
+    Memory ownership
+        test-FILE-ownership.exe FILE .................................[OK]
+                                file-name ............................[OK]
+    Memory ownership (in C++)
+        test-FILE-ownership-cpp.exe FILE .............................[OK]
+                                    file-name ........................[OK]
+    Seek, tell, and load
         test-FILE.exe basic ..........................................[OK]
                       init-pos .......................................[OK]
 
- * quex_ByteLoader):
+ * ByteLoader_Memory:
 
-    Memory
+    Memory ownership
+        test-Memory-ownership.exe direct .............................[OK]
+                                  file-name ..........................[OK]
+    Memory ownership (in C++)
+        test-Memory-ownership-cpp.exe direct .........................[OK]
+                                      file-name ......................[OK]
+    Seek, tell, and load
         test-Memory.exe basic ........................................[OK]
                         init-pos .....................................[OK]
-    POSIX
+
+ * ByteLoader_POSIX:
+
+    Memory ownership (in C)
+        test-POSIX-ownership.exe file-descriptor .....................[OK]
+                                 file-name ...........................[OK]
+    Memory ownership (in C++)
+        test-POSIX-ownership-cpp.exe file-descriptor .................[OK]
+                                     file-name .......................[OK]
+    Seek, tell, and load
         test-POSIX.exe basic .........................................[OK]
                        init-pos ......................................[OK]
-    std::fstream
-        test-fstream.exe basic .......................................[OK]
-                         init-pos ....................................[OK]
+
+ * ByteLoader_stream:
+
+    Memory ownership
+        test-stream-ownership-cpp.exe file-name ......................[OK]
+                                      stringstream ...................[OK]
+                                      wifstream ......................[OK]
+    Seek, tell, and load
+        test-stream.exe StrangeStream-basic ..........................[OK]
+                        StrangeStream-init-pos .......................[OK]
+                        fstream-basic ................................[OK]
+                        fstream-init-pos .............................[OK]
+                        stringstream-basic ...........................[OK]
+                        stringstream-init-pos ........................[OK]
+                        wifstream-basic ..............................[OK]
+                        wifstream-init-pos ...........................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
@@ -3620,7 +3648,7 @@ SUMMARY:
            5       [OK] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
            10      [OK] ............../lexeme_converter/TEST                          
-           12      [OK] ............../quex/byte_loader/TEST                          
+           31      [OK] ............../quex/byte_loader/TEST                          
            12      [OK] .................../converter/iconv/TEST                      
            12      [OK] ............................./icu/TEST                        
            3       [OK] ............../token/TEST                                     
@@ -3656,6 +3684,6 @@ SUMMARY:
    | | | | | | | ' // _ \| '__| '__/ _ \/ __| __|  | |
    | |_| | | | | . \ (_) | |  | | |  __/ (__| |_   |_|
     \___/|_|_| |_|\_\___/|_|  |_|  \___|\___|\__|  (_)
-                                                                   (1831 tests)
+                                                                   (1850 tests)
 
 ===============================================================================

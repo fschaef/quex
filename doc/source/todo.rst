@@ -4,6 +4,8 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+-- Explain ByteLoader_wstream ... how to read utf8 with 'locale' and 'codecvt'.
+
 .. Converter: must define somewhere
 
 #include <lib/quex/converter/icu/Converter_ICU.i>

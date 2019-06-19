@@ -36,7 +36,6 @@ $$INC: <lib-quex && not-memory-management-extern> quex/MemoryManager.i$$
 $$INC: <lib-quex>                                 quex/byte_loader/ByteLoader.i$$
 $$INC: <lib-quex && std-lib>                      quex/byte_loader/ByteLoader_FILE.i$$
 $$INC: <lib-quex && std-lib && Cpp>               quex/byte_loader/ByteLoader_stream.i$$
-$$INC: <lib-quex && std-lib && Cpp>               quex/byte_loader/ByteLoader_wstream.i$$
 $$INC: <lib-quex>                                 quex/converter/Converter.i$$
 $$INC: <lib-lexeme>                               lexeme/converter-from-lexeme.i$$
 

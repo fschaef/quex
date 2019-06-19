@@ -89,7 +89,8 @@ def flatten(ListOfListsIterable):
 
     RETURNS: List of objects.
     """
-    # By far the fastest method: (do not change, except after careful benchmark)!
+    # The fastest method ever! 
+    # Before changing this, please benchmark propperly!
     return functools.reduce(iconcat, ListOfListsIterable, [])
 
 class UniformObject(object):

@@ -4,14 +4,16 @@
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_I
 
 $$INC: quex/byte_loader/ByteLoader$$
+$$INC: quex/operations$$
+$$INC: quex/asserts$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
 extern QUEX_TYPE_STREAM_POSITION
 QUEX_NAME_LIB(ByteLoader_tell)(QUEX_GNAME_LIB(ByteLoader)* me);
 
-extern void
-QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Position);
+extern void                      
+QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION ReadByteIdx);
 
 extern size_t                    
 QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, const size_t N, bool* end_of_stream_f);
@@ -21,10 +23,12 @@ QUEX_NAME_LIB(ByteLoader_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
 
 void
 QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me, 
-                     QUEX_TYPE_STREAM_POSITION  (*tell)(QUEX_GNAME_LIB(ByteLoader)* me),
+                     bool                       BinaryModeF,
+                     size_t                     ChunkSizeInBytes,
+                     QUEX_TYPE_STREAM_POSITION  ChunkPositionOfReadByteIdxZero,
                      void                       (*seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos),
                      size_t                     (*load)(QUEX_GNAME_LIB(ByteLoader)*, void*, const size_t, bool*),
-                     void                       (*delete_self)(QUEX_GNAME_LIB(ByteLoader)*),
+                     void                       (*destruct)(QUEX_GNAME_LIB(ByteLoader)*),
                      void                       (*print_this)(QUEX_GNAME_LIB(ByteLoader)*),
                      bool                       (*compare_handle)(const QUEX_GNAME_LIB(ByteLoader)*, 
                                                                   const QUEX_GNAME_LIB(ByteLoader)*))
@@ -33,26 +37,26 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
     me->seek               = QUEX_GNAME_LIB(ByteLoader_seek);
     me->load               = QUEX_GNAME_LIB(ByteLoader_load);
     me->print_this         = QUEX_GNAME_LIB(ByteLoader_print_this);
-    me->derived.tell       = tell;
     me->derived.seek       = seek;
     me->derived.load       = load;
     me->derived.print_this = print_this;
-    me->delete_self        = delete_self;
+    me->destruct           = destruct;
     me->compare_handle     = compare_handle;
     me->on_nothing         = (bool  (*)(struct QUEX_GNAME_LIB(ByteLoader_tag)*, size_t, size_t))0;
 
-    me->handle_ownership = E_Ownership_EXTERNAL; /* Default                  */
+    /* Set element size before 'tell()'!                                       */
+    me->chunk_size_in_bytes                = ChunkSizeInBytes;  
+    me->chunk_position_of_read_byte_i_zero = ChunkPositionOfReadByteIdxZero;
+    me->read_byte_i        = 0;
+    me->binary_mode_f      = BinaryModeF;          /* Default: 'false' is SAFE */
 
-    me->initial_position = tell(me);
-
-    me->binary_mode_f    = false;                /* Default: 'false' is SAFE */
-    me->element_size     = 1;                    /* Default: 1 [byte]        */
+    me->ownership          = E_Ownership_EXTERNAL; /* Default                  */
 }
 
 QUEX_TYPE_STREAM_POSITION
 QUEX_NAME_LIB(ByteLoader_tell)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
-    return me->derived.tell(me);
+    return me->read_byte_i; 
 }
 
 void
@@ -67,12 +71,52 @@ QUEX_NAME_LIB(ByteLoader_seek_is_enabled)(QUEX_GNAME_LIB(ByteLoader)* me)
     return me->derived.seek ? true : false;
 }
 
-void
-QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Position)
+void                      
+QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION ReadByteIdx)
 {
-    if     ( Position < me->initial_position ) return;
-    else if( ! me->derived.seek )              return;
-    me->derived.seek(me, Position);
+    uint8_t*      tmp_buffer;
+    size_t        loaded_n;                                    /* [byte] */
+    size_t        block_size = 1024 * me->chunk_size_in_bytes; /* [byte] */
+    bool          end_of_stream_f = false;
+    QUEX_TYPE_STREAM_POSITION TargetChunkIdx = ReadByteIdx / (QUEX_TYPE_STREAM_POSITION)me->chunk_size_in_bytes; 
+
+    /* Current implementation: only load a multiple of 'chunk_size_in_bytes'.
+     * => only seek to positions which are multiples of 'chunk_size_in_bytes'.*/
+    __quex_assert(ReadByteIdx % (QUEX_TYPE_STREAM_POSITION)me->chunk_size_in_bytes == 0);
+
+    /* "x < 0": 
+     * expressed in a safe manner for any integer type, signed or unsigned:  */
+    if( ReadByteIdx < (QUEX_TYPE_STREAM_POSITION)1 && ReadByteIdx != (QUEX_TYPE_STREAM_POSITION)0 ) {
+        me->read_byte_i = 0;
+        return;
+    }
+    else if( ! me->derived.seek ) {
+        return;
+    }
+    else if( me->binary_mode_f ) {
+        me->derived.seek(me, TargetChunkIdx);
+        me->read_byte_i = TargetChunkIdx * (QUEX_TYPE_STREAM_POSITION)me->chunk_size_in_bytes;
+        return;
+    }
+    else {
+        /* No reliable seek: 
+         * Reset the stream, then read until the requested position.          */
+        me->derived.seek(me, me->chunk_position_of_read_byte_i_zero);
+        tmp_buffer = (uint8_t*)QUEX_NAME_LIB(MemoryManager_allocate)((size_t)block_size, 
+                                                                     E_MemoryObjectType_TEXT);
+
+        me->read_byte_i = 0;
+        while( me->read_byte_i != ReadByteIdx ) {
+            block_size = QUEX_RANGE(block_size, me->chunk_size_in_bytes, (size_t)(ReadByteIdx - me->read_byte_i));
+            loaded_n   = me->load(me, tmp_buffer, block_size, &end_of_stream_f);
+            /* 'load()' increments '.read_byte_i'                             */
+            if( loaded_n != block_size || end_of_stream_f ) {
+                break;
+            }
+        }
+        QUEX_NAME_LIB(MemoryManager_free)((void*)tmp_buffer, E_MemoryObjectType_TEXT);
+        return;
+    }
 }
 
 size_t                    
@@ -90,9 +134,13 @@ QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, co
  * before actually reading zero bytes. It may spare a unnecessary load-cycle
  * which ends up with no load at all.                                        */
 {
-    size_t    loaded_n;
+    size_t    loaded_chunk_n;
     ptrdiff_t try_n = 0;
    
+    /* Current implementation: only load a multiple of 'chunk_size_in_bytes'.
+     * => only seek to positions which are multiples of 'chunk_size_in_bytes'.*/
+    __quex_assert(N % me->chunk_size_in_bytes == 0);
+
     *end_of_stream_f = false;
 
     if( ! N ) {
@@ -103,10 +151,11 @@ QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, co
         ++try_n;
 
         /* Try to load 'N' bytes.                                            */
-        loaded_n = me->derived.load(me, begin_p, N, end_of_stream_f);
-        if( loaded_n ) {
+        loaded_chunk_n = me->derived.load(me, begin_p, N / me->chunk_size_in_bytes, end_of_stream_f);
+        if( loaded_chunk_n ) {
             /* If at least some bytes could be loaded, return 'success'.     */
-            return loaded_n;
+            me->read_byte_i += (QUEX_TYPE_STREAM_POSITION)(loaded_chunk_n * me->chunk_size_in_bytes);
+            return loaded_chunk_n * me->chunk_size_in_bytes;
         }
 
     } while( me->on_nothing && me->on_nothing(me, (size_t)try_n, N) );
@@ -119,7 +168,7 @@ QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, co
 
 bool
 QUEX_NAME_LIB(ByteLoader_is_equivalent)(const QUEX_GNAME_LIB(ByteLoader)* A, 
-                                    const QUEX_GNAME_LIB(ByteLoader)* B)
+                                        const QUEX_GNAME_LIB(ByteLoader)* B)
 /* RETURNS: true -- if A and B are equivalent.
  *          false -- else.                                                   */
 {
@@ -147,8 +196,16 @@ QUEX_NAME_LIB(ByteLoader_is_equivalent)(const QUEX_GNAME_LIB(ByteLoader)* A,
 void  
 QUEX_NAME_LIB(ByteLoader_delete)(QUEX_GNAME_LIB(ByteLoader)** me)
 {
-    if( ! *me )                   return;
-    else if( (*me)->delete_self ) (*me)->delete_self(*me);
+    if( ! *me ) {
+        return;
+    }
+    else if( (*me)->destruct ) {
+        (*me)->destruct(*me);
+    }
+    /* NO 'else if'! */
+    if( (*me)->ownership == E_Ownership_LEXICAL_ANALYZER ) {
+        QUEX_NAME_LIB(MemoryManager_free)((void*)*me, E_MemoryObjectType_BYTE_LOADER);
+    }
     (*me) = (QUEX_GNAME_LIB(ByteLoader)*)0;
 }
 
@@ -156,10 +213,9 @@ void
 QUEX_NAME_LIB(ByteLoader_print_this)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
     QUEX_DEBUG_PRINT("      byte_loader: {\n");
-    QUEX_DEBUG_PRINT1("        handle_ownership: %s;\n", E_Ownership_NAME(me->handle_ownership));
     QUEX_DEBUG_PRINT1("        binary_mode_f:    %s;\n", E_Boolean_NAME(me->binary_mode_f));
-    QUEX_DEBUG_PRINT1("        element_size:     %i;\n", (int)me->element_size); 
-    QUEX_DEBUG_PRINT1("        initial_position: %i;\n", (int)me->initial_position); 
+    QUEX_DEBUG_PRINT1("        chunk_size_in_bytes:     %i;\n", (int)me->chunk_size_in_bytes); 
+    QUEX_DEBUG_PRINT1("        initial_position: %i;\n", (int)me->chunk_position_of_read_byte_i_zero); 
     QUEX_DEBUG_PRINT1("        current_position: %i;\n", (int)me->tell(me)); 
     if( me->derived.print_this ) {
         me->derived.print_this(me);
