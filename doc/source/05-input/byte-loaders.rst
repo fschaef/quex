@@ -1,19 +1,17 @@
 Byte Loaders
 ============
 
-Loading of new data happens, by default [#f1]_, without user interaction.  When
-the lexer runs out of data, it requests more from the lexatom loader. The
-lexatom loader, then requests more input from the byte loader. The byte loader
-interacts with the input source to get new data. This is shown in figure
-:ref:`fig_loading_process`. The raw data is, finally, passed to the lexatom
-loader who prepares it for the lexer and stores it in the buffer. 
-
-.. _fig_loading_process:
-
-
-The task of the byte loader is to connect to the low-level interface which
-provides data. The required API is specified as a base class/struct
-``ByteLoader``. 
+A byte loader connects to low-level interface and provides data in a normalized
+way to a lexatom loader.  A byte loader can load consecutive equal-sized byte
+chunks into a memory section. Naturally, a chunk is of one byte in size.
+However, there are APIs where bytes can only be loaded in terms of two or even
+four bytes [#f0]_. Despite being possibly only able to load chunks, a byte
+loader associates each byte it loads with a *byte index*, or a position. The
+byte index of the first byte in the stream is *zero*. For any two consecutive
+bytes it holds that if the position of the front byte is *i*, the position of
+the subsequent byte is *i+1* [#f1]_. The granularity of positioning, however,
+might be restricted to positions which are multiples of the byte chunk's
+size.
 
 .. note:: Inheritance in C
 
@@ -25,23 +23,9 @@ provides data. The required API is specified as a base class/struct
 
     TODO: Figure
 
-A byte loader provides data in the form of a byte stream. The position of a
-byte in the stream is denoted as an integer, where zero indicates the first
-position. If a byte at position *i* is followed by another byte, then the
-latter is associated with position *i+1*. This very essential feature seems
-trivial. However, in the context of general I/O libraries its implementation
-required extra effort [#f0]_. In analogy to C-arrays, a byte's *position* may also be
-called a byte's *index*.
-
-The byte loader interface, mainly, implements the functions *tell()* 
-which delivers the intex of the next byte to be loaded from the stream.
-*seek()* sets a specific load position. *load()* loads a consecutive 
-sequence of bytes from the stream starting at the byte with the current byte index. 
-The set of byte loaders delivered along with Quex, is shown in table
-:ref:`tab_byte_loaders`. Their according APIs are either identical or close to
-the 'tell-seek-load' scheme. Implementations of a ``ByteLoader`` derivate
-are, therefore, trivial and creating a new customized derivate is likely to be
-straightforward.
+Implementation of byte loaders are provided in terms of derived classes/strucs
+of ``ByteLoader``.  The set of pre-cooked byte loaders which are delivered
+along with Quex, is shown in table :ref:`tab_byte_loaders`. 
 
 .. _tab_byte_loaders:
 
@@ -60,163 +44,86 @@ straightforward.
     ``ByteLoader_Probe``     Pass through and probe.
    ======================== ============================================
 
-Byte loaders may be allocated and constructed in different ways. Each byte
-loader provides a couple of functions with a ``_new`` keyword in their name.
-These functions *allocate memory and initialize* objects which are supposed to
-be *owned* by the lexical analyzer. In particular in environments where the
-lexer runs on nested included files, it is the lexer who can make the best
-decision about the time when the object is to be released. Any other
-method of allocation or initialization leaves the ownership with the user.
+A byte loader is best allocated and initialized with a the *new* functions
+provided along with each implementation. Those functions allocated a byte
+loader (relying on the memory manager), ininitalize it, and raise internally a
+flag which allows the lexer to destruct and delete the byte loader when it is
+of no more use. The ``ByteLoader_FILE``, for example, provides a byte loader
+that relies on the Standard C I/O routines as declared in in the header file
+``stdio.h``. It provides the following *new* functions:
 
-When memory is allready provided, constructors may be used. In C++, byte
-loaders may have a set of constructors with varrying argument lists.  Named
-constructor functions, to be used mainly in C, contain the ``_construct``
-keyword in their name.  A constructor *solely initializes* a chunk of memory
-which has been previously allocated. 
-
-Byte loaders can also be created via the C++ ``new`` operator, or as
-local variables with the class's constructors, or by placement new, or a
-call to a ``ByteLoader``'s ``*_construct`` function. However, in that case,
-the ownership over the byte loader's ownership is not with the lexer. The
-user needs to take care of it.
-
-.. warning::
-
-   Whenever an input handle of some kind is provided, the byte loader takes
-   ownership over it.  It is the byte loader that decides when to close the
-   file and when to delete the handle. Consequently, it is not possible to pass
-   a pointer to a local variable, such as a ``std::ifstream`` in C++, to a byte
-   loader constructor. It would be destructed and deallocated twice: once when
-   the lexer destroys the object and second when the variable runs out of
-   scope.
-
-   The ``ByteLoader_Probe`` takes another byte loader to be monitored. This
-   monitored byte loader is considered a 'handle' and destroyed along with 
-   a destructor call. 
-   
-   The ``ByteLoader_Memory`` behaves differently! It does not dare to
-   deallocate the memory which has been pointed to from extern. The memory 
-   remains in the user's ownership.
-
-.. note::
-
-   A byte loader created with the ``_new`` functions should normally be passed
-   to a lexer which would decide about its deletion. When a byte loader is not
-   passed to a lexer and, therefore, needs to be delete manually the following
-   function may be applied in C++:
-
-   .. code-block::cpp
-      quex::ByteLoader_delete(ByteLoader** me);
-
-    Respectively in C:
-
-   .. code-block::cpp
-      quex_ByteLoader_delete(ByteLoader** me);
-
-   The function sets the pointer to zero, as soon as the byte loader is deleted.
-   If the byte loader pointer is already zero, nothing happens. A typical case
-   is the stepwise construction of components of a lexer. When a failure prevents
-   the construction of a lexer, but the byte loader has already been created,
-   the deletion must be accomplished outside the lexer.
-
-Below is a list of constructors and allocators for the byte loaders from table
-:ref:`tab_byte_loaders`. The argument ``me`` is a pointer to the particular
-byte loader class/struct. All remaining arguments are listed together with
-their type. The prefix ``LEXER_`` represents the name prefix of the analyzer
-for which it is copied. Constructors end with ``construct`` and return
-``void``. Allocators contain ``new`` in their name and return a pointer to the
-allocated object, or ``NULL`` in case of failure.
-
-.. describe:: File handles of type ``FILE`` from Standard C ``stdio.h``. 
-
-.. function:: quex_ByteLoader_FILE_construct(me, FILE* fh)
-.. function:: quex_ByteLoader_FILE_construct_from_file_name(me, FILE* fh)
 .. function:: quex_ByteLoader_FILE_new(FILE* fh, bool BinaryModeF);
 .. function:: quex_ByteLoader_FILE_new_from_file_name(const char* FileName);
 
-   The file handle can be passed directly. For convenience, an allocator
-   receives a file name which is then opened to generate a file handle. By
-   default, all files are opened or assumed to be in *binary mode*.  If this is
-   not the case the last allocator should be used where the ``BinaryMode`` can
-   be specified explicitly.
+Or, respectively in C++
 
-.. describe:: POSIX file descriptors.
+.. function:: quex::ByteLoader_FILE_new(FILE* fh, bool BinaryModeF);
+.. function:: quex::ByteLoader_FILE_new_from_file_name(const char* FileName);
 
-.. function:: quex_ByteLoader_POSIX_construct(me, int fd);
-.. function:: quex_ByteLoader_POSIX_new(int fd);
-.. function:: quex_ByteLoader_POSIX_new_from_file_name(const char*);
+Notably, all byte loaders are located in namespace ``quex``, which means that
+they are independent of a particular lexer configuration.
 
-    Low-level interaction for the POSIX Portable Operating System Interface
-    :cite:`ISO1993posix`.  This interface can be used on a large variety of
-    operating systems. Fully compliant operating systems are AIX, HP-UX, IRIX,
-    EulerOS, MacOS (since 10.5 Leopard), Solaris, Tru64, UnixWare, QNX
-    Neutrino, Inspur K-UX, and INTEGRITY. Mostly compliant are Android, BeOS
-    and Haiku, Contiki, Darwin, FreeBSD, illumos, Linux, LynxOS, MINIX, MPE/iX,
-    NetBSD, Nucleus RTOS, NuttX, OpenBSD, OpenSolaris, PikeOS RTOS, Redox,
-    RTEMS, SkyOS, Syllable, VSTa, VMware ESXi, VxWorks, and Xenix.
+In general, a byte loader takes over ownership over any non-constant argument
+passed to the constructor or new function. That is for example, file handles
+are being closed upon a byte loader's destruction. The user must not close any
+file handle being plugged into a byte loader. Stream handles are closed,
+destructed and de-allocated in the same way.  The ``ByteLoader_Probe``
+takes another byte loader to be monitored. This monitored byte loader is
+destructed along with a the probe byte loader's destructor call.  However,
+the ``ByteLoader_Memory`` behaves differently! It does not dare to
+deallocate the memory which has been pointed to from extern.  The memory
+remains in the user's ownership.
 
-    For operating system such as Windows, DOS, and others there are
-    adaptation layers available which mimic the POSIX APIs.
+Byte loaders may be very well be constructed or allocated relying on the
+standard C/C++ procedures. They may be allocated and initialized 
+by the ``new`` operator.  They may be initialized by means of constructors, 
+``_construct`` functions, or *placement new*. In all those cases, though,
+the lexer does not take over ownership over the byte loader and it is 
+the task of the user to remove the object. The particular functions for
+byte loader creation may be reviewed in the according header file.
 
-.. describe:: OSAL file access layer.
+.. warning:: Local variables
 
-.. function:: LEXER_ByteLoader_OSAL_construct(me, OS_HandleFile fd);
-.. function:: LEXER_ByteLoader_OSAL_new(OS_HandleFile fd);
-.. function:: LEXER_ByteLoader_OSAL_new_from_file_name(const char*);
+   With a byte loader that takes ownership over non-constant arguments, it is
+   particularly *a bad idea to plug-in a pointer to a local variable*.
+   A local variable is deallocated when the  threat of control reaches
+   the end of its scope. Additionally, the byte loader deallocates it upon
+   the event of its own destruction. When this double-deallocation happens, 
+   the program will *crash*.
 
-   The OS Abstraction Layer (OSAL) is a minimalist library for embedded systems, 
-   developed originally by NASA :cite:``. The goal is to provide a set of function
-   wrappers that support the development of OS and platform independent software
-   components. Adaptations for many operating system exist from OpenSource as
-   well as commerical sources.
+There are cases, where it is necessary to manually delete a byte loader before it
+is actually plugged into a lexer.  A typical example is the stepwise
+construction of lexer components. When a failure prevents the construction
+of a lexer, but the byte loader has already been created, the deletion must be
+accomplished outside the lexer. The simplest way to delete a byte loader
+created with a ``_new`` function is to call the according delete function, 
+namely in C like it is shown below.
 
-.. describe:: Linux VFS virtual file system.
+   .. code-block::cpp
 
-.. function:: LEXER_ByteLoader_LinuxVFS_construct(me, OS_HandleFile fd);
-.. function:: LEXER_ByteLoader_LinuxVFS_new(OS_HandleFile fd);
-.. function:: LEXER_ByteLoader_LinuxVFS_new_from_file_name(const char*);
+      ByteLoader  byte_loader = quex_ByteLoader_FILE_new_from_file_name(...);
+      ...
+      quex_ByteLoader_delete(&byte_loader); 
 
-   When programming Linux kernel modules many standard elements of C are
-   unavailable. To access files from a kernel module, the
-   ``ByteLoader_LinuxVFS`` directly accesses the virtual file system interface.
+And, in C++ it is done like this.
 
-.. describe:: C++ ``std::stream`` API.
+   .. code-block::cpp
 
-.. function:: LEXER_ByteLoader_stream_construct(me, std::istream* sh);
-.. function:: LEXER_ByteLoader_stream_new(std::istream* sh);
-.. function:: LEXER_ByteLoader_stream_new_from_file_name(const char* FileName);
+      ByteLoader  byte_loader = quex::ByteLoader_FILE_new_from_file_name(...);
+      ...
+      quex::ByteLoader_delete(&byte_loader); 
 
-   Adaptations for the standard C++ API of ``char`` streams.
+The delete function sets the pointer to zero, as soon as the byte loader is
+deleted.  If the byte loader pointer is already zero, delete does nothing.
 
-.. describe:: C++ ``std::wstream`` API.
-
-.. function:: LEXER_ByteLoader_wstream_construct(me, std::wistream* sh);
-.. function:: LEXER_ByteLoader_wstream_new(std::wistream* sh);
-.. function:: LEXER_ByteLoader_wstream_new_from_file_name(const char* FileName);
-
-   Adaptations for the standard C++ API of ``wchar_t`` streams. 
-
-.. describe:: Plain memory (fast access for massive test runs). 
-
-.. function:: LEXER_ByteLoader_Memory_construct(me, const uint8_t* BeginP, const uint8_t* EndP);
-.. function:: LEXER_ByteLoader_Memory_new(const uint8_t*  BeginP, const uint8_t*  EndP);
-.. function:: LEXER_ByteLoader_Memory_new_from_file_name(const char* FileName);
-
-   ``BeginP`` points to the location of the first byte of memory. ``EndP``
-   points to the first byte behind the last byte of the memory. Any loading
-   of content will be satisfied from the given memory chunk. For convenience,
-   there is an allocator, that reads content from a file, allocates memory
-   for it and fills it the file's content.
-
-The presented byte loaders provide an interface to connect a lexer with
-an operating system's ecosystem. In an environment where none of the listed
-byte loaders is applicable, one needs to implement a customized one. Given that
-the existing implementations are delivered in a few dozen code lines, this task
-is likely to be trivial.
-
-One byte loader has not been mentioned, yet: the ``ByteLoader_Probe``.  It does
-not really abstract an API. It rather monitors the byte loading process, as
-shown in the next section.
+The byte loader interface, mainly, implements the functions ``tell()``,
+``seek()``, and ``read()``.  ``tell()`` delivers the index of the next byte
+to be loaded.  ``seek()`` sets a specific load position.  ``load()`` loads
+a consecutive sequence of byte chunks from the stream starting at the byte
+with the current byte index. Implementations for particular low-level APIs
+are either identical or close to the *tell-seek-load scheme*. An
+implementation of a ``ByteLoader`` basically passes arguments through to
+low-level APIs and returns what the low-level API returns.
 
 
 ``ByteLoader_Probe``
@@ -405,5 +312,6 @@ with content, as explained in the upcoming section.
          with ``imbue``-ed decoders may behave anything but linear or
          sequential with respect to an input's position.
 
-   [#f1] Section :ref:`sec_manual_buffer_filling` explains manual buffer
-         filling, i.e. where user interaction is required.
+   [#f1] The term *byte index* comprises a byte position's properties through
+         its analogy to *indices* in C-arrays.
+

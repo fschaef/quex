@@ -97,7 +97,7 @@ accept_and_lex(int listen_fd)
 #if defined(WITH_UTF8)
     quex_Converter*  converter = quex_Converter_IConv_new(sizeof(Lexer_lexatom_t)<<3, "UTF8", NULL);
 #   else
-#   define                 converter NULL
+#   define           converter NULL
 #endif
     quex_ByteLoader* loader = quex_ByteLoader_POSIX_new(connected_fd);
 
