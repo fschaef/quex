@@ -18,6 +18,7 @@ extern "C" {
 QUEX_CLASS_BEGIN(ByteLoader_FILE,ByteLoader)
     $$<Cpp>QUEX_NAME_LIB(ByteLoader_FILE)(FILE* fh, bool BinaryModeF);$$
     $$<Cpp>QUEX_NAME_LIB(ByteLoader_FILE)(const char* FileName);$$
+
     FILE*  input_handle;
 QUEX_CLASS_END(ByteLoader_FILE)
 

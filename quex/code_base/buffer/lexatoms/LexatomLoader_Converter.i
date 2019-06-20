@@ -84,21 +84,12 @@ QUEX_NAME(LexatomLoader_Converter_new)(QUEX_GNAME_LIB(ByteLoader)* byte_loader,
     if( ! converter ) {
         return (QUEX_NAME(LexatomLoader)*)0;
     }
-#   if 0 /* No longer a constraint:                                          */
-    else if( byte_loader && ! byte_loader->binary_mode_f ) {
-        /* Binary mode is ABSOLUTELY REQUIRED for converters, otherwise the 
-         * positioning with respect to the raw buffer becomes unreliable.    */
-        QUEX_DEBUG_PRINT("! LexatomLoader_Converter_new: QUEX_GNAME_LIB(ByteLoader )is not in binary mode. !\n");
-        QUEX_DEBUG_PRINT("! Has file been opened in binary mode?                          !\n");
-        return (QUEX_NAME(LexatomLoader)*)0;
-    }
-#   endif
 
     /* The 'LexatomLoader_Converter' is the same host for all converters.
      * Converters are pointed to by 'converter',                             */
     me = (QUEX_NAME(LexatomLoader_Converter)*) \
           QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_NAME(LexatomLoader_Converter)),
-                                         E_MemoryObjectType_BUFFER_FILLER);
+                                                 E_MemoryObjectType_BUFFER_FILLER);
     if( ! me) {
         return (QUEX_NAME(LexatomLoader)*)0;
     }
@@ -112,8 +103,8 @@ QUEX_NAME(LexatomLoader_Converter_new)(QUEX_GNAME_LIB(ByteLoader)* byte_loader,
 
 QUEX_INLINE void
 QUEX_NAME(LexatomLoader_Converter_construct)(QUEX_NAME(LexatomLoader_Converter)* me, 
-                                             QUEX_GNAME_LIB(ByteLoader)*              byte_loader,
-                                             QUEX_GNAME_LIB(Converter)*               converter,
+                                             QUEX_GNAME_LIB(ByteLoader)*         byte_loader,
+                                             QUEX_GNAME_LIB(Converter)*          converter,
                                              size_t                              RawMemorySize)
 {
     /* A linear relationship between stream position and lexatom index 

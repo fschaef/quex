@@ -13,6 +13,14 @@ struct QUEX_NAME_LIB(Converter_tag);
 struct QUEX_NAME(Buffer_tag);
 
 typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(LexatomLoader_tag) {
+    ptrdiff_t  (*load)(struct QUEX_NAME(LexatomLoader_tag)*  me, 
+                       QUEX_TYPE_LEXATOM*                    LexatomBufferBeginP, 
+                       const ptrdiff_t                       LexatomBufferSize,
+                       QUEX_TYPE_STREAM_POSITION             LexatomIndexBegin,
+                       bool*                                 end_of_stream_f,
+                       bool*                                 encoding_error_f);
+    void       (*delete_self)(struct QUEX_NAME(LexatomLoader_tag)*);         
+
     /* -- byte order (i.e little- vs. big-endian) reversion: enable/disable
      *    the reversion of byte order.    
      *                                                                       */
@@ -43,31 +51,16 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Le
     /* -- 'Tell': Character index of the next lexatom to be loaded into
      *            the buffer, when 'derived.load()' is called.
      *                                                                       */
-    QUEX_TYPE_STREAM_POSITION   
-                (*input_lexatom_tell)(struct QUEX_NAME(LexatomLoader_tag)*);
-
-    /* -- 'Seek': Sets the lexatom index of the next lexatom to be loaded
-     *            into the buffer, when 'derived.load()' is 
-     *            called.
-     *                                                                       */
-    bool        (*input_lexatom_seek)(struct QUEX_NAME(LexatomLoader_tag)*,
-                                        const QUEX_TYPE_STREAM_POSITION Index);
 
     /* -- 'Stomach Byte Number': is the number of bytes that have been read
      *                           from the stream but not yet converted.      
      *                                                                       */
-    ptrdiff_t   (*stomach_byte_n)(struct QUEX_NAME(LexatomLoader_tag)*);
-
     /* -- 'Clear': Undo any internal state-dependency. Conversion or what-
      *             soever starts from a clean page.   
      *                                                                       */
+    ptrdiff_t   (*stomach_byte_n)(struct QUEX_NAME(LexatomLoader_tag)*);
     void        (*stomach_clear)(struct QUEX_NAME(LexatomLoader_tag)*);       
                                                                              
-    /* -- 'Delete Operator': There are derived 'classes' from this one. User 
-     *                  only stores a pointer to LexatomLoader, and requires a 
-     *                  way to delete the whole object.
-     *                                                                       */
-    void        (*delete_self)(struct QUEX_NAME(LexatomLoader_tag)*);         
                                                                              
                                                                              
     struct {
@@ -100,9 +93,8 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Le
 
         void        (*print_this)(struct QUEX_NAME(LexatomLoader_tag)*  alter_ego);
 
-        /* destruct_self: Free resources occupied by 'me' BUT NOT 'myself'.
-         * delete_self:   Free resources occupied by 'me' AND 'myself'.      */
         void        (*destruct_self)(struct QUEX_NAME(LexatomLoader_tag)*);
+
     } derived;
 } QUEX_NAME(LexatomLoader);
 
@@ -133,14 +125,6 @@ QUEX_NAME(LexatomLoader_setup)(QUEX_NAME(LexatomLoader)*   me,
                                void         (*derived_print_this)(QUEX_NAME(LexatomLoader)*  alter_ego),
                                QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
                                ptrdiff_t                    ByteNPerCharacter);
-
-QUEX_INLINE ptrdiff_t  
-    QUEX_NAME(LexatomLoader_load)(QUEX_NAME(LexatomLoader)*  me, 
-                                  QUEX_TYPE_LEXATOM*         RegionBeginP, 
-                                  const ptrdiff_t            Size,
-                                  QUEX_TYPE_STREAM_POSITION  CharacterIndexBegin,
-                                  bool*                      end_of_stream_f,
-                                  bool*                      encoding_error_f);
 
 QUEX_INLINE bool       
     QUEX_NAME(LexatomLoader_lexatom_index_reset)(QUEX_NAME(LexatomLoader)* me);

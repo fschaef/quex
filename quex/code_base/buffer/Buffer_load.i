@@ -144,10 +144,9 @@ QUEX_NAME(Buffer_load_forward_to_contain)(QUEX_NAME(Buffer)*        me,
     }
     else {
         load_request_n = QUEX_NAME(Buffer_move_towards_begin_undo)(me, &bi, move_distance);
-
-        loaded_n       = QUEX_NAME(LexatomLoader_load)(me->filler, me->content_begin(me), 
-                                                       load_request_n, me->input.lexatom_index_begin,
-                                                       &end_of_stream_f, &encoding_error_f);
+        loaded_n       = me->filler->load(me->filler, me->content_begin(me), 
+                                          load_request_n, me->input.lexatom_index_begin,
+                                          &end_of_stream_f, &encoding_error_f);
         if( loaded_n != load_request_n ) {
             /* Error: buffer is dysfunctional.                                */
             QUEX_NAME(Buffer_dysfunctional_set)(me);
@@ -317,9 +316,9 @@ QUEX_NAME(Buffer_move_and_load)(QUEX_NAME(Buffer)*  me,
     load_lexatom_index  =   me->input.lexatom_index_begin 
                           + (me->content_end(me) - me->content_begin(me));
 
-    *loaded_n = QUEX_NAME(LexatomLoader_load)(me->filler, me->content_end(me), 
-                                              free_space, load_lexatom_index, 
-                                              &end_of_stream_f, encoding_error_f);
+    *loaded_n = me->filler->load(me->filler, me->content_end(me), 
+                                 free_space, load_lexatom_index, 
+                                 &end_of_stream_f, encoding_error_f);
 
     if( (! *loaded_n) || end_of_stream_f ) { /* End of stream detected.       */
         me->input.lexatom_index_end_of_stream = load_lexatom_index + *loaded_n;
@@ -356,9 +355,9 @@ QUEX_NAME(Buffer_move_and_load_backward)(QUEX_NAME(Buffer)* me,
     *load_request_n = QUEX_MIN(me->content_space_end(me) - me->content_begin(me), 
                                MoveDistance);
 
-    return QUEX_NAME(LexatomLoader_load)(me->filler, me->content_begin(me), *load_request_n,
-                                         me->input.lexatom_index_begin,
-                                         &end_of_stream_f, encoding_error_f);
+    return me->filler->load(me->filler, me->content_begin(me), *load_request_n,
+                            me->input.lexatom_index_begin,
+                            &end_of_stream_f, encoding_error_f);
 }
 
 QUEX_NAMESPACE_MAIN_CLOSE

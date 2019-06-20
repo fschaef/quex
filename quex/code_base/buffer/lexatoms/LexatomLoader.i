@@ -10,18 +10,22 @@ $$INC: quex/MemoryManager$$
 
 QUEX_NAMESPACE_MAIN_OPEN
 
-QUEX_INLINE bool       QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
-                                                                                 QUEX_GNAME_LIB(Converter)*   converter);
 QUEX_INLINE bool       QUEX_NAME(LexatomLoader_lexatom_index_seek)(QUEX_NAME(LexatomLoader)*         me, 
-                                                                    const QUEX_TYPE_STREAM_POSITION  LexatomIndex);
-QUEX_INLINE QUEX_TYPE_STREAM_POSITION 
-                       QUEX_NAME(LexatomLoader_lexatom_index_tell)(QUEX_NAME(LexatomLoader)* me);
+                                                                   const QUEX_TYPE_STREAM_POSITION  LexatomIndex);
+QUEX_INLINE ptrdiff_t  QUEX_NAME(LexatomLoader_load)(QUEX_NAME(LexatomLoader)*  me, 
+                                                     QUEX_TYPE_LEXATOM*         RegionBeginP, 
+                                                     const ptrdiff_t            Size,
+                                                     QUEX_TYPE_STREAM_POSITION  CharacterIndexBegin,
+                                                     bool*                      end_of_stream_f,
+                                                     bool*                      encoding_error_f);
 QUEX_INLINE bool       QUEX_NAME(LexatomLoader_lexatom_index_step_to)(QUEX_NAME(LexatomLoader)*        me,
                                                                       const QUEX_TYPE_STREAM_POSITION TargetCI);
 QUEX_INLINE void       QUEX_NAME(LexatomLoader_reverse_byte_order)(QUEX_TYPE_LEXATOM*       Begin, 
                                                                   const QUEX_TYPE_LEXATOM* End);
-
 QUEX_INLINE void       QUEX_NAME(LexatomLoader_delete_self)(QUEX_NAME(LexatomLoader)*); 
+QUEX_INLINE bool       QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
+                                                                                 QUEX_GNAME_LIB(Converter)*   converter);
+
 
                        
 QUEX_INLINE QUEX_NAME(LexatomLoader)*
@@ -119,8 +123,7 @@ QUEX_NAME(LexatomLoader_setup)(QUEX_NAME(LexatomLoader)*   me,
     /* Support for buffer filling without user interaction                   */
     me->stomach_byte_n        = stomach_byte_n;
     me->stomach_clear         = stomach_clear;
-    me->input_lexatom_tell    = QUEX_NAME(LexatomLoader_lexatom_index_tell);
-    me->input_lexatom_seek    = QUEX_NAME(LexatomLoader_lexatom_index_seek);
+    me->load                  = QUEX_NAME(LexatomLoader_load);
     me->derived.load_lexatoms = derived_load_lexatoms;
     me->derived.destruct_self = derived_destruct_self;
     me->derived.print_this    = derived_print_this;
@@ -154,7 +157,7 @@ QUEX_NAME(LexatomLoader_load)(QUEX_NAME(LexatomLoader)*  me,
 
     /* (1) Seek to the position where loading shall start.                       
      *                                                                       */
-    if( ! me->input_lexatom_seek(me, StartLexatomIndex) ) {
+    if( ! QUEX_NAME(LexatomLoader_lexatom_index_seek)(me, StartLexatomIndex) ) {
         return 0;
     }
     __quex_assert(me->lexatom_index_next_to_fill == StartLexatomIndex);
