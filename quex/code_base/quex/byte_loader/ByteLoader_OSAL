@@ -1,0 +1,33 @@
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_OSAL
+#define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_OSAL
+
+$$INC: quex/byte_loader/ByteLoader$$
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+
+#include <osapi.h>     /* Usually located in directory '$OSAL_SRC/src/os/inc' */
+
+#ifdef __cplusplus
+}
+#endif
+QUEX_NAMESPACE_QUEX_OPEN
+
+QUEX_CLASS_BEGIN(ByteLoader_OSAL,ByteLoader)
+    $$<Cpp>QUEX_NAME_LIB(ByteLoader_OSAL)(int32 fd);$$
+    $$<Cpp>QUEX_NAME_LIB(ByteLoader_OSAL)(const char* FileName);$$
+    int32                    fd;
+QUEX_CLASS_END(ByteLoader_OSAL)
+
+extern QUEX_GNAME_LIB(ByteLoader)* QUEX_NAME_LIB(ByteLoader_OSAL_new)(int32 fd);
+extern QUEX_GNAME_LIB(ByteLoader)* QUEX_NAME_LIB(ByteLoader_OSAL_new_from_file_name)(const char*);
+extern bool                        QUEX_NAME_LIB(ByteLoader_OSAL_construct)(QUEX_GNAME_LIB(ByteLoader_OSAL)* me, int32 fd);
+extern bool                        QUEX_NAME_LIB(ByteLoader_OSAL_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoader_OSAL)* me, 
+                                                                                           const char*                       FileName);
+
+QUEX_NAMESPACE_QUEX_CLOSE
+
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_OSAL */
+

@@ -116,9 +116,10 @@ dir_db = {
         "ByteLoader",         "ByteLoader.i",
         "ByteLoader_FILE",    "ByteLoader_FILE.i",
         "ByteLoader_POSIX",   "ByteLoader_POSIX.i",
+        "ByteLoader_OSAL",    "ByteLoader_OSAL.i",
         "ByteLoader_stream",  "ByteLoader_stream.i",
         "ByteLoader_Memory",  "ByteLoader_Memory.i",
-        "ByteLoader_Monitor",   "ByteLoader_Monitor.i",
+        "ByteLoader_Monitor", "ByteLoader_Monitor.i",
     ],
     "quex/converter/": [
         "Converter",               "Converter.i",
