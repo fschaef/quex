@@ -42,8 +42,8 @@
  * inconsistent data.
  *
  * (C) Frank-Rene Schaefer                                                   */
-#ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE
-#define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE
+#ifndef  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_MONITOR
+#define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_MONITOR
 
 $$INC: quex/byte_loader/ByteLoader$$
 
@@ -96,4 +96,4 @@ extern QUEX_GNAME_LIB(ByteLoader)*    QUEX_NAME_LIB(ByteLoader_Monitor_new)(QUEX
 
 QUEX_NAMESPACE_QUEX_CLOSE
 
-#endif /*  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_PROBE */
+#endif /*  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER_MONITOR */
