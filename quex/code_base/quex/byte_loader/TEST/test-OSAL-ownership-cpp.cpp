@@ -23,15 +23,23 @@
 int
 main(int argc, char** argv)
 {
+    char* test_file_name = (char*)"/myDrive/test.txt";
+    char* ramdev         = (char*)"/ramdev0";
+    char* volume         = (char*)"RAM";
+    char* drive          = (char*)"/myDrive";
     hwut_info("ByteLoader_OSAL: Memory ownership (in C++);\n"
               "CHOICES: file-descriptor, file-name;");
 
+    hwut_verify(OS_SUCCESS == OS_mkfs(0,ramdev,volume,512,200));
+    hwut_verify(OS_SUCCESS == OS_mount(ramdev, drive));
+
+
     hwut_if_choice("file-descriptor") {
-        int                   fd1 = OS_open(__FILE__, OS_READ_ONLY, 0x644);
-        int                   fd2 = OS_open(__FILE__, OS_READ_ONLY, 0x644);
-        int                   fd3 = OS_open(__FILE__, OS_READ_ONLY, 0x644);
-        int                   fd4 = OS_open(__FILE__, OS_READ_ONLY, 0x644);
-        int                   fd5 = OS_open(__FILE__, OS_READ_ONLY, 0x644);
+        int                   fd1 = OS_open(test_file_name, OS_READ_ONLY, 0x644);
+        int                   fd2 = OS_open(test_file_name, OS_READ_ONLY, 0x644);
+        int                   fd3 = OS_open(test_file_name, OS_READ_ONLY, 0x644);
+        int                   fd4 = OS_open(test_file_name, OS_READ_ONLY, 0x644);
+        int                   fd5 = OS_open(test_file_name, OS_READ_ONLY, 0x644);
         quex::ByteLoader*     me = quex::ByteLoader_OSAL_new(fd1);
         quex::ByteLoader*     newed = new quex::ByteLoader_OSAL(fd2);
         quex::ByteLoader_OSAL local(fd3);
@@ -51,14 +59,14 @@ main(int argc, char** argv)
     }
 
     hwut_if_choice("file-name") {
-        quex::ByteLoader*     me2nd = quex::ByteLoader_OSAL_new_from_file_name(__FILE__);
-        quex::ByteLoader*     newed2nd = new quex::ByteLoader_OSAL(__FILE__);
-        quex::ByteLoader_OSAL local2nd(__FILE__);
+        quex::ByteLoader*     me2nd = quex::ByteLoader_OSAL_new_from_file_name(test_file_name);
+        quex::ByteLoader*     newed2nd = new quex::ByteLoader_OSAL(test_file_name);
+        quex::ByteLoader_OSAL local2nd(test_file_name);
         uint8_t               chunk2nd[sizeof(quex::ByteLoader_OSAL)];
         uint8_t               constructed2nd[sizeof(quex::ByteLoader_OSAL)];
 
-        new (&chunk2nd[0]) quex::ByteLoader_OSAL(__FILE__);
-        quex::ByteLoader_OSAL_construct_from_file_name((quex::ByteLoader_OSAL*)&constructed2nd[0], __FILE__);
+        new (&chunk2nd[0]) quex::ByteLoader_OSAL(test_file_name);
+        quex::ByteLoader_OSAL_construct_from_file_name((quex::ByteLoader_OSAL*)&constructed2nd[0], test_file_name);
 
         hwut_verify(quex::ByteLoader_OSAL_new_from_file_name((const char*)0) == (quex::ByteLoader*)0);
 

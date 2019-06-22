@@ -19,6 +19,7 @@ extern void    QUEX_NAME_LIB(ByteLoader_OSAL_destruct)(QUEX_GNAME_LIB(ByteLoader
 extern void    QUEX_NAME_LIB(ByteLoader_OSAL_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern bool    QUEX_NAME_LIB(ByteLoader_OSAL_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
                                                              const QUEX_GNAME_LIB(ByteLoader)* alter_ego_B);
+extern bool    QUEX_NAME_LIB(ByteLoader_OSAL_descriptor_good)(int32 fd);
 
 $$<Cpp>------------------------------------------------------------------------
 QUEX_NAME_LIB(ByteLoader_OSAL)::QUEX_NAME_LIB(ByteLoader_OSAL)(int32 fd)
@@ -36,7 +37,7 @@ QUEX_NAME_LIB(ByteLoader_OSAL_new)(int32 fd)
 {
     QUEX_GNAME_LIB(ByteLoader_OSAL)* me;
 
-    if( fd == -1 ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
+    if( ! QUEX_NAME_LIB(ByteLoader_OSAL_descriptor_good)(fd) ) return (QUEX_GNAME_LIB(ByteLoader)*)0;
     me = (QUEX_GNAME_LIB(ByteLoader_OSAL)*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_OSAL)),
                                                            E_MemoryObjectType_BYTE_LOADER);
     if( ! me ) {
@@ -74,7 +75,7 @@ QUEX_NAME_LIB(ByteLoader_OSAL_new_from_file_name)(const char* FileName)
 
 bool
 QUEX_NAME_LIB(ByteLoader_OSAL_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoader_OSAL)* me, 
-                                                         const char*                       FileName)
+                                                        const char*                       FileName)
 {
     int32 fd = OS_open(FileName, OS_READ_ONLY, 0x644);
     return QUEX_GNAME_LIB(ByteLoader_OSAL_construct)(me, fd);
@@ -83,8 +84,9 @@ QUEX_NAME_LIB(ByteLoader_OSAL_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoade
 bool
 QUEX_NAME_LIB(ByteLoader_OSAL_construct)(QUEX_GNAME_LIB(ByteLoader_OSAL)* me, int32 fd)
 {
-    QUEX_TYPE_STREAM_POSITION chunk_position_zero = (fd != -1) ? (QUEX_TYPE_STREAM_POSITION)OS_lseek(fd, 0, SEEK_CUR) 
-                                                               : (QUEX_TYPE_STREAM_POSITION)0;
+    QUEX_TYPE_STREAM_POSITION chunk_position_zero = QUEX_NAME_LIB(ByteLoader_OSAL_descriptor_good)(fd) ? 
+                                                      (QUEX_TYPE_STREAM_POSITION)OS_lseek(fd, 0, SEEK_CUR) 
+                                                    : (QUEX_TYPE_STREAM_POSITION)0;
     me->fd = fd;
 
     /* A OSAL file handle is always in binary mode.                         */
@@ -97,7 +99,7 @@ QUEX_NAME_LIB(ByteLoader_OSAL_construct)(QUEX_GNAME_LIB(ByteLoader_OSAL)* me, in
                                     QUEX_GNAME_LIB(ByteLoader_OSAL_print_this),
                                     QUEX_GNAME_LIB(ByteLoader_OSAL_compare_handle));
 
-    return fd == -1 ?  false : true;
+    return QUEX_NAME_LIB(ByteLoader_OSAL_descriptor_good)(fd);
 }
 
 void    
@@ -105,18 +107,18 @@ QUEX_NAME_LIB(ByteLoader_OSAL_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_OSAL)* me = (QUEX_GNAME_LIB(ByteLoader_OSAL)*)(alter_ego);
 
-    if( me->fd != -1 ) {
+    if( QUEX_NAME_LIB(ByteLoader_OSAL_descriptor_good)(me->fd) ) {
         OS_close(me->fd);
-        me->fd = -1;
+        me->fd = OS_FS_ERROR;
     }
 }
 
 void                      
-QUEX_NAME_LIB(ByteLoader_OSAL_seek)(QUEX_GNAME_LIB(ByteLoader)*    alter_ego, 
-                                 QUEX_TYPE_STREAM_POSITION Pos) 
+QUEX_NAME_LIB(ByteLoader_OSAL_seek)(QUEX_GNAME_LIB(ByteLoader)*  alter_ego, 
+                                    QUEX_TYPE_STREAM_POSITION    Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_OSAL)* me = (QUEX_GNAME_LIB(ByteLoader_OSAL)*)(alter_ego);
-    if( me->fd == -1 ) { return; }
+    if( ! QUEX_NAME_LIB(ByteLoader_OSAL_descriptor_good)(me->fd) ) { return; }
     (void)OS_lseek(me->fd, (long)Pos, SEEK_SET); 
 }
 
@@ -129,11 +131,16 @@ QUEX_NAME_LIB(ByteLoader_OSAL_load)(QUEX_GNAME_LIB(ByteLoader)* alter_ego,
  * The caller will realize end of stream by a return of zero bytes.          */
 { 
     QUEX_GNAME_LIB(ByteLoader_OSAL)* me = (QUEX_GNAME_LIB(ByteLoader_OSAL)*)(alter_ego);
-    ssize_t                          n;
+    int32                            n;
 
-    if( me->fd == -1 ) { *end_of_stream_f = true; return 0; }
+    if( ! QUEX_NAME_LIB(ByteLoader_OSAL_descriptor_good)(me->fd) ) { *end_of_stream_f = true; return 0; }
 
     n = OS_read(me->fd, buffer, ByteN); 
+    switch( n ) {
+    case OS_FS_ERR_INVALID_POINTER: n = 0; break;
+    case OS_FS_ERROR:               n = 0; break;
+    default:                        n = (n>=OS_SUCCESS) ? n : 0; break;
+    }
 
     /* Theoretically, a last 'terminating zero' might be send over socket 
      * connections. Make sure, that this does not appear in the stream.      */
@@ -155,6 +162,23 @@ QUEX_NAME_LIB(ByteLoader_OSAL_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* 
 
     return A->fd == B->fd;
 }
+
+bool    
+QUEX_NAME_LIB(ByteLoader_OSAL_descriptor_good)(int32 fd)
+{
+    switch( fd ) {
+    case OS_FS_ERROR:                 return false;
+    case OS_FS_ERR_DEVICE_NOT_FREE:   return false;
+    case OS_FS_ERR_DRIVE_NOT_CREATED: return false;
+    case OS_FS_ERR_INVALID_POINTER:   return false;
+    case OS_FS_ERR_NAME_TOO_LONG:     return false;
+    case OS_FS_ERR_NO_FREE_FDS:       return false;
+    case OS_FS_ERR_PATH_INVALID:      return false;
+    case OS_FS_ERR_PATH_TOO_LONG:     return false;
+    default:                          return fd >= OS_SUCCESS ? true : false;
+    }
+}
+
 
 void                       
 QUEX_NAME_LIB(ByteLoader_OSAL_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)

@@ -52,7 +52,10 @@ test-%.exe: test-%.cpp $(MORE)
 segmented-input.exe: segmented-input.c 
 	gcc $(FLAGS) -DQUEX_OPTION_PLAIN_C_EXT -DQUEX_INLINE= $< -o $@
 
-libOsalFile.a: 
+osal:
+	7z x $(QUEX_PATH)/demo/C/16-LinuxVFSAndOSAL/osal-minimal.7z osal
+
+libOsalFile.a: osal
 	gcc -c $(FLAGS_OSAL) $(OSAL_DIR)/src/os/posix/osfileapi.c		   -o osfileapi.o
 	gcc -c $(FLAGS_OSAL) $(OSAL_DIR)/src/os/posix/osfilesys.c		   -o osfilesys.o
 	gcc -c $(FLAGS_OSAL) $(OSAL_DIR)/src/os/posix/osapi.c			   -o osapi.o
@@ -75,4 +78,4 @@ dummy.exe: dummy.cpp $(MORE)
 	g++ $< -o $@
 
 clean:
-	rm -f *.exe *.o tmp.* libOsalFile.a
+	rm -rf *.exe *.o tmp.* libOsalFile.a osal

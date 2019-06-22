@@ -23,12 +23,20 @@
 int
 main(int argc, char** argv)
 {
+    char* test_file_name = (char*)"/myDrive/test.txt";
+    char* ramdev         = (char*)"/ramdev0";
+    char* volume         = (char*)"RAM";
+    char* drive          = (char*)"/myDrive";
+
     hwut_info("ByteLoader_OSAL: Memory ownership (in C);\n"
               "CHOICES: file-descriptor, file-name;");
 
+    hwut_verify(OS_SUCCESS == OS_mkfs(0,ramdev,volume,512,200));
+    hwut_verify(OS_SUCCESS == OS_mount(ramdev, drive));
+
     hwut_if_choice("file-descriptor") {
-        int                   fh1 = OS_open(__FILE__, OS_READ_ONLY, 0x644);
-        int                   fh2 = OS_open(__FILE__, OS_READ_ONLY, 0x644);
+        int                   fh1 = OS_open(test_file_name, OS_READ_ONLY, 0x644);
+        int                   fh2 = OS_open(test_file_name, OS_READ_ONLY, 0x644);
         quex_ByteLoader*      me = quex_ByteLoader_OSAL_new(fh1);
         uint8_t               constructed[sizeof(quex_ByteLoader_OSAL)];
 
@@ -40,10 +48,10 @@ main(int argc, char** argv)
     }
 
     hwut_if_choice("file-name") {
-        quex_ByteLoader*      me2nd = quex_ByteLoader_OSAL_new_from_file_name(__FILE__);
+        quex_ByteLoader*      me2nd = quex_ByteLoader_OSAL_new_from_file_name(test_file_name);
         uint8_t               constructed2nd[sizeof(quex_ByteLoader_OSAL)];
 
-        quex_ByteLoader_OSAL_construct_from_file_name((quex_ByteLoader_OSAL*)&constructed2nd[0], __FILE__);
+        quex_ByteLoader_OSAL_construct_from_file_name((quex_ByteLoader_OSAL*)&constructed2nd[0], test_file_name);
 
         hwut_verify(quex_ByteLoader_OSAL_new_from_file_name((const char*)0) == (quex_ByteLoader*)0);
 

@@ -48,6 +48,9 @@ void
 verify_basic_functionality(quex_ByteLoader* me, E_TestFileID test_file_id)
 {
     switch( test_file_id ) {
+    case E_TestFileID_test_99_txt:
+        test_file_size = 99;
+        break;
     case E_TestFileID_test_txt:
         test_file_size = 100;
         break;
@@ -79,7 +82,10 @@ test(quex_ByteLoader* me, int LoadN, size_t test_file_size)
     bool                      end_of_stream_f = false;
 
     me->seek(me, 0);
+    memset(reference, 0x5A, test_file_size);
     position_limit = (QUEX_TYPE_STREAM_POSITION)me->load(me, reference, test_file_size, &end_of_stream_f);
+    /* for(i=0; i<=position_limit; ++i) { printf("%i: %02x;\n", i, (int)reference[i]); } */
+
     hwut_verify(position_limit == (QUEX_TYPE_STREAM_POSITION)(test_file_size));
 
     for(i=0; i < 65536 ; ++i) {

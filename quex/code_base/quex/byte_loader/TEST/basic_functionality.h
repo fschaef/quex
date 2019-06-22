@@ -18,6 +18,7 @@ typedef long TestAnalyzer_stream_position_t;
 
 typedef enum {
     E_TestFileID_test_txt,
+    E_TestFileID_test_99_txt,
     E_TestFileID_test_utf8_txt_with_wchar_t,
 } E_TestFileID;
 
