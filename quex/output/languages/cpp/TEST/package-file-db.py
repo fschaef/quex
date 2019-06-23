@@ -34,13 +34,13 @@ for root, dummy, file_list in os.walk(code_base_dir):
 
 def test(Title, A, B, MustBeEmptyF):
     result = A.difference(B)
-    assert MustBeEmptyF == False or len(result) == 0
     if MustBeEmptyF: comment = "(no output is good output)"
     else:            comment = ""
     print "%s %s {" % (Title, comment)
     for f in sorted(result):
         print "    %s" % f
     print "}" 
+    assert MustBeEmptyF == False or len(result) == 0
 
 test("Files in package but not in code base", package_set, code_base_set, 
      MustBeEmptyF=True)
