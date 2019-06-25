@@ -138,19 +138,19 @@ typedef enum {
 } E_MemoryObjectType;
  
 typedef enum {
-    E_Ownership_LEXICAL_ANALYZER = 0xA0, 
+    E_Ownership_LEXER = 0xA0, 
     E_Ownership_INCLUDING_BUFFER = 0x0A,
     E_Ownership_EXTERNAL         = 0xAA
 } E_Ownership;
 
 #define E_Ownership_NAME(OS) \
-    (  (OS) == E_Ownership_LEXICAL_ANALYZER ? "LEXICAL_ANALYZER" \
+    (  (OS) == E_Ownership_LEXER ? "LEXICAL_ANALYZER" \
      : (OS) == E_Ownership_INCLUDING_BUFFER ? "INCLUDING_BUFFER" \
      : (OS) == E_Ownership_EXTERNAL         ? "EXTERNAL"         \
      :                                        "<Ownership Void>")
 
 #define E_Ownership_is_valid(OS) \
-    (   (OS) == E_Ownership_LEXICAL_ANALYZER \
+    (   (OS) == E_Ownership_LEXER \
      || (OS) == E_Ownership_INCLUDING_BUFFER \
      || (OS) == E_Ownership_EXTERNAL         )
 

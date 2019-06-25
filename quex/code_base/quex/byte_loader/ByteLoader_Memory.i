@@ -48,7 +48,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_new)(const uint8_t*  BeginP,
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        QUEX_BASE.ownership = E_Ownership_LEXER;
         return &QUEX_BASE;
     }
 }
@@ -68,7 +68,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_new_from_file_name)(const char* FileName)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        QUEX_BASE.ownership = E_Ownership_LEXER;
         return &QUEX_BASE;
     }
 }
@@ -109,7 +109,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_construct_from_file_name)(QUEX_GNAME_LIB(ByteLoa
     }
     else {
         /* Mark memory ownership => destructor deletes it.                   */
-        ((QUEX_GNAME_LIB(ByteLoader_Memory)*)me)->memory_ownership = E_Ownership_LEXICAL_ANALYZER;
+        ((QUEX_GNAME_LIB(ByteLoader_Memory)*)me)->memory_ownership = E_Ownership_LEXER;
         fclose(fh);
         return true;
     }
@@ -144,7 +144,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
      *       constructed this object.                                        */
     QUEX_GNAME_LIB(ByteLoader_Memory)* me = (QUEX_GNAME_LIB(ByteLoader_Memory)*)(alter_ego);
 
-    if( me->memory_ownership == E_Ownership_LEXICAL_ANALYZER ) {
+    if( me->memory_ownership == E_Ownership_LEXER ) {
         QUEX_GNAME_LIB(MemoryManager_free)((void*)&me->byte_array.begin_p[0], 
                                            E_MemoryObjectType_BUFFER_MEMORY);
     }

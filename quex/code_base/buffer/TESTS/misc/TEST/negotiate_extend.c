@@ -161,7 +161,7 @@ self_construct_setup(QUEX_NAME(Buffer)* array, size_t TotalSize, size_t* depth)
                                 memory, TotalSize, 
                                 &memory[single_size-1],
                                 QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT, 
-                                E_Ownership_LEXICAL_ANALYZER,
+                                E_Ownership_LEXER,
                                 (QUEX_NAME(Buffer)*)0);
 
     for(p =  &array[0]._memory._front[1]; p != array[0].input.end_p; ++p) {

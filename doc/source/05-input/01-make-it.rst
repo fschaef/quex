@@ -85,7 +85,7 @@ to a local variable would, therefore, be a particularly bad idea.
 The lexer's constructor accepting a byte loader can, also, accept a converter.
 
 Enough information is now provided to setup any configuration that relies on
-provided byte loaders (Standard I/O, POSIX, LinxVFS, OSAL, ...) and converters
+provided byte loaders (Standard I/O, POSIX, OSAL, ...) and converters
 (ICU, IConv). The two subsequent sections provide more details for readers who
 want to put themselves at compfort knowing more about what happens beyond the
 curtains or who might want to provide more customized solutions. Quex's design,

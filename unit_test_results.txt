@@ -527,7 +527,7 @@ demo/TEST                                                            <no date>
                               13-MultipleLexers ......................[OK]
                               14-MultipleLexersSameToken .............[OK]
                               15-FuzzyMatch ..........................[OK]
-                              16-LinuxVFSAndOSAL ...........[NO GOOD FILE]
+                              16-OSAL ......................[NO GOOD FILE]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
@@ -535,7 +535,7 @@ demo/TEST                                                            <no date>
 -------------------------------------------------------------------------------
     [FAIL] cmakeliststxt-diff.sh
     [FAIL] makefile-diff.sh
-    [FAIL] same-build-results.sh _ 16-LinuxVFSAndOSAL
+    [FAIL] same-build-results.sh _ 16-OSAL
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -3171,129 +3171,112 @@ quex/code_base/buffer/TESTS/navigation/TEST                          <no date>
 
  * Buffer Tell&Seek:
 
-    LexatomLoader_Converter (BPC=1, FALLBACK=0)
-        test-Converter-1-0.exe ICU-linear ............................[OK]
-                               ICU-stepping ..........................[OK]
-                               ICU-stepping-cls ......................[OK]
-                               IConv-linear ..........................[OK]
-                               IConv-stepping ........................[OK]
-                               IConv-stepping-cls ....................[OK]
-    LexatomLoader_Converter (BPC=1, FALLBACK=1)
-        test-Converter-1-1.exe ICU-linear ............................[OK]
-                               ICU-stepping ..........................[OK]
-                               ICU-stepping-cls ......................[OK]
-                               IConv-linear ..........................[OK]
-                               IConv-stepping ........................[OK]
-                               IConv-stepping-cls ....................[OK]
-    LexatomLoader_Converter (BPC=1, FALLBACK=2)
-        test-Converter-1-2.exe ICU-linear ............................[OK]
-                               ICU-stepping ..........................[OK]
-                               ICU-stepping-cls ......................[OK]
-                               IConv-linear ..........................[OK]
-                               IConv-stepping ........................[OK]
-                               IConv-stepping-cls ....................[OK]
-    LexatomLoader_Converter (BPC=2, FALLBACK=0)
-        test-Converter-2-0.exe ICU-linear ............................[OK]
-                               ICU-stepping ..........................[OK]
-                               ICU-stepping-cls ......................[OK]
-                               IConv-linear ..........................[OK]
-                               IConv-stepping ........................[OK]
-                               IConv-stepping-cls ....................[OK]
-    LexatomLoader_Converter (BPC=2, FALLBACK=1)
-        test-Converter-2-1.exe ICU-linear ............................[OK]
-                               ICU-stepping ..........................[OK]
-                               ICU-stepping-cls ......................[OK]
-                               IConv-linear ..........................[OK]
-                               IConv-stepping ........................[OK]
-                               IConv-stepping-cls ....................[OK]
-    LexatomLoader_Converter (BPC=2, FALLBACK=2)
-        test-Converter-2-2.exe ICU-linear ............................[OK]
-                               ICU-stepping ..........................[OK]
-                               ICU-stepping-cls ......................[OK]
-                               IConv-linear ..........................[OK]
-                               IConv-stepping ........................[OK]
-                               IConv-stepping-cls ....................[OK]
-    LexatomLoader_Converter (BPC=4, FALLBACK=0)
-        test-Converter-4-0.exe ICU-linear ............................[OK]
-                               ICU-stepping ..........................[OK]
-                               ICU-stepping-cls ......................[OK]
-                               IConv-linear ..........................[OK]
-                               IConv-stepping ........................[OK]
-                               IConv-stepping-cls ....................[OK]
-    LexatomLoader_Converter (BPC=4, FALLBACK=1)
-        test-Converter-4-1.exe ICU-linear ............................[OK]
-                               ICU-stepping ..........................[OK]
-                               ICU-stepping-cls ......................[OK]
-                               IConv-linear ..........................[OK]
-                               IConv-stepping ........................[OK]
-                               IConv-stepping-cls ....................[OK]
-    LexatomLoader_Converter (BPC=4, FALLBACK=2)
-        test-Converter-4-2.exe ICU-linear ............................[OK]
-                               ICU-stepping ..........................[OK]
-                               ICU-stepping-cls ......................[OK]
-                               IConv-linear ..........................[OK]
-                               IConv-stepping ........................[OK]
-                               IConv-stepping-cls ....................[OK]
-    LexatomLoader_Converter StrangeStream (BPC=1, FALLBACK=0)
-        test-Converter-StrangeStream-1-0.exe ICU-stepping ............[OK]
-                                             ICU-stepping-cls ........[OK]
-                                             IConv-linear ............[OK]
-    LexatomLoader_Converter StrangeStream (BPC=1, FALLBACK=2)
-        test-Converter-StrangeStream-1-2.exe ICU-stepping ............[OK]
-                                             ICU-stepping-cls ........[OK]
-                                             IConv-linear ............[OK]
-    LexatomLoader_Converter StrangeStream (BPC=4, FALLBACK=0)
-        test-Converter-StrangeStream-2-0.exe ICU-stepping ............[OK]
-                                             ICU-stepping-cls ........[OK]
-                                             IConv-linear ............[OK]
-    LexatomLoader_Converter StrangeStream (BPC=4, FALLBACK=0)
-        test-Converter-StrangeStream-4-0.exe ICU-stepping ............[OK]
-                                             ICU-stepping-cls ........[OK]
-                                             IConv-linear ............[OK]
-    LexatomLoader_Converter StrangeStream (BPC=4, FALLBACK=2)
-        test-Converter-StrangeStream-2-2.exe ICU-stepping ............[OK]
-                                             ICU-stepping-cls ........[OK]
-                                             IConv-linear ............[OK]
-    LexatomLoader_Converter StrangeStream (BPC=4, FALLBACK=2)
-        test-Converter-StrangeStream-4-2.exe ICU-stepping ............[OK]
-                                             ICU-stepping-cls ........[OK]
-                                             IConv-linear ............[OK]
-    LexatomLoader_Plain (BPC=1, FALLBACK=0)
-        test-Plain-1-0.exe linear ....................................[OK]
-                           stepping ..................................[OK]
-    LexatomLoader_Plain (BPC=1, FALLBACK=1)
-        test-Plain-1-1.exe linear ....................................[OK]
-                           stepping ..................................[OK]
-    LexatomLoader_Plain (BPC=1, FALLBACK=2)
-        test-Plain-1-2.exe linear ....................................[OK]
-                           stepping ..................................[OK]
-    LexatomLoader_Plain (BPC=2, FALLBACK=0)
-        test-Plain-2-0.exe linear ....................................[OK]
-                           stepping ..................................[OK]
-    LexatomLoader_Plain (BPC=2, FALLBACK=1)
-        test-Plain-2-1.exe linear ....................................[OK]
-                           stepping ..................................[OK]
-    LexatomLoader_Plain (BPC=2, FALLBACK=2)
-        test-Plain-2-2.exe linear ....................................[OK]
-                           stepping ..................................[OK]
-    LexatomLoader_Plain (BPC=4, FALLBACK=0)
-        test-Plain-4-0.exe linear ....................................[OK]
-                           stepping ..................................[OK]
-    LexatomLoader_Plain (BPC=4, FALLBACK=1)
-        test-Plain-4-1.exe linear ....................................[OK]
-                           stepping ..................................[OK]
-    LexatomLoader_Plain (BPC=4, FALLBACK=2)
-        test-Plain-4-2.exe linear ....................................[OK]
-                           stepping ..................................[OK]
-    LexatomLoader_Plain wiostream (BPC=4, FALLBACK=0)
-        test-Plain-wiostream-wchar_t-0.exe linear ....................[OK]
-                                           stepping ..................[OK]
-    LexatomLoader_Plain wiostream (BPC=4, FALLBACK=1)
-        test-Plain-wiostream-wchar_t-1.exe linear ....................[OK]
-                                           stepping ..................[OK]
-    LexatomLoader_Plain wiostream (BPC=4, FALLBACK=2)
-        test-Plain-wiostream-wchar_t-2.exe linear ....................[OK]
-                                           stepping ..................[OK]
+    LexatomLoader_Converter (BPC=1)
+        test-Converter-1.exe ICU-linear:0 ............................[OK]
+                             ICU-linear:1 ............................[OK]
+                             ICU-linear:2 ............................[OK]
+                             ICU-stepping-cls:0 ......................[OK]
+                             ICU-stepping-cls:1 ......................[OK]
+                             ICU-stepping-cls:2 ......................[OK]
+                             ICU-stepping:0 ..........................[OK]
+                             ICU-stepping:1 ..........................[OK]
+                             ICU-stepping:2 ..........................[OK]
+                             IConv-linear:0 ..........................[OK]
+                             IConv-linear:1 ..........................[OK]
+                             IConv-linear:2 ..........................[OK]
+                             IConv-stepping-cls:0 ....................[OK]
+                             IConv-stepping-cls:1 ....................[OK]
+                             IConv-stepping-cls:2 ....................[OK]
+                             IConv-stepping:0 ........................[OK]
+                             IConv-stepping:1 ........................[OK]
+                             IConv-stepping:2 ........................[OK]
+    LexatomLoader_Converter (BPC=2)
+        test-Converter-2.exe ICU-linear:0 ............................[OK]
+                             ICU-linear:1 ............................[OK]
+                             ICU-linear:2 ............................[OK]
+                             ICU-stepping-cls:0 ......................[OK]
+                             ICU-stepping-cls:1 ......................[OK]
+                             ICU-stepping-cls:2 ......................[OK]
+                             ICU-stepping:0 ..........................[OK]
+                             ICU-stepping:1 ..........................[OK]
+                             ICU-stepping:2 ..........................[OK]
+                             IConv-linear:0 ..........................[OK]
+                             IConv-linear:1 ..........................[OK]
+                             IConv-linear:2 ..........................[OK]
+                             IConv-stepping-cls:0 ....................[OK]
+                             IConv-stepping-cls:1 ....................[OK]
+                             IConv-stepping-cls:2 ....................[OK]
+                             IConv-stepping:0 ........................[OK]
+                             IConv-stepping:1 ........................[OK]
+                             IConv-stepping:2 ........................[OK]
+    LexatomLoader_Converter (BPC=4)
+        test-Converter-4.exe ICU-linear:0 ............................[OK]
+                             ICU-linear:1 ............................[OK]
+                             ICU-linear:2 ............................[OK]
+                             ICU-stepping-cls:0 ......................[OK]
+                             ICU-stepping-cls:1 ......................[OK]
+                             ICU-stepping-cls:2 ......................[OK]
+                             ICU-stepping:0 ..........................[OK]
+                             ICU-stepping:1 ..........................[OK]
+                             ICU-stepping:2 ..........................[OK]
+                             IConv-linear:0 ..........................[OK]
+                             IConv-linear:1 ..........................[OK]
+                             IConv-linear:2 ..........................[OK]
+                             IConv-stepping-cls:0 ....................[OK]
+                             IConv-stepping-cls:1 ....................[OK]
+                             IConv-stepping-cls:2 ....................[OK]
+                             IConv-stepping:0 ........................[OK]
+                             IConv-stepping:1 ........................[OK]
+                             IConv-stepping:2 ........................[OK]
+    LexatomLoader_Converter StrangeStream (BPC=1)
+        test-Converter-StrangeStream-1.exe ICU-stepping-cls:0 ........[OK]
+                                           ICU-stepping-cls:2 ........[OK]
+                                           ICU-stepping:0 ............[OK]
+                                           ICU-stepping:2 ............[OK]
+                                           IConv-linear:0 ............[OK]
+                                           IConv-linear:2 ............[OK]
+    LexatomLoader_Converter StrangeStream (BPC=2)
+        test-Converter-StrangeStream-2.exe ICU-stepping-cls:0 ........[OK]
+                                           ICU-stepping-cls:2 ........[OK]
+                                           ICU-stepping:0 ............[OK]
+                                           ICU-stepping:2 ............[OK]
+                                           IConv-linear:0 ............[OK]
+                                           IConv-linear:2 ............[OK]
+    LexatomLoader_Converter StrangeStream (BPC=4)
+        test-Converter-StrangeStream-4.exe ICU-stepping-cls:0 ........[OK]
+                                           ICU-stepping-cls:2 ........[OK]
+                                           ICU-stepping:0 ............[OK]
+                                           ICU-stepping:2 ............[OK]
+                                           IConv-linear:0 ............[OK]
+                                           IConv-linear:2 ............[OK]
+    LexatomLoader_Plain (BPC=1)
+        test-Plain-1.exe linear:0 ....................................[OK]
+                         linear:1 ....................................[OK]
+                         linear:2 ....................................[OK]
+                         stepping:0 ..................................[OK]
+                         stepping:1 ..................................[OK]
+                         stepping:2 ..................................[OK]
+    LexatomLoader_Plain (BPC=2)
+        test-Plain-2.exe linear:0 ....................................[OK]
+                         linear:1 ....................................[OK]
+                         linear:2 ....................................[OK]
+                         stepping:0 ..................................[OK]
+                         stepping:1 ..................................[OK]
+                         stepping:2 ..................................[OK]
+    LexatomLoader_Plain (BPC=4)
+        test-Plain-4.exe linear:0 ....................................[OK]
+                         linear:1 ....................................[OK]
+                         linear:2 ....................................[OK]
+                         stepping:0 ..................................[OK]
+                         stepping:1 ..................................[OK]
+                         stepping:2 ..................................[OK]
+    LexatomLoader_Plain wiostream (BPC=4)
+        test-Plain-wiostream-wchar_t.exe linear:0 ....................[OK]
+                                         linear:1 ....................[OK]
+                                         linear:2 ....................[OK]
+                                         stepping:0 ..................[OK]
+                                         stepping:1 ..................[OK]
+                                         stepping:2 ..................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
@@ -3626,7 +3609,7 @@ quex/engine/state_machine/algebra/TESTS/subset/TEST                  <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
-    [NO GOOD FILE] same-build-results.sh _ 16-LinuxVFSAndOSAL
+    [NO GOOD FILE] same-build-results.sh _ 16-OSAL
 ===============================================================================
 
 SUMMARY:

@@ -93,7 +93,7 @@ QUEX_NAME(Buffer_nested_construct)(QUEX_NAME(Buffer)*        me,
         if( ! memory ) {
             goto ERROR_0;
         }
-        ownership        = E_Ownership_LEXICAL_ANALYZER;
+        ownership        = E_Ownership_LEXER;
         nesting_buffer_p = (QUEX_NAME(Buffer)*)0;
     }
     else {
@@ -163,7 +163,7 @@ QUEX_NAME(Buffer_nested_extend)(QUEX_NAME(Buffer)*  me, ptrdiff_t  SizeAdd)
  * resulting size is insufficient to hold the buffer's content, the function
  * refuses to operate. 
  *
- * The new chunk is allocated with 'E_Ownership_LEXICAL_ANALYZER', such that 
+ * The new chunk is allocated with 'E_Ownership_LEXER', such that 
  * the memory is de-allocated upon destruction.
  *
  * RETURNS: true, in case of success.
@@ -220,7 +220,7 @@ QUEX_NAME(Buffer_nested_extend)(QUEX_NAME(Buffer)*  me, ptrdiff_t  SizeAdd)
                                                             new_memory_root_p, 
                                                             new_size);
 
-        root->_memory.ownership = E_Ownership_LEXICAL_ANALYZER;
+        root->_memory.ownership = E_Ownership_LEXER;
         verdict_f = true;
     }
     QUEX_NAME(Buffer_assert_consistency)(me);
@@ -281,7 +281,7 @@ QUEX_NAME(Buffer_nested_migrate)(QUEX_NAME(Buffer)*  me,
         QUEX_NAME(Buffer_adapt_to_new_memory_location_root)(me, old_memory_root_p,
                                                             &memory[0], MemoryLexatomN);
 
-        if( root->_memory.ownership == E_Ownership_LEXICAL_ANALYZER ) {
+        if( root->_memory.ownership == E_Ownership_LEXER ) {
             QUEX_GNAME_LIB(MemoryManager_free)(old_memory_root_p, E_MemoryObjectType_BUFFER_MEMORY);
         }
         root->_memory.ownership = Ownership;

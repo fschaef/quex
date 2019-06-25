@@ -79,7 +79,7 @@ main(int argc, char** argv)
             QUEX_NAME(Buffer_construct)(&including, (QUEX_NAME(LexatomLoader)*)0,
                                         memory, MemorySize, end_p,
                                         QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT, 
-                                        E_Ownership_LEXICAL_ANALYZER,
+                                        E_Ownership_LEXER,
                                         (QUEX_NAME(Buffer)*)0);
             including._fallback_n = QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT;
 

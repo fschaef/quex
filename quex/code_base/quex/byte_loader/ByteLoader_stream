@@ -83,7 +83,7 @@ QUEX_NAME_LIB(ByteLoader_stream_new)(StreamT* sh, bool BinaryModeF /* = false */
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        me->ownership = E_Ownership_LEXICAL_ANALYZER;
+        me->ownership = E_Ownership_LEXER;
         return me;
     }
 }
@@ -97,7 +97,7 @@ QUEX_NAME_LIB(ByteLoader_stream_new_from_file_name)(const char*        FileName,
     quex::ByteLoader_stream<StreamT>* me;                                                         
 
     me = (QUEX_GNAME_LIB(ByteLoader_stream)<StreamT>*)QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_GNAME_LIB(ByteLoader_stream)<StreamT>),
-                                                                           E_MemoryObjectType_BYTE_LOADER);
+                                                                                             E_MemoryObjectType_BYTE_LOADER);
 
     if( ! me ) {
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
@@ -107,15 +107,15 @@ QUEX_NAME_LIB(ByteLoader_stream_new_from_file_name)(const char*        FileName,
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        me->ownership = E_Ownership_LEXICAL_ANALYZER;
+        me->ownership = E_Ownership_LEXER;
         return me;
     }
 }
 
 template <class StreamT> inline bool
 QUEX_NAME_LIB(ByteLoader_stream_construct_from_file_name)(QUEX_NAME_LIB(ByteLoader_stream)<StreamT>* me, 
-                                                          const char*                                     FileName,
-                                                          const std::locale*                              locale /* = nullptr */)
+                                                          const char*                                FileName,
+                                                          const std::locale*                         locale /* = nullptr */)
 {
     StreamT*  sh;
     bool      binary_mode_f = true;
@@ -141,8 +141,8 @@ QUEX_NAME_LIB(ByteLoader_stream_construct_from_file_name)(QUEX_NAME_LIB(ByteLoad
 
 template <class StreamT>  inline bool
 QUEX_NAME_LIB(ByteLoader_stream_construct)(QUEX_GNAME_LIB(ByteLoader_stream)<StreamT>* me, 
-                                           StreamT*                                         sh,
-                                           bool                                             BinaryModeF /* = false */)
+                                           StreamT*                                    sh,
+                                           bool                                        BinaryModeF /* = false */)
 {
     QUEX_TYPE_STREAM_POSITION chunk_position_zero = sh ? (QUEX_TYPE_STREAM_POSITION)sh->tellg() 
                                                        : (QUEX_TYPE_STREAM_POSITION)0;

@@ -43,6 +43,8 @@
 QUEX_NAMESPACE_MAIN_OPEN
 typedef enum { TEST_ICU, TEST_ICONV } E_ConverterTestType;
 
+ptrdiff_t        global_fallback_n = (ptrdiff_t)-1;
+
 static void      test(E_ConverterTestType CTT, bool LinearF, bool ClueLessStomachF, size_t BPC);
 static void      test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLessStomachF, const char* FileName, const char* FileStem);
 static ptrdiff_t clueless_stomach_byte_n(QUEX_GNAME_LIB(Converter)* me);
@@ -53,17 +55,25 @@ int
 main(int argc, char** argv)
 {
     const size_t  BPC = sizeof(QUEX_TYPE_LEXATOM_EXT);
+    char*         choice = "";
 
     if( argc > 1 && strcmp(argv[1], "--hwut-info") == 0 ) {
-        printf("Buffer Tell&Seek: LexatomLoader_Converter (BPC=%i, FALLBACK=%i);\n", 
-               (int)BPC, (int)QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT);
-        printf("CHOICES: ICU-linear, ICU-stepping,\n"
-               "         IConv-linear, IConv-stepping,\n"
-               "         IConv-stepping-cls, ICU-stepping-cls;\n"
+        printf("Buffer Tell&Seek: LexatomLoader_Converter (BPC=%i);\n", (int)BPC);
+        printf("CHOICES: ICU-linear:0, ICU-stepping:0,\n"
+               "         IConv-linear:0, IConv-stepping:0,\n"
+               "         IConv-stepping-cls:0, ICU-stepping-cls:0,\n"
+               "         ICU-linear:1, ICU-stepping:1,\n"
+               "         IConv-linear:1, IConv-stepping:1,\n"
+               "         IConv-stepping-cls:1, ICU-stepping-cls:1,\n"
+               "         ICU-linear:2, ICU-stepping:2,\n"
+               "         IConv-linear:2, IConv-stepping:2,\n"
+               "         IConv-stepping-cls:2, ICU-stepping-cls:2;\n"
                "SAME;\n");
         return 0;
     }
-
+    choice            = strtok(argv[1], ":");
+    global_fallback_n = (ptrdiff_t)atoi(strtok(NULL, ":"));
+    argv[1] = choice;
     hwut_if_choice("ICU-linear")     test(TEST_ICU,   true, false, BPC);
     hwut_if_choice("ICU-stepping")   test(TEST_ICU,   false, false, BPC);
     hwut_if_choice("IConv-linear")   test(TEST_ICONV, true, false, BPC);
@@ -136,11 +146,11 @@ test_file(E_ConverterTestType CTT, const char* Codec, bool LinearF, bool ClueLes
     __quex_assert(filler); 
 
     QUEX_NAME(Buffer_construct)(&buffer, filler, &memory[0], MemorySize, 0, 
-                                QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT, 
+                                global_fallback_n, 
                                 E_Ownership_EXTERNAL,
                                 (QUEX_NAME(Buffer)*)0);
 
-    buffer._fallback_n = QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT;
+    buffer._fallback_n = global_fallback_n;
 
     if( LinearF ) { 
         __quex_assert(filler->byte_n_per_lexatom != -1);

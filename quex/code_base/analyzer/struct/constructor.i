@@ -119,7 +119,7 @@ QUEX_NAME(from_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
                                 new_memory, QUEX_SETTING_BUFFER_SIZE, 
                                 (QUEX_TYPE_LEXATOM*)0,
                                 QUEX_SETTING_BUFFER_FALLBACK_N,
-                                E_Ownership_LEXICAL_ANALYZER,
+                                E_Ownership_LEXER,
                                 (QUEX_NAME(Buffer)*)0);
 
     QUEX_NAME(construct_all_but_buffer)(me, true);
@@ -413,7 +413,7 @@ QUEX_INLINE void
 QUEX_NAME(MF_collect_user_memory)(QUEX_TYPE_ANALYZER* me, 
                                   QUEX_TYPE_LEXATOM** user_buffer_memory)
 {
-    *user_buffer_memory = me->buffer._memory.ownership == E_Ownership_LEXICAL_ANALYZER ?
+    *user_buffer_memory = me->buffer._memory.ownership == E_Ownership_LEXER ?
                             (QUEX_TYPE_LEXATOM*)0 
                           : me->buffer.begin(&me->buffer);
 }

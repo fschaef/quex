@@ -256,7 +256,7 @@ check_memory_ownership_LEXER(const char* Name,
 {
     quex_ByteLoader* dummy = me;
     printf("%s\n   ", Name);
-    hwut_verify_verbose(me->ownership == E_Ownership_LEXICAL_ANALYZER);
+    hwut_verify_verbose(me->ownership == E_Ownership_LEXER);
     printf("   ");
     quex_ByteLoader_delete(&dummy);
     printf("   ");

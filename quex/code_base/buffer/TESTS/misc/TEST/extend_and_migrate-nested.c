@@ -157,7 +157,7 @@ self_construct_setup(QUEX_NAME(Buffer)* array, size_t TotalSize, size_t Depth)
                                 memory, TotalSize, 
                                 &memory[single_size-1],
                                 QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT, 
-                                E_Ownership_LEXICAL_ANALYZER,
+                                E_Ownership_LEXER,
                                 (QUEX_NAME(Buffer)*)0);
 
     for(p =  &array[0]._memory._front[1]; p != array[0].input.end_p; ++p) {
@@ -202,7 +202,7 @@ self_test_single_migration(QUEX_NAME(Buffer)* reference,
 {
     //  QUEX_NAME(Buffer)*  root      = &self_reference[0];
     // bool                verdict_f = (subject->input.end_p - root->_memory._front <= NewSize) ? true : false;
-    // E_Ownership         ownership = verdict_f ? E_Ownership_EXTERNAL : E_Ownership_LEXICAL_ANALYZER;
+    // E_Ownership         ownership = verdict_f ? E_Ownership_EXTERNAL : E_Ownership_LEXER;
     QUEX_TYPE_LEXATOM_EXT   new_memory[8192];
 
     hwut_verify(NewSize < 8192);

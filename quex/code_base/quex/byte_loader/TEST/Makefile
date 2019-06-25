@@ -32,6 +32,8 @@ FLAGS_OSAL_CPP := $(FLAGS) \
                   -I$(OSAL_DIR)/build/inc \
 			      -I$(OSAL_DIR)/src/os/inc \
 
+LINUX_SRCS     := /usr/src/linux-source-4.15.0/linux-source-4.15.0
+
 FLAGS_OSAL     := $(FLAGS_OSAL_CPP) \
                   -Wno-int-to-pointer-cast \
 		          -Wno-pointer-to-int-cast 
@@ -53,7 +55,7 @@ segmented-input.exe: segmented-input.c
 	gcc $(FLAGS) -DQUEX_OPTION_PLAIN_C_EXT -DQUEX_INLINE= $< -o $@
 
 osal:
-	7z x $(QUEX_PATH)/demo/C/16-LinuxVFSAndOSAL/osal-minimal.7z osal
+	7z x $(QUEX_PATH)/demo/C/16-OSAL/OSAL-file-io-only.7z osal
 
 libOsalFile.a: osal
 	gcc -c $(FLAGS_OSAL) $(OSAL_DIR)/src/os/posix/osfileapi.c		   -o osfileapi.o

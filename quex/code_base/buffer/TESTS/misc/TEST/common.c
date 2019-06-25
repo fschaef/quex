@@ -73,7 +73,7 @@ common_clone(QUEX_NAME(Buffer)* reference, QUEX_NAME(Buffer)* subject)
     QUEX_NAME(Buffer_construct)(subject, (QUEX_NAME(LexatomLoader)*)0,
                                 memory, reference_size, &memory[reference_size-1],
                                 QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT, 
-                                E_Ownership_LEXICAL_ANALYZER,
+                                E_Ownership_LEXER,
                                 (QUEX_NAME(Buffer)*)0);
     subject->_fallback_n = QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT;
 
@@ -111,7 +111,7 @@ common_test_single_migration(QUEX_NAME(Buffer)* reference,
 {
     QUEX_NAME(Buffer)   subject; 
     bool                verdict_f = (&reference->input.end_p[1] - reference->_memory._front <= NewSize) ? true : false;
-    E_Ownership         ownership = verdict_f ? E_Ownership_EXTERNAL : E_Ownership_LEXICAL_ANALYZER;
+    E_Ownership         ownership = verdict_f ? E_Ownership_EXTERNAL : E_Ownership_LEXER;
     QUEX_TYPE_LEXATOM_EXT   new_memory[256];
 
     hwut_verify(NewSize < 256);
@@ -140,7 +140,7 @@ common_test_single_extension(QUEX_NAME(Buffer)* reference, size_t NewSize)
 
     QUEX_NAME(Buffer_nested_extend)(&subject, NewSize - reference_size); 
 
-    hwut_verify(E_Ownership_LEXICAL_ANALYZER == subject._memory.ownership);
+    hwut_verify(E_Ownership_LEXER == subject._memory.ownership);
 
     common_verify(reference, &subject);
 
@@ -247,7 +247,7 @@ common_construct_reference_base(QUEX_NAME(Buffer)* reference,
     QUEX_NAME(Buffer_construct)(reference, (QUEX_NAME(LexatomLoader)*)0,
                                 memory, reference_size, &memory[reference_size-1],
                                 QUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT, 
-                                E_Ownership_LEXICAL_ANALYZER,
+                                E_Ownership_LEXER,
                                 (QUEX_NAME(Buffer)*)0);
     QUEX_NAME(Buffer_assert_consistency)(reference);
 }

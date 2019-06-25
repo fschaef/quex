@@ -51,7 +51,7 @@ QUEX_NAME(BufferMemory_destruct)(QUEX_NAME(BufferMemory)* me)
 {
     if( me->_front ) {
         switch( me->ownership ) {
-        case E_Ownership_LEXICAL_ANALYZER:
+        case E_Ownership_LEXER:
             __quex_assert(0 == me->including_buffer);
             QUEX_GNAME_LIB(MemoryManager_free)((void*)me->_front, 
                                        E_MemoryObjectType_BUFFER_MEMORY);
@@ -75,7 +75,7 @@ QUEX_NAME(BufferMemory_resources_absent_mark)(QUEX_NAME(BufferMemory)* me)
 {
     /* 'me->_front == 0' prevents 'MemoryManager_free()'                      */
     me->_front = me->_back = (QUEX_TYPE_LEXATOM*)0;
-    me->ownership        = E_Ownership_LEXICAL_ANALYZER;
+    me->ownership        = E_Ownership_LEXER;
     me->including_buffer = (QUEX_NAME(Buffer)*)0;
 }
 

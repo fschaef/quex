@@ -203,7 +203,7 @@ QUEX_NAME_LIB(ByteLoader_delete)(QUEX_GNAME_LIB(ByteLoader)** me)
         (*me)->destruct(*me);
     }
     /* NO 'else if'! */
-    if( (*me)->ownership == E_Ownership_LEXICAL_ANALYZER ) {
+    if( (*me)->ownership == E_Ownership_LEXER ) {
         QUEX_NAME_LIB(MemoryManager_free)((void*)*me, E_MemoryObjectType_BYTE_LOADER);
     }
     (*me) = (QUEX_GNAME_LIB(ByteLoader)*)0;

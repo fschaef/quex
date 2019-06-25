@@ -41,7 +41,7 @@ QUEX_NAME_LIB(ByteLoader_FILE_new)(FILE* fh, bool BinaryModeF)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        QUEX_BASE.ownership = E_Ownership_LEXER;
         return &QUEX_BASE;
     }
 }
@@ -61,7 +61,7 @@ QUEX_NAME_LIB(ByteLoader_FILE_new_from_file_name)(const char* FileName)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        QUEX_BASE.ownership = E_Ownership_LEXER;
         return &QUEX_BASE;
     }
 }

@@ -70,7 +70,7 @@ subdirectory `11-ManualBufferFilling` of the demonstration examples.
 
 .. [#f1] Standard C and C++ provide libraries for input output. Input,
          however, may come also through other APIs, such as POSIX, or 
-         VFS for Linux kernel modules.
+         OSAL.
 
 .. [#f2] Lexatom loading may consist of a plain passing through of incoming
          bytes. Alternatively, Quex provides modules that are able to use 

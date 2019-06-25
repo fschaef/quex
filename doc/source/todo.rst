@@ -4,6 +4,17 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+-- Explain 'inheritance' in C in an early chapter.
+
+    In C, inhertance is implemented by means of a member ``base`` at the
+    beginning of a struct. Since a pointer to an object always points to the
+    first member, a pointer to a derived struct points to ``base``.  This way,
+    polymorphism is possible, since a pointer to derived struct may act as a
+    pointer to a base struct.
+
+    TODO: Figure
+
+
 -- Explain ByteLoader_wstream ... how to read utf8 with 'locale' and 'codecvt'.
 
 .. Converter: must define somewhere

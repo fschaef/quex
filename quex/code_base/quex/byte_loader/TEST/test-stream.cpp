@@ -60,8 +60,9 @@ main(int argc, char** argv)
     }
     hwut_if_choice("wifstream-basic") {
         static std::locale  empty;
-        std::locale         locale(empty, new std::codecvt_utf8<wchar_t>);
-        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name<wchar_t>("test-utf8.txt", &locale);
+        std::locale*        locale_p = new std::locale(empty, new std::codecvt_utf8<wchar_t>);
+        quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name<wchar_t>("test-utf8.txt", locale_p);
+        delete locale_p;
 
         verify_basic_functionality(me, E_TestFileID_test_utf8_txt_with_wchar_t);
     }

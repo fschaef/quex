@@ -24,10 +24,10 @@
 .SECONDARY:
 
 TESTS := \
-	     $(foreach S, 1 2 4, $(foreach FB, 0 1 2, test-Plain-$(S)-$(FB).exe)) \
-	     $(foreach S, 1 2 4, $(foreach FB, 0 1 2, test-Converter-$(S)-$(FB).exe)) \
-	     $(foreach FB, 0 1 2, test-Plain-wiostream-wchar_t-$(FB).exe) \
-	     $(foreach S, 1 2 4, $(foreach FB, 0 2, test-Converter-StrangeStream-$(S)-$(FB).exe)) 
+	     $(foreach S, 1 2 4, test-Plain-$(S).exe) \
+	     $(foreach S, 1 2 4, test-Converter-$(S).exe) \
+	     test-Plain-wiostream-wchar_t.exe \
+	     $(foreach S, 1 2 4, test-Converter-StrangeStream-$(S).exe)
 
 DEFS := -DQUEX_OPTION_ASSERTS \
 	    -DQUEX_SETTING_LEXATOM_LOADER_CONVERTER_BUFFER_SIZE_EXT=7 \
@@ -41,9 +41,6 @@ SIZE_1     := -DQUEX_TYPE_LEXATOM_EXT=uint8_t
 SIZE_2     := -DQUEX_TYPE_LEXATOM_EXT=uint16_t
 SIZE_4     := -DQUEX_TYPE_LEXATOM_EXT=uint32_t
 SIZE_WC    := -DQUEX_TYPE_LEXATOM_EXT=wchar_t
-FALLBACK_0 := -DQUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT=0 
-FALLBACK_1 := -DQUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT=1 
-FALLBACK_2 := -DQUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT=2
 
 CFLAGS := -ggdb -Wall -Werror $(INCLUDES) $(DEFS) basic_functionality.c
 # -fsanitize=address 
@@ -61,54 +58,23 @@ hwut-end: clean
 
 # RULES _______________________________________________________________________
 #
-%-4-0.exe: %.c basic_functionality.c 
-	$(CC) $(SIZE_4) $(FALLBACK_0) $< $(XLIBS) -o $@ 
-%-4-1.exe: %.c basic_functionality.c  
-	$(CC) $(SIZE_4) $(FALLBACK_1) $< $(XLIBS) -o $@
-%-4-2.exe: %.c basic_functionality.c  
-	$(CC) $(SIZE_4) $(FALLBACK_2) $< $(XLIBS) -o $@
 
-%-4-0.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_4) $(FALLBACK_0) $< $(XLIBS) -o $@
-%-4-1.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_4) $(FALLBACK_1) $< $(XLIBS) -o $@
-%-4-2.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_4) $(FALLBACK_2) $< $(XLIBS) -o $@
+%-wchar_t.exe: %.cpp basic_functionality.c  
+	$(CCP) $(SIZE_WC) $< $(XLIBS) -o $@
 
-%-2-0.exe: %.c basic_functionality.c  
-	$(CC) $(SIZE_2) $(FALLBACK_0) $< $(XLIBS) -o $@
-%-2-1.exe: %.c basic_functionality.c  
-	$(CC) $(SIZE_2) $(FALLBACK_1) $< $(XLIBS) -o $@
-%-2-2.exe: %.c basic_functionality.c  
-	$(CC) $(SIZE_2) $(FALLBACK_2) $< $(XLIBS) -o $@
+%-1.exe: %.c basic_functionality.c
+	$(CC) $(SIZE_1) $< $(XLIBS) -o $@
+%-2.exe: %.c basic_functionality.c
+	$(CC) $(SIZE_2) $< $(XLIBS) -o $@
+%-4.exe: %.c basic_functionality.c
+	$(CC) $(SIZE_4) $< $(XLIBS) -o $@
 
-%-wchar_t-0.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_WC) $(FALLBACK_0) $< $(XLIBS) -o $@
-%-wchar_t-1.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_WC) $(FALLBACK_1) $< $(XLIBS) -o $@
-%-wchar_t-2.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_WC) $(FALLBACK_2) $< $(XLIBS) -o $@
-
-%-2-0.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_WC) $(FALLBACK_0) $< $(XLIBS) -o $@
-%-2-1.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_WC) $(FALLBACK_1) $< $(XLIBS) -o $@
-%-2-2.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_WC) $(FALLBACK_2) $< $(XLIBS) -o $@
-
-%-1-0.exe: %.c basic_functionality.c
-	$(CC) $(SIZE_1) $(FALLBACK_0) $< $(XLIBS) -o $@
-%-1-1.exe: %.c basic_functionality.c
-	$(CC) $(SIZE_1) $(FALLBACK_1) $< $(XLIBS) -o $@
-%-1-2.exe: %.c basic_functionality.c
-	$(CC) $(SIZE_1) $(FALLBACK_2) $< $(XLIBS) -o $@
-
-%-1-0.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_1) $(FALLBACK_0) $< $(XLIBS) -o $@
-%-1-1.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_1) $(FALLBACK_1) $< $(XLIBS) -o $@
-%-1-2.exe: %.cpp basic_functionality.c  
-	$(CCP) $(SIZE_1) $(FALLBACK_2) $< $(XLIBS) -o $@
+%-1.exe: %.cpp basic_functionality.c
+	$(CCP) $(SIZE_1) $< $(XLIBS) -o $@
+%-2.exe: %.cpp basic_functionality.c
+	$(CCP) $(SIZE_2) $< $(XLIBS) -o $@
+%-4.exe: %.cpp basic_functionality.c
+	$(CCP) $(SIZE_4) $< $(XLIBS) -o $@
 
 clean: 
 	rm -rf $(TESTS) 

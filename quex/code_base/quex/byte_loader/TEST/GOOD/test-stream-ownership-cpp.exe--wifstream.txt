@@ -1,5 +1,5 @@
 from std::wifstream/*_new(...)
-   basic_functionality.c:       [OK] me->ownership == E_Ownership_LEXICAL_ANALYZER
+   basic_functionality.c:       [OK] me->ownership == E_Ownership_LEXER
       basic_functionality.c:       [OK] dummy == (void*)0
 from std::wifstream/*_construct(...)
    basic_functionality.c:       [OK] me->ownership == E_Ownership_EXTERNAL

@@ -48,7 +48,7 @@ QUEX_NAME_LIB(ByteLoader_OSAL_new)(int32 fd)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        QUEX_BASE.ownership = E_Ownership_LEXER;
         return &QUEX_BASE;
     }
 }
@@ -68,7 +68,7 @@ QUEX_NAME_LIB(ByteLoader_OSAL_new_from_file_name)(const char* FileName)
         return (QUEX_GNAME_LIB(ByteLoader)*)0;
     }
     else {
-        QUEX_BASE.ownership = E_Ownership_LEXICAL_ANALYZER;
+        QUEX_BASE.ownership = E_Ownership_LEXER;
         return &QUEX_BASE;
     }
 }
