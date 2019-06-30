@@ -39,7 +39,7 @@ QUEX_NAME_LIB(Converter_IConv_convert)(QUEX_GNAME_LIB(Converter)* me,
                                    void**                drain,  
                                    const void*           DrainEnd);
 extern void 
-QUEX_NAME_LIB(Converter_IConv_delete_self)(QUEX_GNAME_LIB(Converter)* me);
+QUEX_NAME_LIB(Converter_IConv_destruct)(QUEX_GNAME_LIB(Converter)* me);
 
 extern ptrdiff_t 
 QUEX_NAME_LIB(Converter_IConv_stomach_byte_n)(QUEX_GNAME_LIB(Converter)* me);
@@ -88,7 +88,7 @@ QUEX_NAME_LIB(Converter_IConv_construct)(QUEX_GNAME_LIB(Converter_IConv)* me,
                                          QUEX_NAME_LIB(Converter_IConv_initialize),
                                          QUEX_NAME_LIB(Converter_IConv_initialize_by_bom_id),
                                          QUEX_NAME_LIB(Converter_IConv_convert),
-                                         QUEX_NAME_LIB(Converter_IConv_delete_self),
+                                         QUEX_NAME_LIB(Converter_IConv_destruct),
                                          QUEX_NAME_LIB(Converter_IConv_stomach_byte_n),
                                          QUEX_NAME_LIB(Converter_IConv_stomach_clear),
                                          QUEX_NAME_LIB(Converter_IConv_print_this)) ) {
@@ -282,12 +282,11 @@ QUEX_NAME_LIB(Converter_IConv_stomach_clear)(QUEX_GNAME_LIB(Converter)* me)
 { (void)me; }
 
 void 
-QUEX_NAME_LIB(Converter_IConv_delete_self)(QUEX_GNAME_LIB(Converter)* alter_ego)
+QUEX_NAME_LIB(Converter_IConv_destruct)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
     QUEX_NAME_LIB(Converter_IConv)* me = (QUEX_NAME_LIB(Converter_IConv)*)alter_ego;
 
     iconv_close(me->handle); 
-    QUEX_GNAME_LIB(MemoryManager_free)((void*)me, E_MemoryObjectType_CONVERTER);
 }
 
 void 

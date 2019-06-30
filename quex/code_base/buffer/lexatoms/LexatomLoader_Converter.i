@@ -182,8 +182,8 @@ QUEX_NAME(LexatomLoader_Converter_stomach_clear)(QUEX_NAME(LexatomLoader)* alter
 
 QUEX_INLINE void   
 QUEX_NAME(LexatomLoader_Converter_destruct_self)(QUEX_NAME(LexatomLoader)* alter_ego)
-/* destruct_self: Free resources occupied by 'me' BUT NOT 'myself'.
- * delete_self:   Free resources occupied by 'me' AND 'myself'.              */
+/* destruct_self: Free resources occupied by 'me' BUT NOT 'myself'.           
+ */
 { 
     QUEX_NAME(LexatomLoader_Converter)* me = (QUEX_NAME(LexatomLoader_Converter)*)alter_ego;
 
@@ -192,7 +192,7 @@ QUEX_NAME(LexatomLoader_Converter_destruct_self)(QUEX_NAME(LexatomLoader)* alter
     QUEX_ASSERT_RAW_BUFFER(&me->raw_buffer);
 
     if( me->converter ) {
-        me->converter->delete_self(me->converter); 
+        QUEX_GNAME_LIB(Converter_delete)(&me->converter); 
     }
 
     QUEX_GNAME_LIB(MemoryManager_free)((void*)me->raw_buffer.begin,

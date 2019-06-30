@@ -13,14 +13,14 @@ QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
                                    size_t       LexatomSize_bit,
                                    const char*  FromCodec, const char* ToCodec,
                                    bool         (*initialize)(QUEX_GNAME_LIB(Converter)*, 
-                                                              const char* FromCodingName, 
-                                                              const char* ToCodingName),  
+                                                              const char* FromEncoding, 
+                                                              const char* ToEncoding),  
                                    bool         (*initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)*, 
                                                                         E_ByteOrderMark),
                                    E_LoadResult (*convert)(QUEX_GNAME_LIB(Converter)*, 
                                                            uint8_t**      source, const uint8_t* SourceEnd, 
                                                            void** drain,  const void*            DrainEnd),
-                                   void         (*delete_self)(QUEX_GNAME_LIB(Converter)*),
+                                   void         (*destruct)(QUEX_GNAME_LIB(Converter)*),
                                    ptrdiff_t    (*stomach_byte_n)(QUEX_GNAME_LIB(Converter)*),
                                    void         (*stomach_clear)(QUEX_GNAME_LIB(Converter)*),
                                    void         (*print_this)(QUEX_GNAME_LIB(Converter)*))
@@ -38,7 +38,7 @@ QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
     __quex_assert(0 != initialize);           /* All functions MUST be defined.    */
     __quex_assert(0 != initialize_by_bom_id); /* All functions MUST be defined.    */
     __quex_assert(0 != convert);
-    __quex_assert(0 != delete_self);
+    __quex_assert(0 != destruct);
     __quex_assert(0 != stomach_byte_n);
     __quex_assert(0 != stomach_clear);
 
@@ -47,7 +47,7 @@ QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
     me->convert              = convert;
     me->stomach_byte_n       = stomach_byte_n;
     me->stomach_clear        = stomach_clear;
-    me->delete_self          = delete_self;
+    me->destruct             = destruct;
     me->print_this           = print_this;
 
     me->virginity_f          = true;
@@ -64,6 +64,19 @@ QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
      * UCS4.                                                                  */
 
     return initialize(me, FromCodec, ToCodec);
+}
+
+void
+QUEX_NAME_LIB(Converter_delete)(QUEX_GNAME_LIB(Converter)** me)
+{
+    if( ! *me ) {
+        return;
+    }
+    else if( (*me)->destruct ) {
+        (*me)->destruct(*me);
+    }
+    QUEX_NAME_LIB(MemoryManager_free)((void*)*me, E_MemoryObjectType_CONVERTER);
+    (*me) = (QUEX_GNAME_LIB(Converter)*)0;
 }
 
 void

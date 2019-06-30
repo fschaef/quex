@@ -1,45 +1,47 @@
-Lexatom Loaders
+Lexatom Loading
 ===============
 
 Byte loaders provide plain, uninterpreted, and unformatted data from an
-arbitrary input source.  A lexer, however, runs on integers stored in a
-sequence of equally sized cells of memory, called the *buffer*. The integer
-sequence needs to comply to the *input encoding* for which a lexer has been
-designed (ASCII/Unicode by default) .  The bridge from the byte loader to the
-lexer's buffer is provided by a *lexatom loader*.
+arbitrary input source.  A lexer, however, runs on a sequence of lexatoms.
+Physically, they are stored as integers in consecutive cells of memory called:
+the *buffer*. The integer sequence needs to comply to the *input encoding* for
+which a lexer has been designed (ASCII/Unicode by default).  The adaption of
+raw input data into an appropriate format for the lexer is accomplished by the
+*lexatom loader*. 
 
-Somewhere before 2000 CE, machine readable texts where mostly stored in
-encodings where a letter was represented by an integer less than 256 which
-could be stored in a single byte. Examples of such encodings are ASCII, the
-ISO-8856-* variants, RUSCII, and CP037. In these cases, it is sufficient to
-design the state transitions of a lexer, such that the numeric triggers
-correspond to the encoding's values for the triggering characters. A state
-transition on character ``a`` would correspond to a transition on the numeric
-value of 97 (0x61). This concept can be extended to any encoding where
-character representations are stored in code units of equal size. UTF32, for
-example stores each character in four bytes. If the lexer's engine is generated
-for encodings where a character corresponds 1 to 1 to its code units, then no
-translation is required. Then, the *plain lexatom loader* can be applied which
-solely passes the data from the byte loader into the lexer's buffer.  
+At the beginning of human-machine interaction, somewhere before 2000 CE,
+machine readable texts were mostly stored in encodings which associate a
+letter with an integer that fits a single byte [#f0]_.  A DFA's state
+transitions would then trigger on integers that correspond to the encoding's
+values of a character.  For example, in an ASCII-based DFA, a state
+transition on character ``a`` manifests as a transition triggered by the
+integer 97. If the application is restricted to one such homogeneous
+encoding, it is sufficient to generate the lexer appropriately (see
+``--encoding`` command line option).  Then, *lexatom loading* does not
+do anything else, but passing-through the byte loader's data. 
 
-Alternatively, Quex may generate a DFA with state transitions triggering on
-numbers according to a fixed-size code unit encoding, such as ASCII or UTF32. A
-*converting lexatom loader*, then, translates the incoming data before filling
-the lexer's buffer. This approach is more flexible, since one and the same
-engine may be fed with a variety of encodings only by switching the converter's
-source encoding.  The core procedure of translating a byte stream into a stream
-of lexatoms happens inside an object defined by the interface class called
-``Converter``. The converting lexatom loader manages the placement of the
-``Converter``\ s output, i.e. the lexatoms, into the lexer's buffer. Any 
-implementation of a conversion must happen in a derived class of ``Converter``.
-Quex provides pre-cooked converters for the GNU IConv library and
-IBM's ICU library.
+Alternatively, a lexatom loader could reformat or convert incoming data. Such a
+configuration has several potential advantages:
 
-A lexer's constructor receives pointers to a ``ByteLoader`` and a ``Converter``
-object. It takes the converter and plugs it into a converting lexatom loader to
-provide the lexer buffer's input.  If a ``NULL``, ``nullptr``, or ``0`` is
-passed as ``Converter`` pointer to the constructor, then plain lexatom loading
-is applied, as shown below.
+1. It separates an intermediate interpretation of raw data from 
+   lexical analysis.
+
+2. One and the same lexer may parse a large variety of encodings simply by
+   switching the converters that feed it. 
+
+3. Conversion can translate a longer sequence of code units to fewer 
+   lexatoms, thus reducing the number of state transitions. 
+
+A converting lexatom loader manages the buffer filling and consistent stream
+navigation and interaction with the byte loader. The core task of conversion is
+done, however, by an object that provides a ``Converter`` interface.  A
+``Converter``'s only task is to translate a byte stream into a lexatom stream.
+Quex provides pre-cooked converters for the GNU IConv library and IBM's ICU
+library.
+
+A lexer implements plain passing through, when its constructor receives a null pointer
+for a converter.
+
 
 .. code-block:: cpp
 
@@ -48,63 +50,150 @@ is applied, as shown below.
     LexerUnicode     lex("example.txt", nullptr);
     ...
 
-In the following example, a lexer is setup with a ``Converter`` adapting GNU's
-IConv library to decode UTF8 data streams to Unicode.  
+When the constructor receives anything else but a null pointer, it takes it for
+an converter an implements converting lexatom loading.  The ownership of the
+converter is transferred to the lexer.  In the following example, a lexer is
+setup with a ``Converter`` adapting GNU's IConv library to decode UTF8 data
+streams to Unicode.  
 
 .. code-block:: cpp
+
     #include <LexerUnicode>  
     #include <lib/quex/converter/iconv/Converter_IConv>  
     #include <lib/quex/converter/iconv/Converter_IConv.i> 
     #include <lib/quex/converter/iconv/Converter.i>       
 
     ...
-    size_t           lexatomBitN = sizeof(LexerUnicode_lexatom_t)<<3;
-    quex_Converter*  converter = quex_Converter_IConv_new(LextomBitN, "UTF8", nullptr);
+    size_t           lexatomBitN = sizeof(LexerUnicode_lexatom_t) * 8;
+    quex_Converter*  converter   = quex::Converter_IConv_new(LextomBitN, "UTF8", nullptr);
     LexerUnicode     lex("example.txt", converter);
     ...
 
 After the inclusion of the lexer's header ``LexerUnicode``, the required header
-for the IConv converter is included. The next two includes paste the
-implementation of the IConv converter and the base class ``Converter`` into the
-current file.  Passing the ``nullptr`` as third argument to the constructor
-of ``Converter_IConv``, initiates a conversion with Unicode output. Once created,
-a pointer to a ``Converter`` can be passed to the lexer's constructor.
-The only difference in C are the explicit calls to a function that 
-does ``new`` and the constructor of the lexer, i.e.
+and implementation for the IConv converter is included. ``"Converter.i"``
+implements the base class' functionality.  Passing a null pointer as third
+argument to the constructor of ``Converter_IConv``, initiates a conversion with
+Unicode output. Once created, a pointer to a ``Converter`` can be passed to the
+lexer's constructor.  The number of bits occupied a lexatom must be passed
+explicitly, since a ``Converter`` is independent of a particular lexer
+implementation and has no knowledge of the lexatom type defintion. In C,
+relying on explicit function calls the aforementioned example
+looks like below.
 
 .. code-block:: cpp
     ...
-    quex_Converter*  converter = quex_Converter_IConv_new(LextomBitN, "UTF8", NULL);
+    size_t           lexatomBitN = sizeof(LexerUnicode_lexatom_t) * 8;
+    quex_Converter*  converter   = quex_Converter_IConv_new(LextomBitN, "UTF8", NULL);
     LexerUnicode     lex;
     LexerUnicode_from_file_name(&lex, "example.txt", converter);
     ...
 
- Assuming that the engine for ``LexerUtf8`` has been generated with
- ``--encoding UTF8``, then ``LexerUtf8`` can consume the same input relying on
- plain lexatom loading. Upon construction, nothing more is necessary than the
- ``nullptr`` as converter.
+Assuming that the engine for ``LexerUtf8`` has been generated with
+``--encoding UTF8``, then ``LexerUtf8`` can consume the same input relying on
+plain lexatom loading. Upon construction, nothing more is necessary than the
+``nullptr`` as converter. The lexer can pass UTF8, but it is not possible 
+to feed it with other encodings, as it was possible with a converter.
 
 .. code-block:: cpp
+
     LexerUtf8   lex("example.txt", nullptr);
 
-In constrast to a byte loader, a lexatom loader implements procedures that go
+In contrast to a byte loader, a lexatom loader implements procedures that go
 beyond the plain passing through of data from one API to another.  Lexatom
 loaders maintain consistency of the input source, the lexer's buffer, and
 possibly an intermediate translation buffer under the procedures of loading and
-stream navigation. While the converting lexatom loader orchistrates the
-complete procedure it relies on a ``Converter`` object to perform its main
-task. For applications requiring conversion procedures beyond the ones provided
-one must implement a derived class of ``Converter``.
+stream navigation. 
+
+Byte Order Marks
+================
+
+A converter has the ability to adapt itself to the encoding of a file. Traditionally,
+a so called 'byte-order-mark' BOM at the beginning of a file conveys the
+file's encoding.  Quex provides a couple of functions to support BOM treatment.
+
+.. function:: E_ByteOrderMark quex::bom_snap(FILE* file_handle);
+.. function:: E_ByteOrderMark quex::bom_snap<T>(T* stream_handle);
+
+Both functions return the byte order mark found at the current position. The
+C++ stream implementation relies on templates in order to reduce requirements
+on a provided stream. The requirements on type ``T`` are 
+
+.. type:: T::pos_type
+
+   defines the type which stores the input stream position.
+
+.. type:: T::char_type
+
+   defines the type used to represent a code unit.
+
+.. function:: T::read(T::char_type* buffer, integer N);
+
+   reading 'N' elements of ``sizeof(T::char_type)`` into ``buffer``.
+
+.. function:: integer T::gcount();
+
+   delivering the number of elements during the last call to ``read()``.
+
+The helper function ``quex::bom_name(BOM)`` delivers a constant string holding
+the name of a particular BOM as provided by ``quex::bom_snap(...)``. The BOM
+may now directly be used to initialize a converter using a converters 
+function ``.initialize_by_bom_id(BOM)``. An example is shown below.
+
+.. code-block:: cpp
+
+    FILE*              fh          = fopen("example.txt");
+    quex::ByteLoader*  byte_loader = quex::ByteLoader_FILE_new(fh, true);
+    E_ByteOrderMark    bom_id      = quex_bom_snap(fh);
+
+    if( bom_id == QUEX_BOM_NONE ) bom_id = QUEX_BOM_UTF_8;
+
+    if( ! converter->initialize_by_bom_id(converter, bom_id) ) {
+        /* error handling */ ... return;
+    }
+
+    Lexer lex(byte_loader, converter);
+    ...
 
 Customization
 #############
 
-Customization of lexatom loading means specifying a conversion procedure.
-A lexer interacts with the lexatom loader and a lexatom loader interacts
-with a ``Converter``. Input conversion procedures need to follow the 
-API of a ``Converter`` so that they can be plugged into the system
-seemlessly. This is done by deriving from ``Converter`` and implementing
-the according member functions.
+Customization of lexatom loading means to specify a conversion procedure
+implemented in a derived class/struct of ``Converter``. In contrast to the
+lexatom loader, a converter is not concerned with stream navigation (no tell,
+no seek).  It provides an interface to an external tool which transforms a 
+given array of input bytes into an array of output bytes. However, it may
+have to manage some kind of statefulness.
+
+Copy The pre-cooked implementations for IBM's ICU and GNU IConv provide a good
+starting point.  A generated lexer comes with compilable versions of converters
+in ``"lexer/lib/quex/converter/"`` and its subdirectories.  Implementing a 
+customized converter, basically, means to provide a set of function pointers
+which need to be setup by an explicit constructor call to the base class'
+constructor, namely:
+
+.. code-block:: cpp
+
+    bool
+    QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
+                                       size_t       LexatomSize_bit,
+                                       const char*  FromCodec, const char* ToCodec,
+                                       bool         (*initialize)(QUEX_GNAME_LIB(Converter)*, 
+                                                                  const char* FromCodingName, 
+                                                                  const char* ToCodingName),  
+                                       bool         (*initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)*, 
+                                                                            E_ByteOrderMark),
+                                       E_LoadResult (*convert)(QUEX_GNAME_LIB(Converter)*, 
+                                                               uint8_t**      source, const uint8_t* SourceEnd, 
+                                                               void** drain,  const void*            DrainEnd),
+                                       void         (*destruct)(QUEX_GNAME_LIB(Converter)*),
+                                       ptrdiff_t    (*stomach_byte_n)(QUEX_GNAME_LIB(Converter)*),
+                                       void         (*stomach_clear)(QUEX_GNAME_LIB(Converter)*),
+                                       void         (*print_this)(QUEX_GNAME_LIB(Converter)*))
+
+Any function pointer passes as null pointer is assigned as such and de-activated.
+The basic tasks of a byte loader are *data loading* and *stream navigation*,
+whereby the latter is optional [#f3]_.  A derived byte loader must call the
+base constructor function of ``ByteLoader``, namely:
 
 .. function:: bool initialize(Converter* me, const char* FromEncodingName, E_CodeUnitSize DrainElementSize, const char* ToEncodingName);
 
@@ -190,6 +279,11 @@ function. A good starting point for a converter definitions are the pre-cooked
 converters for IConv and ICU which come along with the Quex package.
 
 .. rubrik:: Footnotes
+
+   [#f0] Examples of such encodings, still in use, are ASCII, the ISO-8856-* variants, 
+         RUSCII, and CP037.  The homogenous triggering concept extends to any encoding 
+         where character representations are stored in single code units. UTF32, 
+         for example stores each character in four bytes. 
 
    [#f1] This may happen either due to a call to excessive stream navigation
          calls to ``seek()``, ``seek_forward()``, ``seek_backward()``, ``undo()``, ``undo_n()``,

@@ -31,7 +31,7 @@ main(int argc, char** argv)
     else if( ! converter->initialize_by_bom_id(converter, bom_id) ) {
         printf("Cannot treat encoding given by BOM.\n");
         fclose(fh);
-        converter->delete_self(converter);
+        quex::Converter_delete(&converter);
         quex::ByteLoader_delete(&byte_loader);
         return 0;
     }

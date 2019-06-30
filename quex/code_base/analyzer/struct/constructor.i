@@ -71,7 +71,7 @@ QUEX_NAME(from_file_name)(QUEX_TYPE_ANALYZER*     me,
 
     /* ERROR CASES: Free Resources ___________________________________________*/
 ERROR_2:
-    if( converter ) converter->delete_self(converter);
+    QUEX_GNAME_LIB(Converter_delete)(&converter);
     QUEX_NAME(MF_resources_absent_mark)(me);
 ERROR_1:
     /* from_ByteLoader(): destructed and marked all resources absent.         */
@@ -138,8 +138,8 @@ ERROR_1:
     QUEX_NAME(MF_resources_absent_mark)(me);
     return;
 ERROR_0:
-    if( byte_loader ) QUEX_NAME_LIB(ByteLoader_delete)(&byte_loader);
-    if( converter )   converter->delete_self(converter);
+    QUEX_GNAME_LIB(ByteLoader_delete)(&byte_loader);
+    QUEX_GNAME_LIB(Converter_delete)(&converter);
     QUEX_NAME(MF_resources_absent_mark)(me);
     return;
 }

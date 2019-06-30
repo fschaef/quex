@@ -20,7 +20,7 @@ main(int argc, char** argv)
     quex_ByteLoader*    byte_loader = quex_ByteLoader_FILE_new(fh, true);
     quex_Converter*     converter   = quex_Converter_IConv_new(sizeof(Easy_lexatom_t)<<3, NULL, NULL);
     /* QUEX_GNAME_LIB(Converter)*  converter   = QUEX_NAME_LIB(Converter_ICU_new)(NULL, NULL); */
-    E_ByteOrderMark       bom_id    = quex_bom_snap(fh);
+    E_ByteOrderMark     bom_id      = quex_bom_snap(fh);
 
     printf("Found BOM: %s\n", quex_bom_name(bom_id));
 
@@ -31,7 +31,7 @@ main(int argc, char** argv)
     else if( ! converter->initialize_by_bom_id(converter, bom_id) ) {
         printf("Cannot treat encoding given by BOM.\n");
         fclose(fh);
-        converter->delete_self(converter);
+        quex_Converter_delete(&converter);
         quex_ByteLoader_delete(&byte_loader);
         return 0;
     }

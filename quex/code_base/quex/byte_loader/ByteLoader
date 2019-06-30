@@ -87,11 +87,11 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LI
     size_t                    chunk_size_in_bytes; /* Granularity in bytes.   */
 
     struct {
-        void                      (*seek)(struct QUEX_GNAME_LIB(ByteLoader_tag)*, 
-                                          QUEX_TYPE_STREAM_POSITION);
-        size_t                    (*load)(struct QUEX_GNAME_LIB(ByteLoader_tag)*, void*, const size_t, 
+        void    (*seek)(struct QUEX_GNAME_LIB(ByteLoader_tag)*, 
+                        QUEX_TYPE_STREAM_POSITION);
+        size_t  (*load)(struct QUEX_GNAME_LIB(ByteLoader_tag)*, void*, const size_t, 
                                           bool*);
-        void                      (*print_this)(struct QUEX_GNAME_LIB(ByteLoader_tag)*);
+        void    (*print_this)(struct QUEX_GNAME_LIB(ByteLoader_tag)*);
     } derived;
 } QUEX_NAME_LIB(ByteLoader);
 

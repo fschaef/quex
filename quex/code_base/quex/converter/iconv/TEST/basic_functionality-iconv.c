@@ -27,7 +27,7 @@ test_this(const char* Codec, void (*test)(QUEX_GNAME_LIB(Converter)*, const char
     }
     test(converter, Codec);   
     print_result(Codec);
-    converter->delete_self(converter);
+    QUEX_GNAME_LIB(Converter_delete)(&converter);
 }
 
 QUEX_NAMESPACE_MAIN_CLOSE

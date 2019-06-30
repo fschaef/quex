@@ -60,7 +60,7 @@ QUEX_NAME_LIB(bom_snap)(InputStream* p_input_stream)
     size_t                read_n    = 0;
     /**/
     const size_t                   CharSize  = sizeof(typename InputStream::char_type);
-    typename InputStream::pos_type p0 = p_input_stream->tellg() * CharSize;
+    typename InputStream::pos_type p0        = p_input_stream->tellg() * CharSize;
 
     p_input_stream->read((typename InputStream::char_type*)buffer, 4 / CharSize);
     read_n = (size_t)(p_input_stream->gcount());

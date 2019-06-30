@@ -74,7 +74,7 @@ QUEX_NAME(MF_include_push_file_name)(QUEX_TYPE_ANALYZER*     me,
 
     /* ERROR CASES: Free Resources ___________________________________________*/
 ERROR_0:
-    if( new_converter) new_converter->delete_self(new_converter);
+    QUEX_GNAME_LIB(Converter_delete)(&new_converter);
 ERROR_1:
     /* All resource freeing is done in called functions.                      */
     return false;
@@ -117,8 +117,8 @@ ERROR_1:
     if( new_filler ) new_filler->delete_self(new_filler);
     return false;
 ERROR_0:
-    if( new_byte_loader ) QUEX_NAME_LIB(ByteLoader_delete)(&new_byte_loader);
-    if( new_converter )   new_converter->delete_self(new_converter);
+    QUEX_GNAME_LIB(ByteLoader_delete)(&new_byte_loader);
+    QUEX_GNAME_LIB(Converter_delete)(&new_converter);
     return false;
 }
 

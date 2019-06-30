@@ -76,7 +76,7 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LI
     void    (*print_this)(struct QUEX_NAME_LIB(Converter_tag)*);
     /* Prints current state of 'this' converter.                              */
 
-    void    (*delete_self)(struct QUEX_NAME_LIB(Converter_tag)*);
+    void    (*destruct)(struct QUEX_NAME_LIB(Converter_tag)*);
     /* Closes the conversion handle produced with initialize(...).      
      * Deletes the object of the derived class.                               */
 
@@ -103,23 +103,24 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME_LI
 } QUEX_NAME_LIB(Converter);
 
 extern bool QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
-                                                size_t       LexatomSize_bit,
-                                                const char*  FromCodec, const char* ToCodec,
-                                                bool         (*initialize)(QUEX_GNAME_LIB(Converter)*, 
-                                                                           const char* FromCodingName, 
-                                                                           const char* ToCodingName),  
-                                                bool         (*initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)*, 
-                                                                                     E_ByteOrderMark),
-                                                E_LoadResult (*convert)(QUEX_GNAME_LIB(Converter)*, 
-                                                                        uint8_t**           source, 
-                                                                        const uint8_t*      SourceEnd, 
-                                                                        void**              drain,  
-                                                                        const void*         DrainEnd),
-                                                void         (*delete_self)(QUEX_GNAME_LIB(Converter)*),
-                                                ptrdiff_t    (*stomach_byte_n)(QUEX_GNAME_LIB(Converter)*),
-                                                void         (*stomach_clear)(QUEX_GNAME_LIB(Converter)*),
-                                                void         (*print_this)(QUEX_GNAME_LIB(Converter)*));
+                                               size_t       LexatomSize_bit,
+                                               const char*  FromCodec, const char* ToCodec,
+                                               bool         (*initialize)(QUEX_GNAME_LIB(Converter)*, 
+                                                                          const char* FromCodingName, 
+                                                                          const char* ToCodingName),  
+                                               bool         (*initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)*, 
+                                                                                    E_ByteOrderMark),
+                                               E_LoadResult (*convert)(QUEX_GNAME_LIB(Converter)*, 
+                                                                       uint8_t**           source, 
+                                                                       const uint8_t*      SourceEnd, 
+                                                                       void**              drain,  
+                                                                       const void*         DrainEnd),
+                                               void         (*delete_self)(QUEX_GNAME_LIB(Converter)*),
+                                               ptrdiff_t    (*stomach_byte_n)(QUEX_GNAME_LIB(Converter)*),
+                                               void         (*stomach_clear)(QUEX_GNAME_LIB(Converter)*),
+                                               void         (*print_this)(QUEX_GNAME_LIB(Converter)*));
 
+extern void QUEX_NAME_LIB(Converter_delete)(QUEX_GNAME_LIB(Converter)** me);
 extern void QUEX_NAME_LIB(Converter_reset)(QUEX_GNAME_LIB(Converter)* me);
 extern void QUEX_NAME_LIB(Converter_print_this)(QUEX_GNAME_LIB(Converter)* me);
 

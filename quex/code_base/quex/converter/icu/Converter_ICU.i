@@ -37,7 +37,7 @@ QUEX_NAME_LIB(Converter_ICU_convert)(QUEX_GNAME_LIB(Converter)*     me,
                                  void**          drain,  
                                  const void*     DrainEnd);
 extern void
-QUEX_NAME_LIB(Converter_ICU_delete_self)(QUEX_GNAME_LIB(Converter)* me);
+QUEX_NAME_LIB(Converter_ICU_destruct)(QUEX_GNAME_LIB(Converter)* me);
 
 extern ptrdiff_t 
 QUEX_NAME_LIB(Converter_ICU_stomach_byte_n)(QUEX_GNAME_LIB(Converter)* me);
@@ -89,7 +89,7 @@ QUEX_NAME_LIB(Converter_ICU_construct)(QUEX_GNAME_LIB(Converter_ICU)* me,
                                              QUEX_NAME_LIB(Converter_ICU_initialize),
                                              QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id),
                                              QUEX_NAME_LIB(Converter_ICU_convert),
-                                             QUEX_NAME_LIB(Converter_ICU_delete_self),
+                                             QUEX_NAME_LIB(Converter_ICU_destruct),
                                              QUEX_NAME_LIB(Converter_ICU_stomach_byte_n),
                                              QUEX_NAME_LIB(Converter_ICU_stomach_clear),
                                              QUEX_NAME_LIB(Converter_ICU_print_this)) ) {
@@ -339,7 +339,7 @@ QUEX_NAME_LIB(Converter_ICU_stomach_clear)(QUEX_GNAME_LIB(Converter)* alter_ego)
 }
 
 void
-QUEX_NAME_LIB(Converter_ICU_delete_self)(QUEX_GNAME_LIB(Converter)* alter_ego)
+QUEX_NAME_LIB(Converter_ICU_destruct)(QUEX_GNAME_LIB(Converter)* alter_ego)
 {
     QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
 

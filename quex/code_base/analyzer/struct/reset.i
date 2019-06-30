@@ -165,8 +165,8 @@ QUEX_NAME(MF_reset_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
 
     /* ERROR CASES: Free Resources ___________________________________________*/
 ERROR_0:
-    if( new_byte_loader ) QUEX_NAME_LIB(ByteLoader_delete)(&new_byte_loader);
-    if( new_converter )   new_converter->delete_self(new_converter);
+    QUEX_GNAME_LIB(ByteLoader_delete)(&new_byte_loader);
+    QUEX_GNAME_LIB(Converter_delete)(&new_converter);
     /* 'destruct' marks resources as absent => double destruction is safe.    */
 ERROR_1:
     QUEX_NAME(destruct)(me);  /* Destructs also 'me->buffer'                  */
