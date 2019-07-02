@@ -30,7 +30,7 @@ lexeme:
       converter: {
         virginity_f:          true;
         byte_n_per_lexatom:   -1;
-        input_code_unit_size: -1;
+        input_code_unit_size: 1;
         type:                         ICU, IBM (tm);
         from_handle:                  ((0x55968033ef70));
         to_handle:                    ((0x55968033f120));

@@ -11,12 +11,7 @@ QUEX_NAMESPACE_QUEX_OPEN
 bool
 QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
                                    size_t       LexatomSize_bit,
-                                   const char*  FromCodec, const char* ToCodec,
-                                   bool         (*initialize)(QUEX_GNAME_LIB(Converter)*, 
-                                                              const char* FromEncoding, 
-                                                              const char* ToEncoding),  
-                                   bool         (*initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)*, 
-                                                                        E_ByteOrderMark),
+                                   size_t       InputCodeUnitSize,
                                    E_LoadResult (*convert)(QUEX_GNAME_LIB(Converter)*, 
                                                            uint8_t**      source, const uint8_t* SourceEnd, 
                                                            void** drain,  const void*            DrainEnd),
@@ -35,15 +30,11 @@ QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
  * RETURNS: true  -- construction succesful
  *          false -- else.                                                    */
 {
-    __quex_assert(0 != initialize);           /* All functions MUST be defined.    */
-    __quex_assert(0 != initialize_by_bom_id); /* All functions MUST be defined.    */
     __quex_assert(0 != convert);
     __quex_assert(0 != destruct);
     __quex_assert(0 != stomach_byte_n);
     __quex_assert(0 != stomach_clear);
 
-    me->initialize           = initialize;
-    me->initialize_by_bom_id = initialize_by_bom_id;
     me->convert              = convert;
     me->stomach_byte_n       = stomach_byte_n;
     me->stomach_clear        = stomach_clear;
@@ -53,7 +44,7 @@ QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
     me->virginity_f          = true;
     me->byte_n_per_lexatom   = -1;         /* No fixed ratio 'byte_n/lexatom' */
     me->lexatom_size_bit     = LexatomSize_bit;
-    me->input_code_unit_size = -1;         /* Unknown input code unit size.   */
+    me->input_code_unit_size = InputCodeUnitSize; /* Unknown input code unit. */
 
     /* Opens internally a conversion handle for the conversion from 'FromCodec'
      * to 'ToCodec'. Pass '0x0' as 'ToCodec' in order to indicate a conversion
@@ -62,8 +53,7 @@ QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
      * It is the task of the particular implementation to provide the 'ToCodec'
      * which is appropriate for sizeof(QUEX_TYPE_LEXATOM), i.e.  ASCII, UCS2,
      * UCS4.                                                                  */
-
-    return initialize(me, FromCodec, ToCodec);
+    return true;
 }
 
 void

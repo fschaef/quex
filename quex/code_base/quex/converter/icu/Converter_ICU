@@ -18,6 +18,7 @@ QUEX_NAMESPACE_QUEX_OPEN
 QUEX_CLASS_BEGIN(Converter_ICU,Converter) 
 $$<Cpp>------------------------------------------------------------------------
     QUEX_NAME_LIB(Converter_ICU)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding);
+    QUEX_NAME_LIB(Converter_ICU)(size_t LexatomSize_bit, E_ByteOrderMark);
 $$-----------------------------------------------------------------------------
 
     UConverter*  from_handle;
@@ -43,6 +44,10 @@ QUEX_NAME_LIB(Converter_ICU_construct)(QUEX_GNAME_LIB(Converter_ICU)* me,
                                        size_t                         LexatomSize_bit, 
                                        const char*                    FromEncoding, 
                                        const char*                    ToEncoding);
+extern bool
+QUEX_NAME_LIB(Converter_ICU_construct_from_BOM)(QUEX_GNAME_LIB(Converter_ICU)* me, 
+                                                size_t                           LexatomSize_bit, 
+                                                E_ByteOrderMark                  BomId);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 

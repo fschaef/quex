@@ -26,8 +26,8 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
                      bool                       BinaryModeF,
                      size_t                     ChunkSizeInBytes,
                      QUEX_TYPE_STREAM_POSITION  ChunkPositionOfReadByteIdxZero,
-                     void                       (*seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos),
-                     size_t                     (*load)(QUEX_GNAME_LIB(ByteLoader)*, void*, const size_t, bool*),
+                     void                       (*chunk_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos),
+                     size_t                     (*chunk_load)(QUEX_GNAME_LIB(ByteLoader)*, void*, const size_t, bool*),
                      void                       (*destruct)(QUEX_GNAME_LIB(ByteLoader)*),
                      void                       (*print_this)(QUEX_GNAME_LIB(ByteLoader)*),
                      bool                       (*compare_handle)(const QUEX_GNAME_LIB(ByteLoader)*, 
@@ -37,8 +37,8 @@ QUEX_NAME_LIB(ByteLoader_construct)(QUEX_GNAME_LIB(ByteLoader)* me,
     me->seek               = QUEX_GNAME_LIB(ByteLoader_seek);
     me->load               = QUEX_GNAME_LIB(ByteLoader_load);
     me->print_this         = QUEX_GNAME_LIB(ByteLoader_print_this);
-    me->derived.seek       = seek;
-    me->derived.load       = load;
+    me->derived.chunk_seek = chunk_seek;
+    me->derived.chunk_load = chunk_load;
     me->derived.print_this = print_this;
     me->destruct           = destruct;
     me->compare_handle     = compare_handle;
@@ -62,13 +62,13 @@ QUEX_NAME_LIB(ByteLoader_tell)(QUEX_GNAME_LIB(ByteLoader)* me)
 void
 QUEX_NAME_LIB(ByteLoader_seek_disable)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
-    me->derived.seek = (void (*)(QUEX_GNAME_LIB(ByteLoader)*, QUEX_TYPE_STREAM_POSITION))0;
+    me->derived.chunk_seek = (void (*)(QUEX_GNAME_LIB(ByteLoader)*, QUEX_TYPE_STREAM_POSITION))0;
 }
 
 bool
 QUEX_NAME_LIB(ByteLoader_seek_is_enabled)(QUEX_GNAME_LIB(ByteLoader)* me)
 {
-    return me->derived.seek ? true : false;
+    return me->derived.chunk_seek ? true : false;
 }
 
 void                      
@@ -90,18 +90,18 @@ QUEX_NAME_LIB(ByteLoader_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_
         me->read_byte_i = 0;
         return;
     }
-    else if( ! me->derived.seek ) {
+    else if( ! me->derived.chunk_seek ) {
         return;
     }
     else if( me->binary_mode_f ) {
-        me->derived.seek(me, TargetChunkIdx);
+        me->derived.chunk_seek(me, TargetChunkIdx);
         me->read_byte_i = TargetChunkIdx * (QUEX_TYPE_STREAM_POSITION)me->chunk_size_in_bytes;
         return;
     }
     else {
         /* No reliable seek: 
          * Reset the stream, then read until the requested position.          */
-        me->derived.seek(me, me->chunk_position_of_read_byte_i_zero);
+        me->derived.chunk_seek(me, me->chunk_position_of_read_byte_i_zero);
         tmp_buffer = (uint8_t*)QUEX_NAME_LIB(MemoryManager_allocate)((size_t)block_size, 
                                                                      E_MemoryObjectType_TEXT);
 
@@ -147,20 +147,39 @@ QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, co
         return 0;
     }
 
+#   if 0
+    /* Provide content on byte-granulatity, even if the chunk size > 1. ______*/
+    if( me->chunk_cache.has_content_f ) {
+        sub_byte_i = me->read_byte_i % me->chunk_size_in_bytes;
+        remaining_byte_n = me->chunk_size_in_bytes - sub_byte_i;
+        if( remaining_byte_n =< N ) {
+            memcpy(begin_p, &me->chunk_cache.data[sub_byte_i], N);
+            me->read_byte_i += N;
+            return N;
+        }
+        else {
+            memcpy(begin_p, &me->chunk_cache.data[sub_byte_i], remaining_byte_n);
+            me->read_byte_i += remaining_byte_n;
+            N               -= remaining_byte_n;
+        }
+    }
+    /*________________________________________________________________________*/
+#   endif
+
     do {
         ++try_n;
 
-        /* Try to load 'N' bytes.                                            */
-        loaded_chunk_n = me->derived.load(me, begin_p, N / me->chunk_size_in_bytes, end_of_stream_f);
+        /* Try to load 'N' bytes.                                             */
+        loaded_chunk_n = me->derived.chunk_load(me, begin_p, N / me->chunk_size_in_bytes, end_of_stream_f);
         if( loaded_chunk_n ) {
-            /* If at least some bytes could be loaded, return 'success'.     */
+            /* If at least some bytes could be loaded, return 'success'.      */
             me->read_byte_i += (QUEX_TYPE_STREAM_POSITION)(loaded_chunk_n * me->chunk_size_in_bytes);
             return loaded_chunk_n * me->chunk_size_in_bytes;
         }
 
     } while( me->on_nothing && me->on_nothing(me, (size_t)try_n, N) );
 
-    /* If user's on nothing returns 'false' no further attemps to read.      */
+    /* If user's on nothing returns 'false' no further attemps to read.       */
     *end_of_stream_f = true;
 
     return 0;
@@ -170,13 +189,13 @@ bool
 QUEX_NAME_LIB(ByteLoader_is_equivalent)(const QUEX_GNAME_LIB(ByteLoader)* A, 
                                         const QUEX_GNAME_LIB(ByteLoader)* B)
 /* RETURNS: true -- if A and B are equivalent.
- *          false -- else.                                                   */
+ *          false -- else.                                                    */
 {
     /* If two QUEX_GNAME_LIB(ByteLoader )classes use the same 'load()' function, then they 
      * should not be different. For example, it does not make sense to have
      * two loaders implementing stdandard libraries 'fread()' interface.     
      *
-     * Further, it is always safe to return 'false'.                         */
+     * Further, it is always safe to return 'false'.                          */
     if( A == NULL ) {
         if( B != NULL ) return false; 
         else            return true;
@@ -189,7 +208,7 @@ QUEX_NAME_LIB(ByteLoader_is_equivalent)(const QUEX_GNAME_LIB(ByteLoader)* A,
     }
 
     /* The 'compare_handle()' function can now safely cast the two pointers
-     * to its pointer type.                                                  */
+     * to its pointer type.                                                   */
     return A->compare_handle(A, B);
 }
 

@@ -19,24 +19,23 @@ main(int argc, char** argv)
 
     /* The lexer must be constructed AFTER the BOM-cut                        */
     quex::ByteLoader*   byte_loader = quex::ByteLoader_FILE_new(fh, true);
-    quex::Converter*    converter   = new quex::Converter_IConv(sizeof(Easy_lexatom_t)<<3, NULL, NULL);
     E_ByteOrderMark     bom_id      = quex::bom_snap(fh);
 
     printf("Found BOM: %s\n", quex::bom_name(bom_id));
 
     if( bom_id == QUEX_BOM_NONE ) {
         /* No BOM in data stream => try to interpret data as UTF8             */
-        converter->initialize(converter, "UTF8", NULL);
+        bom_id = QUEX_BOM_UTF_8;
     }
-    else if( ! converter->initialize_by_bom_id(converter, bom_id) ) {
+    quex::Converter* converter = quex::Converter_IConv_new_from_BOM(sizeof(Easy_lexatom_t)<<3, bom_id);
+    if( ! converter ) {
         printf("Cannot treat encoding given by BOM.\n");
         fclose(fh);
         quex::Converter_delete(&converter);
         quex::ByteLoader_delete(&byte_loader);
         return 0;
     }
-
-    Easy   qlex(byte_loader, converter);
+    Easy             qlex(byte_loader, converter);
     do {
         qlex.receive(&token_p);
 

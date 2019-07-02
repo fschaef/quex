@@ -55,10 +55,10 @@ QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoa
     if( ! byte_loader ) {
         return true;
     }
-    else if( converter->input_code_unit_size == -1 ) {
+    else if( converter->input_code_unit_size == (size_t)-1 ) {
         return true;
     }
-    else if( converter->input_code_unit_size >= (int)byte_loader->chunk_size_in_bytes ) {
+    else if( converter->input_code_unit_size >= (size_t)byte_loader->chunk_size_in_bytes ) {
         return true;
     }
     else {

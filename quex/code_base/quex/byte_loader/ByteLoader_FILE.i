@@ -8,8 +8,8 @@ $$INC: quex/byte_loader/ByteLoader_FILE$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-extern void                       QUEX_NAME_LIB(ByteLoader_FILE_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos);
-extern size_t                     QUEX_NAME_LIB(ByteLoader_FILE_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* buffer, const size_t ByteN, bool*);
+extern void                       QUEX_NAME_LIB(ByteLoader_FILE_chunk_seek)(QUEX_GNAME_LIB(ByteLoader)* me, QUEX_TYPE_STREAM_POSITION Pos);
+extern size_t                     QUEX_NAME_LIB(ByteLoader_FILE_chunk_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* buffer, const size_t ByteN, bool*);
 extern void                       QUEX_NAME_LIB(ByteLoader_FILE_destruct)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern void                       QUEX_NAME_LIB(ByteLoader_FILE_print_this)(QUEX_GNAME_LIB(ByteLoader)* me);
 extern bool                       QUEX_NAME_LIB(ByteLoader_FILE_compare_handle)(const QUEX_GNAME_LIB(ByteLoader)* alter_ego_A, 
@@ -87,8 +87,8 @@ QUEX_NAME_LIB(ByteLoader_FILE_construct)(QUEX_GNAME_LIB(ByteLoader_FILE)* me, FI
     QUEX_GNAME_LIB(ByteLoader_construct)(&QUEX_BASE, BinaryModeF,
                                          /* ChunkSizeInBytes */ 1,
                                          /* ChunkPositionOfReadByteIdxZero */ chunk_position_zero,
-                                         QUEX_GNAME_LIB(ByteLoader_FILE_seek),
-                                         QUEX_GNAME_LIB(ByteLoader_FILE_load),
+                                         QUEX_GNAME_LIB(ByteLoader_FILE_chunk_seek),
+                                         QUEX_GNAME_LIB(ByteLoader_FILE_chunk_load),
                                          QUEX_GNAME_LIB(ByteLoader_FILE_destruct),
                                          QUEX_GNAME_LIB(ByteLoader_FILE_print_this),
                                          QUEX_GNAME_LIB(ByteLoader_FILE_compare_handle));
@@ -107,7 +107,7 @@ QUEX_NAME_LIB(ByteLoader_FILE_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 }
 
 void                      
-QUEX_NAME_LIB(ByteLoader_FILE_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
+QUEX_NAME_LIB(ByteLoader_FILE_chunk_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_FILE)* me = (QUEX_GNAME_LIB(ByteLoader_FILE)*)(alter_ego);
     if( ! me->input_handle ) return;
@@ -115,7 +115,7 @@ QUEX_NAME_LIB(ByteLoader_FILE_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_
 }
 
 size_t  
-QUEX_NAME_LIB(ByteLoader_FILE_load)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, 
+QUEX_NAME_LIB(ByteLoader_FILE_chunk_load)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, 
                                 void*                  buffer, 
                                 const size_t           ByteN, 
                                 bool*                  end_of_stream_f) 

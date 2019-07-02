@@ -13,9 +13,9 @@ QUEX_NAMESPACE_QUEX_OPEN
 extern void                       QUEX_NAME_LIB(ByteLoader_Monitor_construct)(QUEX_GNAME_LIB(ByteLoader_Monitor)* me,
                                                                             QUEX_GNAME_LIB(ByteLoader)*       source,
                                                                             void*                        reference_object);
-extern void                       QUEX_NAME_LIB(ByteLoader_Monitor_seek)(QUEX_GNAME_LIB(ByteLoader)*     me, 
+extern void                       QUEX_NAME_LIB(ByteLoader_Monitor_chunk_seek)(QUEX_GNAME_LIB(ByteLoader)*     me, 
                                                                        QUEX_TYPE_STREAM_POSITION  Pos);
-extern size_t                     QUEX_NAME_LIB(ByteLoader_Monitor_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
+extern size_t                     QUEX_NAME_LIB(ByteLoader_Monitor_chunk_load)(QUEX_GNAME_LIB(ByteLoader)* me, 
                                                                        void*                  buffer, 
                                                                        const size_t           ByteN, 
                                                                        bool*                  end_of_stream_f);
@@ -63,8 +63,8 @@ QUEX_NAME_LIB(ByteLoader_Monitor_construct)(QUEX_GNAME_LIB(ByteLoader_Monitor)* 
     QUEX_GNAME_LIB(ByteLoader_construct)(&QUEX_BASE, source->binary_mode_f,
                                          chunk_size_in_bytes,
                                          chunk_position_of_read_byte_i_zero,
-                                         QUEX_GNAME_LIB(ByteLoader_Monitor_seek),
-                                         QUEX_GNAME_LIB(ByteLoader_Monitor_load),
+                                         QUEX_GNAME_LIB(ByteLoader_Monitor_chunk_seek),
+                                         QUEX_GNAME_LIB(ByteLoader_Monitor_chunk_load),
                                          QUEX_GNAME_LIB(ByteLoader_Monitor_destruct),
                                          QUEX_GNAME_LIB(ByteLoader_Monitor_print_this),
                                          QUEX_GNAME_LIB(ByteLoader_Monitor_compare_handle));
@@ -83,7 +83,7 @@ QUEX_NAME_LIB(ByteLoader_Monitor_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego
 }
 
 void                      
-QUEX_NAME_LIB(ByteLoader_Monitor_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
+QUEX_NAME_LIB(ByteLoader_Monitor_chunk_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QUEX_TYPE_STREAM_POSITION Pos) 
 { 
     QUEX_GNAME_LIB(ByteLoader_Monitor)* me = (QUEX_GNAME_LIB(ByteLoader_Monitor)*)(alter_ego);
     QUEX_TYPE_STREAM_POSITION    position;
@@ -103,7 +103,7 @@ QUEX_NAME_LIB(ByteLoader_Monitor_seek)(QUEX_GNAME_LIB(ByteLoader)* alter_ego, QU
 }
 
 size_t  
-QUEX_NAME_LIB(ByteLoader_Monitor_load)(QUEX_GNAME_LIB(ByteLoader)*   alter_ego, 
+QUEX_NAME_LIB(ByteLoader_Monitor_chunk_load)(QUEX_GNAME_LIB(ByteLoader)*   alter_ego, 
                                  void*                    buffer, 
                                  const size_t             ByteN, 
                                  bool*                    end_of_stream_f) 

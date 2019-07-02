@@ -21,21 +21,27 @@ extern bool
 QUEX_NAME_LIB(Converter_ICU_construct)(QUEX_GNAME_LIB(Converter_ICU)* me, 
                                          size_t LexatomSize_bit, 
                                          const char* FromEncoding, const char* ToEncoding);
+extern bool
+QUEX_NAME_LIB(Converter_ICU_construct_from_BOM)(QUEX_GNAME_LIB(Converter_ICU)* me, 
+                                                size_t LexatomSize_bit, E_ByteOrderMark BomId);
+
+extern const char*
+QUEX_NAME_LIB(Converter_ICU_BomToEncodingName)(E_ByteOrderMark BomId);
+
+extern size_t
+QUEX_NAME_LIB(Converter_ICU_EncodingToCodeUnitSize)(const char*  Encoding);
 
 extern bool
-QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* me, 
-                                    const char*  FromEncoding, 
-                                    const char*  ToEncoding);
-extern bool    
-QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* me,
-                                              E_ByteOrderMark         BomId);
+QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter_ICU)* me, 
+                                        const char*                    FromEncoding, 
+                                        const char*                    ToEncoding);
 
 extern E_LoadResult
 QUEX_NAME_LIB(Converter_ICU_convert)(QUEX_GNAME_LIB(Converter)*     me, 
-                                 uint8_t**       source, 
-                                 const uint8_t*  SourceEnd, 
-                                 void**          drain,  
-                                 const void*     DrainEnd);
+                                     uint8_t**       source, 
+                                     const uint8_t*  SourceEnd, 
+                                     void**          drain,  
+                                     const void*     DrainEnd);
 extern void
 QUEX_NAME_LIB(Converter_ICU_destruct)(QUEX_GNAME_LIB(Converter)* me);
 
@@ -55,6 +61,10 @@ QUEX_NAME_LIB(Converter_ICU)::QUEX_NAME_LIB(Converter_ICU)(size_t LexatomSize_bi
 {
     QUEX_NAME_LIB(Converter_ICU_construct)(this, LexatomSize_bit, FromEncoding, ToEncoding);
 }
+QUEX_NAME_LIB(Converter_ICU)::QUEX_NAME_LIB(Converter_ICU)(size_t LexatomSize_bit, E_ByteOrderMark BomId)
+{
+    QUEX_NAME_LIB(Converter_ICU_construct_from_BOM)(this, LexatomSize_bit, BomId);
+}
 $$-----------------------------------------------------------------------------
 
 QUEX_GNAME_LIB(Converter)*
@@ -72,6 +82,24 @@ QUEX_NAME_LIB(Converter_ICU_new)(size_t LexatomSize_bit, const char* FromEncodin
     
 }
 
+QUEX_GNAME_LIB(Converter)*
+QUEX_NAME_LIB(Converter_ICU_new_from_BOM)(size_t LexatomSize_bit, E_ByteOrderMark BomId)
+{
+    QUEX_NAME_LIB(Converter_ICU)*  me = \
+       (QUEX_NAME_LIB(Converter_ICU)*)
+       QUEX_GNAME_LIB(MemoryManager_allocate)(sizeof(QUEX_NAME_LIB(Converter_ICU)),
+                                              E_MemoryObjectType_CONVERTER);
+    if( ! me ) {
+        return (QUEX_GNAME_LIB(Converter)*)0;
+    }
+    else if( ! QUEX_NAME_LIB(Converter_ICU_construct_from_BOM)(me, LexatomSize_bit, BomId) ) {
+        QUEX_NAME_LIB(MemoryManager_free)((void*)&QUEX_BASE, E_MemoryObjectType_CONVERTER);
+        return (QUEX_GNAME_LIB(Converter)*)0;
+    }
+
+    return &QUEX_BASE;
+}
+
 bool
 QUEX_NAME_LIB(Converter_ICU_construct)(QUEX_GNAME_LIB(Converter_ICU)* me, 
                                        size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding)
@@ -85,32 +113,42 @@ QUEX_NAME_LIB(Converter_ICU_construct)(QUEX_GNAME_LIB(Converter_ICU)* me,
     me->reset_upon_next_conversion_f = TRUE;
 
     if( ! QUEX_NAME_LIB(Converter_construct)(&BASE,
-                                             LexatomSize_bit, FromEncoding, ToEncoding,
-                                             QUEX_NAME_LIB(Converter_ICU_initialize),
-                                             QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id),
+                                             LexatomSize_bit, 
+                                             QUEX_NAME_LIB(Converter_ICU_EncodingToCodeUnitSize)(FromEncoding),
                                              QUEX_NAME_LIB(Converter_ICU_convert),
                                              QUEX_NAME_LIB(Converter_ICU_destruct),
                                              QUEX_NAME_LIB(Converter_ICU_stomach_byte_n),
                                              QUEX_NAME_LIB(Converter_ICU_stomach_clear),
                                              QUEX_NAME_LIB(Converter_ICU_print_this)) ) {
-        QUEX_GNAME_LIB(MemoryManager_free)((void*)me, E_MemoryObjectType_CONVERTER);
+        QUEX_GNAME_LIB(MemoryManager_free)((void*)&QUEX_BASE, E_MemoryObjectType_CONVERTER);
         return false;
     }
-
-    return true;
+    else if( !  QUEX_NAME_LIB(Converter_ICU_initialize)(me, FromEncoding, ToEncoding) ) {
+        QUEX_GNAME_LIB(MemoryManager_free)((void*)&QUEX_BASE, E_MemoryObjectType_CONVERTER);
+        return false;
+    }
+    else {
+        return true;
+    }
+}
+bool
+QUEX_NAME_LIB(Converter_ICU_construct_from_BOM)(QUEX_GNAME_LIB(Converter_ICU)* me, 
+                                                size_t LexatomSize_bit, E_ByteOrderMark BomId)
+{
+    return QUEX_NAME_LIB(Converter_ICU_construct)(me, LexatomSize_bit, 
+                                                  QUEX_NAME_LIB(Converter_ICU_BomToEncodingName)(BomId), NULL);
 }
 
 bool
-QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter)* alter_ego, 
-                                        const char*                FromEncoding, 
-                                        const char*                ToEncoding)
+QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter_ICU)* me, 
+                                        const char*                    FromEncoding, 
+                                        const char*                    ToEncoding)
 /* Initializes the converter, or in case that 'FromEncoding == 0', it marks
  * the object as 'not-initialized'. 'Converter_ICU_initialize_by_bom_id()'
  * will act upon that information.  
  *
  * RETURNS: true, if success. false, else.                                    */
 {
-    QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
     const bool                little_endian_f = QUEX_GNAME_LIB(system_is_little_endian)();
     const void*               oldContext;
     UConverterFromUCallback   oldFromAction;
@@ -195,44 +233,54 @@ ERROR:
     return false;
 }
 
-bool    
-QUEX_NAME_LIB(Converter_ICU_initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)* alter_ego,
-                                              E_ByteOrderMark         BomId)
+size_t
+QUEX_NAME_LIB(Converter_ICU_EncodingToCodeUnitSize)(const char*  Encoding)
 {
-    QUEX_NAME_LIB(Converter_ICU)* me = (QUEX_NAME_LIB(Converter_ICU)*)alter_ego;
-    const char* name;
 
-    if( me->from_handle ) ucnv_close(me->from_handle); 
-    if( me->to_handle )   ucnv_close(me->to_handle);
+    if     ( 0 == strcmp(Encoding, "UTF-8") )    return 1;                      
+    else if( 0 == strcmp(Encoding, "UTF-1") )    return 1;                      
+    else if( 0 == strcmp(Encoding, "UTF-7") )    return 1;                      
+    else if( 0 == strcmp(Encoding, "UTF-16") )   return 2;                                  
+    else if( 0 == strcmp(Encoding, "UTF-16LE") ) return 2;              
+    else if( 0 == strcmp(Encoding, "UTF-16BE") ) return 2;              
+    else if( 0 == strcmp(Encoding, "UTF-32") )   return 4;                    
+    else if( 0 == strcmp(Encoding, "UTF-32LE") ) return 4;              
+    else if( 0 == strcmp(Encoding, "UTF-32BE") ) return 4;              
+    else if( 0 == strcmp(Encoding, "gb18030") )  return 1;                
+    else if( 0 == strcmp(Encoding, "BOCU-1") )   return 1;                    
+    else if( 0 == strcmp(Encoding, "SCSU") )     return 1;                        
+    else                                         return (size_t)-1;
+}
 
+const char*
+QUEX_NAME_LIB(Converter_ICU_BomToEncodingName)(E_ByteOrderMark BomId)
+{
     switch( BomId ) {
-    case QUEX_BOM_UTF_8:           name = "UTF-8"; break;                      
-    case QUEX_BOM_UTF_1:           name = "UTF-1"; break;                      
-    case QUEX_BOM_UTF_EBCDIC:      return false; /* name = "UTF_EBCDIC"; */
-    case QUEX_BOM_BOCU_1:          name = "BOCU-1"; break;                    
-    case QUEX_BOM_GB_18030:        name = "gb18030"; break;                
-    case QUEX_BOM_UTF_7:           name = "UTF-7"; break;                      
-    case QUEX_BOM_UTF_16:          name = "UTF-16"; break;                                  
-    case QUEX_BOM_UTF_16_LE:       name = "UTF-16LE"; break;              
-    case QUEX_BOM_UTF_16_BE:       name = "UTF-16BE"; break;              
-    case QUEX_BOM_UTF_32:          name = "UTF-32"; break;                    
-    case QUEX_BOM_UTF_32_LE:       name = "UTF-32LE"; break;              
-    case QUEX_BOM_UTF_32_BE:       name = "UTF-32BE"; break;              
-    case QUEX_BOM_SCSU:            name = "SCSU"; break;                        
-    case QUEX_BOM_SCSU_TO_UCS:     /* not supported. */
-    case QUEX_BOM_SCSU_W0_TO_FE80: /* not supported. */
-    case QUEX_BOM_SCSU_W1_TO_FE80: /* not supported. */
-    case QUEX_BOM_SCSU_W2_TO_FE80: /* not supported. */
-    case QUEX_BOM_SCSU_W3_TO_FE80: /* not supported. */
-    case QUEX_BOM_SCSU_W4_TO_FE80: /* not supported. */
-    case QUEX_BOM_SCSU_W5_TO_FE80: /* not supported. */
-    case QUEX_BOM_SCSU_W6_TO_FE80: /* not supported. */
-    case QUEX_BOM_SCSU_W7_TO_FE80: /* not supported. */
+    case QUEX_BOM_UTF_8:            return "UTF-8";                      
+    case QUEX_BOM_UTF_1:            return "UTF-1";                      
+    case QUEX_BOM_BOCU_1:           return "BOCU-1";                    
+    case QUEX_BOM_GB_18030:         return "gb18030";                
+    case QUEX_BOM_UTF_7:            return "UTF-7";                      
+    case QUEX_BOM_UTF_16:           return "UTF-16";                                  
+    case QUEX_BOM_UTF_16_LE:        return "UTF-16LE";              
+    case QUEX_BOM_UTF_16_BE:        return "UTF-16BE";              
+    case QUEX_BOM_UTF_32:           return "UTF-32";                    
+    case QUEX_BOM_UTF_32_LE:        return "UTF-32LE";              
+    case QUEX_BOM_UTF_32_BE:        return "UTF-32BE";              
+    case QUEX_BOM_SCSU:             return "SCSU";                        
     default:
-    case QUEX_BOM_NONE:            return false;
+    case QUEX_BOM_UTF_EBCDIC:       /* return "UTF_EBCDIC"; */
+    case QUEX_BOM_SCSU_TO_UCS:      /* not supported. */
+    case QUEX_BOM_SCSU_W0_TO_FE80:  /* not supported. */
+    case QUEX_BOM_SCSU_W1_TO_FE80:  /* not supported. */
+    case QUEX_BOM_SCSU_W2_TO_FE80:  /* not supported. */
+    case QUEX_BOM_SCSU_W3_TO_FE80:  /* not supported. */
+    case QUEX_BOM_SCSU_W4_TO_FE80:  /* not supported. */
+    case QUEX_BOM_SCSU_W5_TO_FE80:  /* not supported. */
+    case QUEX_BOM_SCSU_W6_TO_FE80:  /* not supported. */
+    case QUEX_BOM_SCSU_W7_TO_FE80:  /* not supported. */
+    case QUEX_BOM_NONE:             return "<unsupported>";
     }
-
-    return QUEX_NAME_LIB(Converter_ICU_initialize)(alter_ego, name, NULL);
 }
 
 E_LoadResult
@@ -346,7 +394,7 @@ QUEX_NAME_LIB(Converter_ICU_destruct)(QUEX_GNAME_LIB(Converter)* alter_ego)
     if( me->from_handle ) ucnv_close(me->from_handle);
     if( me->to_handle )   ucnv_close(me->to_handle);
 
-    QUEX_GNAME_LIB(MemoryManager_free)((void*)me, E_MemoryObjectType_CONVERTER);
+    QUEX_GNAME_LIB(MemoryManager_free)((void*)&QUEX_BASE, E_MemoryObjectType_CONVERTER);
 
     /* There should be a way to call 'ucnv_flushCache()' as soon as all converters
      * are freed automatically.                                                       */

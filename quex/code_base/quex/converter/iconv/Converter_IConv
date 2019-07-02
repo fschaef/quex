@@ -12,7 +12,10 @@ QUEX_NAMESPACE_QUEX_OPEN
 QUEX_CLASS_BEGIN(Converter_IConv,Converter) 
 
     iconv_t                    handle;
-    $$<Cpp> QUEX_NAME_LIB(Converter_IConv)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding);$$
+$$<Cpp>------------------------------------------------------------------------
+    QUEX_NAME_LIB(Converter_IConv)(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding);
+    QUEX_NAME_LIB(Converter_IConv)(size_t LexatomSize_bit, E_ByteOrderMark);
+$$-----------------------------------------------------------------------------
 
 QUEX_CLASS_END(Converter_IConv)
 
@@ -25,6 +28,10 @@ QUEX_NAME_LIB(Converter_IConv_construct)(QUEX_GNAME_LIB(Converter_IConv)* me,
                                          size_t                           LexatomSize_bit, 
                                          const char*                      FromEncoding, 
                                          const char*                      ToEncoding);
+extern bool
+QUEX_NAME_LIB(Converter_IConv_construct_from_BOM)(QUEX_GNAME_LIB(Converter_IConv)* me, 
+                                                  size_t                           LexatomSize_bit, 
+                                                  E_ByteOrderMark                  BomId);
 
 QUEX_NAMESPACE_QUEX_CLOSE
 

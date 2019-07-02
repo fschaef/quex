@@ -61,8 +61,6 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Le
     ptrdiff_t   (*stomach_byte_n)(struct QUEX_NAME(LexatomLoader_tag)*);
     void        (*stomach_clear)(struct QUEX_NAME(LexatomLoader_tag)*);       
                                                                              
-                                                                             
-                                                                             
     struct {
         /* PASSIVE API: Lexical analyzer requests LexatomLoader to fill its
          *              buffer.                                              */

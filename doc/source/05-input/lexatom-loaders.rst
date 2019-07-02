@@ -104,6 +104,19 @@ loaders maintain consistency of the input source, the lexer's buffer, and
 possibly an intermediate translation buffer under the procedures of loading and
 stream navigation. 
 
+Prematurely created convertes can be deleted with the following function:
+
+.. code-block:: cpp
+
+    void quex::Converter_delete(Converter** me); // C++
+    void quex_Converter_delete(Converter** me);  // C
+
+If the provided pointer ``*me`` is a null pointer, the function does not 
+destruct the object or free the according memory. Else the object is 
+destructed and its memory is freed. The pointer is then set to a null
+pointer.
+
+
 Byte Order Marks
 ================
 
@@ -135,19 +148,22 @@ on a provided stream. The requirements on type ``T`` are
    delivering the number of elements during the last call to ``read()``.
 
 The helper function ``quex::bom_name(BOM)`` delivers a constant string holding
-the name of a particular BOM as provided by ``quex::bom_snap(...)``. The BOM
-may now directly be used to initialize a converter using a converters 
-function ``.initialize_by_bom_id(BOM)``. An example is shown below.
+the name of a particular BOM as provided by ``quex::bom_snap(...)``.  The pre-cooked
+conververters for ICU and IConv provide '*new*' functions that directly digest
+a BOM and initialize for conversion towards Unicode. The example below shows
+how this is done in C relying on the IConv converter.
 
 .. code-block:: cpp
 
     FILE*              fh          = fopen("example.txt");
-    quex::ByteLoader*  byte_loader = quex::ByteLoader_FILE_new(fh, true);
     E_ByteOrderMark    bom_id      = quex_bom_snap(fh);
+    quex::ByteLoader*  byte_loader = quex::ByteLoader_FILE_new(fh, true);
+    quex_Converter*    converter;
 
     if( bom_id == QUEX_BOM_NONE ) bom_id = QUEX_BOM_UTF_8;
 
-    if( ! converter->initialize_by_bom_id(converter, bom_id) ) {
+    converter = quex_Converter_IConv_new_from_BOM(sizeof(Easy_lexatom_t)<<3, bom_id);
+    if( ! converter ) {
         /* error handling */ ... return;
     }
 
@@ -164,57 +180,70 @@ no seek).  It provides an interface to an external tool which transforms a
 given array of input bytes into an array of output bytes. However, it may
 have to manage some kind of statefulness.
 
-Copy The pre-cooked implementations for IBM's ICU and GNU IConv provide a good
-starting point.  A generated lexer comes with compilable versions of converters
-in ``"lexer/lib/quex/converter/"`` and its subdirectories.  Implementing a 
-customized converter, basically, means to provide a set of function pointers
-which need to be setup by an explicit constructor call to the base class'
-constructor, namely:
+Copying the pre-cooked implementations for IBM's ICU and GNU IConv provides a
+good starting point.  A generated lexer comes with compilable versions of
+converters in ``"lexer/lib/quex/converter/"`` and its subdirectories.
+Implementing a customized converter, basically, means to provide a set of
+function pointers which need to be setup by an explicit constructor call to the
+base class' constructor, namely:
 
 .. code-block:: cpp
 
     bool
     QUEX_NAME_LIB(Converter_construct)(QUEX_GNAME_LIB(Converter)* me,
                                        size_t       LexatomSize_bit,
-                                       const char*  FromCodec, const char* ToCodec,
-                                       bool         (*initialize)(QUEX_GNAME_LIB(Converter)*, 
-                                                                  const char* FromCodingName, 
-                                                                  const char* ToCodingName),  
-                                       bool         (*initialize_by_bom_id)(QUEX_GNAME_LIB(Converter)*, 
-                                                                            E_ByteOrderMark),
+                                       size_t       InputCodeUnitSize,
                                        E_LoadResult (*convert)(QUEX_GNAME_LIB(Converter)*, 
-                                                               uint8_t**      source, const uint8_t* SourceEnd, 
-                                                               void** drain,  const void*            DrainEnd),
+                                                               uint8_t** source, const uint8_t* SourceEnd, 
+                                                               void**    drain,  const void*    DrainEnd),
                                        void         (*destruct)(QUEX_GNAME_LIB(Converter)*),
                                        ptrdiff_t    (*stomach_byte_n)(QUEX_GNAME_LIB(Converter)*),
                                        void         (*stomach_clear)(QUEX_GNAME_LIB(Converter)*),
                                        void         (*print_this)(QUEX_GNAME_LIB(Converter)*))
 
-Any function pointer passes as null pointer is assigned as such and de-activated.
-The basic tasks of a byte loader are *data loading* and *stream navigation*,
-whereby the latter is optional [#f3]_.  A derived byte loader must call the
-base constructor function of ``ByteLoader``, namely:
+The initialization of the actual converter can only happen after the
+constructor returned a ``true``. ``LexatomSize_bit`` is the number of bits
+occupied by a lexatom [#fm1]_. The ``InputCodeUnitSize`` must be either ``-1``
+or equal the required the granularity of the input stream. For example, UTF8
+requires a byte granularity. The value, however, is only used detect
+inconsistent chunk sizes of the byte loader.  The provided list of function
+pointers is explained in the following list.
 
-.. function:: bool initialize(Converter* me, const char* FromEncodingName, E_CodeUnitSize DrainElementSize, const char* ToEncodingName);
+.. function:: E_LoadResult (*convert)(QUEX_GNAME_LIB(Converter)*, uint8_t** source, const uint8_t* SourceEnd, void** drain,  const void* DrainEnd)
 
-.. function:: bool initialize_by_bom_id(quex::Converter QUEX_NAME_LIB(Converter_tag)* me, E_ByteOrderMark BomId);
-       
-       Initializes the converter according the given BomId at the beginning of the data stream. 
-       An error during is reported as 'false'.                                                
+   Converts data provided in a source memory region and writes the result into
+   a drain memory region.  ``*source`` points to the first byte of the source.
+   ``*drain`` points to the beginning of the drain memory.  The pointers
+   ``SourceEnd`` and ``DrainEnd`` point to the first byte by after the last
+   byte of the according region.  
 
-.. function:: E_LoadResult convert(Converter* me, uint8_t**  source, const uint8_t* SourceEnd, void**     drain,  const void*    DrainEnd);
+   This function neither reads beyond the end of the source, nor writes beyond
+   the drain's end.  After termination, ``*source`` points to the first byte
+   after the last byte that was read.  ``*drain`` is adapted to point behind
+   the last written byte. 
 
-    Converts incoming bytes in the region from ``*source`` to ``SourceEnd``
-    and writes the result into the region from ``*drain`` to ``DrainEnd``.
-    ``SourceEnd`` points to the first byte behind the source buffer region.
-    ``DrainEnd`` points to the first lexatom behind the drain buffer region.
+If the underlying converter inhibits some kins of statefulness, it must be
+handled by the functions ``stomach_byte_n()``  and ``stomach_clear()``.
 
-The conversion happens according to the specification passed earlier
-to ``initialize``, respectively what ``initialize_by_bom_id`` has setup.
-After the call to ``convert``, the ``*source`` pointer points the the first
-byte that has not yet been consumed. The ``*drain`` pointer points behind
-the last lexatom that has been written. This process is pinpointed in 
-figure :ref:`fig-lexatom-converter-convert`.
+.. function:: ptrdiff_t    (*stomach_byte_n)(QUEX_GNAME_LIB(Converter)*),
+
+   Returns the number of unused bytes that the converter holds in its stomach to be used for 
+   later conversions.
+
+.. function:: void         (*stomach_clear)(QUEX_GNAME_LIB(Converter)*),
+
+   This function is called upon a *conversion discontinuity* [#f1]_. 
+   In case a converter has no statefulness, this function may be left empty [#f2]_.
+
+The remaining two functions pointers are self-explanatory, i.e. ``destruct()`` performs the 
+release of all resources of the converter--not freeing its own memory. ``print_this()`` prints
+the converter's state in some human-readable form to the standard output.
+
+When a converter has been implemented, it is advisable to adopt the existing
+unit tests for one of the pre-cooked converters located in
+``"quex/code_base/quex/converter/*/TEST"``.  As with byte loaders, passing
+these tests is a solid bases for application in a lexer. Finally, any new 
+converter implementation make for a good Open Source contribution.
 
 .. code-block:: ascii
      *
@@ -237,58 +266,20 @@ figure :ref:`fig-lexatom-converter-convert`.
      *          [.............      ] drain buffer
      *
 
-.. function:: ptrdiff_t stomach_byte_n(quex::Converter*);
-
-   Returns the number of bytes that the converter still holds in its 
-   internal buffer.
-
-.. function:: void      stomach_clear(quex::Converter*);
-
-   Clears the internal 'stomach' of the converter.
-
-This stomach-clearing is done whenever a conversion discontinuity appears.  Such
-cases appear only in cases of input stream navigation on lexatom-basis [#f1]. 
-In case a converter has no stomach, ``stomach_byte_n()`` may simply return
-``0`` and ``stomach_clear()`` may be an empty function [#f2].
-
-.. function:: void delete_self(Converter*);
-
-   In ``C`` this is the function that deletes the converter. However, if not
-   specified differently, a lexer takes over the ownership over the converter
-   and deletes without user interaction.
-
-.. function:: void  print_this(Converter*);
-
-   Prints current state of 'this' converter.                             
-
-.. variable:: int byte_n_per_lexatom;   // -1 => undetermined.
-
-   In case that the source encoding defines a fixed number of bytes per lexatom, 
-   this number can be specified here. If not ``-1`` must be set. The lexatom 
-   loader may use this value to optimize the seek procedure for stream navigation.
-
 .. variable:: int input_code_unit_size; // -1 => undetermined. 
-
-   The code unit size of the source encoding. For example, UTF8 specifies
-   code units in terms of bytes. UTF16 defines code units of 2 bytes.
-
-The functions of this API are, actually, function pointers for compatibility
-with the C-implementation. A customized converter needs to assign those 
-function pointers by means of a call to the base ``Converter``'s constructor
-function. A good starting point for a converter definitions are the pre-cooked
-converters for IConv and ICU which come along with the Quex package.
 
 .. rubrik:: Footnotes
 
+   [#fm1] At the time of this writing this must be a multiple of eight. In other words,
+          only lexatoms with the granularity of bytes are supported.
+       
    [#f0] Examples of such encodings, still in use, are ASCII, the ISO-8856-* variants, 
          RUSCII, and CP037.  The homogenous triggering concept extends to any encoding 
          where character representations are stored in single code units. UTF32, 
          for example stores each character in four bytes. 
 
-   [#f1] This may happen either due to a call to excessive stream navigation
-         calls to ``seek()``, ``seek_forward()``, ``seek_backward()``, ``undo()``, ``undo_n()``,
-         or due to internally triggered navigation to match for very pre-contexts
-         before the lower border of the currently loaded content.
+   [#f1] This happens either due to a manual or automatic call to stream navigation
+         calls to ``seek()``, ``seek_forward()``, ``seek_backward()``, ``undo()``, or ``undo_n()``.
 
    [#f2] The initial reason for introducing the function pointer was the behavior of the 
          ICU converters of IBM(R). They do maintain an internal state and 'stomach'.                                              
