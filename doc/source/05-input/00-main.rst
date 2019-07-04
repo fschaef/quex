@@ -43,35 +43,20 @@ it in the buffer.
 
 .. toctree::
 
-   00-make-it.rst
-   byte-loaders.rst
-   lexatom-loaders.rst
-   manual-buffer-filling.rst
+   01-make-it.rst
+   02-byte-loaders.rst
+   03-lexatom-loaders.rst
+   04-manual-buffer-filling.rst
    initialization.rst
    stream-navigation.rst
    include-stacks.rst
    raw-memory.rst
 
 ..
-    intro:
-    -- flexibility of input provision
-    -- two steps: byte loader, lexatom loader, also direct memory access
-
-    loading process:
-    -- base class ByteLoader:
-       -- Different access interfaces / OS
-    -- base class LexatomLoader:
-       -- encodings: engine encoding and conversion
-       -- ICU Converter and IConv Converter
-
     the buffer:
     -- buffer structure
     -- buffer reload procedure
     -- buffer handling (on_buffer_before_change, etc.)
-
-    direct buffer filling:
-    -- adaptors: pointing, Feeder and Gavager
-    -- applications: messaging interface
 
     input initialization:
     -- construct, reset, include

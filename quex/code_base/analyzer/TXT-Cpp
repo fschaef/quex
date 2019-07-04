@@ -112,30 +112,30 @@ public:
          { QUEX_NAME(MF_resources_absent_mark)(this); error_code = E_Error_Uninitialized; }
 
     $$LEXER_CLASS_NAME$$(const char*      Filename, 
-    $$___SPACE___$$ QUEX_GNAME_LIB(Converter)* Converter = 0) 
+    $$___SPACE___$$ QUEX_GNAME_LIB(Converter)* Converter = nullptr) 
          { QUEX_NAME(from_file_name)(this, Filename, Converter); }
 
     $$LEXER_CLASS_NAME$$(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
-    $$___SPACE___$$ QUEX_GNAME_LIB(Converter)*        Converter = 0) 
+    $$___SPACE___$$ QUEX_GNAME_LIB(Converter)*        Converter = nullptr) 
          { QUEX_NAME(from_ByteLoader)(this, byte_loader, Converter); }
 
     $$LEXER_CLASS_NAME$$(QUEX_TYPE_LEXATOM* BufferMemoryBegin, 
     $$___SPACE___$$ size_t                  BufferMemorySize,
-    $$___SPACE___$$ QUEX_TYPE_LEXATOM*      BufferEndOfContentP = 0x0)
+    $$___SPACE___$$ QUEX_TYPE_LEXATOM*      BufferEndOfContentP = nullptr)
          { QUEX_NAME(from_memory)(this, BufferMemoryBegin, BufferMemorySize, BufferEndOfContentP); }
 
     /* Named placement-new functions.                                         */
     static $$LEXER_CLASS_NAME$$* from_file_name(const char*           Filename, 
-    $$___SPACE___$$                             QUEX_GNAME_LIB(Converter)* Converter = 0) 
+    $$___SPACE___$$                             QUEX_GNAME_LIB(Converter)* Converter = nullptr) 
          { return new $$LEXER_CLASS_NAME$$(Filename, Converter); }
 
     static $$LEXER_CLASS_NAME$$* from_ByteLoader(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
-    $$___SPACE___$$                              QUEX_GNAME_LIB(Converter)*   Converter = 0) 
+    $$___SPACE___$$                              QUEX_GNAME_LIB(Converter)*   Converter = nullptr) 
          { return new $$LEXER_CLASS_NAME$$(byte_loader, Converter); }
 
     static $$LEXER_CLASS_NAME$$* from_memory(QUEX_TYPE_LEXATOM* BufferMemoryBegin, 
     $$___SPACE___$$                          size_t             BufferMemorySize,
-    $$___SPACE___$$                          QUEX_TYPE_LEXATOM* BufferEndOfContentP = 0x0)
+    $$___SPACE___$$                          QUEX_TYPE_LEXATOM* BufferEndOfContentP = nullptr)
          { return new $$LEXER_CLASS_NAME$$(BufferMemoryBegin, BufferMemorySize, BufferEndOfContentP); }
 
     virtual ~$$LEXER_CLASS_NAME$$()
@@ -144,13 +144,13 @@ public:
     /*__( Reset )_______________________________________________________________
      *                                                                        */
     $$MF: bool reset()$$
-    $$MF: bool reset_file_name(const char* FileName, QUEX_NAME_Converter_*  Converter = 0)$$
-    $$MF: bool reset_ByteLoader(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, QUEX_NAME_Converter_*   Converter = 0)$$
+    $$MF: bool reset_file_name(const char* FileName, QUEX_NAME_Converter_*  Converter = nullptr)$$
+    $$MF: bool reset_ByteLoader(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, QUEX_NAME_Converter_*   Converter = nullptr)$$
     $$MF: bool reset_memory(QUEX_TYPE_LEXATOM* BufferMemoryBegin, size_t BufferMemorySize, QUEX_TYPE_LEXATOM* BufferEndOfContentP)$$
 
     /*__( Include From and To Substream )_______________________________________
      *                                                                        */
-    $$MF: bool include_push_file_name(const char* FileName, QUEX_NAME_Converter_* Converter = 0)$$
+    $$MF: bool include_push_file_name(const char* FileName, QUEX_NAME_Converter_* Converter = nullptr)$$
     $$MF: bool include_push_ByteLoader(const char* InputName, QUEX_GNAME_LIB(ByteLoader)*  byte_loader, QUEX_NAME_Converter_*   Converter)$$
     $$MF: bool include_push_memory(const char* InputName, QUEX_TYPE_LEXATOM* BufferMemoryBegin, size_t BufferMemorySize, QUEX_TYPE_LEXATOM* BufferEndOfContentP)$$
     $$MF: bool include_pop()$$
