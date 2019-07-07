@@ -44,7 +44,7 @@ int main(int argc, char** argv)
 			else if (TokenID == QUEX_TKN_EOS) {
 				cout << endl;
 			} else {
-				int offset = qlex.tell() - tokenizer_it_lexeme_length(token_p->text);
+				int offset = qlex.tell() - (QUEX_TYPE_STREAM_POSITION)tokenizer_it_lexeme_length(token_p->text);
 				cout << offset << '\t' << tokenizer_it_lexeme_to_pretty_char(token_p->text) << endl;
 			}
 		}

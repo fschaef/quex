@@ -106,10 +106,7 @@ QUEX_NAME(Buffer_seek_backward)(QUEX_NAME(Buffer)* me,
     QUEX_TYPE_STREAM_POSITION  new_lexatom_index_begin;
     ptrdiff_t                  offset;
 
-    if( ! CharacterN ) {
-        return true;
-    }
-    else if( target > me->input.lexatom_index_begin ) {
+    if( target > me->input.lexatom_index_begin ) {
         /* => &me->_read_p[-1] inside buffer.                                */
         me->_read_p -= CharacterN;
     }

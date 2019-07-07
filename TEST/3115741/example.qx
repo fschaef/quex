@@ -7,7 +7,7 @@ token {
 mode THE_MODE : <skip: [ \t\n] > {
   [:alnum:]+   { 
       self.send_string(&self, QUEX_TKN_A, Lexeme);
-      self.seek_backward(&self, LexemeL - 1); 
+      self.seek_backward(&self, (ptrdiff_t)(LexemeL - 1)); 
   }
   <<EOF>> { 
       self.seek(&self, 0);
@@ -26,7 +26,7 @@ mode SECOND_EXPERIMENT : <skip: [ \t\n] > {
 mode THIRD_EXPERIMENT : <skip: [ \t\n] > {
   [:alnum:]+   { 
       self.send_string(&self, QUEX_TKN_C, Lexeme);
-      self.seek(&self, self.tell(&self) - LexemeL + 1); 
+      self.seek(&self, self.tell(&self) - (QUEX_TYPE_STREAM_POSITION)(LexemeL - 1)); 
   }
   <<EOF>> => QUEX_TKN_TERMINATION(LexemeNull); 
 }

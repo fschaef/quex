@@ -159,13 +159,13 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$LEXER_CLAS
 
     /*__( Navigation: Tell/Seek )______________________________________________
      *                                                                       */
-    $$MF: size_t  tell()$$
-    $$MF: void    seek(const size_t CharacterIndex)$$
-    $$MF: void    seek_forward(const size_t CharacterN)$$
-    $$MF: void    seek_backward(const size_t CharacterN)$$
-                
-    $$MF: void    undo()$$
-    $$MF: void    undo_n(size_t DeltaN_Backward)$$
+    $$MF: QUEX_TYPE_STREAM_POSITION  tell()$$
+
+    $$MF: void seek(const QUEX_TYPE_STREAM_POSITION LexatomIndex)$$
+    $$MF: void seek_forward(const ptrdiff_t LexatomN)$$
+    $$MF: void seek_backward(const ptrdiff_t LexatomN)$$
+    $$MF: void undo()$$
+    $$MF: void undo_n(ptrdiff_t LexatomN)$$
 
     /*__( Byte Order Reversion Activation / Deactivation )_____________________
      *                                                                       */

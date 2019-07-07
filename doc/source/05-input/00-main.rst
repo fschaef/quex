@@ -47,10 +47,8 @@ it in the buffer.
    02-byte-loaders.rst
    03-lexatom-loaders.rst
    04-manual-buffer-filling.rst
-   initialization.rst
+   05-purpose-and-repurpose.rst
    stream-navigation.rst
-   include-stacks.rst
-   raw-memory.rst
 
 ..
     the buffer:
