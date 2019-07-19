@@ -67,11 +67,11 @@ quex_MemoryManager_allocate(const size_t       ByteN,
     default:
         break;
     }
-    me = (uint8_t*)__QUEX_STD_malloc((size_t)ByteN);
+    me = (uint8_t*)QUEX_GSTD(malloc)((size_t)ByteN);
 
     (void)Type;
 #   ifdef QUEX_OPTION_ASSERTS
-    __QUEX_STD_memset((void*)me, 0xFF, ByteN);
+    QUEX_GSTD(memset)((void*)me, 0xFF, ByteN);
 #   endif
 
     MemoryManager_UnitTest.allocation_n     += 1;
@@ -99,7 +99,7 @@ quex_MemoryManager_reallocate(void*              old_memory,
     }
     else {
         MemoryManager_UnitTest.reallocated_byte_n += NewByteN;
-        result_p = __QUEX_STD_realloc(old_memory, NewByteN);
+        result_p = QUEX_GSTD(realloc)(old_memory, NewByteN);
         if( MemoryManager_UnitTest.reallocate_verbose_f ) {
             QUEX_DEBUG_PRINT1("Reallocate: done %i;\n", (int)NewByteN);
         }
@@ -120,7 +120,7 @@ quex_MemoryManager_free(void*              alter_ego,
 
     /* The de-allocator shall never be called for LexemeNull object.         */
     if( me ) {
-        __QUEX_STD_free(me); 
+        QUEX_GSTD(free)(me); 
     }
     MemoryManager_UnitTest.free_n       += 1;
 }
@@ -147,7 +147,7 @@ quex_MemoryManager_insert(uint8_t* drain_begin_p,  uint8_t* drain_end_p,
     if( drain_begin_p > source_begin_p ) __quex_assert(drain_begin_p >= source_begin_p + size);
     else                                 __quex_assert(drain_begin_p <= source_begin_p - size);
 #   endif
-    __QUEX_STD_memcpy(drain_begin_p, source_begin_p, size);
+    QUEX_GSTD(memcpy)(drain_begin_p, source_begin_p, size);
 
     return size;
 }
@@ -165,12 +165,12 @@ quex_MemoryManager_clone_string(const char* String)
     }
    
     result = (char*)quex_MemoryManager_allocate(
-                                 sizeof(char)*(__QUEX_STD_strlen(String)+1),
+                                 sizeof(char)*(QUEX_GSTD(strlen)(String)+1),
                                  E_MemoryObjectType_INPUT_NAME);
     if( ! result ) {
         return (char*)0;
     }
-    __QUEX_STD_strcpy(result, String);
+    QUEX_GSTD(strcpy)(result, String);
     return result;
 }
 

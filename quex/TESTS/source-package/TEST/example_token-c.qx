@@ -59,7 +59,7 @@ token_type {
                                     sizeof(EasyLexer_lexatom_t) 
                                   * (QUEX_NAME(lexeme_length)(Other.text) + 1), 
                                   E_MemoryObjectType_TEXT);
-            __QUEX_STD_memcpy((void*)self.text, (void*)Other.text, 
+            QUEX_GSTD(memcpy)((void*)self.text, (void*)Other.text, 
                                 sizeof(EasyLexer_lexatom_t) 
                               * (QUEX_NAME(lexeme_length)(Other.text) + 1));
         }
@@ -95,7 +95,7 @@ token_type {
             self.text = quex_MemoryManager_allocate(
                               sizeof(EasyLexer_lexatom_t) * (size_t)(End - Begin + 1), 
                               E_MemoryObjectType_TEXT);
-            __QUEX_STD_memcpy((void*)self.text, (void*)Begin, 
+            QUEX_GSTD(memcpy)((void*)self.text, (void*)Begin, 
                               sizeof(EasyLexer_lexatom_t) * (size_t)(End - Begin));
             /* The string is not necessarily zero terminated, so terminate it here. */
             *((EasyLexer_lexatom_t*)(self.text + (End - Begin))) = (EasyLexer_lexatom_t)0;

@@ -504,7 +504,8 @@ Option("fallback_optional_f", None,
 Option("standard_library_usage_f", None,
        """
        This option disables the usage of the Standard C/C++ library. It may be
-       used for minimal dependency lexical analyzers.
+       used for minimal dependency lexical analyzers. This option implies that
+       memory management has to be provided externally (--extern-memory-management).
        """),
 Option("implement_lib_lexeme_f", None,
        """

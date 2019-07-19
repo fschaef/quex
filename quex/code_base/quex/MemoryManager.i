@@ -1,8 +1,5 @@
 /* -*- C++ -*- vim: set syntax=cpp: */
 
-/* This file contains an implementation which can potentially be shared between
- * multiple different lexical analyzers. See 'multi.i' for further info.     */
-
 #ifndef QUEX_INCLUDE_GUARD__QUEX__MEMORY_MANAGER_I
 #define QUEX_INCLUDE_GUARD__QUEX__MEMORY_MANAGER_I
 
@@ -28,7 +25,7 @@ QUEX_NAME_LIB(MemoryManager_allocate)(const size_t       ByteN,
     try                   { me = new uint8_t[ByteN]; } 
     catch(std::bad_alloc) { return (uint8_t*)0; }
 #   else
-    me = (uint8_t*)__QUEX_STD_malloc(ByteN);
+    me = (uint8_t*)QUEX_GSTD(malloc)(ByteN);
 #   endif
 
     QUEX_IF_ASSERTS_poison(me, &me[ByteN]);
@@ -63,7 +60,7 @@ QUEX_NAME_LIB(MemoryManager_reallocate)(void*              old_memory,
         return (uint8_t*)0;
     }
     else {
-        __QUEX_STD_memcpy(new_memory, old_memory, NewByteN);
+        QUEX_GSTD(memcpy)(new_memory, old_memory, NewByteN);
         /* Cannot make assumptions about the old's memory size, except >= 1.
          * => Poison one byte will at least trigger buffer limit code error.  */
         ((uint8_t*)old_memory)[0] = 0xFF;
@@ -71,7 +68,7 @@ QUEX_NAME_LIB(MemoryManager_reallocate)(void*              old_memory,
         return new_memory;
     }
 #   else
-    return (uint8_t*)__QUEX_STD_realloc(old_memory, NewByteN);
+    return (uint8_t*)QUEX_GSTD(realloc)(old_memory, NewByteN);
 #   endif
 }
        
@@ -87,7 +84,7 @@ QUEX_NAME_LIB(MemoryManager_free)(void*              alter_ego,
     delete [] me;
 #   else
     void* me = (void*)alter_ego;
-    __QUEX_STD_free(me); 
+    QUEX_GSTD(free)(me); 
 #   endif
 }
 
@@ -113,7 +110,7 @@ QUEX_NAME_LIB(MemoryManager_insert)(uint8_t* drain_begin_p,  uint8_t* drain_end_
     if( drain_begin_p > source_begin_p ) __quex_assert(drain_begin_p >= source_begin_p + size);
     else                                 __quex_assert(drain_begin_p <= source_begin_p - size);
 #   endif
-    __QUEX_STD_memcpy(drain_begin_p, source_begin_p, size);
+    QUEX_GSTD(memcpy)(drain_begin_p, source_begin_p, size);
 
     return size;
 }
@@ -128,12 +125,12 @@ QUEX_NAME_LIB(MemoryManager_clone_string)(const char* String)
     }
    
     result = (char*)QUEX_NAME_LIB(MemoryManager_allocate)(
-                                 sizeof(char)*(__QUEX_STD_strlen(String)+1),
+                                 sizeof(char)*(QUEX_GSTD(strlen)(String)+1),
                                  E_MemoryObjectType_INPUT_NAME);
     if( ! result ) {
         return (char*)0;
     }
-    __QUEX_STD_strcpy(result, String);
+    QUEX_GSTD(strcpy)(result, String);
     return result;
 }
 
@@ -159,6 +156,7 @@ QUEX_NAME_LIB(print_relative_positions)(const void*  Begin,       const void* En
     const uint8_t* BytePBegin = (const uint8_t*)Begin;
     const uint8_t* BytePEnd   = (const uint8_t*)End;
     const uint8_t* ByteP      = (const uint8_t*)P;
+    (void)BytePBegin; (void)BytePEnd; (void)ByteP;
 
     if( P == 0x0 ) {
         QUEX_DEBUG_PRINT("<void>;");
@@ -219,6 +217,10 @@ QUEX_NAME_LIB(strlcpy)(char* dst, const char* src, size_t siz)
 
     return (s - src - 1);/* count does n ot include NUL */
 }
+
+$$<not-std-lib>----------------------------------------------------------------
+
+$$-----------------------------------------------------------------------------
 
 QUEX_NAMESPACE_QUEX_CLOSE
  

@@ -184,10 +184,10 @@ QUEX_NAME_LIB(Converter_ICU_initialize)(QUEX_GNAME_LIB(Converter_ICU)* me,
     else {
         BASE.byte_n_per_lexatom = -1;
     }
-    if( __QUEX_STD_strcmp(FromEncoding, "UTF16") == 0 ) {
+    if( QUEX_GSTD(strcmp)(FromEncoding, "UTF16") == 0 ) {
         BASE.input_code_unit_size = 2;
     }
-    else if( __QUEX_STD_strcmp(FromEncoding, "UTF8") == 0 ) {
+    else if( QUEX_GSTD(strcmp)(FromEncoding, "UTF8") == 0 ) {
         BASE.input_code_unit_size = 1;
     }
 

@@ -54,6 +54,8 @@ class Language(dict):
     Match_QUEX_NAME_TOKEN     = re.compile(r"\bQUEX_NAME_TOKEN\(([A-Z_a-z0-9]+)\)")
     Match_QUEX_GNAME_TOKEN    = re.compile(r"\bQUEX_GNAME_TOKEN\(([A-Z_a-z0-9]+)\)")
     Match_QUEX_NAME_LIB       = re.compile(r"\bQUEX_NAME_LIB\(([A-Z_a-z0-9]+)\)")
+    Match_QUEX_STD            = re.compile(r"\bQUEX_STD\(([A-Z_a-z0-9]+)\)")
+    Match_QUEX_GSTD           = re.compile(r"\bQUEX_GSTD\(([A-Z_a-z0-9]+)\)")
     Match_QUEX_GNAME_LIB      = re.compile(r"\bQUEX_GNAME_LIB\(([A-Z_a-z0-9]+)\)")
     Match_QUEX_SETTING        = re.compile(r"\bQUEX_SETTING_([A-Z_0-9]+)\b")
     Match_QUEX_PURE_SETTING   = re.compile(r"\bQUEX_<PURE>SETTING_([A-Z_0-9]+)\b")
@@ -315,7 +317,7 @@ class Language(dict):
         return cpp_lexeme_macro_clean_up
 
     def DEFAULT_TOKEN_COPY(self, X, Y):
-        return "__QUEX_STD_memcpy((void*)%s, (void*)%s, sizeof(QUEX_TYPE_TOKEN));\n" % (X, Y)
+        return "QUEX_GSTD(memcpy)((void*)%s, (void*)%s, sizeof(QUEX_TYPE_TOKEN));\n" % (X, Y)
 
     def INPUT_P(self):                             return "me->buffer._read_p"
     def INPUT_P_TO_LEXEME_START(self):             return "me->buffer._read_p = me->buffer._lexeme_start_p;"
@@ -1556,6 +1558,8 @@ class Language(dict):
             ("QUEX_NAMESPACE_TOKEN_CLOSE", self.NAMESPACE_CLOSE(Setup.token_class_name_space)),
             ("QUEX_NAMESPACE_QUEX_OPEN",   self.NAMESPACE_OPEN(Setup._quex_lib_name_space)),
             ("QUEX_NAMESPACE_QUEX_CLOSE",  self.NAMESPACE_CLOSE(Setup._quex_lib_name_space)),
+            ("QUEX_NAMESPACE_QUEX_STDLIB_OPEN",  self.NAMESPACE_OPEN(Setup._quex_lib_name_space)),
+            ("QUEX_NAMESPACE_QUEX_STDLIB_CLOSE", self.NAMESPACE_CLOSE(Setup._quex_lib_name_space)),
         ])
 
         # Inline
@@ -1623,6 +1627,10 @@ class Language(dict):
             txt = global_re.sub(r"%s\1" % self.name_spaced_prefix(Prefix, NameSpace), txt)
             return txt
 
+        # StdLib Functions
+        prefix, name_space = self.standard_lib_references()
+        txt = _replace(txt, self.Match_QUEX_STD, self.Match_QUEX_GSTD,
+                       prefix, name_space)
         # Analyzer
         txt = _replace(txt, self.Match_QUEX_NAME, self.Match_QUEX_GNAME,
                        Setup.analyzer_class_name, Setup.analyzer_name_space)
@@ -1636,6 +1644,10 @@ class Language(dict):
                        Setup._quex_lib_prefix, Setup._quex_lib_name_space)
 
         return txt
+
+    def standard_lib_references(self):
+        if Setup.standard_library_usage_f: return "", ["std"]
+        else:                              return "", Setup._quex_lib_name_space
 
     def name_spaced_prefix(self, Prefix, NameSpace=None):
         if Prefix: prefix = "%s_" % Prefix

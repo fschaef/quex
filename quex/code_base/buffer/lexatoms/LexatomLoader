@@ -19,7 +19,7 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Le
                        QUEX_TYPE_STREAM_POSITION             LexatomIndexBegin,
                        bool*                                 end_of_stream_f,
                        bool*                                 encoding_error_f);
-    void       (*delete_self)(struct QUEX_NAME(LexatomLoader_tag)*);         
+    void       (*destruct)(struct QUEX_NAME(LexatomLoader_tag)*);         
 
     /* -- byte order (i.e little- vs. big-endian) reversion: enable/disable
      *    the reversion of byte order.    
@@ -91,7 +91,7 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT QUEX_NAME(Le
 
         void        (*print_this)(struct QUEX_NAME(LexatomLoader_tag)*  alter_ego);
 
-        void        (*destruct_self)(struct QUEX_NAME(LexatomLoader_tag)*);
+        void        (*destruct)(struct QUEX_NAME(LexatomLoader_tag)*);
 
     } derived;
 } QUEX_NAME(LexatomLoader);

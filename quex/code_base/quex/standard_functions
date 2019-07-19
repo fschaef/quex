@@ -7,86 +7,59 @@
 #   pragma warning(disable: 4996)
 #endif
 
-
-$$<Cpp>------------------------------------------------------------------------
-#include <cstddef>  /* gets: size_t, ptrdiff_t */
-#include <cstring>  /* gets: memmove, memcpy   */
-#include <cstdio>   /* gets: fprintf           */
+$$<Cpp && std-lib>--------------------------------------------------------------
+#include <cstddef>  
+#include <cstring>  
+#include <cstdio>   
 #include <cstdlib>
 #include <stdexcept>
-
+typedef std::streampos QUEX_TYPE_STREAM_POSITION;
+#define __QUEX_STD_STDIN    stdin
+#define __QUEX_STD_STDERR   stderr
+#define __QUEX_STD_STDOUT   stdout
 #define __QUEX_STD_FILE     std::FILE
-#define __QUEX_STD_STDIN    stdin
-#define __QUEX_STD_STDERR   stderr
-#define __QUEX_STD_STDOUT   stdout
-#define __QUEX_STD_fopen    std::fopen
-#define __QUEX_STD_fclose   std::fclose
 #define __QUEX_STD_fprintf  std::fprintf
-#define __QUEX_STD_fread    std::fread 
-#define __QUEX_STD_fseek    std::fseek 
-#define __QUEX_STD_ftell    std::ftell 
-#define __QUEX_STD_memcpy   std::memcpy
-#define __QUEX_STD_memmove  std::memmove
-#define __QUEX_STD_memset   std::memset
-#define __QUEX_STD_memcmp   std::memcmp
 #define __QUEX_STD_sprintf  std::sprintf
-#define __QUEX_STD_strcmp   std::strcmp
-#define __QUEX_STD_strcpy   std::strcpy
-#define __QUEX_STD_strlen   std::strlen
-#define __QUEX_STD_malloc   std::malloc
-#define __QUEX_STD_realloc  std::realloc
-#define __QUEX_STD_free     std::free  
-
 $$-----------------------------------------------------------------------------
-$$<C>--------------------------------------------------------------------------
+$$<C && std-lib>---------------------------------------------------------------
 #include <stddef.h>
-#include <string.h>  /* gets: memmove, memcpy     */
-#include <stdio.h>   /* gets: fprintf             */
+#include <string.h>
+#include <stdio.h>
 #include <stdlib.h>
-
-#define __QUEX_STD_FILE     FILE
+typedef long           QUEX_TYPE_STREAM_POSITION;
 #define __QUEX_STD_STDIN    stdin
 #define __QUEX_STD_STDERR   stderr
 #define __QUEX_STD_STDOUT   stdout
-#define __QUEX_STD_fopen    fopen
-#define __QUEX_STD_fclose   fclose
+#define __QUEX_STD_FILE     FILE
 #define __QUEX_STD_fprintf  fprintf
-#define __QUEX_STD_fread    fread 
-#define __QUEX_STD_fseek    fseek 
-#define __QUEX_STD_ftell    ftell 
-#define __QUEX_STD_memcpy   memcpy
-#define __QUEX_STD_memmove  memmove
-#define __QUEX_STD_memset   memset
-#define __QUEX_STD_memcmp   memcmp
-#define __QUEX_STD_strcmp   strcmp
-#define __QUEX_STD_strcpy   strcpy
-#define __QUEX_STD_strlen   strlen
 #define __QUEX_STD_sprintf  sprintf
-#define __QUEX_STD_malloc   malloc
-#define __QUEX_STD_realloc  realloc
-#define __QUEX_STD_free     free  
-
-
-$$-----------------------------------------------------------------------------
-
-$$<std-lib && Cpp> typedef std::streampos QUEX_TYPE_STREAM_POSITION;$$
-$$<std-lib && C>   typedef long           QUEX_TYPE_STREAM_POSITION;$$
+$$------------------------------------------------------------------------------
+$$INC: <not-std-lib> quex/tiny_stdlib$$
 $$<not-std-lib>    typedef intmax_t       QUEX_TYPE_STREAM_POSITION;$$
 
 #ifndef QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT 
 #define QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT 
 #endif
 
-#define __QUEX_STD_strlcpy(DEST, SRC, MAX) QUEX_GNAME_LIB(strlcpy)((DEST), (SRC), (size_t)(MAX))
+#define __QUEX_STD_strlcpy  QUEX_GNAME_LIB(strlcpy)
 
 #ifndef    QUEX_SETTING_DEBUG_OUTPUT_CHANNEL
 #   define QUEX_SETTING_DEBUG_OUTPUT_CHANNEL __QUEX_STD_STDOUT
 #endif
 
+$$<std-lib>--------------------------------------------------------------------
 #define QUEX_DEBUG_PRINT(STR)           __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL, "%s", (STR))
 #define QUEX_DEBUG_PRINT1(STR, X)       __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL, (STR), (X))
 #define QUEX_DEBUG_PRINT2(STR, X, Y)    __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL, (STR), (X), (Y))
 #define QUEX_DEBUG_PRINT3(STR, X, Y, Z) __QUEX_STD_fprintf(QUEX_SETTING_DEBUG_OUTPUT_CHANNEL, (STR), (X), (Y), (Z))
+$$-----------------------------------------------------------------------------
+
+$$<not-std-lib>--------------------------------------------------------------------
+#define QUEX_DEBUG_PRINT(STR)           
+#define QUEX_DEBUG_PRINT1(STR, X)       
+#define QUEX_DEBUG_PRINT2(STR, X, Y)    
+#define QUEX_DEBUG_PRINT3(STR, X, Y, Z) 
+$$-----------------------------------------------------------------------------
 
 
 

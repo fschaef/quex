@@ -50,8 +50,8 @@ QUEX_NAMESPACE_QUEX_OPEN
  *         GB_18030         { 0x84, 0x31, 0x95, 0x33 }                         
  *_____________________________________________________________________________*/
 
-extern E_ByteOrderMark
-QUEX_NAME_LIB(bom_snap)(__QUEX_STD_FILE* InputHandle);
+$$<C   && std-lib> extern E_ByteOrderMark QUEX_NAME_LIB(bom_snap)(FILE*      InputHandle);$$
+$$<Cpp && std-lib> extern E_ByteOrderMark QUEX_NAME_LIB(bom_snap)(std::FILE* InputHandle);$$
 
 $$<Cpp>------------------------------------------------------------------------
 #if defined(__cplusplus) 

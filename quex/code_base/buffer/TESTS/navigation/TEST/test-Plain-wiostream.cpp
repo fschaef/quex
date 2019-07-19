@@ -62,7 +62,8 @@ test(bool BinaryF, size_t BPC)
     /* REFERENCE file and INPUT file are the SAME.                           */
     hwut_verify(basic_functionality(&buffer, find_reference("examples/festgemauert")));
 
-    filler->delete_self(filler);
+    filler->destruct(filler);
+    QUEX_GNAME_LIB(MemoryManager_free)((void*)filler, E_MemoryObjectType_BUFFER_FILLER);
 }
 
 QUEX_NAMESPACE_MAIN_CLOSE

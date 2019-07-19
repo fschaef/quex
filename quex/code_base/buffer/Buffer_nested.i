@@ -269,7 +269,7 @@ QUEX_NAME(Buffer_nested_migrate)(QUEX_NAME(Buffer)*  me,
     }
     else {
         /* Copy content to the new habitat.                                   */
-        __QUEX_STD_memcpy((void*)&memory[0], 
+        QUEX_GSTD(memcpy)((void*)&memory[0], 
                           (void*)&old_memory_root_p[0],
                           (size_t)required_size * sizeof(QUEX_TYPE_LEXATOM));
 

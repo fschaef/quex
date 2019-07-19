@@ -42,7 +42,7 @@ QUEX_NAME(Buffer_move_towards_begin)(QUEX_NAME(Buffer)*  me,
         move_size = QUEX_NAME(Buffer_move_size_towards_begin)(me, MoveDistance);
 
         if( MoveDistance && move_size ) {
-            __QUEX_STD_memmove((void*)me->content_begin(me), 
+            QUEX_GSTD(memmove)((void*)me->content_begin(me), 
                                (void*)&me->content_begin(me)[MoveDistance],
                                (size_t)move_size * sizeof(QUEX_TYPE_LEXATOM));
         }
@@ -91,7 +91,7 @@ QUEX_NAME(Buffer_move_towards_end)(QUEX_NAME(Buffer)* me,
             move_size = ContentSpaceSize - MoveDistance;
 
             if( MoveDistance && move_size ) {
-                __QUEX_STD_memmove((void*)&BeginP[MoveDistance], BeginP, 
+                QUEX_GSTD(memmove)((void*)&BeginP[MoveDistance], BeginP, 
                                    (size_t)move_size * sizeof(QUEX_TYPE_LEXATOM));
             }
 
@@ -132,7 +132,7 @@ QUEX_NAME(Buffer_move_towards_begin_undo)(QUEX_NAME(Buffer)*           me,
          *
          * Because, this function is to be called only after 'move_...' which
          * must have called the 'on_buffer_before_change()'.                  */
-        __QUEX_STD_memmove((void*)&BeginP[MoveDistance], (void*)BeginP, 
+        QUEX_GSTD(memmove)((void*)&BeginP[MoveDistance], (void*)BeginP, 
                            (size_t)move_size * sizeof(QUEX_TYPE_LEXATOM));
         load_request_n = (ptrdiff_t)MoveDistance;
     }

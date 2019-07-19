@@ -215,10 +215,9 @@ QUEX_NAME(Buffer_print_overflow_message)(QUEX_NAME(Buffer)* me)
              "=> Quex mode contains a pattern that 'eats' more from current stream\n"
              "   than can be contained in a buffer.\n"
              "Solution: Increase buffer size or use skippers.\n\n",
-             MessageEnd - it);
+             (size_t)(MessageEnd - it));
 
-    it += __QUEX_STD_strlcpy(it, "Lexeme causing overflow:\n[[", 
-                             MessageEnd - it);
+    it += __QUEX_STD_strlcpy(it, "Lexeme causing overflow:\n[[", (size_t)(MessageEnd - it));
 
     WEnd        = &utf8_encoded_str[512 - 7];
     witerator   = utf8_encoded_str; 
@@ -226,8 +225,8 @@ QUEX_NAME(Buffer_print_overflow_message)(QUEX_NAME(Buffer)* me)
     iterator    = me->_lexeme_start_p; 
 
     QUEX_NAME(lexeme_nnzt_to_utf8)(&iterator, End, &witerator, WEnd);
-    it += __QUEX_STD_strlcpy(it, (char*)utf8_encoded_str, MessageEnd - it);
-    it += __QUEX_STD_strlcpy(it, "]]\n", MessageEnd - it);
+    it += __QUEX_STD_strlcpy(it, (char*)utf8_encoded_str, (size_t)(MessageEnd - it));
+    it += __QUEX_STD_strlcpy(it, "]]\n", (size_t)(MessageEnd - it));
     QUEX_DEBUG_PRINT(message);
 }
 

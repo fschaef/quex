@@ -73,6 +73,7 @@ ERROR_0:
     return false;
 }
 
+$$<std-lib>--------------------------------------------------------------------
 QUEX_INLINE bool
 QUEX_NAME(MF_reset_file_name)(QUEX_TYPE_ANALYZER*   me, 
                            const char*           FileName, 
@@ -114,6 +115,7 @@ ERROR_0:
     QUEX_NAME(destruct)(me);
     return false;
 }
+$$-----------------------------------------------------------------------------
 
 /* USE: byte_loader = QUEX_GNAME_LIB(ByteLoader_FILE_new)(fh, BinaryModeF);
  *      byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(istream_p, BinaryModeF);
@@ -152,7 +154,8 @@ QUEX_NAME(MF_reset_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
         goto ERROR_0;
     }
     if( me->buffer.filler ) {
-        me->buffer.filler->delete_self(me->buffer.filler);
+        me->buffer.filler->destruct(me->buffer.filler);
+        QUEX_GNAME_LIB(MemoryManager_free)((void*)new_filler, E_MemoryObjectType_BUFFER_FILLER);
     }
     me->buffer.filler = new_filler;
 
@@ -166,7 +169,10 @@ QUEX_NAME(MF_reset_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
     /* ERROR CASES: Free Resources ___________________________________________*/
 ERROR_0:
     QUEX_GNAME_LIB(ByteLoader_delete)(&new_byte_loader);
-    QUEX_GNAME_LIB(Converter_delete)(&new_converter);
+    if( new_filler ) {
+        new_filler->destruct(new_filler); 
+        QUEX_GNAME_LIB(MemoryManager_free)((void*)new_filler, E_MemoryObjectType_BUFFER_FILLER);
+    }
     /* 'destruct' marks resources as absent => double destruction is safe.    */
 ERROR_1:
     QUEX_NAME(destruct)(me);  /* Destructs also 'me->buffer'                  */

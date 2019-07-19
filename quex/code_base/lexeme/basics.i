@@ -34,7 +34,7 @@ QUEX_NAME(lexeme_clone)(const QUEX_TYPE_LEXATOM* BeginP,
                    E_MemoryObjectType_TEXT);
 
     if( result ) {
-        __QUEX_STD_memcpy((void*)result, (void*)BeginP, 
+        QUEX_GSTD(memcpy)((void*)result, (void*)BeginP, 
                           sizeof(QUEX_TYPE_LEXATOM) * (Length + 1));
     }
     else {

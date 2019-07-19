@@ -119,7 +119,8 @@ QUEX_NAME(Buffer_destruct)(QUEX_NAME(Buffer)* me)
     QUEX_NAME(Buffer_callbacks_on_buffer_before_change)(me);
 
     if( me->filler ) {
-        me->filler->delete_self(me->filler); 
+        me->filler->destruct(me->filler); 
+        QUEX_GNAME_LIB(MemoryManager_free)((void*)me->filler, E_MemoryObjectType_BUFFER_FILLER);
     }
     QUEX_NAME(BufferMemory_destruct)(&me->_memory);
     QUEX_NAME(Buffer_resources_absent_mark)(me);

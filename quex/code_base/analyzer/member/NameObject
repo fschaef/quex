@@ -55,7 +55,7 @@ QUEX_NAME(NameObject_new)(const void* Name,
     result->hash    = hash;
     result->size    = size;
     result->content = (uint8_t*)&memory[sizeof(NameObject)];
-    __QUEX_STD_memcpy(result->content, (const void*)begin_p, size);
+    QUEX_GSTD(memcpy)(result->content, (const void*)begin_p, size);
 
     return result;
 }
@@ -65,7 +65,7 @@ QUEX_NAME(NameObject_is_equal)(const NameObject* A, const NameObject* B)
 {
     if     ( A->hash != B->hash ) return false;
     else if( A->size != B->size ) return false;
-    else                          return __QUEX_STD_memcmp(A->content, B->content, A->size);
+    else                          return QUEX_GSTD(memcmp)(A->content, B->content, A->size);
 }
 
 QUEX_INLINE void

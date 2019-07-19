@@ -103,7 +103,8 @@ dir_db = {
         "standard_functions", "enums", "operations",
         "bom",            "bom.i",  
         "StrangeStream",
-        "MemoryManager",  "MemoryManager.i", "MemoryManager_UnitTest.i"
+        "MemoryManager",  "MemoryManager.i", "MemoryManager_UnitTest.i",
+        "tiny_stdlib",    "tiny_stdlib.i"
     ],
     "quex/compatibility/": [
         "stdint.h",
@@ -134,6 +135,12 @@ dir_db = {
 def dir_db_get_files(Dir):
     global dir_db
 
+    def condition(path):
+        if Setup.standard_library_usage_f:
+            if path.endswith("quex/tiny_stdlib"): return False
+            if path.endswith("quex/tiny_stdlib.i"): return False
+        return True
+
     if   not Dir: return []
     elif Dir[-1] != "/": Dir += "/"
 
@@ -141,6 +148,7 @@ def dir_db_get_files(Dir):
         os.path.join(directory, path)
         for directory, file_list in dir_db.iteritems() if directory.startswith(Dir)
         for path in file_list
+        if condition(path)
     ]
 
 def __collect_files(DirList):

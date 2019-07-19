@@ -153,12 +153,12 @@ QUEX_NAME_LIB(ByteLoader_load)(QUEX_GNAME_LIB(ByteLoader)* me, void* begin_p, co
         sub_byte_i = me->read_byte_i % me->chunk_size_in_bytes;
         remaining_byte_n = me->chunk_size_in_bytes - sub_byte_i;
         if( remaining_byte_n =< N ) {
-            memcpy(begin_p, &me->chunk_cache.data[sub_byte_i], N);
+            QUEX_GSTD(memcpy)(begin_p, &me->chunk_cache.data[sub_byte_i], N);
             me->read_byte_i += N;
             return N;
         }
         else {
-            memcpy(begin_p, &me->chunk_cache.data[sub_byte_i], remaining_byte_n);
+            QUEX_GSTD(memcpy)(begin_p, &me->chunk_cache.data[sub_byte_i], remaining_byte_n);
             me->read_byte_i += remaining_byte_n;
             N               -= remaining_byte_n;
         }

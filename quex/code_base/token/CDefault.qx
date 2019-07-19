@@ -1,8 +1,10 @@
 token_type {
    header {
+$$<std-lib>--------------------------------------------------------------------
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
+$$-----------------------------------------------------------------------------
 #include <$$QUEX_LIB_DIR$$/compatibility/stdint.h>
 #include <$$QUEX_LIB_DIR$$/MemoryManager>
 #include <$$QUEX_LIB_DIR$$/asserts>
@@ -140,8 +142,7 @@ extern const char*       $$TOKEN_CLASS$$_get_string(struct $$TOKEN_CLASS$$_tag* 
 
             /* Token Type */
             writerator = buffer; 
-            writerator += __QUEX_STD_strlcpy(writerator, token_id_str, 
-                                             BufferEnd - writerator);
+            writerator += __QUEX_STD_strlcpy(writerator, token_id_str, (size_t)(BufferEnd - writerator));
 
             /* Opening Quote */
             if( BufferEnd - writerator > 2 ) {

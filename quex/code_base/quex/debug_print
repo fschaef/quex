@@ -8,24 +8,34 @@
 #define __QUEX_PRINT_SOURCE_POSITION()                             \
         QUEX_DEBUG_PRINT2("%s:%i:\t", __FILE__, (int)__LINE__) 
 
-$$<Cpp>--------------------------------------------------------------------------
+$$<Cpp && std-lib>-------------------------------------------------------------
 #define QUEX_ERROR_EXIT(Msg) \
         do { \
             __QUEX_PRINT_SOURCE_POSITION(); \
             throw std::runtime_error(Msg); \
         } while(0)
 $$-----------------------------------------------------------------------------
-$$<C>--------------------------------------------------------------------------
+$$<C && std-lib>---------------------------------------------------------------
 #define QUEX_ERROR_EXIT(Msg) \
         do { \
             __QUEX_PRINT_SOURCE_POSITION(); \
             QUEX_DEBUG_PRINT(Msg); exit(-1); \
         } while(0)
 $$-----------------------------------------------------------------------------
+$$<not-std-lib>----------------------------------------------------------------
+#define QUEX_ERROR_EXIT(Msg) 
+$$-----------------------------------------------------------------------------
+
+$$<not-std-lib>------------------------------------------------------------------
+/* No std-lib, no debug traces.                                               */
+#ifdef    QUEX_OPTION_DEBUG_SHOW_EXT
+#   undef QUEX_OPTION_DEBUG_SHOW_EXT
+#endif
+$$-------------------------------------------------------------------------------
 
 #if defined(QUEX_OPTION_DEBUG_SHOW_EXT)
 
-$$INC: buffer/Buffer_print$$
+$$INC:<std-lib> buffer/Buffer_print$$
 
 #   define __QUEX_TRACE()                                 \
            QUEX_DEBUG_PRINT2("%s:%i:", __FILE__, (int)__LINE__); \

@@ -42,6 +42,7 @@ QUEX_INLINE void   QUEX_NAME(Asserts_user_memory)(QUEX_TYPE_ANALYZER*  me,
                                                   QUEX_TYPE_LEXATOM*   BufferEndOfContentP /* = 0 */);
 QUEX_INLINE void   QUEX_NAME(Asserts_construct)();
 
+$$<std-lib>--------------------------------------------------------------------
 QUEX_INLINE void
 QUEX_NAME(from_file_name)(QUEX_TYPE_ANALYZER*     me,
                           const char*             FileName, 
@@ -80,6 +81,7 @@ ERROR_0:
     __quex_assert(me->__input_name == (char*)0); /* see constructor core      */
     QUEX_NAME(destruct)(me);
 }
+$$-----------------------------------------------------------------------------
 
 /* USE: byte_loader = QUEX_GNAME_LIB(ByteLoader_FILE_new)(fh, BinaryModeF);
  *      byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(istream_p, BinaryModeF);
@@ -89,7 +91,7 @@ ERROR_0:
  *      byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(strangestr_p, false);  */
 
 QUEX_INLINE void
-QUEX_NAME(from_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
+QUEX_NAME(from_ByteLoader)(QUEX_TYPE_ANALYZER*          me,
                            QUEX_GNAME_LIB(ByteLoader)*  byte_loader,
                            QUEX_GNAME_LIB(Converter)*   converter /* = 0 */)
 {
@@ -134,7 +136,10 @@ ERROR_2:
     QUEX_NAME(MF_resources_absent_mark)(me);
     return;
 ERROR_1:
-    if( new_filler ) new_filler->delete_self(new_filler); 
+    if( new_filler ) {
+        new_filler->destruct(new_filler); 
+        QUEX_GNAME_LIB(MemoryManager_free)((void*)new_filler, E_MemoryObjectType_BUFFER_FILLER);
+    }
     QUEX_NAME(MF_resources_absent_mark)(me);
     return;
 ERROR_0:
@@ -309,12 +314,12 @@ QUEX_NAME(all_but_buffer_resources_absent_mark)(QUEX_TYPE_ANALYZER* me)
     uint8_t backup[sizeof(QUEX_NAME(Buffer))];
 
     /* Plain copy suffices (backup holds pointers safely).                    */
-    memcpy((void*)&backup[0], (void*)&me->buffer, sizeof(QUEX_NAME(Buffer)));
+    QUEX_GSTD(memcpy)((void*)&backup[0], (void*)&me->buffer, sizeof(QUEX_NAME(Buffer)));
 
     QUEX_NAME(MF_resources_absent_mark)(me);
 
     /* Plain copy suffices (backup resets pointers safely).                   */
-    memcpy((void*)&me->buffer, (void*)&backup[0], sizeof(QUEX_NAME(Buffer)));
+    QUEX_GSTD(memcpy)((void*)&me->buffer, (void*)&backup[0], sizeof(QUEX_NAME(Buffer)));
 }
 
 QUEX_INLINE bool

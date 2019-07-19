@@ -171,21 +171,21 @@ QUEX_NAME_LIB(Converter_IConv_initialize)(QUEX_GNAME_LIB(Converter_IConv)* me,
      * safe assumption "byte_n/lexatom != const" is made, except for some
      * well-known examples.                                              */
     BASE.byte_n_per_lexatom = -1;
-    if(    __QUEX_STD_strcmp(FromEncoding, "UCS-4LE") == 0 
-        || __QUEX_STD_strcmp(FromEncoding, "UCS-4BE")  == 0) {
+    if(    QUEX_GSTD(strcmp)(FromEncoding, "UCS-4LE") == 0 
+        || QUEX_GSTD(strcmp)(FromEncoding, "UCS-4BE")  == 0) {
         BASE.byte_n_per_lexatom   = 4;
         BASE.input_code_unit_size = 4;
     }
-    else if(   __QUEX_STD_strcmp(FromEncoding, "UCS-2LE") == 0 
-            || __QUEX_STD_strcmp(FromEncoding, "UCS-2BE")  == 0) {
+    else if(   QUEX_GSTD(strcmp)(FromEncoding, "UCS-2LE") == 0 
+            || QUEX_GSTD(strcmp)(FromEncoding, "UCS-2BE")  == 0) {
         BASE.byte_n_per_lexatom   = 2;
         BASE.input_code_unit_size = 2;
     }
-    else if( __QUEX_STD_strcmp(FromEncoding, "UTF16") == 0 ) {
+    else if( QUEX_GSTD(strcmp)(FromEncoding, "UTF16") == 0 ) {
         BASE.byte_n_per_lexatom   = -1;
         BASE.input_code_unit_size = 2;
     }
-    else if( __QUEX_STD_strcmp(FromEncoding, "UTF8") == 0 ) {
+    else if( QUEX_GSTD(strcmp)(FromEncoding, "UTF8") == 0 ) {
         BASE.byte_n_per_lexatom   = -1;
         BASE.input_code_unit_size = 1;
     }

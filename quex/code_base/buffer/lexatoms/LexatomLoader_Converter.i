@@ -20,7 +20,7 @@ QUEX_INLINE void
 QUEX_NAME(LexatomLoader_Converter_stomach_clear)(QUEX_NAME(LexatomLoader)* alter_ego);
 
 QUEX_INLINE void   
-QUEX_NAME(LexatomLoader_Converter_destruct_self)(QUEX_NAME(LexatomLoader)* alter_ego);
+QUEX_NAME(LexatomLoader_Converter_destruct)(QUEX_NAME(LexatomLoader)* alter_ego);
 
 QUEX_INLINE ptrdiff_t   
 QUEX_NAME(LexatomLoader_Converter_stomach_byte_n)(QUEX_NAME(LexatomLoader)* alter_ego);
@@ -125,7 +125,7 @@ QUEX_NAME(LexatomLoader_Converter_construct)(QUEX_NAME(LexatomLoader_Converter)*
                                   QUEX_NAME(LexatomLoader_Converter_load_lexatoms),
                                   QUEX_NAME(LexatomLoader_Converter_stomach_byte_n),
                                   QUEX_NAME(LexatomLoader_Converter_stomach_clear),
-                                  QUEX_NAME(LexatomLoader_Converter_destruct_self),
+                                  QUEX_NAME(LexatomLoader_Converter_destruct),
                                   QUEX_NAME(LexatomLoader_Converter_fill_prepare),
                                   QUEX_NAME(LexatomLoader_Converter_fill_finish),
                                   QUEX_NAME(LexatomLoader_Converter_get_fill_boundaries),
@@ -181,7 +181,7 @@ QUEX_NAME(LexatomLoader_Converter_stomach_clear)(QUEX_NAME(LexatomLoader)* alter
 }
 
 QUEX_INLINE void   
-QUEX_NAME(LexatomLoader_Converter_destruct_self)(QUEX_NAME(LexatomLoader)* alter_ego)
+QUEX_NAME(LexatomLoader_Converter_destruct)(QUEX_NAME(LexatomLoader)* alter_ego)
 /* destruct_self: Free resources occupied by 'me' BUT NOT 'myself'.           
  */
 { 
@@ -195,8 +195,7 @@ QUEX_NAME(LexatomLoader_Converter_destruct_self)(QUEX_NAME(LexatomLoader)* alter
         QUEX_GNAME_LIB(Converter_delete)(&me->converter); 
     }
 
-    QUEX_GNAME_LIB(MemoryManager_free)((void*)me->raw_buffer.begin,
-                               E_MemoryObjectType_BUFFER_RAW); 
+    QUEX_GNAME_LIB(MemoryManager_free)((void*)me->raw_buffer.begin, E_MemoryObjectType_BUFFER_RAW); 
 }
 
 QUEX_INLINE size_t 
@@ -404,7 +403,7 @@ QUEX_NAME(LexatomLoader_remove_spurious_BOM)(QUEX_NAME(LexatomLoader_Converter)*
                         "(May be, by specifiying the endianness of 'FromCoding' or 'ToCoding')\n");
     }
 
-    __QUEX_STD_memmove(RegionBeginP, &RegionBeginP[1], 
+    QUEX_GSTD(memmove)(RegionBeginP, &RegionBeginP[1], 
                        (size_t)(*buffer_insertion_p - &RegionBeginP[1]) * sizeof(QUEX_TYPE_LEXATOM)); 
 
     *buffer_insertion_p = &(*buffer_insertion_p)[-1];

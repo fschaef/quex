@@ -184,6 +184,7 @@ void
 QUEX_NAME_LIB(ByteLoader_OSAL_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_OSAL)* me = (QUEX_GNAME_LIB(ByteLoader_OSAL)*)(alter_ego);
+    (void)me; (void)alter_ego;
 
     QUEX_DEBUG_PRINT("        type:             OSAL;\n");
     QUEX_DEBUG_PRINT1("        file_descriptor:  ((%i));\n", (int32)me->fd);

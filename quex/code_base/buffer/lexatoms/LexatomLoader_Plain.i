@@ -26,7 +26,7 @@ QUEX_INLINE void
 QUEX_NAME(LexatomLoader_Plain_stomach_clear)(QUEX_NAME(LexatomLoader)* alter_ego);
 
 QUEX_INLINE void   
-QUEX_NAME(LexatomLoader_Plain_destruct_self)(QUEX_NAME(LexatomLoader)* alter_ego);
+QUEX_NAME(LexatomLoader_Plain_destruct)(QUEX_NAME(LexatomLoader)* alter_ego);
 
 QUEX_INLINE size_t 
 QUEX_NAME(LexatomLoader_Plain_load_lexatoms)(QUEX_NAME(LexatomLoader)* alter_ego,
@@ -87,7 +87,7 @@ QUEX_NAME(LexatomLoader_Plain_construct)(QUEX_NAME(LexatomLoader_Plain)* me,
                                    QUEX_NAME(LexatomLoader_Plain_load_lexatoms),
                                    QUEX_NAME(LexatomLoader_Plain_stomach_byte_n),
                                    QUEX_NAME(LexatomLoader_Plain_stomach_clear),
-                                   QUEX_NAME(LexatomLoader_Plain_destruct_self), 
+                                   QUEX_NAME(LexatomLoader_Plain_destruct), 
                                    QUEX_NAME(LexatomLoader_Plain_fill_prepare), 
                                    QUEX_NAME(LexatomLoader_Plain_fill_finish), 
                                    QUEX_NAME(LexatomLoader_Plain_get_fill_boundaries),
@@ -110,7 +110,7 @@ QUEX_NAME(LexatomLoader_Plain_stomach_clear)(QUEX_NAME(LexatomLoader)* alter_ego
 }
 
 QUEX_INLINE void 
-QUEX_NAME(LexatomLoader_Plain_destruct_self)(QUEX_NAME(LexatomLoader)* alter_ego) 
+QUEX_NAME(LexatomLoader_Plain_destruct)(QUEX_NAME(LexatomLoader)* alter_ego) 
 /* destruct_self: Free resources occupied by 'me' BUT NOT 'myself'.
  * delete_self:   Free resources occupied by 'me' AND 'myself'.              */
 {

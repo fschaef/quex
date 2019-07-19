@@ -22,7 +22,7 @@ QUEX_INLINE bool       QUEX_NAME(LexatomLoader_lexatom_index_step_to)(QUEX_NAME(
                                                                       const QUEX_TYPE_STREAM_POSITION TargetCI);
 QUEX_INLINE void       QUEX_NAME(LexatomLoader_reverse_byte_order)(QUEX_TYPE_LEXATOM*       Begin, 
                                                                   const QUEX_TYPE_LEXATOM* End);
-QUEX_INLINE void       QUEX_NAME(LexatomLoader_delete_self)(QUEX_NAME(LexatomLoader)*); 
+QUEX_INLINE void       QUEX_NAME(LexatomLoader_destruct)(QUEX_NAME(LexatomLoader)*); 
 QUEX_INLINE bool       QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
                                                                                  QUEX_GNAME_LIB(Converter)*   converter);
 
@@ -74,7 +74,7 @@ QUEX_NAME(LexatomLoader_ByteLoader_Converter_consistency)(QUEX_GNAME_LIB(ByteLoa
 }
 
 QUEX_INLINE void       
-QUEX_NAME(LexatomLoader_delete_self)(QUEX_NAME(LexatomLoader)* me)
+QUEX_NAME(LexatomLoader_destruct)(QUEX_NAME(LexatomLoader)* me)
 { 
     if( ! me ) return;
 
@@ -84,11 +84,9 @@ QUEX_NAME(LexatomLoader_delete_self)(QUEX_NAME(LexatomLoader)* me)
 
     /* destruct_self: Free resources occupied by 'me' BUT NOT 'myself'.
      * delete_self:   Free resources occupied by 'me' AND 'myself'.           */
-    if( me->derived.destruct_self ) {
-        me->derived.destruct_self(me);
+    if( me->derived.destruct ) {
+        me->derived.destruct(me);
     }
-
-    QUEX_GNAME_LIB(MemoryManager_free)((void*)me, E_MemoryObjectType_BUFFER_FILLER);
 }
 
 QUEX_INLINE void    
@@ -99,7 +97,7 @@ QUEX_NAME(LexatomLoader_setup)(QUEX_NAME(LexatomLoader)*   me,
                                                                      bool*, bool*),
                                ptrdiff_t    (*stomach_byte_n)(QUEX_NAME(LexatomLoader)*),
                                void         (*stomach_clear)(QUEX_NAME(LexatomLoader)*),
-                               void         (*derived_destruct_self)(QUEX_NAME(LexatomLoader)*),
+                               void         (*derived_destruct)(QUEX_NAME(LexatomLoader)*),
                                void         (*derived_fill_prepare)(QUEX_NAME(LexatomLoader)*  me,
                                                                     QUEX_NAME(Buffer)*         buffer,
                                                                     void**                     begin_p,
@@ -118,16 +116,16 @@ QUEX_NAME(LexatomLoader_setup)(QUEX_NAME(LexatomLoader)*   me,
 {
     __quex_assert(0 != me);
     __quex_assert(0 != derived_load_lexatoms);
-    __quex_assert(0 != derived_destruct_self);
+    __quex_assert(0 != derived_destruct);
 
     /* Support for buffer filling without user interaction                   */
     me->stomach_byte_n        = stomach_byte_n;
     me->stomach_clear         = stomach_clear;
     me->load                  = QUEX_NAME(LexatomLoader_load);
     me->derived.load_lexatoms = derived_load_lexatoms;
-    me->derived.destruct_self = derived_destruct_self;
+    me->derived.destruct      = derived_destruct;
     me->derived.print_this    = derived_print_this;
-    me->delete_self           = QUEX_NAME(LexatomLoader_delete_self);
+    me->destruct              = QUEX_NAME(LexatomLoader_destruct);
 
     /* Support for manual buffer filling.                                    */
     me->derived.fill_prepare        = derived_fill_prepare;

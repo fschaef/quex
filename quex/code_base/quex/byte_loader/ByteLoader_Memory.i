@@ -177,7 +177,7 @@ QUEX_NAME_LIB(ByteLoader_Memory_chunk_load)(QUEX_GNAME_LIB(ByteLoader)* alter_eg
     if( (size_t)Remaining < ByteN ) { copy_n = Remaining; *end_of_stream_f = true; }
     else                            { copy_n = ByteN; } 
 
-    __QUEX_STD_memcpy((void*)buffer, (void*)me->byte_array.position, copy_n);
+    QUEX_GSTD(memcpy)((void*)buffer, (void*)me->byte_array.position, copy_n);
     me->byte_array.position += copy_n;
     return copy_n;
 }

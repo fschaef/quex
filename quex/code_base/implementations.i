@@ -38,6 +38,7 @@ $$INC: <lib-quex && std-lib>                      quex/byte_loader/ByteLoader_FI
 $$INC: <lib-quex && std-lib && Cpp>               quex/byte_loader/ByteLoader_stream.i$$
 $$INC: <lib-quex>                                 quex/converter/Converter.i$$
 $$INC: <lib-lexeme>                               lexeme/converter-from-lexeme.i$$
+$$INC: <not-std-lib>                              quex/tiny_stdlib.i$$
 
 $$<not-token-class-only && lexeme-null>----------------------------------------
 QUEX_NAMESPACE_MAIN_OPEN

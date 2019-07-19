@@ -117,7 +117,7 @@ QUEX_NAME(Accumulator__extend)(QUEX_NAME(Accumulator)* me, size_t MinAddSize)
     __quex_assert(me->text.end >= me->text.begin);
     __quex_assert(me->text.memory_end >= me->text.begin);
 
-    __QUEX_STD_memcpy(chunk, me->text.begin, sizeof(QUEX_TYPE_LEXATOM) * Size);
+    QUEX_GSTD(memcpy)(chunk, me->text.begin, sizeof(QUEX_TYPE_LEXATOM) * Size);
 
     QUEX_GNAME_LIB(MemoryManager_free)((void*)me->text.begin, E_MemoryObjectType_TEXT);
 
@@ -159,7 +159,7 @@ QUEX_NAME(Accumulator__add)(QUEX_NAME(Accumulator)* me,
         }
     }
 
-    __QUEX_STD_memcpy(me->text.end, Begin, L * sizeof(QUEX_TYPE_LEXATOM));
+    QUEX_GSTD(memcpy)(me->text.end, Begin, L * sizeof(QUEX_TYPE_LEXATOM));
     me->text.end += L;
 }
 

@@ -9,6 +9,13 @@
 #endif
 #endif
 
+$$<not-std-lib>------------------------------------------------------------------
+/* No std-lib, no assertions.                                                 */
+#ifdef    QUEX_OPTION_ASSERTS
+#   undef QUEX_OPTION_ASSERTS
+#endif
+$$-------------------------------------------------------------------------------
+
 #ifdef QUEX_OPTION_ASSERTS
 $$<Cpp>--------------------------------------------------------------------------
 /*  Hint, in case of compile error: 
@@ -28,12 +35,12 @@ $$-----------------------------------------------------------------------------
 #   define  QUEX_IF_ASSERTS_poison(BEGIN, END) \
             do { \
                 if( END > BEGIN )  \
-                __QUEX_STD_memset((uint8_t*)(BEGIN), (uint8_t)0xFF, \
+                QUEX_GSTD(memset)((uint8_t*)(BEGIN), (uint8_t)0xFF, \
                                   (size_t)((const uint8_t*)END - (const uint8_t*)BEGIN)); \
             } while(0)
 #else
-#   define  __quex_assert(X)              /* no assert */
-#   define  __quex_assert_no_passage()    /* no assert */
+#   define  __quex_assert(X)                   /* no assert */
+#   define  __quex_assert_no_passage()         /* no assert */
 #   define  QUEX_IF_ASSERTS_poison(BEGIN, END) /* empty */
 #endif
 

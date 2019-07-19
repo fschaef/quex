@@ -144,13 +144,13 @@ public:
     /*__( Reset )_______________________________________________________________
      *                                                                        */
     $$MF: bool reset()$$
-    $$MF: bool reset_file_name(const char* FileName, QUEX_NAME_Converter_*  Converter = nullptr)$$
+    $$MF:<std-lib> bool reset_file_name(const char* FileName, QUEX_NAME_Converter_*  Converter = nullptr)$$
     $$MF: bool reset_ByteLoader(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, QUEX_NAME_Converter_*   Converter = nullptr)$$
     $$MF: bool reset_memory(QUEX_TYPE_LEXATOM* BufferMemoryBegin, size_t BufferMemorySize, QUEX_TYPE_LEXATOM* BufferEndOfContentP)$$
 
     /*__( Include From and To Substream )_______________________________________
      *                                                                        */
-    $$MF: bool include_push_file_name(const char* FileName, QUEX_NAME_Converter_* Converter = nullptr)$$
+    $$MF:<std-lib> bool include_push_file_name(const char* FileName, QUEX_NAME_Converter_* Converter = nullptr)$$
     $$MF: bool include_push_ByteLoader(const char* InputName, QUEX_GNAME_LIB(ByteLoader)*  byte_loader, QUEX_NAME_Converter_*   Converter)$$
     $$MF: bool include_push_memory(const char* InputName, QUEX_TYPE_LEXATOM* BufferMemoryBegin, size_t BufferMemorySize, QUEX_TYPE_LEXATOM* BufferEndOfContentP)$$
     $$MF: bool include_pop()$$

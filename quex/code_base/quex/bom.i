@@ -24,27 +24,32 @@ $$INC: quex/debug_print$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
+$$<std-lib>--------------------------------------------------------------------
 extern E_ByteOrderMark
 QUEX_NAME_LIB(bom_snap)(__QUEX_STD_FILE* InputHandle)
 /* This function can **only** be used with **normally** behaving streams
  * where the position increases by one with every character being read. If
  * this is not the case then use the **binary** option of your stream.       */
 {
+#   ifdef __cplusplus
+    using namespace std;
+#   endif
     uint8_t        buffer[4] = { 0, 0, 0, 0};
     E_ByteOrderMark  result    = QUEX_BOM_NONE;
     size_t         byte_n    = 0;
     size_t         read_n    = 0;
-    long           p0        = __QUEX_STD_ftell(InputHandle);
+    long           p0        = ftell(InputHandle);
 
-    read_n = (size_t)__QUEX_STD_fread((uint8_t*)buffer, 1, 4, InputHandle);
+    read_n = (size_t)fread((uint8_t*)buffer, 1, 4, InputHandle);
     result = QUEX_NAME_LIB(__bom_snap_core)(buffer, read_n, &byte_n);
 
     /* Avoid temporary function argument. Store sum in p0. */
     p0 += (long)byte_n;
-    __QUEX_STD_fseek(InputHandle, p0, SEEK_SET);
+    fseek(InputHandle, p0, SEEK_SET);
 
     return result;
 }
+$$-----------------------------------------------------------------------------
 
 $$<Cpp>------------------------------------------------------------------------
 #if defined(__cplusplus)
@@ -55,11 +60,11 @@ QUEX_NAME_LIB(bom_snap)(InputStream* p_input_stream)
  * this is not the case then use the **binary** option of your stream.     */
 {
     uint8_t               buffer[4] = { 0, 0, 0, 0};
-    E_ByteOrderMark         result    = QUEX_BOM_NONE;
+    E_ByteOrderMark       result    = QUEX_BOM_NONE;
     size_t                byte_n    = 0;
     size_t                read_n    = 0;
     /**/
-    const size_t                   CharSize  = sizeof(typename InputStream::char_type);
+    const size_t          CharSize  = sizeof(typename InputStream::char_type);
     typename InputStream::pos_type p0        = p_input_stream->tellg() * CharSize;
 
     p_input_stream->read((typename InputStream::char_type*)buffer, 4 / CharSize);

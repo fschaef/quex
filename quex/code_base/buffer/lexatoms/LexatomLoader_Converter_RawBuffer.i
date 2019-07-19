@@ -54,7 +54,7 @@ QUEX_NAME(RawBuffer_move_away_passed_content)(QUEX_NAME(RawBuffer)*  me)
         return;
     }
     else if( move_size ) {
-        __QUEX_STD_memmove((void*)me->begin, (void*)move_begin_p, (size_t)move_size);
+        QUEX_GSTD(memmove)((void*)me->begin, (void*)move_begin_p, (size_t)move_size);
     }
 
     me->next_to_convert_p  = me->begin; 

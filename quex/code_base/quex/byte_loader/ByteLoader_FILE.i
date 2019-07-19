@@ -101,7 +101,7 @@ QUEX_NAME_LIB(ByteLoader_FILE_destruct)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
     QUEX_GNAME_LIB(ByteLoader_FILE)* me = (QUEX_GNAME_LIB(ByteLoader_FILE)*)(alter_ego);
 
     if( me->input_handle ) {
-        __QUEX_STD_fclose(me->input_handle);
+        fclose(me->input_handle);
         me->input_handle = (FILE*)0;
     }
 }

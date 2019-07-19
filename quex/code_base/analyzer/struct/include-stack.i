@@ -55,6 +55,7 @@ QUEX_NAME(Memento_construct)(QUEX_TYPE_MEMENTO* memento,
                              QUEX_TYPE_ANALYZER* me,
                              const char*         InputNameP);
 
+$$<std-lib>--------------------------------------------------------------------
 QUEX_INLINE bool
 QUEX_NAME(MF_include_push_file_name)(QUEX_TYPE_ANALYZER*     me,
                                   const char*             FileName, 
@@ -79,6 +80,7 @@ ERROR_1:
     /* All resource freeing is done in called functions.                      */
     return false;
 }
+$$-----------------------------------------------------------------------------
 
 /* USE: byte_loader = QUEX_GNAME_LIB(ByteLoader_FILE_new)(fh, BinaryModeF);
  *      byte_loader = QUEX_GNAME_LIB(ByteLoader_stream_new)(istream_p, BinaryModeF);
@@ -114,7 +116,10 @@ QUEX_NAME(MF_include_push_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
 
     /* ERROR CASES: Free Resources ___________________________________________*/
 ERROR_1:
-    if( new_filler ) new_filler->delete_self(new_filler);
+    if( new_filler ) {
+        new_filler->destruct(new_filler); 
+        QUEX_GNAME_LIB(MemoryManager_free)((void*)new_filler, E_MemoryObjectType_BUFFER_FILLER);
+    }
     return false;
 ERROR_0:
     QUEX_GNAME_LIB(ByteLoader_delete)(&new_byte_loader);
@@ -342,7 +347,7 @@ QUEX_NAME(MF_include_detect_recursion)(QUEX_TYPE_ANALYZER* me,
     QUEX_TYPE_MEMENTO* iterator;
     for(iterator = me->_parent_memento; iterator ; 
         iterator = iterator->_parent_memento ) {
-        if( __QUEX_STD_strcmp(iterator->__input_name, InputName) == 0 ) {
+        if( QUEX_GSTD(strcmp)(iterator->__input_name, InputName) == 0 ) {
             return true;
         }
     }

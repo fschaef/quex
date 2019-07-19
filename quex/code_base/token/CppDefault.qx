@@ -1,8 +1,10 @@
 token_type {
    header {
+$$<std-lib>--------------------------------------------------------------------
 #include <stddef.h>
 #include <iostream>
 #include <string>
+$$-----------------------------------------------------------------------------
 #include <$$QUEX_LIB_DIR$$/compatibility/stdint.h>
 #include <$$QUEX_LIB_DIR$$/MemoryManager>
 
