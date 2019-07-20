@@ -90,13 +90,12 @@ task_system_monitor(void)
 
     /* Tasks must be deleted manually.
      * Otherwise => Risk of memory leaks in case not 'warm restart'           */
+    OS_ApplicationShutdown(TRUE);
     OS_TaskGetIdByName(&task_id, "task_lexer");
     OS_TaskDelete(task_id);
     OS_TaskGetIdByName(&task_id, "task_token_receiver");
     OS_TaskDelete(task_id);
     OS_printf("[OK   ] Tasks deleted; OS_ApplicationShutdown() initiated.\n");
     OS_TaskExit();
-   
-    OS_ApplicationShutdown(TRUE);
 }
 

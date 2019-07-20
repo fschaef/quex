@@ -45,4 +45,4 @@ libOsalTiny.a: osal $(OSAL_OBJS)
 
 #______________________________________________________________________________
 clean:
-	rm -rf lexer tiny/ build *.o *.a 
+	rm -rf lexer tiny/ build *.o *.a osal
