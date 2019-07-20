@@ -271,6 +271,10 @@ void QUEX_STD(MallocStatistic_get)(QUEX_STD(MallocStatistic)* s)
     s->allocated_byte_n_watermark = self_MemGranularity * self_pool->statistics.chunks.allocated_n_watermark;
     s->free_byte_n                = sizeof(self_MemPool_memory) - s->allocated_byte_n;
 
+    s->free_regions.largest_size_in_byte = 0;
+    s->free_regions.smallest_size_in_byte = SIZE_MAX;
+    s->allocated_regions.largest_size_in_byte = 0;
+    s->allocated_regions.smallest_size_in_byte = SIZE_MAX;
     for(it=self_pool->begin_p; it != self_pool->end_p; it = it->next ) {
         if( it->free_f ) region = &s->free_regions;      
         else             region = &s->allocated_regions;

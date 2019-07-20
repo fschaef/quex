@@ -15,7 +15,7 @@ LD := gcc -ggdb # -nostdlib # -Wl,--gc-sections,--print-gc-sections #
 tiny/tiny.c: tiny.qx
 	quex -i tiny.qx -o tiny --language C --no-lib-std --debug-original-paths
 
-lexer: lexer.o tiny.o libOsalForFileIO.a
+lexer: main.o tasks.o auxiliary.o tiny.o libOsalTiny.a
 	$(LD) $^ -lpthread -lrt -ldl -o $@ 
 
 %.o: %.c tiny/tiny.c
@@ -40,7 +40,7 @@ OSAL_OBJS := osfileapi.o osfilesys.o osapi.o osloader.o osnetwork.o ostimer.o bs
 %.o: $(OSAL_DIR)/src/bsp/pc-linux/src/%.c
 	$(CC) -c $(FLAGS_OSAL) $^ -o $@
 
-libOsalForFileIO.a: osal $(OSAL_OBJS)
+libOsalTiny.a: osal $(OSAL_OBJS)
 	ar rcs $@ $(OSAL_OBJS)
 
 #______________________________________________________________________________

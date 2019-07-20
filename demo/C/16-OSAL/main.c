@@ -1,0 +1,69 @@
+#include "auxiliary.h"
+
+uint32 aux_mutex_id = (uint32)-1;
+uint32 aux_msgq_id = (uint32)-1;
+uint32 aux_msgq_termination_id = (uint32)-1;
+
+typedef struct {
+    uint32          id;    /* Id is assigned by 'OS_TaskCreate()' */
+    const char*     name;
+    osal_task_entry function_p;
+    uint32*         stack_p;
+    uint32          stack_size; 
+    uint32          priority;
+} TaskTableEntry;
+
+#define STACK_SIZE_IN_4BYTE 1024
+static uint32 stack_task_lexer[STACK_SIZE_IN_4BYTE];
+static uint32 stack_task_token_receiver[STACK_SIZE_IN_4BYTE];
+static uint32 stack_task_system_monitor[STACK_SIZE_IN_4BYTE];
+
+TaskTableEntry task_table[] = {
+    { -1, "task_lexer",          task_lexer,          &stack_task_lexer[0],          STACK_SIZE_IN_4BYTE, 101 },
+    { -1, "task_token_receiver", task_token_receiver, &stack_task_token_receiver[0], STACK_SIZE_IN_4BYTE, 101 },
+    { -1, "task_system_monitor", task_system_monitor, &stack_task_system_monitor[0], STACK_SIZE_IN_4BYTE, 101 },
+};
+
+/* ********************** MAIN **************************** */
+
+void OS_Application_Startup(void)
+{
+    uint32 status;
+    TaskTableEntry* task;
+
+    /* Quex's tiny Standard Library implementation cannot be self-initializing
+     * due to potential racing conditions. To be independent of scheduler and 
+     * mutex implementations, initialization needs to be called explicitly
+     * BEFORE ANYTHING ELSE which might call a stdlib function.               */
+    quex_stdlib_init(); 
+    aux_memory_statistic();
+
+    OS_API_Init();
+    OS_printf("[START] OS_Application_Startup()\n");
+
+    /* File system ___________________________________________________________*/
+    CALL((OS_mkfs(0,"/ramdev0","RAM",512,200)))
+    CALL((OS_mount("/ramdev0","/myDrive")))
+
+    /* Communication infrastructure __________________________________________*/
+    CALL(OS_QueueCreate(&aux_msgq_id, "token queue", 
+                        /* max. number of elements in queue */10, 
+                        /* max. sizes of element in queue   */64, 
+                        /* flags (ignored)                  */0));
+    CALL(OS_QueueCreate(&aux_msgq_termination_id, "termination queue", 
+                        /* max. number of elements in queue */1, 
+                        /* max. sizes of element in queue   */1, 
+                        /* flags (ignored)                  */0));
+
+    CALL(OS_MutSemCreate( &aux_mutex_id, "Mutex", 0))
+    OS_printf("[%s] mutex (id=%d)\n", status == OS_SUCCESS ? "OK   " : "FAIL ", (int)aux_mutex_id);
+
+    /* Tasks _________________________________________________________________*/
+    for(task = &task_table[0]; 
+        task != &task_table[sizeof(task_table)/sizeof(TaskTableEntry)]; ++task) {
+        status = OS_TaskCreate(&task->id, task->name, task->function_p, task->stack_p, task->stack_size, task->priority, 0);
+        OS_printf("[%s] initiated '%s'\n", status == OS_SUCCESS ? "OK   " : "FAIL ", task->name);
+    }
+
+    OS_printf("[DONE ] OS_Application_Startup()\n");
+}

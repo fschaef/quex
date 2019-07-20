@@ -13,3 +13,5 @@ cd   build
 make config
 make 
 
+# Remove the '# 233' line number pragmas that redirect the debugger to strange places
+for file in $(find -name "*.[ch]"); do grep -v "# [0-9]" $file > $file.tmp; mv $file $file.tmp; done

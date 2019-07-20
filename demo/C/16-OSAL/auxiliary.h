@@ -1,0 +1,28 @@
+#ifndef  QUEX_EXAMPLE_OSAL_AUXILIARY_H
+#define  QUEX_EXAMPLE_OSAL_AUXILIARY_H
+
+#include "tiny/tiny.h"
+#include "common_types.h"
+#include "osapi.h"
+
+void        task_lexer(void);
+void        task_token_receiver(void);
+void        task_system_monitor(void);
+
+bool        aux_send_token(tiny_Token* token_p);
+void        aux_memory_statistic();
+size_t      aux_token_serialize(const tiny_Token* token_p, uint8* buffer, size_t size);
+bool        aux_token_deserialize(uint8* buffer, size_t size, tiny_Token* token_p, size_t max_lexeme_length);
+const char* aux_error_string(int ErrorCode);
+
+void        aux_terminate(void);
+
+extern uint32 aux_mutex_id;
+extern uint32 aux_msgq_id;
+extern uint32 aux_msgq_termination_id;
+
+#define CALL(F) status = F; \
+                if( OS_SUCCESS != status ) \
+                { OS_printf("[FAIL ] %s: " #F " -> %s\n", __FUNCTION__, aux_error_string(status)); }
+
+#endif /*  QUEX_EXAMPLE_OSAL_AUXILIARY_H */
