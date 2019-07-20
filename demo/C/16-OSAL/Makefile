@@ -18,10 +18,10 @@ tiny/tiny.c: tiny.qx
 lexer: main.o tasks.o auxiliary.o tiny.o libOsalTiny.a
 	$(LD) $^ -lpthread -lrt -ldl -o $@ 
 
-%.o: %.c tiny/tiny.c
+%.o: %.c tiny/tiny.c osal
 	$(CC) $< -o $@ 
 
-%.o: tiny/%.c
+%.o: tiny/%.c        osal 
 	$(CC) $< -o $@ 
 
 %.E: %.c
@@ -30,15 +30,25 @@ lexer: main.o tasks.o auxiliary.o tiny.o libOsalTiny.a
 # OSAL ________________________________________________________________________
 #
 osal:
-	7z x $(QUEX_PATH)/demo/C/16-OSAL/OSAL-file-io-only.7z osal
+	7z x osal-mini.7z 
 
-OSAL_OBJS := osfileapi.o osfilesys.o osapi.o osloader.o osnetwork.o ostimer.o bsp_voltab.o bsp_start.o
+OSAL_OBJS := osfileapi.o osfilesys.o osapi.o osloader.o osnetwork.o \
+             ostimer.o bsp_voltab.o bsp_start.o
 
-%.o: $(OSAL_DIR)/src/os/posix/%.c
-	$(CC) -c $(FLAGS_OSAL) $^ -o $@
+osal/src/os/posix/osfileapi.c:          osal
+osal/src/os/posix/osfilesys.c:          osal
+osal/src/os/posix/osapi.c:              osal
+osal/src/os/posix/osloader.c:           osal
+osal/src/os/posix/osnetwork.c:          osal
+osal/src/os/posix/ostimer.c:            osal
+osal/src/bsp/pc-linux/src/bsp_start.c:  osal
+osal/src/bsp/pc-linux/src/bsp_voltab.c: osal
 
-%.o: $(OSAL_DIR)/src/bsp/pc-linux/src/%.c
-	$(CC) -c $(FLAGS_OSAL) $^ -o $@
+%.o: osal/src/os/posix/%.c 
+	$(CC) -c $(FLAGS_OSAL) $< -o $@
+
+%.o: osal/src/bsp/pc-linux/src/%.c 
+	$(CC) -c $(FLAGS_OSAL) $< -o $@
 
 libOsalTiny.a: osal $(OSAL_OBJS)
 	ar rcs $@ $(OSAL_OBJS)
