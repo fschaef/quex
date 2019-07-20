@@ -42,5 +42,6 @@ model the deviations. Sample applications are:
 
          spelling.txt
 
+(C) Frank-Rene Schaefer, License for example files: MIT
 ------------------------------------------------------------------------------
 

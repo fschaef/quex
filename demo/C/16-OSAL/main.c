@@ -24,8 +24,6 @@ TaskTableEntry task_table[] = {
     { -1, "task_system_monitor", task_system_monitor, &stack_task_system_monitor[0], STACK_SIZE_IN_4BYTE, 101 },
 };
 
-/* ********************** MAIN **************************** */
-
 void OS_Application_Startup(void)
 {
     uint32 status;
@@ -41,11 +39,15 @@ void OS_Application_Startup(void)
     OS_API_Init();
     OS_printf("[START] OS_Application_Startup()\n");
 
-    /* File system ___________________________________________________________*/
+    /* File system _____________________________________________________________
+     *                                                                        */
     CALL((OS_mkfs(0,"/ramdev0","RAM",512,200)))
     CALL((OS_mount("/ramdev0","/myDrive")))
+    /* bsp_voltab.c: '/ramdev0' --> './ram0'                                  */
 
-    /* Communication infrastructure __________________________________________*/
+
+    /* Communication infrastructure ____________________________________________
+     *                                                                        */
     CALL(OS_QueueCreate(&aux_msgq_id, "token queue", 
                         /* max. number of elements in queue */10, 
                         /* max. sizes of element in queue   */64, 
@@ -58,7 +60,8 @@ void OS_Application_Startup(void)
     CALL(OS_MutSemCreate( &aux_mutex_id, "Mutex", 0))
     OS_printf("[%s] mutex (id=%d)\n", status == OS_SUCCESS ? "OK   " : "FAIL ", (int)aux_mutex_id);
 
-    /* Tasks _________________________________________________________________*/
+    /* Tasks ___________________________________________________________________
+     *                                                                        */
     for(task = &task_table[0]; 
         task != &task_table[sizeof(task_table)/sizeof(TaskTableEntry)]; ++task) {
         status = OS_TaskCreate(&task->id, task->name, task->function_p, task->stack_p, task->stack_size, task->priority, 0);

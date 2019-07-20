@@ -1,6 +1,9 @@
 #include "auxiliary.h"
 
 size_t aux_token_serialize(const tiny_Token* token_p, uint8* buffer, size_t size)
+/* Transform: 'tiny_Token' --> byte stream.              
+ * 
+ * RETURNS: Number of occupied bytes.                                         */
 {
     const uint8* r;
     uint8*       w;
@@ -18,6 +21,9 @@ size_t aux_token_serialize(const tiny_Token* token_p, uint8* buffer, size_t size
 }
 
 bool aux_token_deserialize(uint8* buffer, size_t size, tiny_Token* token_p, size_t max_lexeme_length)
+/* Transform: byte stream --> 'tiny_Token'
+ * 
+ * RETURNS: true, in case of success; false, else.                            */
 {
     const uint8* r;
     ptrdiff_t    copy_size;
@@ -34,28 +40,9 @@ bool aux_token_deserialize(uint8* buffer, size_t size, tiny_Token* token_p, size
     return true;
 }
 
-bool aux_send_token(tiny_Token* token_p)
-{
-    uint8  buffer[128];
-    size_t size;
-    uint32 status;
-    int    retry_n;
-
-    CALL((OS_MutSemTake(aux_mutex_id)));
-
-    size = aux_token_serialize(token_p, &buffer[0], 128);
-
-    for(retry_n=0, status=OS_QUEUE_FULL; status == OS_QUEUE_FULL ; ++retry_n) {
-        status = OS_QueuePut(aux_msgq_id, (void*)&buffer[0], size, 0);
-        OS_TaskDelay(10);
-    }
-
-    CALL((OS_MutSemGive(aux_mutex_id))) 
-
-    return (retry_n > 50 || token_p->id == QUEX_TKN_TERMINATION) ? false : true;
-}
-
 void aux_memory_statistic()
+/* Print a short statistic on memory management.
+ *                                                                            */
 {
     quex_MallocStatistic  s;
 
@@ -65,7 +52,30 @@ void aux_memory_statistic()
     (void)aux_error_string;
 }
 
+void aux_send_token_termination_forced(void)
+/* Force a token 'TERMINATION' to be sent. The token message queue is first 
+ * completely emptied, then the token is sent. This is used to force the 
+ * 'task_token_receiver' to quit as quickly as possible.                      */
+{
+    uint8          buffer[16];
+    uint32         size;
+    uint32         status;
+    tiny_Token     token;
+
+    /* Empty the queue                                                        */
+    while( OS_SUCCESS == OS_QueueGet(aux_msgq_id, (void*)&buffer[0], 128, &size, OS_PEND) );
+
+    token.id = QUEX_TKN_TERMINATION;
+    ((tiny_lexatom_t*)(token.text))[0] = (tiny_lexatom_t)0;
+    size = aux_token_serialize(&token, &buffer[0], 128);
+
+    CALL((OS_QueuePut(aux_msgq_id, (void*)&buffer[0], size, 0)));
+}
+
 const char* aux_error_string(int ErrorCode)
+/* Provide a human-readable string for an OSAL error code.    
+ *
+ * RETURNS: (const char*) pointer.                                            */
 {
     switch( ErrorCode ) {
     case OS_SUCCESS: return "OS_SUCCESS";

@@ -6,8 +6,14 @@
 
 void 
 task_lexer(void)
+/* TASK: Implementing the lexical analyzer which analyzes a file.
+ *       Sends tokens to task 'task_token_receiver'.
+ *
+ * EXIT: Either if the token queue is full and not emptied after a
+ *       couple of retries, or the token TERMINATION is found.                */
 {
-    const char* file_name = "/myDrive/example.txt";
+
+    const char* file_name = "/myDrive/example.txt"; /* '/myDrive' -> './ram0' */
 
     OS_TaskRegister();
     OS_printf("[START] 'task_lexer'\n");
@@ -27,7 +33,7 @@ task_lexer(void)
 
         CALL((OS_MutSemTake(aux_mutex_id)));
 
-        /* Serialize token an send it to 'task_token_receiver' */
+        /* Serialize token an send it to 'task_token_receiver'                */
         size = aux_token_serialize(token_p, &buffer[0], 128);
         for(retry_n=0, status=OS_QUEUE_FULL; status == OS_QUEUE_FULL ; ++retry_n) {
             status = OS_QueuePut(aux_msgq_id, (void*)&buffer[0], size, 0);
@@ -36,14 +42,25 @@ task_lexer(void)
 
         CALL((OS_MutSemGive(aux_mutex_id))) 
 
-        if( retry_n > 50 || token_p->id == QUEX_TKN_TERMINATION) break;
-
+        if( retry_n > 50 ) {
+            /* For propper termination 'task_token_receiver' needs to be 
+             * triggered to terminate via a TERMINATION token.                */
+            aux_send_token_termination_forced();
+            break;
+        } 
+        else if( token_p->id == QUEX_TKN_TERMINATION) {
+            break;
+        }
     } 
     tiny_destruct(&tlex);
 }
 
 void 
 task_token_receiver(void)
+/* TASK: Receives a token from 'task_lexer'.
+ *       Prints token and lexeme via 'OS_printf()'.
+ *
+ * EXIT: Receiption of token 'TERMINATION'.                                   */
 {
 
     uint8          buffer[128];
@@ -81,7 +98,7 @@ task_system_monitor(void)
     OS_TaskRegister();
     OS_printf("[START] 'task_system_monitor'\n");
 
-    /* Iterate until a termination signal arrives. */
+    /* Iterate until a termination signal arrives.                            */
     while( OS_SUCCESS != OS_QueueGet(aux_msgq_termination_id, (void*)&tmp, 1, &size, OS_CHECK) )
     {
         aux_memory_statistic();

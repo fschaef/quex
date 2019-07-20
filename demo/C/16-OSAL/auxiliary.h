@@ -10,12 +10,12 @@ void        task_token_receiver(void);
 void        task_system_monitor(void);
 
 bool        aux_send_token(tiny_Token* token_p);
+void        aux_send_token_termination_forced(void);
 void        aux_memory_statistic();
 size_t      aux_token_serialize(const tiny_Token* token_p, uint8* buffer, size_t size);
 bool        aux_token_deserialize(uint8* buffer, size_t size, tiny_Token* token_p, size_t max_lexeme_length);
 const char* aux_error_string(int ErrorCode);
 
-void        aux_terminate(void);
 
 extern uint32 aux_mutex_id;
 extern uint32 aux_msgq_id;
