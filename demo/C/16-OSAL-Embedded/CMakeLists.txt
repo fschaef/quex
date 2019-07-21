@@ -22,15 +22,41 @@
 # (C) 2018 Frank-Rene Schaefer
 #______________________________________________________________________________
 cmake_minimum_required (VERSION 2.6)
-project (Minimalist)
+project (OsalEmbedded)
 
-include_directories("${CMAKE_CURRENT_BINARY_DIR}")
+include_directories("${CMAKE_CURRENT_BINARY_DIR}" osal/build/inc osal/src/os/inc)
 
-add_executable(lexer lexer.c tiny/tiny.c)
+add_executable(lexer tiny/tiny.c auxiliary.c main.c tasks.c)
+target_compile_options(lexer PUBLIC -Wall -Werror -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast)
+target_link_libraries(lexer libOsalTiny.a -lpthread -lrt -ldl)
+
+add_library(libOsalTiny.a
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osfileapi.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osfilesys.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osapi.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osloader.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osnetwork.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/ostimer.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/bsp/pc-linux/src/bsp_start.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/bsp/pc-linux/src/bsp_voltab.c)
+
+target_compile_options(libOsalTiny.a PUBLIC -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast)
+
+add_custom_command(
+    OUTPUT  ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osfileapi.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osfilesys.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osapi.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osloader.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osnetwork.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/ostimer.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/bsp/pc-linux/src/bsp_start.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/bsp/pc-linux/src/bsp_voltab.c
+    COMMAND 7z x -y ${CMAKE_CURRENT_SOURCE_DIR}/osal-mini.7z -o${CMAKE_CURRENT_SOURCE_DIR}
+)
 
 add_custom_command (
     OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/tiny/tiny.c
-    COMMAND quex -i ${CMAKE_CURRENT_SOURCE_DIR}/tiny.qx -o tiny --odir tiny --language C 
+	COMMAND quex -i ${CMAKE_CURRENT_SOURCE_DIR}/tiny.qx -o tiny --language C --no-lib-std --debug-original-paths
     DEPENDS tiny.qx
 )
 

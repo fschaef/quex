@@ -14,6 +14,7 @@ task_lexer(void)
 {
 
     const char* file_name = "/myDrive/example.txt"; /* '/myDrive' -> './ram0' */
+    /* The path is relative to the executable path of 'lexer'.                */
 
     OS_TaskRegister();
     OS_printf("[START] 'task_lexer'\n");
