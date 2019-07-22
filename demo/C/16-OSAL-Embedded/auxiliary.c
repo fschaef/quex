@@ -62,13 +62,17 @@ void aux_send_token_termination_forced(void)
     uint32         status;
     tiny_Token     token;
 
+    /* Safety time delay: ensure all task are started.                        */
+    OS_TaskDelay(100);
+
     /* Empty the queue                                                        */
-    while( OS_SUCCESS == OS_QueueGet(aux_msgq_id, (void*)&buffer[0], 128, &size, OS_PEND) );
+    while( OS_SUCCESS == OS_QueueGet(aux_msgq_id, (void*)&buffer[0], 128, &size, OS_CHECK) );
 
     token.id = QUEX_TKN_TERMINATION;
     ((tiny_lexatom_t*)(token.text))[0] = (tiny_lexatom_t)0;
     size = aux_token_serialize(&token, &buffer[0], 128);
 
+    OS_printf("[     ] premature 'TERMINATION' to terminate all processes.\n");
     CALL((OS_QueuePut(aux_msgq_id, (void*)&buffer[0], size, 0)));
 }
 

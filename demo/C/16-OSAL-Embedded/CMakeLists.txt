@@ -28,9 +28,9 @@ include_directories("${CMAKE_CURRENT_BINARY_DIR}" osal/build/inc osal/src/os/inc
 
 add_executable(lexer tiny/tiny.c auxiliary.c main.c tasks.c)
 target_compile_options(lexer PUBLIC -Wall -Werror -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast)
-target_link_libraries(lexer libOsalTiny.a -lpthread -lrt -ldl)
+target_link_libraries(lexer libOsalTiny -lpthread -lrt -ldl)
 
-add_library(libOsalTiny.a
+add_library(libOsalTiny
             ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osfileapi.c
             ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osfilesys.c
             ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osapi.c
@@ -40,7 +40,7 @@ add_library(libOsalTiny.a
             ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/bsp/pc-linux/src/bsp_start.c
             ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/bsp/pc-linux/src/bsp_voltab.c)
 
-target_compile_options(libOsalTiny.a PUBLIC -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast)
+target_compile_options(libOsalTiny PUBLIC -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast)
 
 add_custom_command(
     OUTPUT  ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osfileapi.c

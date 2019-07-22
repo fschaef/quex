@@ -27,6 +27,13 @@ task_lexer(void)
     int               retry_n;
     quex_ByteLoader*  byte_loader = quex_ByteLoader_OSAL_new_from_file_name(file_name);
 
+    if( ! byte_loader ) {
+        OS_printf("[FAIL ] task_lexer: failed to open file './ram0/example.txt'\n");
+        OS_printf("[FAIL ] task_lexer: program must be called from inside directory '16-OSALEmbedded'.\n");
+        aux_send_token_termination_forced();
+        return;
+    }
+
     tiny_from_ByteLoader(&tlex, byte_loader, /* Converter */NULL);
 
     while( tlex.error_code == E_Error_None ) {
