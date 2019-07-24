@@ -243,6 +243,7 @@ template <class StreamT> inline void
 QUEX_NAME_LIB(ByteLoader_stream_print_this)(QUEX_GNAME_LIB(ByteLoader)* alter_ego)
 {
     QUEX_GNAME_LIB(ByteLoader_stream)<StreamT>*  me = (QUEX_GNAME_LIB(ByteLoader_stream)<StreamT>*)alter_ego;
+    (void)alter_ego;
 
     QUEX_DEBUG_PRINT("        type:             istream;\n");
     QUEX_DEBUG_PRINT1("        stream:           ((%p));\n", (const void*)me->input_handle);

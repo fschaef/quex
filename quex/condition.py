@@ -11,12 +11,12 @@ def do(Condition):
     """Determines whether a condition for code generation holds."""
     if   not Condition:                                                        
         return True
-    elif Condition.startswith("not-"):
-        return not do(Condition[4:])
     elif "&&" in Condition:
         return all(do(x.strip()) for x in Condition.split("&&"))
     elif "||" in Condition:
         return any(do(x.strip()) for x in Condition.split("||"))
+    elif Condition.startswith("not-"):
+        return not do(Condition[4:])
     elif Condition == "lexeme-null":
         return Setup.implement_lexeme_null_f
     elif Condition == "count-line":
@@ -43,6 +43,8 @@ def do(Condition):
         return Setup.implement_lib_lexeme_f
     elif Condition == "std-lib":
         return Setup.standard_library_usage_f
+    elif Condition == "tiny-std-lib":
+        return Setup.standard_library_tiny_f
     elif Condition == "mode-on-entry-handler":
         return True                                  # NEEDS REWORK
         return any(

@@ -402,6 +402,26 @@ QUEX_NAME(Asserts_user_memory)(QUEX_TYPE_ANALYZER* me,
 QUEX_INLINE void
 QUEX_NAME(Asserts_construct)()
 {
+$$<not-std-lib>----------------------------------------------------------------
+    /* If one of the following fails or causes compilation errors, 
+     * then define '-DQUEXLIB_type=replacement'. For example,
+     *
+     *             -DQUEXLIB_uint32_t='unsigned long' 
+     * 
+     * defines 'unsigned long' as uint32_t'.                                 */
+    char dummy0, dummy1;
+    ptrdiff_t p = &dummy0 - &dummy1; /* ptrdiff_t must hold a pointer diff   */
+    size_t    q = sizeof(p);         /* size_t must hold result of 'sizeof'  */
+    (void)p; (void)q; (void)dummy0; (void)dummy1;
+    __quex_assert(sizeof(uint8_t) == 1);
+    __quex_assert(sizeof(int8_t) == 1);
+    __quex_assert(sizeof(uint16_t) == 2);
+    __quex_assert(sizeof(int16_t) == 2);
+    __quex_assert(sizeof(uint32_t) == 4);
+    __quex_assert(sizeof(int32_t) == 4);
+    __quex_assert(sizeof(uint64_t) == 8);
+    __quex_assert(sizeof(int64_t) == 8);
+$$-----------------------------------------------------------------------------
 #   if      defined(QUEX_OPTION_ASSERTS) \
        && ! defined(QUEX_OPTION_ASSERTS_WARNING_MESSAGE_DISABLED_EXT)
     QUEX_DEBUG_PRINT(__QUEX_MESSAGE_ASSERTS_INFO);

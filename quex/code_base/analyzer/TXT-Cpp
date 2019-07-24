@@ -15,8 +15,7 @@
 #ifndef QUEX_INCLUDE_GUARD__ANALYZER__GENERATED
 #define QUEX_INCLUDE_GUARD__ANALYZER__GENERATED
 
-#include <cstddef>
-$$INC: quex/compatibility/stdint.h$$
+$$INC: quex/types.h$$
 #include "$$LEXER_CONFIG_FILE$$"
 
 $$INC: definitions$$
@@ -111,9 +110,11 @@ public:
     $$LEXER_CLASS_NAME$$()
          { QUEX_NAME(MF_resources_absent_mark)(this); error_code = E_Error_Uninitialized; }
 
+$$<std-lib>---------------------------------------------------------------------
     $$LEXER_CLASS_NAME$$(const char*      Filename, 
     $$___SPACE___$$ QUEX_GNAME_LIB(Converter)* Converter = nullptr) 
          { QUEX_NAME(from_file_name)(this, Filename, Converter); }
+$$------------------------------------------------------------------------------
 
     $$LEXER_CLASS_NAME$$(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
     $$___SPACE___$$ QUEX_GNAME_LIB(Converter)*        Converter = nullptr) 
@@ -124,10 +125,12 @@ public:
     $$___SPACE___$$ QUEX_TYPE_LEXATOM*      BufferEndOfContentP = nullptr)
          { QUEX_NAME(from_memory)(this, BufferMemoryBegin, BufferMemorySize, BufferEndOfContentP); }
 
+$$<std-lib>---------------------------------------------------------------------
     /* Named placement-new functions.                                         */
     static $$LEXER_CLASS_NAME$$* from_file_name(const char*           Filename, 
     $$___SPACE___$$                             QUEX_GNAME_LIB(Converter)* Converter = nullptr) 
          { return new $$LEXER_CLASS_NAME$$(Filename, Converter); }
+$$------------------------------------------------------------------------------
 
     static $$LEXER_CLASS_NAME$$* from_ByteLoader(QUEX_GNAME_LIB(ByteLoader)*  byte_loader, 
     $$___SPACE___$$                              QUEX_GNAME_LIB(Converter)*   Converter = nullptr) 

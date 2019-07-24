@@ -13,7 +13,7 @@ size_t aux_token_serialize(const tiny_Token* token_p, uint8* buffer, size_t size
     buffer[2] = (token_p->id >> 16) & 0xFF;
     buffer[3] = (token_p->id >> 24) & 0xFF;
 
-    for(r=&token_p->text[0], w=&buffer[4]; *r && w - buffer != size-1 ; ++r, ++w) *w = *r;
+    for(r=&token_p->text[0], w=&buffer[4]; *r && w - buffer != (ptrdiff_t)size-1 ; ++r, ++w) *w = *r;
 
     *w = 0; /* Ensure terminating zero */
 
@@ -59,7 +59,7 @@ void aux_send_token_termination_forced(void)
 {
     uint8          buffer[16];
     uint32         size;
-    uint32         status;
+    int32          status = 0;
     tiny_Token     token;
 
     /* Safety time delay: ensure all task are started.                        */

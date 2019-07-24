@@ -1646,8 +1646,9 @@ class Language(dict):
         return txt
 
     def standard_lib_references(self):
-        if Setup.standard_library_usage_f: return "", ["std"]
-        else:                              return "", Setup._quex_lib_name_space
+        if   Setup.standard_library_tiny_f:  return "", Setup._quex_lib_name_space
+        elif Setup.standard_library_usage_f: return "", ["std"]
+        else:                                assert False
 
     def name_spaced_prefix(self, Prefix, NameSpace=None):
         if Prefix: prefix = "%s_" % Prefix

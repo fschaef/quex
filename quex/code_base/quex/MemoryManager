@@ -2,10 +2,8 @@
 #ifndef QUEX_INCLUDE_GUARD__QUEX__MEMORY_MANAGER
 #define QUEX_INCLUDE_GUARD__QUEX__MEMORY_MANAGER
 
-#include <stddef.h>
 $$INC: quex/enums$$
-$$INC: quex/compatibility/stdint.h$$
-$$INC: quex/compatibility/stdbool.h$$
+$$INC: quex/types.h$$
 
 
 QUEX_NAMESPACE_QUEX_OPEN

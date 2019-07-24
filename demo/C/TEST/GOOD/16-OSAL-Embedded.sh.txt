@@ -1,0 +1,48 @@
+[DONE ] OS_Application_Startup()
+[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
+[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
+[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
+[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
+[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
+[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
+[OK   ] initiated 'task_lexer'
+[OK   ] initiated 'task_system_monitor'
+[OK   ] initiated 'task_token_receiver'
+[OK   ] mutex (id=0)
+[OK   ] received: 'COLOR blue'
+[OK   ] received: 'COLOR green'
+[OK   ] received: 'COLOR orange'
+[OK   ] received: 'COLOR red'
+[OK   ] received: 'COLOR yellow'
+[OK   ] received: 'IDENTIFIER balloons'
+[OK   ] received: 'IDENTIFIER juices'
+[OK   ] received: 'IDENTIFIER oblivions'
+[OK   ] received: 'IDENTIFIER submarines'
+[OK   ] received: 'IDENTIFIER tambourines'
+[OK   ] received: 'NUMBER 95'
+[OK   ] received: 'NUMBER 96'
+[OK   ] received: 'NUMBER 97'
+[OK   ] received: 'NUMBER 98'
+[OK   ] received: 'NUMBER 99'
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: 'SPACE '
+[OK   ] received: '<TERMINATION> '
+[OK   ] Tasks deleted; OS_ApplicationShutdown() initiated.
+[START] OS_Application_Startup()
+[START] 'task_lexer'
+[START] 'task_system_monitor'
+[START] 'task_token_receiver'
+VALGRIND:   All heap blocks were freed -- no leaks are possible

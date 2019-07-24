@@ -9,7 +9,7 @@
 #ifndef QUEX_INCLUDE_GUARD__QUEX__MEMORY_MANAGER_UNIT_TEST_I
 #define QUEX_INCLUDE_GUARD__QUEX__MEMORY_MANAGER_UNIT_TEST_I
 
-$$INC: quex/compatibility/stdint.h$$
+$$INC: quex/types.h$$
 $$INC: quex/MemoryManager$$
 
 typedef struct {

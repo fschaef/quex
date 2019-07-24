@@ -12,6 +12,9 @@ import os.path
 def do(setup, command_line, argv):
     """Does a consistency check for setup and the command line.
     """
+    if not setup.standard_library_tiny_f and not setup.standard_library_usage_f:
+        error.log("Neither 'standard library' nor 'tiny standard library' is defined.")
+
     if setup.extern_token_id_file_show_f and not setup.extern_token_id_file:
         error.log("Option '%s' cannot be used without\n" % _example_flag("extern_token_id_file_show_f")
                   + "option '%s'." % _example_flag("extern_token_id_file"))

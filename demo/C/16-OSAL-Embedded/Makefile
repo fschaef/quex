@@ -13,7 +13,7 @@ LD := gcc -ggdb # -nostdlib # -Wl,--gc-sections,--print-gc-sections #
 # Lexer _______________________________________________________________________
 #
 tiny/tiny.c: tiny.qx
-	quex -i tiny.qx -o tiny --language C --no-lib-std --debug-original-paths
+	quex -i tiny.qx -o tiny --language C --tiny-stdlib --debug-original-paths
 
 lexer: main.o tasks.o auxiliary.o tiny.o libOsalTiny.a
 	$(LD) $^ -lpthread -lrt -ldl -o $@ 

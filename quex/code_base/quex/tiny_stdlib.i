@@ -1,10 +1,18 @@
-$$INC: quex/compatibility/stdint.h$$
-$$INC: quex/compatibility/stdbool.h$$
+$$INC: quex/types.h$$
 
 #ifdef     QUEXLIB_SETTING_MEMORY_ALLOCATION_POOL_BLOCK_N_EXT
 #   define QUEXLIB_SETTING_MEMORY_ALLOCATION_POOL_BLOCK_N   QUEXLIB_SETTING_MEMORY_ALLOCATION_POOL_BLOCK_N_EXT
 #else
 #   define QUEXLIB_SETTING_MEMORY_ALLOCATION_POOL_BLOCK_N   65536
+#endif
+
+#pragma message  "malloc.h needs to be removed"
+#ifdef __cplusplus
+extern "C" {
+#include <malloc.h>
+}
+#else
+#include <malloc.h>
 #endif
 
 QUEX_NAMESPACE_QUEX_STDLIB_OPEN

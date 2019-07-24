@@ -20,12 +20,12 @@ task_lexer(void)
     OS_printf("[START] 'task_lexer'\n");
 
     tiny_Token*       token_p = 0x0;
-    tiny              tlex;
     uint8             buffer[128];
     size_t            size;
-    uint32            status;
+    int32             status;
     int               retry_n;
     quex_ByteLoader*  byte_loader = quex_ByteLoader_OSAL_new_from_file_name(file_name);
+    tiny              tlex;
 
     if( ! byte_loader ) {
         OS_printf("[FAIL ] task_lexer: failed to open file './ram0/example.txt'\n");
@@ -72,28 +72,29 @@ task_token_receiver(void)
 {
 
     uint8          buffer[128];
-    uint32         size;
     tiny_Token     token;
-    tiny_lexatom_t text[64];
-    uint32         status;
+    int32          status = 0;
+    uint32         size;
     
     OS_TaskRegister();
     OS_printf("[START] 'task_token_receiver'\n");
 
     token.id   = QUEX_TKN_SPACE;
-    token.text = (const tiny_lexatom_t*)&text[0];
+    token.text = (tiny_lexatom_t*)quex_MemoryManager_allocate(64, E_MemoryObjectType_TEXT);
 
     while(token.id != QUEX_TKN_TERMINATION)
     {
         CALL((OS_QueueGet(aux_msgq_id, (void*)&buffer[0], 128, &size, OS_PEND))) 
 
-        aux_token_deserialize(buffer, sizeof(buffer), &token, sizeof(text));
+        aux_token_deserialize(buffer, sizeof(buffer), &token, 64);
         OS_printf("[OK   ] received: '%s %s'\n", tiny_map_token_id_to_name(token.id), (const char*)token.text);
         OS_TaskDelay(2);
     }  
 
     /* Inform 'task_system_monitor' about termination, so it may leave. */
-    CALL((OS_QueuePut(aux_msgq_termination_id, (void*)&text[0], 1, 0)));
+    CALL((OS_QueuePut(aux_msgq_termination_id, (void*)&token.text[0], 1, 0)));
+
+    tiny_Token_destruct(&token);
 }
 
 void 

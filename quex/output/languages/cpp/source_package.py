@@ -99,6 +99,7 @@ dir_db = {
     ],
     "quex/": [
         "asserts",
+        "types.h",
         "debug_print", 
         "standard_functions", "enums", "operations",
         "bom",            "bom.i",  
@@ -107,11 +108,8 @@ dir_db = {
         "tiny_stdlib",    "tiny_stdlib.i"
     ],
     "quex/compatibility/": [
-        "stdint.h",
-        "stdbool.h",
-        "win/borland_stdint.h",
-        "win/msc_stdint.h",
-        "win/msc_stdint.h",
+        "borland_stdint.h",
+        "msc_stdint.h",
     ],
     "quex/byte_loader/": [
         "ByteLoader",         "ByteLoader.i",

@@ -18,7 +18,7 @@
 
 $$INC: quex/enums$$
 $$INC: quex/standard_functions$$
-$$INC: quex/compatibility/stdint.h$$
+$$INC: quex/types.h$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 

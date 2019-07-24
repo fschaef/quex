@@ -1,11 +1,10 @@
 token_type {
    header {
 $$<std-lib>--------------------------------------------------------------------
-#include <stddef.h>
 #include <iostream>
 #include <string>
 $$-----------------------------------------------------------------------------
-#include <$$QUEX_LIB_DIR$$/compatibility/stdint.h>
+#include <$$QUEX_LIB_DIR$$/types.h>
 #include <$$QUEX_LIB_DIR$$/MemoryManager>
 
 #include <$$QUEX_LIB_DIR$$/asserts>
@@ -112,6 +111,7 @@ QUEX_NAMESPACE_MAIN_CLOSE
    }
 
    body {
+$$<std-lib>--------------------------------------------------------------------
         operator 
         const std::string() const
         { return std::string(get_string()); }
@@ -122,6 +122,7 @@ QUEX_NAMESPACE_MAIN_CLOSE
             tmp += " '" + QUEX_GNAME(lexeme_to_pretty_char)(self.text) + "'";
             return tmp;
         }
+$$-----------------------------------------------------------------------------
         const char*        id_name() const
         { return QUEX_GNAME(map_token_id_to_name)(id); }
    }
@@ -141,11 +142,13 @@ inline const char* QUEX_GNAME(map_token_id_to_name)(QUEX_TYPE_TOKEN_ID Id)
 { (void)Id; return "<token ids unknown at class generation time>"; }
 $$-----------------------------------------------------------------------------
 
+$$<std-lib>--------------------------------------------------------------------
 $$NAMESPACE_OPEN$$
 inline std::ostream&
 operator<<(std::ostream& ostr, const $$TOKEN_CLASS$$& Tok)
 { ostr << Tok.get_string(); return ostr; }
 $$NAMESPACE_CLOSE$$
+$$-----------------------------------------------------------------------------
 
 #include <$$OUTPUT_DIR$$/lib/lexeme/basics.i>
    }

@@ -21,7 +21,7 @@
 #define  QUEX_INCLUDE_GUARD__QUEX__BYTE_LOADER__BYTE_LOADER
 
 $$INC: quex/MemoryManager$$
-$$INC: quex/compatibility/stdbool.h$$
+$$INC: quex/types.h$$
 $$INC: quex/standard_functions$$
 
 QUEX_NAMESPACE_QUEX_OPEN

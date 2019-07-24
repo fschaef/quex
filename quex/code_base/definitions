@@ -9,8 +9,7 @@
 
 $$INC: quex/asserts$$
 $$INC: quex/debug_print$$
-$$INC: quex/compatibility/stdint.h$$
-$$INC: quex/compatibility/stdbool.h$$
+$$INC: quex/types.h$$
 $$INC: quex/standard_functions$$
 $$INC: quex/enums$$
 $$INC: quex/operations$$

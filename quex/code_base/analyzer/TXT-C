@@ -15,8 +15,7 @@
 #ifndef QUEX_INCLUDE_GUARD__ANALYZER__GENERATED
 #define QUEX_INCLUDE_GUARD__ANALYZER__GENERATED
 
-#include <stddef.h>
-$$INC: quex/compatibility/stdint.h$$
+$$INC: quex/types.h$$
 #include "$$LEXER_CONFIG_FILE$$"
 
 $$INC: definitions$$

@@ -31,23 +31,28 @@ QUEX_NAME_LIB(bom_snap)(__QUEX_STD_FILE* InputHandle)
  * where the position increases by one with every character being read. If
  * this is not the case then use the **binary** option of your stream.       */
 {
+    /* not 'using namespace' */
 #   ifdef __cplusplus
-    using namespace std;
+#   define QUEX_STD_NAMESPACE(X) std:: X
+#   else
+#   define QUEX_STD_NAMESPACE(X) X
 #   endif
     uint8_t        buffer[4] = { 0, 0, 0, 0};
     E_ByteOrderMark  result    = QUEX_BOM_NONE;
     size_t         byte_n    = 0;
     size_t         read_n    = 0;
-    long           p0        = ftell(InputHandle);
+    long           p0        = QUEX_STD_NAMESPACE(ftell)(InputHandle);
 
-    read_n = (size_t)fread((uint8_t*)buffer, 1, 4, InputHandle);
+    read_n = (size_t)(QUEX_STD_NAMESPACE(fread)((uint8_t*)buffer, 1, 4, InputHandle);
     result = QUEX_NAME_LIB(__bom_snap_core)(buffer, read_n, &byte_n);
 
     /* Avoid temporary function argument. Store sum in p0. */
     p0 += (long)byte_n;
-    fseek(InputHandle, p0, SEEK_SET);
+    QUEX_STD_NAMESPACE(fseek)(InputHandle, p0, SEEK_SET);
+
 
     return result;
+#   undef QUEX_STD_NAMESPACE
 }
 $$-----------------------------------------------------------------------------
 

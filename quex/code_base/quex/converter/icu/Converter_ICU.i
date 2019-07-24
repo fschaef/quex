@@ -5,7 +5,7 @@
 
 $$INC: quex/asserts$$
 $$INC: quex/converter/icu/Converter_ICU$$
-$$INC: quex/compatibility/stdint.h$$
+$$INC: quex/types.h$$
 $$INC: quex/MemoryManager$$
 
 $$<Cpp>--------------------------------------------------------------------------

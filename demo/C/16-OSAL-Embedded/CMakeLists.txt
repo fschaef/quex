@@ -56,7 +56,7 @@ add_custom_command(
 
 add_custom_command (
     OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/tiny/tiny.c
-	COMMAND quex -i ${CMAKE_CURRENT_SOURCE_DIR}/tiny.qx -o tiny --language C --no-lib-std --debug-original-paths
+	COMMAND quex -i ${CMAKE_CURRENT_SOURCE_DIR}/tiny.qx -o tiny --language C --tiny-stdlib --debug-original-paths
     DEPENDS tiny.qx
 )
 

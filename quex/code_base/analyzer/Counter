@@ -3,8 +3,7 @@
 #ifndef QUEX_INCLUDE_GUARD__ANALYZER__COUNTER
 #define QUEX_INCLUDE_GUARD__ANALYZER__COUNTER
 
-$$<Cpp> #include <cstddef>$$
-$$<C>   #include <stddef.h>$$
+$$INC: quex/types.h$$
 
 $$INC: definitions$$
 

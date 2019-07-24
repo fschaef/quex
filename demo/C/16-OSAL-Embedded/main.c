@@ -19,14 +19,14 @@ static uint32 stack_task_token_receiver[STACK_SIZE_IN_4BYTE];
 static uint32 stack_task_system_monitor[STACK_SIZE_IN_4BYTE];
 
 TaskTableEntry task_table[] = {
-    { -1, "task_lexer",          task_lexer,          &stack_task_lexer[0],          STACK_SIZE_IN_4BYTE, 101 },
-    { -1, "task_token_receiver", task_token_receiver, &stack_task_token_receiver[0], STACK_SIZE_IN_4BYTE, 101 },
-    { -1, "task_system_monitor", task_system_monitor, &stack_task_system_monitor[0], STACK_SIZE_IN_4BYTE, 101 },
+    { (uint32)-1, "task_lexer",          task_lexer,          &stack_task_lexer[0],          STACK_SIZE_IN_4BYTE, 101 },
+    { (uint32)-1, "task_token_receiver", task_token_receiver, &stack_task_token_receiver[0], STACK_SIZE_IN_4BYTE, 101 },
+    { (uint32)-1, "task_system_monitor", task_system_monitor, &stack_task_system_monitor[0], STACK_SIZE_IN_4BYTE, 101 },
 };
 
 void OS_Application_Startup(void)
 {
-    uint32 status;
+    uint32 status = 0;
     TaskTableEntry* task;
 
     /* Quex's tiny Standard Library implementation cannot be self-initializing

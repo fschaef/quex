@@ -46,8 +46,9 @@ $$TOKEN_CLASS$$::operator=(const $$TOKEN_CLASS$$& That)
 QUEX_INLINE void
 QUEX_NAME_TOKEN(construct)($$TOKEN_CLASS$$* __this)
 {
+    void* address = static_cast<void*>(__this);
     /* Explicit constructor call by 'placement new' */
-    new ((void*)__this) $$TOKEN_CLASS$$;
+    new (address) tiny_Token();
 }
 
 QUEX_INLINE void
