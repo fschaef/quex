@@ -55,7 +55,7 @@ segmented-input.exe: segmented-input.c
 	gcc $(FLAGS) -DQUEX_OPTION_PLAIN_C_EXT -DQUEX_INLINE= $< -o $@
 
 osal:
-	7z x $(QUEX_PATH)/demo/C/16-OSAL/OSAL-file-io-only.7z osal
+	7z x $(QUEX_PATH)/demo/C/16-OSAL-Embedded/osal-mini.7z osal
 
 libOsalFile.a: osal
 	gcc -c $(FLAGS_OSAL) $(OSAL_DIR)/src/os/posix/osfileapi.c		   -o osfileapi.o

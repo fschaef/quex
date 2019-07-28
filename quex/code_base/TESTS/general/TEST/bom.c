@@ -2,6 +2,9 @@
 #define QUEX_NAME(X) (X)
 #include "test_c/lib/quex/bom"
 #include "test_c/lib/quex/bom.i"
+#include <test_c/lib/quex/byte_loader/ByteLoader_FILE.i>
+#include <test_c/lib/quex/byte_loader/ByteLoader.i>
+#include <test_c/lib/quex/MemoryManager.i>
 #include <support/C/hwut_unit.h>
 
 
@@ -21,13 +24,15 @@ main(int argc, char** argv)
     };
     const char**   iterator;
     FILE*          fh = 0x0;
+    quex_ByteLoader* bl;
     E_ByteOrderMark  bom = QUEX_BOM_NONE;
 
     hwut_info("BOM Snap: FILE\n");
 
     for(iterator = file_names; *iterator != 0x0; ++iterator ) {
         fh  = fopen(*iterator, "rb");
-        bom = quex_bom_snap(fh);
+        bl  = quex_ByteLoader_FILE_new(fh, true);
+        bom = quex_bom_snap(bl);
 
         printf("%s\n", *iterator);
         printf("   CODEC: %s\n", quex_bom_name(bom));
@@ -37,6 +42,6 @@ main(int argc, char** argv)
             printf("%02X.", (int)fgetc(fh));
         }
         printf("\n");
-        fclose(fh);
+        quex_ByteLoader_delete(&bl);
     }
 }

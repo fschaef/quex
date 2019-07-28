@@ -55,17 +55,18 @@ $$SETTERS_GETTERS$$
     void set(const QUEX_TYPE_TOKEN_ID ID) { id = ID; }
 $$QUICK_SETTERS$$
 
-    public:
+public:
 #   define self (*this)
 $$BODY$$
 #   undef  self
 
-    private:
-        friend void $$TOKEN_CLASS$$_copy($$TOKEN_CLASS$$*       __this, 
-                                         const $$TOKEN_CLASS$$* That);
-        friend bool $$TOKEN_CLASS$$_take_text($$TOKEN_CLASS$$*             __this, 
-                                              const QUEX_TYPE_LEXATOM*  Begin, 
-                                              const QUEX_TYPE_LEXATOM*  End);
+private:
+    friend void $$TOKEN_CLASS$$_construct($$TOKEN_CLASS$$* __this);
+    friend void $$TOKEN_CLASS$$_copy($$TOKEN_CLASS$$*       __this, 
+                                     const $$TOKEN_CLASS$$* That);
+    friend bool $$TOKEN_CLASS$$_take_text($$TOKEN_CLASS$$*             __this, 
+                                          const QUEX_TYPE_LEXATOM*  Begin, 
+                                          const QUEX_TYPE_LEXATOM*  End);
 };
 
 QUEX_NAMESPACE_TOKEN_CLOSE

@@ -8,18 +8,18 @@ Input
 =====
 
 A lexer evaluates a sequence of lexatoms which trigger state transitions in its
-DFA in the exact order that they appear.  For efficiency, lexatoms
-are represented as integers and stored in a sequence of cells of equal-size in
-a piece of memory close to the CPU, namely *the buffer* [#f1]_.  The original source
-of input may be manigfold. It may be, for example, a file, some socket
-connection, or a communication interface. To aquire raw data in normalized format
-through a variety of APIs, there is the concept of a *byte loader*.  The
+DFA in the exact order that they appear.  For efficiency, lexatoms are
+represented as integers and stored in a sequence of cells of equal-size in a
+piece of memory close to the CPU, namely *the buffer* [#f1]_.  The original
+source of input may be manigfold. It may be, for example, a file, some socket
+connection, or a communication interface. To aquire raw data in normalized
+format through a variety of APIs, there is the concept of a *byte loader*.  The
 raw-data is then prepared and stored in the buffer by means of the *lexatom
 loader*.  A practical application of a lexatom loader is the conversion of
 encoded input into a Unicode data stream. It is through the design of *byte
 loaders* and *lexatom loaders* that Quex generated code can be used on any
-operating system, any system library, while input can still be profoundly 
-be prepared before analysis [#f3]_.
+operating system, any system library, while input can still be profoundly be
+prepared before analysis [#f3]_.
 
 The first sections deal with byte loader and lexatom loaders. In particular,
 the next section explains how to get 'usual' things done quickly. Manual

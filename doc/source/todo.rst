@@ -4,6 +4,11 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+-- dangerous to call 'X_construct' over placement new, because placement new calls the constructor which calls all member constructors.
+   The function 'X_construct' does not do so.
+
+-- '--stdlib-tiny' => everything done in namespace 'quex'
+
 -- Explain 'inheritance' in C in an early chapter.
 
     In C, inhertance is implemented by means of a member ``base`` at the

@@ -1,5 +1,5 @@
 #include <assert.h>
-#include "test_c/lib/quex/compatibility/stdint.h"
+#include "test_c/lib/quex/types.h"
 #ifndef   QUEX_OPTION_ASSERTS
 #  define QUEX_OPTION_ASSERTS
 #endif

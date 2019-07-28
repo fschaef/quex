@@ -283,8 +283,8 @@ byte chunks.
 
     static std::locale  empty;
     std::locale*        locale_p = new std::locale(empty, new std::codecvt_utf8<wchar_t>);
-    quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name<wchar_t>("test-utf8.txt", &locale);
-    delete locale_p; /* stream has reference-count-copied 'locale' */
+    quex::ByteLoader*   me = quex::ByteLoader_stream_new_from_file_name<wchar_t>("test.utf8", &locale);
+    delete locale_p;    /* stream has reference-count-copied 'locale' */
 
 The ``locale`` takes ownership over the ``std::codecvt_utf8`` object. A locale
 is copied upon ``imbue``-ing in the stream object itself. The byte loader does

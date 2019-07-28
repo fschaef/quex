@@ -7,10 +7,13 @@
 Lexical Analysis
 ================
 
-What is lexical analysis? It has something to do with *information*,
-*information storage*, *knowledge*, *communication*, and it requires some
-type of *encoding*.  This section explores the role of *lexical analysis*
-and briefly displays its foundations.
+Lexical analysis is the process of making sense out of a stream of 'signalling
+elements'.  Scripts use letters as signaling elements. The signalling elements
+of computers are bits and bytes. Signalling elements of DNA are the nucleotide
+basis Adenin, Guanin, Cytosin, Thymin, and Uracil. Lexical analysis relates to
+*information*, *information storage*, *knowledge*, *communication*, and it
+requires some type of *encoding*. This sections explores the concept and its
+environment in more detail.
 
 Information is what informs :cite:`wiki:Information`. It contains
 knowledge, to be observed by a conscious observer, or data to be processed.
@@ -74,6 +77,16 @@ physical patterns which need to be recognized where information is
 to be received. The process of deriving atomic chunks of meaning, such as words
 and numbers, from a stream of letters is *lexical analysis*. It is the very
 first step where information emerges from physical substance.
+
+To be able to interpret an input stream, its signalling elements must be
+ordered in some way. In other words, each signal element must have a definite
+location with respect to the signal elements in its interpretation environment.
+The most fundamental type of ordering that assigns each element a definite
+location is that of linear ordering, where each signal has a definite
+successor, respectively a predecessor. Further, an input stream must have a 
+definite beginning. The characteristics of adjacency and a definite beginning
+are a in one to one correspondence to the set of natural numbers.
+
 
 State Machines
 --------------

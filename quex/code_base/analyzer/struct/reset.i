@@ -155,7 +155,8 @@ QUEX_NAME(MF_reset_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
     }
     if( me->buffer.filler ) {
         me->buffer.filler->destruct(me->buffer.filler);
-        QUEX_GNAME_LIB(MemoryManager_free)((void*)new_filler, E_MemoryObjectType_BUFFER_FILLER);
+        QUEX_GNAME_LIB(MemoryManager_free)((void*)me->buffer.filler, 
+                                           E_MemoryObjectType_BUFFER_FILLER);
     }
     me->buffer.filler = new_filler;
 
@@ -169,9 +170,9 @@ QUEX_NAME(MF_reset_ByteLoader)(QUEX_TYPE_ANALYZER*     me,
     /* ERROR CASES: Free Resources ___________________________________________*/
 ERROR_0:
     QUEX_GNAME_LIB(ByteLoader_delete)(&new_byte_loader);
-    if( new_filler ) {
-        new_filler->destruct(new_filler); 
-        QUEX_GNAME_LIB(MemoryManager_free)((void*)new_filler, E_MemoryObjectType_BUFFER_FILLER);
+    if( new_converter ) {
+        new_converter->destruct(new_converter); 
+        QUEX_GNAME_LIB(MemoryManager_free)((void*)new_converter, E_MemoryObjectType_BUFFER_FILLER);
     }
     /* 'destruct' marks resources as absent => double destruction is safe.    */
 ERROR_1:

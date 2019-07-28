@@ -14,79 +14,51 @@
  * the encoding of the data stream.
  *
  * (C) 2010 Frank-Rene Schaefer    
- * ABSOLUTELY NO WARRANTY                                                    */
+ * ABSOLUTELY NO WARRANTY                                                     */
 #ifndef QUEX_INCLUDE_GUARD__QUEX__BOM_I
 #define QUEX_INCLUDE_GUARD__QUEX__BOM_I
 
 $$INC: quex/bom$$
 $$INC: quex/standard_functions$$
+$$INC: quex/byte_loader/ByteLoader$$
 $$INC: quex/debug_print$$
 
 QUEX_NAMESPACE_QUEX_OPEN
 
-$$<std-lib>--------------------------------------------------------------------
 extern E_ByteOrderMark
-QUEX_NAME_LIB(bom_snap)(__QUEX_STD_FILE* InputHandle)
-/* This function can **only** be used with **normally** behaving streams
- * where the position increases by one with every character being read. If
- * this is not the case then use the **binary** option of your stream.       */
+QUEX_NAME_LIB(bom_snap)(QUEX_GNAME_LIB(ByteLoader)* byte_loader)
+/* Inspects 4 byte at the current read position. The four bytes are interpreted 
+ * as BOM (byte order mark), i.e. they tell about the file's encoding.
+ *
+ * The caller might want to double check the byte loader's position after call 
+ * to this function--in case 'fseek' might fail.
+ *
+ * RETURNS: E_ByteOrderMark -- indicating the file's encoding.
+ *                                                                            */
 {
-    /* not 'using namespace' */
-#   ifdef __cplusplus
-#   define QUEX_STD_NAMESPACE(X) std:: X
-#   else
-#   define QUEX_STD_NAMESPACE(X) X
-#   endif
-    uint8_t        buffer[4] = { 0, 0, 0, 0};
-    E_ByteOrderMark  result    = QUEX_BOM_NONE;
-    size_t         byte_n    = 0;
-    size_t         read_n    = 0;
-    long           p0        = QUEX_STD_NAMESPACE(ftell)(InputHandle);
+    uint8_t                   buffer[4] = { 0, 0, 0, 0};
+    E_ByteOrderMark           result    = QUEX_BOM_NONE;
+    size_t                    byte_n    = 0;
+    size_t                    read_n    = 0;
+    QUEX_TYPE_STREAM_POSITION p0        = byte_loader->tell(byte_loader);
+    bool                      end_of_stream_f = false;
 
-    read_n = (size_t)(QUEX_STD_NAMESPACE(fread)((uint8_t*)buffer, 1, 4, InputHandle);
-    result = QUEX_NAME_LIB(__bom_snap_core)(buffer, read_n, &byte_n);
+    read_n = byte_loader->load(byte_loader, (void*)buffer, 4, &end_of_stream_f);
+    if( read_n != 4 ) return QUEX_BOM_NONE;
 
-    /* Avoid temporary function argument. Store sum in p0. */
-    p0 += (long)byte_n;
-    QUEX_STD_NAMESPACE(fseek)(InputHandle, p0, SEEK_SET);
+    result = QUEX_NAME_LIB(bom_snap_core)(buffer, read_n, &byte_n);
 
-
-    return result;
-#   undef QUEX_STD_NAMESPACE
-}
-$$-----------------------------------------------------------------------------
-
-$$<Cpp>------------------------------------------------------------------------
-#if defined(__cplusplus)
-template <class InputStream> extern E_ByteOrderMark
-QUEX_NAME_LIB(bom_snap)(InputStream* p_input_stream)
-/* This function can **only** be used with **normally** behaving streams
- * where the position increases by one with every character being read. If
- * this is not the case then use the **binary** option of your stream.     */
-{
-    uint8_t               buffer[4] = { 0, 0, 0, 0};
-    E_ByteOrderMark       result    = QUEX_BOM_NONE;
-    size_t                byte_n    = 0;
-    size_t                read_n    = 0;
-    /**/
-    const size_t          CharSize  = sizeof(typename InputStream::char_type);
-    typename InputStream::pos_type p0        = p_input_stream->tellg() * CharSize;
-
-    p_input_stream->read((typename InputStream::char_type*)buffer, 4 / CharSize);
-    read_n = (size_t)(p_input_stream->gcount());
-    result = QUEX_NAME_LIB(__bom_snap_core)(buffer, read_n, &byte_n);
-
-    /* Avoid temporary function argument. Store sum in p0. */
-    p0 += typename InputStream::pos_type(byte_n);
-    p_input_stream->seekg(p0 / CharSize); 
+    /* 'bom_snap_core' decides about the length of the BOM. Possibly, not 
+     * all four bytes are consumed, so the stream needs to be reset to the 
+     * position right after the BOM.                                          */
+    p0 += (QUEX_TYPE_STREAM_POSITION)byte_n;
+    byte_loader->seek(byte_loader, p0);
 
     return result;
 }
-#endif
-$$-----------------------------------------------------------------------------
 
 extern E_ByteOrderMark
-QUEX_NAME_LIB(__bom_snap_core)(uint8_t buffer[4], size_t read_n, size_t* byte_n)
+QUEX_NAME_LIB(bom_snap_core)(uint8_t buffer[4], size_t read_n, size_t* byte_n)
 {
     /* For non-existing bytes fill 0x77, because it does not occur
      * anywhere as a criteria, see 'switch' after that.             */

@@ -14,12 +14,12 @@ main(int argc, char** argv)
 
 
     Easy_Token* token_p          = 0x0;
-    int          number_of_tokens = 0;
-    FILE*        fh               = fopen(argc > 1 ? argv[1] : "example.txt", "rb");
+    int         number_of_tokens = 0;
+    FILE*       fh               = fopen(argc > 1 ? argv[1] : "example.txt", "rb");
 
     /* The lexer must be constructed AFTER the BOM-cut                        */
     quex::ByteLoader*   byte_loader = quex::ByteLoader_FILE_new(fh, true);
-    E_ByteOrderMark     bom_id      = quex::bom_snap(fh);
+    E_ByteOrderMark     bom_id      = quex::bom_snap(byte_loader);
 
     printf("Found BOM: %s\n", quex::bom_name(bom_id));
 

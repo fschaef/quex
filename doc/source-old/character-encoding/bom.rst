@@ -26,7 +26,7 @@ C++ is
         template <class InStream> 
         E_ByteOrderMark      QUEX_NAME(bom_snap)(InStream* is_p);
         E_ByteOrderMark      bom_identify(const uint8_t* const Buffer, size_t* n);
-        const char*        bom_name(E_ByteOrderMark BOM);
+        const char*          bom_name(E_ByteOrderMark BOM);
     } 
 
 and in C

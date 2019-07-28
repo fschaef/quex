@@ -74,10 +74,8 @@ class Language(LanguageCpp):
     def MODE_RETURN(self):
         return "self.pop_mode(&self);"
 
-    def standard_lib_references(self):
-        if   Setup.standard_library_tiny_f:  return Setup._quex_lib_prefix, []
-        elif Setup.standard_library_usage_f: return "", []
-        else:                                assert False
+    def standard_lib_naming(self):
+        return "", ["std"]
 
     def replace_base_reference(self, txt):
         return self.Match_QUEX_BASE.sub("(me->base)", txt) 

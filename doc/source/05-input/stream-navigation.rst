@@ -1,11 +1,13 @@
 Stream Navigation
 =================
 
-From the lexer's prespective, each lexatom is associated with a position. The
-result of a lexical analysis step is uniquely defined by the *language*, i.e.
-the mode in which it acts, and the start position in the input stream. The
-position of the lexatom from where to start the next analysis step can be
-influenced by the following member function pointers in C.
+A single step of lexical analysis consists of 
+
+From the lexer's prespective, each lexatom is associated with a position in the
+input stream. The result of a lexical analysis step is uniquely defined by the
+*language*, i.e.  the mode in which it acts, and the start position in the
+input stream. The position of the lexatom from where to start the next analysis
+step can be influenced by the following member function pointers in C.
 
 .. code-block:: cpp
 

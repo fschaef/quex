@@ -5,11 +5,9 @@ The purpose of a lexical analyzer is to produce tokens as an interpretation of
 some raw data provided in an input stream. The relation between input data and
 tokens is defined by a *language*. A *language* is practically specified by a
 list of pattern-action pairs and event handlers organized in a set of modes.
-As soon as the lexer is generated, its language is immutual. The input, still
-can be specified and varried. 
-
-There are three scenarios which require input configuration, namely: construction, 
-reset, and inclusion.
+As soon as the lexer is generated its language is immutable. The input, still
+can be specified and varied at runtime.  There are three occasions which require input
+configuration or reconfiguration, namely: construction, reset, and inclusion.
 
 Construction
 ############
@@ -47,7 +45,7 @@ In C++, they are:
 The easiest way to construct a lexer is by specifying simply a file name. If
 this is not possible, a byte loader configuration may be specified. The last
 alternative is to provide memory directly for analysis. A failure in
-construction is reported in a raised error code. Thus, it is advisabel to check
+construction is reported in a raised error code. Thus, it is advisable to check
 the ``.error_code`` before actually running any analysis.
 
 A constructor is not the only means to setup an input source. As long as the

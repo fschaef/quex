@@ -124,40 +124,21 @@ A converter has the ability to adapt itself to the encoding of a file. Tradition
 a so called 'byte-order-mark' BOM at the beginning of a file conveys the
 file's encoding.  Quex provides a couple of functions to support BOM treatment.
 
-.. function:: E_ByteOrderMark quex::bom_snap(FILE* file_handle);
-.. function:: E_ByteOrderMark quex::bom_snap<T>(T* stream_handle);
+.. function:: E_ByteOrderMark quex::bom_snap(BytLoader* byte_loader);
 
-Both functions return the byte order mark found at the current position. The
-C++ stream implementation relies on templates in order to reduce requirements
-on a provided stream. The requirements on type ``T`` are 
-
-.. type:: T::pos_type
-
-   defines the type which stores the input stream position.
-
-.. type:: T::char_type
-
-   defines the type used to represent a code unit.
-
-.. function:: T::read(T::char_type* buffer, integer N);
-
-   reading 'N' elements of ``sizeof(T::char_type)`` into ``buffer``.
-
-.. function:: integer T::gcount();
-
-   delivering the number of elements during the last call to ``read()``.
-
-The helper function ``quex::bom_name(BOM)`` delivers a constant string holding
-the name of a particular BOM as provided by ``quex::bom_snap(...)``.  The pre-cooked
-conververters for ICU and IConv provide '*new*' functions that directly digest
-a BOM and initialize for conversion towards Unicode. The example below shows
-how this is done in C relying on the IConv converter.
+This functions returns the byte order mark found at the current position.
+Depending on the length, the input position is set right behind the bom.  The
+helper function ``quex::bom_name(BOM)`` delivers a constant string holding the
+name of a particular BOM as provided by ``quex::bom_snap(...)``.  The
+pre-cooked conververters for ICU and IConv provide '*new*' functions that
+directly digest a BOM and initialize for conversion towards Unicode. The
+example below shows how this is done in C relying on the IConv converter.
 
 .. code-block:: cpp
 
     FILE*              fh          = fopen("example.txt");
-    E_ByteOrderMark    bom_id      = quex_bom_snap(fh);
     quex::ByteLoader*  byte_loader = quex::ByteLoader_FILE_new(fh, true);
+    E_ByteOrderMark    bom_id      = quex_bom_snap(byte_loader);
     quex_Converter*    converter;
 
     if( bom_id == QUEX_BOM_NONE ) bom_id = QUEX_BOM_UTF_8;

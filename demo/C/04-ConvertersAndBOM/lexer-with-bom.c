@@ -19,7 +19,7 @@ main(int argc, char** argv)
     /* The lexer must be constructed AFTER the BOM-cut                        */
     quex_ByteLoader*    byte_loader = quex_ByteLoader_FILE_new(fh, true);
     /* QUEX_GNAME_LIB(Converter)*  converter   = QUEX_NAME_LIB(Converter_ICU_new)(NULL, NULL); */
-    E_ByteOrderMark     bom_id = quex_bom_snap(fh);
+    E_ByteOrderMark     bom_id = quex_bom_snap(byte_loader);
     quex_Converter*     converter;
 
     printf("Found BOM: %s\n", quex_bom_name(bom_id));

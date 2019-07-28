@@ -1551,6 +1551,7 @@ class Language(dict):
         else:                        replacements = self.type_replacements()
 
         # Namespaces
+        _, stdlib_namespace = self.standard_lib_naming()
         replacements.extend([
             ("QUEX_NAMESPACE_MAIN_OPEN",   self.NAMESPACE_OPEN(Setup.analyzer_name_space)),
             ("QUEX_NAMESPACE_MAIN_CLOSE",  self.NAMESPACE_CLOSE(Setup.analyzer_name_space)),
@@ -1558,8 +1559,8 @@ class Language(dict):
             ("QUEX_NAMESPACE_TOKEN_CLOSE", self.NAMESPACE_CLOSE(Setup.token_class_name_space)),
             ("QUEX_NAMESPACE_QUEX_OPEN",   self.NAMESPACE_OPEN(Setup._quex_lib_name_space)),
             ("QUEX_NAMESPACE_QUEX_CLOSE",  self.NAMESPACE_CLOSE(Setup._quex_lib_name_space)),
-            ("QUEX_NAMESPACE_QUEX_STDLIB_OPEN",  self.NAMESPACE_OPEN(Setup._quex_lib_name_space)),
-            ("QUEX_NAMESPACE_QUEX_STDLIB_CLOSE", self.NAMESPACE_CLOSE(Setup._quex_lib_name_space)),
+            ("QUEX_NAMESPACE_QUEX_STDLIB_OPEN",  self.NAMESPACE_OPEN(stdlib_namespace)),
+            ("QUEX_NAMESPACE_QUEX_STDLIB_CLOSE", self.NAMESPACE_CLOSE(stdlib_namespace)),
         ])
 
         # Inline
@@ -1628,9 +1629,13 @@ class Language(dict):
             return txt
 
         # StdLib Functions
-        prefix, name_space = self.standard_lib_references()
+        if Setup.standard_library_usage_f:
+            prefix, namespace = self.standard_lib_naming()
+        else:
+            prefix, namespace = self._quex_lib_prefix, self._quex_lib_name_space
+
         txt = _replace(txt, self.Match_QUEX_STD, self.Match_QUEX_GSTD,
-                       prefix, name_space)
+                       prefix, namespace)
         # Analyzer
         txt = _replace(txt, self.Match_QUEX_NAME, self.Match_QUEX_GNAME,
                        Setup.analyzer_class_name, Setup.analyzer_name_space)
@@ -1645,10 +1650,8 @@ class Language(dict):
 
         return txt
 
-    def standard_lib_references(self):
-        if   Setup.standard_library_tiny_f:  return "", Setup._quex_lib_name_space
-        elif Setup.standard_library_usage_f: return "", ["std"]
-        else:                                assert False
+    def standard_lib_naming(self):
+        return "", ["std"]
 
     def name_spaced_prefix(self, Prefix, NameSpace=None):
         if Prefix: prefix = "%s_" % Prefix

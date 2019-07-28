@@ -14,7 +14,7 @@ $$<Cpp && std-lib>-------------------------------------------------------------
 #include <cstdlib>
 #include <stdexcept>
 $$-----------------------------------------------------------------------------
-$$<C && not-tiny-std-lib>------------------------------------------------------
+$$<Cpp && not-tiny-std-lib>------------------------------------------------------
 #define __QUEX_STD_STDIN    stdin
 #define __QUEX_STD_STDERR   stderr
 #define __QUEX_STD_STDOUT   stdout

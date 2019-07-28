@@ -247,7 +247,7 @@ SETUP_INFO = {
     "count_column_number_f":          [["--no-count-columns", "--ncc"],        SetupParTypes.NEGATED_FLAG],
     "character_display":              [["--character-display"],                "utf8"],
     "pre_context_begin_of_line_implies_begin_of_stream_f": [["--not-bol-is-bos", "--nbib"], SetupParTypes.NEGATED_FLAG],
-    "post_context_end_of_line_implies_end_of_stream_f": [["--not-eol-is-eos", "--neie"], SetupParTypes.NEGATED_FLAG],
+    "post_context_end_of_line_implies_end_of_stream_f":    [["--not-eol-is-eos", "--neie"], SetupParTypes.NEGATED_FLAG],
     "path_limit_code":                [["--path-termination"],                 0x1],
     "dos_carriage_return_newline_f":  [["--no-DOS"],                           SetupParTypes.NEGATED_FLAG],
     "implement_lexeme_null_f":        [["--no-lexeme-null", "--nln"],          SetupParTypes.NEGATED_FLAG],

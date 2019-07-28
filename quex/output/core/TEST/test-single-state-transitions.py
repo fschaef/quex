@@ -152,7 +152,7 @@ main_template = """
 /* Prevent analyzer specific definition of '__quex_assert_no_passage' 
  * in 'lib/asserts'.                                                          */
 #define __quex_assert_no_passage()     assert(false)
-#include "ut/lib/quex/compatibility/stdint.h"
+#include "ut/lib/quex/types.h"
 #include "ut/lib/quex/debug_print"
 
 #include "../../../code_base/TESTS/minimum-definitions.h"
