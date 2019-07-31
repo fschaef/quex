@@ -9,6 +9,9 @@ void        task_lexer(void);
 void        task_token_receiver(void);
 void        task_system_monitor(void);
 
+void        main_startup(void);
+void        main_shutdown(void);
+
 extern uint32 aux_mutex_id;
 extern uint32 aux_msgq_id;
 extern uint32 aux_msgq_termination_id;

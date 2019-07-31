@@ -14,6 +14,7 @@ class Language(LanguageCpp):
     }
 
     INLINE = "" # "static"
+    DEFAULT_STD_LIB_NAMING =  ("", [""]) # (prefix, namespace)
 
     def __init__(self):      
         LanguageCpp.__init__(self)
@@ -73,9 +74,6 @@ class Language(LanguageCpp):
 
     def MODE_RETURN(self):
         return "self.pop_mode(&self);"
-
-    def standard_lib_naming(self):
-        return "", ["std"]
 
     def replace_base_reference(self, txt):
         return self.Match_QUEX_BASE.sub("(me->base)", txt) 

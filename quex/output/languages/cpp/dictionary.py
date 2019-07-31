@@ -78,6 +78,8 @@ class Language(dict):
     
     CODE_BASE                 = "quex/code_base/"
     LEXEME_CONVERTER_DIR      = "lib/lexeme_converter"
+
+    DEFAULT_STD_LIB_NAMING    =  ("", ["std"]) # (prefix, namespace)
                               
     INLINE                    = "inline"
     ON_AFTER_MATCH_THEN_RETURN = "FLUSH;"   
@@ -493,6 +495,8 @@ class Language(dict):
 
     def REGISTER_NAME(self, Register):
         return {
+            E_R.EndOfStreamP:    "(me->buffer.input.end_p)",
+            E_R.BufferFrontP:    "(me->buffer._memory._front)",
             E_R.InputP:          "(me->buffer._read_p)",
             E_R.InputPBeforeReload: "read_p_before_reload",
             E_R.PositionDelta:      "position_delta",
@@ -1629,11 +1633,7 @@ class Language(dict):
             return txt
 
         # StdLib Functions
-        if Setup.standard_library_usage_f:
-            prefix, namespace = self.standard_lib_naming()
-        else:
-            prefix, namespace = self._quex_lib_prefix, self._quex_lib_name_space
-
+        prefix, namespace = self.standard_lib_naming()
         txt = _replace(txt, self.Match_QUEX_STD, self.Match_QUEX_GSTD,
                        prefix, namespace)
         # Analyzer
@@ -1651,7 +1651,10 @@ class Language(dict):
         return txt
 
     def standard_lib_naming(self):
-        return "", ["std"]
+        if Setup.standard_library_usage_f and not Setup.standard_library_tiny_f:
+            return self.DEFAULT_STD_LIB_NAMING
+        else:
+            return Setup._quex_lib_prefix, Setup._quex_lib_name_space
 
     def name_spaced_prefix(self, Prefix, NameSpace=None):
         if Prefix: prefix = "%s_" % Prefix

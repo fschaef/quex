@@ -4,6 +4,8 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+.. sec_lexical_analysis
+
 Lexical Analysis
 ================
 
@@ -78,30 +80,52 @@ to be received. The process of deriving atomic chunks of meaning, such as words
 and numbers, from a stream of letters is *lexical analysis*. It is the very
 first step where information emerges from physical substance.
 
-To be able to interpret an input stream, its signalling elements must be
-ordered in some way. In other words, each signal element must have a definite
-location with respect to the signal elements in its interpretation environment.
-The most fundamental type of ordering that assigns each element a definite
-location is that of linear ordering, where each signal has a definite
-successor, respectively a predecessor. Further, an input stream must have a 
-definite beginning. The characteristics of adjacency and a definite beginning
-are a in one to one correspondence to the set of natural numbers.
+Patterns together with the location of their match may convey higher levels of
+meaning. The sequence ``30 apples: $5`` implements pattern for *number*,
+*category name*, *an associating colon*, *currency symbol*. The number
+``30`` indicates the amount of a particular category, namely ``apples``.
+The colon associates the amount with what follows, namely the price
+specified as the number ``5`` of the currency ``$``.  That is: "30 apples
+cost five dollars".  This meaning is only conveyed, if the patterns occur
+in that order. If the order is changed, the meaning may either completely
+diverge (e.g. ``5 apples: $30``), or it may loose its interpretability
+(e.g. ``30:5 $apples``). For a token to serve as an atomic chunk of
+meaning, it needs to carry its *location*, *the pattern* it matches, and
+optionally *the content* that matches the pattern.
 
+Location can only exists in an ordered structure. A set is orderable, if for
+each element there exists a procedure to determine its distinct location. From
+all possible ways to order elements, the linear line-up is the most elementary.
+It solely requires the notion of a starting element and a successor for each
+element except for the last. In a physical lineup, the procedure to find a
+successor is to consider the next geometric position in a row. In computer
+memory a successor has the memory address of the current element plus some
+constant offset.  This parallels the natural numbers in mathematics. As a
+consequence, a location in a linear lineup can be dinstincly mapped to a
+natural number: the 'position'.
+
+Lexical analysis can now be defined as a sequence of lexical analysis steps.  A
+lexical analysis step determines for a given position in the input stream a
+token that results from a matching pattern and the position where the
+subsequent lexical analysis step begins. Lexical analysis ends when after an
+analysis step, no subsequent input position can be determined. The result of
+iterative lexical analysis steps on a finite input sequence is a finite
+sequence of tokens.
 
 State Machines
 --------------
 
-This section discusses state machines. A graphical representation of an
-example state machine is shown in :numref:`fig:state-machine-students-life`.
-It displays the slightly idealized daily life of a student. His states are
-'study', 'eat', and 'sleep' as they are shown as names framed by *circles*. 
-*Arrows* between the states signify transitions between those states which are
-triggered by finite set of events. Such events are specified as *annotations to
-the arrows*, namely: the student feeling *hunger*, *fatigue*, *satiety*, and an
-alarm clock that 'buzzes'. An interpretation goes as follows. Assume, the
-student is in state *sleep*. When the alarm clock *buzz*-es, he enters state
-*study*. He continues until *hunger* emerges, or he experiences *fatigue*. The
-first event causes him to *eat* the latter causes him to *sleep*, etc.
+A graphical representation of an example state machine is shown in
+:numref:`fig:state-machine-students-life`.  It displays the slightly idealized
+daily life of a student. His states are 'study', 'eat', and 'sleep' as they are
+shown as names framed by *circles*.  *Arrows* between the states signify
+transitions between those states which are triggered by finite set of events.
+Such events are specified as *annotations to the arrows*, namely: the student
+feeling *hunger*, *fatigue*, *satiety*, and an alarm clock that 'buzzes'. An
+interpretation goes as follows. Assume, the student is in state *sleep*. When
+the alarm clock *buzz*-es, he enters state *study*. He continues until *hunger*
+emerges, or he experiences *fatigue*. The first event causes him to *eat* the
+latter causes him to *sleep*, etc.
 
 .. _fig:state-machine-students-life:
 

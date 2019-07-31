@@ -13,6 +13,13 @@ $$<Cpp && std-lib>-------------------------------------------------------------
 #include <cstdio>   
 #include <cstdlib>
 #include <stdexcept>
+#include <new>
+$$-----------------------------------------------------------------------------
+$$<not-std-lib>----------------------------------------------------------------
+namespace std {
+/* Placement new (otherwise implemented in standard header '<new>')          */
+inline void* operator new (std::size_t size, void* address) { (void)size; return address;};
+}
 $$-----------------------------------------------------------------------------
 $$<Cpp && not-tiny-std-lib>------------------------------------------------------
 #define __QUEX_STD_STDIN    stdin
@@ -27,6 +34,7 @@ $$<C && std-lib>---------------------------------------------------------------
 #include <stdio.h>
 #include <stdlib.h>
 $$-----------------------------------------------------------------------------
+
 $$<C && not-tiny-std-lib>------------------------------------------------------
 #define __QUEX_STD_STDIN    stdin
 #define __QUEX_STD_STDERR   stderr

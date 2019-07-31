@@ -1,3 +1,6 @@
+#ifndef QUEX_INCLUDE_GUARD__QUEX__TINY_STDLIB_I
+#define QUEX_INCLUDE_GUARD__QUEX__TINY_STDLIB_I
+
 $$INC: quex/types.h$$
 
 #ifdef     QUEXLIB_SETTING_MEMORY_ALLOCATION_POOL_BLOCK_N_EXT
@@ -312,3 +315,5 @@ self_MemPool_statistic_add(ptrdiff_t AddedChunkN, size_t SearchStepN)
 #endif
 
 QUEX_NAMESPACE_QUEX_STDLIB_CLOSE
+
+#endif /* QUEX_INCLUDE_GUARD__QUEX__TINY_STDLIB_I */

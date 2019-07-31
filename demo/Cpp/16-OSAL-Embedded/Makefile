@@ -1,35 +1,32 @@
 all: lexer
 
-FLAGS_OSAL := -Iosal/build/inc \
-			  -Iosal/src/os/inc \
-              -Wno-int-to-pointer-cast \
+FLAGS := -ggdb \
+         -I. -I./osal/build/inc -I./osal/src/os/inc \
+         -Wall -Werror \
+         -Wno-int-to-pointer-cast 
 
-CPP := g++ -ggdb -c -I. -Wall -Werror $(FLAGS_OSAL) # -ffunction-sections -fdata-sections # -nodefaultlibs -nostdlib
-CC  := gcc -ggdb -c -I. -Wall -Werror -Wno-pointer-to-int-cast $(FLAGS_OSAL) # -ffunction-sections -fdata-sections # -nodefaultlibs -nostdlib
-LD  := g++ -ggdb                                    # -nostdlib # -Wl,--gc-sections,--print-gc-sections # 
+# OPT_FLAGS  := -ffunction-sections -fdata-sections -nodefaultlibs -nostdli
+
+CPP := g++ -c $(FLAGS)                          # $(OPT_FLAGS)
+CC  := gcc -c $(FLAGS) -Wno-pointer-to-int-cast # $(OPT_FLAGS)
+LD  := g++ -ggdb                                    
 
 # Lexer _______________________________________________________________________
 #
 tiny/tiny.cpp: tiny.qx
-	quex -i tiny.qx -o tiny --tiny-stdlib # --debug-original-paths 
+	quex -i tiny.qx -o tiny --tiny-stdlib
 
 lexer: main.o tasks.o auxiliary.o tiny.o libOsalTiny.a
 	$(LD) $^ -lpthread -lrt -ldl -o $@ 
 
-%.o: %.cpp osal tiny/tiny.cpp
+%.o: %.cpp tiny/tiny.cpp osal
 	$(CPP) $< -o $@ 
 
 %.o: tiny/%.cpp       osal 
 	$(CPP) $< -o $@ 
 
-%.E: %.cpp tiny/tiny.cpp osal
-	$(CPP) -E $(FLAGS_OSAL) $< -o $@ 
-
-tiny.E: tiny/tiny.cpp osal
-	$(CPP) -E $(FLAGS_OSAL) $< -o $@ 
-
 # OSAL ________________________________________________________________________
-# (is compiled as 'C' code!)
+#
 osal:
 	7z x ../../C/16-OSAL-Embedded/osal-mini.7z -o./
 
@@ -46,14 +43,14 @@ osal/src/bsp/pc-linux/src/bsp_start.c:  osal
 osal/src/bsp/pc-linux/src/bsp_voltab.c: osal
 
 %.o: osal/src/os/posix/%.c 
-	$(CC) -c $(FLAGS_OSAL) $< -o $@
+	$(CC) -c $(FLAGS) $< -o $@
 
 %.o: osal/src/bsp/pc-linux/src/%.c 
-	$(CC) -c $(FLAGS_OSAL) $< -o $@
+	$(CC) -c $(FLAGS) $< -o $@
 
 libOsalTiny.a: osal $(OSAL_OBJS)
 	ar rcs $@ $(OSAL_OBJS)
 
 #______________________________________________________________________________
 clean:
-	rm -rf lexer build *.o *.a osal *.E tiny
+	rm -rf lexer tiny/ build *.o *.a osal

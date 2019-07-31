@@ -40,7 +40,7 @@
 [OK   ] received: 'SPACE '
 [OK   ] received: 'SPACE '
 [OK   ] received: '<TERMINATION> '
-[OK   ] Tasks deleted; OS_ApplicationShutdown() initiated.
+[OK   ] Tasks, message queues, mutex deleted; OS_ApplicationShutdown() initiated.
 [START] OS_Application_Startup()
 [START] 'task_lexer'
 [START] 'task_system_monitor'

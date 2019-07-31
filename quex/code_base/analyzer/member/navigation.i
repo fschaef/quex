@@ -23,14 +23,14 @@ QUEX_NAME(MF_seek)(QUEX_TYPE_ANALYZER* me, const QUEX_TYPE_STREAM_POSITION Chara
 }
 
 QUEX_INLINE void    
-QUEX_NAME(MF_seek_forward)(QUEX_TYPE_ANALYZER* me, const ptrdiff_t LexatomN)
+QUEX_NAME(MF_seek_forward)(QUEX_TYPE_ANALYZER* me, ptrdiff_t LexatomN)
 {
     QUEX_LEXEME_TERMINATING_ZERO_UNDO(&me->buffer);
     QUEX_NAME(Buffer_seek_forward)(&me->buffer, (ptrdiff_t)LexatomN);
 }
 
 QUEX_INLINE void    
-QUEX_NAME(MF_seek_backward)(QUEX_TYPE_ANALYZER* me, const ptrdiff_t LexatomN)
+QUEX_NAME(MF_seek_backward)(QUEX_TYPE_ANALYZER* me, ptrdiff_t LexatomN)
 {
     QUEX_LEXEME_TERMINATING_ZERO_UNDO(&me->buffer);
     QUEX_NAME(Buffer_seek_backward)(&me->buffer, (ptrdiff_t)LexatomN);

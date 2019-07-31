@@ -1,13 +1,20 @@
+..
+  Documentation for Quex; http://quex.sourceforge.net
+  Documentation License: Creative Commons BY-NC-ND
+  (C) 2005-2019 Frank-Rene Schaefer; 
+..
+
 Stream Navigation
 =================
 
-A single step of lexical analysis consists of 
-
-From the lexer's prespective, each lexatom is associated with a position in the
-input stream. The result of a lexical analysis step is uniquely defined by the
-*language*, i.e.  the mode in which it acts, and the start position in the
-input stream. The position of the lexatom from where to start the next analysis
-step can be influenced by the following member function pointers in C.
+Section :ref:`sec_lexical_analysis` introduced the concept of a lexical analysis
+step as the procedure that determines a token for a given position in the input
+stream. The position of a lexatom is given as a natural number. Navigating in the
+input stream means to set the position of the initial lexatom of the subsequent
+lexical analysis step. The interactions to implement navigation on lexatom-index
+level can be complex in the context of byte loaders and converters. The complete
+handling of this, however, happens behind the facade of very few interface
+functions, as they are the following:
 
 .. code-block:: cpp
 
@@ -34,5 +41,11 @@ terminating zero in the buffer and set the terminating zero to the newly set
 position. Upon the beginning of the next analysis step, the zero-ing is undone
 automatically.
 
+The result of a lexical analysis step is uniquely defined by the *language*,
+i.e.  the *mode* in which it acts, and the start position in the input
+stream. By setting the lexer at a given position in a given mode allows to
+dynamically analyse sub-sequences of the input stream. This is, for example,
+interesting for text editors that re-highlight content which has been
+changed by the user.
 
 

@@ -20,12 +20,15 @@ if [[ "$1" = "--hwut-info" ]]; then
     echo "Main data member consistency for C and C++;"
     exit
 fi
-tmpC=$(mktemp)
-tmpCpp=$(mktemp)
 
-awk 'BEGIN{ok=0} /\$\$MF/ { print; }' $QUEX_PATH/quex/code_base/analyzer/TXT-C > $tmpC
+##tmpC=$(mktemp)
+##tmpCpp=$(mktemp)
+tmpC=tmpC.txt
+tmpCpp=tmpCpp.txt
 
-awk 'BEGIN{ok=0} /\$\$MF/ { print; }' $QUEX_PATH/quex/code_base/analyzer/TXT-Cpp > $tmpCpp
+awk 'BEGIN{ok=0} /\$\$MF/ { print; }' $QUEX_PATH/quex/code_base/analyzer/TXT-C | sed -s 's/ [ ]*/ /g' > $tmpC
+
+awk 'BEGIN{ok=0} /\$\$MF/ { print; }' $QUEX_PATH/quex/code_base/analyzer/TXT-Cpp | sed -e 's/nullptr/0/g; s/ [ ]*/ /g;' > $tmpCpp
 
 echo "(*) Check: extracted content != 0  (else verdict 'same' is meaningless)"
 echo "(($(wc $tmpC -l   | cut -f 1 -d ' ')))"

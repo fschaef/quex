@@ -25,6 +25,9 @@ TaskTableEntry task_table[] = {
 };
 
 extern "C" void OS_Application_Startup(void)
+{ main_startup(); }
+
+void main_startup(void)
 {
     uint32 status = 0;
     TaskTableEntry* task;
@@ -73,3 +76,25 @@ extern "C" void OS_Application_Startup(void)
 
     OS_printf("[DONE ] OS_Application_Startup()\n");
 }
+
+void 
+main_shutdown(void)
+{
+    uint32 task_id;
+
+    /* Tasks must be deleted manually.
+     * Otherwise => Risk of memory leaks in case not 'warm restart'           */
+    OS_ApplicationShutdown(TRUE);
+    OS_TaskGetIdByName(&task_id, "task_lexer");
+    OS_TaskDelete(task_id);
+    OS_TaskGetIdByName(&task_id, "task_token_receiver");
+    OS_TaskDelete(task_id);
+
+    OS_QueueDelete(aux_msgq_id);
+    OS_QueueDelete(aux_msgq_termination_id);
+
+    OS_MutSemDelete(aux_mutex_id);
+    OS_printf("[OK   ] Tasks, message queues, mutex deleted; OS_ApplicationShutdown() initiated.\n");
+    OS_TaskExit();
+}
+

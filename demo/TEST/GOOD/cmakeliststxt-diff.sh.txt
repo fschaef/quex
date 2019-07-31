@@ -14,4 +14,5 @@
   [OK]   13-MultipleLexers/CMakeLists.txt (59 lines)
   [OK]   14-MultipleLexersSameToken/CMakeLists.txt (67 lines)
   [OK]   15-FuzzyMatch/CMakeLists.txt (50 lines)
-<terminated 16>
+  [OK]   16-OSAL-Embedded/CMakeLists.txt (61 lines)
+<terminated 17>

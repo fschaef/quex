@@ -13,5 +13,6 @@
   [OK]   12-EngineEncoding/Makefile (54 lines)
   [OK]   13-MultipleLexers/Makefile (33 lines)
   [OK]   14-MultipleLexersSameToken/Makefile (31 lines)
-  [OK]   15-FuzzyMatch/Makefile (18 lines)
-<terminated 16>
+  [OK]   15-FuzzyMatch/Makefile (22 lines)
+  [OK]   16-OSAL-Embedded/Makefile (54 lines)
+<terminated 17>

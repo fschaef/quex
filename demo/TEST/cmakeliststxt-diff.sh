@@ -20,7 +20,7 @@ count=0
 cpp_dir="../Cpp/"
 c_dir="../C/"
 demo_directories=$(ls ../C/[0-9][0-9]* -d | sort)
-## demo_directories=$(echo ../C/14*)                       ## DEBUG: uncomment this.
+## demo_directories=$(echo ../C/16*)                       ## DEBUG: uncomment this.
 
 function compare_CMakeListsTxts {
     subdir=$1
@@ -28,7 +28,14 @@ function compare_CMakeListsTxts {
     cpp_CMakeListsTxt=$cpp_dir/$subdir/CMakeLists.txt
     c_tmp=$(mktemp)
     cpp_tmp=$(mktemp)
-    if [[ "$subdir" =~ "14" ]]; then
+    if [[ "$subdir" =~ "16" ]]; then
+         cat $c_CMakeListsTxt   | sed -e 's/-Wno-pointer-to-int-cast//g; s/ )/)/g; s/  / /g;' \
+                                | grep -v "7z"                                                > prepaded_C.txt
+         cat $cpp_CMakeListsTxt | sed -e 's/-Wno-pointer-to-int-cast//g; s/ )/)/g; s/  / /g;' \
+                                | grep -v "7z"                                                > prepaded_Cpp.txt
+         c_CMakeListsTxt=prepaded_C.txt
+         cpp_CMakeListsTxt=prepaded_Cpp.txt
+    elif [[ "$subdir" =~ "14" ]]; then
          cat $c_CMakeListsTxt   | grep -v A_B_C | grep -ve '--token-class' > prepaded_C.txt
          cat $cpp_CMakeListsTxt | sed -e 's/max\/Lexer/max\/max/g'  \
                            | sed -e 's/moritz\/Lexer/moritz\/moritz/g'  \
@@ -37,8 +44,7 @@ function compare_CMakeListsTxts {
                            | sed -e 's/::/_/g'                             > prepaded_Cpp.txt
          c_CMakeListsTxt=prepaded_C.txt
          cpp_CMakeListsTxt=prepaded_Cpp.txt
-    fi
-    if [[ "$subdir" =~ "13" ]]; then
+    elif [[ "$subdir" =~ "13" ]]; then
          cat $cpp_CMakeListsTxt | sed -e 's/lexer:://g' > prepaded_Cpp.txt
          cpp_CMakeListsTxt=prepaded_Cpp.txt
     fi
@@ -46,8 +52,8 @@ function compare_CMakeListsTxts {
     cat $cpp_CMakeListsTxt | grep -v A_B_C | sed -e 's/\.\([chy]\)pp/\.\1/g' | sed -e 's/\.h//g' > $cpp_tmp
     helper_diff $c_tmp $cpp_tmp $subdir/CMakeLists.txt
 
-    rm -rf $c_tmp $cpp_tmp prepaded_Cpp.txt prepaded_C.txt ## DEBUG: comment this
-    ## echo $c_tmp $cpp_tmp                                ## DEBUG: uncomment this.
+rm -rf $c_tmp $cpp_tmp prepaded_Cpp.txt prepaded_C.txt ## DEBUG: comment this
+## echo "vimdiff $c_tmp $cpp_tmp"                                ## DEBUG: uncomment this.
 }
 
 for subdir in $demo_directories; do compare_CMakeListsTxts $(basename $subdir); done

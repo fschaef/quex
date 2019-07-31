@@ -7,16 +7,12 @@ Next Release:
 ()  remove 'on_n_dedent' => shall be 'on_dedent'
 ()  Check uniqueness of tag definitions
 ()  Or-able post-contexts: provide parser infrastructure.
-()  Move LexatomConverters to 'libQuex'
 ()  Sepearate SeAccept --> SeAccept, SeStoreInputPosition, SeRestoreInputPosition
 ()  Make 'E_R.Accepter' --> list of if-else
 ()  Type definitions in C++: inside class, e.g. Lexer::lexatom_t
                         C:   with prefix, e.g. Lexer_lexatom_t
 ()  Template compression: Define number of desired states
-()  Provide 'new' support instead of '*_new' functions in C++ for ByteLoader.
-()  Provide 'new' support instead of '*_new' functions in C++ for Converter.
-(w) ByteLoader_stream based on 'std::basic_istream'
-(/) Enable 'imbue' on byte loader 'stream'
+()  Reflect on placement 'new' implemented in tiny-stdlib, or what?
 (w)  Documentation, Documentation, Documentation 
      () Pictures and references.
      (/) Chapter: Make It!
@@ -39,6 +35,9 @@ Next Release:
         (/) indentation count
         (/) precedence
         (w) pitfalls
+(/) Move LexatomConverters to 'libQuex'
+(/) ByteLoader_stream based on 'std::basic_istream'
+(/) Enable 'imbue' on byte loader 'stream'
 (/) Parallelized Unit Tests run in about 6min now.
 (/) Or-able post-contexts: let client code cope with with it (parse_multi_results())
 (/) new commands 'First', 'NotFirst', 'Prolix', 'InnerProlix'

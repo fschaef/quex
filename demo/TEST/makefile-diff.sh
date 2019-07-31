@@ -20,7 +20,7 @@ count=0
 cpp_dir="../Cpp/"
 c_dir="../C/"
 demo_directories=$(ls ../C/[0-9][0-9]* -d | sort)
-## demo_directories=$(echo ../C/14*) ## DEBUG uncomment this!
+# demo_directories=$(echo ../C/16*) ## DEBUG uncomment this!
 
 function compare_Makefiles {
     subdir=$1
@@ -28,7 +28,13 @@ function compare_Makefiles {
     cpp_Makefile=$cpp_dir/$subdir/Makefile
     c_tmp=$(mktemp)
     cpp_tmp=$(mktemp)
-    if [[ "$subdir" =~ "14" ]]; then
+    if [[ "$subdir" =~ "16" ]]; then
+         cat $c_Makefile   | sed -e 's/-Wno-pointer-to-int-cast//g'  \
+                           | grep -v 7z                             > prepaded_C.txt
+         cat $cpp_Makefile | grep -v "CC *:" | grep -v "7z" | sed -e 's/CPP/CC/g' > prepaded_Cpp.txt
+         c_Makefile=prepaded_C.txt
+         cpp_Makefile=prepaded_Cpp.txt
+    elif [[ "$subdir" =~ "14" ]]; then
          cat $c_Makefile   | grep -v A_B_C | grep -ve '--token-class' > prepaded_C.txt
          cat $cpp_Makefile | sed -e 's/max\/Lexer/max\/max_Lexer/g'  \
                            | sed -e 's/moritz\/Lexer/moritz\/moritz_Lexer/g'  \
@@ -37,8 +43,7 @@ function compare_Makefiles {
                            | sed -e 's/::/_/g'                        > prepaded_Cpp.txt
          c_Makefile=prepaded_C.txt
          cpp_Makefile=prepaded_Cpp.txt
-    fi
-    if [[ "$subdir" =~ "13" ]]; then
+    elif [[ "$subdir" =~ "13" ]]; then
          cat $cpp_Makefile | sed -e 's/lexer:://g' > prepaded_Cpp.txt
          cpp_Makefile=prepaded_Cpp.txt
     fi

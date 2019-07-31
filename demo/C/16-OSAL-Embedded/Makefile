@@ -1,19 +1,19 @@
 all: lexer
 
-OSAL_DIR   := ./osal
+FLAGS := -ggdb \
+         -I. -I./osal/build/inc -I./osal/src/os/inc \
+         -Wall -Werror \
+         -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast
 
-FLAGS_OSAL := -I$(OSAL_DIR)/build/inc \
-			  -I$(OSAL_DIR)/src/os/inc \
-              -Wno-int-to-pointer-cast \
-		      -Wno-pointer-to-int-cast 
+# OPT_FLAGS  := -ffunction-sections -fdata-sections -nodefaultlibs -nostdli
 
-CC := gcc -ggdb -c -I. -Wall -Werror $(FLAGS_OSAL) # -ffunction-sections -fdata-sections # -nodefaultlibs -nostdlib
-LD := gcc -ggdb # -nostdlib # -Wl,--gc-sections,--print-gc-sections # 
+CC := gcc -c $(FLAGS) # $(OPT_FLAGS)
+LD := gcc -ggdb
 
 # Lexer _______________________________________________________________________
 #
 tiny/tiny.c: tiny.qx
-	quex -i tiny.qx -o tiny --language C --tiny-stdlib --debug-original-paths
+	quex -i tiny.qx -o tiny --tiny-stdlib --language C
 
 lexer: main.o tasks.o auxiliary.o tiny.o libOsalTiny.a
 	$(LD) $^ -lpthread -lrt -ldl -o $@ 
@@ -23,9 +23,6 @@ lexer: main.o tasks.o auxiliary.o tiny.o libOsalTiny.a
 
 %.o: tiny/%.c        osal 
 	$(CC) $< -o $@ 
-
-%.E: %.c
-	$(CC) -E $< -o $@ 
 
 # OSAL ________________________________________________________________________
 #
@@ -45,10 +42,10 @@ osal/src/bsp/pc-linux/src/bsp_start.c:  osal
 osal/src/bsp/pc-linux/src/bsp_voltab.c: osal
 
 %.o: osal/src/os/posix/%.c 
-	$(CC) -c $(FLAGS_OSAL) $< -o $@
+	$(CC) -c $(FLAGS) $< -o $@
 
 %.o: osal/src/bsp/pc-linux/src/%.c 
-	$(CC) -c $(FLAGS_OSAL) $< -o $@
+	$(CC) -c $(FLAGS) $< -o $@
 
 libOsalTiny.a: osal $(OSAL_OBJS)
 	ar rcs $@ $(OSAL_OBJS)

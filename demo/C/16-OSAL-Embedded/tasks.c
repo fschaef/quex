@@ -102,7 +102,6 @@ task_system_monitor(void)
 {   
     uint8  tmp; 
     uint32 size;
-    uint32 task_id;
 
     OS_TaskRegister();
     OS_printf("[START] 'task_system_monitor'\n");
@@ -114,14 +113,6 @@ task_system_monitor(void)
         OS_TaskDelay(50);
     }
 
-    /* Tasks must be deleted manually.
-     * Otherwise => Risk of memory leaks in case not 'warm restart'           */
-    OS_ApplicationShutdown(TRUE);
-    OS_TaskGetIdByName(&task_id, "task_lexer");
-    OS_TaskDelete(task_id);
-    OS_TaskGetIdByName(&task_id, "task_token_receiver");
-    OS_TaskDelete(task_id);
-    OS_printf("[OK   ] Tasks deleted; OS_ApplicationShutdown() initiated.\n");
-    OS_TaskExit();
+    main_shutdown();
 }
 

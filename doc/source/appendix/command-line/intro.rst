@@ -666,10 +666,11 @@ Default: false (disabled)
 
 Default: false (disabled)
 
-.. cmdoption:: --no-lib-std, --nostdlib, --nsl 
+.. cmdoption:: --no-stdlib, --nostdlib, --nsl 
 
     This option disables the usage of the Standard C/C++ library. It may be used for minimal dependency 
-    lexical analyzers.  
+    lexical analyzers. This option implies that memory management has to be provided 
+    externally (--extern-memory-management).  
 
     
 
@@ -1241,7 +1242,31 @@ Default: false (disabled)
 
     
 
-The aforementioned options are solely provided for core developers who desire to work on the internal 
-Quex core.  
+In case, that no standard library is present, the usage of standard headers may be omitted. Further, 
+Quex provides a minimalist implementation of standard library functions, so that the 
+lexer may be lonestanding. These options are available by means of the following flags.  
+
+.. cmdoption:: --no-stdlib, --nostdlib, --nsl 
+
+    If set, no standard library headers are included. The standard functions, though, need to be 
+    implemented. No standard library function is declared, but the generated code still references 
+    them. Their declaration should be done in a ``header`` section, or the Quex's tiny 
+    standard library must be used.  
+
+    
+
+Default: true (not disabled)
+
+.. cmdoption:: --tiny-stdlib, --tsl 
+
+    This implies the usage of Quex's simplistic implementation of Standard Library functions. 
+    It is considered to be useful in enmbedded systems where the operation system's 
+    functionality is minimal. A 'printf' function is not provided. The tiny standard 
+    library lives in the namespace of 'libQuex'. That is, by default all functions in C 
+    have the prefix 'quex_' and in C++, they are located in 'quex::'.  
+
+    
+
+Default: false (disabled)
 
 

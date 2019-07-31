@@ -161,8 +161,8 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$LEXER_CLAS
     $$MF: QUEX_TYPE_STREAM_POSITION  tell()$$
 
     $$MF: void seek(const QUEX_TYPE_STREAM_POSITION LexatomIndex)$$
-    $$MF: void seek_forward(const ptrdiff_t LexatomN)$$
-    $$MF: void seek_backward(const ptrdiff_t LexatomN)$$
+    $$MF: void seek_forward(ptrdiff_t LexatomN)$$
+    $$MF: void seek_backward(ptrdiff_t LexatomN)$$
     $$MF: void undo()$$
     $$MF: void undo_n(ptrdiff_t LexatomN)$$
 

@@ -55,9 +55,8 @@ List off differing files: (no output is good output)
 [OK]      15-FuzzyMatch.sh--dna_statistics.txt
 [OK]      15-FuzzyMatch.sh--spelling.txt
 [OK]      15-FuzzyMatch.sh--vowel_tolerance.txt
+[OK]      16-OSAL-Embedded.sh.txt
 
 <terminated>
-
-
 
 

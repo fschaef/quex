@@ -926,9 +926,26 @@ Option("quex_lib", None,
        The specification format is the same as for the analyzer class.
        """),
 """
-The aforementioned options are solely provided for core developers who desire
-to work on the internal Quex core.
-"""
+In case, that no standard library is present, the usage of standard headers may be
+omitted. Further, Quex provides a minimalist implementation of standard library
+functions, so that the lexer may be lonestanding. These options are available by
+means of the following flags.
+""",
+Option("standard_library_usage_f", None,
+       """
+       If set, no standard library headers are included. The standard functions, though,
+       need to be implemented. No standard library function is declared, but the generated
+       code still references them. Their declaration should be done in a ``header`` section,
+       or the Quex's tiny standard library must be used.
+       """),
+Option("standard_library_tiny_f", None,
+       """
+       This implies the usage of Quex's simplistic implementation of Standard Library
+       functions. It is considered to be useful in enmbedded systems where the operation
+       system's functionality is minimal. A 'printf' function is not provided. The tiny
+       standard library lives in the namespace of 'libQuex'. That is, by default all
+       functions in C have the prefix 'quex_' and in C++, they are located in 'quex::'.
+       """),
 ]
 
 ### command_line_option_doc = [

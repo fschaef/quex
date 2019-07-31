@@ -141,17 +141,18 @@ public:
     { id = ID; content.who_is_that = Value0; }
 
 
-    public:
+public:
 #   define self (*this)
 
 #   undef  self
 
-    private:
-        friend void MeinToken_copy(MeinToken*       __this, 
-                                         const MeinToken* That);
-        friend bool MeinToken_take_text(MeinToken*             __this, 
-                                              const QUEX_TYPE_LEXATOM*  Begin, 
-                                              const QUEX_TYPE_LEXATOM*  End);
+private:
+    friend void MeinToken_construct(MeinToken* __this);
+    friend void MeinToken_copy(MeinToken*       __this, 
+                                     const MeinToken* That);
+    friend bool MeinToken_take_text(MeinToken*             __this, 
+                                          const QUEX_TYPE_LEXATOM*  Begin, 
+                                          const QUEX_TYPE_LEXATOM*  End);
 };
 
 QUEX_NAMESPACE_TOKEN_CLOSE
@@ -232,8 +233,8 @@ MeinToken::operator=(const MeinToken& That)
 QUEX_INLINE void
 QUEX_NAME_TOKEN(construct)(MeinToken* __this)
 {
-    /* Explicit constructor call by 'placement new' */
-    new ((void*)__this) MeinToken;
+    /* Explicit default constructor call via 'placement new' */
+    ::new ((void*)__this) MeinToken();
 }
 
 QUEX_INLINE void

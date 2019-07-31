@@ -7,7 +7,8 @@ from   quex.engine.analyzer.door_id_address_label  import DoorID
 from   quex.engine.operations.operation_list       import OpList, Op
 from   quex.engine.misc.tools                      import typed
 from   quex.blackboard import setup as Setup
-from   quex.constants  import E_IncidenceIDs, \
+from   quex.constants  import E_R, \
+                              E_IncidenceIDs, \
                               E_StateIndices
 
 class Processor(object):
@@ -164,17 +165,40 @@ class FSM_State(Processor):
                 on_failure_door_id = DoorID.incidence(E_IncidenceIDs.END_OF_STREAM, 
                                                       self.entry.dial_db)
 
+        # (*) 'before_reload_op_list' checks whether the input pointer really stands
+        #     on a border. If not transition target of 'buffer_limit_code' is entered.
+        before_reload_op_list = self.handle_transition_on_buffer_limit_code(TheAnalyzer.engine_type.is_FORWARD(), 
+                                                                            BeforeReloadOpList)
+
         # (3) Create 'Door from X' in Reloader
         assert on_failure_door_id != on_success_door_id
         reload_door_id = reload_state.add_state(self.index, 
                                                 on_success_door_id, 
                                                 on_failure_door_id, 
-                                                BeforeReloadOpList)
-
+                                                before_reload_op_list)
+        
         # (4) Adapt transition map: BUFFER LIMIT CODE --> reload_door_id
         #
         self.transition_map.set_target(Setup.buffer_limit_code, reload_door_id)
         return
+
+    def handle_transition_on_buffer_limit_code(self, ForwardF, BeforeReloadOpList):
+        """If there is a state transition to another state on the buffer limit code,
+        then only transition to reload state, if the input pointer really stands on
+        the border (buffer front or end of stream).
+
+        RETURNS: New 'before_reload_op_list'
+        """
+        target_door_id = self.transition_map.get_target(Setup.buffer_limit_code)
+        if not target_door_id: return BeforeReloadOpList
+
+        if ForwardF: border_p = E_R.EndOfStreamP
+        else:        border_p = E_R.BufferFrontP
+
+        if not BeforeReloadOpList: result = []
+        else:                      result = list(BeforeReloadOpList)
+        result.insert(0, Op.GotoDoorIdIfInputPNotEqualPointer(target_door_id, border_p))
+        return OpList.from_iterable(result)
 
     def get_string_array(self, InputF=True, EntryF=True, TransitionMapF=True, DropOutF=True):
         txt = [ "State %s:\n" % repr(self.index).replace("L", "") ]

@@ -40,7 +40,7 @@ add_library(libOsalTiny
             ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/bsp/pc-linux/src/bsp_start.c
             ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/bsp/pc-linux/src/bsp_voltab.c)
 
-target_compile_options(libOsalTiny PUBLIC -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast)
+target_compile_options(libOsalTiny PRIVATE -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast)
 
 add_custom_command(
     OUTPUT  ${CMAKE_CURRENT_SOURCE_DIR}/osal/src/os/posix/osfileapi.c
