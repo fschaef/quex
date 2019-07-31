@@ -13,28 +13,9 @@ Next Release:
                         C:   with prefix, e.g. Lexer_lexatom_t
 ()  Template compression: Define number of desired states
 ()  Reflect on placement 'new' implemented in tiny-stdlib, or what?
-(w)  Documentation, Documentation, Documentation 
-     () Pictures and references.
-     (/) Chapter: Make It!
-     (/) Chapter: Basic Concepts
-        (/)  Documentation '\plot' in define section
-        (/)  Documentation '\run' in define section
-     (/) Chapter: Syntax Introduction
-     (W) Regular Expressions
-        (/) Context-Free REs
-        (/) Edit-Distance (Fuzzy Matches)
-     (w) Chapter on Algebra and Arithmetic
-        (/) DFA Basic Algebra
-        (/) Anti-Pattern
-        (/) Cut/Concatenate arithmetic
-     (w) Modes
-        (/) Actions (send, goto, brief, keyword_list, source code)
-        (/) Intro rewrite
-        (/) Event handlers 
-        (/) line column counting
-        (/) indentation count
-        (/) precedence
-        (w) pitfalls
+()  UTs for tiny stdlib.
+()  Add UTs where the buffer limit code is actually a valid lexatom.
+(/) Remove absolute sentinels / check on buffer border pointer 
 (/) Move LexatomConverters to 'libQuex'
 (/) ByteLoader_stream based on 'std::basic_istream'
 (/) Enable 'imbue' on byte loader 'stream'
