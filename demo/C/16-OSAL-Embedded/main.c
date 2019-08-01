@@ -24,6 +24,8 @@ TaskTableEntry task_table[] = {
     { (uint32)-1, "task_system_monitor", task_system_monitor, &stack_task_system_monitor[0], STACK_SIZE_IN_4BYTE, 101 },
 };
 
+#define foreach_task(T) for((T)=&task_table[0]; (T)!=&task_table[3]; ++(T))
+
 void OS_Application_Startup(void)
 { main_startup(); }
 
@@ -65,8 +67,7 @@ void main_startup(void)
 
     /* Tasks ___________________________________________________________________
      *                                                                        */
-    for(task = &task_table[0]; 
-        task != &task_table[sizeof(task_table)/sizeof(TaskTableEntry)]; ++task) {
+    foreach_task(task) {
         status = OS_TaskCreate(&task->id, task->name, task->function_p, task->stack_p, task->stack_size, task->priority, 0);
         OS_printf("[%s] initiated '%s'\n", status == OS_SUCCESS ? "OK   " : "FAIL ", task->name);
     }
@@ -77,21 +78,28 @@ void main_startup(void)
 void 
 main_shutdown(void)
 {
-    uint32 task_id;
+    uint32          thisId = (uint32)OS_TaskGetId();
+    OS_task_prop_t  dummy;
+    bool            done_f = true;
+    TaskTableEntry* task;
 
-    /* Tasks must be deleted manually.
-     * Otherwise => Risk of memory leaks in case not 'warm restart'           */
-    OS_ApplicationShutdown(TRUE);
-    OS_TaskGetIdByName(&task_id, "task_lexer");
-    OS_TaskDelete(task_id);
-    OS_TaskGetIdByName(&task_id, "task_token_receiver");
-    OS_TaskDelete(task_id);
+    /* All tasks received a termination signal. Wait until other tasks exited.*/
+    while( 1 + 1 == 2 ) {
+        done_f = true;
+        foreach_task(task) {
+            if( thisId != task->id && OS_TaskGetInfo(task->id, &dummy) == OS_SUCCESS) { 
+                done_f = false; break; 
+            }
+        }
+        if( done_f ) break;
+        OS_TaskDelay(10);
+    }
 
     OS_QueueDelete(aux_msgq_id);
     OS_QueueDelete(aux_msgq_termination_id);
 
     OS_MutSemDelete(aux_mutex_id);
     OS_printf("[OK   ] Tasks, message queues, mutex deleted; OS_ApplicationShutdown() initiated.\n");
-    OS_TaskExit();
-}
 
+    OS_TaskExitAndShutdown();
+}

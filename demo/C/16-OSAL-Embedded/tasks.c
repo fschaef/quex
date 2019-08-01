@@ -31,6 +31,7 @@ task_lexer(void)
         OS_printf("[FAIL ] task_lexer: failed to open file './ram0/example.txt'\n");
         OS_printf("[FAIL ] task_lexer: program must be called from inside directory '16-OSALEmbedded'.\n");
         aux_send_token_termination_forced();
+        OS_TaskExit();
         return;
     }
 
@@ -61,6 +62,8 @@ task_lexer(void)
         }
     } 
     tiny_destruct(&tlex);
+    OS_printf("[EXIT ] task_lexer\n");
+    OS_TaskExit();
 }
 
 void 
@@ -95,6 +98,8 @@ task_token_receiver(void)
     CALL((OS_QueuePut(aux_msgq_termination_id, (void*)&token.text[0], 1, 0)));
 
     tiny_Token_destruct(&token);
+    OS_printf("[EXIT ] task_token_receiver\n");
+    OS_TaskExit();
 }
 
 void 
@@ -112,7 +117,7 @@ task_system_monitor(void)
         aux_memory_statistic();
         OS_TaskDelay(50);
     }
-
+    OS_printf("[EXIT ] task_system_monitor\n");
     main_shutdown();
 }
 

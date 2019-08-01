@@ -58,6 +58,8 @@ task_lexer(void)
             break;
         }
     } 
+    OS_printf("[EXIT ] task_lexer\n");
+    OS_TaskExit();
 }
 
 extern "C" void 
@@ -90,6 +92,8 @@ task_token_receiver(void)
 
     /* Inform 'task_system_monitor' about termination, so it may leave. */
     CALL((OS_QueuePut(aux_msgq_termination_id, (void*)&token.text[0], 1, 0)));
+    OS_printf("[EXIT ] task_token_receiver\n");
+    OS_TaskExit();
 }
 
 extern "C" void 
@@ -107,7 +111,7 @@ task_system_monitor(void)
         aux_memory_statistic();
         OS_TaskDelay(50);
     }
-
+    OS_printf("[EXIT ] task_system_monitor\n");
     main_shutdown();
 }
 
