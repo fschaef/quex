@@ -331,8 +331,9 @@ buffer encodings that require a different definition of the limiting codes.
 The following option allows modification of the buffer limit code:
 """,
 Option("buffer_limit_code", "number", 
-     """Defines the value used to mark buffer borders. This should be a number that
-     does not occur as an input character."""),
+     """Defines the value used to mark buffer borders. Since version 0.70.0
+     the character is no longer exluded from occuring in the input stream.
+     The lexer double checks on content borders."""),
 """
 On several occasions quex produces code related to 'newline'. The coding of 
 newline has two traditions: The Unix tradition which codes it plainly as 0x0A, 
