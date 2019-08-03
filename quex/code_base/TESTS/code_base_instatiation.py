@@ -27,18 +27,23 @@ from   quex.blackboard            import setup as Setup, \
 from   tempfile import NamedTemporaryFile
 
 if "--lang-C" in sys.argv: 
+    sys.argv.remove("--lang-C")
     Setup.language             = "C"
     Setup.language_db          = db["C"]()
-    Setup._quex_lib_prefix     = "quex_"
+    Setup._quex_lib_prefix     = "quex"
     Setup._quex_lib_name_space = []
     Setup._quex_lib_name_safe  = "quex"
-    sys.argv.remove("--lang-C")
 else:                      
     Setup.language             = "C++"
     Setup.language_db          = db["C++"]()
     Setup._quex_lib_prefix     = ""
     Setup._quex_lib_name_space = ["quex"]
     Setup._quex_lib_name_safe  = "quex"
+
+if "--tiny-stdlib" in sys.argv:
+    sys.argv.remove("--tiny-stdlib")
+    Setup.standard_library_tiny_f = True
+
 
 Setup.analyzer_class_name     = "TestAnalyzer"
 Setup.token_class_name        = "TestAnalyzer_Token"
@@ -80,16 +85,18 @@ if "--adapt" in sys.argv or "-a" in sys.argv:
             fh.write(txt)
 
 elif "--specify" in sys.argv:
-    Setup.analyzer_class_name = sys.argv[2]
-    target_dir      = sys.argv[3]
-    token_name      = "Token"
-    input_file_list = sys.argv[3:]
+    sys.argv.remove("--specify")
+    Setup.analyzer_class_name = sys.argv[1]
+    target_dir                = sys.argv[2]
+    input_file_list           = sys.argv[3:]
+    token_name                = "Token"
     for input_file in input_file_list:
         with open(input_file) as fh:
             txt = fh.read()
 
-        txt = adapt.do(target_dir, txt)
-        with open(input_file, "w") as fh:
+        txt = adapt.do(txt, target_dir)
+        output_file = os.path.join(target_dir, os.path.basename(input_file))
+        with open(output_file, "w") as fh:
             fh.write(txt)
 
 else:

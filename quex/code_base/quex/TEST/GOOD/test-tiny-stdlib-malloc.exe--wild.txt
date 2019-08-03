@@ -1,0 +1,11 @@
+{
+   free: 144; allocated: 0; allocated-max: 144; granularity: 16; admin: 16;
+   free_regions:   { n: 1; size-max: 144; size-min: 144; }
+   alloc_regions:  { n: 0; size-max: 0; size-min: 0; }
+   calls: {
+      malloc:  { n: 640; failures: 460; step-number-avrg: 1; step-number-max: 4; }
+      free:    { n: 180; }
+      realloc: { n: 0; failures: 0; }
+   }
+}
+<terminated: 160>
