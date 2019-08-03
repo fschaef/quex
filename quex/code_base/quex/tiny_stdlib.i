@@ -116,7 +116,7 @@ static self_MemPool* self_pool = (self_MemPool*)0;
 #define self_MemGranularity      sizeof(QUEX_STD(MemoryBlock))
 #define self_MemByteNToChunkN(N) (((N) % self_MemGranularity == 0) ? (N) / self_MemGranularity \
                                                                    : (N) / self_MemGranularity + 1)
-#define self_foreach_region(it)  for((it) = self_pool->begin_p; (it) != self_pool->end_p ; (it) = (it)->next) 
+#define self_foreach_region(it)  for((it) = self_pool->begin_p; (it) != self_pool->end_p ; (it) += (it)->dnext) 
 
 
 void
@@ -132,7 +132,7 @@ QUEX_STD(stdlib_init)(void* memory, size_t ByteN)
 
     self_pool->begin_p = &array[0];
     self_pool->end_p   = &array[block_n];
-    self_pool->begin_p[0].next   = self_pool->end_p;
+    self_pool->begin_p[0].dnext  = self_pool->end_p - self_pool->begin_p;
     self_pool->begin_p[0].free_f = true;
     self_pool->statistics.calls.malloc_n = (size_t)0;
     self_pool->statistics.calls.malloc_failure_n = (size_t)0;
@@ -164,16 +164,16 @@ void * QUEX_STD(malloc)(size_t size)
         ++search_step_n;
 
         if( ! it->free_f ) continue;
-        else if( it->next - it - 1 < ChunkN ) continue;
+        else if( it->dnext - 1 < ChunkN ) continue;
 
         /* Assumption: Requested size is much greater than the free size.
          * => Take the smaller end, so that the huge part remains in front.
          * => Requests are fulfilled immediately.                             */
-        result = &(it->next)[-ChunkN-1];
+        result = &it[it->dnext-ChunkN-1];
         result->free_f = false;
         if( result != it ) {
-            result->next = it->next;
-            it->next     = result;
+            result->dnext  = ChunkN + 1;
+            it->dnext     -= ChunkN + 1;
         }
         self_MemPool_statistic_add((ptrdiff_t)ChunkN, search_step_n);
         return (void*)&result[1];
@@ -191,7 +191,7 @@ void QUEX_STD(free)(void *p)
 
     ++(self_pool->statistics.calls.free_n);
 
-    self_MemPool_statistic_add((ptrdiff_t)(- (it->next - it - 1)), (size_t)0);
+    self_MemPool_statistic_add((ptrdiff_t)(- (it->dnext - 1)), (size_t)0);
 
     it->free_f = true;
 
@@ -200,15 +200,15 @@ void QUEX_STD(free)(void *p)
         previous = NULL;
     }
     else {
-        for(previous = self_pool->begin_p; previous->next != it ; previous = previous->next );
+        for(previous = self_pool->begin_p; &previous[previous->dnext] != it ; previous += previous->dnext );
     }
 
     /* Combine with previous and next region if they are free                 */
-    if( it->next != self_pool->end_p && it->next->free_f ) {
-        it->next = it->next->next;
+    if( &it[it->dnext] != self_pool->end_p && it[it->dnext].free_f ) {
+        it->dnext += it[it->dnext].dnext;
     }
     if( previous && previous->free_f ) {
-        previous->next = it->next;
+        previous->dnext += it->dnext;
     }
 }
 
@@ -220,16 +220,16 @@ void* QUEX_STD(realloc)(void *p, size_t size)
 
     ++(self_pool->statistics.calls.realloc_n);
 
-    if( it->next - it - 1 <= ChunkN ) {
+    if( it->dnext - 1 <= ChunkN ) {
         return p;
     }
 
     /* Free regions are combined upon 'free'.
      * if 'it->free_f == true' => 'it->next->free_f == false' or next == end.
      * => No need to iterate to combine multiple segments!                    */
-    if(    it->next == self_pool->end_p 
-        || it->next->free_f == false
-        || it->next->next - it - 1 < ChunkN ) {
+    if(    &it[it->dnext] == self_pool->end_p 
+        || it[it->dnext].free_f == false
+        || it[it->dnext].dnext - 1 < ChunkN ) {
 
         ++(self_pool->statistics.calls.realloc_failure_n);
         QUEX_STD(free)(p);
@@ -238,11 +238,11 @@ void* QUEX_STD(realloc)(void *p, size_t size)
 
     /* Combine with the immediately following region */
     new_next = &it[ChunkN];
-    if( new_next != it->next->next ) {
-        new_next->next   = it->next->next;
+    if( ChunkN != it->dnext + it[it->dnext].dnext ) {
+        new_next->dnext  += it[it->dnext].dnext;
         new_next->free_f = true;
     }
-    it->next   = new_next;
+    it->dnext  = ChunkN+1;
     it->free_f = false;
     self_MemPool_statistic_add((ptrdiff_t)(ChunkN - (new_next - it)), (size_t)0);
     return (void*)&it[1];
@@ -270,7 +270,7 @@ void QUEX_STD(MallocStatistic_get)(QUEX_STD(MallocStatistic)* s)
     s->allocated_regions.smallest_size_in_byte = SIZE_MAX;
 
     self_foreach_region(it) {
-        size = (size_t)(it->next - it - 1) * G;
+        size = (size_t)(it->dnext - 1) * G;
 
         if( it->free_f ) { 
             ++s->free_regions.n;      
@@ -319,7 +319,7 @@ QUEX_STD(MallocStatistic_print_pool)()
     ptrdiff_t              size;
     printf("|");
     self_foreach_region(it) {
-        size = (size_t)(it->next - it - 1);
+        size = (size_t)(it->dnext - 1);
         printf("%s:", it->free_f ? ":" : "X"); 
         for(i=1;i<size-1;++i) printf("%s.", it->free_f ? " " : "x");
         printf("%s|", it->free_f ? " " : "*");

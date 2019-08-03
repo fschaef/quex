@@ -19,8 +19,8 @@ extern void    QUEX_STD(free)(void *ptr);
 extern void*   QUEX_STD(realloc)(void *ptr, size_t size);
 
 typedef struct QUEX_STD(MemoryBlock_tag) {
-    struct QUEX_STD(MemoryBlock_tag)*  next;
-    bool                               free_f;
+    ptrdiff_t  dnext;
+    bool       free_f;
 } QUEX_STD(MemoryBlock);
 
 #define QUEX_STD(MemoryGranularity) sizeof(QUEX_STD(MemoryBlock))

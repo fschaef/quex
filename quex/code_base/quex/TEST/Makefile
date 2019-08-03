@@ -1,7 +1,12 @@
 INCLUDE := -I. -I../../TESTS/ -I$(HWUT_PATH)
 
-all: test-tiny-stdlib.exe \
-     test-tiny-stdlib-malloc.exe
+TESTS := test-tiny-stdlib.exe \
+         test-tiny-stdlib-malloc.exe
+
+all: $(TESTS)
+
+hwut-info:
+	@echo $(TESTS)
 
 %.exe: %.c ut/tiny_stdlib
 	gcc -ggdb -Werror -Wall $(INCLUDE) $< -o $@
