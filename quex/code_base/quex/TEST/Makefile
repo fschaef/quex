@@ -1,7 +1,8 @@
 INCLUDE := -I. -I../../TESTS/ -I$(HWUT_PATH)
 
 TESTS := test-tiny-stdlib.exe \
-         test-tiny-stdlib-malloc.exe
+         test-tiny-stdlib-malloc.exe \
+         test-tiny-stdlib-malloc-scenarios.exe
 
 all: $(TESTS)
 
@@ -9,7 +10,7 @@ hwut-info:
 	@echo $(TESTS)
 
 %.exe: %.c ut/tiny_stdlib
-	gcc -ggdb -Werror -Wall $(INCLUDE) $< -o $@
+	gcc -ggdb -Werror -Wall $(INCLUDE) -DQUEXLIB_OPTION_PRINT_POOL_EXT $< malloc_print.c -o $@
 
 ut/tiny_stdlib: ../tiny_stdlib ../tiny_stdlib.i
 	python ../../TESTS/code_base_instatiation.py \

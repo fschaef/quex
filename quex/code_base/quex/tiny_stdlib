@@ -53,7 +53,11 @@ typedef struct {
 
 } QUEX_STD(MallocStatistic);
 
-extern void    QUEX_STD(MallocStatistic_get)(QUEX_STD(MallocStatistic)* s);
+extern void  QUEX_STD(MallocStatistic_get)(QUEX_STD(MallocStatistic)* s);
+
+#ifdef QUEXLIB_OPTION_PRINT_POOL_EXT
+extern void  QUEX_STD(MallocStatistic_print_pool)(void);
+#endif /* QUEXLIB_OPTION_PRINT_POOL_EXT */
 
 
 QUEX_NAMESPACE_QUEX_STDLIB_CLOSE

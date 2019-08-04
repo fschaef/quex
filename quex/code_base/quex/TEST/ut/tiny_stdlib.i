@@ -1,0 +1,334 @@
+#ifndef QUEX_INCLUDE_GUARD_LIB_QUEX__TINY_STDLIB_I
+#define QUEX_INCLUDE_GUARD_LIB_QUEX__TINY_STDLIB_I
+
+
+
+void quex_memcpy(void* destination, const void* source, size_t size)
+/* Default memory copy, if standard library is not available. There is no
+ * claim that this is an optimal solution of any kind.                        */
+{
+    const char* read_it  = (const char*)source;
+    char*       write_it = (char*)destination;
+    const char* End      = &read_it[size];
+    for(; read_it != End ; ++read_it, ++write_it) {
+        *write_it = *read_it;
+    }
+}
+
+void* quex_memset(void *memory, int c, size_t size)
+{
+    char*       it  = (char*)memory;
+    const char* End = &it[size];
+    for(; it != End ; ++it) *it = (char)c;
+    return memory;
+}
+
+int quex_memcmp(const void *s1, const void *s2, size_t size)
+{
+    const char* it1 = (const char*)s1;
+    const char* it2 = (const char*)s2;
+    const char* End = &it1[size];
+    while( it1 != End && *it1 == *it2 ) {
+        ++it1; ++it2;
+    }
+    return *it1 - *it2;
+}
+
+int quex_strcmp(const char *s1, const char *s2)
+{
+    const char* it1 = (const char*)s1;
+    const char* it2 = (const char*)s2;
+    while( *it1 && *it1 == *it2 ) {
+        ++it1; ++it2;
+    }
+    return *it1 - *it2;
+}
+
+char* quex_strcpy(char *destination, const char *source)
+{
+    const char* read_it = (const char*)source;
+    char*       write_it = (char*)destination;
+    for(; *read_it ; ++read_it, ++write_it) {
+        *write_it = *read_it;
+    };
+    *write_it = *read_it;
+    return destination;
+}
+
+size_t quex_strlen(const char *s)
+{
+    const char* it;
+    for(it = s; *it ; ++it);
+    return (size_t)(it - s);
+}
+
+void quex_memmove(void* destination, const void* source, size_t size)
+/* Default memory copy where regions may overlap, if standard library is 
+ * not available. There is no claim that this is an optimal solution.         */
+{
+    const char* read_it        = (const char*)source;
+    char*       write_it       = (char*)destination;
+    const char* SourceEnd      = &read_it[size];
+    char*       DestinationEnd = &write_it[size];
+
+    if( destination < source ) {
+        /* Copy from front to back */
+        for(; read_it != SourceEnd; ++read_it, ++write_it) {
+            *write_it = *read_it;
+        }
+    }
+    else if( destination != source ) {
+        /* Copy from back to front */
+        read_it  = SourceEnd;
+        write_it = DestinationEnd;
+        --read_it; --write_it; 
+        while( read_it != source - 1 ) {
+            *write_it = *read_it;
+            --read_it; --write_it; 
+        } 
+    }
+}
+
+typedef struct {
+    quex_MemoryBlock*  begin_p;
+    quex_MemoryBlock*  end_p;
+    struct {
+        quex_MallocStatistic_calls calls;
+        struct {
+            size_t free_n;
+            size_t allocated_n;
+            size_t allocated_n_watermark;
+        } chunks;
+    } statistics;
+} self_MemPool;
+
+static char self_MemPool_object[sizeof(self_MemPool)];
+
+/* Initialization is detected by 'self_pool != 0'                             */
+static self_MemPool* self_pool = (self_MemPool*)0;
+
+#define self_MemGranularity      sizeof(quex_MemoryBlock)
+#define self_MemByteNToChunkN(N) (((N) % self_MemGranularity == 0) ? (N) / self_MemGranularity \
+                                                                   : (N) / self_MemGranularity + 1)
+#define self_foreach_region(it)  for((it) = self_pool->begin_p; (it) != self_pool->end_p ; (it) += (it)->dnext) 
+
+
+void
+quex_stdlib_init(void* memory, size_t ByteN)
+/* Initializes the static memory pool manager. This function needs to be called
+ * implicitly. Any OS-independent singleton implementation would potentially
+ * inhibit problems with racing conditions at program start-up.               */
+{
+    quex_MemoryBlock*  array   = (quex_MemoryBlock*)memory;
+    const ptrdiff_t block_n = ByteN / self_MemGranularity;
+
+    self_pool = block_n ? (self_MemPool*)&self_MemPool_object : (void*)0;
+
+    self_pool->begin_p = &array[0];
+    self_pool->end_p   = &array[block_n];
+    self_pool->begin_p[0].dnext  = self_pool->end_p - self_pool->begin_p;
+    self_pool->begin_p[0].free_f = true;
+    self_pool->statistics.calls.malloc_n = (size_t)0;
+    self_pool->statistics.calls.malloc_failure_n = (size_t)0;
+    self_pool->statistics.calls.malloc_search_step_n_total = (size_t)0;
+    self_pool->statistics.calls.malloc_search_step_n_watermark = (size_t)0;
+    self_pool->statistics.calls.free_n = (size_t)0;
+    self_pool->statistics.calls.realloc_n = (size_t)0;
+    self_pool->statistics.calls.realloc_failure_n = (size_t)0;
+    self_pool->statistics.chunks.free_n = (size_t)0;
+    self_pool->statistics.chunks.allocated_n = (size_t)0;
+    self_pool->statistics.chunks.allocated_n_watermark = (size_t)0;
+}
+
+static void  self_MemPool_statistic_add(ptrdiff_t AddedChunkN, size_t SearchStepN);
+
+void * quex_malloc(size_t size)
+{
+    quex_MemoryBlock*  it     = NULL;
+    quex_MemoryBlock*  result = NULL;
+    const ptrdiff_t ChunkN = self_MemByteNToChunkN(size);
+    size_t          search_step_n = 0;
+
+    if( size == 0 ) return (void*)NULL;
+
+    ++(self_pool->statistics.calls.malloc_n);
+                                  
+    /* Find a region that is large enough to deliver 'ChunkN'.                */
+    self_foreach_region(it) {
+        ++search_step_n;
+
+        if( ! it->free_f ) continue;
+        else if( it->dnext - 1 < ChunkN ) continue;
+
+        /* Assumption: Requested size is much greater than the free size.
+         * => Take the smaller end, so that the huge part remains in front.
+         * => Requests are fulfilled immediately.                             */
+        result = &it[it->dnext-ChunkN-1];
+        result->free_f = false;
+        if( result != it ) {
+            result->dnext  = ChunkN + 1;
+            it->dnext     -= ChunkN + 1;
+        }
+        self_MemPool_statistic_add((ptrdiff_t)ChunkN, search_step_n);
+        return (void*)&result[1];
+    }
+
+    ++(self_pool->statistics.calls.malloc_failure_n);
+    self_MemPool_statistic_add((ptrdiff_t)0, search_step_n);
+    return (void*)NULL;
+}
+
+void quex_free(void *p)
+{
+    quex_MemoryBlock* it     = &((quex_MemoryBlock*)p)[-1];
+    quex_MemoryBlock* previous;
+
+    ++(self_pool->statistics.calls.free_n);
+
+    self_MemPool_statistic_add((ptrdiff_t)(- (it->dnext - 1)), (size_t)0);
+
+    it->free_f = true;
+
+    /* Find the region right before 'it'.                                     */
+    if( it == self_pool->begin_p ) {
+        previous = NULL;
+    }
+    else {
+        for(previous = self_pool->begin_p; &previous[previous->dnext] != it ; previous += previous->dnext );
+    }
+
+    /* Combine with previous and next region if they are free                 */
+    if( &it[it->dnext] != self_pool->end_p && it[it->dnext].free_f ) {
+        it->dnext += it[it->dnext].dnext;
+    }
+    if( previous && previous->free_f ) {
+        previous->dnext += it->dnext;
+    }
+}
+
+void* quex_realloc(void *p, size_t size)
+{
+    quex_MemoryBlock*  it       = &((quex_MemoryBlock*)p)[-1];
+    quex_MemoryBlock*  new_next = NULL;
+    const ptrdiff_t         ChunkN   = self_MemByteNToChunkN(size);
+
+    ++(self_pool->statistics.calls.realloc_n);
+
+    if( it->dnext - 1 <= ChunkN ) {
+        return p;
+    }
+
+    /* Free regions are combined upon 'free'.
+     * if 'it->free_f == true' => 'it->next->free_f == false' or next == end.
+     * => No need to iterate to combine multiple segments!                    */
+    if(    &it[it->dnext] == self_pool->end_p 
+        || it[it->dnext].free_f == false
+        || it[it->dnext].dnext - 1 < ChunkN ) {
+
+        ++(self_pool->statistics.calls.realloc_failure_n);
+        quex_free(p);
+        return quex_malloc(size);
+    }
+
+    /* Combine with the immediately following region */
+    new_next = &it[ChunkN];
+    if( ChunkN != it->dnext + it[it->dnext].dnext ) {
+        new_next->dnext  += it[it->dnext].dnext;
+        new_next->free_f = true;
+    }
+    it->dnext  = ChunkN+1;
+    it->free_f = false;
+    self_MemPool_statistic_add((ptrdiff_t)(ChunkN - (new_next - it)), (size_t)0);
+    return (void*)&it[1];
+}
+
+void quex_MallocStatistic_get(quex_MallocStatistic* s)
+{
+    quex_MemoryBlock*             it;
+    quex_MallocStatistic_regions* region;
+    size_t                             size;
+    size_t                             G = self_MemGranularity;
+
+    s->calls = self_pool->statistics.calls;
+
+    s->granularity_in_byte        = G;
+    s->allocated_byte_n           = G * self_pool->statistics.chunks.allocated_n;
+    s->allocated_byte_n_watermark = G * self_pool->statistics.chunks.allocated_n_watermark;
+    s->free_byte_n                = 0;
+
+    s->free_regions.n = 0;
+    s->free_regions.largest_size_in_byte = 0;
+    s->free_regions.smallest_size_in_byte = SIZE_MAX;
+    s->allocated_regions.n = 0;
+    s->allocated_regions.largest_size_in_byte = 0;
+    s->allocated_regions.smallest_size_in_byte = SIZE_MAX;
+
+    self_foreach_region(it) {
+        size = (size_t)(it->dnext - 1) * G;
+
+        if( it->free_f ) { 
+            ++s->free_regions.n;      
+            s->free_byte_n += size;
+            region = &s->free_regions; 
+        }
+        else { 
+            ++s->allocated_regions.n; 
+            region = &s->allocated_regions; 
+        }
+        
+        if( size > region->largest_size_in_byte )  region->largest_size_in_byte = size;
+        if( size < region->smallest_size_in_byte ) region->smallest_size_in_byte = size;
+    }
+
+    if( s->free_regions.smallest_size_in_byte == SIZE_MAX ) {
+        s->free_regions.smallest_size_in_byte = 0;
+    }
+    if( s->allocated_regions.smallest_size_in_byte == SIZE_MAX ) {
+        s->allocated_regions.smallest_size_in_byte = 0;
+    }
+}
+
+static void 
+self_MemPool_statistic_add(ptrdiff_t AddedChunkN, size_t SearchStepN)
+{
+    quex_MallocStatistic_calls*  calls  = &self_pool->statistics.calls;
+
+    self_pool->statistics.chunks.allocated_n += AddedChunkN;
+    if( self_pool->statistics.chunks.allocated_n > self_pool->statistics.chunks.allocated_n_watermark ) {
+        self_pool->statistics.chunks.allocated_n_watermark = self_pool->statistics.chunks.allocated_n;
+    }
+    if( SearchStepN ) {
+        calls->malloc_search_step_n_total += SearchStepN;
+        if( SearchStepN > calls->malloc_search_step_n_watermark ) {
+            calls->malloc_search_step_n_watermark = SearchStepN;
+        }
+    }
+}
+
+#ifdef QUEXLIB_OPTION_PRINT_POOL_EXT
+void
+quex_MallocStatistic_print_pool(void)
+{
+    quex_MemoryBlock* it;
+    ptrdiff_t              i;
+    ptrdiff_t              size;
+    int                    region_i = 0;
+    printf("|");
+    self_foreach_region(it) {
+        size = (size_t)(it->dnext - 1);
+        printf("%i:", region_i); 
+        for(i=1;i<size;++i) printf("%c.", it->free_f ? ' ' : 'x');
+        if( size ) {
+            printf("%c%c", 
+                   it->free_f ? ' ' : 'x',
+                   &it[it->dnext] == self_pool->end_p ? '|' : ':');
+        }
+        ++region_i;
+    }
+    printf("\n");
+}
+#endif /* QUEXLIB_OPTION_PRINT_POOL_EXT */
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LIB_QUEX__TINY_STDLIB_I */

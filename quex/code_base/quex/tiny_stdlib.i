@@ -1,12 +1,6 @@
 #ifndef QUEX_INCLUDE_GUARD__QUEX__TINY_STDLIB_I
 #define QUEX_INCLUDE_GUARD__QUEX__TINY_STDLIB_I
 
-#ifdef     QUEXLIB_SETTING_MEMORY_ALLOCATION_POOL_BLOCK_N_EXT
-#   define QUEXLIB_SETTING_MEMORY_ALLOCATION_POOL_BLOCK_N   QUEXLIB_SETTING_MEMORY_ALLOCATION_POOL_BLOCK_N_EXT
-#else
-#   define QUEXLIB_SETTING_MEMORY_ALLOCATION_POOL_BLOCK_N   65536
-#endif
-
 QUEX_NAMESPACE_QUEX_STDLIB_OPEN
 
 void QUEX_STD(memcpy)(void* destination, const void* source, size_t size)
@@ -311,21 +305,29 @@ self_MemPool_statistic_add(ptrdiff_t AddedChunkN, size_t SearchStepN)
     }
 }
 
+#ifdef QUEXLIB_OPTION_PRINT_POOL_EXT
 void
-QUEX_STD(MallocStatistic_print_pool)()
+QUEX_STD(MallocStatistic_print_pool)(void)
 {
     QUEX_STD(MemoryBlock)* it;
     ptrdiff_t              i;
     ptrdiff_t              size;
+    int                    region_i = 0;
     printf("|");
     self_foreach_region(it) {
         size = (size_t)(it->dnext - 1);
-        printf("%s:", it->free_f ? ":" : "X"); 
-        for(i=1;i<size-1;++i) printf("%s.", it->free_f ? " " : "x");
-        printf("%s|", it->free_f ? " " : "*");
+        printf("%i:", region_i); 
+        for(i=1;i<size;++i) printf("%c.", it->free_f ? ' ' : 'x');
+        if( size ) {
+            printf("%c%c", 
+                   it->free_f ? ' ' : 'x',
+                   &it[it->dnext] == self_pool->end_p ? '|' : ':');
+        }
+        ++region_i;
     }
     printf("\n");
 }
+#endif /* QUEXLIB_OPTION_PRINT_POOL_EXT */
 
 QUEX_NAMESPACE_QUEX_STDLIB_CLOSE
 
