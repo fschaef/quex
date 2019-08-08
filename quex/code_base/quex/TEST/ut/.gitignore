@@ -1,2 +1,3 @@
-./lib
-./tiny_stdlib*
+lib
+tiny_stdlib
+tiny_stdlib.i

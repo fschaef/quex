@@ -3,6 +3,8 @@
 
 QUEX_NAMESPACE_QUEX_STDLIB_OPEN
 
+static QUEX_STD(MemoryBlock)* QUEX_STD(malloc_region_get_predecessor)(QUEX_STD(MemoryBlock)* it);
+
 void QUEX_STD(memcpy)(void* destination, const void* source, size_t size)
 /* Default memory copy, if standard library is not available. There is no
  * claim that this is an optimal solution of any kind.                        */
@@ -175,6 +177,7 @@ void * QUEX_STD(malloc)(size_t size)
 
     ++(self_pool->statistics.calls.malloc_failure_n);
     self_MemPool_statistic_add((ptrdiff_t)0, search_step_n);
+    errno = ENOMEM;
     return (void*)NULL;
 }
 
@@ -185,17 +188,18 @@ void QUEX_STD(free)(void *p)
 
     ++(self_pool->statistics.calls.free_n);
 
+    if(    ! p 
+        || (QUEX_STD(MemoryBlock)*)p < self_pool->begin_p 
+        || (QUEX_STD(MemoryBlock)*)p >= self_pool->end_p ) {
+        errno = ENOMEM;
+        return;
+    }
+
     self_MemPool_statistic_add((ptrdiff_t)(- (it->dnext - 1)), (size_t)0);
 
     it->free_f = true;
 
-    /* Find the region right before 'it'.                                     */
-    if( it == self_pool->begin_p ) {
-        previous = NULL;
-    }
-    else {
-        for(previous = self_pool->begin_p; &previous[previous->dnext] != it ; previous += previous->dnext );
-    }
+    previous = QUEX_STD(malloc_region_get_predecessor)(it);
 
     /* Combine with previous and next region if they are free                 */
     if( &it[it->dnext] != self_pool->end_p && it[it->dnext].free_f ) {
@@ -208,37 +212,57 @@ void QUEX_STD(free)(void *p)
 
 void* QUEX_STD(realloc)(void *p, size_t size)
 {
-    QUEX_STD(MemoryBlock)*  it       = &((QUEX_STD(MemoryBlock)*)p)[-1];
-    QUEX_STD(MemoryBlock)*  new_next = NULL;
     const ptrdiff_t         ChunkN   = self_MemByteNToChunkN(size);
+    QUEX_STD(MemoryBlock)*  it       = &((QUEX_STD(MemoryBlock)*)p)[-1];
+    QUEX_STD(MemoryBlock)*  previous = (void*)0;
+    void*                   new_p    = (void*)0;
+    ptrdiff_t               combined_size;
+    ptrdiff_t               addition = ChunkN + 1 - it->dnext;
 
     ++(self_pool->statistics.calls.realloc_n);
 
-    if( it->dnext - 1 <= ChunkN ) {
-        return p;
-    }
-
-    /* Free regions are combined upon 'free'.
-     * if 'it->free_f == true' => 'it->next->free_f == false' or next == end.
-     * => No need to iterate to combine multiple segments!                    */
-    if(    &it[it->dnext] == self_pool->end_p 
-        || it[it->dnext].free_f == false
-        || it[it->dnext].dnext - 1 < ChunkN ) {
-
-        ++(self_pool->statistics.calls.realloc_failure_n);
-        QUEX_STD(free)(p);
+    if( ! p ) {
         return QUEX_STD(malloc)(size);
     }
-
-    /* Combine with the immediately following region */
-    new_next = &it[ChunkN];
-    if( ChunkN != it->dnext + it[it->dnext].dnext ) {
-        new_next->dnext  += it[it->dnext].dnext;
-        new_next->free_f = true;
+    else if( (QUEX_STD(MemoryBlock)*)p < self_pool->begin_p || (QUEX_STD(MemoryBlock)*)p >= self_pool->end_p ) {
+        errno = ENOMEM;
+        return (void*)0;
     }
-    it->dnext  = ChunkN+1;
+    else if( it->dnext - 1 == ChunkN ) {
+        return p;
+    }
+    else if(    &it[it->dnext]                      != self_pool->end_p 
+             && it[it->dnext].free_f                == true
+             && it->dnext + it[it->dnext].dnext - 1 >=  ChunkN ) {
+        /* Cut memory from the immediately following region                   */
+        combined_size = it->dnext + it[it->dnext].dnext;
+    }
+    else {
+        previous = QUEX_STD(malloc_region_get_predecessor)(it);
+        if( previous && previous->free_f && previous->dnext + it->dnext - 1 >= ChunkN ) {
+            combined_size = previous->dnext + it->dnext;
+            QUEX_STD(memmove)(&it[1], &previous[1], it->dnext);
+            it = previous;
+        }
+        else { 
+            ++(self_pool->statistics.calls.realloc_failure_n);
+            new_p = ((QUEX_STD(MemoryBlock)*)QUEX_STD(malloc)(ChunkN*QUEX_STD(MemoryGranularity)));
+            if( ! new_p ) return (void*)0; /* 'malloc' has set 'errno' already. */
+            QUEX_STD(memcpy)(new_p, p, ChunkN*QUEX_STD(MemoryGranularity));
+            QUEX_STD(free)(p);
+            return new_p;
+        }
+    }
+    if( ChunkN == combined_size - 1) {
+        it->dnext = combined_size;
+    }
+    else {
+        it->dnext            = (ChunkN + 1);
+        it[it->dnext].dnext  = combined_size - it->dnext;
+        it[it->dnext].free_f = true;
+    }
     it->free_f = false;
-    self_MemPool_statistic_add((ptrdiff_t)(ChunkN - (new_next - it)), (size_t)0);
+    self_MemPool_statistic_add(addition, (size_t)0);
     return (void*)&it[1];
 }
 
@@ -305,6 +329,23 @@ self_MemPool_statistic_add(ptrdiff_t AddedChunkN, size_t SearchStepN)
     }
 }
 
+static QUEX_STD(MemoryBlock)* 
+QUEX_STD(malloc_region_get_predecessor)(QUEX_STD(MemoryBlock)* it) 
+{
+    QUEX_STD(MemoryBlock)* previous;
+    if( it == self_pool->begin_p ) {
+        previous = NULL;
+    }
+    else {
+        for(previous = self_pool->begin_p; previous + previous->dnext != it; previous += previous->dnext ) {
+            if(previous + previous->dnext > it) {
+                return NULL; /* error */
+            }
+        }
+    }
+    return previous;
+}
+
 #ifdef QUEXLIB_OPTION_PRINT_POOL_EXT
 void
 QUEX_STD(MallocStatistic_print_pool)(void)
@@ -325,10 +366,19 @@ QUEX_STD(MallocStatistic_print_pool)(void)
         }
         ++region_i;
     }
-    printf("\n");
 }
 #endif /* QUEXLIB_OPTION_PRINT_POOL_EXT */
 
+#ifdef QUEXLIB_OPTION_ERRNO_EXT
+#define ENOMEM  12
+#if ! defined(GCC) && defined(GCC_VERSION)
+int errno;
+#else
+__thread int errno;
+#endif
+#endif
+
 QUEX_NAMESPACE_QUEX_STDLIB_CLOSE
+
 
 #endif /* QUEX_INCLUDE_GUARD__QUEX__TINY_STDLIB_I */

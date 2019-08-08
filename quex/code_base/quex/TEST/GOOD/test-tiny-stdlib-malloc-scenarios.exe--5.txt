@@ -1,0 +1,27 @@
+setup 5 blocks   -> |0: . . . |
+alloc p0, size=1 -> |0: . :1:x|
+alloc p1, size=2 -> |0:x.x:1:x|
+free  p1         -> |0: . :1:x|
+free  p0         -> |0: . . . |
+alloc p1, size=2 -> |0: :1:x.x|
+alloc p0, size=1 -> |0:x:1:x.x|
+free  p1         -> |0:x:1: . |
+alloc p1, size=2 -> |0:x:1:x.x|
+free  p0         -> |0: :1:x.x|
+free  p1         -> |0: . . . |
+alloc p1, size=1 -> |0: . :1:x|
+alloc p0, size=1 -> |0:1:x:2:x|
+free  p0         -> |0: . :1:x|
+free  p1         -> |0: . . . |
+{
+   free: 64; allocated: 0; allocated-max: 48; granularity: 16; admin: 16;
+   free_regions:   { n: 1; size-max: 64; size-min: 64; }
+   alloc_regions:  { n: 0; size-max: 0; size-min: 0; }
+   calls: {
+      malloc:  { n: 7; failures: 0; step-number-avrg: 1; step-number-max: 2; }
+      free:    { n: 7; }
+      realloc: { n: 0; failures: 0; }
+   }
+}
+
+<terminated: 0>

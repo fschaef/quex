@@ -1,0 +1,56 @@
+
+-- reallocate 1 --
+
+setup 6 blocks     -> |0: . . . . |
+alloc p0, size=1   -> |0: . . :1:x|
+alloc p1, size=1   -> |0: :1:x:2:x|
+alloc p2, size=1   -> |0:x:1:x:2:x|
+free  p0           -> |0:x:1:x:2: |
+realloc p1, size=1 -> |0:x:1:x:2: |
+free  p1           -> |0:x:1: . . |
+free  p2           -> |0: . . . . |
+
+-- reallocate 2 --
+
+setup 6 blocks     -> |0: . . . . |
+alloc p0, size=1   -> |0: . . :1:x|
+alloc p1, size=1   -> |0: :1:x:2:x|
+alloc p2, size=1   -> |0:x:1:x:2:x|
+free  p0           -> |0:x:1:x:2: |
+realloc p1, size=2 -> |0:x:1:x.x:2:
+free  p1           -> |0:x:1: . . |
+free  p2           -> |0: . . . . |
+
+-- reallocate 3 --
+
+setup 6 blocks     -> |0: . . . . |
+alloc p0, size=1   -> |0: . . :1:x|
+alloc p1, size=1   -> |0: :1:x:2:x|
+alloc p2, size=1   -> |0:x:1:x:2:x|
+free  p0           -> |0:x:1:x:2: |
+realloc p1, size=3 -> |0:x:1:x.x.x|
+free  p1           -> |0:x:1: . . |
+free  p2           -> |0: . . . . |
+
+-- reallocate 4 --
+
+setup 6 blocks     -> |0: . . . . |
+alloc p0, size=1   -> |0: . . :1:x|
+alloc p1, size=1   -> |0: :1:x:2:x|
+alloc p2, size=1   -> |0:x:1:x:2:x|
+free  p0           -> |0:x:1:x:2: |
+realloc p1, size=4 -> |0:x:1:x:2: | error: 12;
+free  p1           -> |0:x:1: . . |
+free  p2           -> |0: . . . . |
+{
+   free: 80; allocated: 0; allocated-max: 48; granularity: 16; admin: 16;
+   free_regions:   { n: 1; size-max: 80; size-min: 80; }
+   alloc_regions:  { n: 0; size-max: 0; size-min: 0; }
+   calls: {
+      malloc:  { n: 4; failures: 1; step-number-avrg: 1; step-number-max: 3; }
+      free:    { n: 3; }
+      realloc: { n: 1; failures: 1; }
+   }
+}
+
+<terminated: 32>

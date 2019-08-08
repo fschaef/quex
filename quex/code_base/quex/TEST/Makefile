@@ -2,6 +2,7 @@ INCLUDE := -I. -I../../TESTS/ -I$(HWUT_PATH)
 
 TESTS := test-tiny-stdlib.exe \
          test-tiny-stdlib-malloc.exe \
+         test-tiny-stdlib-realloc.exe \
          test-tiny-stdlib-malloc-scenarios.exe
 
 all: $(TESTS)

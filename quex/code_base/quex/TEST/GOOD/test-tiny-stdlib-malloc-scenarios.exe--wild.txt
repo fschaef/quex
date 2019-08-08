@@ -1,0 +1,13 @@
+setup 21 blocks   -> |0: . . . . . . . . . . . . . . . . . . . |
+{
+   free: 320; allocated: 0; allocated-max: 320; granularity: 16; admin: 16;
+   free_regions:   { n: 1; size-max: 320; size-min: 320; }
+   alloc_regions:  { n: 0; size-max: 0; size-min: 0; }
+   calls: {
+      malloc:  { n: 659341; failures: 369472; step-number-avrg: 2; step-number-max: 7; }
+      free:    { n: 289869; }
+      realloc: { n: 0; failures: 0; }
+   }
+}
+
+<terminated: 1048576>

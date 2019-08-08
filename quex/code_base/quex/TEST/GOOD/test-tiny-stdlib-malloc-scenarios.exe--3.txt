@@ -1,0 +1,18 @@
+setup 3 blocks   -> |0: . |
+alloc p0, size=1 -> |0:1:x|
+alloc p1, size=1 -> |0:1:x| error: 12;
+free  p0         -> |0: . |
+alloc p0, size=2 -> |0:x.x|
+free  p0         -> |0: . |
+{
+   free: 32; allocated: 0; allocated-max: 32; granularity: 16; admin: 16;
+   free_regions:   { n: 1; size-max: 32; size-min: 32; }
+   alloc_regions:  { n: 0; size-max: 0; size-min: 0; }
+   calls: {
+      malloc:  { n: 3; failures: 1; step-number-avrg: 1; step-number-max: 2; }
+      free:    { n: 2; }
+      realloc: { n: 0; failures: 0; }
+   }
+}
+
+<terminated: 0>

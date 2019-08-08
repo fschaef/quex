@@ -3,6 +3,17 @@
 
 $$INC: quex/types.h$$
 
+$$<C && std-lib>   #include <errno.h>$$
+$$<Cpp && std-lib> #include <cerrno>$$
+$$<not-std-lib>---------------------------------------------------------------------
+#define ENOMEM  12
+#if ! defined(GCC) && GCC_VERSION
+extern int errno;
+#else
+extern __thread int errno;
+#endif
+$$----------------------------------------------------------------------------------
+
 QUEX_NAMESPACE_QUEX_STDLIB_OPEN
 
 extern void    QUEX_STD(stdlib_init)(void* memory, size_t size);
