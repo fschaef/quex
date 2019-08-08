@@ -4,6 +4,8 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+-- documentation of 'tiny-stdlib' and the memory allocation procedures.
+
 -- dangerous to call 'X_construct' over placement new, because placement new calls the constructor which calls all member constructors.
    The function 'X_construct' does not do so.
 

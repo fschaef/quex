@@ -110,7 +110,7 @@ static char self_MemPool_object[sizeof(self_MemPool)];
 static self_MemPool* self_pool = (self_MemPool*)0;
 
 #define self_MemGranularity      sizeof(QUEX_STD(MemoryBlock))
-#define self_MemByteNToChunkN(N) (((N) % self_MemGranularity == 0) ? (N) / self_MemGranularity \
+#define self_MemByteNToBlockN(N) (((N) % self_MemGranularity == 0) ? (N) / self_MemGranularity \
                                                                    : (N) / self_MemGranularity + 1)
 #define self_foreach_region(it)  for((it) = self_pool->begin_p; (it) != self_pool->end_p ; (it) += (it)->dnext) 
 
@@ -142,36 +142,44 @@ QUEX_STD(stdlib_init)(void* memory, size_t ByteN)
     self_pool->statistics.chunks.allocated_n_watermark = (size_t)0;
 }
 
-static void  self_MemPool_statistic_add(ptrdiff_t AddedChunkN, size_t SearchStepN);
+static void  self_MemPool_statistic_add(ptrdiff_t AddedBlockN, size_t SearchStepN);
 
 void * QUEX_STD(malloc)(size_t size)
+/* Allocates 'size' bytes of memory and returns a pointer pointing to the first 
+ * byte. The returned pointer may later be passed to 'free()' when it is no 
+ * longer needed.
+ *
+ * RETURNS: Pointer to allocated memory, in case of success.
+ *          NULL, if 'size=0' or in case of failure.
+ *
+ * Further, in case of failure 'errno' (thread-safe) is set to ENOMEM.       */
 {
     QUEX_STD(MemoryBlock)*  it     = NULL;
     QUEX_STD(MemoryBlock)*  result = NULL;
-    const ptrdiff_t ChunkN = self_MemByteNToChunkN(size);
+    const ptrdiff_t BlockN = self_MemByteNToBlockN(size);
     size_t          search_step_n = 0;
 
     if( size == 0 ) return (void*)NULL;
 
     ++(self_pool->statistics.calls.malloc_n);
                                   
-    /* Find a region that is large enough to deliver 'ChunkN'.                */
+    /* Find a region that is large enough to deliver 'BlockN'.                */
     self_foreach_region(it) {
         ++search_step_n;
 
         if( ! it->free_f ) continue;
-        else if( it->dnext - 1 < ChunkN ) continue;
+        else if( it->dnext - 1 < BlockN ) continue;
 
         /* Assumption: Requested size is much greater than the free size.
          * => Take the smaller end, so that the huge part remains in front.
          * => Requests are fulfilled immediately.                             */
-        result = &it[it->dnext-ChunkN-1];
+        result = &it[it->dnext-BlockN-1];
         result->free_f = false;
         if( result != it ) {
-            result->dnext  = ChunkN + 1;
-            it->dnext     -= ChunkN + 1;
+            result->dnext  = BlockN + 1;
+            it->dnext     -= BlockN + 1;
         }
-        self_MemPool_statistic_add((ptrdiff_t)ChunkN, search_step_n);
+        self_MemPool_statistic_add((ptrdiff_t)BlockN, search_step_n);
         return (void*)&result[1];
     }
 
@@ -181,8 +189,28 @@ void * QUEX_STD(malloc)(size_t size)
     return (void*)NULL;
 }
 
-void QUEX_STD(free)(void *p)
+void * QUEX_STD(calloc)(size_t size)
+/* Allocates memory as 'malloc()' does but initializes it to zero. 
+ *
+ * RETURNS: Pointer to allocated memory, in case of success.
+ *          NULL, if 'size=0' or in case of failure.
+ *
+ * Further, in case of failure 'errno' (thread-safe) is set to ENOMEM.       */
 {
+    void* result = QUEX_STD(malloc)(size);
+    if( ! result ) return (void*)0; /* 'malloc()' has set 'errno' */
+    QUEX_STD(memset)(result, 0, size);
+    return result;
+}
+
+void QUEX_STD(free)(void *p)
+/* Frees the memory pointed to by 'p'. When a null pointer is passed, no
+ * operation is performed.  The memory must have been allocated by 'malloc()',
+ * 'calloc()', or 'realloc()' of this library. According the standard, if
+ * undefined behavior may occur, if a pointer is passed twice, or if it is
+ * not allocated as required. This implemention checks, if the pointer comes
+ * from the memory chunk that is managed and returns undone, if it is alien.  */
+ {
     QUEX_STD(MemoryBlock)* it     = &((QUEX_STD(MemoryBlock)*)p)[-1];
     QUEX_STD(MemoryBlock)* previous;
 
@@ -191,7 +219,6 @@ void QUEX_STD(free)(void *p)
     if(    ! p 
         || (QUEX_STD(MemoryBlock)*)p < self_pool->begin_p 
         || (QUEX_STD(MemoryBlock)*)p >= self_pool->end_p ) {
-        errno = ENOMEM;
         return;
     }
 
@@ -211,13 +238,26 @@ void QUEX_STD(free)(void *p)
 }
 
 void* QUEX_STD(realloc)(void *p, size_t size)
+/* Changes the size of the memory pointed to by 'p' to size bytes.  The contents
+ * of the original region remain unchanged, as far as the new size allows for it.
+ * New memory is not initialized.  If 'p' is NULL, then the call is equivalent to
+ * malloc(size), except for size=0. If size=0, and 'p' unequal to NULL, then the 
+ * call is equivalent  to free('p').   A 'p' different from NULL must have been 
+ * produced by either 'malloc()' or 'calloc()'. 
+ * 
+ * If a region is extended to a lower region, memory is only moved and the new
+ * pointer is returned.  Only if a completely new region is found, a call to
+ * 'free()', 'malloc()', and 'memcpy()' is done. 
+ * 
+ * RETURNS: Pointer to memory of given size with old content.
+ *          NULL, else.                                                       */
 {
-    const ptrdiff_t         ChunkN   = self_MemByteNToChunkN(size);
+    const ptrdiff_t         BlockN   = self_MemByteNToBlockN(size);
     QUEX_STD(MemoryBlock)*  it       = &((QUEX_STD(MemoryBlock)*)p)[-1];
     QUEX_STD(MemoryBlock)*  previous = (void*)0;
     void*                   new_p    = (void*)0;
     ptrdiff_t               combined_size;
-    ptrdiff_t               addition = ChunkN + 1 - it->dnext;
+    ptrdiff_t               addition = BlockN + 1 - it->dnext;
 
     ++(self_pool->statistics.calls.realloc_n);
 
@@ -228,36 +268,36 @@ void* QUEX_STD(realloc)(void *p, size_t size)
         errno = ENOMEM;
         return (void*)0;
     }
-    else if( it->dnext - 1 == ChunkN ) {
+    else if( it->dnext - 1 == BlockN ) {
         return p;
     }
     else if(    &it[it->dnext]                      != self_pool->end_p 
              && it[it->dnext].free_f                == true
-             && it->dnext + it[it->dnext].dnext - 1 >=  ChunkN ) {
+             && it->dnext + it[it->dnext].dnext - 1 >=  BlockN ) {
         /* Cut memory from the immediately following region                   */
         combined_size = it->dnext + it[it->dnext].dnext;
     }
     else {
         previous = QUEX_STD(malloc_region_get_predecessor)(it);
-        if( previous && previous->free_f && previous->dnext + it->dnext - 1 >= ChunkN ) {
+        if( previous && previous->free_f && previous->dnext + it->dnext - 1 >= BlockN ) {
             combined_size = previous->dnext + it->dnext;
             QUEX_STD(memmove)(&it[1], &previous[1], it->dnext);
             it = previous;
         }
         else { 
             ++(self_pool->statistics.calls.realloc_failure_n);
-            new_p = ((QUEX_STD(MemoryBlock)*)QUEX_STD(malloc)(ChunkN*QUEX_STD(MemoryGranularity)));
+            new_p = ((QUEX_STD(MemoryBlock)*)QUEX_STD(malloc)(BlockN*QUEX_STD(MemoryGranularity)));
             if( ! new_p ) return (void*)0; /* 'malloc' has set 'errno' already. */
-            QUEX_STD(memcpy)(new_p, p, ChunkN*QUEX_STD(MemoryGranularity));
+            QUEX_STD(memcpy)(new_p, p, BlockN*QUEX_STD(MemoryGranularity));
             QUEX_STD(free)(p);
             return new_p;
         }
     }
-    if( ChunkN == combined_size - 1) {
+    if( BlockN == combined_size - 1) {
         it->dnext = combined_size;
     }
     else {
-        it->dnext            = (ChunkN + 1);
+        it->dnext            = (BlockN + 1);
         it[it->dnext].dnext  = combined_size - it->dnext;
         it[it->dnext].free_f = true;
     }
@@ -313,11 +353,11 @@ void QUEX_STD(MallocStatistic_get)(QUEX_STD(MallocStatistic)* s)
 }
 
 static void 
-self_MemPool_statistic_add(ptrdiff_t AddedChunkN, size_t SearchStepN)
+self_MemPool_statistic_add(ptrdiff_t AddedBlockN, size_t SearchStepN)
 {
     QUEX_STD(MallocStatistic_calls)*  calls  = &self_pool->statistics.calls;
 
-    self_pool->statistics.chunks.allocated_n += AddedChunkN;
+    self_pool->statistics.chunks.allocated_n += AddedBlockN;
     if( self_pool->statistics.chunks.allocated_n > self_pool->statistics.chunks.allocated_n_watermark ) {
         self_pool->statistics.chunks.allocated_n_watermark = self_pool->statistics.chunks.allocated_n;
     }
@@ -347,6 +387,7 @@ QUEX_STD(malloc_region_get_predecessor)(QUEX_STD(MemoryBlock)* it)
 }
 
 #ifdef QUEXLIB_OPTION_PRINT_POOL_EXT
+#include<stdio.h>
 void
 QUEX_STD(MallocStatistic_print_pool)(void)
 {

@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "support/C/hwut_unit.h"
 #include "ut/tiny_stdlib"
-#include "ut/tiny_stdlib.i"
 #include "malloc_print.h"
 
 static char myMemories[4096];

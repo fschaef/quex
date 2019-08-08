@@ -11,7 +11,7 @@ hwut-info:
 	@echo $(TESTS)
 
 %.exe: %.c ut/tiny_stdlib
-	gcc -ggdb -Werror -Wall $(INCLUDE) -DQUEXLIB_OPTION_PRINT_POOL_EXT $< malloc_print.c -o $@
+	gcc -ggdb -Werror -Wall $(INCLUDE) -DQUEXLIB_OPTION_PRINT_POOL_EXT $< malloc_print.c common.c -o $@
 
 ut/tiny_stdlib: ../tiny_stdlib ../tiny_stdlib.i
 	python ../../TESTS/code_base_instatiation.py \

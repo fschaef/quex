@@ -4,9 +4,9 @@ setup 21 blocks     -> |0: . . . . . . . . . . . . . . . . . . . |
    free_regions:   { n: 1; size-max: 320; size-min: 320; }
    alloc_regions:  { n: 0; size-max: 0; size-min: 0; }
    calls: {
-      malloc:  { n: 496583; failures: 345006; step-number-avrg: 2; step-number-max: 7; }
-      free:    { n: 151577; }
-      realloc: { n: 392916; failures: 161815; }
+      malloc:  { n: 484969; failures: 331535; step-number-avrg: 2; step-number-max: 7; }
+      free:    { n: 153434; }
+      realloc: { n: 393847; failures: 162744; }
    }
 }
 
