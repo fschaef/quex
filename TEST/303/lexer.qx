@@ -1,0 +1,17 @@
+header {
+	#include <cstdlib>
+}
+
+define {
+	P_IDENTIFIER          [_a-zA-Z][_a-zA-Z0-9]* 
+}
+
+
+mode ONE_AND_ONLY
+{
+    <<EOF>>     => RULE_TOKEN_TERMINATION;
+
+    [ \t\r\n]+  { }
+    [0-9]+      => RULE_TOKEN_INTEGER(Lexeme);
+}
+

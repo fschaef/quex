@@ -72,11 +72,9 @@ def _generate(mode_db):
         return
 
     else:
-        content_table.append(
-            (token_id_maker.do(Setup), Setup.output_token_id_file_ref)
-        )
-        ## class_token_implementation = content_table[-1][0]
-        ## del content_table[-1]
+        content = token_id_maker.do(Setup)
+        if content is not None:
+            content_table.append((content, Setup.output_token_id_file_ref))
         content_table.extend(_get_analyzers(mode_db))
         content_table.extend(lexeme_converter.do()) # [Optional]
         _write_all(content_table)
@@ -103,11 +101,11 @@ def do_converter_info(HeaderFileName, SourceFileName):
     print
 
 def do_token_class_info():
-    token_class = Lng.NAME_IN_NAMESPACE(Setup.token_class_name, Setup.token_class_name_space) 
+    token_class_name = Lng.NAME_IN_NAMESPACE(Setup.token_class_name, Setup.token_class_name_space) 
     info_list = [
         ## "  --token-id-prefix  %s" % Setup.token_id_prefix,
         "  --token-class-file %s" % Setup.output_token_class_file,
-        "  --token-class      %s" % token_class,
+        "  --token-class      %s" % token_class_name,
         "  --token-id-type    %s" % Setup.token_id_type,
         "  --lexatom-type     %s" % Setup.lexatom.type,
     ]
@@ -188,10 +186,12 @@ def _get_token_class():
     if Setup.token_class_only_f:
         class_token_header = do_token_class_info() + class_token_header
 
-    return [
+    result = [
         (class_token_header,         token_db.token_type_definition.get_file_name()),
         (class_token_implementation, Setup.output_token_class_file_implementation),
     ]
+    # Filter files that do not carry content
+    return [ pair for pair in result if pair[0].strip() ]
 
 def _write_all(content_table):
 
@@ -202,7 +202,10 @@ def _write_all(content_table):
         (Lng.straighten_open_line_pragmas_new(x[0], x[1]), x[1]) for x in content_table
     ]
 
+    done = set()
     for content, file_name in content_table:
+        assert file_name not in done
+        done.add(file_name)
         if not content: continue
         write_safely_and_close(file_name, content)
 

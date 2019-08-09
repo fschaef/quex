@@ -110,22 +110,22 @@ class Language(dict):
         "++": { 
               E_Files.SOURCE:              ".c++",
               E_Files.HEADER:              ".h++",
-              E_Files.HEADER_IMPLEMTATION: ".h++",
+              E_Files.HEADER_IMPLEMTATION: ".i++",
         },
         "pp": { 
               E_Files.SOURCE:              ".cpp",
               E_Files.HEADER:              ".hpp",
-              E_Files.HEADER_IMPLEMTATION: ".hpp",
+              E_Files.HEADER_IMPLEMTATION: ".ipp",
         },
         "cc": { 
               E_Files.SOURCE:              ".cc",
               E_Files.HEADER:              ".hh",
-              E_Files.HEADER_IMPLEMTATION: ".hh",
+              E_Files.HEADER_IMPLEMTATION: ".ii",
         },
         "xx": { 
               E_Files.SOURCE:              ".cxx",
               E_Files.HEADER:              ".hxx",
-              E_Files.HEADER_IMPLEMTATION: ".hxx",
+              E_Files.HEADER_IMPLEMTATION: ".ixx",
         },
     }
     extension_db = None # To be set by 'setup' to one of 'all_extension_db'

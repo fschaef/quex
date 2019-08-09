@@ -43,8 +43,8 @@ class TokenTypeDescriptorCore(object):
             #    self.token_id_type   = Setup.token_id_type
 
             # Consistency maintained via 'set_file_name/get_file_name'
-            #    self._file_name                = Setup.output_token_class_file
-            #    self._file_name_implementation = Setup.output_token_class_file_implementation
+            #    self.get/set_file_name() = Setup.output_token_class_file
+            #    implementation           => Setup.output_token_class_file_implementation
 
             self.token_id_type_defined_f   = False
             self.open_for_derivation_f     = False
@@ -67,8 +67,8 @@ class TokenTypeDescriptorCore(object):
             Setup.token_id_type             = Core.token_id_type
 
             # Consistency maintained via 'set_file_name/get_file_name'
-            #    self._file_name                = Setup.output_token_class_file
-            #    self._file_name_implementation = Setup.output_token_class_file_implementation
+            #    self.get/set_file_name() = Setup.output_token_class_file
+            #    implementation           => Setup.output_token_class_file_implementation
 
             self.token_id_type_defined_f    = Core.token_id_type_defined_f
             self.open_for_derivation_f      = Core.open_for_derivation_f
@@ -105,6 +105,7 @@ class TokenTypeDescriptorCore(object):
         ext = Lng.extension_db[E_Files.HEADER_IMPLEMTATION]
         Setup.output_token_class_file                = FileName
         Setup.output_token_class_file_implementation = FileName + ext
+        print "#set_file_name:", FileName
 
     def __repr__(self):
         txt = ""

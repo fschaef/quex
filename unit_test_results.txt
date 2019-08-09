@@ -106,7 +106,7 @@ TEST                                                                 <no date>
  * enmarabrams:
 
     257 Hang-up on recursive --foreign-token-id-file
-        bug-257.sh ...................................................[OK]
+        bug-257.sh .................................................[FAIL]
 
  * fschaef:
 
@@ -141,7 +141,7 @@ TEST                                                                 <no date>
         bug-2209142.sh error .........................................[OK]
                        good ..........................................[OK]
     2277660 character count pre-determination
-        bug-2277660.sh ...............................................[OK]
+        bug-2277660.sh .............................................[FAIL]
     2349109 0.33.5 Line and Column number counts with Set skippers
         bug-2349109.sh newline-skipper ...............................[OK]
                        newline-skipper-utf8 ..........................[OK]
@@ -178,6 +178,11 @@ TEST                                                                 <no date>
     264 0.64.6 Incorrect column numbering with post conditions
         bug-264.sh ...................................................[OK]
 
+ * jdudkiewicz:
+
+    303 Quex generates header that includes itself without guard
+        bug-303.sh .................................................[FAIL]
+
  * jmarsik:
 
     0.58.2 history effect in UCS database interface: 3235790
@@ -200,7 +205,7 @@ TEST                                                                 <no date>
  * kromaks:
 
     2971198 0.48.1 Parsing long REs
-        bug-2971198.sh ...............................................[OK]
+        bug-2971198.sh .............................................[FAIL]
 
  * liancheng:
 
@@ -231,7 +236,7 @@ TEST                                                                 <no date>
                            6 .........................................[OK]
                            good ......................................[OK]
     2257908 Quex does not terminate lexer generation
-        bug-2257908.sh ...............................................[OK]
+        bug-2257908.sh .............................................[FAIL]
     2262537 (feature) Allow Nothing is fine in define section
         feature-2262537.sh ...........................................[OK]
 
@@ -262,9 +267,9 @@ TEST                                                                 <no date>
         bug-3403249.sh GBK ...........................................[OK]
                        utf16 .........................................[OK]
                        utf16-with-bom ................................[OK]
-                       utf8 ..........................................[OK]
+                       utf8 ........................................[FAIL]
                        utf8-error ....................................[OK]
-                       utf8-with-bom .................................[OK]
+                       utf8-with-bom ...............................[FAIL]
     3512806 0.62.2 build error
         bug-3512806.sh C .............................................[OK]
                        Cpp ...........................................[OK]
@@ -278,7 +283,7 @@ TEST                                                                 <no date>
  * patrikj-kt:
 
     298 Quex exception in loop generation.
-        bug-298.sh ...................................................[OK]
+        bug-298.sh .................................................[FAIL]
     299 LoopRestartP -- generated code does not compile
         bug-299.sh original ..........................................[OK]
                    with-derivation ...................................[OK]
@@ -294,12 +299,12 @@ TEST                                                                 <no date>
  * prade2p:
 
     2914877 0.47.3 RE Exception on [10000-10FFFF]
-        bug-2914877.sh ...............................................[OK]
+        bug-2914877.sh .............................................[FAIL]
 
  * rami-al-rafou:
 
     3476232 0.62.1 Slow C code generation (unicode)
-        bug-3476232.sh ...............................................[OK]
+        bug-3476232.sh .............................................[FAIL]
 
  * raphamiard:
 
@@ -341,7 +346,7 @@ TEST                                                                 <no date>
  * sphericalcow:
 
     1885304 Problems with files with DOS CR/LF line endings
-        bug-1885304.sh ...............................................[OK]
+        bug-1885304.sh .............................................[FAIL]
     1885846 Empty RE in define section
         bug-1885846.sh ...............................................[OK]
     1885855 P{ ...} syntax does not work outside of [:...:]
@@ -463,8 +468,8 @@ TEST                                                                 <no date>
 
     2146712 (feature) output directory parameter for the command line
         feature-2146712.sh NoWrite ...................................[OK]
-                           Normal ....................................[OK]
-                           NotExist ..................................[OK]
+                           Normal ..................................[FAIL]
+                           NotExist ................................[FAIL]
     2163753 0.32.1 Incorrect on_failure behavior
         bug-2163753.sh ...............................................[OK]
 
@@ -480,7 +485,7 @@ TEST                                                                 <no date>
                            ErrorC ....................................[OK]
                            ErrorCpp ..................................[OK]
                            PlainC ....................................[OK]
-                           PlainCpp ..................................[OK]
+                           PlainCpp ................................[FAIL]
                            cc ........................................[OK]
                            pp ........................................[OK]
                            xx ........................................[OK]
@@ -491,10 +496,25 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-257.sh
+    [FAIL] bug-2277660.sh
+    [FAIL] bug-303.sh
+    [FAIL] bug-2971198.sh
+    [FAIL] bug-2257908.sh
+    [FAIL] bug-3403249.sh _ utf8
+                        \__ utf8-with-bom
+    [FAIL] bug-298.sh
+    [FAIL] bug-2914877.sh
+    [FAIL] bug-3476232.sh
+    [FAIL] bug-1885304.sh
+    [FAIL] feature-2146712.sh _ Normal
+                            \__ NotExist
+    [FAIL] feature-3030640.sh _ PlainCpp
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -527,11 +547,13 @@ demo/TEST                                                            <no date>
                               13-MultipleLexers ......................[OK]
                               14-MultipleLexersSameToken .............[OK]
                               15-FuzzyMatch ..........................[OK]
-                              16-OSAL-Embedded .......................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                              16-OSAL-Embedded .....................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh _ 16-OSAL-Embedded
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -1594,11 +1616,13 @@ quex/TESTS/token-class/TEST                                          <no date>
                 no-namespace .........................................[OK]
                 token ................................................[OK]
  * With token policy 'queue'.
-        simple-queue.exe .............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        simple-queue.exe ....................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] simple-queue.exe
 ===============================================================================
                                                                                
                    Token Passing Policies (Queue vs. Single)                   
@@ -1609,13 +1633,16 @@ quex/TESTS/token-policies/TEST                                       <no date>
  * Token Policy 'queue':
 
     Pseudo Analysis
-        queue.exe ....................................................[OK]
+        queue.exe ...........................................[MAKE FAILED]
     Real Analysis
-        queue-real.exe ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        queue-real.exe ......................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] queue.exe
+    [FAIL] queue-real.exe
 ===============================================================================
                                                                                
                                  FSM Code Base                                 
@@ -1648,6 +1675,47 @@ quex/code_base/lexeme_converter/TEST                                 <no date>
         from-utf8 Drain_ToSmall ......................................[OK]
                   Source_Empty .......................................[OK]
                   Source_TestFile ....................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                              Quex-Library Tests                               
+                                                                               
+quex/code_base/quex/TEST                                             <no date>
+-------------------------------------------------------------------------------
+
+ * Tiny Standard Library replacement:
+
+    Copy & Move
+        test-tiny-stdlib.exe memcmp ..................................[OK]
+                             memcpy ..................................[OK]
+                             memmove .................................[OK]
+                             memset ..................................[OK]
+                             strcmp ..................................[OK]
+                             strcpy ..................................[OK]
+                             strlen ..................................[OK]
+    Malloc & Free
+        test-tiny-stdlib-malloc.exe 1block ...........................[OK]
+                                    2blocks ..........................[OK]
+                                    2blocks:1chunk ...................[OK]
+                                    wild .............................[OK]
+    Malloc & Free (scenarios)
+        test-tiny-stdlib-malloc-scenarios.exe 3 ......................[OK]
+                                              4 ......................[OK]
+                                              5 ......................[OK]
+                                              6 ......................[OK]
+                                              wild ...................[OK]
+    Malloc & Free (scenarios)
+        test-tiny-stdlib-realloc.exe 3 ...............................[OK]
+                                     4a ..............................[OK]
+                                     4b ..............................[OK]
+                                     6-back ..........................[OK]
+                                     6-front .........................[OK]
+                                     6-mid-0 .........................[OK]
+                                     6-mid-1 .........................[OK]
+                                     wild ............................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
@@ -2489,9 +2557,9 @@ quex/code_base/TESTS/general/TEST                                    <no date>
 quex/code_base/analyzer/struct/TEST                                  <no date>
 -------------------------------------------------------------------------------
  * Constructor
-        test-constructor.exe byte-loader .............................[OK]
-                             file-name ...............................[OK]
-                             memory ..................................[OK]
+        test-constructor.exe byte-loader ....................[MAKE FAILED]
+                             file-name ......................[MAKE FAILED]
+                             memory .........................[MAKE FAILED]
  * Include Push/Pop
         test-include_push.exe byte-loader ............................[OK]
                               file-name ..............................[OK]
@@ -2503,10 +2571,14 @@ quex/code_base/analyzer/struct/TEST                                  <no date>
                        file-name .....................................[OK]
                        memory ........................................[OK]
                        plain .........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-constructor.exe _ byte-loader
+                              \__ file-name
+                              \__ memory
 ===============================================================================
                                                                                
                       <no file 'hwut-info.dat', no title>                      
@@ -2514,15 +2586,21 @@ quex/code_base/analyzer/struct/TEST                                  <no date>
 quex/code_base/extra/accumulator/TEST                                <no date>
 -------------------------------------------------------------------------------
  * Accumulator
-        accumulator.exe Character ....................................[OK]
-                        Mix ..........................................[OK]
-                        N-Character ..................................[OK]
-                        N-String .....................................[OK]
-                        String .......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        accumulator.exe Character ...........................[MAKE FAILED]
+                        Mix .................................[MAKE FAILED]
+                        N-Character .........................[MAKE FAILED]
+                        N-String ............................[MAKE FAILED]
+                        String ..............................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] accumulator.exe _ Character
+                         \__ Mix
+                         \__ N-Character
+                         \__ N-String
+                         \__ String
 ===============================================================================
                                                                                
                       <no file 'hwut-info.dat', no title>                      
@@ -2649,11 +2727,13 @@ quex/code_base/quex/byte_loader/TEST                                 <no date>
                         stringstream-basic ...........................[OK]
                         stringstream-init-pos ........................[OK]
                         wifstream-basic ..............................[OK]
-                        wifstream-init-pos ...........................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                        wifstream-init-pos ..................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-stream.exe _ wifstream-init-pos
 ===============================================================================
                                                                                
                             DFA related Algorithms                             
@@ -2983,7 +3063,7 @@ quex/engine/state_machine/transformation/TEST                        <no date>
 quex/output/languages/cpp/TEST                                       <no date>
 -------------------------------------------------------------------------------
  * Files for Packaging vs. Files in Code Base
-        package-file-db.py ...........................................[OK]
+        package-file-db.py .........................................[FAIL]
  * Name and Namespace Replacement
         name_replacement.py C ........................................[OK]
                             C++ ......................................[OK]
@@ -3028,10 +3108,12 @@ quex/output/languages/cpp/TEST                                       <no date>
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] package-file-db.py
 ===============================================================================
                                                                                
                        Code Generation for Graphviz/Dot                        
@@ -3627,10 +3709,10 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           240     [OK] TEST                                                          
+       14  241   [FAIL] TEST                                                          
         1  60    [FAIL] demo/C/TEST                                                   
         1  60    [FAIL] ..../Cpp/TEST                                                 
-           20      [OK] ..../TEST                                                     
+        1  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         1  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
@@ -3648,19 +3730,20 @@ SUMMARY:
            35      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
-           5       [OK] ........../token-class/TEST                                   
-           2       [OK] ........../token-policies/TEST                                
+        1  5     [FAIL] ........../token-class/TEST                                   
+        2  2     [FAIL] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
-           11      [OK] ......................./struct/TEST                           
+        3  11    [FAIL] ......................./struct/TEST                           
            18      [OK] ............../buffer/TESTS/load/TEST                         
            11      [OK] .........................../misc/TEST                         
            26      [OK] .........................../move/TEST                         
            96      [OK] .........................../navigation/TEST                   
-           5       [OK] ............../extra/accumulator/TEST                         
+        5  5     [FAIL] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
            10      [OK] ............../lexeme_converter/TEST                          
-           37      [OK] ............../quex/byte_loader/TEST                          
+           24      [OK] ............../quex/TEST                                      
+        1  37    [FAIL] .................../byte_loader/TEST                          
            12      [OK] .................../converter/iconv/TEST                      
            12      [OK] ............................./icu/TEST                        
            3       [OK] ............../token/TEST                                     
@@ -3687,15 +3770,15 @@ SUMMARY:
            36      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
-           33      [OK] .........../languages/cpp/TEST                                
+        1  33    [FAIL] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _       _____     _          
-    |  ___|_ _(_) |___  |_   _| __(_) ___ ___ 
-    | |_ / _` | | / __|   | || '__| |/ __/ _ \
-    |  _| (_| | | \__ \   | || |  | | (_|  __/
-    |_|  \__,_|_|_|___/   |_||_|  |_|\___\___|
-                                                                   (1859 tests)
+     _____     _ _          _____  _           
+    |  ___|_ _(_) |___     |___ / / |    __  __
+    | |_ / _` | | / __|      |_ \ | |    \ \/ /
+    |  _| (_| | | \__ \     ___) || |     >  < 
+    |_|  \__,_|_|_|___/    |____/ |_|    /_/\_\
+                                                                   (1884 tests)
 
 ===============================================================================

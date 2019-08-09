@@ -51,11 +51,7 @@ def do(setup):
 
     # (2) Generate token id file (if not specified outside)
     #
-    if not Setup.extern_token_id_file:
-        token_id_txt = __get_token_id_definition_txt()
-    else:
-        # Content of file = inclusion of 'Setup.extern_token_id_file'.
-        token_id_txt = ["%s\n" % Lng.INCLUDE(Setup.extern_token_id_file)]
+    token_id_txt = __get_token_id_definition_txt()
 
     return blue_print(file_str, [
         ["$$TOKEN_ID_DEFINITIONS$$", "".join(token_id_txt)],

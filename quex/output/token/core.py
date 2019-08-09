@@ -42,13 +42,10 @@ def _do(Descr):
         header_txt         = txt
         implementation_txt = txt_i 
 
-    # The 'lexeme null' definition *must be* in the implementation file!
-    # Except that the token class comes from outside
-    if not Setup.extern_token_class_file:
-        if not implementation_txt:
-            implementation_txt = "%s\n" % Lng.INCLUDE(Setup.output_token_class_file)
-
-    implementation_txt += extra_lib_implementations_txt
+    if Setup.token_class_only_f:
+        implementation_txt += implementation_extra_lib
+        if not Setup.extern_token_class_file:
+            implementation_txt += implementation_lexeme_null
 
     return header_txt, implementation_txt
 
@@ -133,18 +130,20 @@ def _do_core(Descr):
 
     return txt, txt_i
 
-extra_lib_implementations_txt = """
-$$INC: <token-class-only && lib-lexeme>                 lexeme/basics.i$$
-$$INC: <token-class-only && lib-lexeme>                 lexeme/converter-from-lexeme.i$$
-$$INC: <token-class-only && lib-quex>                   quex/MemoryManager.i$$
-$$INC: <token-class-only && lib-quex>                   quex/byte_loader/ByteLoader.i$$
-$$INC: <token-class-only && lib-quex && std-lib>        quex/byte_loader/ByteLoader_FILE.i$$
-$$INC: <token-class-only && lib-quex && std-lib && Cpp> quex/byte_loader/ByteLoader_stream.i$$
-$$INC: <token-class-only && lib-quex>                   quex/bom.i$$
+implementation_extra_lib = """
+$$INC: <lib-lexeme>                 lexeme/basics.i$$
+$$INC: <lib-lexeme>                 lexeme/converter-from-lexeme.i$$
+$$INC: <lib-quex>                   quex/MemoryManager.i$$
+$$INC: <lib-quex>                   quex/byte_loader/ByteLoader.i$$
+$$INC: <lib-quex && std-lib>        quex/byte_loader/ByteLoader_FILE.i$$
+$$INC: <lib-quex && std-lib && Cpp> quex/byte_loader/ByteLoader_stream.i$$
+$$INC: <lib-quex>                   quex/bom.i$$
+"""
 
-$$<token-class-only && lexeme-null>--------------------------------------------
+implementation_lexeme_null = """
+$$<lexeme-null>--------------------------------------------
 QUEX_TYPE_LEXATOM QUEX_GNAME(LexemeNull) = (QUEX_TYPE_LEXATOM)0;
-$$-----------------------------------------------------------------------------
+$$---------------------------------------------------------
 """
 
 #______________________________________________________________________________

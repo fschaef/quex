@@ -209,6 +209,7 @@ class QuexSetup:
 
         self.output_token_class_file                = header_file
         self.output_token_class_file_implementation = implementation_file
+        assert self.output_token_class_file != self.output_token_class_file_implementation
 
 SetupParTypes = Enum("LIST", "INT_LIST", "FLAG", "NEGATED_FLAG", "STRING", "OPTIONAL_STRING")
 

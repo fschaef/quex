@@ -4,7 +4,7 @@
 # $2 submitter
 # $3 title
 #
-mkdir $1
+mkdir -p $1
 if [[ $4 == "feature" ]]; then
     file=feature-$1.sh
 else
@@ -15,6 +15,7 @@ cat bug-template.sh | sed -e "s/BUG\_ID/$1/g" | sed -e "s/SUBMITTER/$2/g" | sed 
 
 chmod u+x $file
 
-svn add $file
-svn add $1
+git add $file
+git add $1
 
+echo "<done>"
