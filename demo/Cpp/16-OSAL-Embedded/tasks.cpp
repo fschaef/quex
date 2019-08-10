@@ -108,9 +108,9 @@ task_system_monitor(void)
     /* Iterate until a termination signal arrives.                            */
     while( OS_SUCCESS != OS_QueueGet(aux_msgq_termination_id, (void*)&tmp, 1, &size, OS_CHECK) )
     {
-        aux_memory_statistic();
         OS_TaskDelay(50);
     }
+    aux_memory_statistic();
     OS_printf("[EXIT ] task_system_monitor\n");
     main_shutdown();
 }

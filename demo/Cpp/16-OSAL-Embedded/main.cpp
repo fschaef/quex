@@ -1,8 +1,16 @@
 #include "auxiliary.h"
 
+#define STACK_SIZE_IN_4BYTE 1024
+#define HEAP_MEMORY_SIZE    8192
+
 uint32 aux_mutex_id = (uint32)-1;
 uint32 aux_msgq_id = (uint32)-1;
 uint32 aux_msgq_termination_id = (uint32)-1;
+
+static uint8  heap_memory[HEAP_MEMORY_SIZE];
+static uint32 stack_task_lexer[STACK_SIZE_IN_4BYTE];
+static uint32 stack_task_token_receiver[STACK_SIZE_IN_4BYTE];
+static uint32 stack_task_system_monitor[STACK_SIZE_IN_4BYTE];
 
 typedef struct {
     uint32          id;    /* Id is assigned by 'OS_TaskCreate()' */
@@ -13,15 +21,10 @@ typedef struct {
     uint32          priority;
 } TaskTableEntry;
 
-#define STACK_SIZE_IN_4BYTE 1024
-static uint32 stack_task_lexer[STACK_SIZE_IN_4BYTE];
-static uint32 stack_task_token_receiver[STACK_SIZE_IN_4BYTE];
-static uint32 stack_task_system_monitor[STACK_SIZE_IN_4BYTE];
-
 TaskTableEntry task_table[] = {
     { (uint32)-1, "task_lexer",          task_lexer,          &stack_task_lexer[0],          STACK_SIZE_IN_4BYTE, 101 },
     { (uint32)-1, "task_token_receiver", task_token_receiver, &stack_task_token_receiver[0], STACK_SIZE_IN_4BYTE, 101 },
-    { (uint32)-1, "task_system_monitor", task_system_monitor, &stack_task_system_monitor[0], STACK_SIZE_IN_4BYTE, 101 },
+    { (uint32)-1, "task_system_monitor", task_system_monitor, &stack_task_system_monitor[0], STACK_SIZE_IN_4BYTE, 101 }
 };
 
 #define foreach_task(T) for((T)=&task_table[0]; (T)!=&task_table[3]; ++(T))
@@ -38,7 +41,7 @@ void main_startup(void)
      * due to potential racing conditions. To be independent of scheduler and 
      * mutex implementations, initialization needs to be called explicitly
      * BEFORE ANYTHING ELSE which might call a stdlib function.               */
-    quex::stdlib_init(); 
+    quex::stdlib_init(&heap_memory[0], HEAP_MEMORY_SIZE); 
     aux_memory_statistic();
 
     OS_API_Init();

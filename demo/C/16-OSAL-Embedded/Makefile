@@ -3,7 +3,7 @@ all: lexer
 FLAGS := -ggdb \
          -I. -I./osal/build/inc -I./osal/src/os/inc \
          -Wall -Werror \
-         -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast
+         -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast 
 
 # OPT_FLAGS  := -ffunction-sections -fdata-sections -nodefaultlibs -nostdli
 
@@ -13,7 +13,7 @@ LD := gcc -ggdb
 # Lexer _______________________________________________________________________
 #
 tiny/tiny.c: tiny.qx
-	quex -i tiny.qx -o tiny --tiny-stdlib --language C
+	quex -i tiny.qx -o tiny --tiny-stdlib --language C 
 
 lexer: main.o tasks.o auxiliary.o tiny.o libOsalTiny.a
 	$(LD) $^ -lpthread -lrt -ldl -o $@ 

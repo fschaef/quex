@@ -1,5 +1,8 @@
 Next Release:
+() introduce 'static_cast<>' to be replaced by (*) in C.
 ()  Avoid "goto ..; goto ..;"
+()  There is a racing condition in the TERMINATION procedure of the OSAL example.
+    (Setting -DQUEX_SETTING_BUFFER_SIZE_EXT=8192, reveals it)
 ()  UTs for suppressors in skip-nested-range and skip-range
 ()  UT that '_on_indentation()' is only generated for Mode with indentation handling.
 ()  reconsider 'required_support_indentation_count()
@@ -13,8 +16,8 @@ Next Release:
                         C:   with prefix, e.g. Lexer_lexatom_t
 ()  Template compression: Define number of desired states
 ()  Reflect on placement 'new' implemented in tiny-stdlib, or what?
-()  UTs for tiny stdlib.
 ()  Add UTs where the buffer limit code is actually a valid lexatom.
+(/)  UTs for tiny stdlib.
 (/) Remove absolute sentinels / check on buffer border pointer 
 (/) Move LexatomConverters to 'libQuex'
 (/) ByteLoader_stream based on 'std::basic_istream'

@@ -70,6 +70,7 @@ void QUEX_STD(memmove)(void* destination, const void* source, size_t size)
 {
     const char* read_it        = (const char*)source;
     char*       write_it       = (char*)destination;
+    const char* SourceBefore   = &read_it[-1];
     const char* SourceEnd      = &read_it[size];
     char*       DestinationEnd = &write_it[size];
 
@@ -84,7 +85,7 @@ void QUEX_STD(memmove)(void* destination, const void* source, size_t size)
         read_it  = SourceEnd;
         write_it = DestinationEnd;
         --read_it; --write_it; 
-        while( read_it != source - 1 ) {
+        while( read_it != SourceBefore ) {
             *write_it = *read_it;
             --read_it; --write_it; 
         } 
@@ -124,7 +125,7 @@ QUEX_STD(stdlib_init)(void* memory, size_t ByteN)
     QUEX_STD(MemoryBlock)*  array   = (QUEX_STD(MemoryBlock)*)memory;
     const ptrdiff_t block_n = ByteN / self_MemGranularity;
 
-    self_pool = block_n ? (self_MemPool*)&self_MemPool_object : (void*)0;
+    self_pool = block_n ? (self_MemPool*)&self_MemPool_object : (self_MemPool*)0;
 
     self_pool->begin_p = &array[0];
     self_pool->end_p   = &array[block_n];
@@ -254,7 +255,7 @@ void* QUEX_STD(realloc)(void *p, size_t size)
 {
     const ptrdiff_t         BlockN   = self_MemByteNToBlockN(size);
     QUEX_STD(MemoryBlock)*  it       = &((QUEX_STD(MemoryBlock)*)p)[-1];
-    QUEX_STD(MemoryBlock)*  previous = (void*)0;
+    QUEX_STD(MemoryBlock)*  previous = (QUEX_STD(MemoryBlock)*)0;
     void*                   new_p    = (void*)0;
     ptrdiff_t               combined_size;
     ptrdiff_t               addition = BlockN + 1 - it->dnext;

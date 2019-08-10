@@ -2,11 +2,8 @@
 [EXIT ] task_lexer
 [EXIT ] task_system_monitor
 [EXIT ] task_token_receiver
-[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
-[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
-[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
-[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
-[     ] memory: { free: 1572864 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
+[     ] memory: { free: 1048560 [byte]; allocated: 0 [byte]; watermark: 0 [byte]; malloc_call_n: 0; free_call_n: 0; }
+[     ] memory: { free: 1048560 [byte]; allocated: 0 [byte]; watermark: 134464 [byte]; malloc_call_n: 21; free_call_n: 21; }
 [OK   ] initiated 'task_lexer'
 [OK   ] initiated 'task_system_monitor'
 [OK   ] initiated 'task_token_receiver'
