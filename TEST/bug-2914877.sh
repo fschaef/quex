@@ -17,9 +17,7 @@ rm tmp.txt
 echo
 cd Simple
 echo "file list after:"
-echo "||||"
-ls
-echo "||||"
+ls | sort
 cd ..
 
 # cleansening

@@ -1,7 +1,8 @@
-||||
-Lexer-configuration.hxx
-Lexer.cxx
-Lexer.hxx
-Lexer-token.hxx
-Lexer-token_ids.hxx
-||||
+-- generated files:
+Simple-configuration.hxx
+Simple.cxx
+Simple.hxx
+Simple-token.hxx
+Simple-token_ids.hxx
+-- compiling/linking:
+lexer

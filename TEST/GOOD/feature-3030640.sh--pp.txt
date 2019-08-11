@@ -1,7 +1,8 @@
-||||
-Lexer-configuration.hpp
-Lexer.cpp
-Lexer.hpp
-Lexer-token.hpp
-Lexer-token_ids.hpp
-||||
+-- generated files:
+Simple-configuration.hpp
+Simple.cpp
+Simple.hpp
+Simple-token.hpp
+Simple-token_ids.hpp
+-- compiling/linking:
+lexer

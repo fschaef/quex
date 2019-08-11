@@ -19,6 +19,16 @@ for file in *.txt; do
         if [ -z "$result" ]; then
             result="identical"
         fi
+    elif [[ "$file" =~ "16-OSAL" ]]; then
+        tmp0=$(mktemp)
+        tmp1=$(mktemp)
+        grep -v memory $file > $tmp0
+        grep -v memory ../../../Cpp/TEST/GOOD/$file > $tmp1
+        result=$(diff $tmp0 tmp1)
+        if [ -z "$result" ]; then
+            result="identical"
+        fi
+        rm -f $tmp0 $tmp1
     else
         result=$(diff -srqbB $file ../../../Cpp/TEST/GOOD/$file)
     fi

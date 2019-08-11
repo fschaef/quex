@@ -14,9 +14,7 @@ quex --cbm -i nonsense.qx --foreign-token-id-file include_me.h 2>&1 -o EasyLexer
 echo
 echo Generated Files:
 cd EasyLexer
-echo "||||"
-ls EasyLexer* | cut -f 1
-echo "||||"
+ls EasyLexer* | cut -f 1 | sort
 cd ..
 rm -rf EasyLexer*
 

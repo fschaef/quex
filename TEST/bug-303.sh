@@ -14,9 +14,6 @@ rm tmp.txt
 echo "(*) Generated files"
 ls zs* | sort
 
-echo "(*) Content of token implementation file"
-cat zs*token*.ixx
-
 # cleansening
 make clean >& /dev/null
 cd $tmp

@@ -21,12 +21,14 @@ QUEX_NAME_LIB(MemoryManager_allocate)(const size_t       ByteN,
     uint8_t* me = 0;
     (void)Type;
 
-#   ifdef __cplusplus
+$$<Cpp && not-tiny-std-lib>----------------------------------------------------
     try                   { me = new uint8_t[ByteN]; } 
     catch(std::bad_alloc) { return (uint8_t*)0; }
-#   else
+$$-----------------------------------------------------------------------------
+$$<C || tiny-std-lib>----------------------------------------------------------
     me = (uint8_t*)QUEX_GSTD(malloc)(ByteN);
-#   endif
+    if( ! me ) return (uint8_t*)0;
+$$-----------------------------------------------------------------------------
 
     QUEX_IF_ASSERTS_poison(me, &me[ByteN]);
     return me;
@@ -79,13 +81,14 @@ QUEX_NAME_LIB(MemoryManager_free)(void*              alter_ego,
     (void)Type;
     /* The de-allocator shall never be called for LexemeNull object.         */
     if( ! alter_ego ) return;
-#   ifdef __cplusplus
+$$<Cpp && not-tiny-std-lib>----------------------------------------------------
     uint8_t* me = (uint8_t*)alter_ego;
     delete [] me;
-#   else
+$$-----------------------------------------------------------------------------
+$$<C || tiny-std-lib>----------------------------------------------------------
     void* me = (void*)alter_ego;
     QUEX_GSTD(free)(me); 
-#   endif
+$$-----------------------------------------------------------------------------
 }
 
 size_t

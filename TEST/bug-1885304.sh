@@ -37,10 +37,8 @@ quex --cbm -i unix.qx -o Xanther --odir Unix
 echo "Watch out, that output from unix file format is the same as from dos format."
 echo "DATE stamps are ignored"
 echo
-echo "||||"
-ls Dos/Xanther*
-ls Unix/Xanther*
-echo "||||"
+ls Dos/Xanther* | sort
+ls Unix/Xanther* | sort
 echo
 echo "(*) Dos vs Unix (no output is good output)"
 cat Dos  | awk '! /DATE/' > tmp0.txt

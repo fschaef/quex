@@ -1,7 +1,7 @@
 #include "auxiliary.h"
 
 #define STACK_SIZE_IN_4BYTE 1024
-#define HEAP_MEMORY_SIZE    8192
+#define HEAP_MEMORY_SIZE    1047576
 
 uint32 aux_mutex_id = (uint32)-1;
 uint32 aux_msgq_id = (uint32)-1;

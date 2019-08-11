@@ -12,9 +12,7 @@ quex --cbm -i $1.qx -b 2 -o Simple >& tmp.txt
 cat tmp.txt 
 cd Simple
 if [ -e Simple ]; then
-    echo "||||"
-    ls Simple* 
-    echo "||||"
+    ls Simple* | sort
 fi
 cd ..
 rm tmp.txt

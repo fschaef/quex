@@ -1,8 +1,9 @@
-||||
-Lexer.c
-Lexer-configuration.h
-Lexer.h
-Lexer-token.c
-Lexer-token.h
-Lexer-token_ids.h
-||||
+-- generated files:
+Simple.c
+Simple-configuration.h
+Simple.h
+Simple-token.c
+Simple-token.h
+Simple-token_ids.h
+--compiling/linking:
+lexer
