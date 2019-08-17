@@ -21,32 +21,25 @@ design of *byte loaders* and *lexatom loaders* that Quex generated code can be
 used on any operating system, any system library, while input can still be
 profoundly be prepared before analysis [#f3]_.
 
-The first sections deal with byte loader and lexatom loaders. In particular,
-the next section explains how to get 'usual' things done quickly. Manual
-buffer loading, as an alternative method is explained in a separate
-section. The input stream of a lexer is only provided at four occasions,
-namely *construction*, *reset*, *inclusion*, and *return from inclusion*.
-A dedicated section explains these procedures.
-The final subject is *stream navigation*. 
-
-Figure :ref:`fig_loading_process` shows the process of buffer loading.  When
-the lexer runs out of data, it requests more from the lexatom loader. The
-lexatom loader, then requests more input from the byte loader. The byte loader
-interacts with the input source to get new data. The raw data is, finally,
-passed to the lexatom loader who prepares it for the lexer and stores
-it in the buffer. 
-
-.. _fig_loading_process:
-
+After explaining the concept of a lexer's buffer, some first sections deal with
+byte loader and lexatom loaders. In particular, the next section explains how
+to get 'usual' things done quickly. Manual buffer loading, as an alternative
+method is explained in a separate section. The input stream of a lexer is only
+provided at four occasions, namely *construction*, *reset*, *inclusion*, and
+*return from inclusion*.  A dedicated section explains these procedures.  The
+final subject is *stream navigation*. Before all, a small sections explains
+how to get things properly running without much background information.
 
 .. toctree::
 
    01-make-it.rst
-   02-byte-loaders.rst
-   03-lexatom-loaders.rst
-   04-manual-buffer-filling.rst
-   05-purpose-and-repurpose.rst
-   06-stream-navigation.rst
+   02-buffer.rst
+   03-byte-loaders.rst
+   04-lexatom-loaders.rst
+   05-manual-buffer-filling.rst
+   06-purpose-and-repurpose.rst
+   07-stream-navigation.rst
+   99-summary.rst
 
 ..
     the buffer:
