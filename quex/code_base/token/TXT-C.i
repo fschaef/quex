@@ -8,11 +8,6 @@
 $$INCLUDE_TOKEN_CLASS_HEADER$$
 
 QUEX_INLINE void 
-QUEX_NAME_TOKEN(set)($$TOKEN_CLASS$$*         __this, 
-                     const QUEX_TYPE_TOKEN_ID ID) 
-{ __this->id = ID; }
-
-QUEX_INLINE void 
 QUEX_NAME_TOKEN(construct)($$TOKEN_CLASS$$* __this)
 {
 #   define self (*__this)
@@ -21,14 +16,6 @@ QUEX_NAME_TOKEN(construct)($$TOKEN_CLASS$$* __this)
 $$CONSTRUCTOR$$
 #   undef  LexemeNull
 #   undef  self
-}
-
-QUEX_INLINE void 
-QUEX_NAME_TOKEN(copy_construct)($$TOKEN_CLASS$$*       __this, 
-                                const $$TOKEN_CLASS$$* __That)
-{
-    QUEX_NAME_TOKEN(construct)(__this);
-    QUEX_NAME_TOKEN(copy)(__this, __That);
 }
 
 QUEX_INLINE void 
