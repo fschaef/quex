@@ -1,0 +1,2 @@
+command line: File 'token_type-no-take-text.qx' (quex source file) not found.
+command line: Did you mean 'token_type-no-take_text.qx'?

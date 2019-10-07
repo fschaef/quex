@@ -36,7 +36,7 @@ case $1 in
         ;;
     manual-token-class)
         cp example_token-c.h pkg/
-        option='-i simple.qx --token-class-file example_token-c.h --token-class MyToken'
+        option='-i simple.qx --token-class-file example_token-c.h --token-class MyToken --token-id-type uint32_t'
         ;;
 esac
 

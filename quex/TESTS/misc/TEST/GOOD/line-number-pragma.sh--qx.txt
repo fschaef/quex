@@ -12,8 +12,6 @@ Pragmas from within .qx file
 28 "line-number-pragma.qx"
 29 "line-number-pragma.qx"
 30 "line-number-pragma.qx"
-31 "line-number-pragma.qx"
-32 "line-number-pragma.qx"
 33 "line-number-pragma.qx"
 37 "line-number-pragma.qx"
 41 "line-number-pragma.qx"

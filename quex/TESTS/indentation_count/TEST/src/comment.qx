@@ -2,10 +2,7 @@ token {
     WORD;
     FAILURE;
     NEWLINE;
-}
-
-repeated_token { 
-    DEDENT;
+    DEDENT \repeatable;
 }
 
 mode X :
@@ -18,7 +15,7 @@ mode X :
 <skip_range: "/*" "*/">
 <skip_range: "#"  "\n">
 {
-    on_n_dedent { self.send_n(&self, QUEX_TKN_DEDENT, ClosedN); }
+    on_dedent { self.send_n(&self, QUEX_TKN_DEDENT, N); }
 
     [0-9a-z]+ => QUEX_TKN_WORD(Lexeme);
 }

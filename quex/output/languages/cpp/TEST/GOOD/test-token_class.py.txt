@@ -29,12 +29,6 @@ QUEX_INLINE bool         QUEX_NAME_TOKEN(take_text)(MeinToken*            me,
                                                     const QUEX_TYPE_LEXATOM* End);
 $$-----------------------------------------------------------------------------
 
-$$<token-repetition>-----------------------------------------------------------
-QUEX_INLINE size_t       QUEX_NAME_TOKEN(repetition_n_get)(MeinToken*);
-QUEX_INLINE void         QUEX_NAME_TOKEN(repetition_n_set)(MeinToken*, size_t);
-$$-----------------------------------------------------------------------------
-
-
 class QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT MeinToken {
 public:
     MeinToken();
@@ -150,9 +144,11 @@ private:
     friend void MeinToken_construct(MeinToken* __this);
     friend void MeinToken_copy(MeinToken*       __this, 
                                      const MeinToken* That);
+$$<token-take-text>------------------------------------------------------------
     friend bool MeinToken_take_text(MeinToken*             __this, 
                                           const QUEX_TYPE_LEXATOM*  Begin, 
                                           const QUEX_TYPE_LEXATOM*  End);
+$$-----------------------------------------------------------------------------
 };
 
 QUEX_NAMESPACE_TOKEN_CLOSE
@@ -290,26 +286,6 @@ QUEX_NAME_TOKEN(take_text)(MeinToken*         __this,
 #   undef  self
     /* Default: no ownership.                                                */
     return false;
-}
-$$-----------------------------------------------------------------------------
-
-$$<token-repetition>-----------------------------------------------------------
-QUEX_INLINE size_t 
-QUEX_NAME_TOKEN(repetition_n_get)(MeinToken* __this)
-{
-#   define self (*__this)
-    (void)__this;
-
-#   undef self
-}
-
-QUEX_INLINE void 
-QUEX_NAME_TOKEN(repetition_n_set)(MeinToken* __this, size_t N)
-{
-#   define self (*__this)
-    (void)__this; (void)N;
-
-#   undef  self
 }
 $$-----------------------------------------------------------------------------
 

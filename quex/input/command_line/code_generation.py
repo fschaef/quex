@@ -2,13 +2,12 @@ import quex.input.command_line.validation  as     validation
 from   quex.input.setup                    import global_character_type_db,  \
                                                   command_line_args_defined, \
                                                   command_line_arg_position
-from   quex.input.files.token_type         import TokenTypeDescriptorManual
+from   quex.input.files.token_type         import setup_TokenTypeDescriptorManual
 from   quex.input.files.token_id_file      import parse as token_id_file_parse
 from   quex.output.languages.core          import db as output_language_db
 from   quex.engine.misc.file_in            import read_namespaced_name
 import quex.engine.misc.error              as     error 
 
-import quex.token_db   as     token_db
 from   quex.blackboard import setup as Setup
 from   quex.constants  import E_Compression
 
@@ -29,7 +28,7 @@ def prepare(command_line, argv):
 
     # (*) Classes and their namespace
     __setup_analyzer_class(Setup)
-    __setup_token_class(Setup)
+    if Setup.extern_token_class_file: _setup_external_token_class_file()
     __setup_token_id_prefix(Setup)
 
     _line_and_column_counting_consistency(Setup)
@@ -125,9 +124,8 @@ def __setup_analyzer_class(Setup):
     Setup.analyzer_name_space, \
     Setup.analyzer_name_safe   = \
          read_namespaced_name(analyzer_class, 
-                              "analyzer class (options -o, --analyzer-class)")
-    __check_namespace_admissibility("analyzer class", Setup.analyzer_name_space)
-
+                              "analyzer class (options -o, --analyzer-class)",
+                              NamespaceAllowedF=Setup.language not in ("C",))
     if Setup.show_name_spaces_f:
         print "FSM: {"
         print "     class_name:  %s;" % Setup.analyzer_class_name
@@ -140,9 +138,8 @@ def __setup_analyzer_class(Setup):
     Setup.analyzer_derived_class_name_safe = \
          read_namespaced_name(Setup.analyzer_derived_class_name, 
                               "derived analyzer class (options --derived-class, --dc)",
-                              AllowEmptyF=True)
-    __check_namespace_admissibility("derived class", Setup.analyzer_derived_class_name_space)
-
+                              AllowEmptyF=True,
+                              NamespaceAllowedF=Setup.language not in ("C",))
     if not Setup.quex_lib:
         if Setup.language == "C": quex_lib = "quex"
         else:                     quex_lib = "quex::"
@@ -151,71 +148,28 @@ def __setup_analyzer_class(Setup):
     Setup._quex_lib_name_space, \
     Setup._quex_lib_name_safe   = read_namespaced_name(quex_lib, 
                                         "Naming of Quex-Lib functions. (options --quex-lib, --ql)",
-                                        AllowEmptyF=True)
-    __check_namespace_admissibility("derived class", Setup.analyzer_derived_class_name_space)
-
-def __setup_token_class(Setup):
-    """ X0::X1::X2::ClassName --> token_class_name = ClassName
-                                  token_name_space = ["X0", "X1", "X2"]
-        ::ClassName --> token_class_name = ClassName
-                        token_name_space = []
-    """
-    # Default set here => able to detect seting on command line.
+                                        AllowEmptyF=True,
+                                        NamespaceAllowedF=Setup.language not in ("C",))
+def _setup_external_token_class_file():
     if not Setup.token_class:
-        if Setup.analyzer_class:
-            if Setup.analyzer_name_space:
-                token_class = "%s::%s_Token" % ("::".join(Setup.analyzer_name_space), Setup.analyzer_class_name)
-            else:
-                token_class = "%s_Token" % Setup.analyzer_class_name
-        else:
-            token_class = "Token"
-    else:
-        token_class = Setup.token_class
+        error.log("When an external token class file is defined, the class name and name space\n"
+                  "must be defined on the command line.\n"
+                  "Use option '--token-class'.\n")
+    elif not Setup.token_id_type:
+        error.log("When an external token class file is defined, the token-id type\n"
+                  "must be defined on the command line.\n"
+                  "Use option '--token-id-type'.\n")
 
-    # Token classes and derived classes have the freedom not to open a namespace,
-    # thus no check 'if namespace == empty'.
-    Setup.token_class_name,       \
-    Setup.token_class_name_space, \
-    Setup.token_class_name_safe = \
-         read_namespaced_name(token_class, 
-                              "token class (options --token-class, --tc)")
-    __check_namespace_admissibility("token class", Setup.token_class_name_space)
-
-    if Setup.show_name_spaces_f:
-        print "Token: {"
-        print "     class_name:  %s;" % Setup.token_class_name
-        print "     name_space:  %s;" % repr(Setup.token_class_name_space)[1:-1]
-        print "     name_prefix: %s;" % Setup.token_class_name_safe   
-        print "}"
-
-    if Setup.extern_token_class_file:
-        token_db.token_type_definition = \
-                TokenTypeDescriptorManual(Setup.extern_token_class_file,
-                                          Setup.token_class_name,
-                                          Setup.token_class_name_space,
-                                          Setup.token_class_name_safe,
-                                          Setup.token_id_type)
-
-    #if len(Setup.token_class_name_space) == 0:
-    #    Setup.token_class_name_space = deepcopy(Setup.analyzer_name_space)
-
-def __check_namespace_admissibility(ClassName, NameSpace):
-    if not NameSpace: 
-        return
-    elif Setup.language == "C":
-        error.log("Language '%s' has been specified for output.\n" % Setup.language + \
-                  "Thus, name spaces are inadmissible for %s." % ClassName)
-    else:
-        return
+    setup_TokenTypeDescriptorManual()
 
 def __setup_token_id_prefix(Setup):
-    Setup.token_id_prefix_plain,      \
-    Setup.token_id_prefix_name_space, \
-    dummy                           = \
+    Setup.token_id_prefix_plain,        \
+    Setup.token_id_prefix_name_space,   \
+    dummy                             = \
          read_namespaced_name(Setup.token_id_prefix, 
                               "token prefix (options --token-id-prefix)", 
-                              AllowEmptyF=True)
-
+                              AllowEmptyF=True,
+                              NamespaceAllowedF=Setup.language not in ("C",))
     if len(Setup.token_id_prefix_name_space) != 0 and Setup.language.upper() == "C":
          error.log("Token id prefix cannot contain a namespaces if '--language' is set to 'C'.")
 

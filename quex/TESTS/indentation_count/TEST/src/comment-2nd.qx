@@ -1,4 +1,4 @@
-token { X; }
+token { X; DEDENT \repeatable; }
 mode X : 
 <indentation:
    [\n]                        => newline;
@@ -13,7 +13,10 @@ mode X :
         printf("\nINDENT %i @ column %i; ", (int)ColumnNEnd, (int)Indentation); 
     }                                                  
     on_dedent {                                        
-        printf("\nDEDENT %i @ column %i; ", (int)ColumnNEnd, (int)Indentation); 
+        int i = 0;
+        for(i=0; i<N; ++i) {
+            printf("\nDEDENT %i @ column %i; ", (int)ColumnNEnd, (int)Indentation); 
+        }
     }                                                  
     on_nodent {                                        
         printf("\nNODENT %i @ column %i; ", (int)ColumnNEnd, (int)Indentation); 

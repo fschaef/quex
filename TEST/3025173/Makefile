@@ -2,7 +2,7 @@ br_scan:
 	quex --cbm -i scan.qx -o br_scan \
 		 --token-class-file token.h --token-id-prefix BR_TKN_ \
 		 --foreign-token-id-file gramma.h --token-class blackray::Token \
-		 --debug-exception 
+		 --debug-exception  --token-id-type uint32_t
 
 all \
 check: br_scan
@@ -12,13 +12,13 @@ check: br_scan
 		-o check 
 
 mixMemberAssignWithManualTokenClass:
-	quex --cbm -i scan-error.qx -o br_scan --token-class-file token.h --token-id-prefix BR_TKN_ --foreign-token-id-file gramma.h --token-class blackray::Token
+	quex --cbm -i scan-error.qx -o br_scan --token-class-file token.h --token-id-prefix BR_TKN_ --foreign-token-id-file gramma.h --token-class blackray::Token --token-id-type uint32_t
 
 tokenTypeAlongWithManualTokenClass:
-	quex --cbm -i CppDefault.qx scan.qx -o br_scan --token-class-file token.h --token-id-prefix BR_TKN_ --foreign-token-id-file gramma.h --token-class blackray::Token
+	quex --cbm -i CppDefault.qx scan.qx -o br_scan --token-class-file token.h --token-id-prefix BR_TKN_ --foreign-token-id-file gramma.h --token-class blackray::Token --token-id-type uint32_t
 
 tokenTypeWithoutTokenClassSpecification:
-	quex --cbm -i scan.qx -o br_scan --token-class-file token.h --token-id-prefix BR_TKN_ --foreign-token-id-file gramma.h  
+	quex --cbm -i scan.qx -o br_scan --token-class-file token.h --token-id-prefix BR_TKN_ --foreign-token-id-file gramma.h --token-id-type uint32_t
 
 clean:
 	rm -rf check check tmp.txt br_scan*

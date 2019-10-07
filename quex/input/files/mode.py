@@ -20,7 +20,6 @@ from   quex.engine.misc.file_in           import EndOfStreamException, \
                                                  optional_flags
 from   quex.output.token.id_generator     import token_id_db_enter
 
-import quex.token_db   as token_db
 import quex.blackboard as     blackboard
 from   quex.blackboard import setup as Setup, \
                               Lng, \
@@ -290,11 +289,17 @@ def __parse_event(new_mode, fh, word):
                   + "been forgotten? Else use quotes, i.e. \"%s\"." % word, fh)
     elif len(word) < 3 or word[:3] != "on_": return False
 
+    if word == "on_indentation":
+        fh.seek(pos)
+        error.log("Definition of 'on_indentation' is no longer supported since version 0.51.1.\n"
+                  "Please, use 'on_indent' for the event of an opening indentation, 'on_dedent'\n"
+                  "for closing indentation, and 'on_nodent' for no change in indentation.\n"
+                  "If you want to match 'on_indentation' as a string, use quotes.", fh) 
+
     comment = "Unknown event handler '%s'. \n" % word + \
               "Note, that any pattern starting with 'on_' is considered an event handler.\n" + \
               "use double quotes to bracket patterns that start with 'on_'."
 
-    __general_validate(fh, new_mode, word, pos)
     error.verify_word_in_list(word, standard_incidence_db.keys() + ["keyword_list"], comment, 
                               fh)
 
@@ -305,9 +310,6 @@ def __parse_event(new_mode, fh, word):
                       + "This statement will trigger 'on_after_match' handler.\n" \
                       + "May be, use plain return instead.", code.sr)
 
-    if word == "on_n_dedent" and not token_db.support_repetition():
-        error.warning("Found 'on_n_dedent', but no single token has been specified\n" \
-                      "in a 'repeated_token' section.", code.sr)
     new_mode.incidence_db[word] = code
 
     return True
@@ -429,33 +431,6 @@ def __parse_keyword_list(new_mode, fh):
         new_mode.add_pattern_action_pair(pattern, code, fh)
     return True
 
-def __general_validate(fh, Mode, Name, pos):
-    if Name == "on_indentation":
-        fh.seek(pos)
-        error.log("Definition of 'on_indentation' is no longer supported since version 0.51.1.\n"
-                  "Please, use 'on_indent' for the event of an opening indentation, 'on_dedent'\n"
-                  "for closing indentation, and 'on_nodent' for no change in indentation.\n"
-                  "If you want to match 'on_indentation' as a string, use quotes.", fh) 
-
-
-    def error_dedent_and_ndedent(code, A, B):
-        error.log("Indentation event handler '%s' cannot be defined, because\n" % A,
-                  fh, DontExitF=True)
-        error.log("the alternative '%s' has already been defined." % B,
-                  code.sr)
-
-    if Name == "on_dedent" and Mode.incidence_db.has_key("on_n_dedent"):
-        fh.seek(pos)
-        code = Mode.incidence_db["on_n_dedent"]
-        if not code.is_whitespace():
-            error_dedent_and_ndedent(code, "on_dedent", "on_n_dedent")
-                      
-    if Name == "on_n_dedent" and Mode.incidence_db.has_key("on_dedent"):
-        fh.seek(pos)
-        code = Mode.incidence_db["on_dedent"]
-        if not code.is_whitespace():
-            error_dedent_and_ndedent(code, "on_n_dedent", "on_dedent")
-                      
 def _determine_derived_mode_name_db(ModePrepPrepDb):
     """RETURNS: 'derived_db'
 

@@ -110,7 +110,7 @@ def __get_token_id_definition_txt():
     assert not Setup.extern_token_id_file
 
     def define_this(txt, token, L):
-        tid_t = Setup.token_id_type
+        tid_t = token_db.token_type_definition.token_id_type.get_pure_text()
         assert token.number is not None
         if Setup.language == "C":
             txt.append("#define %s%s %s((%s)%i)\n" \

@@ -265,15 +265,18 @@ to specify is structure and behavior.
                   ...
                   TOKEN_NAME_0;
                   TOKEN_NAME_1 = 0x4711;
+                  TOKEN_NAME_2 \repeatable;
+                  TOKEN_NAME_3 = 0x4712 \repeatable;
                   ...
               }
       
    The token identifiers need to be separated by semi-colons. Adding a ``=``
    and a numeric value (:ref:`sec:basics-number-format:`) to the token
-   definition sets a specific value as token identifier. Token identifiers
-   enter the global namespace of the generated code as 'token prefix' + 'name'.
-   The default token prefix is ``QUEX_TKN_``.  More on token identifiers is
-   delivered in section :ref:`sec:token-id-definition`.
+   definition sets a specific value as token identifier. Then ``\\repeatable``
+   at the end of a definition repecifies, that the token may be subject to
+   token repetition. That is, for those token-ids Quex might use a specific
+   member to count token repetition instead of generated multiple token
+   objects.
 
    .. note:: 
 
@@ -281,28 +284,13 @@ to specify is structure and behavior.
       By default the prefix is ``QUEX_TKN_``. It can be adapted with the
       command line option ``--token-id-prefix``.
 
-.. data:: repeated_token
-
-   The ``repeated_token`` section selects some token ids for the usage of
-   efficient token repetition.  Instead of multiple token objects being
-   produced, the same token object is sent multiple times until the repetition
-   count is achieved.  
-   
-   A practical application of this can be considered in indentation based
+   Implicit token repetition is, for example, useful in indentation based
    lexical analysis :ref:`sec-indentation` (off-side rule).  There, a single
    less indented line may cause multiple closing scopes. Each closed scope is
    notified by a ``DEDENT`` token. Instead of putting `n` ``DEDENT`` tokens
    into the queue, a single token can now be prepared with the repetition count
    of `n`. The content of the ``repeated_token`` section are the names of token
    identifiers which are subject to repetition.
-
-   .. code-block:: cpp
-
-         repeated_token {
-                  ...
-                  TOKEN_NAME;
-                  ...
-         }
 
 .. data:: token_type
 

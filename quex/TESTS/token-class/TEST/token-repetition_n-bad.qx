@@ -1,0 +1,33 @@
+/* -*- C++ -*- vim:set syntax=cpp */
+header {
+#include <vector>
+#include <string>
+#include <iostream>
+}
+
+token_type {
+   name = MeinToken;
+
+   standard {
+        id       :    unsigned;
+   }
+   distinct {
+       distinct_number : uint8_t;
+   }
+   union {
+       mini_x      : int8_t; 
+       big_x       : int16_t; 
+       who_is_that : uint16_t;
+   }
+   repetition_n = minu_x;
+   inheritable;
+   constructor { }
+   destructor  { }
+   body        { }
+   copy        { 
+       self.id        = Other.id;
+       self._line_n   = Other._line_n;
+       self._column_n = Other._column_n;
+   }
+}
+

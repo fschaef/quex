@@ -43,6 +43,7 @@ def do():
 
     blackboard.mode_db = mode_db # Announce!
     _generate(mode_db)
+    _show_name_spaces()
 
 def _parse_modes_and_more(InputFileList):
     mode_prep_prep_db = quex_file_parser.do(InputFileList)
@@ -101,16 +102,22 @@ def do_converter_info(HeaderFileName, SourceFileName):
     print
 
 def do_token_class_info():
-    token_class_name = Lng.NAME_IN_NAMESPACE(Setup.token_class_name, Setup.token_class_name_space) 
+    token_descr      = token_db.token_type_definition
+    token_class_name = Lng.NAME_IN_NAMESPACE(token_descr.class_name, token_descr.class_name_space) 
     info_list = [
         ## "  --token-id-prefix  %s" % Setup.token_id_prefix,
         "  --token-class-file %s" % Setup.output_token_class_file,
         "  --token-class      %s" % token_class_name,
-        "  --token-id-type    %s" % Setup.token_id_type,
         "  --lexatom-type     %s" % Setup.lexatom.type,
     ]
-    if token_db.support_repetition():
-        info_list.append("  --token-class-support-repetition")
+    if not token_descr.token_id_type.sr.is_void():
+        info_list.append("  --token-id-type    %s" % token_descr.token_id_type.get_pure_text())
+    if not token_descr.line_number_type.sr.is_void():
+        info_list.append("  --token-line-n-type    %s" % token_descr.line_number_type.get_pure_text())
+    if not token_descr.column_number_type.sr.is_void():
+        info_list.append("  --token-column-n-type    %s" % token_descr.column_number_type.get_pure_text())
+    if not token_descr.token_repetition_n_member_name.sr.is_void():
+        info_list.append("  --token-repetition-n-member-name %s" % token_descr.token_repetition_n_member_name.get_text())
     if token_db.support_take_text():
         info_list.append("  --token-class-support-take-text")
     if not token_db.support_token_stamp_line_n():
@@ -208,4 +215,14 @@ def _write_all(content_table):
         done.add(file_name)
         if not content: continue
         write_safely_and_close(file_name, content)
+
+def _show_name_spaces():
+    if Setup.show_name_spaces_f:
+        token_descr = token_db.token_type_definition
+        if token_descr:
+            print "Token: {"
+            print "     class_name:  %s;" % token_descr.class_name
+            print "     name_space:  %s;" % repr(token_descr.class_name_space)[1:-1]
+            print "     name_prefix: %s;" % token_descr.class_name_safe   
+            print "}"
 

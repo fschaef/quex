@@ -29,11 +29,7 @@ token_type {
    take_text {
    }
 
-   repetition_set {
-   }
-
-   repetition_get {
-   }
+   repetition_n = number;
 
    footer {
    }

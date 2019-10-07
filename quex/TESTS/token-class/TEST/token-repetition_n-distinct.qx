@@ -1,0 +1,31 @@
+/* -*- C++ -*- vim:set syntax=cpp */
+header {
+#include <vector>
+#include <string>
+#include <iostream>
+}
+
+token_type {
+   name = europa::deutschland::baden_wuertemberg::ispringen::MeinToken;
+
+   standard {
+        id       :    unsigned;
+   }
+   distinct {
+       distinct_number : uint8_t;
+   }
+   union {
+       some0 : int8_t; 
+       some1 : int16_t; 
+       some2 : uint16_t;
+   }
+   repetition_n = distinct_number;
+   inheritable;
+   constructor { }
+   destructor  { }
+   body        { }
+   copy        { 
+       self.id        = Other.id;
+   }
+}
+

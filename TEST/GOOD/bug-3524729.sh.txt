@@ -4,8 +4,11 @@ info: Analyzers using this token class must be generated with
 info:
 info:      --token-class-file Lexer/Lexer-token
 info:      --token-class      spaced::Tokey
-info:      --token-id-type    uint32_t
 info:      --lexatom-type     uint8_t
+info:      --token-id-type    uint32_t
+info:      --token-line-n-type    size_t
+info:      --token-column-n-type    size_t
+info:      --token-repetition-n-member-name number
 info:      --token-class-support-take-text
 info:
 info: Header: "Lexer/Lexer-token"
@@ -13,3 +16,5 @@ info: Source: "Lexer/Lexer-token.cpp"
 Compile -- No output is good output ________________________________
 g++ -I. Lexer/Lexer-token.cpp -c 2>&1
 <terminated>
+
+

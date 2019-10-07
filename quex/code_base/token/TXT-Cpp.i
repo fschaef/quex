@@ -94,26 +94,6 @@ $$FUNC_TAKE_TEXT$$
 }
 $$-----------------------------------------------------------------------------
 
-$$<token-repetition>-----------------------------------------------------------
-QUEX_INLINE size_t 
-QUEX_NAME_TOKEN(repetition_n_get)($$TOKEN_CLASS$$* __this)
-{
-#   define self (*__this)
-    (void)__this;
-$$TOKEN_REPETITION_N_GET$$
-#   undef self
-}
-
-QUEX_INLINE void 
-QUEX_NAME_TOKEN(repetition_n_set)($$TOKEN_CLASS$$* __this, size_t N)
-{
-#   define self (*__this)
-    (void)__this; (void)N;
-$$TOKEN_REPETITION_N_SET$$
-#   undef  self
-}
-$$-----------------------------------------------------------------------------
-
 QUEX_NAMESPACE_TOKEN_CLOSE
 
 #endif /* QUEX_TOKEN_INCLUDE_GUARD__TOKEN__GENERATED_I */

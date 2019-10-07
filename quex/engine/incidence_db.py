@@ -55,7 +55,6 @@ class IncidenceDB(dict):
             return found
 
         assert len(BaseModeSequence) > 0
-        mode_sr   = BaseModeSequence[-1].sr
         mode_name = BaseModeSequence[-1].name
         result    = IncidenceDB()
 
@@ -76,11 +75,6 @@ class IncidenceDB(dict):
             IncidenceDB.__insert_raise_error_flag_in_front_if_relevant(incidence_id, code)
 
             result[incidence_id] = code
-
-        if (    E_IncidenceIDs.INDENTATION_DEDENT   in result \
-            and E_IncidenceIDs.INDENTATION_N_DEDENT in result):
-             error.log("After deriving from base mode, mode '%s' contains 'on_dedent'\n" % mode_name
-                       + "and 'on_n_dedent' handler. Both are mutually exclusive.", mode_sr)
 
         return result
 

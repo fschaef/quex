@@ -1,0 +1,3 @@
+token { N \repeatable; }
+
+mode REAL : { 1 { self.send_n(QUEX_TKN_N, 3); } }

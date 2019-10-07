@@ -1,7 +1,6 @@
 #include "common_token.h"
 
-static int  self_fill_and_empty(TestAnalyzer_TokenQueue* me, 
-                                size_t Size, int CPushN);
+static int  self_fill_and_empty(TestAnalyzer_TokenQueue* me, size_t Size, int CPushN);
 static int  self_test(int Size, int ContinuousPushN);
 
 

@@ -80,7 +80,7 @@ def _type_definitions():
 
     type_def_list = [
         ("lexatom_t",         Setup.lexatom.type),
-        ("token_id_t",        token_descr.token_id_type),
+        ("token_id_t",        token_descr.token_id_type.get_pure_text()),
         ("token_line_n_t",    token_descr.line_number_type.get_pure_text()),
         ("token_column_n_t",  token_descr.column_number_type.get_pure_text()),
         ("acceptance_id_t",   "int"),

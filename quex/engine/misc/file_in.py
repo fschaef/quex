@@ -166,7 +166,7 @@ def parse_identifier_assignment(fh):
 
     return identifier.strip()
 
-def read_namespaced_name(FileHandle_or_String, Meaning, AllowEmptyF=False):
+def read_namespaced_name(FileHandle_or_String, Meaning, AllowEmptyF=False, NamespaceAllowedF=True):
     string_f = False
     if isinstance(FileHandle_or_String, (str, unicode)):
         fh = StringIO(FileHandle_or_String)
@@ -203,7 +203,14 @@ def read_namespaced_name(FileHandle_or_String, Meaning, AllowEmptyF=False):
             error.log("Trailing characters '%s' in '%s'\nfor %s name specification." % \
                       (trailing_chars, FileHandle_or_String, Meaning))
 
-    return name_list[-1], name_list[:-1], "_".join(name_list)
+    name       = name_list[-1]
+    name_space = name_list[:-1]
+    name_safe  = "_".join(name_list)
+    if not NamespaceAllowedF and name_space:
+        error.log("Output language does not allow namespaces.\n" + \
+                  "Name spaces are inadmissible for %s." % Meaning)
+        
+    return name, name_space, name_safe
 
 def get_text_line_n(Txt, Pos):
     line_n = 1

@@ -673,34 +673,50 @@ Default: false (disabled)
 
 
 .TP
-.BI "--token-class-support-repetition, --tcsr "
-
-.RS
-This option must be specified when specifying an external token class which provides the repetition count inside the token itself. 
-
-
-.RE
-
-\.RS
-Default: false (disabled)
-.RE
-
-
-.TP
 .BI "--token-id-type type name"
 
 .RS
 
 .B "type-name"
-defines the type of the token id. This defines internally the macro 
-.BR "QUEX_TYPE_TOKEN_ID" .
-This macro is to be used when a customized token class is defined. The types of Standard C99 'stdint.h' are encouraged. 
+defines the type of the token id. 
 
 
 .RE
 
-\.RS
-Default: uint32_t
+
+.TP
+.BI "--token-line-n-type type name"
+
+.RS
+
+.B "type-name"
+defines the type of the token line number member variable of the token class. 
+
+
+.RE
+
+
+.TP
+.BI "--token-column-n-type type name"
+
+.RS
+
+.B "type-name"
+defines the type of the token column number member variable of the token class. 
+
+
+.RE
+
+
+.TP
+.BI "--token-repetition-n-member-name, --trnmn string"
+
+.RS
+
+.B "string"
+defines the token class' member name that is supposed to carry the repetition number of a token. 
+
+
 .RE
 
 
@@ -770,7 +786,7 @@ There may be cases where the characters used to indicate buffer limit needs to b
 .BI "--buffer-limit number"
 
 .RS
-Defines the value used to mark buffer borders. This should be a number that does not occur as an input character. 
+Defines the value used to mark buffer borders. Since version 0.70.0 the character is no longer exluded from occuring in the input stream. The lexer double checks on content borders. 
 
 
 .RE

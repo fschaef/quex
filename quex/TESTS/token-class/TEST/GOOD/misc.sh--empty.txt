@@ -1,4 +1,3 @@
-token_type-empty.qx:1:warning: Section token_type does not contain a 'take_text' section. It would be
-token_type-empty.qx:1:warning: necessary if the analyzer uses the string accumulator.
-token_type-empty.qx:1:warning: ('--suppress 15' to avoid this message)
-command line: Missing mode definition in input files.
+token_type-empty.qx:1:error: Section 'token_type' does not define any members, does not
+token_type-empty.qx:1:error: modify any standard member types, nor does it define a class
+token_type-empty.qx:1:error: different from 'None'.

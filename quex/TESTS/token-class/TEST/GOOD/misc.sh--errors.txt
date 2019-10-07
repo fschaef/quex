@@ -1,0 +1,14 @@
+Missing repetition_n configuration -------------------------
+
+quex --cbm -i token-repetition_n-none.qx send-repeated.qx -o Simple --suppress 15 --nts
+send-repeated.qx:1:error: Token with option '\repeatable' defined, but current token class does not
+send-repeated.qx:1:error: support implicit token repetition.
+Makefile:24: recipe for target 'error-none' failed
+
+A bad repetition_n configuration -------------------------
+
+quex --cbm -i token-repetition_n-bad.qx send-repeated.qx -o Simple --suppress 15 --nts
+token-repetition_n-bad.qx:22:error: 'minu_x' specified as repetition counter 'repetition_n'.
+token-repetition_n-bad.qx:22:error: But, no such member exists.
+token-repetition_n-bad.qx:22:error: Did you mean 'mini_x'?
+Makefile:27: recipe for target 'error-bad' failed

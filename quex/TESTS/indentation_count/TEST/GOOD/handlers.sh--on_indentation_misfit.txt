@@ -32,9 +32,6 @@ WORD 'who'
 WORD 'thumbs' 
 WORD 'the' 
 WORD 'child' 
-NEWLINE '' 
-<DEDENT>
-<DEDENT>
 INDENTATION_ERROR '' 
 WORD 'who' 
 WORD 'bumps' 
@@ -50,5 +47,5 @@ WORD 'the'
 WORD 'dog' 
 NEWLINE '' 
 <TERMINATION>
-| [END] number of token = 50
+| [END] number of token = 47
 `-----------------------------------------------------------------

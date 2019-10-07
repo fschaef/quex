@@ -17,13 +17,16 @@ import os
 import sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(sys.argv[0]), "../../../")))
 
+from   quex.input.code.core                     import CodeUser
+from   quex.input.code.base                     import SourceRef
+
 import quex.output.languages.cpp.source_package as     source_package
-from   quex.input.files.token_type              import TokenTypeDescriptorManual
+import quex.input.files.token_type              as     token_type
 import quex.output.analyzer.adapt               as     adapt
-from   quex.output.languages.core import db
-import quex.token_db              as     token_db
-from   quex.blackboard            import setup as Setup, \
-                                         Lng
+from   quex.output.languages.core               import db
+import quex.token_db                            as     token_db
+from   quex.blackboard                          import setup as Setup, \
+                                                       Lng
 from   tempfile import NamedTemporaryFile
 
 if "--lang-C" in sys.argv: 
@@ -46,14 +49,11 @@ if "--tiny-stdlib" in sys.argv:
 
 
 Setup.analyzer_class_name     = "TestAnalyzer"
-Setup.token_class_name        = "TestAnalyzer_Token"
-Setup.token_class_name_safe   = "TestAnalyzer_Token"
-Setup.token_id_type           = "int"
 
 # Generate a temporary file containing a dumb token class where Quex will not
 # complain about line and column numbers not being defined.
 fh = NamedTemporaryFile("r+w")
-fh.write("class Token { size_t line_n; size_t column_n; }")
+fh.write("class Token { size_t line_n; size_t column_n; size_t number; };")
 fh.seek(0)
 Setup.extern_token_class_file = fh.name
 
@@ -62,12 +62,11 @@ token_db.support_repetition   = lambda : True
 token_db.support_token_stamp_line_n   = lambda : True
 token_db.support_token_stamp_column_n = lambda : True
 
-token_db.token_type_definition = \
-        TokenTypeDescriptorManual(Setup.extern_token_class_file,
-                                  Setup.token_class_name,
-                                  Setup.token_class_name_space,
-                                  Setup.token_class_name_safe,
-                                  Setup.token_id_type)
+token_type.setup_TokenTypeDescriptorManual()
+token_db.token_type_definition.token_repetition_n_member_name = CodeUser("repetition_n", SourceRef())
+token_db.token_type_definition.class_name      = "TestAnalyzer_Token"
+token_db.token_type_definition.class_name_safe = "TestAnalyzer_Token"
+token_db.token_repetition_token_id_list        = ("<<ALL>>",)
 
 if len(sys.argv) < 2:
     print "Error: require at least target directory."

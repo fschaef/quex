@@ -1,4 +1,4 @@
-token { EMPTY; }
+token { EMPTY; DEDENT \repeatable; }
 mode X : 
 <indentation: [x] => newline; > 
 <skip: [xyz] > 

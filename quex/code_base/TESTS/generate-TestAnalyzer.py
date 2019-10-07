@@ -37,6 +37,7 @@ def code(Language):
     global output_dir
     global tail_str
     command_line.do(["-i", "nothing.qx", "-o", "TestAnalyzer", 
+                     # "--token-repetition-n-member-name", "number",
                      "--odir", output_dir, "--language", Language,
                      "--debug-QUEX_TYPE_LEXATOM_EXT", 
                      "--config-by-macros"])

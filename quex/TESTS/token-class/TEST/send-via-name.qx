@@ -6,6 +6,22 @@ header {
 
 start = REAL;
 
+token {
+    N1a;
+    N1b;
+    N1c;
+
+    N2a;
+    N2b;
+    N2c;
+
+    N3a;
+    N3b;
+    N3c;
+
+    WHO;
+}
+
 mode REAL : { 
     1      => QUEX_TKN_N1a(who_is_that=1); 
     mini_1 => QUEX_TKN_N1b(mini_x=11, mini_y=11); 

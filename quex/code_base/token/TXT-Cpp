@@ -29,12 +29,6 @@ QUEX_INLINE bool         QUEX_NAME_TOKEN(take_text)($$TOKEN_CLASS$$*            
                                                     const QUEX_TYPE_LEXATOM* End);
 $$-----------------------------------------------------------------------------
 
-$$<token-repetition>-----------------------------------------------------------
-QUEX_INLINE size_t       QUEX_NAME_TOKEN(repetition_n_get)($$TOKEN_CLASS$$*);
-QUEX_INLINE void         QUEX_NAME_TOKEN(repetition_n_set)($$TOKEN_CLASS$$*, size_t);
-$$-----------------------------------------------------------------------------
-
-
 class QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$TOKEN_CLASS$$ {
 public:
     $$TOKEN_CLASS$$();
@@ -64,9 +58,11 @@ private:
     friend void $$TOKEN_CLASS$$_construct($$TOKEN_CLASS$$* __this);
     friend void $$TOKEN_CLASS$$_copy($$TOKEN_CLASS$$*       __this, 
                                      const $$TOKEN_CLASS$$* That);
+$$<token-take-text>------------------------------------------------------------
     friend bool $$TOKEN_CLASS$$_take_text($$TOKEN_CLASS$$*             __this, 
                                           const QUEX_TYPE_LEXATOM*  Begin, 
                                           const QUEX_TYPE_LEXATOM*  End);
+$$-----------------------------------------------------------------------------
 };
 
 QUEX_NAMESPACE_TOKEN_CLOSE

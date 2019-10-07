@@ -49,18 +49,16 @@ def do(file_list):
             error.log(x.message, fh)
         
     if token_db.token_type_definition is None:
-        parse_default_token_definition(mode_prep_prep_db)
+        _parse_default_token_definition(mode_prep_prep_db)
+
+    _token_consistency_check()
 
     if mode_prep_prep_db: return mode_prep_prep_db 
     else:                 return dict()
 
-default_token_type_definition_triggered_by_mode_definition_f = False
-
-def parse_section(fh, mode_prep_prep_db):
-    global default_token_type_definition_triggered_by_mode_definition_f
-
-    # NOTE: End of File is supposed to be reached when trying to read a new
-    #       section. Thus, the end-of-file catcher does not encompass the beginning.
+def parse_section(fh, mode_prep_prep_db, CustomizedTokenTypeF=True):
+    # End of File is supposed to be reached when trying to read a new section. 
+    # => end-of-file catcher does not encompass the beginning.
     position = fh.tell()
     skip_whitespace(fh)
     word = read_identifier(fh, OnMissingStr="Missing section title")
@@ -69,25 +67,21 @@ def parse_section(fh, mode_prep_prep_db):
                               "Unknown quex section '%s'" % word, fh)
 
     try:
-        # (*) determine what is defined
-        #
-        #     -- 'mode { ... }'     => define a mode
-        #     -- 'start = ...;'     => define the name of the initial mode
-        #     -- 'header { ... }'   => define code that is to be pasted on top
-        #                              of the engine (e.g. "#include<...>")
-        #     -- 'body { ... }'     => define code that is to be pasted in the class' body
-        #                              of the engine (e.g. "public: int  my_member;")
-        #     -- 'constructor { ... }' => define code that is to be pasted in the class' constructor
-        #                              of the engine (e.g. "my_member = -1;")
-        #     -- 'destructor { ... }' => define code that is to be pasted in the class' destructor
-        #                              of the engine (e.g. "my_member = -1;")
-        #     -- 'print { ... }' => define code that is to be pasted in the class' print function.
-        #                              of the engine (e.g. "my_member = -1;")
-        #     -- 'define { ... }'   => define patterns shorthands such as IDENTIFIER for [a-z]+
-        #     -- 'repeated_token_id = QUEX_TKN_ ...;' => enables token repetition, defines
-        #                                                the token id to be repeated.
-        #     -- 'token { ... }'    => define token ids
-        #     -- 'token_type { ... }'  => define a customized token type
+        # -- 'mode { ... }'        => define a mode
+        # -- 'start = ...;'        => define the name of the initial mode
+        # -- 'header { ... }'      => define code that is to be pasted on top
+        #                             of the engine (e.g. "#include<...>")
+        # -- 'body { ... }'        => define code that is to be pasted in the class' body
+        #                             of the engine (e.g. "public: int  my_member;")
+        # -- 'constructor { ... }' => define code that is to be pasted in the class' constructor
+        #                             of the engine (e.g. "my_member = -1;")
+        # -- 'destructor { ... }'  => define code that is to be pasted in the class' destructor
+        #                             of the engine (e.g. "my_member = -1;")
+        # -- 'print { ... }'       => define code that is to be pasted in the class' print function.
+        #                             of the engine (e.g. "my_member = -1;")
+        # -- 'define { ... }'      => define patterns shorthands such as IDENTIFIER for [a-z]+
+        # -- 'token { ... }'       => define token ids
+        # -- 'token_type { ... }'  => define a customized token type
         #
         if word in blackboard.fragment_db.keys():
             element_name = blackboard.fragment_db[word]
@@ -99,6 +93,16 @@ def parse_section(fh, mode_prep_prep_db):
             error.log("Section 'init' is no longer supported.\n"
                       "Keyword 'constructor' is provided instead.\n"
                       "Use 'destructor' to define destructor code.\n", fh)
+
+        elif word == "repeated_token":
+            error.log("Section 'repeated_token' is no longer supported.\n"
+                      "specify '\\repeatable' after a token definition in section 'token' to\n"
+                      "to allow implicit repetitions of its kind.\n"
+                      "\n"
+                      "EXAMPLE: token {\n"
+                      "            TOKEN_A = 4711 \\repeatable;\n"
+                      "            TOKEN_B        \\repeatable;\n"
+                      "         }\n", fh)
 
         elif word == "start":
             mode_name = parse_identifier_assignment(fh)
@@ -112,60 +116,24 @@ def parse_section(fh, mode_prep_prep_db):
             blackboard.initial_mode = CodeUser(mode_name, SourceRef.from_FileHandle(fh))
             return
 
-        elif word == "repeated_token":
-            token_db.token_repetition_token_id_list = parse_token_id_definitions(fh, NamesOnlyF=True)
-            for token_name in token_db.token_repetition_token_id_list:
-                error.verify_word_in_list(token_name[len(Setup.token_id_prefix):],
-                                    token_db.token_id_db.keys(),
-                                    "Token ID '%s' not yet defined." % token_name, fh,
-                                    ExitF=False, 
-                                    SuppressCode=NotificationDB.warning_repeated_token_not_yet_defined)
-            return
-            
         elif word == "define":
             section_define.parse(fh)
             error.insight("Section '%s'" % word)
             return
 
         elif word == "token":       
-            if Setup.extern_token_id_file:
-                error.log("Token id file '%s' has been specified.\n" \
-                          % Setup.extern_token_id_file \
-                          + "All token ids must be specified there. Section 'token'\n" \
-                          + "is not allowed.", fh)
-
             parse_token_id_definitions(fh)
             return
 
         elif word == "token_type":       
-            if Setup.extern_token_class_file:
-                error.log("Section 'token_type' is intended to generate a token class.\n" \
-                          + "However, the manually written token class file '%s'" \
-                          % repr(Setup.extern_token_class_file) \
-                          + "has been specified on the command line.", 
-                          fh)
-       
-            if token_db.token_type_definition is None:
-                token_db.token_type_definition = token_type.parse(fh)
-                return
-
-            # Error case:
-            if default_token_type_definition_triggered_by_mode_definition_f:
-                error.log("Section 'token_type' must appear before first mode definition.", 
-                          fh)
-            else:
-                error.log("Section 'token_type' has been defined twice.", 
-                          fh, DontExitF=True)
-                error.log("Previously defined here.",
-                          token_db.token_type_definition.sr)
+            token_type.do(fh, mode_prep_prep_db, CustomizedTokenTypeF)
             return
 
         elif word == "mode":
-            # When the first mode is parsed then a token_type definition must be 
+            # When the first mode is parsed, a token_type definition must be 
             # present. If not, the default token type definition is considered.
             if token_db.token_type_definition is None:
-                parse_default_token_definition(mode_prep_prep_db)
-                default_token_type_definition_triggered_by_mode_definition_f = True
+                _parse_default_token_definition(mode_prep_prep_db)
 
             mode.parse(fh, mode_prep_prep_db)
             return
@@ -189,6 +157,20 @@ def parse_token_id_definitions(fh, NamesOnlyF=False):
     #
     prefix       = Setup.token_id_prefix
     prefix_plain = Setup.token_id_prefix_plain # i.e. without name space included
+    def _check_suspicious_prefix(candidate, fh):
+        suspicious_prefix = None
+        if prefix and candidate.startswith(prefix):       
+            suspicious_prefix = prefix
+        elif prefix_plain and candidate.startswith(prefix_plain): 
+            suspicious_prefix = prefix_plain
+        if suspicious_prefix is None: return
+        error.warning("Token identifier '%s' starts with token prefix '%s'.\n" \
+                  % (candidate, suspicious_prefix) \
+                  + "Token prefix is mounted automatically. This token id appears in the source\n" \
+                  + "code as '%s%s'." \
+                  % (prefix, candidate), \
+                  fh, 
+                  SuppressCode=NotificationDB.warning_token_id_prefix_appears_in_token_id_name)
 
     if NamesOnlyF: 
         result = set()
@@ -203,21 +185,7 @@ def parse_token_id_definitions(fh, NamesOnlyF=False):
 
         candidate = read_identifier(fh, TolerantF=True, OnMissingStr="Missing valid token identifier.")
 
-        # -- check the name, if it starts with the token prefix paste a warning
-        suspicious_prefix = None
-        if len(prefix) != 0 and candidate.find(prefix) == 0:       
-            suspicious_prefix = prefix
-        elif len(prefix_plain) != 0 and candidate.find(prefix_plain) == 0: 
-            suspicious_prefix = prefix_plain
-
-        if suspicious_prefix is not None:
-            error.warning("Token identifier '%s' starts with token prefix '%s'.\n" \
-                      % (candidate, suspicious_prefix) \
-                      + "Token prefix is mounted automatically. This token id appears in the source\n" \
-                      + "code as '%s%s'." \
-                      % (prefix, candidate), \
-                      fh, 
-                      SuppressCode=NotificationDB.warning_token_id_prefix_appears_in_token_id_name)
+        _check_suspicious_prefix(candidate, fh)
 
         skip_whitespace(fh)
 
@@ -237,20 +205,50 @@ def parse_token_id_definitions(fh, NamesOnlyF=False):
                 error.log("Missing number after '=' for token identifier '%s'." % candidate, 
                           fh)
 
+        repeatable_f = False
+        if check(fh, "\\"):
+            option_name = read_identifier(fh, TolerantF=True, OnMissingStr="Missing 'option name' after '\\'.")
+            if option_name != "repeatable":
+                error.log("The option allowed in token definitions is '\\repeatable'; found '%s'.\n" % option_name, fh)
+            repeatable_f = True
+
         if check(fh, ";") == False:
             error.log("Missing ';' after token identifier '%s'." % candidate, 
                       fh)
 
+        if Setup.extern_token_id_file and (not repeatable_f or numeric_value):
+            error.log("Section 'token' while token id file '%s' has also been specified.\n" \
+                      % Setup.extern_token_id_file \
+                      + "In that case, the only thing to be specified for a token-id in 'token'\n"
+                      + "is '\\repeatable', i.e. that it is admissible to repeat it.", fh)
+
         if not NamesOnlyF:
             token_id_db_enter(fh, candidate, numeric_value) 
+
+        if repeatable_f:
+            token_db.token_repetition_token_id_list.append(candidate)
+            if token_db.token_repetition_source_reference_example is None:
+                token_db.token_repetition_source_reference_example = SourceRef.from_FileHandle(fh)
 
     if NamesOnlyF:
         return sorted(list(result))
     else:
         return # Changes are applied to 'token_db.token_id_db'
 
-def parse_default_token_definition(mode_prep_prep_db):
+def _parse_default_token_definition(mode_prep_prep_db):
     sub_fh = Lng.open_template_fh(Lng.token_default_file())
-    parse_section(sub_fh, mode_prep_prep_db)
+    parse_section(sub_fh, mode_prep_prep_db, CustomizedTokenTypeF=False)
     sub_fh.close()
+    token_type.command_line_settings_overwrite(CustomizedTokenTypeF=False)
 
+def _token_consistency_check():
+    if not token_db.token_repetition_token_id_list: 
+        return
+    elif token_db.support_repetition():
+        return
+
+    hint = ""
+    if Setup.extern_token_class_file:
+        hint = " (possibly specify '--token-repetition-n-member-name')"
+    error.log("Token with option '\\repeatable' defined, but current token class does not\n"
+              "support implicit token repetition%s." % hint, token_db.token_repetition_source_reference_example)

@@ -30,12 +30,6 @@ QUEX_INLINE bool     QUEX_NAME_TOKEN(take_text)(struct $$TOKEN_CLASS$$_tag* me,
                                                 const QUEX_TYPE_LEXATOM*    End);
 $$-----------------------------------------------------------------------------
 
-$$<token-repetition>-----------------------------------------------------------
-QUEX_INLINE size_t   QUEX_NAME_TOKEN(repetition_n_get)(struct $$TOKEN_CLASS$$_tag*);
-QUEX_INLINE void     QUEX_NAME_TOKEN(repetition_n_set)(struct $$TOKEN_CLASS$$_tag*, size_t);
-$$-----------------------------------------------------------------------------
-
- 
 typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$TOKEN_CLASS$$_tag {
     QUEX_TYPE_TOKEN_ID                               id;
     $$<token-stamp-line>   QUEX_TYPE_TOKEN_LINE_N    line_n;$$

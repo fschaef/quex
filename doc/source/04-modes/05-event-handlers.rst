@@ -396,22 +396,15 @@ following incidence handlers may be used.
    If an opening indentation incidence occurs. The ``Indentation`` tells about
    the level of indentation. Usually, it is enough to send an ``INDENT`` token.
 
-.. function:: on_dedent: (First, Indentation)
-
-   If an closing indentation incidence occurs. If a line closes
-   multiple indentation blocks, the handler is called *multiple*
-   times. The argument ``First`` tells whether the first level of 
-   indentation is reached. Sending a ``DEDENT`` token, should be enough.
-
-.. function:: on_n_dedent: (ClosedN, Indentation)
+.. function:: on_dedent: (N, Indentation)
 
    If an closing indentation incidence occurs. If a line closes multiple
    indentation blocks, the handler is called only *once* with the number of
-   closed domains. ``ClosedN`` tells about the number of levels that have been
+   closed domains. ``N`` tells about the number of levels that have been
    closed.
 
-   The handler should send ``ClosedN`` of ``DEDENT`` tokens. If repeated
-   tokens are enabled, ``send.self_n(QUEX_TKN_DEDENT, ClosedN)`` might be used to 
+   The handler should send ``N`` of ``DEDENT`` tokens. If repeated
+   tokens are enabled, ``send.self_n(QUEX_TKN_DEDENT, N)`` might be used to 
    communicate several closings in a single token.
 
 .. function:: on_nodent: (Indentation)
@@ -419,14 +412,14 @@ following incidence handlers may be used.
    This handler is executed in case that the previous line had the same
    indentation as the current line.
 
-.. function:: on_indentation_misfit: (``IndentationStackSize``, ``IndentationStack(I)``, 
-                       ``IndentationUpper``, ``IndentationLower``, ``ClosedN``)
+.. function:: on_indentation_misfit: (``IndentationStackSize``, ``IndentationStack[]``,
+                       ``IndentationUpper``, ``IndentationLower``, ``N``)
 
    *raises:* ``E_Error_OnIndentationMisfit``
 
    Handler for the incidence that an indentation block was closed, but did not
    fit any open indentation domains. ``IndentationStackSize`` tells about
-   the total size of the indentation stack. ``IndentationStack(I)`` delivers
+   the total size of the indentation stack. ``IndentationStack[I]`` delivers
    the indentation on level ``I``, ``IndentationUpper`` delivers the highest
    indentation and ``IndentationLower`` the lowest.
 

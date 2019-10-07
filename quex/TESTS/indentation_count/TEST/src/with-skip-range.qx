@@ -1,4 +1,5 @@
 token { 
+    DEDENT \repeatable;
     WORD;
     INDENTATION_ERROR;
 }
@@ -17,13 +18,12 @@ mode X :
         printf("[[ERROR]] %i\n", (int)Indentation);
         printf("-- IndentationStackSize = %i\n", (int)IndentationStackSize); 
         for(i = 0; i < IndentationStackSize; ++i) {
-            printf("--     IndentationStack(%i) = %i\n", (int)i, (int)IndentationStack(i));  
+            printf("--     IndentationStack(%i) = %i\n", (int)i, (int)IndentationStack[i]);  
         }
         printf("-- IndentationUpper = %i\n", (int)IndentationUpper    );     
         printf("-- IndentationLower = %i\n", (int)IndentationLower    );     
-        printf("-- ClosedN = %i\n",          (int)ClosedN);
+        printf("-- ClosedN = %i\n",          (int)N);
         self.send(&self, QUEX_TKN_INDENTATION_ERROR);
     }
     [a-z]+ => QUEX_TKN_WORD(Lexeme);
-
 }

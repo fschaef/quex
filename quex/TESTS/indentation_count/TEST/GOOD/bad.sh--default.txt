@@ -1,7 +1,7 @@
-src/bad-default.qx:8:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-src/bad-default.qx:8:warning: ('--suppress 12' to avoid this message)
-src/bad-default.qx:8:warning: Setup does not define 'lines'.
-src/bad-default.qx:8:warning: ('--suppress 11' to avoid this message)
+src/bad-default.qx:9:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+src/bad-default.qx:9:warning: ('--suppress 12' to avoid this message)
+src/bad-default.qx:9:warning: Setup does not define 'lines'.
+src/bad-default.qx:9:warning: ('--suppress 11' to avoid this message)
 ## Disable this message by compile option
 ##        '-DQUEX_OPTION_ASSERTS_WARNING_MESSAGE_DISABLED_EXT'
 ##
@@ -85,8 +85,6 @@ _________________________________________________________________
                                            [0004] 0x006F
                                            [0005] 0x0068
    end of file, buffer back--------------->[0006] 0x0000
-
-
 _________________________________________________________________
 
 

@@ -65,7 +65,10 @@ def __read_token_identifier(fh):
 
        Returns "", if no valid specification could be found.
     """
-    identifier, name_space_list, dummy = read_namespaced_name(fh, "token identifier")
+    identifier,      \
+    name_space_list, \
+    dummy            = read_namespaced_name(fh, "token identifier",
+                                            NamespaceAllowedF=Setup.language not in ("C",))
     if   identifier == "":    return ""
     elif not name_space_list: return identifier
     return Lng.NAME_IN_NAMESPACE(identifier, name_space_list) 

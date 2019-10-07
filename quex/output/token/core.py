@@ -4,6 +4,7 @@ from   quex.input.files.token_type       import TokenTypeDescriptor
 from   quex.engine.misc.string_handling  import blue_print
 import quex.token_db                     as     token_db
 from   quex.blackboard                   import setup as Setup, Lng
+import quex.condition                    as     condition
 
 from   collections import OrderedDict
 
@@ -59,10 +60,9 @@ def _do_core(Descr):
     take_text_str                = _some_standard_stuff(Descr)
 
     # In case of plain 'C' the class name must incorporate the namespace (list)
-    if Setup.language == "C":
-        token_class_name = Setup.token_class_name_safe
-    else:
-        token_class_name = Descr.class_name
+    if Setup.language == "C": token_class_name = Descr.class_name_safe
+    else:                     token_class_name = Descr.class_name
+    assert token_class_name
 
     # ------------
     # TODO: Following should be always placed in front of footer/header:
@@ -83,8 +83,8 @@ def _do_core(Descr):
         ["$$HELPER_DEFINITIONS$$", helper_definitions],
         ["$$OUTPUT_DIR$$",         Setup.output_directory],
         ["$$QUEX_LIB_DIR$$",       quex_lib_dir],
-        ["$$NAMESPACE_OPEN$$",     Lng.NAMESPACE_OPEN(Descr.name_space)],
-        ["$$NAMESPACE_CLOSE$$",    Lng.NAMESPACE_CLOSE(Descr.name_space)],
+        ["$$NAMESPACE_OPEN$$",     Lng.NAMESPACE_OPEN(Descr.class_name_space)],
+        ["$$NAMESPACE_CLOSE$$",    Lng.NAMESPACE_CLOSE(Descr.class_name_space)],
         ["$$TOKEN_CLASS$$",        token_class_name],
     ]
 
@@ -94,14 +94,13 @@ def _do_core(Descr):
         ["$$CONSTRUCTOR$$",             Lng.SOURCE_REFERENCED(Descr.constructor)],
         ["$$COPY$$",                    copy_str],
         ["$$DESTRUCTOR$$",              Lng.SOURCE_REFERENCED(Descr.destructor)],
+        ["$$STANDARD_MEMBERS$$",        get_standard_members(Descr)],
         ["$$DISTINCT_MEMBERS$$",        get_distinct_members(Descr)],
         ["$$FOOTER$$",                  Lng.SOURCE_REFERENCED(Descr.footer)],
         ["$$FUNC_TAKE_TEXT$$",          take_text_str],
         ["$$HEADER$$",                  Lng.SOURCE_REFERENCED(Descr.header)],
         ["$$QUICK_SETTERS$$",           get_quick_setters(Descr)],
         ["$$SETTERS_GETTERS$$",         get_setter_getter(Descr)],
-        ["$$TOKEN_REPETITION_N_GET$$",  Lng.SOURCE_REFERENCED(Descr.repetition_get)],
-        ["$$TOKEN_REPETITION_N_SET$$",  Lng.SOURCE_REFERENCED(Descr.repetition_set)],
         ["$$UNION_MEMBERS$$",           get_union_members(Descr)],
         ["$$VIRTUAL_DESTRUCTOR$$",      virtual_destructor_str],
     ])
@@ -115,8 +114,6 @@ def _do_core(Descr):
         ["$$FOOTER$$",                     Lng.SOURCE_REFERENCED(Descr.footer)],
         ["$$FUNC_TAKE_TEXT$$",             take_text_str],
         ["$$TOKEN_CLASS_HEADER$$",         token_db.token_type_definition.get_file_name()],
-        ["$$TOKEN_REPETITION_N_GET$$",     Lng.SOURCE_REFERENCED(Descr.repetition_get)],
-        ["$$TOKEN_REPETITION_N_SET$$",     Lng.SOURCE_REFERENCED(Descr.repetition_set)],
     ])
 
     txt   = blue_print(txt, helper_variable_replacements)
@@ -156,6 +153,17 @@ $$---------------------------------------------------------
 #    defined. 
 # => User is able to define 'packaging'.
 #______________________________________________________________________________
+def get_standard_members(Descr):
+    TL = Descr.type_name_length_max()
+
+    txt = []
+    if Descr.token_contains_token_id_f:
+        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.token_id_type.get_pure_text(), TL, "id"))
+    if condition.do("count-column"):
+        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.column_number_type.get_pure_text(), TL, "column_n"))
+    if condition.do("count-line"):
+        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.line_number_type.get_pure_text(), TL, "line_n"))
+    return "".join(txt)
 
 def get_distinct_members(Descr):
     TL = Descr.type_name_length_max()

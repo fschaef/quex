@@ -4,13 +4,52 @@ command line: Acceptable: simple.qx, something.qx.
 (2) --token-class-file with --token-class
 command line: Cannot open file 'Otto'
 (3) --token-class-file without --token-class
-Otto-token:1:warning: Global configuration enables token stamping with column numbers.
-Otto-token:1:warning: But token type definition does not provide 'column_n'.
-Otto-token:1:: In order to be detected, line and column numbers must be specified
-Otto-token:1:: with as token class/struct members 'line_n' and 'column_n'.
-Otto-token:1:: Alternative, consider using '--no-token-stamp'.
-command line: The use of a manually written token class requires that the name of the class
-command line: is specified on the command line via the '--token-class' option.
+command line: When an external token class file is defined, the class name and name space
+command line: must be defined on the command line.
+command line: Use option '--token-class'.
 (4) --token-class-file without argument
 command line: Option '--token-class-file'
 command line: not followed by anything.
+(5) --token-class-file without stamping
+Otto-token:1:warning: Global configuration enables token stamping with line numbers.
+Otto-token:1:warning: But token type definition does not provide 'line_n'.
+Otto-token:1:warning: Global configuration enables token stamping with column numbers.
+Otto-token:1:warning: But token type definition does not provide 'column_n'.
+Otto-token:1:: Variables for line and colum numbers in manually written token classes must be named 'line_n'
+Otto-token:1:: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
+Otto-token:1:: or, consider using '--no-token-stamp'.
+command line: Missing mode definition in input files.
+(6) --token-class-file with line_n
+Otto-token:1:warning: Global configuration enables token stamping with column numbers.
+Otto-token:1:warning: But token type definition does not provide 'column_n'.
+Otto-token:1:: Variables for line and colum numbers in manually written token classes must be named 'line_n'
+Otto-token:1:: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
+Otto-token:1:: or, consider using '--no-token-stamp'.
+command line: Missing mode definition in input files.
+(7) --token-class-file with column_n
+Otto-token:1:warning: Global configuration enables token stamping with line numbers.
+Otto-token:1:warning: But token type definition does not provide 'line_n'.
+Otto-token:1:warning: Global configuration enables token stamping with column numbers.
+Otto-token:1:warning: But token type definition does not provide 'column_n'.
+Otto-token:1:: Variables for line and colum numbers in manually written token classes must be named 'line_n'
+Otto-token:1:: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
+Otto-token:1:: or, consider using '--no-token-stamp'.
+command line: Missing mode definition in input files.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

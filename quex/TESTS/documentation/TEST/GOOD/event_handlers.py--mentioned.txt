@@ -15,8 +15,7 @@
  [DESCRIBED] on_indentation_misfit
  [DESCRIBED] on_load_failure
  [DESCRIBED] on_match
- [DESCRIBED] on_n_dedent
  [DESCRIBED] on_nodent
- [DESCRIBED] on_skip_range_open
 
-<terminated 18 ok: True>
+ [DESCRIBED] on_skip_range_open
+<terminated 17 ok: True>

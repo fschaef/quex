@@ -1,4 +1,6 @@
 ## commonalities of the suppressor are no longer forbidden.
+src/error-3.qx:6:warning: Option 'indentation' defined, but 'DEDENT' is not marked as repeatable.
+src/error-3.qx:6:warning: May be: -- Define 'token { DEDENT \repeatable; }'.
 src/error-3.qx:8:error: The pattern '<indentation newline>' matches on some common lexemes as
 src/error-3.qx:11:error: pattern '<skip>'.
 src/error-3.qx:11:error: ('--suppress 3' to avoid this message)

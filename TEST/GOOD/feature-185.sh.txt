@@ -2,8 +2,10 @@ info: Analyzers using this token class must be generated with
 info:
 info:      --token-class-file Lexer/Lexer-token
 info:      --token-class      Token
-info:      --token-id-type    uint32_t
 info:      --lexatom-type     uint8_t
+info:      --token-id-type    uint32_t
+info:      --token-line-n-type    int
+info:      --token-column-n-type    int
 info:      --token-class-support-take-text
 info:
 info: Header: "Lexer/Lexer-token"

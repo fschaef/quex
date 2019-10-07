@@ -35,6 +35,8 @@ QUEX_NAMESPACE_MAIN_CLOSE
        self.text   = LexemeNull;
    }
 
+   repetition_n = number;
+
    destructor {
        if( self.text != LexemeNull ) {
            QUEX_GNAME_LIB(MemoryManager_free)((void*)self.text,
@@ -124,14 +126,6 @@ $$<std-lib>--------------------------------------------------------------------
 $$-----------------------------------------------------------------------------
         const char*        id_name() const
         { return QUEX_GNAME(map_token_id_to_name)(id); }
-   }
-
-   repetition_set {
-       self.number = N;
-   }
-
-   repetition_get {
-       return self.number;
    }
 
    footer {

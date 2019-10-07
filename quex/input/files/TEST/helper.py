@@ -1,6 +1,6 @@
 from   quex.input.files.specifier.mode import Mode_PrepPrep     
 from   quex.input.files.mode           import __parse_element as parse_mode_element
-from   quex.input.files.core           import parse_default_token_definition
+from   quex.input.files.core           import _parse_default_token_definition
 from   quex.input.code.base            import SourceRef
 import quex.output.languages.core      as     languages
 from   quex.token_db                   import token_id_db, token_id_db, token_id_implicit_list
@@ -11,7 +11,7 @@ from   StringIO import StringIO
 Setup.token_id_prefix_plain = "TOKEN_"
 Setup.token_class_name      = "Token"
 Setup.language_db = languages.db["C++"]()
-parse_default_token_definition({})
+_parse_default_token_definition({})
 
 def test(Command, Txt):
     token_id_db.clear()

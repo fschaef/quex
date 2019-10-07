@@ -1,0 +1,3 @@
+[START]
+N N N <TERMINATION> 
+[END] number of token = 4

@@ -51,5 +51,6 @@ gcc \
 
 cat tmp.txt
 
+## echo "#reset rm"
 rm -rf ./Simple* ./lexer tmp.txt
 

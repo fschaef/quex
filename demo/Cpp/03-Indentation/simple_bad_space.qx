@@ -30,7 +30,7 @@ define {
 
 token {
     INDENT;
-    DEDENT;
+    DEDENT \repeatable;
     NODENT;
     BRACKET_O;
     BRACKET_C;
@@ -54,12 +54,6 @@ token {
     STRING;
     ERROR_MISALIGNED_INDENTATION;
     EVENT_MODE_CHANGE;
-}
-
-/* Enables token repetition and defines the token to be
- * potentially repeated.                                */
-repeated_token { 
-    DEDENT;
 }
 
 mode END_OF_FILE :

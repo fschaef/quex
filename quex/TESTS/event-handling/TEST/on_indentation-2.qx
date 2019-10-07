@@ -1,8 +1,6 @@
 // Indentation: With N x DEDENT;
 // CHOICES: n-dedent;
-token { X; NEWLINE; }
-
-repeated_token { DEDENT; }
+token { X; NEWLINE; DEDENT \repeatable; }
 
 mode X :
 <indentation: ":" => bad; >
@@ -11,7 +9,7 @@ mode X :
 
     on_indent            { printf("INDENT\n"); }
     on_nodent            { printf("NODENT\n"); }
-    on_n_dedent          { printf("%i x DEDENT\n", (int)ClosedN); }
+    on_dedent            { printf("%i x DEDENT\n", (int)N); } 
     on_indentation_misfit { printf("INDENTATION ERROR\n"); }
     on_indentation_bad   {
         printf("INDENTATION BAD (line starts with undesired whitespace)\n");

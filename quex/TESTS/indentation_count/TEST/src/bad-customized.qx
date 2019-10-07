@@ -1,5 +1,6 @@
 token { 
     WORD;
+    DEDENT \repeatable;
 }
 
 mode X :

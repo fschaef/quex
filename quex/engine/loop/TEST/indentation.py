@@ -2,6 +2,7 @@
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
+import quex.token_db                               as     token_db
 from   quex.input.code.base                        import SourceRef_VOID
 from   quex.engine.pattern                         import Pattern
 from   quex.input.regular_expression.pattern       import Pattern_Prep
@@ -17,6 +18,8 @@ from   helper import *
 
 from   StringIO import StringIO
 from   copy import deepcopy
+
+token_db.token_repetition_token_id_list.append("DEDENT")
 
 if "--hwut-info" in sys.argv:
     print "Indentation Counting: Without Tabulators;"

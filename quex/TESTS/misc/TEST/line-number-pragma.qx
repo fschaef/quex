@@ -8,9 +8,9 @@ body {
     { printf("((A)) 8"); }
 }
 
-repeated_token {
-    DEDENT;
-}
+
+
+
 
 constructor    { printf("((A)) 3"); }
 reset          { printf("((A)) 4"); }
@@ -28,8 +28,8 @@ token_type {
     destructor     { printf("((A)) 24"); }
     copy           { printf("((A)) 25"); }
     take_text      { printf("((A)) 26"); }
-    repetition_set { printf("((A)) 27"); }
-    repetition_get { printf("((A)) 28"); }
+    repetition_n = column_n;
+
     body { 
         static void token_body_file_name_and_line_number(void)
         { printf("((A)) 31"); }
@@ -50,7 +50,7 @@ mode BASE
     on_exit              { printf("((A)) 46"); }
     on_indent            { printf("((A)) 47"); }
     on_nodent            { printf("((A)) 48"); }
-    on_n_dedent          { printf("((A)) 49"); }
+    on_dedent            { printf("((A)) 49"); }
     on_indentation_misfit { printf("((A)) 50"); }
     on_indentation_bad   { printf("((A)) 51"); }
     on_match             { printf("((A)) 52"); }
@@ -69,7 +69,7 @@ mode BASE
 }
 
 token {
-  DEDENT;
+  DEDENT \repeatable;
   INDENT;
   NODENT;
   TERMINATION;
