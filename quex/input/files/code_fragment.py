@@ -111,7 +111,7 @@ def __parse_brief_token_sender(fh):
         error.error_eof("token", fh)
 
 def read_character_code(fh):
-    # NOTE: This function is tested with the regeression test for feature request 2251359.
+    # NOTE: This function is tested with the regression test for feature request 2251359.
     #       See directory $QUEX_PATH/TEST/2251359.
     pos = fh.tell()
     

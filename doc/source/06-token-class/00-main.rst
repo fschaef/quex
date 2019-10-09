@@ -140,9 +140,18 @@ data::distinct { ... }
     distinct space in memory. Members of this type must be specified in a
     ``distinct`` subsection. 
 
+Any variable defined in ``standard``, ``distinct``, or ``union`` may be used
+in named arguments of brief token senders, such as ``value`` in 
+
+.. code-block::cpp
+
+   mode EXAMPLE {
+       ...
+       {MY_PATTERN} => QUEX_TKN_EXAMPLE(value=12); 
+
 A token is constructed, copied and destructed by means of the ``constructor``,
-  ``copy``, and ``destructor`` sections. In those sections the implicit
-argument ``self`` refers to the token of concern.
+``copy``, and ``destructor`` sections. In those sections the implicit
+argument ``self`` refers to the token of concern. 
 
 data::constructor { ... }
 
@@ -182,7 +191,46 @@ data::take_text { ... }
     The ``take_text`` function is concerned with the assignment of a character
     string to a token class member. It is, for example, used for the
     implementation of brief token senders, where lexeme is passed to the token.
+    It must return a boolean value, which tells whether the token has taken 
+    ownership of the given memory chunk (``true``), or not (``false``).
 
+
+   .. describe:: ``true`` 
+   
+      If ``true`` is returned the token took over the ownership over the memory
+      chunk and claims responsibility to delete it. This is the case if the
+      token maintains a reference to the text and does not want it to be
+      deleted.
+
+      .. warning:: 
+      
+          It is highly dangerous to apply this strategy if ``take_text``
+          is called from inside the lexical analyzer. To claim ownership
+          would mean that the token owns a piece of memory from the
+          analyzer's buffer. This is impossible!
+
+          There is a way to check whether the memory chunk is from the 
+          analyzer's buffer. A check like the following is sufficient
+
+          .. code-block:: cpp
+
+             if(    Begin >= analyzer.buffer._memory._front 
+                 && End   <= analyzer.buffer._memory._back ) {
+                 /* Never claim ownership on analyzer's buffer ...    */
+                 /* Need one more space to store the terminating zero */
+                 if( self.text != 0x0 ) {
+                     QUEX_NAME(MemoryManager_Text_free(self.text);
+                 }
+                 self.text = QUEX_NAME(MemoryManager_Text_allocate)(sizeof(QUEX_TYPE_LEXATOM)*(End - Begin + 1));
+             } else {
+                 /* Maybe, claim ownership. */
+             }
+
+   .. describe:: ``false`` 
+   
+      If ``false`` is returned the caller shall remain responsible. This can be
+      used if the token does not need the text, or has copied it in a 'private'
+      copy. 
 data::body { ... }
 
     The content of this section is pasted into the body of the token class'
@@ -208,12 +256,17 @@ data::repetition_n = member-name;
     have the repetition number stored in a dedicated member.
 
 data::header { ... }
-
 data::footer { ... }
 
     Code inside the brackets following the ``header`` keyword is pasted at
     the beginning of the token definition file. ``footer`` content is pasted
     at the end of the token definition file.
+
+.. note::
+
+   Any type name used must be made available!  This means, that definitions or
+   header files which define used names must be mentioned in the ``header``
+   code section.
 
 If the command line option ``--token-class-only`` is specified, Quex only
 generates a token class. Such a token class may either be used as a starting
@@ -245,24 +298,17 @@ class it looks like the fragment below.
 A region framed by the tags ``<<<QUEX-OPTIONS>>>`` is interpreted as if it was
 specified on the command line.
 
-
 Manual Token Class Definition
 #############################
-
-TODO: Header with command line arguments, number to be stored in 'number'
-TODO: Required command line arguments
-TODO: token repetition member, set to 1, if token id is labelled as 'repeated'.
-
-TODO: token_repetition
 
 When the command line option ``--token-class-file`` is specified, followed by a
 header file name, no token class is generated. This section discusses the 
 requirements on the token class in order to properly interact with the lexer. 
-At the end of this subection, the command line arguments are mentioned which
+At the end of this subsection, the command line arguments are mentioned which
 communicate the token class configuration. In the following ``TOKEN`` shall
 represent the chosen name of the token class.
 
-Firt of all, a token class/struct must provide a means to construct, destruct, 
+First of all, a token class/struct must provide a means to construct, destruct, 
 and copy a token. For that the following three functions must be provided.
 
 function:: void TOKEN_construct(TOKEN* me);
@@ -271,11 +317,10 @@ function:: void TOKEN_copy(TOKEN* me, const TOKEN* other);
 
 The ``me`` pointer takes the role of the ``this`` pointer in C++. In C++,
 construction and destruction are best implemented in constructors and
-destructors of the token class.  This way, it is safe to assume that all
-relevant constructors and destructors of members are called. Then, the
-``TOKEN_construct()`` function should call the constructor via *placement
-new* and ``TOKEN_destruct()`` is best implemented as an explicit call to
-the destructor.
+destructors of the token class to ensure that all relevant constructors and
+destructors of members are called. Then, the ``TOKEN_construct()`` function
+should call the constructor via *placement new*. ``TOKEN_destruct()`` is
+best implemented as an explicit call to the destructor.
 
 For the implementation of brief token senders (section :ref:`sec`) the 
 following function must be provided.
@@ -288,300 +333,56 @@ This function tells the token to store information about the current lexeme.
 ``Begin`` points to the first lexatom of the text to be carried by the 
 token. ``End`` points to the first lexatom after the last lexatom of concern. 
 
-Those are the requirements for manual token definition. To generate proper
-interactions with the lexer, Quex requires knowledge about the token class'
-configuration. This information is, either, passed on the command line, or,
-as shown at the end of the previous section, in the token class' header
-file. The command line arguments and their meaning are shown in table 
-:ref:`table_token_class`.
+As a last requirement, the standard members ``id``, ``line_n``, and
+``column_n`` must be provided with their name.  To generate proper interactions
+with the lexer, Quex requires knowledge about the token class' configuration.
+This information is, either, passed on the command line, or, as shown at the
+end of the previous section, in the token class' header file, embraced by
+``<<<QUEX-OPTIONS>>>`` tags. The command line arguments relevant for external
+token class definition explained in the list below.
 
+.. option:: --token-class-file name file-name
 
-As a starting point,
-copy-pasting the content of a generated token class is a good basis for
-developing a compliant customized token class.  The following section
-demonstrates how to instruct Quex to generate a customized token class.
+   Disables the generation of the default token class and considers ``file-name``
+   to contain the name of the user defined header file.
 
-The underlying model of a general token class is displayed in figure `Token
-Class Model <fig-token-class-model>`. The memory of token object consists of
-three regions:
+.. option:: --token-class name0::name1 ... ::class-name
 
-#. A region that contains *mandatory* information that each token requires, 
-   such as a token id, and (optionally) line and column numbers[#f1]_.
+   Tells about the token class' name and namespace. Nested name spaces are mentioned
+   from left to right and separated by ``::``. The right-most name is the name of the
+   token class itself. If the token class is located in the root name space, only the
+   class name is specified without any ``::``.
 
-   Quex provides a means to specify the concrete type of those mandatory 
-   members.
+The following three options define the type of the class members which carry
+the token identifier ``id``, the line number ``line_n`` and the column number
+``column_n``.
 
-#. A region that contains *distinct* members, i.e. members that appear
-   in each token object, but which are not mandatory. Each place in the
-   memory is associated with a specific type.
+.. option:: --token-id-type       type-name
+.. option:: --token-line-n-type   type-name
+.. option:: --token-column-n-type type-name
 
-   For distinct members, both, type and member name can be specified.
+If the lexer shall support token repetition (token identifiers with the ``\\repeatable`` tag), 
+then one member in the token class must be specified to carry the repetition number. The 
+name of this member is communicated via the following option.
 
-#. A region of *union* members which is a chunk of memory which can 
-   be viewed differently, depending on the token id. This way, 
-   the *same* piece of memory can be associated with multiple
-   types.
+.. option:: --token-repetition-n-member-name number
 
-.. note::
+When brief token senders shall accept lexemes as an input the token must
+provide a ``TOKEN_take_text`` function [#f1]_. This is communicated with the 
+following command line option.
 
-   All type names used in the ``token_type`` section must be available!  This
-   means, that definitions or the header files which define them must be either
-   built-in, or mentioned in the ``header`` code section.  If, for example,
-   ``std::string`` and ``std::cout`` are to be used, the code should look like
+.. option:: --token-class-support-take-text
 
-   .. code-block:: cpp
+In that case, also the lexatom type needs to be specified by the following options.
 
-      header {
-      #include <string>
-      #include <iostream>
-      }
-      ...
-      token_type {
-          ...
-           distinct {
-               my_name   std::basic_string<QUEX_TYPE_LEXATOM>;
-           }
-           constructor {
-               std::cout << "Hello Constructor\n";
-           }
-           ...
-      }
+.. option:: --lexatom-type  type-name
 
-The following is a list of all possible fields in a ``token_type`` section. All
-fields are of the form ``keyword``, followed by ``{``, followed by content,
-followed by ``}``.
+As a starting point, a generated token class might facilitate development.
+This also, has the advantage that all command line arguments are pre-specified in
+the ``<<<QUEX-OPTIONS>>>`` -- ready to be customized. 
 
-.. data:: standard
+#######################################################
 
-   .. code-block:: cpp
-
-       standard {
-           id            : unsigned;
-           line_number   : unsigned;
-           column_number : unsigned;
-       }
-
-   The standard members are implemented in the actual token class with a
-   preceding underscore.  That means, ``id`` becomes ``id``, ``line_number``
-   becomes ``line_number`` and ``column_number`` becomes ``column_number``.
-   Depending on the setting of the macros::
-
-        QUEX_OPTION_COUNTER_COLUMN
-        QUEX_OPTION_COUNTER_LINE
-
-   the members ``line_number`` and ``column_number`` are are enabled or 
-   disabled.
-
-.. data:: distinct
-
-   Inside this region token members are defined which occupy a each a distinct
-   memory region. In other words, there is a memory region inside the token object
-   which is always interpreted the same way independent of the token type. They
-   are defined as follows:
-
-   .. code-block:: cpp
-
-       distinct {
-           name        :  std::basic_string<QUEX_TYPE_LEXATOM>;
-           number_list :  std::vector<int>;
-       }
-
-.. data:: union
-
-   The union variables are the counter example. They defined memory 
-   regions which may be interpreted in different ways. Each element
-   of the union represents of way of understanding the memory chunk.
-   The are defined as follows:
-
-   .. code-block:: cpp
-
-       union {
-           { 
-              mini_x : int8_t;
-              mini_y : int8_t;
-           }
-           { 
-              big_x  : int16_t;
-              big_y  : int16_t;
-           }
-           position  : uint16_t;
-       }
-
-   In the example above, a the union chunk of memory of the token object may be
-   interpreted as two byte variables ``mini_x`` and ``mini_y``, as two 16bit
-   variables ``big_x`` and ``big_y`` or as a variable ``position`` of type
-   ``uint16_t``. 
-
-The variable definitions inside these regions create automatically a framework
-that is able to deal with the token senders :ref:`sec:usage-sending-tokens`.
-These token senders work like overloaded functions in C++. This means that the
-particularly used setters are resolved via the type of the passed arguments. 
-For the three sections above the following setters are defined in the token 
-class
-
-  .. code-block:: cpp
-
-    void set(const QUEX_TYPE_TOKEN_ID ID);
-    void set_mini_x(const int8_t Value);
-    void set_mini_y(const int8_t Value);
-    void set_big_x(const int16_t Value);
-    void set_big_y(const int16_t Value);
-    void set_position(const int16_t Value);
-
-Those are then implicitly used in the token senders. Note, that it is
-particularly useful to have at least one member that can carry a
-``QUEX_TYPE_LEXATOM`` pointer so that it can catch the lexeme as a plain
-argument. As mentioned, the setter must be identified via the type.
-The above setters would allow token senders inside a mode to be defined as
-
-  .. code-block:: cpp
-
-    mode TEST { 
-        fred|otto|karl => QUEX_TKN_NAME(Lexeme);
-        mini_1         => QUEX_TKN_N1b(mini_x=1, position=1); 
-        big_1          => QUEX_TKN_N1c(big_x=1,  position=2);
-
-    }
-
-The brief token senders may be rely on with *named* arguments, except for 
-the two convenience pattern ``TKN_X(Lexeme)`` and ``TKN_X(Begin, End)``
---as mentioned in :ref:`usage-sending-tokens`. 
-
-If more flexibility is required explicit C-code fragments 
-:ref:`sec:c-code-fragments` may be implemented relying on the
-current token pointer, i.e. the member function
-
-    .. code-block:: cpp
-
-        QUEX_TYPE_TOKEN*  token_p()
-
-and then explicitly call the named setters such as 
- 
-     .. code-block:: cpp
-
-        ...
-        self.token_p()->set_name(Lexeme);
-        self.token_p()->set_mini_1(LexemeL); 
-        ...
-         
-Standard operations of the token class can be specified via three code
-sections. The variable ``self`` is a reference to the token object itself.
-
-.. note::
-
-   The assigment operator '=' is provided along the token class. However,
-   there is a potential a major performance loss due to its passing of a 
-   return value. When copying tokens, better rely on the ``__copy`` 
-   member function.
-
-
-.. data:: constructor
-
-   This code section determines the behavior at construction time. The token 
-   class provides a default constructor and a copy constructor. In case of the
-   copy constructor, the code segment is executed *after* the copy operation (see below).
-   Example:
-
-   .. code-block:: cpp
-
-       constructor { 
-           self.pointer_to_something = 0x0;   // default 
-           std::cout << "Constructor\n"; 
-       }
-
-.. data:: destructor
-
-   The destructor code segment is executed at the time of the destruction of the
-   token object. Here, all resources owned by the token need to be released. Example:
-
-   .. code-block:: cpp
-
-       destructor { 
-           if( self.pointer_to_something != 0x0 ) delete pointer_to_something;
-           std::cout << "Destructor\n"; 
-       }
-
-.. data:: copy
-
-   This code segment allows for the definition of customized copy operations. It is
-   executed when the member function ``__copy`` is called or when the assigment 
-   operator is used. 
-
-   Implicit Argument: ``Other`` which is a reference to the token to be copied.
-
-   .. code-block:: cpp
-
-       copy { 
-           std::cout << "Copy\n"; 
-           // Copy core elements: id, line, and column number
-           self.id = Other.id;
-       #      ifdef     QUEX_OPTION_TOKEN_STAMPING_WITH_LINE_AND_COLUMN
-       #      ifdef QUEX_OPTION_COUNTER_LINE
-                  self._line_n = Other._line_n;
-       #      endif
-       #      ifdef  QUEX_OPTION_COUNTER_COLUMN
-                  self._column_n = Other._column_n;
-       #      endif
-       #      endif
-
-           // copy all members 
-           self.name        = Other.name;
-           self.number_list = Other.number_list;
-           // plain content copy of the union content 
-           self.content     = Other.content;
-       }
-
-   Alternative to copying each member one-by-one, it may be advantegous to rely
-   on the optimized standard ``memcpy`` of the operating system.  The default
-   copy operation does exactly that, but is not aware of related data
-   structures. If there are non-trivial related data structures, they need to
-   be dealt with 'by hand'. This is shown in the following example:
-
-   .. code-block:: cpp
-
-       copy { 
-           // Explicit Deletion of non-trivial members 
-           self.name.~std::basic_string<QUEX_TYPE_LEXATOM>();
-           self.number_list.~std::vector<int>();
-
-           // Copy the plain memory chunk of the token object. 
-           __STD_QUEX_memcpy((void*)&self, (void*)&Other), sizeof(QUEX_TYPE_TOKEN));
-           
-           // Call placement new for non-trivial types: 
-           new(&self.name)        std::basic_string<QUEX_TYPE_LEXATOM>(Other.name);
-           new(&self.number_list) std::vector<int>(Other.number_list);
-       }
-
-
-.. describe:: take_text
-
-   Optional, only a must if string accumulator is activated.
-
-   Whenever the accumulator flushes accumulated text it accesses the current
-   token and passes its content to the function ``take_text``. Inside the
-   section the following variables can be accessed:
-   
-   .. describe:: self
-
-      which is a reference to the token under concern.
-
-   .. describe:: analyzer
-
-      which gives access to the lexical analyzer so that decisions can be 
-      made according to the current mode, line numbers etc.
-
-   .. describe:: Begin, End
-
-      wich are both pointers of ``QUEX_TYPE_LEXATOM``. ``Begin`` points
-      to the first character in the text to be received by the token. ``End``
-      points to the first character *after* the string to be received.
-
-   .. describe:: LexemeNull
-
-      This is a pointer to the empty lexeme. The ``take_that`` section 
-      might consider not to allocate memory if the LexemeNull is specified,
-      i.e. ``Begin == LexemeNull``. This happens, for example, in the C default
-      token implementation.
 
    The ``take_text`` section receives the raw memory chunk and is free to do
    what it wants with it. However, it must return a boolean value[#f2]_.  
@@ -1332,16 +1133,6 @@ in the case of a generated token class in plain C.
          and ``default-c.qx`` in the directory ``$QUEX_PATH/quex/code_base``
          may be copy-pasted.  
          
-`--token-class--only`` is set, nothing but the token class is generated.
-
-
-.. [#f1] Section :ref:`sec-token-stamping` discusses when line and column numbers 
-   are required inside the token object.
-
-.. [#f2] In C the boolean values ``true`` and ``false`` are available as macro
-   definitions in ``stdbool.h``.
-
-kkkk
-
-
-Moreover, when the option
+.. [#f1] The ``take_text()`` function becomes obligatory, when the *string
+         accumulator* is used.
+         
