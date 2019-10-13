@@ -18,7 +18,7 @@ QUEX_INLINE void         QUEX_NAME_TOKEN(copy)($$TOKEN_CLASS$$*, const $$TOKEN_C
 QUEX_INLINE void         QUEX_NAME_TOKEN(destruct)($$TOKEN_CLASS$$*);
 
 $$<token-take-text>------------------------------------------------------------
-QUEX_INLINE bool         QUEX_NAME_TOKEN(take_text)($$TOKEN_CLASS$$*            me, 
+QUEX_INLINE void         QUEX_NAME_TOKEN(take_text)($$TOKEN_CLASS$$*            me, 
                                                     const QUEX_TYPE_LEXATOM* Begin, 
                                                     const QUEX_TYPE_LEXATOM* End);
 $$-----------------------------------------------------------------------------
@@ -53,7 +53,7 @@ private:
     friend void $$TOKEN_CLASS$$_copy($$TOKEN_CLASS$$*       __this, 
                                      const $$TOKEN_CLASS$$* That);
 $$<token-take-text>------------------------------------------------------------
-    friend bool $$TOKEN_CLASS$$_take_text($$TOKEN_CLASS$$*             __this, 
+    friend void $$TOKEN_CLASS$$_take_text($$TOKEN_CLASS$$*             __this, 
                                           const QUEX_TYPE_LEXATOM*  Begin, 
                                           const QUEX_TYPE_LEXATOM*  End);
 $$-----------------------------------------------------------------------------

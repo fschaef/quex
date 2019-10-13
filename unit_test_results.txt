@@ -520,7 +520,7 @@ demo/TEST                                                            <no date>
                               01-Trivial .............................[OK]
                               02-ModesAndStuff .......................[OK]
                               03-Indentation .........................[OK]
-                              04-ConvertersAndBOM ..................[FAIL]
+                              04-ConvertersAndBOM ....................[OK]
                               05-LexerForC ...........................[OK]
                               06-Include .............................[OK]
                               07-TrailingPostContext .................[OK]
@@ -538,8 +538,7 @@ demo/TEST                                                            <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] same-build-results.sh _ 04-ConvertersAndBOM
-                               \__ 11-ManualBufferFilling
+    [FAIL] same-build-results.sh _ 11-ManualBufferFilling
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -671,7 +670,7 @@ demo/C/TEST                                                          <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ....................................[TIME_OUT]
+        16-OSAL-Embedded.sh ..........................................[OK]
 
  * demo/006:
 
@@ -684,12 +683,10 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 16-OSAL-Embedded.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -821,7 +818,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ...................................[NO OUTPUT]
+        16-OSAL-Embedded.sh ..........................................[OK]
 
  * demo/006:
 
@@ -834,12 +831,10 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 16-OSAL-Embedded.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1600,7 +1595,7 @@ quex/TESTS/token-class/TEST                                          <no date>
         misc.sh double-colon .........................................[OK]
                 empty ................................................[OK]
                 errors ...............................................[OK]
-                no-namespace .......................................[FAIL]
+                no-namespace .........................................[OK]
                 no-take-text .........................................[OK]
                 token ................................................[OK]
  * With token policy 'queue'.
@@ -1612,12 +1607,10 @@ quex/TESTS/token-class/TEST                                          <no date>
         repetition_n-distinct.exe ....................................[OK]
     repetition_n = union.
         repetition_n-union.exe .......................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] misc.sh _ no-namespace
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                    Token Passing Policies (Queue vs. Single)                   
@@ -3048,7 +3041,7 @@ quex/output/languages/cpp/TEST                                       <no date>
         name_replacement.py C ........................................[OK]
                             C++ ......................................[OK]
  * Token Class Template
-        test-token_class.py ........................................[FAIL]
+        test-token_class.py ..........................................[OK]
 
  * Character Counter:
 
@@ -3088,12 +3081,10 @@ quex/output/languages/cpp/TEST                                       <no date>
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-token_class.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                        Code Generation for Graphviz/Dot                        
@@ -3690,9 +3681,9 @@ SUMMARY:
     Fails: N:  Verdict: Directory:                                                    
 
            241     [OK] TEST                                                          
-        1  60    [FAIL] demo/C/TEST                                                   
-        1  60    [FAIL] ..../Cpp/TEST                                                 
-        2  20    [FAIL] ..../TEST                                                     
+           60      [OK] demo/C/TEST                                                   
+           60      [OK] ..../Cpp/TEST                                                 
+        1  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         1  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
@@ -3710,7 +3701,7 @@ SUMMARY:
            35      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
-        1  9     [FAIL] ........../token-class/TEST                                   
+           9       [OK] ........../token-class/TEST                                   
            2       [OK] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
@@ -3750,15 +3741,15 @@ SUMMARY:
            36      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
-        1  33    [FAIL] .........../languages/cpp/TEST                                
+           33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _____           
-    |  ___|_ _(_) |___     |___  |    __  __
-    | |_ / _` | | / __|       / /     \ \/ /
-    |  _| (_| | | \__ \      / /       >  < 
-    |_|  \__,_|_|_|___/     /_/       /_/\_\
+     _____     _ _       _____          _          
+    |  ___|_ _(_) |___  |_   _|_      _(_) ___ ___ 
+    | |_ / _` | | / __|   | | \ \ /\ / / |/ __/ _ \
+    |  _| (_| | | \__ \   | |  \ V  V /| | (__| __/
+    |_|  \__,_|_|_|___/   |_|   \_/\_/ |_|\___\___|
                                                                    (1888 tests)
 
 ===============================================================================

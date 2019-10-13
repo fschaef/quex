@@ -19,7 +19,7 @@ QUEX_INLINE void     QUEX_NAME_TOKEN(copy)(struct $$TOKEN_CLASS$$_tag*,
 QUEX_INLINE void     QUEX_NAME_TOKEN(destruct)(struct $$TOKEN_CLASS$$_tag*);
 
 $$<token-take-text>------------------------------------------------------------
-QUEX_INLINE bool     QUEX_NAME_TOKEN(take_text)(struct $$TOKEN_CLASS$$_tag* me, 
+QUEX_INLINE void     QUEX_NAME_TOKEN(take_text)(struct $$TOKEN_CLASS$$_tag* me, 
                                                 const QUEX_TYPE_LEXATOM*    Begin, 
                                                 const QUEX_TYPE_LEXATOM*    End);
 $$-----------------------------------------------------------------------------

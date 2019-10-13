@@ -43,7 +43,7 @@ QUEX_INLINE bool             QUEX_NAME(TokenQueue_is_full)(QUEX_NAME(TokenQueue)
 QUEX_INLINE bool             QUEX_NAME(TokenQueue_is_empty)(QUEX_NAME(TokenQueue)* me);
 QUEX_INLINE void             QUEX_NAME(TokenQueue_push)(QUEX_NAME(TokenQueue)* me,
                                                         QUEX_TYPE_TOKEN_ID     Id);
-QUEX_INLINE bool             QUEX_NAME(TokenQueue_push_text)(QUEX_NAME(TokenQueue)* me,
+QUEX_INLINE void             QUEX_NAME(TokenQueue_push_text)(QUEX_NAME(TokenQueue)* me,
                                                              QUEX_TYPE_TOKEN_ID     Id,
                                                              QUEX_TYPE_LEXATOM*     BeginP,
                                                              QUEX_TYPE_LEXATOM*     EndP);

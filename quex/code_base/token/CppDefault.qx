@@ -63,24 +63,6 @@ QUEX_NAMESPACE_MAIN_CLOSE
    }
 
    take_text {
-
-#       if 0
-        /* Hint for debug: To check take_text change "#if 0" to "#if 1" */
-        {
-            const QUEX_TYPE_LEXATOM* it = (void*)0x0;
-            printf("previous:  '");
-            if( self.text != LexemeNull ) {
-                for(it = self.text; *it ; ++it) printf("%04X.", (int)*it);
-                printf("%04X.", (int)*it);
-            }
-            printf("'\n");
-            printf("take_text: '");
-            for(it = Begin; it != End; ++it) printf("%04X.", (int)*it);
-            printf("%04X.", (int)*it);
-            printf("'\n");
-        }
-#       endif
-
         if( self.text != LexemeNull ) {
             QUEX_GNAME_LIB(MemoryManager_free)((void*)self.text, E_MemoryObjectType_TEXT);
         }
@@ -92,23 +74,6 @@ QUEX_NAMESPACE_MAIN_CLOSE
         } else {
             self.text = LexemeNull;
         }
-
-#       if 0
-        /* Hint for debug: To check take_text change "#if 0" to "#if 1"       */
-        {
-            const QUEX_TYPE_LEXATOM* it = 0x0;
-            printf("after:     '");
-            if( self.text != LexemeNull ) { 
-                for(it = self.text; *it ; ++it) printf("%04X.", (int)*it);
-                printf("%04X.", (int)*it);
-            }
-            printf("'\n");
-        }
-#       endif
-
-        /* This token copied the text from the chunk into the string, 
-         * so we do not claim ownership over it.                             */
-        return false;
    }
 
    body {

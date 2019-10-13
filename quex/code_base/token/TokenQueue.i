@@ -173,36 +173,31 @@ QUEX_NAME(TokenQueue_push_core)(QUEX_NAME(TokenQueue)* me,
 }
 
 $$<token-take-text>------------------------------------------------------------
-QUEX_INLINE bool             
+QUEX_INLINE void             
 QUEX_NAME(TokenQueue_push_text)(QUEX_NAME(TokenQueue)* me,
                                 QUEX_TYPE_TOKEN_ID     Id,
                                 QUEX_TYPE_LEXATOM*     BeginP,
                                 QUEX_TYPE_LEXATOM*     EndP)
 /* Push a token and set its 'text' member.                                    */
 {
-    bool ownership_transferred_to_token_f = false;
     QUEX_NAME(TokenQueue_assert_before_sending)(me);
-    ownership_transferred_to_token_f = QUEX_GNAME_TOKEN(take_text)(me->write_iterator, BeginP, EndP);
+    QUEX_GNAME_TOKEN(take_text)(me->write_iterator, BeginP, EndP);
     QUEX_NAME(TokenQueue_push)(me, Id);
-    return ownership_transferred_to_token_f;
 }
 $$-----------------------------------------------------------------------------
 
 $$<not-token-take-text>--------------------------------------------------------
-QUEX_INLINE bool             
+QUEX_INLINE void             
 QUEX_NAME(TokenQueue_push_text)(QUEX_NAME(TokenQueue)* me,
                                 QUEX_TYPE_TOKEN_ID     Id,
                                 QUEX_TYPE_LEXATOM*     BeginP,
                                 QUEX_TYPE_LEXATOM*     EndP)
-/* Notify that this function is meaningless without 'take_text' support.      */
 {
-    bool ownership_transferred_to_token_f = false;
     (void)me; (void)Id; (void)BeginP; (void)EndP;
     QUEX_NAME(TokenQueue_assert_before_sending)(me);
     __quex_assert((const char*)0 == "Token type does not support 'take text'.");
 
     QUEX_NAME(TokenQueue_set_token_TERMINATION)(me);
-    return ownership_transferred_to_token_f;
 }
 $$-----------------------------------------------------------------------------
 

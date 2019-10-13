@@ -51,12 +51,10 @@ $$COPY$$
 
 
 $$<token-take-text>------------------------------------------------------------
-QUEX_INLINE bool 
+QUEX_INLINE void 
 QUEX_NAME_TOKEN(take_text)($$TOKEN_CLASS$$*         __this, 
                            const QUEX_TYPE_LEXATOM* Begin, 
                            const QUEX_TYPE_LEXATOM* End)
-/* RETURNS: true -- if the token claims ownership over the given memory.
- *          false -- if no ownership is claimed.                             */
 {
 #   define self       (*__this)
 #   ifdef  LexemeNull
@@ -69,8 +67,6 @@ QUEX_NAME_TOKEN(take_text)($$TOKEN_CLASS$$*         __this,
 $$FUNC_TAKE_TEXT$$
 #   undef  LexemeNull
 #   undef  self
-    /* Default: no ownership.                                                */
-    return false;
 }
 $$-----------------------------------------------------------------------------
 
