@@ -1,3 +1,10 @@
+(/)  Introduced '\repeatable, instead of 'repeated_tokens'.
+(/)  Replaced 'repetition_n_Set/get' with 'repetition_n ='
+(/)  Remove 'on_n_dedent' => 'on_dedent' takes role of 'on_n_dedent'
+(/) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
+(/) Token: explicitly name token member carrying repetition number ("repetition_n = ...")
+(/)  UTs for tiny stdlib.
+(/)  Or-able post-contexts: provide parser infrastructure.
 Next Release:
 () introduce 'static_cast<>' to be replaced by (*) in C.
 ()  Avoid "goto ..; goto ..;"
@@ -6,10 +13,7 @@ Next Release:
 ()  UTs for suppressors in skip-nested-range and skip-range
 ()  UT that '_on_indentation()' is only generated for Mode with indentation handling.
 ()  reconsider 'required_support_indentation_count()
-()  n-dedent => if not token repetition, token-queue size >= indentation stack size
-()  remove 'on_n_dedent' => shall be 'on_dedent'
 ()  Check uniqueness of tag definitions
-()  Or-able post-contexts: provide parser infrastructure.
 ()  Sepearate SeAccept --> SeAccept, SeStoreInputPosition, SeRestoreInputPosition
 ()  Make 'E_R.Accepter' --> list of if-else
 ()  Type definitions in C++: inside class, e.g. Lexer::lexatom_t
@@ -17,10 +21,6 @@ Next Release:
 ()  Template compression: Define number of desired states
 ()  Reflect on placement 'new' implemented in tiny-stdlib, or what?
 ()  Add UTs where the buffer limit code is actually a valid lexatom.
-(w)  Remove 'on_n_dedent' => 'on_dedent' takes role of 'on_n_dedent'
-(w) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
-(/) Token: explicitly name token member carrying repetition number ("repetition_n = ...")
-(/)  UTs for tiny stdlib.
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.
 ()  Pattern-Action Banks in Modes

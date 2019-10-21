@@ -1,7 +1,7 @@
 Token Class Design
 ==================
 
-The purpose of a lexical analyzer is to find meaning in a sequential stream of
+The a lexical analyzer is to find meaning in a sequential stream of
 lexatoms. Meaning is expressed in terms of tokens, i.e.  instances of a token
 class (or, a ``struct`` in C). The minimum amount of meaning a token may carry
 is information about the *category* which it matched. A numeric representation

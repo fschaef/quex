@@ -32,13 +32,15 @@ analyzer description.
             [_a-zA-Z]+  => QUEX_TKN_IDENTIFIER(Lexeme);
         }   
 
-The `token` section defines token identifier names.  The `mode` section
-contains a list of pattern-action pairs. Upon 'end-of-file' the token
-``QUEX_TKN_TERMINATION`` is sent. Nothing happens upon the occurrence of white
-space. ``QUEX_TKN_NUMBER`` is sent, when a number occurs
-``QUEX_TKN_IDENTIFIER`` signalizes a bunch of letters.  Let the aforementioned
-content be stored in a file ``tiny.qx``. With the command line Quex generates
-a lexical analyzer.::
+The `token` section defines token identifier names.  The `mode` section defines
+the behavior of lexical analysis. The definition for ``<<EOF>>`` tells that
+upon 'end-of-file' the token ``QUEX_TKN_TERMINATION`` is sent. Whitespace in
+the form on space, tabulator any newline is ignored, it is associated with an
+empty action ``{}``.  ``QUEX_TKN_NUMBER`` is sent, when a number occurs
+``QUEX_TKN_IDENTIFIER`` signalizes a bunch of letters.  The tokens for both
+will carry the matching ``Lexeme`` along. Let the aforementioned content be
+stored in a file ``tiny.qx``. With the command line Quex generates a lexical
+analyzer.::
 
   > quex -i tiny.qx -o tiny --language C
 
@@ -69,7 +71,7 @@ that uses it.
          return 0;
      }
 
-This is a C-example, where the constructor ``tiny_from_file_name()`` and the
+This is a in C, where the constructor ``tiny_from_file_name()`` and the
 destructor ``tiny_destruct()`` are called explicitly. A ``while`` loop iterates
 over the incoming tokens produced from the input file ``example.txt``. It ends
 when an error occurs or the terminating token arrives. Inside the loop,
@@ -187,6 +189,9 @@ elaborates.
 
 15-FuzzyMatch/:
   Levenshtein, PseudoDamerau and edit distance functions for fuzzy matches.
+
+16-OsalEmbedded/:
+  Example of an embedded application relying on Quex's 'tiny stdlib'.
 
 Each directory contains a ``Makefile`` and a ``CMakeLists.txt`` file.
 For UNIX users, that means that typing::
