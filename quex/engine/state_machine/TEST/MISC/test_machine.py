@@ -10,4 +10,4 @@ def do(InpStr, state_machine):
         if raise_success_f: success_f = True
         if success_f: msg += "=='%s'==>(**%s**)" % (letter, repr(state_idx).replace("L", ""))
         else:         msg += "=='%s'==>(%s)" % (letter, repr(state_idx).replace("L", ""))
-    print msg
+    print(msg)

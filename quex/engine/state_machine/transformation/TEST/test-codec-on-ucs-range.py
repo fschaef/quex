@@ -10,8 +10,8 @@ from   quex.engine.misc.interval_handling                   import Interval
 from   quex.blackboard import setup as Setup, E_IncidenceIDs
 
 if "--hwut-info" in sys.argv:
-    print "Table-Based Transformations (fixed size): Examplary Unicode Ranges"
-    print "CHOICES: ascii, EBCDIC-CP-BE, arabic, cp037, cp1140, hebrew, iso8859_10, macgreek;"
+    print("Table-Based Transformations (fixed size): Examplary Unicode Ranges")
+    print("CHOICES: ascii, EBCDIC-CP-BE, arabic, cp037, cp1140, hebrew, iso8859_10, macgreek;")
 
     sys.exit()
 

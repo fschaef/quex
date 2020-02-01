@@ -15,7 +15,7 @@ def tersest_not(Dfa):
 
     accept_on_drop_out_si = result.create_new_state(AcceptanceF=True) 
 
-    for state_index, state in Dfa.states.iteritems():
+    for state_index, state in Dfa.states.items():
         result_state = result.states[state_index]
 
         # drop-out --> transition to 'Accept-All' state.
@@ -49,7 +49,7 @@ def prolix(Dfa):
     If 'Dfa' does not end with 'Any+', so the result won't.
     """
     result = Dfa.clone()
-    for si, state in result.states.iteritems():
+    for si, state in result.states.items():
         if si == result.init_state_index: continue
         state.set_acceptance(True)
     result.clean_up()
@@ -66,7 +66,7 @@ def inner_prolix(Dfa):
     result = Dfa.clone()
 
     # non-acceptance states => acceptance states
-    for si, state in result.states.iteritems():
+    for si, state in result.states.items():
         state.set_acceptance(not state.is_acceptance())
 
     # remove any transition to a previous acceptance state

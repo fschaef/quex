@@ -34,22 +34,22 @@ from   quex.engine.state_machine.edit_distance.TEST.helper  import DFA_print_Seq
                                                                    DFA_from_SequenceList
 
 if "--hwut-info" in sys.argv:
-    print "Leave Begin: Cut P so that it does start with Q."
-    print "CHOICES: single, two, repetition;"
+    print("Leave Begin: Cut P so that it does start with Q.")
+    print("CHOICES: single, two, repetition;")
     sys.exit(0)
 
 count = 0
 def test(RE0, RE1):
 	global count
 	count += 1
-	print "___________________________________________________________"
-	print "A:", RE0
-	print "B:", RE1
+	print("___________________________________________________________")
+	print("A:", RE0)
+	print("B:", RE1)
 	dfa0 = regex.do(RE0, {}, AllowNothingIsNecessaryF=True).extract_sm()
 	dfa1 = regex.do(RE1, {}, AllowNothingIsNecessaryF=True).extract_sm()
 	result = cut.leave_end(dfa0, dfa1)
-	print
-	print "Result: "
+	print()
+	print("Result: ")
 	DFA_print_SequenceList(result, 4, Indent="   ")
 
 def test_sequence(Leaver):
@@ -85,6 +85,6 @@ elif "two" in sys.argv:
 elif "repetition" in sys.argv:
    test_sequence("a*b")
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 
 

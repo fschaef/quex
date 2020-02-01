@@ -42,7 +42,7 @@ def do(SM_List):
         # is a transition for each state machine's state.
         line_up = get_intersection_line_up([SM_List[i].states[si].target_map
                                             for i, si in enumerate(state_setup)])
-        for target_state_setup, trigger_set in line_up.iteritems():
+        for target_state_setup, trigger_set in line_up.items():
             assert len(target_state_setup) == N
             target_index, new_f = state_index_for_combination(state_setup_db,
                                                               target_state_setup)

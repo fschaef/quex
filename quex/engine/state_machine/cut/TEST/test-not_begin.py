@@ -12,7 +12,7 @@ matching set. The present prunes the set.
 ADDITIONAL TESTS: 
 
     (1) \Intersection{\NotBegin{P Q} Q} = \Empty
-    (2) \Union{\NotBegin{P Q}} P}       = P
+    (2) \\Union{\NotBegin{P Q}} P}       = P
 
 AUTHOR: Frank-Rene Schaefer
 """
@@ -33,8 +33,8 @@ import quex.engine.state_machine.algorithm.beautifier     as     beautifier
 from   quex.engine.state_machine.core                     import DFA
 
 if "--hwut-info" in sys.argv:
-    print "NotBegin: Cut patterns from P that begin with Q."
-    print "CHOICES: 0, 1, 2, 3, 4, 5;"
+    print("NotBegin: Cut patterns from P that begin with Q.")
+    print("CHOICES: 0, 1, 2, 3, 4, 5;")
     sys.exit(0)
 
 def clean(SM):
@@ -44,32 +44,32 @@ def clean(SM):
     
 def test(A, B):
     def __core(Original, Cutter):
-        print ("Original = " + Original).replace("\n", "\\n").replace("\t", "\\t")
-        print ("Cutter   = " + Cutter).replace("\n", "\\n").replace("\t", "\\t")
+        print(("Original = " + Original).replace("\n", "\\n").replace("\t", "\\t"))
+        print(("Cutter   = " + Cutter).replace("\n", "\\n").replace("\t", "\\t"))
         orig   = regex.do(Original, {}).extract_sm()
         cutter = regex.do(Cutter, {}).extract_sm()
         #print orig.get_string(NormalizeF=False)
         #print cutter.get_string(NormalizeF=False)
         # ComplementBegin = intersection(P, complement(Q)\Any*)
         result = derived.not_begin(orig, cutter)
-        print
+        print()
         if not result.is_Empty():
-            print "superset(Original, result):           %s" % superset.do(orig, result)
+            print("superset(Original, result):           %s" % superset.do(orig, result))
         if not result.is_Empty():
             tmp = clean(intersection.do([cutter, result]))
-            print "intersection(Cutter, result) is None: %s" % tmp.is_Empty()
+            print("intersection(Cutter, result) is None: %s" % tmp.is_Empty())
         tmp = clean(union.do([orig, result]))
-        print "union(Original, result) == Original:  %s" % identity.do(tmp, orig)
-        print
-        print "result = ", result.get_string(NormalizeF=True)
+        print("union(Original, result) == Original:  %s" % identity.do(tmp, orig))
+        print()
+        print("result = ", result.get_string(NormalizeF=True))
 
         assert_considerations(orig, cutter, result)
 
         return result
 
-    print "---------------------------"
+    print("---------------------------")
     __core(A, B)
-    print
+    print()
     __core(B, A)
 
 def assert_considerations(A, B, result):

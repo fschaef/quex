@@ -165,8 +165,8 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
 
     def lexatom_n_per_character_in_state_machine(self, SM):
         lexatom_n = None
-        for state in SM.states.itervalues():
-            for number_set in state.target_map.get_map().itervalues():
+        for state in SM.states.values():
+            for number_set in state.target_map.get_map().values():
                 candidate_lexatom_n = self.lexatom_n_per_character(number_set)
                 if   candidate_lexatom_n is None:      return None
                 elif lexatom_n is None:                lexatom_n = candidate_lexatom_n
@@ -197,7 +197,7 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
             # terminal 'ToSi'.
             equivalence_db = {}
             replacement_db = {}
-            for from_si, interval_list in tm_end_inv.iteritems():
+            for from_si, interval_list in tm_end_inv.items():
                 key           = tuple(sorted(interval_list))
                 equivalent_si = equivalence_db.get(key)
                 if equivalent_si is None: equivalence_db[key]     = from_si
@@ -205,14 +205,14 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
 
             # Replace target states which are equivalent
             result = {}
-            for from_si, tm in tm_db.iteritems():
+            for from_si, tm in tm_db.items():
                 new_tm = defaultdict(NumberSet)
-                for target_si, interval in tm.iteritems():
+                for target_si, interval in tm.items():
                     replacement_si = replacement_db.get(target_si)
                     if replacement_si is not None: target_si = replacement_si
                     new_tm[target_si].add_interval(interval)
 
-                assert not any(number_set.is_empty() for si, number_set in new_tm.items())
+                assert not any(number_set.is_empty() for si, number_set in list(new_tm.items()))
 
                 if from_si in tm_end_inv:
                     for interval in tm_end_inv[from_si]:
@@ -230,7 +230,7 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
         result_tm_db = simplify(tm_db, tm_end_inv, ToSi)
 
         if BadLexatomSi is not None:
-            for si, position in position_db.iteritems():
+            for si, position in position_db.items():
                 # The 'positon 0' is done by 'do_state_machine'. It is concerned
                 # with the first state's transition.
                 assert position != 0
@@ -238,15 +238,15 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
                                                              BadLexatomSi,
                                                              position)
 
-        for tm in result_tm_db.itervalues():
-            assert not any(number_set.is_empty() for number_set in tm.itervalues())
+        for tm in result_tm_db.values():
+            assert not any(number_set.is_empty() for number_set in tm.values())
 
         # Generate the target map to be inserted into state 'FromSi'.
         # Generate list of intermediate states that implement the sequence
         # of intervals.
         first_tm     = result_tm_db.pop(FromSi)
         new_state_db = dict(
-            (si, DFA_State.from_TargetMap(tm)) for si, tm in result_tm_db.iteritems()
+            (si, DFA_State.from_TargetMap(tm)) for si, tm in result_tm_db.items()
         )
         return first_tm, new_state_db
 

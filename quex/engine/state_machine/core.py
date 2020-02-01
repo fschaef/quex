@@ -16,7 +16,7 @@ from   quex.constants          import E_IncidenceIDs, \
 
 from   copy        import deepcopy, copy
 from   operator    import itemgetter
-from   itertools   import ifilter, imap
+
 from   collections import defaultdict
 
 class DFA(object):
@@ -265,14 +265,14 @@ class DFA(object):
             """Ids and their replacement remain in order, i.e. if x > y then db[x] > dv[y]."""
             if db is None: return
             prev_new = -1
-            for old, new in sorted(db.iteritems(), key=itemgetter(0)): # x[0] = old value
+            for old, new in sorted(iter(db.items()), key=itemgetter(0)): # x[0] = old value
                 assert new > prev_new
                 prev_new = new
 
         def assert_uniqueness(db):
             if db is None: return
             reference_set = set()
-            for value in db.itervalues():
+            for value in db.values():
                 assert value not in reference_set
                 reference_set.add(value)
 
@@ -284,14 +284,14 @@ class DFA(object):
         if ReplDbStateIndex is None: 
             ReplDbStateIndex = dict(
                 (si, state_machine_index.get())
-                for si in sorted(self.states.iterkeys())
+                for si in sorted(self.states.keys())
             )
 
         iterable = (
             (ReplDbStateIndex[si], state.clone(ReplDbStateIndex, 
                                                ReplDbPreContext=ReplDbPreContext,
                                                ReplDbAcceptance=ReplDbAcceptance))
-            for si, state in self.states.iteritems()
+            for si, state in self.states.items()
         )
         
         result = DFA.from_iterable(ReplDbStateIndex[self.init_state_index], iterable)
@@ -327,11 +327,11 @@ class DFA(object):
         return result
 
     def get_id(self):
-        assert isinstance(self.__id, long) or self.__id in E_IncidenceIDs
+        assert isinstance(self.__id, int) or self.__id in E_IncidenceIDs
         return self.__id  # core.id()
 
     def set_id(self, Value):
-        assert isinstance(Value, long) or Value == E_IncidenceIDs.INDENTATION_HANDLER or Value == E_IncidenceIDs.INDENTATION_BAD
+        assert isinstance(Value, int) or Value == E_IncidenceIDs.INDENTATION_HANDLER or Value == E_IncidenceIDs.INDENTATION_BAD
         self.__id = Value # core.set_id(Value)
 
     def get_init_state(self):
@@ -358,7 +358,7 @@ class DFA(object):
         # indices in 'connected_set' have a connection to the init state.
         # indice not in 'connected_set' do not. => Those are the orphans.
 
-        return [ i for i in self.states.iterkeys() if i not in connected_set ]
+        return [ i for i in self.states.keys() if i not in connected_set ]
 
     def get_hopeless_state_index_list(self):
         """Find list of hopeless states, i.e. states from one can never 
@@ -380,7 +380,7 @@ class DFA(object):
 
         # indices in 'reaching_set' have a connection to an acceptance state.
         # indice not in 'reaching_set' do not. => Those are the hopeless.
-        return [ i for i in self.states.iterkeys() if i not in reaching_set ]
+        return [ i for i in self.states.keys() if i not in reaching_set ]
 
     def get_epsilon_closure_db(self):
         return self.epsilon_closure_db(AddNoEpsilonStatesF=True)
@@ -391,7 +391,7 @@ class DFA(object):
         """
         db = {}
         occurrence_db = defaultdict(int)
-        for si, state in self.states.iteritems():
+        for si, state in self.states.items():
             etsi_list = state.target_map.get_epsilon_target_state_index_list()
             if not etsi_list: 
                 if AddNoEpsilonStatesF: db[si] = set([si])
@@ -402,7 +402,7 @@ class DFA(object):
                 occurrence_db[etsi] += 1
 
         # Expand those with the highest amount of references first.
-        for si, closure in sorted(db.iteritems(), key=lambda x: - occurrence_db[x[0]]):
+        for si, closure in sorted(iter(db.items()), key=lambda x: - occurrence_db[x[0]]):
             worklist = set(closure)
             done_set = set([si])
             while worklist:
@@ -420,7 +420,7 @@ class DFA(object):
     def get_epsilon_closure(self, StateIdx):
         """Return all states that can be reached from 'StateIdx' via epsilon
            transition."""
-        assert self.states.has_key(StateIdx)
+        assert StateIdx in self.states
 
         result = set([StateIdx])
         self.__dive_for_epsilon_closure(StateIdx, result)
@@ -429,18 +429,18 @@ class DFA(object):
     def acceptance_state_iterable(self):
         return [ 
             (si, state) 
-            for si, state in self.states.iteritems() if state.is_acceptance() 
+            for si, state in self.states.items() if state.is_acceptance() 
         ]
 
     def get_acceptance_state_list(self):
         return [ 
             state 
-            for state in self.states.itervalues() if state.is_acceptance() 
+            for state in self.states.values() if state.is_acceptance() 
         ]
 
     def acceptance_id_set(self):
         return set(flatten( 
-            state.acceptance_id_set() for state in self.states.itervalues() 
+            state.acceptance_id_set() for state in self.states.values() 
             if state.is_acceptance() 
         ))
 
@@ -451,19 +451,19 @@ class DFA(object):
         is there to collect them.
         """
         return [ 
-            index for index, state in self.states.iteritems() 
+            index for index, state in self.states.items() 
                   if state.is_bad_lexatom_detector() 
         ]
 
     def acceptance_state_index_list(self, AcceptanceID=None):
         if AcceptanceID is None:
             return [ 
-                index for index, state in self.states.iteritems() 
+                index for index, state in self.states.items() 
                       if state.is_acceptance() 
             ]
 
         return [ 
-            index for index, state in self.states.iteritems() 
+            index for index, state in self.states.items() 
                   if     state.is_acceptance() 
                      and state.single_entry.has_acceptance_id(AcceptanceID) 
         ]
@@ -473,8 +473,8 @@ class DFA(object):
                     map:    state_index --> states which it enters
         """
         return dict(
-            (from_index, set(state.target_map.get_map().iterkeys()))
-            for from_index, state in self.states.iteritems()
+            (from_index, set(state.target_map.get_map().keys()))
+            for from_index, state in self.states.items()
         )
 
     def get_from_db(self):
@@ -482,7 +482,7 @@ class DFA(object):
                     map:     state_index --> states from which it is entered.
         """
         from_db = defaultdict(set)
-        for from_index, state in self.states.iteritems():
+        for from_index, state in self.states.items():
             for to_index in state.target_map.get_target_state_index_list():
                 from_db[to_index].add(from_index)
         return from_db
@@ -497,8 +497,8 @@ class DFA(object):
         candidates = set(self.states.keys())
         if self.init_state_index in candidates: 
             candidates.remove(self.init_state_index)
-        for state in self.states.itervalues():
-            candidates.difference_update(state.target_map.get_map().keys())
+        for state in self.states.values():
+            candidates.difference_update(list(state.target_map.get_map().keys()))
         return candidates
 
     def get_successors(self, SI):
@@ -549,15 +549,15 @@ class DFA(object):
             StateIndex is a predecessor, inherit its predecessors.
             """
             predecessor_db[StateIndex].update(PredecessorSet)
-            for prev_predecessor_set in predecessor_db.itervalues():
+            for prev_predecessor_set in predecessor_db.values():
                 if StateIndex not in prev_predecessor_set: continue
                 prev_predecessor_set.update(PredecessorSet)
                     
         predecessor_db = defaultdict(set)
-        for si, state in self.states.iteritems():
+        for si, state in self.states.items():
             target_predecessor_set = copy(predecessor_db[si])
             target_predecessor_set.add(si)
-            for target_si in state.target_map.get_map().iterkeys():
+            for target_si in state.target_map.get_map().keys():
                 update(predecessor_db, target_si, target_predecessor_set)
 
         return predecessor_db
@@ -573,7 +573,7 @@ class DFA(object):
             HintPredecessorDb = self.get_predecessor_db()
 
         successor_db = defaultdict(set)
-        for si, predecessor_set in HintPredecessorDb.iteritems():
+        for si, predecessor_set in HintPredecessorDb.items():
             for predecessor_si in predecessor_set:
                 successor_db[predecessor_si].add(si)
         return successor_db
@@ -589,7 +589,7 @@ class DFA(object):
         while state.has_transitions():
             tm = state.target_map.get_map()
             if len(tm) != 1: return None
-            si, number_set = tm.iteritems().next()
+            si, number_set = next(iter(tm.items()))
             if not number_set.has_size_one(): return None
             elif si in done: return None
 
@@ -613,7 +613,7 @@ class DFA(object):
         target_map = self.get_init_state().target_map.get_map()
         if len(target_map) != 1: return None
 
-        target, number_set = target_map.iteritems().next()
+        target, number_set = next(iter(target_map.items()))
         if self.states[target].has_transitions(): return None
         return number_set
 
@@ -622,7 +622,7 @@ class DFA(object):
         """
         return NumberSet.from_union_of_iterable(
             state.target_map.get_trigger_set_union()
-            for state in self.states.itervalues()
+            for state in self.states.values()
         )
 
     def get_beginning_character_set(self):
@@ -636,13 +636,13 @@ class DFA(object):
 
         if NormalizeF:
             index_sequence = self.__get_state_sequence_for_normalization()
-            counter = -1L
+            counter = -1
             for state_i in index_sequence:
-                counter += 1L
+                counter += 1
                 index_map[state_i]         = counter
                 inverse_index_map[counter] = state_i
         else:
-            index_sequence = self.states.keys()
+            index_sequence = list(self.states.keys())
             for state_i in index_sequence:
                 index_map[state_i]         = state_i
                 inverse_index_map[state_i] = state_i
@@ -654,7 +654,7 @@ class DFA(object):
 
         acceptance_condition_set_set = set()
         acceptance_id_set            = set()
-        for state in self.states.itervalues():
+        for state in self.states.values():
             for cmd in state.single_entry.get_iterable(SeAccept):
                 acceptance_condition_set_set.add(cmd.acceptance_condition_set())
                 acceptance_id_set.add(cmd.acceptance_id())
@@ -663,13 +663,13 @@ class DFA(object):
             if Value in TheEnum: db[Value] = Value; return NewId
             else:                db[Value] = NewId; return NewId + 1
 
-        i = 1L
+        i = 1
         repl_db_acceptance_condition_id = {}
         for acceptance_condition_set in sorted(acceptance_condition_set_set):
             for acceptance_condition_id in acceptance_condition_set:
                 i = enter(repl_db_acceptance_condition_id, acceptance_condition_id, E_AcceptanceCondition, i)
 
-        i = 1L
+        i = 1
         repl_db_acceptance_id  = {}
         for acceptance_id in sorted(acceptance_id_set):
             i = enter(repl_db_acceptance_id, acceptance_id, E_IncidenceIDs, i)
@@ -713,7 +713,7 @@ class DFA(object):
 
         transition_str       = ""
         acceptance_state_str = ""
-        for printed_state_i, state in sorted(imap(lambda i: (index_map[i], self.states[i]), index_sequence)):
+        for printed_state_i, state in sorted(map(lambda i: (index_map[i], self.states[i]), index_sequence)):
             if state.is_acceptance(): 
                 acceptance_state_str += "%i; " % int(printed_state_i)
             transition_str += state.get_graphviz_string(printed_state_i, index_map, Option)
@@ -743,11 +743,11 @@ class DFA(object):
                 target_tm       = state_db[A].target_map.get_map()
                 target_branch_n = len(target_tm)
                 if len(target_tm) == 0: target_tm_min = -INTEGER_MAX
-                else:                   target_tm_min = min(map(lambda x: x.minimum(), target_tm.itervalues()))
+                else:                   target_tm_min = min([x.minimum() for x in iter(target_tm.values())])
                 return (trigger_set_min, target_branch_n, target_tm_min, A)
 
             tm = state.target_map.get_map()
-            target_state_index_list = [ k for k in tm.iterkeys() if k not in done_set ]
+            target_state_index_list = [ k for k in tm.keys() if k not in done_set ]
             target_state_index_list.sort(key=lambda x: comparison_key(self.states, tm, x), reverse=True)
 
             work_stack.extend(target_state_index_list)
@@ -755,12 +755,12 @@ class DFA(object):
         # There might be 'orphans' which are not at all connected. Append them
         # sorted by a simple rule: by state index.
         if len(self.states) != len(result):
-            for i in sorted(self.states.iterkeys()):
+            for i in sorted(self.states.keys()):
                 if i in result: continue
                 result.append(i)
 
         # DEBUG: double check that the sequence is complete
-        x = self.states.keys(); x.sort()  # DEBUG
+        x = list(self.states.keys()); x.sort()  # DEBUG
         y = deepcopy(result);   y.sort()  # DEBUG
         assert x == y                     # DEBUG
 
@@ -794,7 +794,7 @@ class DFA(object):
             else:
                 new_predecessor_set = predecessor_set.copy()
                 new_predecessor_set.add(si)
-                for target_si in self.states[si].target_map.get_map().iterkeys():
+                for target_si in self.states[si].target_map.get_map().keys():
                     if target_si in predecessor_set: return None
                     worklist.append((target_si, length+1, new_predecessor_set))
 
@@ -813,7 +813,7 @@ class DFA(object):
         ensures, that for the reverse state machine, there is no loop starting
         from an acceptance state.
         """
-        for state in self.states.itervalues():
+        for state in self.states.values():
             state.target_map.delete_transitions_to_target(self.init_state_index)
         self.delete_orphaned_states()
 
@@ -836,7 +836,7 @@ class DFA(object):
         hopeless_si_set = set(self.get_hopeless_state_index_list())
         concerned_state_list = [
             state
-            for si, state in self.states.iteritems()
+            for si, state in self.states.items()
             if si not in hopeless_si_set or si == self.init_state_index
         ]
         for hl_si in hopeless_si_set:
@@ -851,10 +851,10 @@ class DFA(object):
            state. The resulting orphaned states are deleted. The operation
            may leave orphaned states! They need to be deleted manually.
         """
-        for state in self.states.itervalues():
+        for state in self.states.values():
             # 'items()' not 'iteritems()' because 'delete_transitions_to_target()'
             # may change the dictionaries content.
-            for target_state_index, trigger_set in state.target_map.get_map().items():
+            for target_state_index, trigger_set in list(state.target_map.get_map().items()):
                 assert not trigger_set.is_empty()
                 if not trigger_set.contains(Number): continue
 
@@ -884,20 +884,20 @@ class DFA(object):
     def delete_transitions_beyond_interval(self, MaskInterval):
         """Removes any transitions beyond the specified 'MaskInterval' from the DFA.
         """
-        for from_si, state in self.states.items():
+        for from_si, state in list(self.states.items()):
             target_map = state.target_map.get_map()
-            for to_si, number_set in target_map.items():
+            for to_si, number_set in list(target_map.items()):
                 number_set.mask_interval(MaskInterval)
                 if number_set.is_empty(): del target_map[to_si]
 
     def __dive_for_epsilon_closure(self, state_index, result):
         index_list = self.states[state_index].target_map.get_epsilon_target_state_index_list()
-        for target_index in ifilter(lambda x: x not in result, index_list):
+        for target_index in filter(lambda x: x not in result, index_list):
             result.add(target_index)
             self.__dive_for_epsilon_closure(target_index, result)
 
     def is_DFA_compliant(self):
-        for state in self.states.values():
+        for state in list(self.states.values()):
             if state.target_map.is_DFA_compliant() == False: 
                 return False
         return True
@@ -913,31 +913,31 @@ class DFA(object):
         tm = state.target_map.get_map()
         if len(tm) != 1:                  return False
 
-        target_index, trigger_set = tm.iteritems().next()
+        target_index, trigger_set = next(iter(tm.items()))
         if   target_index != StateIndex:  return False
         elif not trigger_set.is_all():    return False
         else:                             return True
 
     def has_transition_to(self, TargetIndex):
         return any(state.target_map.has_target(TargetIndex)
-                   for state in self.states.itervalues())
+                   for state in self.states.values())
 
     def has_orphaned_states(self):
         """Detect whether there are states where there is no transition to them."""
         unique = set([])
-        for state in self.states.values():
+        for state in list(self.states.values()):
             unique.update(state.target_map.get_target_state_index_list())
 
         return any(state_index not in unique and state_index != self.init_state_index
-                   for state_index in self.states.iterkeys())
+                   for state_index in self.states.keys())
 
     def has_acceptance_condition(self, AccConditionId):
         return any(AccConditionId in state.acceptance_condition_set()
-                   for state in self.states.itervalues())
+                   for state in self.states.values())
 
     def has_specific_acceptance_id(self):
         return any(state.single_entry.has_specific_acceptance_id()
-                   for state in self.states.itervalues())
+                   for state in self.states.values())
 
     def create_new_init_state(self, AcceptanceF=False):
         self.init_state_index = self.create_new_state()
@@ -975,7 +975,7 @@ class DFA(object):
         self.states[new_si] = new_state
         return new_si
         
-    @typed(StartStateIdx=long, AcceptanceF=bool)
+    @typed(StartStateIdx=int, AcceptanceF=bool)
     def add_transition(self, StartStateIdx, TriggerSet, TargetStateIdx = None, AcceptanceF = False):
         """Adds a transition from Start to Target based on a given Trigger.
 
@@ -987,12 +987,12 @@ class DFA(object):
         """
         # NOTE: The Transition Constructor is very tolerant, so no tests on TriggerSet()
         #       assert TriggerSet.__class__.__name__ == "NumberSet"
-        assert type(TargetStateIdx) == long or TargetStateIdx is None or TargetStateIdx in E_StateIndices
+        assert type(TargetStateIdx) == int or TargetStateIdx is None or TargetStateIdx in E_StateIndices
 
         # If target state is undefined (None) then a new one has to be created
         if TargetStateIdx is None:                  TargetStateIdx = state_machine_index.get()
-        if not self.states.has_key(StartStateIdx):  self.states[StartStateIdx]  = DFA_State()        
-        if not self.states.has_key(TargetStateIdx): self.states[TargetStateIdx] = DFA_State()
+        if StartStateIdx not in self.states:  self.states[StartStateIdx]  = DFA_State()        
+        if TargetStateIdx not in self.states: self.states[TargetStateIdx] = DFA_State()
         if AcceptanceF:                             self.states[TargetStateIdx].set_acceptance(True)
 
         self.states[StartStateIdx].add_transition(TriggerSet, TargetStateIdx)
@@ -1009,14 +1009,14 @@ class DFA(object):
             self.states[idx].set_acceptance(True)
 
     def add_epsilon_transition(self, StartStateIdx, TargetStateIdx=None, RaiseAcceptanceF=False):
-        assert TargetStateIdx is None or type(TargetStateIdx) == long
+        assert TargetStateIdx is None or type(TargetStateIdx) == int
 
         # create new state if index does not exist
-        if not self.states.has_key(StartStateIdx):
+        if StartStateIdx not in self.states:
             self.states[StartStateIdx] = DFA_State()
         if TargetStateIdx is None:
             TargetStateIdx = self.create_new_state(AcceptanceF=RaiseAcceptanceF)
-        elif not self.states.has_key(TargetStateIdx):
+        elif TargetStateIdx not in self.states:
             self.states[TargetStateIdx] = DFA_State()
 
         # add the epsilon target state
@@ -1026,7 +1026,7 @@ class DFA(object):
 
         return TargetStateIdx
 
-    def mark_state_origins(self, OtherStateMachineID=-1L):
+    def mark_state_origins(self, OtherStateMachineID=-1):
         """Marks at each state that it originates from this state machine. This is
            important, when multiple patterns are combined into a single DFA and
            origins need to be traced down. In this case, each pattern (which is
@@ -1037,12 +1037,12 @@ class DFA(object):
               than the current state machine can be defined (useful for pre- and post-
               conditions).         
         """
-        assert type(OtherStateMachineID) == long or OtherStateMachineID in E_IncidenceIDs
+        assert type(OtherStateMachineID) == int or OtherStateMachineID in E_IncidenceIDs
 
-        if OtherStateMachineID == -1L: state_machine_id = self.__id
+        if OtherStateMachineID == -1: state_machine_id = self.__id
         else:                          state_machine_id = OtherStateMachineID
 
-        for state_idx, state in self.states.items():
+        for state_idx, state in list(self.states.items()):
             state.mark_acceptance_id(state_machine_id)
 
     def mount_to_acceptance_states(self, MountedStateIdx, 
@@ -1062,15 +1062,15 @@ class DFA(object):
                 state.set_acceptance(False)
 
     def replace_triggers(self, ReplacementDict):
-        for state in self.states.itervalues():
+        for state in self.states.values():
             state.target_map.replace_triggers(ReplacementDict)
 
     def replace_target_indices(self, ReplacementDict):
-        for state in self.states.itervalues():
+        for state in self.states.values():
             state.target_map.replace_target_indices(ReplacementDict)
 
     def filter_dominated_origins(self):
-        for state in self.states.values(): 
+        for state in list(self.states.values()): 
             state.single_entry.delete_dominated()
 
     def iterable_paths(self, MaxLoopN):
@@ -1149,17 +1149,17 @@ class DFA(object):
     def assert_consistency(self):
         """Check: -- whether each target state in contained inside the state machine.
         """
-        state_indice_set = set(self.states.iterkeys())
-        for state in self.states.itervalues():
+        state_indice_set = set(self.states.keys())
+        for state in self.states.values():
             assert state_indice_set.issuperset(state.target_map.get_target_state_index_list())
 
     def assert_range(self, Range):
-        for state in self.states.itervalues():
-            for number_set in state.target_map.get_map().itervalues():
+        for state in self.states.values():
+            for number_set in state.target_map.get_map().values():
                 number_set.assert_range(Range.minimum(), Range.least_greater_bound())
            
     def has_acceptance_state(self):
-        return any(state.is_acceptance() for state in self.states.values())
+        return any(state.is_acceptance() for state in list(self.states.values()))
 
     def has_cycles(self):
         """Searches recursively for cycles.

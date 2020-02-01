@@ -358,7 +358,7 @@ class UniqueValue(object):
     def is_number(self):
         if self.value == E_Count.VIRGIN or self.value == E_Count.VOID: 
             return False
-        if isinstance(self.value, (str, unicode)):
+        if isinstance(self.value, str):
             return False
         return True
 
@@ -385,7 +385,6 @@ class CharacterCountTracer(TreeWalker):
     """   
     def __init__(self, SM):  
         self.sm       = SM
-        self.depth    = 0
         self.result   = Count(E_Count.VIRGIN, E_Count.VIRGIN, E_Count.VIRGIN, E_Count.VIRGIN)
         if SM.get_init_state().is_acceptance():
             self.result = Count(ColumnN=0, LineN=0, ColumnIndex=E_Count.VIRGIN, GridStepN=E_Count.VIRGIN)
@@ -526,7 +525,7 @@ class Count(object):
             self.column_n_increment                   <<= 0
             self.column_index                         = 0 # UniqueValue(E_Count.VIRGIN)
             self.grid_step_n                          = UniqueValue(E_Count.VIRGIN)
-            if isinstance(delta, (str, unicode)): 
+            if isinstance(delta, str): 
                 void_line_count()
             else:
                 self.line_n_increment  += delta
@@ -539,7 +538,7 @@ class Count(object):
             # 'CharacterSet' does not contain anything beyond 'character_set'
             Count.line_n_increment_by_lexeme_length <<= 0
             Count.grid_step_size_by_lexeme_length   <<= grid_size
-            if isinstance(grid_size, (str, unicode)): 
+            if isinstance(grid_size, str): 
                 void_grid_steps()
             else:
                 self.grid_step_n += 1 # Remains VOID, if it is already
@@ -565,7 +564,7 @@ class Count(object):
             # (Assinging '0' would not prevent increment.)
             self.grid_step_n <<= E_Count.NONE
 
-            if isinstance(delta, (str, unicode)): 
+            if isinstance(delta, str): 
                 void_column_count()
                 self.column_index <<= E_Count.VOID
             else:
@@ -663,7 +662,7 @@ def _analyze(CaMap, SM, BeginOfLineF, CodecTrafoInfo, AllowConstTermsF):
     #            [2] count information (initialized to 'virgin')
     initial = [ 
         (target_state_index, character_set, count.clone()) \
-        for target_state_index, character_set in init_state_target_map.iteritems() 
+        for target_state_index, character_set in init_state_target_map.items() 
     ]
 
     tracer.do(initial)

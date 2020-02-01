@@ -22,7 +22,7 @@ def prepare(command_line, argv):
 
     # (*) Output programming language        
     Setup.language = Setup.language.upper()
-    error.verify_word_in_list(Setup.language, output_language_db.keys(),
+    error.verify_word_in_list(Setup.language, list(output_language_db.keys()),
                               "Programming language '%s' is not supported." % Setup.language)
     Setup.language_db  = output_language_db[Setup.language]()
 
@@ -93,7 +93,7 @@ def prepare(command_line, argv):
             compression_type_list.append((command_line_arg_position(name), ctype))
 
     compression_type_list.sort(key=itemgetter(0))
-    Setup.compression_type_list = map(lambda x: x[1], compression_type_list)
+    Setup.compression_type_list = [x[1] for x in compression_type_list]
 
     validation.do(Setup, command_line, argv)
 
@@ -127,11 +127,11 @@ def __setup_analyzer_class(Setup):
                               "analyzer class (options -o, --analyzer-class)",
                               NamespaceAllowedF=Setup.language not in ("C",))
     if Setup.show_name_spaces_f:
-        print "FSM: {"
-        print "     class_name:  %s;" % Setup.analyzer_class_name
-        print "     name_space:  %s;" % repr(Setup.analyzer_name_space)[1:-1]
-        print "     name_prefix: %s;" % Setup.analyzer_name_safe   
-        print "}"
+        print("FSM: {")
+        print("     class_name:  %s;" % Setup.analyzer_class_name)
+        print("     name_space:  %s;" % repr(Setup.analyzer_name_space)[1:-1])
+        print("     name_prefix: %s;" % Setup.analyzer_name_safe)   
+        print("}")
 
     Setup.analyzer_derived_class_name,       \
     Setup.analyzer_derived_class_name_space, \

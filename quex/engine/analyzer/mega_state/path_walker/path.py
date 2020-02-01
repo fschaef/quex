@@ -41,8 +41,8 @@ class CharacterPathStep(namedtuple("CharacterPathStep_tuple", ("state_index", "t
              behind the path.
     """
     def __new__(self, StateIndex, TransitionChar):
-        assert isinstance(StateIndex, long)
-        assert TransitionChar is None or isinstance(TransitionChar, (int, long))
+        assert isinstance(StateIndex, int)
+        assert TransitionChar is None or isinstance(TransitionChar, int)
         return super(CharacterPathStep, self).__new__(self, StateIndex, TransitionChar)
 
     def __repr__(self):
@@ -140,7 +140,7 @@ class CharacterPath(object):
         if StartState is None: return # Only for Clone
 
         assert isinstance(StartState,          FSM_State)
-        assert isinstance(TransitionCharacter, (int, long)), "Found '%s'" % TransitionCharacter
+        assert isinstance(TransitionCharacter, int), "Found '%s'" % TransitionCharacter
         assert isinstance(TheTransitionMap,    TransitionMap)
 
         # uniform_entry_OpList: 
@@ -258,7 +258,7 @@ class CharacterPath(object):
     def get_string(self, NormalizeDB=None):
         # assert NormalizeDB is None, "Sorry, I guessed that this was no longer used."
         def norm(X):
-            assert isinstance(X, (int, long)) or X is None
+            assert isinstance(X, int) or X is None
             return X if NormalizeDB is None else NormalizeDB[X]
 
         skeleton_txt = self.transition_map_data.get_string()

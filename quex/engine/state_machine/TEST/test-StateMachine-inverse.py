@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
@@ -10,14 +10,14 @@ from   quex.engine.state_machine.TEST_help.some_dfas   import *
 import quex.engine.state_machine.algebra.reverse         as reverse
 
 if "--hwut-info" in sys.argv:
-    print "DFA Operations: Inverse"
+    print("DFA Operations: Inverse")
     sys.exit(0)
 
 def test(sm):
-    print "-------------------------------------------------------------------------------"
-    print "sm       = ",      sm
+    print("-------------------------------------------------------------------------------")
+    print("sm       = ",      sm)
     sm = reverse.do(sm)
-    print "inverse  = ", sm 
+    print("inverse  = ", sm) 
 
 test(sm0)
 test(sm1)

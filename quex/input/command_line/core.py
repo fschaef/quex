@@ -1,5 +1,6 @@
 import sys
 import os
+from functools import reduce
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from   quex.blackboard                         import setup
@@ -144,7 +145,7 @@ def argv_interpret(argv):
     command_line = GetPot(argv, SectionsEnabledF=False)
     query_f      = None
     command_line.disable_loop()
-    for variable_name, info in SETUP_INFO.items():
+    for variable_name, info in list(SETUP_INFO.items()):
 
         if type(info) != list:  # Parameter not set on command line?
             continue            # => skip.
@@ -166,7 +167,7 @@ def argv_interpret(argv):
         elif info[1] == SetupParTypes.LIST:
             value = argv_catch_list(command_line, info[0], [])
 
-        elif isinstance(info[1], (int, long)):
+        elif isinstance(info[1], int):
             value = argv_catch_int(command_line, info[0], info[1])
         else:
             value = argv_catch_string(command_line, info[0], info[1])
@@ -280,7 +281,7 @@ def argv_ufo_detections(Cl):
     """Detects unidentified command line options.
     """
     known_option_list = []
-    for info in SETUP_INFO.itervalues():
+    for info in SETUP_INFO.values():
         if type(info) != list: continue
         known_option_list.extend(info[0])
 
@@ -288,7 +289,7 @@ def argv_ufo_detections(Cl):
     if not ufo_list: return
 
     pre_filter_flag_info = [ 
-        info for info in SETUP_INFO.itervalues() if info 
+        info for info in SETUP_INFO.values() if info 
     ]
     all_flag_list = flatten(
         flag_list for flag_list, dummy in pre_filter_flag_info

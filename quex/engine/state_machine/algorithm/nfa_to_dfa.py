@@ -22,7 +22,7 @@ def do(SM, CloneF=True):
     else:      result = SM
     _combine_all_epsilon_closures(result)
 
-    worklist   = result.states.keys()
+    worklist   = list(result.states.keys())
     closure_db = ClosureDb()
 
     while worklist:
@@ -45,7 +45,7 @@ def do(SM, CloneF=True):
         #
         new_target_map = TargetMap()
         elementary_trigger_set_infos = get_elementary_trigger_sets(state.target_map)
-        for target_si_closure, trigger_set in elementary_trigger_set_infos.iteritems():
+        for target_si_closure, trigger_set in elementary_trigger_set_infos.items():
             assert type(target_si_closure) == tuple
             if trigger_set.is_empty(): continue
 
@@ -130,13 +130,13 @@ def _combine_all_epsilon_closures(sm):
     pure_epsilon_state_set = sm.get_pure_epsilon_state_set()
     epsilon_closure_db     = sm.epsilon_closure_db()
     replacement_db = {}
-    for si, etsi_set in epsilon_closure_db.iteritems():
+    for si, etsi_set in epsilon_closure_db.items():
         if si in pure_epsilon_state_set: continue
         replacement_db[si] = sm.create_new_state_from_closure(etsi_set, 
                                                               RemoveEpsilonTansitionsF=True)
 
     # Delete only after all replacement states have been created.
-    for si, etsi_set in epsilon_closure_db.iteritems():
+    for si, etsi_set in epsilon_closure_db.items():
         del sm.states[si]
 
     sm.replace_target_indices(replacement_db)

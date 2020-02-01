@@ -14,9 +14,9 @@ from quex.constants import E_AcceptanceCondition
 from copy import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "Interference: Homogeneous Acceptance;"
-    print "CHOICES: 2-entries, 3-entries;"
-    print "SAME;"
+    print("Interference: Homogeneous Acceptance;")
+    print("CHOICES: 2-entries, 3-entries;")
+    print("SAME;")
     sys.exit()
 
 choice  = sys.argv[1].split("-")
@@ -26,15 +26,15 @@ scheme_restore  = [
     RecipeAcceptance.RestoreAcceptance 
 ]
 scheme_simple   = [ 
-    SeAccept(1111L, None, False) 
+    SeAccept(1111, None, False) 
 ]
 scheme_simple2  = [ 
-    SeAccept(2222L, None, True) 
+    SeAccept(2222, None, True) 
 ]
 scheme_list     = [ 
-    SeAccept(3333L, 33L, True), 
-    SeAccept(4444L, 44L, True), 
-    SeAccept(5555L, None, True) 
+    SeAccept(3333, 33, True), 
+    SeAccept(4444, 44, True), 
+    SeAccept(5555, None, True) 
 ]
 
 examiner = Examiner(DFA(), RecipeAcceptance)
@@ -43,12 +43,12 @@ examiner.setup_initial_springs()
 
 # For the test, only 'examiner.mouth_db' and 'examiner.recipe_type'
 # are important.
-examiner.mouth_db[1L] = get_MouthStateInfoAcceptance(entry_n, scheme_restore)
-examiner.mouth_db[2L] = get_MouthStateInfoAcceptance(entry_n, scheme_simple)
-examiner.mouth_db[3L] = get_MouthStateInfoAcceptance(entry_n, scheme_simple2)
-examiner.mouth_db[4L] = get_MouthStateInfoAcceptance(entry_n, scheme_list)
+examiner.mouth_db[1] = get_MouthStateInfoAcceptance(entry_n, scheme_restore)
+examiner.mouth_db[2] = get_MouthStateInfoAcceptance(entry_n, scheme_simple)
+examiner.mouth_db[3] = get_MouthStateInfoAcceptance(entry_n, scheme_simple2)
+examiner.mouth_db[4] = get_MouthStateInfoAcceptance(entry_n, scheme_list)
 
-examiner._interference(set([1L, 2L, 3L, 4L]))
+examiner._interference(set([1, 2, 3, 4]))
 
 print_interference_result(examiner.mouth_db)
 

@@ -32,7 +32,7 @@ from   quex.constants    import E_Files, \
                                 E_Count, \
                                 E_Op
 
-from   itertools import islice, izip
+from   itertools import islice
 from   math      import log
 import re
 import os
@@ -269,7 +269,7 @@ class Language(dict):
 
     def _get_log2_if_power_of_2(self, X):
         assert type(X) != tuple
-        if not isinstance(X, (int, long)):
+        if not isinstance(X, int):
             return None
 
         log2 = log(X, 2)
@@ -407,7 +407,7 @@ class Language(dict):
         if TrailingDelimiterF: return result + "::"
         else:                  return result
 
-    @typed(Name=(None, str,unicode), NameList=(None, list))
+    @typed(Name=(None, str,str), NameList=(None, list))
     def NAME_IN_NAMESPACE(self, Name, NameList):
         if NameList and NameList[0]: 
             return "%s%s" % (self.NAMESPACE_REFERENCE(NameList), Name)
@@ -454,7 +454,7 @@ class Language(dict):
         end_position_str = self.REGISTER_NAME(EndPosition)
         return "%s((QUEX_TYPE_ANALYZER*)me, LexemeBegin, %s);\n" % (self.DEFAULT_COUNTER_FUNCTION_NAME(ModeName), end_position_str)
 
-    @typed(TypeStr=(str,unicode), MaxTypeNameL=(int,long), VariableName=(str,unicode))
+    @typed(TypeStr=(str,str), MaxTypeNameL=(int,int), VariableName=(str,str))
     def CLASS_MEMBER_DEFINITION(self, TypeStr, MaxTypeNameL, VariableName):
         return "    %s%s %s;" % (TypeStr, " " * (MaxTypeNameL - len(TypeStr)), VariableName)
 
@@ -922,7 +922,7 @@ class Language(dict):
         return result
 
     def MULTIPLY_WITH(self, FactorStr, NameOrValue):
-        if isinstance(NameOrValue, (str, unicode)):
+        if isinstance(NameOrValue, str):
             return "%s * %s" % (FactorStr, self.VALUE_STRING(NameOrValue))
 
         x = NameOrValue
@@ -946,7 +946,7 @@ class Language(dict):
                 return "%s * %s" % (FactorStr, self.VALUE_STRING(x))
 
     def VALUE_STRING(self, NameOrValue):
-        if isinstance(NameOrValue, (str, unicode)):
+        if isinstance(NameOrValue, str):
             return "%s" % NameOrValue # "self.%s" % NameOrValue
         elif hasattr(NameOrValue, "is_integer") and NameOrValue.is_integer():
             return "%i" % NameOrValue
@@ -1024,7 +1024,7 @@ class Language(dict):
             ]
 
     def IF(self, LValue, Operator, RValue, FirstF=True, SimpleF=False, SpaceF=False):
-        if isinstance(RValue, (str,unicode)): condition = "%s %s %s"   % (LValue, Operator, RValue)
+        if isinstance(RValue, str): condition = "%s %s %s"   % (LValue, Operator, RValue)
         else:                                 condition = "%s %s 0x%X" % (LValue, Operator, RValue)
         if not SimpleF:
             if FirstF: return "if( %s ) {\n"          % condition
@@ -1054,7 +1054,7 @@ class Language(dict):
                 code = "me->buffer._lexatom_before_lexeme_start == '\\n'"
             elif acc_condition_id == E_AcceptanceCondition.BEGIN_OF_STREAM:
                 code = "QUEX_NAME(Buffer_is_begin_of_stream)(&me->buffer)"
-            elif isinstance(acc_condition_id, (int, long)):
+            elif isinstance(acc_condition_id, int):
                 code = "pre_context_%i_fulfilled_f" % acc_condition_id
             else:
                 return False
@@ -1125,7 +1125,7 @@ class Language(dict):
                    % (name, TheState.index)
         elif TheState.index == E_StateIndices.DROP_OUT:
             return "    __quex_debug(\" Drop-Out Catcher\\n\");\n"
-        elif isinstance(TheState.index, (int, long)):
+        elif isinstance(TheState.index, int):
             return "    __quex_debug_state(%i);\n" % TheState.index
         else:
             return ""
@@ -1151,7 +1151,7 @@ class Language(dict):
         assert all(type(condition) == list for condition in ConditionList)
         txt = flatten(
             self.IF_PLAIN((i==0), cc[0], Consequence=cc[1])
-            for i, cc in enumerate(izip(ConditionList, ConsequenceList))
+            for i, cc in enumerate(zip(ConditionList, ConsequenceList))
         )
         if ElseConsequence:
             txt.extend([self.ELSE, ElseConsequence, self.END_IF])
@@ -1235,7 +1235,7 @@ class Language(dict):
         case_str = self.CASE_STR(CaseFormat)
 
         def case_list(From, To):
-            return "".join("%s" % (case_str % i) for i in xrange(From, To))
+            return "".join("%s" % (case_str % i) for i in range(From, To))
 
         def case_list_iterable(item):
             # Next number divisible by '8' and greater than first_border
@@ -1245,7 +1245,7 @@ class Language(dict):
 
             if first_border != item.begin:
                 yield "%s\n" % case_list(item.begin, first_border)
-            for begin in xrange(first_border, last_border-7, 8):
+            for begin in range(first_border, last_border-7, 8):
                 yield "%s\n" % case_list(begin, begin + 8)
             yield "%s" % case_list(last_border, item.end)
 
@@ -1361,7 +1361,7 @@ class Language(dict):
 
         if not VariableDB: return ""
 
-        variable_list = VariableDB.get().values()
+        variable_list = list(VariableDB.get().values())
 
         LN = max(len(v.name) for v in variable_list)
         LT = max(len(v.variable_type) for v in variable_list)

@@ -1,7 +1,7 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
-from StringIO import StringIO
+from io import StringIO
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from quex.input.regular_expression.exception                                          import RegularExpressionException
@@ -13,32 +13,32 @@ setup.buffer_limit_code = -1
 setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "Pseudo Ambigous Post Condition: The Philosophical Cut"
+    print("Pseudo Ambigous Post Condition: The Philosophical Cut")
     sys.exit(0)
 
 def __test(RE_Core, RE_PostCondition):
-    print "---------------------------------------------------------"
-    print "core pattern            =", RE_Core
-    print "post condition pattern  =", RE_PostCondition
+    print("---------------------------------------------------------")
+    print("core pattern            =", RE_Core)
+    print("post condition pattern  =", RE_PostCondition)
     string_stream_Core          = StringIO(RE_Core)
     string_stream_PostCondition = StringIO(RE_PostCondition)
 
     try:
         core_sm           = regex.do(string_stream_Core, {}).extract_sm()
-    except RegularExpressionException, x:
-        print "Core Pattern:\n" + repr(x)
+    except RegularExpressionException as x:
+        print("Core Pattern:\n" + repr(x))
         return
 
     try:
         post_context_sm = regex.do(string_stream_PostCondition, {}).extract_sm()
-        print "post condition sm = ", post_context_sm
-    except RegularExpressionException, x:
-        print "Post Condition Pattern:\n" + repr(x)
+        print("post condition sm = ", post_context_sm)
+    except RegularExpressionException as x:
+        print("Post Condition Pattern:\n" + repr(x))
         return
 
     result_post_sm = apc.philosophical_cut(core_sm, post_context_sm)
-    print "philosophical cut (in post condition) = "
-    print result_post_sm
+    print("philosophical cut (in post condition) = ")
+    print(result_post_sm)
 
 def test(RE_Core, RE_PostCondition):
     __test(RE_Core, RE_PostCondition)

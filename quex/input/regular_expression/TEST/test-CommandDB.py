@@ -13,7 +13,7 @@ Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "Very basic examples for all commands in CommandDB;"
+    print("Very basic examples for all commands in CommandDB;")
     sys.exit(0)
     
 example_db = {
@@ -30,11 +30,11 @@ example_db = {
    "E":            "\E{cp037}",
    # DFA Algebra
    "Intersection": "\Intersection{[012] [1]}",
-   "Union":        "\Union{[02] [1]}",
+   "Union":        "\\Union{[02] [1]}",
    "Not":          "\Not{\x42}",
    "Diff":         "\Diff{[012] [1]}",
    "SymDiff":      "\SymDiff{[012] [123]}",
-   "Universal":    "\Universal",
+   "Universal":    "\\Universal",
    "Empty":        "A\Empty",
    # Helpers
    "Nothing":      "\Nothing",
@@ -94,7 +94,7 @@ def test(Cmd, TestString):
     else:
         verdict = "  OK"
 
-    print "[%s] %s: %s\"%s\"" % (verdict, Cmd, " " * (L - len(Cmd)), TestString)
+    print("[%s] %s: %s\"%s\"" % (verdict, Cmd, " " * (L - len(Cmd)), TestString))
 
 
 # for cmd in ("X","x"):

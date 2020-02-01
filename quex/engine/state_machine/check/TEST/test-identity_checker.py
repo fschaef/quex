@@ -12,18 +12,18 @@ from   quex.blackboard import setup as Setup
 Setup.post_context_end_of_line_implies_end_of_stream_f = False
 
 if "--hwut-info" in sys.argv:
-    print "Pattern Identity Determination"
-    print "CHOICES: True, False, Pre-Post-Contexts-True, Pre-Post-Contexts-False;"
+    print("Pattern Identity Determination")
+    print("CHOICES: True, False, Pre-Post-Contexts-True, Pre-Post-Contexts-False;")
     sys.exit(0)
     
 def test(A, B):
     def __core(Pattern0, Pattern1):
-        print ("Pattern0 = " + Pattern0).replace("\n", "\\n").replace("\t", "\\t")
-        print ("Pattern1 = " + Pattern1).replace("\n", "\\n").replace("\t", "\\t")
+        print(("Pattern0 = " + Pattern0).replace("\n", "\\n").replace("\t", "\\t"))
+        print(("Pattern1 = " + Pattern1).replace("\n", "\\n").replace("\t", "\\t"))
         p0 = regex.do(Pattern0, {}).finalize(None)
         p1 = regex.do(Pattern1, {}).finalize(None)
         verdict_f = identity_checker.do(p0, p1)
-        print "claim = ", verdict_f
+        print("claim = ", verdict_f)
 
         ## together = set(Pattern0 + Pattern1)
         ## if together.isdisjoint(['^', '$', '/']):
@@ -31,9 +31,9 @@ def test(A, B):
         ##     lexeme_set_0 = lexeme_set.get(p0.sm, IterationMaxN=3)
         ##     lexeme_set_1 = lexeme_set.get(p1.sm, IterationMaxN=3)
         ##     assert verdict_f == (lexeme_set_0 == lexeme_set_1)
-    print "---------------------------"
+    print("---------------------------")
     __core(A, B)
-    print
+    print()
     __core(B, A)
 
 if "True" in sys.argv:
@@ -43,7 +43,7 @@ if "True" in sys.argv:
     test('12((B?)|(F?))34',    '12[BF]?34')
     test('[a-cx-z]*((B?)|(F?))34', '(a?|b?|c?|x?|y?|z?)+[BF]?34')
     test('[a-c]?A', '(a?|b|c)A')
-    print "NOTE: The '?' creates a 'free path' so that 'a?|b' is equivalent to 'a?|b?' and '[ab]?'"
+    print("NOTE: The '?' creates a 'free path' so that 'a?|b' is equivalent to 'a?|b?' and '[ab]?'")
     test('12((A?|D)(A?|E))*34',                  '12((A?|E)(A?|D))+34')
     test('12(("Alf"?|"Didi")("Alf"?|"Elf"))*34', '12(("Alf"?|"Elf")("Alf"?|"Didi"))+34')
     test('12((A?|D|E))*34',                      '12((A?|E)(A?|D))+34')

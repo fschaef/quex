@@ -1,14 +1,14 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 import quex.input.regular_expression.engine as     core
 import quex.input.files.specifier.counter   as     counter
-from   StringIO                             import StringIO
+from   io                             import StringIO
 
 if "--hwut-info" in sys.argv:
-    print "Predetermined Character Count: Newlines"
+    print("Predetermined Character Count: Newlines")
     sys.exit(0)
     
 spec_txt = """
@@ -26,10 +26,10 @@ def test(TestString):
     #if "BeginOfLine" in sys.argv:
     #    TestString = "^%s" % TestString
     TestString = TestString.replace("\n", "\\n").replace("\t", "\\t")
-    print ("expr. = " + TestString).replace("\n", "\\n").replace("\t", "\\t")
+    print(("expr. = " + TestString).replace("\n", "\\n").replace("\t", "\\t"))
     pattern = core.do(TestString, {})
     pattern = pattern.finalize(ca_map)
-    print ("info  = {\n    %s\n}\n" % str(pattern.lcci).replace("\n", "\n    "))
+    print(("info  = {\n    %s\n}\n" % str(pattern.lcci).replace("\n", "\n    ")))
 
 test('[0-9]+')
 test('"1\n\n\n3"')
@@ -63,10 +63,10 @@ test('a\n\n\nc("1\n\n\n3"?)x\n\n\nz')
 test('a\n\n\nc("1\n\n\n3"*)x\n\n\nz')
 
 test('a\n\n\nc("1\n\n\n3"|"A\n\n\nC")x\n\n\nz')
-print "## The current algorithm does not consider the refreshing nature of newline."
-print "## If a node is reached with two different column counts, then the colomn count"
-print "## is considered 'void', even if a newline undoes the column count later and"
-print "## all later counts end in acceptance with the same count."
+print("## The current algorithm does not consider the refreshing nature of newline.")
+print("## If a node is reached with two different column counts, then the colomn count")
+print("## is considered 'void', even if a newline undoes the column count later and")
+print("## all later counts end in acceptance with the same count.")
 test('a\n\n\nc("1\n\n\n3"|"A\n\n\nC\n")x\n\n\nz')
 test('a\n\n\nc("1\n\n\n3"|"A\n\n\nC")+x\n\n\nz')
 test('a\n\n\nc("1\n\n\n3"|"A\n\n\nC")?x\n\n\nz')

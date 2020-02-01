@@ -3,6 +3,7 @@
 import os
 import sys
 import re
+from functools import reduce
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from   quex.input.setup import SETUP_INFO, SetupParTypes
@@ -33,10 +34,10 @@ class Option:
     def do(self, visitor):
         info = SETUP_INFO.get(self.name)
         if info is None:
-            print "Error: '%s' is not related to any option." % self.name
+            print("Error: '%s' is not related to any option." % self.name)
             sys.exit()
         if not info or len(info) != 2:
-            print "Error: '%s' deliver useless info '%s'." % (self.name, info)
+            print("Error: '%s' deliver useless info '%s'." % (self.name, info))
             sys.exit()
         option_list = info[0]
         default     = info[1]
@@ -50,10 +51,10 @@ class CMacro:
     def do(self, visitor):
         info = SETUP_INFO.get(self.name)
         if info is None:
-            print "Error: '%s' is not related to any option." % self.name
+            print("Error: '%s' is not related to any option." % self.name)
             sys.exit()
         if not info or len(info) != 2:
-            print "Error: '%s' deliver useless info '%s'." % (self.name, info)
+            print("Error: '%s' deliver useless info '%s'." % (self.name, info))
             sys.exit()
         option_list = info[0]
         default     = info[1]
@@ -67,10 +68,10 @@ class CMacroSetting:
     def do(self, visitor):
         info = SETUP_INFO.get(self.name)
         if info is None:
-            print "Error: '%s' is not related to any option." % self.name
+            print("Error: '%s' is not related to any option." % self.name)
             sys.exit()
         if not info or len(info) != 2:
-            print "Error: '%s' deliver useless info '%s'." % (self.name, info)
+            print("Error: '%s' deliver useless info '%s'." % (self.name, info))
             sys.exit()
         option_list = info[0]
         default     = info[1]
@@ -103,7 +104,7 @@ class Visitor:
 
     def do(self, DescriptionList):
         def adapt(X):
-            if isinstance(X, (str, unicode)): return Text(X)
+            if isinstance(X, str): return Text(X)
             else:                             return X
         self.nesting_level += 1
         adapted = [ adapt(x) for x in DescriptionList ]

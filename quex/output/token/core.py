@@ -171,7 +171,7 @@ def get_distinct_members(Descr):
 
     return "".join(
         __member(type_code, TL, name, NL)
-        for name, type_code in Descr.distinct_db.items()      # No sort! [MEMBER PACKAGING]
+        for name, type_code in list(Descr.distinct_db.items())      # No sort! [MEMBER PACKAGING]
     )
 
 def get_union_members(Descr):
@@ -180,12 +180,12 @@ def get_union_members(Descr):
     if not Descr.union_db: return ""
     
     txt = ["    union {\n"]
-    for name, type_descr in Descr.union_db.items():           # No sort! [MEMBER PACKAGING]
+    for name, type_descr in list(Descr.union_db.items()):           # No sort! [MEMBER PACKAGING]
         if isinstance(type_descr, OrderedDict):
             txt.append("        struct {\n")
             txt.extend(
                 __member(sub_type, TL, sub_name, NL, IndentationOffset=" " * 8)
-                for sub_name, sub_type in type_descr.items()  # No sort! [MEMBER PACKAGING]
+                for sub_name, sub_type in list(type_descr.items())  # No sort! [MEMBER PACKAGING]
             )
             txt.append("\n        } %s;\n" % name)
         else:
@@ -208,7 +208,7 @@ def get_setter_getter(Descr):
     NL = Descr.variable_name_length_max()
     variable_db = Descr.get_member_db()
     txt = ""
-    for variable_name, info in variable_db.items():
+    for variable_name, info in list(variable_db.items()):
         type_code = info[0]
         access    = info[1]
         type_str  = type_code.get_pure_text()
@@ -256,7 +256,7 @@ def get_quick_setters(Descr):
                  This is so, since functions are overloaded, have the same name
                  and only identify with their types.
         """
-        signature = map(lambda x: x[1].get_pure_text(), ArgList)
+        signature = [x[1].get_pure_text() for x in ArgList]
         if signature in used_signature_list:
             return []
         else:
@@ -289,11 +289,11 @@ def get_quick_setters(Descr):
         return txt
 
     def __combined_quick_setters(member_db, used_signature_list):
-        member_list = member_db.items()
+        member_list = list(member_db.items())
         if len(member_list) == 0: return []
 
         # sort the members with respect to their occurence in the token_type section
-        member_list.sort(lambda x, y: cmp(x[1].sr.line_n, y[1].sr.line_n))
+        member_list.sort(key=lambda x: x[1].sr.line_n)
         L        = len(member_list)
         # build the argument list consisting of a permutation of distinct members
         arg_list = [ member_list[i] for i in range(L) ]
@@ -305,7 +305,7 @@ def get_quick_setters(Descr):
 
     # (*) Quick setters for union members
     complete_f = True
-    for name, type_info in Descr.union_db.items():
+    for name, type_info in list(Descr.union_db.items()):
         if isinstance(type_info, OrderedDict): 
             setter_txt = __combined_quick_setters(type_info, used_signature_list)
         else:                                  

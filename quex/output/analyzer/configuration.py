@@ -28,7 +28,7 @@ def do(ModeDb):
     if Setup.fallback_optional_f:
         fallback_n = 0
     else:
-        pre_context_lengths = [m.longest_pre_context() for m in ModeDb.itervalues()]
+        pre_context_lengths = [m.longest_pre_context() for m in ModeDb.values()]
         if None in pre_context_lengths or not pre_context_lengths:
             # Assert: any specification has taken care of constraint:
             assert not Setup.fallback_mandatory_f

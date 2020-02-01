@@ -17,30 +17,30 @@ quex.blackboard.setup.token_class_support_token_stamp_line_n_f = False
 quex.blackboard.setup.token_class_support_token_stamp_column_n_f = False
 
 from quex.input.files.token_type import *
-from StringIO import StringIO
+from io import StringIO
 
 
 if "--hwut-info" in sys.argv:
-    print "token_type: Class Name and Namespace;"
-    print "CHOICES: 0, 1, 2, 3, 4, 5, 6;"
+    print("token_type: Class Name and Namespace;")
+    print("CHOICES: 0, 1, 2, 3, 4, 5, 6;")
     sys.exit(0)
 
 def test(Txt):
     descr = TokenTypeDescriptorCore()
     txt = "{" + Txt + " " + "standard{ id: short; }" + "}"
-    sh = StringIO(txt)
+    sh = StringIO(txt.encode())
     sh.name = "string"
-    print "-----------------------------"
-    print "IN:"
-    print "    [ " + txt.replace("\n", "\n    ") + "]"
-    print 
-    print "OUT:"
-    print 
+    print("-----------------------------")
+    print("IN:")
+    print("    [ " + txt.replace("\n", "\n    ") + "]")
+    print() 
+    print("OUT:")
+    print() 
     try:
         descr = parse(sh)
-    except Exception, inst:
-        print "Exception Caught: " + inst.__class__.__name__ 
-    print TokenTypeDescriptor(descr)
+    except Exception as inst:
+        print("Exception Caught: " + inst.__class__.__name__) 
+    print(TokenTypeDescriptor(descr))
 
 arg = sys.argv[1]
 test({ 

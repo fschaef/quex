@@ -39,7 +39,7 @@ class Handler:
 
         if isinstance(self.state, PathWalkerState):
             txt.append("\n#   define __QUEX_DEBUG_MAP_PATH_BASE_TO_PATH_ID(PB) ( \\\n")
-            for path_id in xrange(len(self.state.path_list) - 1):
+            for path_id in range(len(self.state.path_list) - 1):
                 txt.append("             (PB) == path_walker_%i_path_%i ? %i :    \\\n" \
                            % (self.state.index, path_id, path_id))
             path_id = len(self.state.path_list) - 1

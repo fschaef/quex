@@ -69,13 +69,13 @@ def get_codec_list_db():
     for line in fh.readlines():
         line = line.strip()
         if len(line) == 0 or line[0] == "#": continue
-        fields = map(lambda x: x.strip(), line.split(";"))
+        fields = [x.strip() for x in line.split(";")]
         try:
             codec         = fields[0]
-            aliases_list  = map(lambda x: x.strip(), fields[1].split(","))
-            language_list = map(lambda x: x.strip(), fields[2].split(","))
+            aliases_list  = [x.strip() for x in fields[1].split(",")]
+            language_list = [x.strip() for x in fields[2].split(",")]
         except:
-            print "Error in line:\n%s\n" % line
+            print("Error in line:\n%s\n" % line)
         _codec_list_db.append([codec, aliases_list, language_list])
 
     fh.close()

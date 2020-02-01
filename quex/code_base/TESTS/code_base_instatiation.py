@@ -69,7 +69,7 @@ token_db.token_type_definition.class_name_safe = "TestAnalyzer_Token"
 token_db.token_repetition_token_id_list        = ("<<ALL>>",)
 
 if len(sys.argv) < 2:
-    print "Error: require at least target directory."
+    print("Error: require at least target directory.")
     sys.exit()
 
 if "--adapt" in sys.argv or "-a" in sys.argv:
@@ -103,5 +103,5 @@ else:
     code_dir_list = sys.argv[2:]
     if not code_dir_list: code_dir_list = None
     try:    os.mkdir(target_dir)
-    except: print "Directory '%s' already exists." % target_dir
+    except: print("Directory '%s' already exists." % target_dir)
     source_package.do(target_dir, code_dir_list)

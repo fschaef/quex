@@ -14,9 +14,9 @@ from quex.constants import E_AcceptanceCondition, E_R, E_IncidenceIDs
 from copy import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "Interference: Inhomogeneous IpOffset;"
-    print "CHOICES: 2-entries, 3-entries;"
-    print "SAME;"
+    print("Interference: Inhomogeneous IpOffset;")
+    print("CHOICES: 2-entries, 3-entries;")
+    print("SAME;")
     sys.exit()
 
 choice  = sys.argv[1].split("-")
@@ -32,12 +32,12 @@ examiner = Examiner(DFA(), RecipeAcceptance)
 
 # For the test, only 'examiner.mouth_db' and 'examiner.recipe_type'
 # are important.
-examiner.mouth_db[1L] = get_MouthStateInfoIpOffset(entry_n, scheme_0, False)
-examiner.mouth_db[2L] = get_MouthStateInfoIpOffset(entry_n, scheme_1, False)
-examiner.mouth_db[3L] = get_MouthStateInfoIpOffset(entry_n, scheme_2, False)
-examiner.mouth_db[4L] = get_MouthStateInfoIpOffset(entry_n, scheme_3, False)
+examiner.mouth_db[1] = get_MouthStateInfoIpOffset(entry_n, scheme_0, False)
+examiner.mouth_db[2] = get_MouthStateInfoIpOffset(entry_n, scheme_1, False)
+examiner.mouth_db[3] = get_MouthStateInfoIpOffset(entry_n, scheme_2, False)
+examiner.mouth_db[4] = get_MouthStateInfoIpOffset(entry_n, scheme_3, False)
 
-examiner._interference(set([1L, 2L, 3L, 4L]))
+examiner._interference(set([1, 2, 3, 4]))
 
 print_interference_result(examiner.mouth_db)
 

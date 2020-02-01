@@ -5,7 +5,7 @@ from quex.input.regular_expression.exception import RegularExpressionException
 
 
 def do(stream):
-    """Property expression: '\P{...}'
+    r"""Property expression: '\P{...}'
     
        Parse an expression of the forms:
 
@@ -28,7 +28,7 @@ def do(stream):
     return result
 
 def do_shortcut(stream, ShortcutLetter, PropertyAlias):
-    """Name property shortcut '\ShortcutLetter{...}' which is a shortcut
+    r"""Name property shortcut '\ShortcutLetter{...}' which is a shortcut
     for '\P{PropertyAlias=...}'.
     
     Parse an expression of the form '\N{CHARACTER NAME}' and return the related
@@ -48,7 +48,7 @@ def do_shortcut(stream, ShortcutLetter, PropertyAlias):
     return result
 
 def __parse_property_expression(stream, PropertyLetter, EqualConditionPossibleF=True):
-    """Parses an expression of the form '\? { X [ = Y] }' where
+    r"""Parses an expression of the form '\? { X [ = Y] }' where
        ? = PropertyLetter. If the '=' operator is present then
        two fields are returned first = left hand side, second = 
        right hand side. Othewise an element is returned.
@@ -81,4 +81,4 @@ def __parse_property_expression(stream, PropertyLetter, EqualConditionPossibleF=
     if not EqualConditionPossibleF and len(fields) == 2:
         raise RegularExpressionException("Unicode property expression '\\%s' does not allow '=' conditions")
 
-    return map(lambda x: x.strip(), fields)
+    return [x.strip() for x in fields]

@@ -30,11 +30,11 @@ class TargetMap:
         """
         if ReplDbStateIndex is None:
             db   = dict((tsi, trigger_set.clone()) 
-                        for tsi, trigger_set in self.__db.iteritems())
+                        for tsi, trigger_set in self.__db.items())
             etil = list(self.__epsilon_target_index_list)
         else:
             db   = dict((ReplDbStateIndex[tsi], trigger_set.clone()) 
-                        for tsi, trigger_set in self.__db.iteritems()
+                        for tsi, trigger_set in self.__db.items()
                         if tsi in ReplDbStateIndex)
             etil = list(ReplDbStateIndex[tsi] for tsi in self.__epsilon_target_index_list)
         return TargetMap(DB=db, ETIL=etil) 
@@ -64,7 +64,7 @@ class TargetMap:
 
         # check whether trigger sets intersect
         all_trigger_sets = NumberSet()
-        for trigger_set in self.__db.itervalues():
+        for trigger_set in self.__db.values():
             if all_trigger_sets.has_intersection(trigger_set): 
                 return False
             else:
@@ -80,24 +80,24 @@ class TargetMap:
         """Adds a transition according to trigger and target index.
            RETURNS: The target state index (may be created newly).
         """
-        assert type(TargetStateIdx) == long \
+        assert type(TargetStateIdx) == int \
                or TargetStateIdx is None \
                or TargetStateIdx in E_StateIndices, "%s" % TargetStateIdx.__class__.__name__
-        assert Trigger.__class__ in (int, long, list, Interval, NumberSet) or Trigger is None
+        assert Trigger.__class__ in (int, int, list, Interval, NumberSet) or Trigger is None
 
         if Trigger is None: # This is a shorthand to trigger via the remaining triggers
             Trigger = self.get_trigger_set_union().get_complement(Setup.buffer_encoding.source_set)
-        elif type(Trigger) == long: Trigger = Interval(int(Trigger), int(Trigger+1))
+        elif type(Trigger) == int: Trigger = Interval(int(Trigger), int(Trigger+1))
         elif type(Trigger) == int:  Trigger = Interval(Trigger, Trigger+1)
         elif type(Trigger) == list: Trigger = NumberSet(Trigger, ArgumentIsYoursF=True)
 
         if Trigger.__class__ == Interval:  
-            if self.__db.has_key(TargetStateIdx): 
+            if TargetStateIdx in self.__db: 
                 self.__db[TargetStateIdx].add_interval(Trigger)
             else:
                 self.__db[TargetStateIdx] = NumberSet(Trigger, ArgumentIsYoursF=True)
         else:
-            if self.__db.has_key(TargetStateIdx): 
+            if TargetStateIdx in self.__db: 
                 self.__db[TargetStateIdx].unite_with(Trigger)
             else:
                 self.__db[TargetStateIdx] = Trigger
@@ -105,7 +105,7 @@ class TargetMap:
         return TargetStateIdx
 
     def delete_transitions_to_target(self, TargetIdx):
-        if self.__db.has_key(TargetIdx):
+        if TargetIdx in self.__db:
             del self.__db[TargetIdx]
         self.delete_epsilon_target_state(TargetIdx)
 
@@ -114,7 +114,7 @@ class TargetMap:
             del self.__epsilon_target_index_list[self.__epsilon_target_index_list.index(TargetStateIdx)]
 
     def delete_transitions_on_empty_trigger_sets(self):
-        for target_index, trigger_set in self.__db.items():
+        for target_index, trigger_set in list(self.__db.items()):
             if trigger_set.is_empty(): del self.__db[target_index]
 
     def get_transition_n(self):
@@ -122,7 +122,7 @@ class TargetMap:
 
     def get_trigger_set_union(self):
         interval_list = []
-        for trigger_set in self.__db.itervalues():
+        for trigger_set in self.__db.values():
             interval_list.extend(trigger_set.get_intervals())
         return NumberSet.from_IntervalList(interval_list)
 
@@ -136,7 +136,7 @@ class TargetMap:
         return self.__epsilon_target_index_list
 
     def iterable_target_state_indices(self):
-        for state_index in self.__db.iterkeys():
+        for state_index in self.__db.keys():
             yield state_index
         for state_index in self.__epsilon_target_index_list:
             yield state_index
@@ -145,20 +145,20 @@ class TargetMap:
         """Union of target states that can be reached either via epsilon transition
            or 'real' transition via character.
         """
-        result = set(self.__db.iterkeys())
+        result = set(self.__db.keys())
         result.update(self.__epsilon_target_index_list)
         return list(result)
 
     def get_resulting_target_state_index(self, Trigger):
         """This function makes sense for DFA's"""
-        for target_index, trigger_set in self.__db.items():
+        for target_index, trigger_set in list(self.__db.items()):
             if trigger_set.contains(Trigger): return target_index
         return None
 
     def get_resulting_target_state_index_list_if_complete(self, Trigger):
         result       = []
         subtractable = None
-        for target_index, trigger_set in self.__db.iteritems():
+        for target_index, trigger_set in self.__db.items():
             if trigger_set.has_intersection(Trigger) and target_index not in result:
                 result.append(target_index) 
                 if not subtractable: subtractable = trigger_set.clone()
@@ -171,12 +171,12 @@ class TargetMap:
     def get_resulting_target_state_index_list(self, Trigger):
         result = []
         if Trigger.__class__.__name__ == "NumberSet":
-            for target_index, trigger_set in self.__db.items():
+            for target_index, trigger_set in list(self.__db.items()):
                 if trigger_set.has_intersection(Trigger) and target_index not in result:
                     result.append(target_index) 
 
         else:
-            for target_index, trigger_set in self.__db.items():
+            for target_index, trigger_set in list(self.__db.items()):
                 if trigger_set.contains(Trigger) and target_index not in result:
                     result.append(target_index) 
 
@@ -189,7 +189,7 @@ class TargetMap:
 
     def __iter__(self):
         if self.__db:
-            for target_si, trigger_set in self.__db.iteritems():
+            for target_si, trigger_set in self.__db.items():
                 yield target_si, trigger_set
         for target_si in self.__epsilon_target_index_list:
             yield target_si, None
@@ -202,7 +202,7 @@ class TargetMap:
         self.__epsilon_target_index_list.extend(Other.__epsilon_target_index_list)
 
     def absorb_target_map(self, Db):
-        for ti, trigger_set in Db.iteritems():
+        for ti, trigger_set in Db.items():
             reference = self.__db.get(ti)
             if reference is not None: reference.unite_with(trigger_set)
             else:                     self.__db[ti] = trigger_set.clone()
@@ -244,7 +244,7 @@ class TargetMap:
         history = []
         # NOTE: This function only deals with non-epsilon triggers. Empty
         #       ranges in 'history' are dealt with in '.get_trigger_map()'. 
-        for target_idx, trigger_set in self.__db.iteritems():
+        for target_idx, trigger_set in self.__db.items():
             interval_list = trigger_set.get_intervals(PromiseToTreatWellF=True)
             for interval in interval_list: 
                 # add information about start and end of current interval
@@ -265,15 +265,15 @@ class TargetMap:
         Whenever a 'ScalarValue' of 'Db' occurs in a trigger set, it
         is replaced by all characters in the 'ReplacementNumberSet'.
         """
-        for trigger, replacement_set in Db.iteritems():
-            for target_idx, trigger_set in self.__db.iteritems():
+        for trigger, replacement_set in Db.items():
+            for target_idx, trigger_set in self.__db.items():
                 if not trigger_set.contains(trigger): continue
                 trigger_set.cut(trigger)
                 trigger_set.unite_with(replacement_set)
             
     def replace_target_indices(self, ReplacementDict):
         new_db = {}
-        for target_idx, trigger_set in self.__db.iteritems():
+        for target_idx, trigger_set in self.__db.items():
             # In case of no entry in the ReplacementDict, then
             # the old target index remains.
             new_idx = ReplacementDict.get(target_idx, target_idx)
@@ -284,7 +284,7 @@ class TargetMap:
         # By assigning a new_db, the old one is left for garbage collection
         self.__db = new_db
 
-        for i in xrange(len(self.__epsilon_target_index_list)):
+        for i in range(len(self.__epsilon_target_index_list)):
             target_idx     = self.__epsilon_target_index_list[i] 
             new_idx = ReplacementDict.get(target_idx)
             if new_idx is None: continue
@@ -292,13 +292,13 @@ class TargetMap:
             
     def minimum(self):
         if not self.__db: return None
-        return min(trigger_set.minimum() for trigger_set in self.__db.itervalues())
+        return min(trigger_set.minimum() for trigger_set in self.__db.values())
 
     def least_greater_bound(self):
         if not self.__db: return None
-        return max(trigger_set.least_greater_bound() for trigger_set in self.__db.itervalues())
+        return max(trigger_set.least_greater_bound() for trigger_set in self.__db.values())
 
-    @typed(CharCode=(int,long))
+    @typed(CharCode=(int,int))
     def has_trigger(self, CharCode):
         if self.get_resulting_target_state_index(CharCode) is None: return False
         else:                                                       return True
@@ -306,10 +306,10 @@ class TargetMap:
     @typed(TriggerSet=NumberSet)
     def has_intersection(self, TriggerSet):
         return any(trigger_set.has_intersection(TriggerSet)
-                   for trigger_set in self.__db.itervalues())
+                   for trigger_set in self.__db.values())
 
     def has_target(self, TargetState):
-        if self.__db.has_key(TargetState):                    return True
+        if TargetState in self.__db:                    return True
         elif TargetState in self.__epsilon_target_index_list: return True
         else:                                                 return False
 
@@ -330,8 +330,8 @@ class TargetMap:
                 return "((missing %s))" % Si
             
         # print out transitionts
-        sorted_transitions = self.get_map().items()
-        sorted_transitions.sort(lambda a, b: cmp(a[1].minimum(), b[1].minimum()))
+        sorted_transitions = list(self.get_map().items())
+        sorted_transitions.sort(key=lambda x: x[1].minimum())
 
         msg = ""
         # normal state transitions
@@ -357,7 +357,7 @@ class TargetMap:
 
     def get_graphviz_string(self, OwnStateIdx, StateIndexMap, Option="utf8"):
         assert Option in ("hex", "dec", "utf8")
-        sorted_transitions = self.get_map().items()
+        sorted_transitions = list(self.get_map().items())
         sorted_transitions.sort(lambda a, b: cmp(a[1].minimum(), b[1].minimum()))
 
         msg = ""
@@ -385,7 +385,7 @@ class TargetMap:
         if   self.__epsilon_target_index_list: return True
         elif len(self.__db) == 1:              return False
 
-        trigger_set_list = sorted(self.__db.itervalues(), key=lambda x: x.minimum())
+        trigger_set_list = sorted(iter(self.__db.values()), key=lambda x: x.minimum())
         for i in range(len(trigger_set_list)-1):
             if trigger_set_list[i].least_greater_bound() > trigger_set_list[i+1].minimum():
                 return True

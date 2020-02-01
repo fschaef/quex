@@ -10,13 +10,13 @@ Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "DFA Pattern Matching"
+    print("DFA Pattern Matching")
     sys.exit(0)
 
 def test(the_state_machine, string_to_match):
     """Uses the given state machine to match against the 'string_to_match'."""
-    print
-    print "string = ", string_to_match
+    print()
+    print("string = ", string_to_match)
     letter_code_list = utf8.map_n_utf8_to_unicode(string_to_match)
     norm_db, x, x    = sm.get_state_index_normalization()
     state_index      = the_state_machine.init_state_index
@@ -29,20 +29,20 @@ def test(the_state_machine, string_to_match):
                                              repr(norm_db[state_index]).replace("L","")))
         if state_index == -1: break
 
-    print
+    print()
 
-print "_____________________________________________________________________________"    
+print("_____________________________________________________________________________")    
 regex_str = "h[alowe ]+t"
-print "regular expression = '%s'" % regex_str
+print("regular expression = '%s'" % regex_str)
 sm = re2sm.do(regex_str, {}).extract_sm()
-print sm
+print(sm)
 test(sm, "hallo welt")    
 test(sm, "haaawwwolellewat")    
 
-print "_____________________________________________________________________________"    
+print("_____________________________________________________________________________")    
 regex_str = "a+(b|c)*t"
-print "regular expression = '%s'" % regex_str
+print("regular expression = '%s'" % regex_str)
 sm = re2sm.do(regex_str, {}).extract_sm()
-print sm
+print(sm)
 test(sm, "aaaacccbbt")    
 test(sm, "abcbcbct")    

@@ -37,15 +37,15 @@ def do(file_list):
 
     for file_name in file_list:
         error.insight("File '%s'" % file_name)
-        fh = open_file_or_die(file_name, CodecCheckF=True)
+        fh = open_file_or_die(file_name, CodecCheckF=True, Encoding="utf-8")
 
-        # read all modes until end of file
+        # Read all modes until end of file
         try:
             while 1 + 1 == 2:
                 parse_section(fh, mode_prep_prep_db)
         except EndOfStreamException:
             pass
-        except RegularExpressionException, x:
+        except RegularExpressionException as x:
             error.log(x.message, fh)
         
     if token_db.token_type_definition is None:
@@ -83,7 +83,7 @@ def parse_section(fh, mode_prep_prep_db, CustomizedTokenTypeF=True):
         # -- 'token { ... }'       => define token ids
         # -- 'token_type { ... }'  => define a customized token type
         #
-        if word in blackboard.fragment_db.keys():
+        if word in list(blackboard.fragment_db.keys()):
             element_name = blackboard.fragment_db[word]
             fragment     = code_fragment.parse(fh, word, AllowBriefTokenSenderF=False)        
             blackboard.__dict__[element_name] = fragment

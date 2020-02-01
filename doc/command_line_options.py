@@ -1007,7 +1007,7 @@ def doc(Formatter, TemplateFile, OutFile):
     ## page = page.replace("$$COMPILE_OPTIONS$$", compile_option_doc_txt)
     page = page.replace("$$VERSION$$",         "%s" % QUEX_VERSION)
     open(OutFile, "wb").write(page)
-    print "Written: '%s'" % OutFile
+    print("Written: '%s'" % OutFile)
 
 doc(VisitorSphinx(), 
     "%s/doc/source/appendix/command-line/intro.template" % os.environ["QUEX_PATH"], 

@@ -6,8 +6,8 @@ sys.path.append(os.environ["QUEX_PATH"])
 from quex.engine.misc.interval_handling import Interval, NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Super Set;"
-    print "CHOICES:   Normal, Examples;"
+    print("NumberSet: Super Set;")
+    print("CHOICES:   Normal, Examples;")
     sys.exit(0)
 
 
@@ -27,11 +27,11 @@ def test(Comment, A_list, B_list):
     if type(A_list) != list: A = A_list; B = B_list;
     else:                    A, B = prepare(A_list, B_list)
 
-    print "#\n#" + Comment
-    print "#  A = " + repr(A)
-    print "#  B = " + repr(B)
-    print "#  A.is_superset(B) = " + repr(A.is_superset(B))
-    print "#  B.is_superset(A) = " + repr(B.is_superset(A))
+    print("#\n#" + Comment)
+    print("#  A = " + repr(A))
+    print("#  B = " + repr(B))
+    print("#  A.is_superset(B) = " + repr(A.is_superset(B)))
+    print("#  B.is_superset(A) = " + repr(B.is_superset(A)))
 
 if "Normal" in sys.argv:
     # Check some well chosen number sets

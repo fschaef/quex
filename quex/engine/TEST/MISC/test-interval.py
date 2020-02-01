@@ -6,36 +6,36 @@ from quex.constants import INTEGER_MAX
 
 
 def the_union(Comment, A, B):
-    print "\n" + Comment
-    print "  A          = " + repr(A)
-    print "  B          = " + repr(B)
-    print "  union(A,B) = " + repr(A.union(B))
-    print "  union(B,A) = " + repr(B.union(A))
+    print("\n" + Comment)
+    print("  A          = " + repr(A))
+    print("  B          = " + repr(B))
+    print("  union(A,B) = " + repr(A.union(B)))
+    print("  union(B,A) = " + repr(B.union(A)))
 
 def the_intersection(Comment, A, B):
-    print "\n" + Comment
-    print "  A          = " + repr(A)
-    print "  B          = " + repr(B)
-    print "  intersection(A,B) = " + repr(A.intersection(B))
-    print "  intersection(B,A) = " + repr(B.intersection(A))
+    print("\n" + Comment)
+    print("  A          = " + repr(A))
+    print("  B          = " + repr(B))
+    print("  intersection(A,B) = " + repr(A.intersection(B)))
+    print("  intersection(B,A) = " + repr(B.intersection(A)))
 
 def the_difference(Comment, A, B):
-    print "\n" + Comment
-    print "  A          = " + repr(A)
-    print "  B          = " + repr(B)
-    print "  difference(A,B) = " + repr(A.difference(B))
-    print "  difference(B,A) = " + repr(B.difference(A))
+    print("\n" + Comment)
+    print("  A          = " + repr(A))
+    print("  B          = " + repr(B))
+    print("  difference(A,B) = " + repr(A.difference(B)))
+    print("  difference(B,A) = " + repr(B.difference(A)))
 
 def the_inverse(Comment, A):
-    print "\n" + Comment
-    print "  A          = " + repr(A)
-    print "  inverse(A) = " + repr(A.inverse())
+    print("\n" + Comment)
+    print("  A          = " + repr(A))
+    print("  inverse(A) = " + repr(A.inverse()))
 
 
 def test(Title, test):
 
-    print Title
-    print "------------------------------------------------------------------------------"
+    print(Title)
+    print("------------------------------------------------------------------------------")
     test("(a) disjunct intervals",
          Interval(40,   500),
          Interval(1000, 10000))
@@ -69,8 +69,8 @@ def test(Title, test):
 
 
 def test_inverse():
-    print "INVERSE"
-    print "--------------------------------------------------------------------------------"
+    print("INVERSE")
+    print("--------------------------------------------------------------------------------")
     
     the_inverse("(a) normal",
                 Interval(5000,6000))

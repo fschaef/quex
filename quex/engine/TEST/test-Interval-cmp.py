@@ -5,20 +5,20 @@ sys.path.append(os.environ["QUEX_PATH"])
 from quex.engine.misc.interval_handling import Interval
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Interval comparison"
-    print "CHOICES: normal, special"
+    print("NumberSet: Interval comparison")
+    print("CHOICES: normal, special")
     sys.exit(0)
 
 def test(A0, A1, B0, B1):
-    print "------------------------------------------------"
+    print("------------------------------------------------")
     A = Interval(A0, A1)
     B = Interval(B0, B1)
-    print "%s <  %s : %s" % (repr(A), repr(B), A <  B)
-    print "%s <= %s : %s" % (repr(A), repr(B), A <= B)
-    print "%s == %s : %s" % (repr(A), repr(B), A == B)
-    print "%s != %s : %s" % (repr(A), repr(B), A != B)
-    print "%s >= %s : %s" % (repr(A), repr(B), A >= B)
-    print "%s >  %s : %s" % (repr(A), repr(B), A >  B)
+    print("%s <  %s : %s" % (repr(A), repr(B), A <  B))
+    print("%s <= %s : %s" % (repr(A), repr(B), A <= B))
+    print("%s == %s : %s" % (repr(A), repr(B), A == B))
+    print("%s != %s : %s" % (repr(A), repr(B), A != B))
+    print("%s >= %s : %s" % (repr(A), repr(B), A >= B))
+    print("%s >  %s : %s" % (repr(A), repr(B), A >  B))
 
 if "normal" in sys.argv:
     test(10, 30, 40, 70)

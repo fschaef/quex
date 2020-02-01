@@ -16,8 +16,8 @@ from   quex.blackboard import setup as Setup
 Setup.bad_lexatom_detection_f = False
 
 if "--hwut-info" in sys.argv:
-    print "State Split: Plug Interval Sequence;"
-    print "CHOICES: 1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 4.4;"
+    print("State Split: Plug Interval Sequence;")
+    print("CHOICES: 1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 4.4;")
     sys.exit(0)
 
 # 0x00000000 - 0x0000007F: 1 byte  - 0xxxxxxx

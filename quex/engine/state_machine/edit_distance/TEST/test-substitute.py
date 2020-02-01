@@ -10,8 +10,8 @@ from   quex.engine.state_machine.TEST_help.many_shapes     import *
 from   quex.engine.misc.interval_handling                  import NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "Substitute;"
-    print "CHOICES: seq-1-1, seq-1-2, seq-1-3, seq-1-all, seq-2-all;"
+    print("Substitute;")
+    print("CHOICES: seq-1-1, seq-1-2, seq-1-3, seq-1-all, seq-2-all;")
     sys.exit()
 
 name, n_str, charset_name = sys.argv[1].split("-")

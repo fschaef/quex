@@ -2,7 +2,7 @@
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
-from StringIO import StringIO
+from io import StringIO
 from quex.input.regular_expression.exception import RegularExpressionException
 
 import quex.input.regular_expression.traditional_character_set as character_set
@@ -13,18 +13,18 @@ from   quex.constants  import INTEGER_MAX
 Setup.set_all_character_set_UNIT_TEST()
 
 if "--hwut-info" in sys.argv:
-    print "Basics: Map character *range* to state machine"
+    print("Basics: Map character *range* to state machine")
     sys.exit(0)
     
 def test(TestString):
-    print "expression    = \"" + TestString + "\""
+    print("expression    = \"" + TestString + "\"")
     sm = DFA()
     try:
         trigger_set = character_set.do(StringIO(TestString + "]"))
         sm.add_transition(sm.init_state_index, trigger_set, AcceptanceF=True)
-        print "state machine\n", sm 
-    except RegularExpressionException, x:
-        print repr(x)
+        print("state machine\n", sm) 
+    except RegularExpressionException as x:
+        print(repr(x))
 
 test("a-z")
 test("ABCDE0-9")

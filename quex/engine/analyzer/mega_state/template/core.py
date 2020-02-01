@@ -6,7 +6,7 @@ from   quex.engine.misc.tools import delete_if
 
 from   quex.constants  import E_Compression
 
-from   itertools       import ifilter, islice
+from   itertools       import islice
 from   operator        import attrgetter
 
 def do(TheAnalyzer, MinGain, CompressionType, AvailableStateIndexList):
@@ -104,7 +104,7 @@ def do(TheAnalyzer, MinGain, CompressionType, AvailableStateIndexList):
     ___________________________________________________________________________
     """
     assert CompressionType in (E_Compression.TEMPLATE, E_Compression.TEMPLATE_UNIFORM)
-    assert isinstance(MinGain, (int, long, float))
+    assert isinstance(MinGain, (int, float))
 
     elect_db       = ElectDB(TheAnalyzer, AvailableStateIndexList)
     candidate_list = CandidateList(elect_db, 
@@ -152,7 +152,7 @@ class CandidateList(list):
         """
         self.__min_gain              = MinGain
         self.__uniformity_required_f = UniformityF
-        state_list = TheElectDB.values()
+        state_list = list(TheElectDB.values())
         L          = len(state_list)
 
         def bad_company_announcement(A, B):
@@ -210,7 +210,7 @@ class CandidateList(list):
         self.extend([None] * MaxIncrease)
         ImplementedStateIndexSet = NewElect.implemented_state_index_set()
 
-        for state in TheElectDB.itervalues():
+        for state in TheElectDB.values():
             if self.__uniformity_required_f:
                 # Rely on __eq__ operator (used '=='). '!=' uses __ne__ 
                 if   not (state.drop_out == NewElect.drop_out):    continue
@@ -317,12 +317,12 @@ class ElectDB(dict):
         # Represent FSM_State-s by PseudoTemplateState-s so they behave
         # uniformly with TemplateState-s.
         result = dict((state_index, PseudoTemplateState(state, TheAnalyzer.drop_out)) \
-                      for state_index, state in ifilter(condition, StateDB.iteritems()) )
+                      for state_index, state in filter(condition, iter(StateDB.items())) )
 
         self.update(result)
 
     def iterable_template_states(self):
-        for state in self.itervalues():
+        for state in self.values():
             if isinstance(state, TemplateState):
                 yield state
 

@@ -12,26 +12,26 @@ from   quex.blackboard import setup as Setup
 Setup.post_context_end_of_line_implies_end_of_stream_f = False
 
 if "--hwut-info" in sys.argv:
-    print "Pattern Superset/Subset Determination"
-    print "CHOICES: Easy, FalseCases, GoodCases, FalseCasesII, GoodCasesII, Misc, Pre-Post-Conditions;"
+    print("Pattern Superset/Subset Determination")
+    print("CHOICES: Easy, FalseCases, GoodCases, FalseCasesII, GoodCasesII, Misc, Pre-Post-Conditions;")
     sys.exit(0)
     
 def test(A, B):
     def __core(SuperPattern, SubPattern):
-        print ("super = " + SuperPattern).replace("\n", "\\n").replace("\t", "\\t")
-        print ("sub   = " + SubPattern).replace("\n", "\\n").replace("\t", "\\t")
+        print(("super = " + SuperPattern).replace("\n", "\\n").replace("\t", "\\t"))
+        print(("sub   = " + SubPattern).replace("\n", "\\n").replace("\t", "\\t"))
         super_p   = regex.do(SuperPattern, {}).finalize(None)
         sub_p     = regex.do(SubPattern, {}).finalize(None)
         verdict_f = superset.do(super_p, sub_p)
-        print "claim = ", verdict_f
+        print("claim = ", verdict_f)
         ## if together.isdisjoint(['^', '$', '/']):
         ##     # Identity shall only be, if the lexeme sets are equal
         ##     lexeme_set_0 = lexeme_set.get(p0.sm, IterationMaxN=3)
         ##     lexeme_set_1 = lexeme_set.get(p1.sm, IterationMaxN=3)
         ##     assert verdict_f == lexeme_set_0.issuperset(lexeme_set_1)
-    print "---------------------------"
+    print("---------------------------")
     __core(A, B)
-    print
+    print()
     __core(B, A)
 
 if "Easy" in sys.argv:
@@ -85,8 +85,8 @@ elif "Pre-Post-Conditions":
     test('A/B',      'AB')
     test('A/B/',     'B')
     test('A/B(C?)/', 'A/B/')
-    print "##NOTE: Pre-Context 'A+' is equivalent to 'A'"
-    print "##NOTE: In both cases a single 'A' is enough."
+    print("##NOTE: Pre-Context 'A+' is equivalent to 'A'")
+    print("##NOTE: In both cases a single 'A' is enough.")
     test('A/B(C?)/', 'A+/B/')
     test('B$',  'B')
     test('^B',  'B')

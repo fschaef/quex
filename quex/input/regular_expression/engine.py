@@ -27,22 +27,22 @@
 #  repetition_cmd: 'a repetition command such as +, *, {2}, {,2}, {2,5}'        
 #
 #########################################################################################       
-import quex.engine.codec_db.core                              as codec_db
-from   quex.engine.state_machine.core                         import DFA
-import quex.engine.state_machine.algorithm.beautifier         as beautifier
-import quex.engine.state_machine.algorithm.nfa_to_dfa         as nfa_to_dfa
-import quex.engine.state_machine.algebra.sanitizer            as sanitizer
-import quex.engine.state_machine.algebra.complement           as complement
-import quex.engine.state_machine.algebra.complement_variants  as complement_variants
-import quex.engine.state_machine.algebra.reverse              as reverse
-import quex.engine.state_machine.algebra.intersection         as intersection
-import quex.engine.state_machine.algebra.difference           as difference
-import quex.engine.state_machine.algebra.symmetric_difference as symmetric_difference
-import quex.engine.state_machine.algebra.union                as union
-import quex.engine.state_machine.cut.operations_on_sets       as derived
-import quex.engine.state_machine.cut.stem_and_branches        as stem_and_branches
-import quex.engine.state_machine.cut.operations_on_lexemes    as cut
-from   quex.input.code.base                                   import SourceRef
+import quex.engine.codec_db.core                                as codec_db
+from   quex.engine.state_machine.core                           import DFA
+import quex.engine.state_machine.algorithm.beautifier           as beautifier
+import quex.engine.state_machine.algorithm.nfa_to_dfa           as nfa_to_dfa
+import quex.engine.state_machine.algebra.sanitizer              as sanitizer
+import quex.engine.state_machine.algebra.complement             as complement
+import quex.engine.state_machine.algebra.complement_variants    as complement_variants
+import quex.engine.state_machine.algebra.reverse                as reverse
+import quex.engine.state_machine.algebra.intersection           as intersection
+import quex.engine.state_machine.algebra.difference             as difference
+import quex.engine.state_machine.algebra.symmetric_difference   as symmetric_difference
+import quex.engine.state_machine.algebra.union                  as union
+import quex.engine.state_machine.cut.operations_on_sets         as derived
+import quex.engine.state_machine.cut.stem_and_branches          as stem_and_branches
+import quex.engine.state_machine.cut.operations_on_lexemes      as cut
+from   quex.input.code.base                                     import SourceRef
 
 import quex.input.regular_expression.traditional_character_set  as     traditional_character_set
 from   quex.input.regular_expression.macro                      import PatternShorthand
@@ -67,6 +67,7 @@ import quex.engine.codec_db.unicode.case_fold_parser           as ucs_case_fold
 
 from   quex.engine.misc.interval_handling  import Interval, NumberSet, NumberSet_All
 import quex.engine.misc.error              as     error
+from   quex.engine.misc.unistream          import UniStream
 from   quex.engine.misc.file_in            import check, \
                                                   check_whitespace, \
                                                   snap_until, \
@@ -82,7 +83,7 @@ from   quex.constants  import INTEGER_MAX, \
                               DEFINE_SECTION_COMMAND_SET
 from   quex.input.regular_expression.exception import RegularExpressionException
 
-from   StringIO import StringIO
+from   io import StringIO
        
 
 CONTROL_CHARACTERS = [ "+", "*", "\"", "/", "(", ")", "{", "}", "|", "[", "]", "$"] 
@@ -100,9 +101,10 @@ def do(UTF8_String_or_Stream, PatternDict,
     SPECIAL_TERMINATOR = SpecialTerminator
 
     def __ensure_whitespace_follows(InitialPos, stream):
+        pos = stream.tell()
         tmp = stream.read(1)
         if tmp == "" or tmp.isspace() or tmp == SPECIAL_TERMINATOR:
-            stream.seek(-1, 1)
+            stream.seek(pos)
             return
 
         end_position = stream.tell() - 1
@@ -112,8 +114,7 @@ def do(UTF8_String_or_Stream, PatternDict,
                   "Found subsequent character '%s'." % tmp, 
                   stream)
 
-    if type(UTF8_String_or_Stream) == str: stream = StringIO(UTF8_String_or_Stream)
-    else:                                  stream = UTF8_String_or_Stream    
+    stream = UniStream(UTF8_String_or_Stream)
 
     if PatternDict is None: PatternDict = {}
 
@@ -203,8 +204,9 @@ def read_pattern_string(fh, StartPos):
     fh.seek(StartPos)
     result = fh.read(end_position - StartPos)
     if not result:
+        pos    = fh.tell()
         result = fh.read(1)
-        fh.seek(-1, 1)
+        fh.seek(pos)
     return result
 
 def snap_conditional_expression(stream, PatternDict):
@@ -319,13 +321,14 @@ def snap_primary(stream, PatternDict):
     global SPECIAL_TERMINATOR 
 
     __debug_entry("primary", stream)    
-    x = stream.read(1)
+    pos = stream.tell()
+    x   = stream.read(1)
     if   x == "": return __debug_exit(None, stream)
 
     # -- 'primary' primary
     if   x == "\"": result = snap_character_string.do(stream)
     elif x == "[":  
-        stream.seek(-1, 1); 
+        stream.seek(pos); 
         result = snap_character_set_expression(stream, PatternDict)
     elif x == "{":  result = _snap_expansion(stream, PatternDict)
     elif x == ".":  result = create_ALL_BUT_NEWLINE_state_machine(stream)
@@ -333,7 +336,7 @@ def snap_primary(stream, PatternDict):
 
     elif x.isspace():
         # a lonestanding space ends the regular expression
-        stream.seek(-1, 1)
+        stream.seek(pos)
         return __debug_exit(None, stream)
 
     elif x in ["*", "+", "?"]:
@@ -345,7 +348,7 @@ def snap_primary(stream, PatternDict):
     elif x not in CONTROL_CHARACTERS and x != SPECIAL_TERMINATOR:
         # NOTE: The '\' is not inside the control characters---for a reason.
         #       It is used to define for example character codes using '\x' etc.
-        stream.seek(-1, 1)
+        stream.seek(pos)
         result = snap_non_control_character(stream, PatternDict)
 
     else:
@@ -354,7 +357,7 @@ def snap_primary(stream, PatternDict):
         #       against. Thus, it it good to leave here on '$' because the
         #       '$' sign is handled on the very top level.
         # this is not a valid primary
-        stream.seek(-1, 1)
+        stream.seek(pos)
         return __debug_exit(None, stream)
 
     # -- optional repetition command? 
@@ -427,16 +430,15 @@ def snap_case_folded_pattern(sh, PatternDict, NumberSetF=False):
 
     else:
         # -- perform the case fold for DFAs!
-        for state_idx, state in result.states.items():
-            for target_state_idx, trigger_set in state.target_map.get_map().items():
+        for state_idx, state in list(result.states.items()):
+            for target_state_idx, trigger_set in list(state.target_map.get_map().items()):
                 __add_case_fold(result, flag_txt, trigger_set, state_idx, target_state_idx)
 
     return result
 
 def snap_command(stream, PatternDict):
     global CommandDB
-    pos = stream.tell()
-
+    pos       = stream.tell()
     char_code = snap_backslashed_character.do(stream, ExceptionOnNoMatchF=False, 
                                               HexNumbersF=False)
     if char_code is not None:
@@ -446,9 +448,13 @@ def snap_command(stream, PatternDict):
     identifier = read_identifier(stream)
     if not identifier:         stream.seek(pos); return None
 
-    snap_func = CommandDB.get(identifier)
-    if snap_func:
-        return snap_func(stream, PatternDict)
+    entry = CommandDB.get(identifier)
+    if entry:
+        position_required_f, snap_func = entry
+        if position_required_f:
+            return snap_func(stream, PatternDict)
+        else:
+            return snap_func(stream, position, PatternDict)
 
     if any(identifier.startswith(letter) for letter in ("x", "X", "U")):
         stream.seek(pos + 1)
@@ -508,7 +514,7 @@ def __snap_repetition_range(the_state_machine, stream):
                 return result
             # a range of numbers is given       
             fields = repetition_range_str.split(",")
-            fields = map(lambda x: x.strip(), fields)
+            fields = [x.strip() for x in fields]
 
             number_1 = int(fields[0].strip())
             if fields[1] == "": number_2 = -1                      # e.g. {2,}
@@ -834,20 +840,20 @@ def snap_ed_pseudo_damerau(stream, PatternDict):
     return _snap_call_ed_function(stream, "EdPseudoDamerau", pseudo_damerau.do, 
                                   variable_list, PatternDict)
 
-def snap_unicode_property_P(stream, PatternDict=None, DfaRequiredF=True):
-    stream.seek(-2, 1)
+def snap_unicode_property_P(stream, position, PatternDict=None, DfaRequiredF=True):
+    stream.seek(position)
     result = unicode_property.do(stream)
     if DfaRequiredF: return DFA.from_character_set(result)
     else:            return result
 
-def snap_unicode_property_N(stream, PatternDict=None, DfaRequiredF=True):
-    stream.seek(-2, 1)
+def snap_unicode_property_N(stream, position, PatternDict=None, DfaRequiredF=True):
+    stream.seek(position)
     result = unicode_property.do_shortcut(stream, "N", "na") # UCS Property: Name
     if DfaRequiredF: return DFA.from_character_set(result)
     else:            return result
 
-def snap_unicode_property_G(stream, PatternDict=None, DfaRequiredF=True):
-    stream.seek(-2, 1)
+def snap_unicode_property_G(stream, position, PatternDict=None, DfaRequiredF=True):
+    stream.seek(position)
     result = unicode_property.do_shortcut(stream, "G", "gc") # UCS Property: General_Category
     if DfaRequiredF: return DFA.from_character_set(result)
     else:            return result
@@ -877,7 +883,7 @@ __DNA_replacement_db = {
     ord("D"):   NumberSet.from_integer_list([ord(x) for x in "GTA"]),
     ord("N"):   NumberSet.from_integer_list([ord(x) for x in "GTAC"]), 
 }
-__DNA_nucleotide = NumberSet.from_integer_list(__DNA_replacement_db.keys() + [ord(x) for x in "GATC"])
+__DNA_nucleotide = NumberSet.from_integer_list(list(__DNA_replacement_db.keys()) + [ord(x) for x in "GATC"])
 __RNA_replacement_db = {
     ord("R"):   NumberSet.from_integer_list([ord(x) for x in "GA"]),
     ord("Y"):   NumberSet.from_integer_list([ord(x) for x in "UC"]),
@@ -891,7 +897,7 @@ __RNA_replacement_db = {
     ord("D"):   NumberSet.from_integer_list([ord(x) for x in "GUA"]),
     ord("N"):   NumberSet.from_integer_list([ord(x) for x in "GUAC"]), 
 }
-__RNA_nucleotide = NumberSet.from_integer_list(__RNA_replacement_db.keys() + [ord(x) for x in "GAUC"])
+__RNA_nucleotide = NumberSet.from_integer_list(list(__RNA_replacement_db.keys()) + [ord(x) for x in "GAUC"])
 
 def __snap_nucleotide_expresssion(stream, PatternDict, Name, NucleotideSet, NucleotidDb):
     dfa = snap_curly_bracketed_expression(stream, PatternDict, "%s expression" % Name, Name)[0]
@@ -935,67 +941,67 @@ CommandDB = {
    # Note, that there are backlashed elements that may appear also in strings.
    # \a, \r, ... those are not treated here. They are treated in 
    # 'snap_backslashed_character()'.
-   "x":            snap_hex_number_2,
-   "X":            snap_hex_number_4,
-   "U":            snap_hex_number_6,
+   "x":            (False, snap_hex_number_2),
+   "X":            (False, snap_hex_number_4),
+   "U":            (False, snap_hex_number_6),
    # Case folding, Reversion
-   "C":            snap_case_folded_pattern,
-   "R":            snap_reverse,
+   "C":            (False, snap_case_folded_pattern),
+   "R":            (False, snap_reverse),
    # Unicode Property Sets
-   "P":            snap_unicode_property_P,
-   "N":            snap_unicode_property_N,
-   "G":            snap_unicode_property_G,
-   "E":            snap_unicode_property_E,
+   "P":            (True, snap_unicode_property_P),
+   "N":            (True, snap_unicode_property_N),
+   "G":            (True, snap_unicode_property_G),
+   "E":            (False, snap_unicode_property_E),
    # DNA/RNA
-   "DNA":          snap_DNA,
-   "RNA":          snap_RNA,
+   "DNA":          (False, snap_DNA),
+   "RNA":          (False, snap_RNA),
    # DFA Algebra
-   "Intersection": snap_intersection,
-   "Union":        snap_union,
-   "Not":          snap_complement,
-   "Diff":         snap_difference,
-   "SymDiff":      snap_symmetric_difference,
-   "Universal":    snap_universal,
-   "Empty":        snap_empty,
+   "Intersection": (False, snap_intersection),
+   "Union":        (False, snap_union),
+   "Not":          (False, snap_complement),
+   "Diff":         (False, snap_difference),
+   "SymDiff":      (False, snap_symmetric_difference),
+   "Universal":    (False, snap_universal),
+   "Empty":        (False, snap_empty),
    # Helpers
-   "Nothing":      snap_nothing,
-   "Any":          snap_any,
-   "Sanitize":     snap_sanitizer,
-   "A":            snap_anti_pattern,
+   "Nothing":      (False, snap_nothing),
+   "Any":          (False, snap_any),
+   "Sanitize":     (False, snap_sanitizer),
+   "A":            (False, snap_anti_pattern),
    #
-   "Stem":         snap_stem,
-   "Crown":        snap_crown,
+   "Stem":         (False, snap_stem),
+   "Crown":        (False, snap_crown),
    #
-   "Begin":        snap_begin,
-   "End":          snap_end,
-   "In":           snap_in,
-   "NotBegin":     snap_not_begin,
-   "NotEnd":       snap_not_end,
-   "NotIn":        snap_not_in,
+   "Begin":        (False, snap_begin),
+   "End":          (False, snap_end),
+   "In":           (False, snap_in),
+   "NotBegin":     (False, snap_not_begin),
+   "NotEnd":       (False, snap_not_end),
+   "NotIn":        (False, snap_not_in),
    #
-   "First":        snap_first,
-   "NotFirst":     snap_not_first,
+   "First":        (False, snap_first),
+   "NotFirst":     (False, snap_not_first),
    #
-   "CutBegin":     snap_cut_begin,
-   "CutEnd":       snap_cut_end,
-   "LeaveBegin":   snap_leave_begin,
-   "LeaveEnd":     snap_leave_end,
+   "CutBegin":     (False, snap_cut_begin),
+   "CutEnd":       (False, snap_cut_end),
+   "LeaveBegin":   (False, snap_leave_begin),
+   "LeaveEnd":     (False, snap_leave_end),
    #
-   "TNot":         snap_tersest_complement,
-   "Prolix":       snap_prolix,
-   "InnerProlix":  snap_inner_prolix,
+   "TNot":         (False, snap_tersest_complement),
+   "Prolix":       (False, snap_prolix),
+   "InnerProlix":  (False, snap_inner_prolix),
    #
    # Edit Distance / Levenstein Distance
-   "EdInsert":        snap_ed_insertion,
-   "EdInsertN":       snap_ed_insertion_n,
-   "EdDelete":        snap_ed_deletion,
-   "EdDeleteN":       snap_ed_deletion_n,
-   "EdSubstitute":    snap_ed_substitution,
-   "EdSubstituteN":   snap_ed_substitution_n,
-   "EdTranspose":     snap_ed_transposition,
-   "EdTransposeN":    snap_ed_transposition_n,
-   "EdLevenshtein":   snap_ed_levenshtein,
-   "EdPseudoDamerau": snap_ed_pseudo_damerau,
+   "EdInsert":        (False, snap_ed_insertion),
+   "EdInsertN":       (False, snap_ed_insertion_n),
+   "EdDelete":        (False, snap_ed_deletion),
+   "EdDeleteN":       (False, snap_ed_deletion_n),
+   "EdSubstitute":    (False, snap_ed_substitution),
+   "EdSubstituteN":   (False, snap_ed_substitution_n),
+   "EdTranspose":     (False, snap_ed_transposition),
+   "EdTransposeN":    (False, snap_ed_transposition_n),
+   "EdLevenshtein":   (False, snap_ed_levenshtein),
+   "EdPseudoDamerau": (False, snap_ed_pseudo_damerau),
 }
 
 special_character_set_db = {
@@ -1058,15 +1064,15 @@ def snap_character_set_expression(stream, PatternDict):
     return __debug_exit(sm, stream)
 
 def snap_set_expression(stream, PatternDict):
-    assert     stream.__class__.__name__ == "StringIO" \
-            or stream.__class__.__name__ == "file"
-
     __debug_entry("set_expression", stream)
 
     result = snap_property_set(stream)
     if result is not None: return __debug_exit(result, stream)
 
-    x = stream.read(2)
+    first  = stream.read(1)
+    pos1   = stream.tell()
+    second = stream.read(1)
+    x = first + second
     if   x == "\\C":
         result = snap_case_folded_pattern(stream, PatternDict, NumberSetF=True)
 
@@ -1078,11 +1084,11 @@ def snap_set_expression(stream, PatternDict):
             raise RegularExpressionException("Missing closing ':]' for character set expression.\n" + \
                                              "found: '%s'" % x)
     elif x[0] == "[":
-        stream.seek(-1, 1)
+        stream.seek(pos1)
         result = traditional_character_set.do(stream)   
 
     elif x[0] == "{":
-        stream.seek(-1, 1)
+        stream.seek(pos1)
         result = _snap_expansion(stream, PatternDict, StateMachineF=False)   
 
     else:
@@ -1093,10 +1099,11 @@ def snap_set_expression(stream, PatternDict):
 def snap_property_set(stream):
     position = stream.tell()
     x = stream.read(2)
-    if   x == "\\P": return snap_unicode_property_P(stream, DfaRequiredF=False)
-    elif x == "\\N": return snap_unicode_property_N(stream, DfaRequiredF=False)
-    elif x == "\\G": return snap_unicode_property_G(stream, DfaRequiredF=False)
-    elif x == "\\E": return snap_unicode_property_E(stream, DfaRequiredF=False)
+    if x == "\\E": 
+       return snap_unicode_property_E(stream, DfaRequiredF=False)
+    elif x == "\\P": return snap_unicode_property_P(stream, position, DfaRequiredF=False)
+    elif x == "\\N": return snap_unicode_property_N(stream, position, DfaRequiredF=False)
+    elif x == "\\G": return snap_unicode_property_G(stream, position, DfaRequiredF=False)
     else:
         stream.seek(position)
         return None
@@ -1110,7 +1117,7 @@ def snap_set_term(stream, PatternDict):
         "union", "intersection", "difference", "complement",
         "inverse"  # => Detect deprecated "inverse" instead of "complement".
     ]
-    character_set_list = special_character_set_db.keys()
+    character_set_list = list(special_character_set_db.keys())
 
     skip_whitespace(stream)
     position = stream.tell()
@@ -1180,10 +1187,11 @@ def snap_set_list(stream, set_operation_name, PatternDict):
                       stream)
         set_list.append(result)
         skip_whitespace(stream)
+        pos = stream.tell()
         tmp = stream.read(1)
         if tmp != ",": 
             if tmp != ")":
-                stream.seek(-1, 1)
+                stream.seek(pos)
                 error.log("Missing closing ')' or argument seperator ',' in %s operation." % set_operation_name,
                           stream)
             return __debug_exit(set_list, stream)
@@ -1198,7 +1206,7 @@ def _snap_expansion(stream, PatternDict, StateMachineF=True, IntegerF=False):
         raise RegularExpressionException("Pattern replacement expression misses identifier after '{'.")
 
     ## print "#PatternDict:", id(PatternDict), PatternDict
-    error.verify_word_in_list(pattern_name, PatternDict.keys(),
+    error.verify_word_in_list(pattern_name, list(PatternDict.keys()),
                              "Specifier '%s' not found in any preceeding 'define { ... }' section." % pattern_name, 
                              stream)
 
@@ -1242,13 +1250,13 @@ def _macro_evaluate(macro, ArgumentSettingDb, PatternDict):
     # backup variables that are overwritten by local parameters
     backup_dict = dict(
         (name, setting)
-        for name, setting in PatternDict.iteritems()
+        for name, setting in PatternDict.items()
         if name in ArgumentSettingDb
     )
 
     PatternDict.update(
         (name, PatternShorthand(name, setting))
-        for name, setting in ArgumentSettingDb.iteritems())
+        for name, setting in ArgumentSettingDb.items())
 
     # Parse the regular expression
     string_handle              = StringIO(macro.source_txt)

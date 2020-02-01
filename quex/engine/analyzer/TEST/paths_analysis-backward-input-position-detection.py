@@ -8,12 +8,12 @@ import quex.input.regular_expression.engine  as regex
 import quex.engine.state_machine.construction.combination             as     combination
 import quex.engine.analyzer.engine_supply_factory      as     engine
 from   quex.constants                       import E_InputActions
-import help
+from . import help
 
 from   operator import attrgetter
 
 if "--hwut-info" in sys.argv:
-    print "Track Analyzis: Backward Input Position Detection;"
+    print("Track Analyzis: Backward Input Position Detection;")
     sys.exit()
 
 # There are no 'special cases'
@@ -21,7 +21,7 @@ pattern_list = [
     'ax',        
 ]
 
-state_machine_list = map(lambda x: regex.do(x, {}).extract_sm(), pattern_list)
+state_machine_list = [regex.do(x, {}).extract_sm() for x in pattern_list]
 sm                 = combination.do(state_machine_list, False) # May be 'True' later.
 sm                 = sm.normalized_clone()
 

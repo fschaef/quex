@@ -144,13 +144,13 @@ def dir_db_get_files(Dir):
 
     return [
         os.path.join(directory, path)
-        for directory, file_list in dir_db.iteritems() if directory.startswith(Dir)
+        for directory, file_list in dir_db.items() if directory.startswith(Dir)
         for path in file_list
         if condition(path)
     ]
 
 def __collect_files(DirList):
-    if DirList is None: dir_list = dir_db.keys() 
+    if DirList is None: dir_list = list(dir_db.keys()) 
     else:               dir_list = DirList
 
     if not Setup.implement_lib_quex_f:

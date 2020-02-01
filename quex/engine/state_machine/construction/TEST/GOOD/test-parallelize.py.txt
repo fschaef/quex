@@ -1,26 +1,26 @@
 -------------------------------------------------------------------------------
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 
      == 'a' ==> 00001
     
 00001 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 
      == 'b' ==> 00001
     
 00001 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 
      == 'c' ==> 00001
     
 00001 A
     
 
-RESULT: init-state = 0L
+RESULT: init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00002
@@ -34,7 +34,7 @@ RESULT: init-state = 0L
     
 
 -------------------------------------------------------------------------------
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -51,7 +51,7 @@ RESULT: init-state = 0L
 00004 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 
      == ['a', 'g'] ==> 00001
     
@@ -65,7 +65,7 @@ RESULT: init-state = 0L
 00003 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 
      == 'g' ==> 00001
     
@@ -82,7 +82,7 @@ RESULT: init-state = 0L
 00004 A
     
 
-RESULT: init-state = 0L
+RESULT: init-state = 0
 00000 
      == 'a' ==> 00001
      == ['b', 'f'] ==> 00002
@@ -138,11 +138,11 @@ RESULT: init-state = 0L
 
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -159,11 +159,11 @@ RESULT: init-state = 0L
 00004 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 
      == ['a', 'g'] ==> 00001
     
@@ -177,11 +177,11 @@ RESULT: init-state = 0L
 00003 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 
      == 'g' ==> 00001
     
@@ -198,11 +198,11 @@ RESULT: init-state = 0L
 00004 A
     
 
-##sm: init-state = 0L
+##sm: init-state = 0
 00000 A
     
 
-RESULT: init-state = 0L
+RESULT: init-state = 0
 00000 A
      == 'a' ==> 00001
      == ['b', 'f'] ==> 00002

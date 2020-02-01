@@ -35,7 +35,7 @@ class Checker:
         """
         # (*) Determine the states behind the indices
         sub_state        = self.sub.states[SubSM_StateIndex]
-        super_state_list = map(lambda index: self.super.states[index], SuperSM_StateIndexList)
+        super_state_list = [self.super.states[index] for index in SuperSM_StateIndexList]
         #     Bookkeeping
         self.visited_state_index_set.add(SubSM_StateIndex)
         #     Union of all triggers were the 'shadowing' super states trigger.

@@ -156,7 +156,7 @@ def parse_state_statistics(fh):
     check_or_die(fh, "}")
     check_or_die(fh, "}")
 
-    def help(X): map(lambda x: int(x), X.strip().split())
+    def help(X): list(map(lambda x: int(x), X.strip().split()))
 
     return StateStatistics(mode_name, state_index, 
                            help(boundary_list_str), 

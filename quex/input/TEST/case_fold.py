@@ -14,8 +14,8 @@ from   quex.engine.misc.utf8              import map_unicode_to_utf8
 
 
 if "--hwut-info" in sys.argv:
-    print "Case Folding based on Unicode Database;"
-    print "CHOICES: s_simple, m_multi, sm, s_simple_turkish, m_multi_turkish, smt;"
+    print("Case Folding based on Unicode Database;")
+    print("CHOICES: s_simple, m_multi, sm, s_simple_turkish, m_multi_turkish, smt;")
     sys.exit()
 
 choice = sys.argv[1]
@@ -45,28 +45,28 @@ def pump(LetterList):
     if len(txt) != 0: txt = txt[:-2]
     return txt
 
-print "---------------------------------------------"
+print("---------------------------------------------")
 
-for letter in [u"A", u"I", u"İ", u"J", u"K", u"S", u"Ċ", u"Ø", u"É", u"Ω", u"Π"]:
+for letter in ["A", "I", "İ", "J", "K", "S", "Ċ", "Ø", "É", "Ω", "Π"]:
     code = ord(letter)
     # result = letter + u" --> " + pump(parser.get_fold_set(code, flags)) + u"\n"
-    print letter, " --> ", pump(parser.get_fold_set(code, flags))
+    print(letter, " --> ", pump(parser.get_fold_set(code, flags)))
 
-for letter in [u"a", u"ı", u"i", u"j", u"k", u"s", u"ċ", u"ø", u"é", u"ω", u"π"]:
+for letter in ["a", "ı", "i", "j", "k", "s", "ċ", "ø", "é", "ω", "π"]:
     code = ord(letter)
-    print letter, " --> ", pump(parser.get_fold_set(code, flags))
+    print(letter, " --> ", pump(parser.get_fold_set(code, flags)))
 
-print "---------------------------------------------"
+print("---------------------------------------------")
 letter_list = [ 
-                u"a",
-                u"ß", # LATIN SMALL LETTER SHARP S
-                u"ΐ", # GREEK SMALL LETTER IOTA WITH DIALYTIKA AND TONOS
-                u"ŉ", # LATIN SMALL LETTER N PRECEDED BY APOSTROPHE
-                u"İ", # LATIN CAPITAL LETTER I WITH DOT ABOVE
-                u"ﬀ", # LATIN SMALL LIGATURE FF
-                u"ﬃ", # LATIN SMALL LIGATURE FFI
-                u"ﬗ",  # ARMENIAN SMALL LIGATURE MEN XEH
+                "a",
+                "ß", # LATIN SMALL LETTER SHARP S
+                "ΐ", # GREEK SMALL LETTER IOTA WITH DIALYTIKA AND TONOS
+                "ŉ", # LATIN SMALL LETTER N PRECEDED BY APOSTROPHE
+                "İ", # LATIN CAPITAL LETTER I WITH DOT ABOVE
+                "ﬀ", # LATIN SMALL LIGATURE FF
+                "ﬃ", # LATIN SMALL LIGATURE FFI
+                "ﬗ",  # ARMENIAN SMALL LIGATURE MEN XEH
                 ]
 for letter in letter_list:
     code = ord(letter)
-    print letter, " --> ", pump(parser.get_fold_set(code, flags))
+    print(letter, " --> ", pump(parser.get_fold_set(code, flags)))

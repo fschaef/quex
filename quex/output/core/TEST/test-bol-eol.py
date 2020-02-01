@@ -1,6 +1,6 @@
 #! /usr/bin/env python
-import generator_test
-from   generator_test import hwut_input
+from . import generator_test
+from   .generator_test import hwut_input
 
 choice = hwut_input("Simple: Begin of Line (BOL), End of Line (EOL)", "SAME;")
 

@@ -123,17 +123,17 @@ class TokenTypeDescriptorCore(object):
         txt += "distinct members {\n"
         # '0' to make sure, that it works on an empty sequence too.
         L = self.distinct_members_type_name_length_max()
-        for name, type_code in self.distinct_db.items():
+        for name, type_code in list(self.distinct_db.items()):
             txt += "    %s%s %s\n" % (type_code.get_text(), " " * (L - len(type_code.get_text())), name)
         txt += "}\n"
         txt += "union members {\n"
 
         # '0' to make sure, that it works on an empty sequence too.
         L = self.union_members_type_name_length_max()
-        for name, type_descr in self.union_db.items():
+        for name, type_descr in list(self.union_db.items()):
             if isinstance(type_descr, OrderedDict):
                 txt += "    {\n"
-                for sub_name, sub_type in type_descr.items():
+                for sub_name, sub_type in list(type_descr.items()):
                     txt += "        %s%s %s\n" % \
                            (sub_type.get_text(), 
                             " " * (L - len(sub_type.get_text())-4), 
@@ -182,18 +182,18 @@ class TokenTypeDescriptor(TokenTypeDescriptorCore):
 
         # (*) Max length of variables etc. for pretty printing
         max_length = 0
-        for type_descr in self.union_db.values():
+        for type_descr in list(self.union_db.values()):
             if isinstance(type_descr, OrderedDict):
-                length = 4 + max([0] + map(lambda x: len(x.get_text()), type_descr.values()))
+                length = 4 + max([0] + [len(x.get_text()) for x in list(type_descr.values())])
             else:
                 length = len(type_descr.get_text())
             if length > max_length: max_length = length
         self.__union_members_type_name_length_max = max_length
 
         max_length = 0
-        for name, type_descr in self.union_db.items():
+        for name, type_descr in list(self.union_db.items()):
             if isinstance(type_descr, OrderedDict):
-                length = 4 + max([0] + map(lambda x: len(x), type_descr.keys()))
+                length = 4 + max([0] + [len(x) for x in list(type_descr.keys())])
             else:
                 length = len(name)
             if length > max_length: max_length = length
@@ -201,9 +201,9 @@ class TokenTypeDescriptor(TokenTypeDescriptorCore):
 
         # 
         self.__distinct_members_type_name_length_max = \
-               max([0] + map(lambda x: len(x.get_text()), self.distinct_db.values()))
+               max([0] + [len(x.get_text()) for x in list(self.distinct_db.values())])
         self.__distinct_members_variable_name_length_max = \
-               max([0] + map(lambda x: len(x), self.distinct_db.keys()))
+               max([0] + [len(x) for x in list(self.distinct_db.keys())])
         self.__type_name_length_max = \
                max(self.__distinct_members_type_name_length_max,
                    self.__union_members_type_name_length_max)
@@ -213,11 +213,11 @@ class TokenTypeDescriptor(TokenTypeDescriptorCore):
 
         # (*) Member DB: [member name] --> [type info, access info]
         db = {}
-        for name, type_code in self.distinct_db.items():
+        for name, type_code in list(self.distinct_db.items()):
             db[name] = [type_code, name]
-        for name, type_descr in self.union_db.items():
+        for name, type_descr in list(self.union_db.items()):
             if isinstance(type_descr, OrderedDict):
-                for sub_name, sub_type in type_descr.items():
+                for sub_name, sub_type in list(type_descr.items()):
                     db[sub_name] = [sub_type, "content." + name + "." + sub_name]
             else:
                 db[name] = [type_descr, "content." + name]
@@ -242,9 +242,9 @@ class TokenTypeDescriptor(TokenTypeDescriptorCore):
         return self.__member_db
 
     def get_member_access(self, MemberName):
-        assert self.__member_db.has_key(MemberName), \
+        assert MemberName in self.__member_db, \
                "Member database does not provide member name '%s'.\n" % MemberName + \
-               "Available: " + repr(self.__member_db.keys())
+               "Available: " + repr(list(self.__member_db.keys()))
         return self.__member_db[MemberName][1]
 
 class TokenTypeDescriptorManual(TokenTypeDescriptorCore):
@@ -322,15 +322,8 @@ def parse(fh):
     already_defined_list = []
     position             = fh.tell()
     sr_begin             = SourceRef.from_FileHandle(fh)
-    result               = True
-    while result == True:
-        try: 
-            # x = fh.tell(); fh.seek(x)
-            result = parse_section(fh, descriptor, already_defined_list)
-        except EndOfStreamException:
-            fh.seek(position)
-            error.error_eof("token_type", sr)
-
+    while parse_section(fh, descriptor, already_defined_list):
+        pass
         
     if not check(fh, "}"):
         fh.seek(position)
@@ -390,12 +383,12 @@ def __parse_section(fh, descriptor, already_defined_list):
     assert type(already_defined_list) == list
 
     SubsectionList = ["name", "file_name", "standard", "distinct", "union", "inheritable", "noid"] \
-                      + token_type_code_fragment_db.keys()
+                      + list(token_type_code_fragment_db.keys())
 
     position = fh.tell()
     skip_whitespace(fh)
     word = read_identifier(fh)
-    if word == "":
+    if not word:
         fh.seek(position)
         if check(fh, "}"): 
             fh.seek(position) 
@@ -418,7 +411,7 @@ def __parse_section(fh, descriptor, already_defined_list):
 
     elif word == "repetition_n":
         member_name = _assignment(fh, "repetition_n")
-        member_list = descriptor.distinct_db.keys() + descriptor.union_db.keys() + TokenType_StandardMemberList
+        member_list = list(descriptor.distinct_db.keys()) + list(descriptor.union_db.keys()) + TokenType_StandardMemberList
         error.verify_word_in_list(member_name, member_list, 
                                   "'%s' specified as repetition counter 'repetition_n'.\n" % member_name
                                   + "But, no such member exists.", fh, ExitF=True)
@@ -445,8 +438,8 @@ def __parse_section(fh, descriptor, already_defined_list):
             fh.seek(position)
             error.log("Missing closing '}' at end of token_type section '%s'." % word, fh);
 
-    elif word in token_type_code_fragment_db.keys():
-        fragment     = code_fragment.parse(fh, word, AllowBriefTokenSenderF=False)        
+    elif word in list(token_type_code_fragment_db.keys()):
+        fragment = code_fragment.parse(fh, word, AllowBriefTokenSenderF=False)        
 
         if   word == "constructor":  descriptor.constructor  = fragment
         elif word == "destructor":   descriptor.destructor   = fragment
@@ -538,7 +531,7 @@ def parse_variable_definition_list(fh, SectionName, already_defined_list, GroupF
         if len(result) == 1:
             assert isinstance(type_descriptor, OrderedDict)
             # In case of a 'combined' definition each variable needs to be validated.
-            for sub_name, sub_type in type_descriptor.items():
+            for sub_name, sub_type in list(type_descriptor.items()):
                 __validate_definition(sub_type, sub_type, already_defined_list, 
                                       StandardMembersF=False)
 
@@ -607,7 +600,7 @@ def parse_variable_definition(fh, GroupF=False, already_defined_list=[]):
                     + "The notation has to be: variable-name ':' type ';'.", fh)
 
         position = fh.tell()
-        type_str, i = read_until_letter(fh, ";", Verbose=True)
+        type_str, i, dummy = read_until_letter(fh, ";", Verbose=True)
         if i == -1: error.log("missing ';'", fh)
         type_str = type_str.strip()
 

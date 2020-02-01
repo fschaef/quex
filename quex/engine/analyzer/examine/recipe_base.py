@@ -65,7 +65,7 @@ class Recipe:
         """Iterate over all states and commands which are concerned of the
         given command type.
         """
-        for si, state in SM.states.iteritems():
+        for si, state in SM.states.items():
             for cmd in state.single_entry.get_iterable(CmdType):
                 yield si, cmd
 

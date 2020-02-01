@@ -7,8 +7,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test3, union, \
                                                            identity, \
                                                            add_more_DFAs
 if "--hwut-info" in sys.argv:
-    print "Distributivity;"
-    print "HAPPY: [0-9]+;"
+    print("Distributivity;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -27,4 +27,4 @@ def distributivity(A, B, C):
 
 test3(distributivity)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)

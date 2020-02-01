@@ -12,8 +12,8 @@ import quex.engine.state_machine.check.superset         as superset
 import quex.engine.state_machine.algorithm.beautifier   as beautifier
 
 if "--hwut-info" in sys.argv:
-    print "Complement Begin: Cut patterns from P that contain Q."
-    print "CHOICES: 0, 1, 2, 3, 4, 5;"
+    print("Complement Begin: Cut patterns from P that contain Q.")
+    print("CHOICES: 0, 1, 2, 3, 4, 5;")
     sys.exit(0)
 
 def clean(SM):
@@ -22,34 +22,34 @@ def clean(SM):
     return result
     
 def test(Original, Cutter):
-    print ("Original = " + Original).replace("\n", "\\n").replace("\t", "\\t")
-    print ("Cutter   = " + Cutter).replace("\n", "\\n").replace("\t", "\\t")
+    print(("Original = " + Original).replace("\n", "\\n").replace("\t", "\\t"))
+    print(("Cutter   = " + Cutter).replace("\n", "\\n").replace("\t", "\\t"))
     orig   = regex.do(Original, {}).extract_sm()
     cutter = regex.do(Cutter, {}).extract_sm()
     #print orig.get_string(NormalizeF=False)
     #print cutter.get_string(NormalizeF=False)
     result = clean(derived.not_in(orig, cutter))
-    print
+    print()
     if False:
         if not result.is_Empty():
-            print "superset(Original, result):           %s" % superset.do(orig, result)
+            print("superset(Original, result):           %s" % superset.do(orig, result))
         if not result.is_Empty():
             tmp = clean(intersection.do([cutter, result]))
-            print "intersection(Cutter, result) is None: %s" % tmp.is_Empty()
+            print("intersection(Cutter, result) is None: %s" % tmp.is_Empty())
         tmp = clean(union.do([orig, result]))
-        print "union(Original, result) == Original:  %s" % identity.do(tmp, orig)
-        print
-    print "result = ", result.get_string(NormalizeF=True)
+        print("union(Original, result) == Original:  %s" % identity.do(tmp, orig))
+        print()
+    print("result = ", result.get_string(NormalizeF=True))
 
     assert_considerations(orig, cutter, result)
 
 def assert_considerations(A, B, result):
-    print "#A:",      A
-    print "#result:", result
-    print "#_____"
+    print("#A:",      A)
+    print("#result:", result)
+    print("#_____")
     union_result = union.do([result, A])
-    print "#_____"
-    print "#union:", union_result
+    print("#_____")
+    print("#union:", union_result)
     assert identity.do(union.do([result, A]), A)
 
 test('[01]+', '0')

@@ -10,8 +10,8 @@ from   quex.engine.state_machine.transformation.table import EncodingTrafoByTabl
 
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Transform Codec cp037;"
-    print "CHOICES:   1, all, some;"
+    print("NumberSet: Transform Codec cp037;")
+    print("CHOICES:   1, all, some;")
     sys.exit(0)
 
 # The codec cp037 is so wonderful, because it shuffles all unicode
@@ -26,9 +26,9 @@ if "1" in sys.argv:
         y = x.clone()
         x.transform_by_table(trafo_cp037)
         x.assert_consistency()
-        print "0x%02X --> 0x%s" % (UC, x.get_string(Option="hex"))
+        print("0x%02X --> 0x%s" % (UC, x.get_string(Option="hex")))
 
-    for letter in xrange(-2, 258):
+    for letter in range(-2, 258):
         test(letter)
 
 elif "all" in sys.argv:
@@ -37,23 +37,23 @@ elif "all" in sys.argv:
     y = x.clone()
     x.transform_by_table(trafo_cp037)
     x.assert_consistency()
-    print "0x%s --> 0x%s" % (y, x.get_string(Option="hex"))
+    print("0x%s --> 0x%s" % (y, x.get_string(Option="hex")))
 
 elif "some" in sys.argv:
     x = NumberSet(Interval(0, 0x32))
     y = x.clone()
     x.transform_by_table(trafo_cp037)
     x.assert_consistency()
-    print "0x%s --> 0x%s" % (y, x.get_string(Option="hex"))
+    print("0x%s --> 0x%s" % (y, x.get_string(Option="hex")))
 
     x = NumberSet(Interval(0x42, 0x80))
     y = x.clone()
     x.transform_by_table(trafo_cp037)
     x.assert_consistency()
-    print "0x%s --> 0x%s" % (y, x.get_string(Option="hex"))
+    print("0x%s --> 0x%s" % (y, x.get_string(Option="hex")))
 
     x = NumberSet(Interval(0xA0, 0xFF))
     y = x.clone()
     x.transform_by_table(trafo_cp037)
     x.assert_consistency()
-    print "0x%s --> 0x%s" % (y, x.get_string(Option="hex"))
+    print("0x%s --> 0x%s" % (y, x.get_string(Option="hex")))

@@ -8,8 +8,8 @@ from quex.engine.misc.interval_handling import NumberSet, Interval
 from quex.constants import INTEGER_MAX
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Algebraic Relations;"
-    print "CHOICES: unary, binary;"
+    print("NumberSet: Algebraic Relations;")
+    print("CHOICES: unary, binary;")
     sys.exit()
 
 all = NumberSet.from_range(-INTEGER_MAX, INTEGER_MAX)
@@ -57,48 +57,57 @@ def symdiff(A, B):
 
 protocol = []
 X        = None
+Y        = None
 S_All    = NumberSet(Interval(-INTEGER_MAX, INTEGER_MAX))
 S_None   = NumberSet()
 
 correct_n = 0
 def equal(X_str, Y_str):
     global correct_n
-    exec("x = " + X_str.replace("All", "S_All").replace("None", "S_None"))
-    exec("y = " + Y_str.replace("All", "S_All").replace("None", "S_None"))
+
+    namespace = {
+        "inv": inv, "uni": uni, "symdiff": symdiff, "itsct": itsct, "diff": diff,
+        "X": X, "Y": Y, "protocol": protocol, "S_All": S_All, "S_None": S_None
+    }
+    exec("x = " + X_str.replace("All", "S_All").replace("None", "S_None"), namespace)
+    exec("y = " + Y_str.replace("All", "S_All").replace("None", "S_None"), namespace)
+    x, y = namespace["x"], namespace["y"]
     result = x.is_equal(y)
     assert result == True
     assert result != x.is_equal(y.get_complement(all))
     assert result != y.is_equal(x.get_complement(all))
     correct_n += 1
 
+    return
+
 def unary(TheList):
     global correct_n
     global X
     correct_n = 0
     X = NumberSet([Interval(p,q) for p,q in TheList])
-    print "# %s ---------------------" % X
-    equal("inv(inv(X))",           "X")
+    print("# %s ---------------------" % X)
+    equal("inv(inv(X))",        "X")
 
-    equal("uni(X, inv(X))", "All")
-    equal("uni(inv(X), X)", "All")
-    equal("uni(X, None)",   "X")
-    equal("uni(None, X)",   "X")
-    equal("uni(X, All)",    "All")
-    equal("uni(All, X)",    "All")
+    equal("uni(X, inv(X))",     "All")
+    equal("uni(inv(X), X)",     "All")
+    equal("uni(X, None)",       "X")
+    equal("uni(None, X)",       "X")
+    equal("uni(X, All)",        "All")
+    equal("uni(All, X)",        "All")
 
-    equal("itsct(X, inv(X))", "None")
-    equal("itsct(inv(X), X)", "None")
-    equal("itsct(X, None)",   "None")
-    equal("itsct(None, X)",   "None")
-    equal("itsct(X, All)",    "X")
-    equal("itsct(All, X)",    "X")
+    equal("itsct(X, inv(X))",   "None")
+    equal("itsct(inv(X), X)",   "None")
+    equal("itsct(X, None)",     "None")
+    equal("itsct(None, X)",     "None")
+    equal("itsct(X, All)",      "X")
+    equal("itsct(All, X)",      "X")
 
-    equal("diff(X, inv(X))", "X")
-    equal("diff(inv(X), X)", "inv(X) ")
-    equal("diff(X, None)",   "X")
-    equal("diff(None, X)",   "None")
-    equal("diff(X, All)",    "None")
-    equal("diff(All, X)",    "inv(X) ")
+    equal("diff(X, inv(X))",    "X")
+    equal("diff(inv(X), X)",    "inv(X) ")
+    equal("diff(X, None)",      "X")
+    equal("diff(None, X)",      "None")
+    equal("diff(X, All)",       "None")
+    equal("diff(All, X)",       "inv(X) ")
 
     equal("symdiff(X, inv(X))", "All")
     equal("symdiff(inv(X), X)", "All")
@@ -107,7 +116,7 @@ def unary(TheList):
     equal("symdiff(X, All)",    "inv(X)")
     equal("symdiff(All, X)",    "inv(X) ")
 
-    print "No abort --> %i x korrekt" % correct_n
+    print("No abort --> %i x korrekt" % correct_n)
     return
 
 def binary(X_ns, Y_ns):
@@ -130,7 +139,7 @@ def binary(X_ns, Y_ns):
 
     return
 
-print
+print()
 if "unary" in sys.argv:
     unary([(0,1)])
     unary([(-1,0)])
@@ -164,7 +173,7 @@ elif "binary" in sys.argv:
         result[0]  = -1
         result[-1] = field_n
 
-        for i in xrange(1, border_n):
+        for i in range(1, border_n):
             result[i+1] = i
         return result
 
@@ -204,5 +213,5 @@ elif "binary" in sys.argv:
                 if increment(cursor_1) == False:
                     break
 
-    print "No abort --> %i x korrekt" % correct_n
+    print("No abort --> %i x korrekt" % correct_n)
 

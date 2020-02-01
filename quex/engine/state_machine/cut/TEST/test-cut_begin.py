@@ -25,8 +25,8 @@ ADDITIONAL TESTS:
     () \CutBegin{Q          Q}          = \Nothing
     () \CutBegin{P          \Nothing}   = P
 
-    () \CutBegin{P          \Universal} = \Nothing
-    (not) \CutBegin{\Universal P}       = \Universal  # Does not hold 'p = 1+'
+    () \CutBegin{P          \\Universal} = \Nothing
+    (not) \CutBegin{\\Universal P}       = \\Universal  # Does not hold 'p = 1+'
     (not) \CutBegin{Q*P Q}              = Q*P        => Does not hold if P starts with Q
 
     () \Intersection{Q \CutBegin{P Q+}} = \Empty
@@ -59,8 +59,8 @@ import quex.engine.state_machine.check.superset             as superset
 import quex.engine.state_machine.algorithm.beautifier       as beautifier
 
 if "--hwut-info" in sys.argv:
-    print "Cut Begin: Cut P so that it does not start with Q."
-    print "CHOICES: 0, 0b, 1, 2, 3, 4, 5, wild;"
+    print("Cut Begin: Cut P so that it does not start with Q.")
+    print("CHOICES: 0, 0b, 1, 2, 3, 4, 5, wild;")
     sys.exit(0)
 
 def __operation(P, Q):
@@ -99,13 +99,13 @@ def test(A_txt, B_txt):
     """Performs: \CutBegin{P Q} and prints the result!
 
     """
-    print "---------------------------"
+    print("---------------------------")
 
     A, B   = parse_REs(A_txt, B_txt)
     result = core(A, B)
 
-    print
-    print "result = ", result.get_string(NormalizeF=True)
+    print()
+    print("result = ", result.get_string(NormalizeF=True))
 
 if False: # Selected Test
     dfa = DFA()
@@ -117,13 +117,13 @@ if False: # Selected Test
     if True:
         name = "DEBUG"
         Q = get_sm_shape_by_name_with_acceptance(name) 
-        print "# %s" % name, Q
+        print("# %s" % name, Q)
         cut_Q_Q = __operation(Q, Q)
         # \CutBegin{Q          Q}          = \Empty
-        print "#cut_Q_Q:", cut_Q_Q
-        print "#verdict:", cut_Q_Q.is_Nothing()
+        print("#cut_Q_Q:", cut_Q_Q)
+        print("#verdict:", cut_Q_Q.is_Nothing())
         try:    assert cut_Q_Q.is_Nothing()
-        except: print "#bad:", name
+        except: print("#bad:", name)
 
 
     sys.exit(-1)
@@ -210,6 +210,6 @@ elif "wild" in sys.argv:
         count += 1
         core(a_sm, b_sm)
 
-    print "<terminated: %i>" % count
+    print("<terminated: %i>" % count)
 
 

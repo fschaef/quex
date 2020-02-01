@@ -8,10 +8,10 @@ from quex.engine.state_machine.algorithm.nfa_to_dfa import do as nfa_to_dfa
 from quex.engine.state_machine.algorithm.hopcroft_minimization import do as hopcroft_minimization
 
 nfa = DFA()
-si_3  = 10000L
-si_2  = 10001L
-si_2b = 10001L
-si_1  = 10003L
+si_3  = 10000
+si_2  = 10001
+si_2b = 10001
+si_1  = 10003
 nfa.states[nfa.init_state_index].target_map.add_epsilon_target_state(si_3)
 nfa.states[nfa.init_state_index].target_map.add_epsilon_target_state(si_1)
 nfa.add_transition(si_1, NumberSet.from_integer(ord('a')), si_2)
@@ -24,5 +24,5 @@ nfa.states[si_3].set_acceptance(True)
 ## print nfa
 ## print "#DFA:"
 dfa = hopcroft_minimization(nfa_to_dfa(nfa))
-print dfa.get_string(NormalizeF=False)
+print(dfa.get_string(NormalizeF=False))
 

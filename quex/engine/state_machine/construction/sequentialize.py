@@ -45,7 +45,7 @@ def do(the_state_machine_list,
     #     conglomerates.
     appended_sm_list = state_machine_list[1:]
     if CloneRemainingStateMachinesF: 
-        appended_sm_list = map(lambda sm: sm.clone(), appended_sm_list)
+        appended_sm_list = [sm.clone() for sm in appended_sm_list]
 
     # (*) all but last state machine enter the subsequent one, in case of SUCCESS
     #     NOTE: The start index is unique. Therefore, one can assume that each
@@ -58,7 +58,7 @@ def do(the_state_machine_list,
         # machine via epsilon transition.
         result.mount_to_acceptance_states(appendix.init_state_index, 
                                           CancelStartAcceptanceStateF = not LeaveIntermediateAcceptanceStatesF)
-        for state_index, state in appendix.states.items():        
+        for state_index, state in list(appendix.states.items()):        
             result.states[state_index] = state # state is already cloned (if desired), so no deepcopy here
 
     # (*) double check for consistency (each target state is contained in state machine)

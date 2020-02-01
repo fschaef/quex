@@ -46,7 +46,7 @@ def prune_branches(Dfa):
             )
             done_set.update(target_si_iterable)
 
-    for si in Dfa.states.keys(): # not 'iterkeys()'
+    for si in list(Dfa.states.keys()): # not 'iterkeys()'
         if si not in done_set: Dfa.states.pop(si, None)
 
 def branches(Dfa):

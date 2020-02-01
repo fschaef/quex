@@ -109,7 +109,7 @@ class CountActionMap_Builder(object):
         def _db_to_text(title, CountOpInfoList):
             txt = "%s:\n" % title
             for character_set, info in sorted(CountOpInfoList, key=lambda x: x[0].minimum()):
-                if type(info.value) in [str, unicode]:
+                if type(info.value) in [str, str]:
                     txt += "    %s by %s\n" % (info.value, character_set.get_utf8_string())
                 else:
                     txt += "    %3i by %s\n" % (info.value, character_set.get_utf8_string())
@@ -122,7 +122,7 @@ class CountActionMap_Builder(object):
 
         txt = [
             _db_to_text(cname, count_command_info_list)
-            for cname, count_command_info_list in sorted(db_by_name.iteritems(), key=itemgetter(0))
+            for cname, count_command_info_list in sorted(iter(db_by_name.items()), key=itemgetter(0))
         ]
         return "".join(txt)
 

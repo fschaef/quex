@@ -12,8 +12,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test2, \
 import sys
 
 if "--hwut-info" in sys.argv:
-    print "Existence: Joins and Meets;"
-    print "HAPPY: [0-9]+;"
+    print("Existence: Joins and Meets;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -31,7 +31,7 @@ def join_and_meets(A, B):
 
 test2(join_and_meets)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 
 
 

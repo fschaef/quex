@@ -72,7 +72,7 @@ class Mode(BasicMode):
     """
     __mode_id_counter = 0
 
-    @typed(Name=(str,unicode), Sr=SourceRef, CaMap4RunTimeCounter=(None, CountActionMap))
+    @typed(Name=(str,str), Sr=SourceRef, CaMap4RunTimeCounter=(None, CountActionMap))
     def __init__(self, Name, Sr, 
                  PatternList, TerminalDb, ExtraAnalyzerList, IncidenceDb,
                  CaMap4RunTimeCounter, ReloadStateForward, RequiredRegisterSet,

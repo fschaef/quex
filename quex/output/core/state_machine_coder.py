@@ -4,7 +4,7 @@ import quex.output.core.mega_state.core as     mega_state_coder
 from   quex.blackboard                  import Lng
 
 from   collections import defaultdict
-from   itertools   import imap
+
 
 from   copy        import copy
 
@@ -44,7 +44,7 @@ def remaining_non_mega_state_iterable(TheAnalyzer):
                                     TheAnalyzer.non_mega_state_index_set)
     remainder    = copy(TheAnalyzer.non_mega_state_index_set)
     remainder.remove(TheAnalyzer.init_state_index)
-    for state in sorted(imap(lambda i: TheAnalyzer.state_db[i], remainder), 
+    for state in sorted(map(lambda i: TheAnalyzer.state_db[i], remainder), 
                         key=lambda s: frequency_db[s.index], reverse=True):
         yield state
 

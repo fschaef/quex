@@ -7,7 +7,7 @@ from   quex.engine.analyzer.state.entry_action    import TransitionID
 from   quex.blackboard  import setup as Setup
 from   quex.constants   import INTEGER_MAX, E_StateIndices
 
-from   itertools   import izip
+
 from   collections import defaultdict
 
 class TransitionMap(list):
@@ -129,7 +129,7 @@ class TransitionMap(list):
             door_id = te.get_door_id(StateIndex=Target, FromStateIndex=StateIndex)
             assert door_id is not None, \
                     "State %s: No DoorID for { from: %s to: %s }\nentry: %s" % \
-                    (Target, StateIndex, Target, [tid for tid, ta in te.iteritems()])
+                    (Target, StateIndex, Target, [tid for tid, ta in te.items()])
             return door_id
         
         return self.__class__.from_iterable(self, relate)
@@ -179,7 +179,7 @@ class TransitionMap(list):
 
     def is_equal(self, Other, EqualCmp=lambda x,y: x==y):
         if len(self) != len(Other):        return False
-        for x, y in izip(self, Other):
+        for x, y in zip(self, Other):
             if   x[0] != y[0]:             return False  # Interval
             elif not EqualCmp(x[1], y[1]): return False  # Target
         return True
@@ -241,7 +241,7 @@ class TransitionMap(list):
 
         max_n      = -1
         max_target = None
-        for target, n in db.iteritems():
+        for target, n in db.items():
             if n <= max_n: continue
             max_n      = n
             max_target = target
@@ -344,7 +344,7 @@ class TransitionMap(list):
         if L == 0: return
 
         if Index is None:
-            range_iterable = reversed(xrange(L))
+            range_iterable = reversed(range(L))
         else:
             assert Index >= 0  and Index < L
             range_iterable = (
@@ -352,7 +352,7 @@ class TransitionMap(list):
                         if idx >= 0 and idx < L
             )
 
-        prev_interval, prev_target = self[range_iterable.next()]
+        prev_interval, prev_target = self[next(range_iterable)]
         for i in range_iterable:
             interval, target = self[i]
             if interval.end == prev_interval.begin and prev_target == target:
@@ -531,7 +531,7 @@ class TransitionMap(list):
             return 
 
         iterable                   = iter(self)
-        prev_interval, prev_target = iterable.next()
+        prev_interval, prev_target = next(iterable)
         # No 'empty' intervals
         assert prev_interval.end > prev_interval.begin
 
@@ -558,7 +558,7 @@ class TransitionMap(list):
             assert self[-1][0].end  == Setup.lexatom.type_range.end
 
         iterable    = iter(self)
-        info        = iterable.next()
+        info        = next(iterable)
         prev_end    = info[0].end
         prev_target = info[1]
 

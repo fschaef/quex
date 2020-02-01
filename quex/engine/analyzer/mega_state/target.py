@@ -89,7 +89,7 @@ class TargetByStateKey(object):
         result.__scheme_id       = None # This is done later
         result.__uniform_door_id = UniformObject.from_2(A.__uniform_door_id, 
                                                         B.__uniform_door_id).content
-        assert isinstance(result.__uniform_door_id, (types.NoneType, DoorID))
+        assert isinstance(result.__uniform_door_id, (type(None), DoorID))
         return result
 
     @staticmethod
@@ -99,7 +99,7 @@ class TargetByStateKey(object):
         result.__scheme_id       = None
         result.__uniform_door_id = UniformObject.from_iterable(SchemeAsList).content
 
-        assert isinstance(result.__uniform_door_id, (types.NoneType, DoorID))
+        assert isinstance(result.__uniform_door_id, (type(None), DoorID))
         return result
 
     def clone_adapted_self(self, MapTransitionIdToNewDoorId):

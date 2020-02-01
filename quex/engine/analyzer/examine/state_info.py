@@ -107,7 +107,7 @@ class MouthStateInfo(StateInfo):
         RETURNS: True  -- if so.
                  False -- else.
         """
-        for recipe in self.entry_recipe_db.itervalues():
+        for recipe in self.entry_recipe_db.values():
             if recipe is None: return False
         return True
 
@@ -122,7 +122,7 @@ class MouthStateInfo(StateInfo):
                       'from_state_index' ---> OpList
         """
         result = {}
-        for predecessor_si, recipe in self.entry_recipe_db.iteritems():
+        for predecessor_si, recipe in self.entry_recipe_db.items():
             if not self.homogeneity_db[predecessor_si]:
                 result[predecessor_si] = self.recipe_type.get_Entry(recipe)
         return result
@@ -130,7 +130,7 @@ class MouthStateInfo(StateInfo):
     def __str__(self):
         txt = StateInfo.__str__(self)
         erdb_str = "".join("%s: %s\n" % (key, cmd_list) 
-                           for key, cmd_list in self.entry_recipe_db.iteritems())
+                           for key, cmd_list in self.entry_recipe_db.items())
         return "%s\nentry_recipe_db: {\n%s\n}" % (txt, erdb_str)
 
 def SnapshotSetDb(dict):
@@ -147,7 +147,7 @@ def SnapshotSetDb(dict):
         db.update(
             (variable_id, set(flatten(
                      recipe.snapshot_set_db[variable_id]
-                     for recipe in Mouth.entry_recipe_db.itervalues()))
+                     for recipe in Mouth.entry_recipe_db.values()))
             )
             for variable_id in Mouth.required_variable_set
         )

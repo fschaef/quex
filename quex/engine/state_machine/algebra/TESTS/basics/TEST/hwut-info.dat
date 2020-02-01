@@ -1,6 +1,6 @@
 DFA Algebra
 -------------------------------
-*.py
+python3 *.py
 --not test-cut_in.py debug*.py
 -------------------------------
 

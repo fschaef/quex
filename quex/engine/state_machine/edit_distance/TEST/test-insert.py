@@ -8,8 +8,8 @@ import quex.engine.state_machine.edit_distance.core        as ed
 import quex.engine.state_machine.edit_distance.TEST.helper as helper
 
 if "--hwut-info" in sys.argv:
-    print "Insert;"
-    print "CHOICES: seq-1-1, seq-1-2, seq-2-X, seq-3-X;"
+    print("Insert;")
+    print("CHOICES: seq-1-1, seq-1-2, seq-2-X, seq-3-X;")
     sys.exit()
 
 name, n_str, charset_name = sys.argv[1].split("-")

@@ -6,7 +6,7 @@ import quex.engine.misc.utf8 as utf8
 from   quex.input.regular_expression.exception  import RegularExpressionException
 from   quex.blackboard import setup as Setup
 
-import StringIO
+import io
 
 class Tracker:
     def __init__(self):
@@ -25,7 +25,7 @@ class Tracker:
         self.consider_interval(CharCode, CharCode+1)
  
 def do_string(UTF8_String):
-    return do(StringIO.StringIO(UTF8_String))
+    return do(io.StringIO(UTF8_String))
 
 class DoubleQuoteChecker:
     def __init__(self):
@@ -44,9 +44,6 @@ def do(sh):
     """Transforms an expression of the form [a-z0-9A-Z] into a NumberSet of
        code points that corresponds to the characters and character ranges mentioned.
     """
-    assert     sh.__class__.__name__ == "StringIO" \
-            or sh.__class__.__name__ == "file"
-
     def __check_letter(stream, letter):
         position = stream.tell()
         if stream.read(1) == letter: return True

@@ -77,7 +77,7 @@ class VariableDB:
         return self.__db
 
     def has_key(self, Key):
-        return self.__db.has_key(Key)
+        return Key in self.__db
 
     def __enter(self, Name, Type, ElementN, InitialValues, Condition, ConditionNegatedF, PriorityF):
         # (*) Determine unique key for Name, Condition, and ConditionNegatedF.
@@ -87,7 +87,7 @@ class VariableDB:
             key = "%s/%s" % (Condition, Name)
             if ConditionNegatedF: key = "!" + key
 
-        for v in self.__db.itervalues():
+        for v in self.__db.values():
             if v.name == Name:
                 if Condition is None: assert v.condition is None
                 else:                 assert v.condition == Condition
@@ -148,9 +148,9 @@ class VariableDB:
     def __str__(self):
         if len(self.__db) == 0:
             return ""
-        L = max([len(x) for x in self.__db.iterkeys()])
+        L = max([len(x) for x in self.__db.keys()])
         txt = []
-        for name, info in self.__db.iteritems():
+        for name, info in self.__db.items():
             txt.append("%s%s %s" % (name, " " * (L - len(name)), str(info)))
         return "".join(txt)
 

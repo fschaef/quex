@@ -33,7 +33,7 @@ class EncodingTrafo:
         which is outside the given encoding.
         """
         return any(not error_range.is_empty() 
-                   for error_range in self._error_range_by_code_unit_db.itervalues())
+                   for error_range in self._error_range_by_code_unit_db.values())
 
     def do_state_machine(self, sm):
         """Transforms a given state machine from 'Unicode Driven' to another
@@ -69,11 +69,11 @@ class EncodingTrafo:
         # NOTE: Not 'iteritems()', for some encodings intermediate states are 
         #       generated. Those shall not be subject to transformation.
         _assert_original_state_index_set = set(sm.states.keys())
-        for from_si, state in sm.states.items():
+        for from_si, state in list(sm.states.items()):
             if from_si == bad_lexatom_si: continue
             target_map = state.target_map.get_map()
 
-            for to_si, trigger_set in target_map.items():
+            for to_si, trigger_set in list(target_map.items()):
                 if to_si == bad_lexatom_si: continue
 
                 complete_f,  \
@@ -94,7 +94,7 @@ class EncodingTrafo:
             # error detection must have been implemented right then.
 
         # Verify, that original states remained in place!
-        assert _assert_original_state_index_set.issubset(sm.states.keys())
+        assert _assert_original_state_index_set.issubset(list(sm.states.keys()))
 
         sm.delete_transitions_beyond_interval(Setup.lexatom.type_range)
 
@@ -108,14 +108,14 @@ class EncodingTrafo:
 
         return all_complete_f, sm
 
-    @typed(Code=(int, long))
+    @typed(Code=(int, int))
     def do_single(self, Code): 
         """Translate a single character code from unicode to the engine's
         encoding. The result is a sequence of code values.
         """
         result = self._do_single(Code)
         assert isinstance(result, (list, tuple))
-        assert all(isinstance(x, (int, long)) for x in result)
+        assert all(isinstance(x, int) for x in result)
         return result
 
     def _add_transition_to_bad_lexatom_detector(self, target_map, BadLexatomSi, CodeUnitIndex):
@@ -140,7 +140,7 @@ class EncodingTrafo:
         self._adapt_error_ranges_to_lexatom_type_range(LexatomTypeRange)
 
     def _adapt_error_ranges_to_lexatom_type_range(self, LexatomTypeRange):
-        for error_range in self._error_range_by_code_unit_db.itervalues():
+        for error_range in self._error_range_by_code_unit_db.values():
             error_range.mask_interval(LexatomTypeRange)
 
     def hopcroft_minimization_always_makes_sense(self): 

@@ -87,14 +87,14 @@ class Entry(object):
 
     def get_transition_id_list(self, DoorId):
         return [ 
-           transition_id for transition_id, action in self.__db.iteritems()
+           transition_id for transition_id, action in self.__db.items()
                          if action.door_id == DoorId 
         ]
 
     def absorb(self, Other):
         """Absorbs all, but the 'reload transitions'.
         """
-        for tid, action in Other.__db.iteritems():
+        for tid, action in Other.__db.items():
             self.enter(tid.target_state_index, tid.source_state_index, action)
 
         if self.__largest_used_door_sub_index < Other.__largest_used_door_sub_index:
@@ -111,7 +111,7 @@ class Entry(object):
         #!! independent! Each transition must have its OWN OpList!
         #!! DO NOT EVEN THINK ABOUT DELETING THIS ASSERT
         assert all(id(TheAction.command_list) != id(action.command_list) 
-                   for transition_id, action in self.__db.iteritems())
+                   for transition_id, action in self.__db.items())
 
         trigger_id    = self.__get_trigger_id(ToStateIndex, FromStateIndex)
         transition_id = TransitionID(ToStateIndex, FromStateIndex, trigger_id)
@@ -142,7 +142,7 @@ class Entry(object):
         """Add an acceptance at the top of each accepter at every door. If there
            is no accepter in a door it is created.
         """
-        for ta in self.__db.itervalues():
+        for ta in self.__db.values():
             # Catch the accepter, if there is already one, if not create one.
             ta.command_list.access_accepter().add(AccConditionID, AcceptanceID)
 
@@ -151,14 +151,14 @@ class Entry(object):
            is no accepter in a door it is created.
         """
         cmd = Op.StoreInputPosition(AccConditionSet, PositionRegister, Offset)
-        for ta in self.__db.itervalues():
+        for ta in self.__db.values():
             ta.command_list.insert_StoreInputPositionUniquely(cmd.clone())
 
     def append_Op_on_all(self, op):
         """Add an acceptance at the top of each accepter at every door. If there
            is no accepter in a door it is created.
         """
-        for ta in self.__db.itervalues():
+        for ta in self.__db.values():
             ta.command_list.append(op)
 
     @typed(AccConditionSet=tuple)
@@ -183,14 +183,14 @@ class Entry(object):
             i -= 1
 
     def has_transition(self, ToStateIndex, FromStateIndex):
-        for key in self.__db.iterkeys():
+        for key in self.__db.keys():
             if key.target_state_index == ToStateIndex and key.source_state_index == FromStateIndex:
                 return True
         return False
 
     def has_command(self, OpId):
         assert OpId in E_Op
-        for action in self.__db.itervalues():
+        for action in self.__db.values():
             if action.command_list.has_command_id(OpId): 
                 return True
         return False
@@ -201,14 +201,14 @@ class Entry(object):
         In the frame of a CommandTree, this set is the set of 'leaf door ids'.
         """
         return set(action.door_id 
-                   for action in self.__db.itervalues()
+                   for action in self.__db.values()
                    if action.door_id is not None)
 
     def get_state_machine_entry_door_id(self):
         """RETURNS: DoorID, if the entry contains THE entry into the analyzer.
                     None, if not.
         """
-        for transition_id, action in self.__db.iteritems():
+        for transition_id, action in self.__db.items():
             if transition_id.source_state_index != E_StateIndices.BEFORE_ENTRY: 
                 continue
             assert action.door_id.door_index == E_DoorIdIndex.STATE_MACHINE_ENTRY
@@ -225,28 +225,28 @@ class Entry(object):
         actually be shared. This function does the replacement of positioning
         registers based on what is given in 'PositionRegisterMap'.
         """
-        for action in self.__db.itervalues():
+        for action in self.__db.values():
             action.command_list.replace_position_registers(PositionRegisterMap)
 
         return
 
     def delete_superfluous_commands(self):
-        for action in self.__db.itervalues():
+        for action in self.__db.values():
             action.command_list.delete_superfluous_commands()
         return
 
     def itervalues(self):
-        for ta in self.__db.itervalues():
+        for ta in self.__db.values():
             assert ta.door_id is not None, ".categorize() needs to be called before this!"
             yield ta
 
     def iteritems(self):
-        return self.__db.iteritems()
+        return iter(self.__db.items())
 
     def __setitem__(self, Key, Value):
         #!! It is ABSOLUTELY essential, that the OpList-s related to actions are
         #!! independent! Each transition must have its OWN OpList!
-        for action in self.__db.itervalues():
+        for action in self.__db.values():
             assert id(Value.command_list) != id(action.command_list)
 
         self.__db[Key] = Value
@@ -264,18 +264,18 @@ class Entry(object):
         #!! It is ABSOLUTELY essential, that the OpList-s related to actions are
         #!! independent! Each transition must have its OWN OpList!
         cmd_list_ids = [ 
-            id(action.command_list) for action in self.__db.itervalues() 
+            id(action.command_list) for action in self.__db.values() 
         ]
         assert len(cmd_list_ids) == len(set(cmd_list_ids)) # size(list) == size(unique set)
 
         work_list = [
-            (transition_id, action) for transition_id, action in self.__db.iteritems()
+            (transition_id, action) for transition_id, action in self.__db.items()
                                     if action.door_id is None
         ]
         if not work_list: return
 
         command_list_db = dict(
-            (action.command_list, action.door_id) for action in self.__db.itervalues()
+            (action.command_list, action.door_id) for action in self.__db.values()
                                                   if action.door_id is not None
         )
 
@@ -303,7 +303,7 @@ class Entry(object):
            associated with it.
         """
         check_db = {}
-        for action in self.__db.itervalues():
+        for action in self.__db.values():
             if action.door_id is None: 
                 continue
             cmp_command_list = check_db.get(action.door_id)
@@ -314,7 +314,7 @@ class Entry(object):
 
         # Some commands shall never occur more than once in a command list:
         # --> Op.unique_set
-        for transition_action in self.__db.itervalues():
+        for transition_action in self.__db.values():
             unique_found_set = set()
             for cmd in transition_action.command_list:
                 if   cmd.id not in Op.unique_set: continue
@@ -324,7 +324,7 @@ class Entry(object):
 
     def get_string(self):
         txt = []
-        for tid, ta in self.__db.iteritems():
+        for tid, ta in self.__db.items():
             txt.append("%s:%s: {\n" % (tid, ta.door_id))
             for command in ta.command_list:
                 txt.append("    " + repr(command))
@@ -337,7 +337,7 @@ class Entry(object):
 
     def __hash__(self):
         xor_sum = 0
-        for door in self.__db.itervalues():
+        for door in self.__db.values():
             xor_sum ^= hash(door.command_list)
         return xor_sum
 
@@ -384,7 +384,7 @@ class Entry(object):
             return txt
 
         result = []
-        for transition_id, door in sorted(self.__db.iteritems(),key=lambda x: x[0].source_state_index):
+        for transition_id, door in sorted(iter(self.__db.items()),key=lambda x: x[0].source_state_index):
             accept_command_list = []
             store_command_list  = []
             pcok_command_list   = []

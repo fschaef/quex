@@ -20,9 +20,6 @@ def do(sh):
       Note: The state indices are globally unique. But, they are not necessarily
             0, 1, 2, ... 
     """
-    assert     sh.__class__.__name__ == "StringIO" \
-            or sh.__class__.__name__ == "file"
-
     # resulting state machine
     result    = DFA()
     state_idx = result.init_state_index
@@ -37,9 +34,6 @@ def do(sh):
     return result
 
 def get_character_code_sequence(sh):
-    assert     sh.__class__.__name__ == "StringIO" \
-            or sh.__class__.__name__ == "file"
-
     # Only \" is a special character '"', any other backslashed character
     # remains as the sequence 'backslash' + character
     sequence = []

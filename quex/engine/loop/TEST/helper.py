@@ -62,10 +62,10 @@ def run(Executable, TestStr, FilterF=False, NextLetter="X"):
         test_string = "%s" % db.get("test_string")
         column_n    = "%s" % db.get("column_n")
         next_letter = "%s" % db.get("next_letter")
-        print "%s => real: { column_n: %s next_letter: %s; }" \
-              % (test_string, column_n, next_letter)
-        print "%s => real: { column_n: %s; next_letter: <%s>; }" \
-              % (" " * len(test_string), TestStr.find(NextLetter) + 1, NextLetter)
+        print("%s => real: { column_n: %s next_letter: %s; }" \
+              % (test_string, column_n, next_letter))
+        print("%s => real: { column_n: %s; next_letter: <%s>; }" \
+              % (" " * len(test_string), TestStr.find(NextLetter) + 1, NextLetter))
 
 ##print "#REMOVE FILES!"
     if REMOVE_FILES: os.remove("test.txt")

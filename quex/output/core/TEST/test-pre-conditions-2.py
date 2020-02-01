@@ -1,5 +1,5 @@
 #! /usr/bin/env python
-import generator_test
+from . import generator_test
 
 choice = generator_test.hwut_input("Pre Conditions: Part 2", "SAME;")
 

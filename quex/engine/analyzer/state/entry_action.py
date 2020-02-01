@@ -20,9 +20,9 @@ class TransitionID(namedtuple("TransitionID_tuple", ("target_state_index", "sour
 
     """
     def __new__(self, StateIndex, FromStateIndex, TriggerId):
-        assert isinstance(StateIndex, (int, long))     or StateIndex     in E_StateIndices
-        assert isinstance(FromStateIndex, (int, long)) or FromStateIndex in E_StateIndices
-        assert isinstance(TriggerId, (int, long))      or TriggerId      in E_TriggerIDs
+        assert isinstance(StateIndex, int)     or StateIndex     in E_StateIndices
+        assert isinstance(FromStateIndex, int) or FromStateIndex in E_StateIndices
+        assert isinstance(TriggerId, int)      or TriggerId      in E_TriggerIDs
         return super(TransitionID, self).__new__(self, StateIndex, FromStateIndex, TriggerId)
 
     def __repr__(self):

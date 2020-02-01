@@ -1,7 +1,7 @@
 expression    = "a-z"
 state machine
 ## ucs letters =  [97, 45, 122]
-init-state = 0L
+init-state = 0
 00000 == 'a' ==> 00001
       <no epsilon>
 00001 == \45 ==> 00002
@@ -13,7 +13,7 @@ init-state = 0L
 expression    = "ABCDE0-9"
 state machine
 ## ucs letters =  [65, 66, 67, 68, 69, 48, 45, 57]
-init-state = 4L
+init-state = 4
 00004 == 'A' ==> 00005
       <no epsilon>
 00005 == 'B' ==> 00006
@@ -35,7 +35,7 @@ init-state = 4L
 expression    = "ABCD\aE0-9"
 state machine
 ## ucs letters =  [65, 66, 67, 68, 7, 69, 48, 45, 57]
-init-state = 13L
+init-state = 13
 00013 == 'A' ==> 00014
       <no epsilon>
 00014 == 'B' ==> 00015
@@ -59,7 +59,7 @@ init-state = 13L
 expression    = "A-Z\n^CD"
 state machine
 ## ucs letters =  [65, 45, 90, 10, 94, 67, 68]
-init-state = 23L
+init-state = 23
 00023 == 'A' ==> 00024
       <no epsilon>
 00024 == \45 ==> 00025

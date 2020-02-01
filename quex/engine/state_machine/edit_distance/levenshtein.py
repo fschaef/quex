@@ -83,7 +83,7 @@ class LevelGrid:
         self.next_level_state_index_db = []
         prev_clone                     = Dfa
         for level in range(self.level_n+1):
-            next_level_db = get_replacement_db(prev_clone.states.iterkeys())
+            next_level_db = get_replacement_db(iter(prev_clone.states.keys()))
             if level:
                 self.next_level_state_index_db.append(next_level_db)
             else:
@@ -99,6 +99,6 @@ class LevelGrid:
 
     def __iter__(self):
         for next_level_db in self.next_level_state_index_db:
-            for si in next_level_db.iterkeys():
+            for si in next_level_db.keys():
                 yield next_level_db, si, self.dfa.states[si].target_map 
 

@@ -17,7 +17,7 @@ class TokenInfo:
 token_id_db = {}
 
 def get_used_token_id_set():
-    return [ token.number for token in token_id_db.itervalues() if token.number is not None ]
+    return [ token.number for token in token_id_db.values() if token.number is not None ]
 
 def token_id_db_enter(fh, TokenIdName, NumericValue=None):
     global token_id_db

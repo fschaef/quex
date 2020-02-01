@@ -13,10 +13,10 @@ import quex.engine.state_machine.algorithm.nfa_to_dfa     as nfa_to_dfa
 from   quex.engine.state_machine.edit_distance.TEST.helper import DFA_compare_path_iterables, DFA_compare_path_iterables_in_state_machines
 
 if "--hwut-info" in sys.argv:
-    print "NFA: Conversion to DFA (subset construction)"
+    print("NFA: Conversion to DFA (subset construction)")
     sys.exit(0)
     
-print "_______________________________________________________________________________"
+print("_______________________________________________________________________________")
 plot_txt = """
 
           .- 11 ->( 1 )-- 22 ->( 2 )
@@ -50,10 +50,10 @@ assert dfa.apply_sequence([0x11, 0x44]) is None
 assert dfa.apply_sequence([0x33, 0x44]) is not None
 assert dfa.apply_sequence([0x33, 0x66]) is not None
 assert dfa.apply_sequence([0x33, 0x22]) is None
-print plot_txt
-print dfa.get_string(NormalizeF=True, Option="hex")
+print(plot_txt)
+print(dfa.get_string(NormalizeF=True, Option="hex"))
 
-print "_______________________________________________________________________________"
+print("_______________________________________________________________________________")
 plot_txt = """
 
         ( 1 )-- 22 --->( 2 )-- 33 --->( 3 )-- 55 --->( 5 )
@@ -75,10 +75,10 @@ pl0 = sm.iterable_paths(3)
 dfa = nfa_to_dfa.do(sm)
 pl1 = dfa.iterable_paths(3)
 assert DFA_compare_path_iterables(pl0, pl1)
-print plot_txt
-print dfa.get_string(NormalizeF=True, Option="hex")
+print(plot_txt)
+print(dfa.get_string(NormalizeF=True, Option="hex"))
 
-print "_______________________________________________________________________________"
+print("_______________________________________________________________________________")
 plot_txt = """
 
           .---- 11 ---->( 1 )-- 44 --->(( 2 ))
@@ -110,13 +110,13 @@ dfa = nfa_to_dfa.do(sm.clone())
 ## Not testable, for the moment:
 ### assert DFA_compare_path_iterables_in_state_machines(sm, dfa, 3)
 
-print plot_txt
-print dfa.get_string(NormalizeF=True, Option="hex")
+print(plot_txt)
+print(dfa.get_string(NormalizeF=True, Option="hex"))
 
 for path in path_list:
-   print "[%i] %s" % (dfa.apply_sequence(path) is not None, ".".join("0x%X" % p for p in path))
+   print("[%i] %s" % (dfa.apply_sequence(path) is not None, ".".join("0x%X" % p for p in path)))
 
-print "_______________________________________________________________________________"
+print("_______________________________________________________________________________")
 plot_txt = """
 
           .---- 11 ---->( 1 )-- 44 --->(( 2 ))
@@ -145,9 +145,9 @@ path_list = [
 ]
 
 dfa = nfa_to_dfa.do(sm)
-print plot_txt
-print dfa.get_string(NormalizeF=False, Option="hex")
+print(plot_txt)
+print(dfa.get_string(NormalizeF=False, Option="hex"))
 
 for path in path_list:
-   print "[%i] %s" % (dfa.apply_sequence(path) is not None, ".".join("0x%X" % p for p in path))
+   print("[%i] %s" % (dfa.apply_sequence(path) is not None, ".".join("0x%X" % p for p in path)))
 

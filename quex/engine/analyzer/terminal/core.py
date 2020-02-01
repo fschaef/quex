@@ -34,12 +34,12 @@ from   copy  import copy
 # the input pointer to the position where the next analysis step starts.
 #__________________________________________________________________________
 class Terminal(Processor):
-    @typed(Name=(str,unicode), Code=CodeFragment)
+    @typed(Name=(str,str), Code=CodeFragment)
     def __init__(self, Code, Name, IncidenceId=None, RequiredRegisterSet=None,
                  RequiresLexemeBeginF=False, RequireLexemeTerminatingZeroF=False, 
                  dial_db=None):
         assert dial_db is not None
-        assert    isinstance(IncidenceId, long) \
+        assert    isinstance(IncidenceId, int) \
                or IncidenceId is None \
                or IncidenceId in E_IncidenceIDs
         Processor.__init__(self, index.get(), Entry(dial_db))

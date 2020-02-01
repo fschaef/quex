@@ -61,16 +61,17 @@ def do(ModePrepList):
                           SuppressCode=NotificationDB.warning_codec_error_with_non_unicode)
 
     # (*) on_n_dedent 
-    if mode.loopers.indentation_handler:
-        if not token_db.support_repetition():
-            error.warning("Option 'indentation' defined token repetition is not supported.\n" \
-                          "May be: -- Define token 'DEDENT' as '\\repeatable'.\n" 
-                          "        -- If token type is customized, define 'repetition_n = member-name'.", 
-                          mode.sr)
-        elif "DEDENT" not in token_db.token_repetition_token_id_list:   
-            error.warning("Option 'indentation' defined, but 'DEDENT' is not marked as repeatable.\n" \
-                          "May be: -- Define 'token { DEDENT \\repeatable; }'.\n",
-                          mode.sr)
+    for mode in ModePrepList:
+        if mode.loopers.indentation_handler:
+            if not token_db.support_repetition():
+                error.warning("Option 'indentation' defined token repetition is not supported.\n" \
+                              "May be: -- Define token 'DEDENT' as '\\repeatable'.\n" 
+                              "        -- If token type is customized, define 'repetition_n = member-name'.", 
+                              mode.sr)
+            elif "DEDENT" not in token_db.token_repetition_token_id_list:   
+                error.warning("Option 'indentation' defined, but 'DEDENT' is not marked as repeatable.\n" \
+                              "May be: -- Define 'token { DEDENT \\repeatable; }'.\n",
+                              mode.sr)
 
     # (*) Start mode specified?
     __start_mode(implemented_mode_name_list, mode_name_list)

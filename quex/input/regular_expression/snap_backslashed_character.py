@@ -1,5 +1,5 @@
 from quex.input.regular_expression.exception import RegularExpressionException
-from StringIO       import StringIO
+from io       import StringIO
 
 backslashed_character_db = { 
         # inside string "..." and outside 
@@ -32,14 +32,14 @@ def do(sh, ReducedSetOfBackslashedCharactersF=False, ExceptionOnNoMatchF=True, H
        RETURNS: UCS code of the interpreted character,
                 index of first element after the treated characters in the string
     """
-    assert sh.__class__ == StringIO or sh.__class__ == file
     assert type(ReducedSetOfBackslashedCharactersF) == bool 
 
     if ReducedSetOfBackslashedCharactersF:
         backslashed_character_list = [ 'a', 'b', 'f', 'n', 'r', 't', 'v', '\\', '"' ]
     else:
-        backslashed_character_list = backslashed_character_db.keys()
+        backslashed_character_list = list(backslashed_character_db.keys())
 
+    pos = sh.tell()
     tmp = sh.read(1)
     if not tmp:
         raise RegularExpressionException("End of file while parsing backslash sequence.")
@@ -47,7 +47,7 @@ def do(sh, ReducedSetOfBackslashedCharactersF=False, ExceptionOnNoMatchF=True, H
     if   tmp in backslashed_character_list: 
         return backslashed_character_db[tmp]
     elif tmp.isdigit():                     
-        sh.seek(-1,1) 
+        sh.seek(pos) 
         return __parse_octal_number(sh, 5)
     elif HexNumbersF:
         if   tmp == 'x': return __parse_hex_number(sh, 2)
@@ -56,7 +56,7 @@ def do(sh, ReducedSetOfBackslashedCharactersF=False, ExceptionOnNoMatchF=True, H
         else:
             if ExceptionOnNoMatchF:
                 raise RegularExpressionException("Backslashed '%s' is unknown to quex." % tmp)
-            sh.seek(-1, 1)
+            sh.seek(pos)
             return None
 
 def __parse_octal_number(sh, MaxL):
@@ -75,15 +75,16 @@ def __parse_base_number(sh, MaxL, DigitSet, Base, NumberName):
     """MaxL = Maximum length of number to be parsed.
     """
     number_str = ""
+    pos        = sh.tell()
     tmp        = sh.read(1)
     while tmp != "" and tmp in DigitSet:
         number_str += tmp
         if len(number_str) == MaxL: break
         tmp = sh.read(1)
     else:
-        if tmp != "": sh.seek(-1,1)
+        if tmp != "": sh.seek(pos)
         
     if number_str == "": 
         raise RegularExpressionException("Missing %s number." % NumberName)
 
-    return long(number_str, Base)
+    return int(number_str, Base)

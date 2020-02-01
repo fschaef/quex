@@ -16,8 +16,8 @@ import quex.engine.state_machine.algorithm.beautifier   as beautifier
 from   quex.engine.state_machine.core                   import DFA
 
 if "--hwut-info" in sys.argv:
-    print "Complement End: Cut patterns from P that end with Q."
-    print "CHOICES: 0, 1, 2, 3, 4, 5;"
+    print("Complement End: Cut patterns from P that end with Q.")
+    print("CHOICES: 0, 1, 2, 3, 4, 5;")
     sys.exit(0)
 
 def clean(SM):
@@ -27,8 +27,8 @@ def clean(SM):
     
 def test(A, B):
     def __core(Original, Cutter):
-        print ("Original = " + Original).replace("\n", "\\n").replace("\t", "\\t")
-        print ("Cutter   = " + Cutter).replace("\n", "\\n").replace("\t", "\\t")
+        print(("Original = " + Original).replace("\n", "\\n").replace("\t", "\\t"))
+        print(("Cutter   = " + Cutter).replace("\n", "\\n").replace("\t", "\\t"))
         orig   = regex.do(Original, {}).extract_sm()
         cutter = regex.do(Cutter, {}).extract_sm()
         #print orig.get_string(NormalizeF=False)
@@ -36,22 +36,22 @@ def test(A, B):
         # result = clean(complement_end.do(orig, cutter))
 
         result = derived.not_end(orig, cutter)
-        print
+        print()
         if not result.is_Empty():
-            print "superset(Original, result):           %s" % superset.do(orig, result)
+            print("superset(Original, result):           %s" % superset.do(orig, result))
         if not result.is_Empty():
             tmp = clean(intersection.do([cutter, result]))
-            print "intersection(Cutter, result) is None: %s" % tmp.is_Empty()
+            print("intersection(Cutter, result) is None: %s" % tmp.is_Empty())
         tmp = clean(union.do([orig, result]))
-        print "union(Original, result) == Original:  %s" % identity.do(tmp, orig)
-        print
-        print "result = ", result.get_string(NormalizeF=True)
+        print("union(Original, result) == Original:  %s" % identity.do(tmp, orig))
+        print()
+        print("result = ", result.get_string(NormalizeF=True))
 
         assert_considerations(orig, cutter, result)
 
-    print "---------------------------"
+    print("---------------------------")
     __core(A, B)
-    print
+    print()
     __core(B, A)
 
 def assert_considerations(A, B, result):

@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 sys.path.append("../../../../")
-import generator_test
+from . import generator_test
 
 choice = generator_test.hwut_input("Simple: Maximum Length Match", "SAME;")
 

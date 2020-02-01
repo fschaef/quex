@@ -39,8 +39,8 @@ source_encoding = 'utf-8'
 master_doc = 'main'
 
 # General information about the project.
-project   = u'Quex Lexical Analyzer Generator'
-copyright = u'2005-2019, Frank-Rene Schaefer; Licensing of Documentation: Creative Commons BY-NC-ND.'
+project   = 'Quex Lexical Analyzer Generator'
+copyright = '2005-2019, Frank-Rene Schaefer; Licensing of Documentation: Creative Commons BY-NC-ND.'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -176,8 +176,8 @@ latex_font_size = '12pt'
 # Grouping the document tree into LaTeX files. List of tuples
 # (source start file, target name, title, author, documentclass [howto/manual]).
 latex_documents = [
-  ('main', 'Quex.tex', ur'Documentation',
-   ur'Frank-Rene Schaefer', 'manual'),
+  ('main', 'Quex.tex', r'Documentation',
+   r'Frank-Rene Schaefer', 'manual'),
 ]
 
 # The name of an image file (relative to this directory) to place at the top of
@@ -190,7 +190,7 @@ latex_logo = "figures/logo.png"
 
 # Additional stuff for the LaTeX preamble.
 latex_preamble = """
-%% \usepackage{ucs}
+%% \\usepackage{ucs}
 """
 
 # Documents to append as an appendix to all manuals.

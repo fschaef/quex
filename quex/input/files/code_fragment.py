@@ -33,20 +33,21 @@ def parse(fh, CodeFragmentName,
 
     skip_whitespace(fh)
 
-    word = fh.read(2)
-    if word.startswith("{"):
-        if len(word) > 1: fh.seek(-1, 1) # unput the second character
+    pos0 = fh.tell()
+    first = fh.read(1)
+    if first == "{":
+        # fh.seek(pos0) 
         return __parse_normal(fh, CodeFragmentName)
 
-    elif AllowBriefTokenSenderF and word == "=>":
+    second = fh.read(1)
+    if AllowBriefTokenSenderF and first + second == "=>":
         return __parse_brief_token_sender(fh)
 
     elif not ErrorOnFailureF:
-        fh.seek(-2,1)
+        fh.seek(pos0)
         return None
     else:
-        error.log("Missing code fragment after %s definition." % CodeFragmentName, 
-                  fh)
+        error.log("Missing code fragment after %s definition." % CodeFragmentName, fh)
 
 def get_CodeUser_for_token_sending(fh, Identifier, Position, LexemeNullF, LexemeF):
     token_name = "%s%s" % (Setup.token_id_prefix_plain, Identifier)
@@ -148,11 +149,11 @@ def read_character_code(fh):
         # Get the character set related to the given name. Note, the size of the set
         # is supposed to be one.
         character_code = ucs_property_db.get_character_set("Name", ucs_name, Fh=fh)
-        if type(character_code) in [str, unicode]:
+        if type(character_code) in [str, str]:
             error.verify_word_in_list(ucs_name, ucs_property_db["Name"].code_point_db,
                                       "The string %s\ndoes not identify a known unicode character." % ucs_name, 
                                       fh)
-        elif type(character_code) not in [int, long]:
+        elif type(character_code) not in [int, int]:
             error.log("%s relates to more than one character in unicode database." % ucs_name, 
                       fh) 
         return character_code
@@ -196,8 +197,8 @@ def __parse_function_argument_list(fh, ReferenceName):
 
         if text != "": argument_list.append(text)
 
-        argument_list = map(lambda arg:    arg.strip(), argument_list)
-        argument_list = filter(lambda arg: arg != "",   argument_list)
+        argument_list = [arg.strip() for arg in argument_list]
+        argument_list = [arg for arg in argument_list if arg != ""]
         return argument_list
 
     except EndOfStreamException:
@@ -224,10 +225,10 @@ def token_id_db_verify_or_enter_token_id(fh, TokenName):
     prefix_less_TokenName = cut_token_id_prefix(TokenName, fh)
 
     # Occasionally add token id automatically to database
-    if not token_db.token_id_db.has_key(prefix_less_TokenName):
+    if prefix_less_TokenName not in token_db.token_id_db:
         # DO NOT ENFORCE THE TOKEN ID TO BE DEFINED, BECAUSE WHEN THE TOKEN ID
         # IS DEFINED IN C-CODE, THE IDENTIFICATION IS NOT 100% SAFE.
-        if TokenName in token_db.token_id_db.keys():
+        if TokenName in list(token_db.token_id_db.keys()):
             msg  = "Token id '%s' defined implicitly.\n" % TokenName
             msg += "'%s' has been defined in a token { ... } section!\n" % \
                    (Setup.token_id_prefix + TokenName)
@@ -244,7 +245,7 @@ def token_id_db_verify_or_enter_token_id(fh, TokenName):
         token_id_db_enter(fh, prefix_less_TokenName)
 
 def __create_token_sender_by_token_name(fh, TokenName, LexemeNullOnlyF=False, LexemeOnlyF=False):
-    assert type(TokenName) in (str, unicode)
+    assert type(TokenName) in (str, str)
     assert not(LexemeNullOnlyF and LexemeOnlyF)
 
     # Enter token_id into database, if it is not yet defined.

@@ -10,13 +10,13 @@ import quex.input.command_line.query as query
 
 choice_list = "PropertyList, PropertyInfo, CodecList, CodecInfo"
 if "--hwut-info" in sys.argv:
-    print "Quex Queries: Information about Properties"
-    print "CHOICES: %s;" % choice_list
+    print("Quex Queries: Information about Properties")
+    print("CHOICES: %s;" % choice_list)
     sys.exit(0)
 
 
 if len(sys.argv) < 2 or sys.argv[1] not in choice_list:
-    print "Wrong command line argument. Call with --hwut-info for further info."
+    print("Wrong command line argument. Call with --hwut-info for further info.")
     sys.exit(0)
 
 def do(simulated_argv):

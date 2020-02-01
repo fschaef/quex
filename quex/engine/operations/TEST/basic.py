@@ -37,7 +37,7 @@ from   copy        import deepcopy
 Setup.language_db = db[Setup.language]()
 
 if "--hwut-info" in sys.argv:
-    print "Command: Basic;"
+    print("Command: Basic;")
     sys.exit()
 
 dial_db = DialDB()
@@ -47,22 +47,22 @@ def test(Op):
     global missing_set
     # safeguard against double occurence
     if Op.id in missing_set: missing_set.remove(Op.id)
-    print "%s" % Op.id
-    print "   <%s>" % str(Op).replace("\n", "")
-    print "   Registers:   ", 
+    print("%s" % Op.id)
+    print("   <%s>" % str(Op).replace("\n", ""))
+    print("   Registers:   ", end=' ') 
     for register, right in sorted(Op.get_register_access_iterable()):
         txt = ""
         if right.write_f: txt += "w"
         if right.read_f:  txt += "r"
-        print "%s(%s), " % (register, txt),
-    print
+        print("%s(%s), " % (register, txt), end=' ')
+    print()
     if Op.id in _brancher_set: 
-        print "   IsBranching: True"
-    print "   Cost:        ", _cost_db[Op.id]
-    print "   C-code: {"
+        print("   IsBranching: True")
+    print("   Cost:        ", _cost_db[Op.id])
+    print("   C-code: {")
     for line in Lng.COMMAND(Op, dial_db).splitlines():
-        print "       %s" % line
-    print "   }\n"
+        print("       %s" % line)
+    print("   }\n")
 
 
 no_example_list = []
@@ -76,7 +76,7 @@ for cmd_id in sorted(E_Op, key=lambda x: "%s" % x):
         test(cmd)
 
 if no_example_list:
-    print "NO EXAMPLES FOR: {"
+    print("NO EXAMPLES FOR: {")
     for cmd_id in no_example_list:
-        print "    ", cmd_id
-    print "}"
+        print("    ", cmd_id)
+    print("}")

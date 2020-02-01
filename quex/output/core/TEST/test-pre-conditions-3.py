@@ -1,5 +1,5 @@
 #! /usr/bin/env python
-import generator_test
+from . import generator_test
 
 choice = generator_test.hwut_input("Pre Conditions: Multiple Identical Pre-Conditions", "SAME;")
 
@@ -25,8 +25,7 @@ pattern_list = [
     '[ \\t\\n]+',      
     'ABC|XYZ',          
 ]
-pattern_action_pair_list = map(lambda re: (re, re.replace("\\t", "\\\\t").replace("\\n", "\\\\n")), 
-                               pattern_list)
+pattern_action_pair_list = [(re, re.replace("\\t", "\\\\t").replace("\\n", "\\\\n")) for re in pattern_list]
 
 test_str = """
   ABChelloABCworldABCworldly

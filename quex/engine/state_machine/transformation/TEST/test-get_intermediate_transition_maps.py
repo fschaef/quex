@@ -26,8 +26,8 @@ from   quex.blackboard import setup as Setup
 Setup.bad_lexatom_detection_f = False
 
 if "--hwut-info" in sys.argv:
-    print "Interval Sequences: Iterate over bunches;"
-    print "CHOICES: 1, 2, 3, 4;"
+    print("Interval Sequences: Iterate over bunches;")
+    print("CHOICES: 1, 2, 3, 4;")
     sys.exit(0)
 
 test_i = -1
@@ -35,19 +35,19 @@ def test(Input, Index=0):
     global test_i
     test_i += 1
 
-    print "--( %i )-------------------------------------------------------" % test_i
-    print
+    print("--( %i )-------------------------------------------------------" % test_i)
+    print()
     interval_sequence_list = []
     for raw_sequence in Input:
-        print "  ", raw_sequence
+        print("  ", raw_sequence)
 
     for raw_sequence in Input:
         interval_sequence_list.append(
             [ Interval(x, y+1) for x, y in raw_sequence ]
         )
 
-    from_si = 66L
-    to_si   = 77L
+    from_si = 66
+    to_si   = 77
 
     tm_db,      \
     tm_end_inv, \
@@ -55,12 +55,12 @@ def test(Input, Index=0):
                                                      interval_sequence_list)
 
     # Insert the 'inverse end transition map' into the 'tm_db'.
-    for from_state_index, interval_list in tm_end_inv.iteritems():
+    for from_state_index, interval_list in tm_end_inv.items():
         assert to_si not in tm_db[from_state_index]
         tm_db[from_state_index] [to_si] = interval_list
 
-    print
-    print "Result:"
+    print()
+    print("Result:")
 
     worklist = [ from_si ]
     done     = set([to_si])
@@ -68,14 +68,14 @@ def test(Input, Index=0):
         si = worklist.pop()
         tm = tm_db.pop(si)
         done.add(si)
-        for target_si, interval_list in sorted(tm.iteritems()):
+        for target_si, interval_list in sorted(tm.items()):
             if target_si not in done: worklist.append(target_si)
             if si        == from_si: si        = "B"
             if target_si == to_si:   target_si = "E"
-            print "   (%s)-- %s -->(%s)" % (si, interval_list, target_si)
+            print("   (%s)-- %s -->(%s)" % (si, interval_list, target_si))
 
     
-    print
+    print()
 
 if "1" in sys.argv:
     isl = [

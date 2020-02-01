@@ -16,8 +16,8 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_name", "line_n", "mode_name
     _______________________________________________________________________________
     """
     def __new__(self, FileName="<default>", LineN=0, ModeName=""):
-        assert isinstance(FileName, (str, unicode))
-        assert isinstance(LineN, (int, long))
+        assert isinstance(FileName, str)
+        assert isinstance(LineN, int)
         return super(SourceRef, self).__new__(self, FileName, LineN, ModeName)
 
     @staticmethod
@@ -66,20 +66,20 @@ class CodeFragment(object):
     or is a default setting.
     """
     __slots__ = ("__code", "__source_reference")
-    @typed(Code=(list, str, unicode, types.NoneType), SourceReference=SourceRef)
+    @typed(Code=(list, str, str, type(None)), SourceReference=SourceRef)
     def __init__(self, Code=None, SourceReference=SourceRef_VOID):
         # Elements of 'Code' shall not be lists.
         assert not isinstance(Code, list) or none_isinstance(Code, list)
 
         if   Code is None:                     self.__code = []
-        elif isinstance(Code, (str, unicode)): self.__code = [ Code ]
+        elif isinstance(Code, str): self.__code = [ Code ]
         else:                                  self.__code = Code
 
         self.__source_reference = SourceReference
 
     def __check_code(self, condition):
         for string in self.get_code():
-            if not isinstance(string, (str, unicode)): continue
+            if not isinstance(string, str): continue
             elif condition(string):                    return True
         return False
 
@@ -119,7 +119,7 @@ class CodeFragment(object):
         May contain annotations to the code may by the derived class.
         """
         code = self.get_code()
-        assert all_isinstance(code, (str, unicode))
+        assert all_isinstance(code, (str, str))
         return "".join(code)
 
     def get_pure_text(self):
@@ -127,7 +127,7 @@ class CodeFragment(object):
 
         The returned text is free from any annotations.
         """
-        assert all_isinstance(self.__code, (str, unicode))
+        assert all_isinstance(self.__code, (str, str))
         return "".join(self.__code)
 
     def requires_lexeme_begin_f(self, Lng):            

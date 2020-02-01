@@ -1,22 +1,22 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 import quex.input.regular_expression.engine as     core
-from   StringIO                             import StringIO
+from   io                             import StringIO
 
 if "--hwut-info" in sys.argv:
-    print "Longest path to first acceptance;"
-    print "CHOICES: Sequences, Alternatives, Repetitions, Wild;"
+    print("Longest path to first acceptance;")
+    print("CHOICES: Sequences, Alternatives, Repetitions, Wild;")
     sys.exit(0)
     
 def test(TestString):
     TestString = TestString.replace("\n", "\\n").replace("\t", "\\t")
     TestString = "%s" % TestString
-    print ("RE:     " + TestString).replace("\n", "\\n").replace("\t", "\\t")
+    print(("RE:     " + TestString).replace("\n", "\\n").replace("\t", "\\t"))
     sm = core.do(TestString, {}, AllowNothingIsNecessaryF=True).extract_sm()
-    print ("result: %s" % sm.longest_path_to_first_acceptance())
+    print(("result: %s" % sm.longest_path_to_first_acceptance()))
 
 if "Sequences" in sys.argv:
     test('A')

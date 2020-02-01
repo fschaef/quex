@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 import os
-from StringIO import StringIO
+from io import StringIO
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from quex.engine.misc.interval_handling  import Interval, NumberSet
@@ -10,15 +10,15 @@ from quex.input.regular_expression.engine import _macro_parse_argument_setting
 from quex.output.syntax_elements          import Argument
 
 if "--hwut-info" in sys.argv:
-    print "Section 'define': parse macro argument setting."
-    print "CHOICES: integer-good, set-good, dfa-good, miss-typed;"
+    print("Section 'define': parse macro argument setting.")
+    print("CHOICES: integer-good, set-good, dfa-good, miss-typed;")
     sys.exit(0)
 
 def test(TestString, PatternDict, VariableList):
-    print "_____________________________________________________________"
-    print "expression:    '%s'" % TestString 
-    print "variable_list: [" + "; ".join("%s %s=%s" % (x.type, x.name, x.default) for x in VariableList) + ";]"
-    print
+    print("_____________________________________________________________")
+    print("expression:    '%s'" % TestString) 
+    print("variable_list: [" + "; ".join("%s %s=%s" % (x.type, x.name, x.default) for x in VariableList) + ";]")
+    print()
     try:
         result = _macro_parse_argument_setting(StringIO(TestString), 
                                                VariableList, 
@@ -26,11 +26,11 @@ def test(TestString, PatternDict, VariableList):
                                                PatternDict)
     except:
         return
-    for name, value in sorted(result.iteritems()):
-        print "%s: {" % name
-        print "\n".join("    %s" % x for x in repr(value).split("\n"))
-        print "}"
-    print
+    for name, value in sorted(result.items()):
+        print("%s: {" % name)
+        print("\n".join("    %s" % x for x in repr(value).split("\n")))
+        print("}")
+    print()
 
 if "integer-good" in sys.argv:
     test('}',     {}, [ Argument("integer", "x", 5555) ])

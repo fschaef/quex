@@ -12,8 +12,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test3, \
 import sys
 
 if "--hwut-info" in sys.argv:
-    print "Transitivity;"
-    print "HAPPY: [0-9]+;"
+    print("Transitivity;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -31,6 +31,6 @@ def transitivity(A, B, C):
 sample_DFAs(2)
 test3(transitivity)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 
 

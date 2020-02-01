@@ -163,7 +163,7 @@ class Pattern_Prep(object):
         # post-conditioned. Post-conditioning via the backward search is a different 
         # ball-game.
         assert not any(state.input_position_store_f() and state.is_acceptance()
-                       for state in self.__sm.states.values())
+                       for state in list(self.__sm.states.values()))
 
         if not self.__sm.has_acceptance_state() and not AllowEmptyF:
             error.log("Pattern has no acceptance state and can never match.\n" + \

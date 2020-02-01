@@ -13,19 +13,19 @@ Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "Operations;"
-    print "CHOICES: special, 0, 1, 2, 3;"
+    print("Operations;")
+    print("CHOICES: special, 0, 1, 2, 3;")
     sys.exit(0)
     
 def test(TestString):
-    print "-------------------------------------------------------------------"
-    print "expression    = \"" + TestString + "\""
+    print("-------------------------------------------------------------------")
+    print("expression    = \"" + TestString + "\"")
     try: 
         sm = core.do(TestString, {}, AllowNothingIsNecessaryF=True)
-        print "state machine\n", sm 
+        print("state machine\n", sm) 
 
-    except RegularExpressionException, x:
-        print x._message
+    except RegularExpressionException as x:
+        print(x._message)
     except:
         pass
 

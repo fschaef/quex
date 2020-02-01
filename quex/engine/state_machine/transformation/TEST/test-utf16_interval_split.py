@@ -8,8 +8,8 @@ import quex.engine.state_machine.transformation.utf16_state_split as trafo
 from   quex.engine.state_machine.transformation.utf16_state_split import unicode_to_utf16
 
 if "--hwut-info" in sys.argv:
-    print "UTF16 Split: Contigous Word Sequence Ranges"
-    print "CHOICES: 1, 2, 3, 4, 5;"
+    print("UTF16 Split: Contigous Word Sequence Ranges")
+    print("CHOICES: 1, 2, 3, 4, 5;")
     sys.exit(0)
 
 def pretty_sequence(Value):
@@ -20,31 +20,31 @@ def pretty_sequence(Value):
     
 def test(Begin, End):
     X = Interval(Begin, End)
-    print "-------------------------"
-    print "Interval:     " + X.get_string(Option="hex")
-    print "   .front --> " + pretty_sequence(X.begin)
-    print "   .back  --> " + pretty_sequence(X.end - 1)
-    print
+    print("-------------------------")
+    print("Interval:     " + X.get_string(Option="hex"))
+    print("   .front --> " + pretty_sequence(X.begin))
+    print("   .back  --> " + pretty_sequence(X.end - 1))
+    print()
 
     x0, list1 = trafo._get_contigous_intervals(X)
-    print "Result:"
-    print "   Interval < 0x10000:    ", 
-    if x0 is not None: print "%s" % x0.get_string(Option="hex")
-    else:          print "None"
-    print "   Intervals >= 0x10000:  ",
+    print("Result:")
+    print("   Interval < 0x10000:    ", end=' ') 
+    if x0 is not None: print("%s" % x0.get_string(Option="hex"))
+    else:          print("None")
+    print("   Intervals >= 0x10000:  ", end=' ')
     
-    if list1 is None: print "None"
+    if list1 is None: print("None")
     else:
-        print
+        print()
         previous_end = list1[0].begin
         for interval in list1:
-            print "      %s " % interval.get_string(Option="hex")
+            print("      %s " % interval.get_string(Option="hex"))
 
             # All sub intervals must be adjacent
             assert interval.begin == previous_end
 
-            print "         .front --> " + pretty_sequence(interval.begin)
-            print "         .back  --> " + pretty_sequence(interval.end - 1)
+            print("         .front --> " + pretty_sequence(interval.begin))
+            print("         .back  --> " + pretty_sequence(interval.end - 1))
             previous_end = interval.end
 
         # The whole interval has been spanned

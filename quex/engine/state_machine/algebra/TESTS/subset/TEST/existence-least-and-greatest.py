@@ -12,8 +12,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test1, \
 import sys
 
 if "--hwut-info" in sys.argv:
-    print "Existence: Least and Greatest;"
-    print "HAPPY: [0-9]+;"
+    print("Existence: Least and Greatest;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -28,7 +28,7 @@ def least_and_greatest(A):
 add_more_DFAs()
 test1(least_and_greatest)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 
 
 

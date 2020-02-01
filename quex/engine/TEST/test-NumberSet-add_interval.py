@@ -8,7 +8,7 @@ sys.path.append(os.environ["QUEX_PATH"])
 from quex.engine.misc.interval_handling import Interval, NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Add Interval"
+    print("NumberSet: Add Interval")
     sys.exit(0)
 
 def test(Comment, A, B, ViceVersaF=True):
@@ -17,18 +17,18 @@ def test(Comment, A, B, ViceVersaF=True):
     def __do_this(A, B):
         interval_list = B.get_intervals()
         for interval in interval_list:
-            print "#"
-            print "#  A                 = " + repr(A)
-            print "#  B                 = " + repr(interval)
+            print("#")
+            print("#  A                 = " + repr(A))
+            print("#  B                 = " + repr(interval))
             X = deepcopy(A)
             safe = Interval(interval.begin, interval.end)
             X.add_interval(safe)
             X.assert_consistency()
             safe.begin = 7777
             safe.end   = 0000
-            print "#  A.add_interval(B) = " + repr(X) 
+            print("#  A.add_interval(B) = " + repr(X)) 
 
-    print "#\n# " + Comment + "_" * (80 - len(Comment))
+    print("#\n# " + Comment + "_" * (80 - len(Comment)))
     __do_this(A, B)
     if ViceVersaF: __do_this(B, A)
 

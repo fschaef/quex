@@ -20,7 +20,7 @@ def do(TheAnalyzer, CompressionType, AvailableStateIndexSet):
     depth_db = TheAnalyzer.get_depth_db()
 
     iterable_state_indices = (                                                \
-        i for i in TheAnalyzer.state_db.iterkeys()                            \
+        i for i in TheAnalyzer.state_db.keys()                            \
         if i in AvailableStateIndexSet and i != TheAnalyzer.init_state_index \
     )
 
@@ -65,7 +65,7 @@ def CharacterPathList_find(analyzer, StateIndex, CompressionType, AvailableState
     target_map     = fsm_state.map_target_index_to_character_set
     transition_map = fsm_state.transition_map 
 
-    for target_idx, trigger_set in target_map.iteritems():
+    for target_idx, trigger_set in target_map.items():
         if   target_idx not in AvailableStateIndexSet: continue # fsm_state is not an option.
         elif target_idx == StateIndex:                 continue # Recursion! Do not go further!
 
@@ -136,7 +136,7 @@ class PathFinder(TreeWalker):
 
         # BRANCH __________________________________________________________
         sub_list = []
-        for target_index, trigger_set in fsm_state.map_target_index_to_character_set.iteritems():
+        for target_index, trigger_set in fsm_state.map_target_index_to_character_set.items():
             if target_index not in self.available_set: continue
 
             # Only single character transitions can be element of a path.

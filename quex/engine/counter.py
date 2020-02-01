@@ -28,7 +28,7 @@ from   quex.constants  import E_CharacterCountType, \
                               E_R
 from   collections     import namedtuple, defaultdict
 from   operator        import itemgetter
-from   itertools       import izip
+
 
 cc_type_db = {
     "columns":  E_CharacterCountType.COLUMN,
@@ -36,7 +36,7 @@ cc_type_db = {
     "grid":     E_CharacterCountType.GRID,
 }
 
-cc_type_name_db = dict((value, key) for key, value in cc_type_db.iteritems())
+cc_type_name_db = dict((value, key) for key, value in cc_type_db.items())
 
 count_operation_db_without_reference = {
     E_CharacterCountType.COLUMN: lambda Parameter, Dummy=None, Dummy2=None: [
@@ -210,7 +210,7 @@ class CountActionMap(list):
     def is_equal(self, Other):
         if len(self) != len(Other):
             return False
-        for x, y in izip(self, Other):
+        for x, y in zip(self, Other):
             x_number_set, x_count_action = x
             y_number_set, y_count_action = y
             if not x_number_set.is_equal(y_number_set):
@@ -223,7 +223,7 @@ class CountActionMap(list):
         def _db_to_text(title, CountCmdInfoList):
             txt = "%s:\n" % title
             for character_set, info in sorted(CountCmdInfoList, key=lambda x: x[0].minimum()):
-                if type(info.value) in [str, unicode]:
+                if type(info.value) in [str, str]:
                     txt += "    %s by %s\n" % (info.value, character_set.get_utf8_string())
                 else:
                     txt += "    %3i by %s\n" % (info.value, character_set.get_utf8_string())
@@ -236,7 +236,7 @@ class CountActionMap(list):
 
         txt = [
             _db_to_text(cname, count_command_info_list)
-            for cname, count_command_info_list in sorted(db_by_name.iteritems(), key=itemgetter(0))
+            for cname, count_command_info_list in sorted(iter(db_by_name.items()), key=itemgetter(0))
         ]
         return "".join(txt)
 

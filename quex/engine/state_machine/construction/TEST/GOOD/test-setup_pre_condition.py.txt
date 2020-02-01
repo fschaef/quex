@@ -1,26 +1,26 @@
 -------------------------------------------------------------------------------
-EXPRESSION =  init-state = 0L
+EXPRESSION =  init-state = 0
 00000 
      == 'a' ==> 00001
     
 00001 A
     
 
-PRE-CONDITION =  init-state = 0L
+PRE-CONDITION =  init-state = 0
 00000 
      == ';' ==> 00001
     
 00001 A
     
 
-with pre-context =  init-state = 0L
+with pre-context =  init-state = 0
 00000 
      == 'a' ==> 00001
     
 00001 A(pre=5)
     
 
-inverse pre-context =  init-state = 0L
+inverse pre-context =  init-state = 0
 00000 
      == ';' ==> 00001
     
@@ -28,7 +28,7 @@ inverse pre-context =  init-state = 0L
     
 
 -------------------------------------------------------------------------------
-EXPRESSION =  init-state = 0L
+EXPRESSION =  init-state = 0
 00000 
      == ['a', 'g'] ==> 00001
     
@@ -42,7 +42,7 @@ EXPRESSION =  init-state = 0L
 00003 A
     
 
-PRE-CONDITION =  init-state = 0L
+PRE-CONDITION =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -55,7 +55,7 @@ PRE-CONDITION =  init-state = 0L
 00003 A
     
 
-with pre-context =  init-state = 0L
+with pre-context =  init-state = 0
 00000 
      == ['a', 'g'] ==> 00001
     
@@ -69,7 +69,7 @@ with pre-context =  init-state = 0L
 00003 A(pre=3)
     
 
-inverse pre-context =  init-state = 0L
+inverse pre-context =  init-state = 0
 00000 
      == 'c' ==> 00001
     

@@ -11,29 +11,29 @@ import quex.engine.analyzer.trace_analysis.position_register_map as position_reg
 import quex.engine.analyzer.engine_supply_factory as     engine
 from   quex.constants                             import  E_TransitionN
 from   operator import itemgetter
-import help
+from . import help
 
 if "--hwut-info" in sys.argv:
-    print "Position Register vs. Post-Context and Last Acceptance"
-    print "CHOICES: 0, 1, 2, 3, 4, 5;"
+    print("Position Register vs. Post-Context and Last Acceptance")
+    print("CHOICES: 0, 1, 2, 3, 4, 5;")
     sys.exit()
 
 
 if "0" in sys.argv:
-    print "No Post Context at all"
-    print "(no output is good output)"
+    print("No Post Context at all")
+    print("(no output is good output)")
     pattern_list = [
         'a',        
     ]
 elif "1" in sys.argv:
-    print "Last Acceptance / Post-Context-ID 'None'"
+    print("Last Acceptance / Post-Context-ID 'None'")
     pattern_list = [
         'a+',        
         '[ab]+cd',        
     ]
 
 elif "2" in sys.argv:
-    print "All Post-Contexts are Combinable"
+    print("All Post-Contexts are Combinable")
     pattern_list = [
         'a+',        
         '[ab]+cd',        
@@ -42,7 +42,7 @@ elif "2" in sys.argv:
         'e/y+z',
     ]
 elif "3" in sys.argv:
-    print "Two Registers"
+    print("Two Registers")
     pattern_list = [
         'a+',        
         '[ab]+cd',        
@@ -50,7 +50,7 @@ elif "3" in sys.argv:
         'b/y+z',
     ]
 elif "4" in sys.argv:
-    print "All store at the same state => use same register."
+    print("All store at the same state => use same register.")
     pattern_list = [
         'a/c/a+z',
         'b/c/a+z',
@@ -58,7 +58,7 @@ elif "4" in sys.argv:
         'd/c/a+z',
     ]
 elif "5" in sys.argv:
-    print "12 Cases store at 4 places => 4 registers."
+    print("12 Cases store at 4 places => 4 registers.")
     pattern_list = [
         '0/c/a+z',
         '1/c/a+z',
@@ -77,15 +77,15 @@ else:
 
 sm = help.prepare(pattern_list)
 
-print "DFA _____________________________________"
-print sm.get_string(OriginalStatesF=False)
+print("DFA _____________________________________")
+print(sm.get_string(OriginalStatesF=False))
 
 # For DEBUG purposes: specify 'DRAW' on command line (in sys.argv)
 help.if_DRAW_in_sys_argv(sm)
 
 analyzer = FSM_Builder.do(sm, engine.FORWARD, dial_db=DialDB())
 
-print "Positioning Info __________________________________"
+print("Positioning Info __________________________________")
 position_register_map.print_this(analyzer)
-for post_context_id, array_index in sorted(analyzer.position_register_map.iteritems()):
-    print "   %s: %i" % (repr(post_context_id), array_index)
+for post_context_id, array_index in sorted(analyzer.position_register_map.items()):
+    print("   %s: %i" % (repr(post_context_id), array_index))

@@ -7,11 +7,11 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 import quex.input.regular_expression.engine            as     regex
 import quex.engine.state_machine.cut.stem_and_branches as     stem_and_branches
 from   quex.constants                                  import E_InputActions
-import help
+from . import help
 
 if "--hwut-info" in sys.argv:
-    print "Track Analyzis: With Post-Contexts;"
-    print "CHOICES: 3, 4, 5, 6, 7, 8, 9, 10;"
+    print("Track Analyzis: With Post-Contexts;")
+    print("CHOICES: 3, 4, 5, 6, 7, 8, 9, 10;")
     sys.exit()
 
 if   "3" in sys.argv:

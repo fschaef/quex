@@ -47,15 +47,15 @@ from   itertools import chain
 from   os        import system
 import codecs
 import subprocess
-from   StringIO  import StringIO
+from   io  import StringIO
 
 Setup.language_db = languages.db["C"]()
 
 if "--hwut-info" in sys.argv:
     # Information for HWUT
     #
-    print "Character Counter: Default Implementation"
-    print "CHOICES: " \
+    print("Character Counter: Default Implementation")
+    print("CHOICES: " \
           "ascii-1, ascii-1-wo-ReferenceP, " \
           "utf_16_le-1, utf_16_le-1-wo-ReferenceP, " \
           "utf_16_le-2, utf_16_le-2-wo-ReferenceP, " \
@@ -64,8 +64,8 @@ if "--hwut-info" in sys.argv:
           "utf_8-1, utf_8-1-wo-ReferenceP, "   \
           "utf_8-2, utf_8-2-wo-ReferenceP, "   \
           "utf_8-3, utf_8-3-wo-ReferenceP, "   \
-          "utf_8-4, utf_8-4-wo-ReferenceP;"  
-    print "SAME;"
+          "utf_8-4, utf_8-4-wo-ReferenceP;")  
+    print("SAME;")
     sys.exit(0)
 
 test_template_list = [
@@ -104,7 +104,7 @@ test_template_list = [
 
 # default: trivial identity association
 trivial_db = { 
-    "a": u"a", "b": u"b", "c": u"c", "d": u"d", "\n": u"\n", "\t": u"\t" 
+    "a": "a", "b": "b", "c": "c", "d": "d", "\n": "\n", "\t": "\t" 
 } 
 
 def get_test_string_list(Codec, CodeUnitsPerCharacter):
@@ -113,23 +113,23 @@ def get_test_string_list(Codec, CodeUnitsPerCharacter):
     """
     db = get_letter_db(Codec, CodeUnitsPerCharacter)
     test_string_list = [
-        u"".join(db[letter] for letter in test_string_template)
+        "".join(db[letter] for letter in test_string_template)
         for test_string_template in test_template_list
     ]
-    return db.values(), test_string_list
+    return list(db.values()), test_string_list
 
 def get_letter_db(Codec, CodeUnitsPerCharacter):
     global trivial_db
     if Codec == "utf_8":
         code_unit_size = 1 # [byte]
         if   CodeUnitsPerCharacter == 1: db = {}
-        elif CodeUnitsPerCharacter == 2: db = { "a": u"ا", "b": u"ب", "c": u"ت", "d": u"ى" }  # 2 byte letters
-        elif CodeUnitsPerCharacter == 3: db = { "a": u"", "b": u"", "c": u"", "d": u"" }  # 3 byte letters
-        elif CodeUnitsPerCharacter == 4: db = { "a": u"𐅃", "b": u"𐅄", "c": u"𐅅", "d": u"𐅆" }  # 4 word letters
+        elif CodeUnitsPerCharacter == 2: db = { "a": "ا", "b": "ب", "c": "ت", "d": "ى" }  # 2 byte letters
+        elif CodeUnitsPerCharacter == 3: db = { "a": "", "b": "", "c": "", "d": "" }  # 3 byte letters
+        elif CodeUnitsPerCharacter == 4: db = { "a": "𐅃", "b": "𐅄", "c": "𐅅", "d": "𐅆" }  # 4 word letters
     elif Codec == "utf_16_le":
         code_unit_size = 2 # [byte]
         if   CodeUnitsPerCharacter == 1: db = {}
-        elif CodeUnitsPerCharacter == 2: db = { "a": u"𐅃", "b": u"𐅄", "c": u"𐅅", "d": u"𐅆" } # 2 word letters
+        elif CodeUnitsPerCharacter == 2: db = { "a": "𐅃", "b": "𐅄", "c": "𐅅", "d": "𐅆" } # 2 word letters
     elif Codec == "utf_32_le":
         code_unit_size = 4 # [byte]
         db             = {}
@@ -137,7 +137,7 @@ def get_letter_db(Codec, CodeUnitsPerCharacter):
         code_unit_size = 1 # [byte]
         db             = {}
 
-    for letter, replacement in trivial_db.iteritems():
+    for letter, replacement in trivial_db.items():
         if letter not in db: db[letter] = replacement
 
     return db
@@ -214,18 +214,18 @@ def get_test_application(encoding, ca_map):
                   + " -o test" 
                   # + " -DDEF_DEBUG_TRACE " 
 
-    print "## %s" % compile_str            
+    print("## %s" % compile_str)            
     os.system(compile_str)
 
 def run(Codec, TestStringList):
     for i, test_str in enumerate(TestStringList):
         # if i != 27: continue
         write_test_string(test_str, Codec)
-        print "-------------------------------------------------"
-        test_str_display = test_str.replace(u"\t", u"\\t").replace(u"\n", u"\\n").encode("utf8")
-        print "(%2i) Test String (template): [%s]" % (i, test_template_list[i].replace("\t", "\\t").replace("\n", "\\n"))
-        print "## %s" % test_str_display
-        print
+        print("-------------------------------------------------")
+        test_str_display = test_str.replace("\t", "\\t").replace("\n", "\\n").encode("utf8")
+        print("(%2i) Test String (template): [%s]" % (i, test_template_list[i].replace("\t", "\\t").replace("\n", "\\n")))
+        print("## %s" % test_str_display)
+        print()
         sys.stdout.flush()
         subprocess.call("./test")
 
@@ -243,15 +243,15 @@ def determine_ca_map(without_reference_p_f, UsedCharacterSet):
         """
         verdict_f = False
     else:
-        all_character_str = u"".join(UsedCharacterSet).replace("\n", "").replace("\t", "")
-        spec_txt = u"""
+        all_character_str = "".join(UsedCharacterSet).replace("\n", "").replace("\t", "")
+        spec_txt = """
            [\\n]   => lines 1;
            [\\t]   => grid 4;
            [%s]    => columns 1;
            \\else   => columns 1;>
         """ % all_character_str
 
-    fh      = StringIO(spec_txt.encode("utf8"))
+    fh      = StringIO(bytes(spec_txt.encode("utf8")))
     fh.name = "<string>"
     ca_map  = counter.parse_CountActionMap(fh)
 
@@ -295,7 +295,7 @@ run(encoding, test_string_list)
 # Clean up ____________________________________________________________________
 #
 if False:
-    print "#not remove files"
+    print("#not remove files")
 else:
     os.remove("data/input.txt")
     os.remove("test")

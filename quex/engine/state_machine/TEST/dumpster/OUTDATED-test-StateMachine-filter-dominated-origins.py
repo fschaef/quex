@@ -12,7 +12,7 @@ import quex.engine.state_machine.construction.repeat as repeat
 import quex.engine.state_machine.algorithm.beautifier as beautifier
 
 if "--hwut-info" in sys.argv:
-    print "Ranking of state machines: Filter dominated origins"
+    print("Ranking of state machines: Filter dominated origins")
     sys.exit(0)
 
 #----------------------------------------------------------------------------------------    
@@ -34,7 +34,7 @@ sm = beautifier.do(sm)
 #----------------------------------------------------------------------------------------    
 # (*) create some priorities in between the patterns    
 def add_priority(A, B):
-    print "priority: %s > %s" % (repr(A.get_id()), repr(B.get_id()))    
+    print("priority: %s > %s" % (repr(A.get_id()), repr(B.get_id())))    
     state_machine_ranking_db_register(A.get_id(), B.get_id())
     
 add_priority(sm3, sm0)
@@ -46,8 +46,8 @@ add_priority(sm0, sm1)
 # to see if it confuses the algo. The additional states lie beyond
 # 1000 so that they do not interfer with the original ones    
 for i in range(10):
-    X0 = long(random() * 10) + 1000    
-    X1 = long(random() * 10) + 1000    
+    X0 = int(random() * 10) + 1000    
+    X1 = int(random() * 10) + 1000    
     try:    state_machine_ranking_db_register(X0, X1)
     except: pass
     try:    state_machine_ranking_db_register(A, X0)
@@ -57,20 +57,20 @@ for i in range(10):
     try:    state_machine_ranking_db_register(E, X0)
     except: pass
 
-print "---------------------------------------------------------------------"
-print "(1) state machine with all its single entry command information"    
-print
-for state_idx, state in sm.states.items():
+print("---------------------------------------------------------------------")
+print("(1) state machine with all its single entry command information")    
+print()
+for state_idx, state in list(sm.states.items()):
     acceptance_mark = " "
     if state.is_acceptance(): acceptance_mark = "*"
-    print ("[%s]%s <~ " % (repr(state_idx), acceptance_mark)) + repr(state.single_entry.get_list()).replace("L", "")
-print "---------------------------------------------------------------------"
-print "(2) state machine with without single entry commands"    
-print
+    print(("[%s]%s <~ " % (repr(state_idx), acceptance_mark)) + repr(state.single_entry.get_list()).replace("L", ""))
+print("---------------------------------------------------------------------")
+print("(2) state machine with without single entry commands")    
+print()
 sm.filter_dominated_origins()
-for state_idx, state in sm.states.items():
+for state_idx, state in list(sm.states.items()):
     acceptance_mark = " "
     if state.is_acceptance(): acceptance_mark = "*"
-    print ("[%s]%s <~ " % (repr(state_idx), acceptance_mark)) + repr(state.single_entry.get_list()).replace("L", "")
-print "---------------------------------------------------------------------"
+    print(("[%s]%s <~ " % (repr(state_idx), acceptance_mark)) + repr(state.single_entry.get_list()).replace("L", ""))
+print("---------------------------------------------------------------------")
 

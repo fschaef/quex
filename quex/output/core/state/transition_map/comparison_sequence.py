@@ -73,7 +73,7 @@ class ComparisonSequence(object):
             starting with 'Index'.
             """
             previous = None
-            for target in (tm[i][1] for i in xrange(Index, len(tm), 2)):
+            for target in (tm[i][1] for i in range(Index, len(tm), 2)):
                 if   previous is None:   previous = target
                 elif previous != target: return False
             return True
@@ -81,19 +81,19 @@ class ComparisonSequence(object):
         def detect_b(tm, Index):
             """Detect whether every second interval is of size '1'.
             """
-            for interval in (tm[i][0] for i in xrange(Index, len(tm), 2)):
+            for interval in (tm[i][0] for i in range(Index, len(tm), 2)):
                 if interval.size() != 1: return False
             return True
 
         # First, check for the even sequence since it is preferable.
         if detect_a(tm, 0) and detect_b(tm, 1):
             # Delete the even intervals
-            return [ tm[i] for i in xrange(1, len(tm), 2) ], \
+            return [ tm[i] for i in range(1, len(tm), 2) ], \
                    (None, tm[0][1])  # The 'else' interval
 
         # Second, check the odd sequence.
         elif detect_a(tm, 1) and detect_b(tm, 0):
-            return [ tm[i] for i in xrange(0, len(tm), 2) ], \
+            return [ tm[i] for i in range(0, len(tm), 2) ], \
                    (None, tm[1][1])   # The 'else' interval
 
         # No optimization possible

@@ -9,8 +9,8 @@ from quex.engine.analyzer.examine.acceptance                    import RecipeAcc
 from quex.engine.analyzer.examine.core                          import Examiner
 
 if "--hwut-info" in sys.argv:
-    print "Categorize into Linear and Mouth States"
-    print "CHOICES: %s;" % get_sm_shape_names()
+    print("Categorize into Linear and Mouth States")
+    print("CHOICES: %s;" % get_sm_shape_names())
     sys.exit()
 
 sm, state_n, pic = get_sm_shape_by_name(sys.argv[1])
@@ -19,7 +19,7 @@ examiner = Examiner(sm, RecipeAcceptance)
 examiner.categorize()
 
 if "pic" in sys.argv:
-    print pic
+    print(pic)
 
-print "Linear States:", examiner.linear_db.keys()
-print "Mouth  States:", examiner.mouth_db.keys()
+print("Linear States:", list(examiner.linear_db.keys()))
+print("Mouth  States:", list(examiner.mouth_db.keys()))

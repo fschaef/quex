@@ -1,4 +1,4 @@
-## state machine =  init-state = 30L
+## state machine =  init-state = 30
 00032 
      == 'c' ==> 00033
     
@@ -35,7 +35,7 @@
     
 
 ## compute epsilon closures of all states:
-state =  34 epsilon-closure =  [34L, 35L, 40L, 41L]
-state =  39 epsilon-closure =  [35L, 39L, 41L]
-state =  40 epsilon-closure =  [35L, 40L, 41L]
-## normal epsilon closures =  [30L, 31L, 32L, 33L, 35L, 36L, 37L, 38L, 41L]
+state =  34 epsilon-closure =  [34, 35, 40, 41]
+state =  39 epsilon-closure =  [35, 39, 41]
+state =  40 epsilon-closure =  [35, 40, 41]
+## normal epsilon closures =  [30, 31, 32, 33, 35, 36, 37, 38, 41]

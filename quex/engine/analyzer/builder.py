@@ -127,7 +127,7 @@ class FSM_Builder:
            Replace old register values with new ones.
         """
         result = self.__r
-        for state in result.state_db.itervalues():
+        for state in result.state_db.values():
             state.entry.replace_position_registers(result.position_register_map)
             state.entry.delete_superfluous_commands()
 
@@ -147,7 +147,7 @@ class FSM_Builder:
         # ReloadState.door of state:  OnBeforeReload
         #                             prepare goto on reload success and reload fail
         # State.door of ReloadState:  OnAfterReload (when reload was a success).
-        for si, state in sorted(result.state_db.iteritems(), key=itemgetter(0)):
+        for si, state in sorted(iter(result.state_db.items()), key=itemgetter(0)):
             # Null-operation, in case no reload required.
             state.prepare_for_reload(result, OnBeforeReload, OnAfterReload,
                                      OnFailureDoorId=OnReloadFailureDoorId) 
@@ -170,7 +170,7 @@ class FSM_Builder:
         if hasattr(EngineType, "bipd_incidence_id"): bipd_incidence_id = EngineType.bipd_incidence_id()
         else:                                        bipd_incidence_id = None
 
-        for state_index, state in sorted(SM.states.iteritems(), key=itemgetter(0)):
+        for state_index, state in sorted(iter(SM.states.items()), key=itemgetter(0)):
             if not result.state_db[state_index].transition_map.has_drop_out(): continue
             result.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, 
                                              state_index, 
@@ -181,7 +181,7 @@ class FSM_Builder:
     def __prepare_entries_directly(self, EngineType, SM):
         result = self.__r
 
-        for si, state in SM.states.iteritems():
+        for si, state in SM.states.items():
             entry = result.state_db[si].entry
             for cmd in state.single_entry.get_iterable(SeAccept):
                 entry.add_Accepter_on_all(cmd.acceptance_condition_set(), 
@@ -232,7 +232,7 @@ class FSM_Builder:
 
     def _configure_all_drop_outs(self, state_info_db):
         result = self.__r
-        for si, state_info in sorted(state_info_db.iteritems(), key=itemgetter(0)):
+        for si, state_info in sorted(iter(state_info_db.items()), key=itemgetter(0)):
             if not result.state_db[si].transition_map.has_drop_out(): continue
 
             op_list = self._drop_out_configure(si, state_info, 
@@ -271,7 +271,7 @@ class FSM_Builder:
 
         # (*) Terminal Router
         terminal_router = Op.RouterByLastAcceptance()
-        for acceptance_id, restore_brief in state_brief.restore.position_db.iteritems():
+        for acceptance_id, restore_brief in state_brief.restore.position_db.items():
             terminal_router.content.add(acceptance_id, 
                                         restore_brief.transition_n_since_positioning)
 
@@ -349,7 +349,7 @@ class FSM_Builder:
         # preceed the already mentioned ones. Since they all trigger on lexemes of the
         # same length, the only precendence criteria is the acceptance_id.
         # 
-        for si, state_brief in state_info_db.iteritems():
+        for si, state_brief in state_info_db.items():
             entry = result.state_db[si].entry
             for acceptance_id in state_brief.store.acceptance_sequence:
                 entry.add_Accepter_on_all(state_info_db.acceptance_condition_db[acceptance_id], 
@@ -371,8 +371,8 @@ class FSM_Builder:
         """
         result = self.__r
         def iterable(state_info_db):
-            for storing_si, state_brief in state_info_db.iteritems():
-                for acceptance_id, target_states_in_direction_of_restore in state_brief.store.position_db.iteritems():
+            for storing_si, state_brief in state_info_db.items():
+                for acceptance_id, target_states_in_direction_of_restore in state_brief.store.position_db.items():
                     for target_si in target_states_in_direction_of_restore: 
                         yield storing_si, acceptance_id, target_si
 

@@ -23,22 +23,22 @@ import quex.engine.state_machine.construction.repeat  as repeat
 import quex.engine.state_machine.algorithm.nfa_to_dfa as nfa_to_dfa
 
 if "--hwut-info" in sys.argv:
-    print "NFA: Conversion to DFA (subset construction)"
-    print "CHOICES: Epsilon, AmbigousTarget;"
+    print("NFA: Conversion to DFA (subset construction)")
+    print("CHOICES: Epsilon, AmbigousTarget;")
     sys.exit(0)
     
 while state_machine_index.get() < 10000:
     pass
 
 def test(sm, PrintF=True):
-    print "state number:", len(sm.states)
+    print("state number:", len(sm.states))
 
     sys.setrecursionlimit(40)
     dfa = nfa_to_dfa.do(sm)
 
-    print "result:"
-    if PrintF: print dfa
-    else:      print "states: ", len(dfa.states)
+    print("result:")
+    if PrintF: print(dfa)
+    else:      print("states: ", len(dfa.states))
 
 
 if "Epsilon" in sys.argv:

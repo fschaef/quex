@@ -1,17 +1,17 @@
 -------------------------------------------------------------------------------
-EXPRESSION =  init-state = 18L
+EXPRESSION =  init-state = 18
 00018 <~ (4, 18)
       == 'a' ==> 00019
       <no epsilon>
 00019* <~ (4, 19, S)
       <no epsilon>
 
-POST CONDITION =  init-state = 20L
+POST CONDITION =  init-state = 20
 00020 == ';' ==> 00021
       <no epsilon>
 00021* <no epsilon>
 
-APPENDED =  init-state = 22L
+APPENDED =  init-state = 22
 00022 <~ (6, 22)
       == 'a' ==> 00023
       <no epsilon>
@@ -23,7 +23,7 @@ APPENDED =  init-state = 22L
 00025* <~ (6, 25, post)
       <no epsilon>
 
-DFA =  init-state = 26L
+DFA =  init-state = 26
 00026 <~ (6, 22)
       == 'a' ==> 00027
       <no epsilon>
@@ -33,7 +33,7 @@ DFA =  init-state = 26L
 00028* <~ (6, 25, post)
       <no epsilon>
 
-HOPKINS =  init-state = 30L
+HOPKINS =  init-state = 30
 00030 <~ (6, 22)
       == 'a' ==> 00032
       <no epsilon>
@@ -44,7 +44,7 @@ HOPKINS =  init-state = 30L
       <no epsilon>
 
 -------------------------------------------------------------------------------
-EXPRESSION =  init-state = 5L
+EXPRESSION =  init-state = 5
 00005 <~ (1, 5)
       == ['a', 'h') ==> 00006
       <no epsilon>
@@ -58,7 +58,7 @@ EXPRESSION =  init-state = 5L
 00008* <~ (1, 8, S)
       <no epsilon>
 
-POST CONDITION =  init-state = 33L
+POST CONDITION =  init-state = 33
 00033 == 'a' ==> 00034
       <no epsilon>
 00034 == 'b' ==> 00035
@@ -67,7 +67,7 @@ POST CONDITION =  init-state = 33L
       <no epsilon>
 00036* <no epsilon>
 
-APPENDED =  init-state = 37L
+APPENDED =  init-state = 37
 00037 <~ (11, 37)
       == ['a', 'h') ==> 00038
       <no epsilon>
@@ -92,7 +92,7 @@ APPENDED =  init-state = 37L
 00044* <~ (11, 44, post)
       <no epsilon>
 
-DFA =  init-state = 45L
+DFA =  init-state = 45
 00045 <~ (11, 37)
       == ['a', 'h') ==> 00046
       <no epsilon>
@@ -115,7 +115,7 @@ DFA =  init-state = 45L
 00051* <~ (11, 44, post)
       <no epsilon>
 
-HOPKINS =  init-state = 53L
+HOPKINS =  init-state = 53
 00053 <~ (11, 37)
       == ['a', 'h') ==> 00055
       <no epsilon>

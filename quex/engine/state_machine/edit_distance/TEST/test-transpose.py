@@ -8,8 +8,8 @@ import quex.engine.state_machine.edit_distance.TEST.helper as helper
 from   quex.engine.misc.interval_handling                  import NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "Transpose;"
-    print "CHOICES: seq-1-12, seq-1-123, seq-2-123;"
+    print("Transpose;")
+    print("CHOICES: seq-1-12, seq-1-123, seq-2-123;")
     sys.exit()
 
 name, n_str, charset_name = sys.argv[1].split("-")

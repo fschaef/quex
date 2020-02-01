@@ -24,14 +24,14 @@ def if_DRAW_in_sys_argv(sm):
     os.system("graph-easy --input=tmp1.dot --as boxart > tmp2.txt")
     os.system("awk '{ print \"   #   \", $0; }' tmp2.txt > tmp3.txt")
     os.system('echo "   #____________________________________________________________________" >> tmp3.txt')
-    print "##", sys.argv[1]
+    print("##", sys.argv[1])
     os.system('cat tmp3.txt')
     os.remove("tmp.dot")
     os.remove("tmp1.dot")
     sys.exit()
 
 def prepare(PatternStringList, GetPreContextSM_F=False):
-    pattern_list = map(lambda x: regex.do(x, {}).finalize(None), PatternStringList)
+    pattern_list = [regex.do(x, {}).finalize(None) for x in PatternStringList]
 
     if GetPreContextSM_F:
         state_machine_list = [ reverse.do(pattern.sm_pre_context_to_be_reversed) for pattern in pattern_list ]
@@ -42,22 +42,22 @@ def prepare(PatternStringList, GetPreContextSM_F=False):
     return sm.normalized_clone()
 
 def test_track_analysis(SM, EngineType = engine.FORWARD, PrintPRM_F = False):
-    print SM.get_string(NormalizeF=True, OriginalStatesF=False)
+    print(SM.get_string(NormalizeF=True, OriginalStatesF=False))
     to_db   = SM.get_to_db()
     from_db = SM.get_from_db()
 
     trace_result = trace_analysis.__do_core(SM, to_db)
     trace_db     = dict((key, MergedTraces(trace_list)) 
-                        for key, trace_list in trace_result.iteritems())
+                        for key, trace_list in trace_result.items())
 
     path_element_db = dict((si, si_set.union([si])) 
-                           for si, si_set in SM.get_predecessor_db().iteritems())
+                           for si, si_set in SM.get_predecessor_db().items())
 
-    for state_index, paths_to_state in sorted(trace_db.iteritems(),key=itemgetter(0)):
-        print "#State %i" % state_index
+    for state_index, paths_to_state in sorted(iter(trace_db.items()),key=itemgetter(0)):
+        print("#State %i" % state_index)
         for accept_sequence in paths_to_state:
-            print accept_sequence.get_string(Indent=1)
-        print
+            print(accept_sequence.get_string(Indent=1))
+        print()
 
 def get_drop_out_string(analyzer, StateIndex):
     txt = ".drop_out:\n"
@@ -89,13 +89,13 @@ def print_analyzer(TheAnalyzer):
         #    # if state.index == SM.init_state_index: assert state.input == E_InputActions.DEREF
         #    # else: assert state.input == E_InputActions.INCREMENT_THEN_DEREF
         txt = get_state_text(TheAnalyzer, state)
-        print txt
+        print(txt)
         states_txt_db[state.index] = txt
     return states_txt_db
 
 def test(SM, EngineType = engine.FORWARD, PrintPRM_F = False):
     
-    print SM.get_string(NormalizeF=True, OriginalStatesF=False)
+    print(SM.get_string(NormalizeF=True, OriginalStatesF=False))
 
     builder = FSM_Builder(SM, EngineType, dial_db=DialDB())
     builder.analyse_and_prepare_state_entries_and_drop_outs(SM, EngineType) 
@@ -117,8 +117,8 @@ def test(SM, EngineType = engine.FORWARD, PrintPRM_F = False):
 
     # Print the results of optimization
     if len(diff_txt_db):
-        print 
-        print "--- Optimized States ---"
-        print 
-        for state_index, state_txt in sorted(diff_txt_db.iteritems(), key=itemgetter(0)):
-            print state_txt
+        print() 
+        print("--- Optimized States ---")
+        print() 
+        for state_index, state_txt in sorted(iter(diff_txt_db.items()), key=itemgetter(0)):
+            print(state_txt)

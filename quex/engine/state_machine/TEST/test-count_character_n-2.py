@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
@@ -6,11 +6,11 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 from   quex.engine.misc.interval_handling   import NumberSet, Interval
 import quex.input.regular_expression.engine as     core
 import quex.input.files.specifier.counter   as     counter
-from   StringIO                             import StringIO
+from   io                             import StringIO
 
 if "--hwut-info" in sys.argv:
-    print "Predetermined Character Count: Characters of different horizontal sizes."
-    print "CHOICES: Same, Different, TwoSet, Grid, Grid-BOL;"
+    print("Predetermined Character Count: Characters of different horizontal sizes.")
+    print("CHOICES: Same, Different, TwoSet, Grid, Grid-BOL;")
     sys.exit(0)
 
 spec_txt = """
@@ -25,7 +25,7 @@ if "TwoSet" in sys.argv:
 elif "Same" in sys.argv:
     spec_txt  = "   [\\x00-\\xFF] => columns 66;\n"
 elif "Different" in sys.argv:
-    spec     = [ "    \\x%02X => columns %i;\n" % (i, i) for i in xrange(2, 0x100)]
+    spec     = [ "    \\x%02X => columns %i;\n" % (i, i) for i in range(2, 0x100)]
     spec_txt = "".join(spec)
 elif choice in ["Grid", "Grid-BOL"]:
     spec_txt += "   [2byBY] => grid 5;\n"
@@ -43,10 +43,10 @@ def test(TestString):
     global choice
     TestString = TestString.replace("\n", "\\n").replace("\t", "\\t")
     if choice == "Grid-BOL": TestString = "^%s" % TestString
-    print ("expr. = " + TestString).replace("\n", "\\n").replace("\t", "\\t")
+    print(("expr. = " + TestString).replace("\n", "\\n").replace("\t", "\\t"))
     pattern = core.do(TestString, {})
     pattern = pattern.finalize(ca_map)
-    print ("info  = {\n    %s\n}\n" % str(pattern.lcci).replace("\n", "\n    "))
+    print(("info  = {\n    %s\n}\n" % str(pattern.lcci).replace("\n", "\n    ")))
 
 
 
@@ -110,10 +110,10 @@ else:
     test('xxxxx2')
     test('x2x2')
     test('x2x')
-    print "##The result of the following should be '10' for both paths--meaning"
-    print "##it could be computed beforehand, before run time."
-    print "##However, it is 'VOID' which is safe, but not optimal. This is a"
-    print "##consequence of handling the 'knot probem' where the number of paths"
-    print "##increases exponentially. Benefit of optimal solution low and seldom."
+    print("##The result of the following should be '10' for both paths--meaning")
+    print("##it could be computed beforehand, before run time.")
+    print("##However, it is 'VOID' which is safe, but not optimal. This is a")
+    print("##consequence of handling the 'knot probem' where the number of paths")
+    print("##increases exponentially. Benefit of optimal solution low and seldom.")
     test('xxxxx2|x2x2')
 

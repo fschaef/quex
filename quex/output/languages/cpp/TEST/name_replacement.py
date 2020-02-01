@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 import os
-from StringIO import StringIO
+from io import StringIO
 sys.path.append(os.environ["QUEX_PATH"])
 
 import quex.output.languages.core  as languages
@@ -12,8 +12,8 @@ from   quex.input.code.core        import CodeUser
 from   quex.input.code.base        import SourceRef
 
 if "--hwut-info" in sys.argv:
-    print "Name and Namespace Replacement;"
-    print "CHOICES: C, C++;"
+    print("Name and Namespace Replacement;")
+    print("CHOICES: C, C++;")
     sys.exit()
 
 choice = sys.argv[1]
@@ -34,8 +34,8 @@ def test(txt, N, NSP):
         3: "List Size > 1",
     }[NSP]
 
-    print "___ Prefix: %s; Namespace: %s; __________________________________" \
-          % (txt0, txt1)
+    print("___ Prefix: %s; Namespace: %s; __________________________________" \
+          % (txt0, txt1))
 
     blackboard.setup.analyzer_class_name       = { 0: None, 1: "", 2: "L",     3: "Lexy"         }[N]
     blackboard.setup.analyzer_name_space       = { 0: None, 1: [], 2: ["LN0"], 3: ["LN0", "LN1"] }[NSP]
@@ -49,9 +49,9 @@ def test(txt, N, NSP):
     result = blackboard.setup.language_db.replace_naming(txt)
 
     for line in result.splitlines():
-        print "    %s" % line
+        print("    %s" % line)
 
-    print
+    print()
 
 txt = """
 QUEX_NAME()       --> QUEX_NAME(Something);  QUEX_GNAME()       --> QUEX_GNAME(Something);

@@ -46,7 +46,7 @@ class EncodingTrafoUTF8(EncodingTrafoBySplit):
         self.source_set.mask(0, 0x110000)
 
         if LexatomTypeRange.end > 0x100:
-            for error_range in self._error_range_by_code_unit_db.itervalues():
+            for error_range in self._error_range_by_code_unit_db.values():
                 error_range.unite_with(Interval(0x100, LexatomTypeRange.end))
 
     def cut_forbidden_range(self, X):
@@ -66,7 +66,7 @@ class EncodingTrafoUTF8(EncodingTrafoBySplit):
         if db is None: return []
 
         result = []
-        for seq_length, interval in db.items():
+        for seq_length, interval in list(db.items()):
             interval_list = _get_contiguous_interval_sequences(interval, seq_length)
             result.extend(
                 _get_trigger_sequence_for_contigous_byte_range_interval(interval, seq_length)
@@ -228,7 +228,7 @@ def _get_contiguous_interval_sequences(X, L):
     result = []
     current_begin = X.begin
     byte_sequence = copy(front_sequence)
-    byte_indices  = range(p + 1, L)
+    byte_indices  = list(range(p + 1, L))
     for q in reversed(byte_indices):
         # There **must** be at least one overrun, even for 'q=p+1', since 'p+1' 
         # points to the first byte after the first byte that was different. If 'p' 

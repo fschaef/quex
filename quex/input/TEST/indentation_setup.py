@@ -3,15 +3,15 @@ import sys
 import os
 sys.path.append(os.environ["QUEX_PATH"])
 
-from StringIO import StringIO
+from io import StringIO
 
 import quex.input.files.specifier.counter as     counter
 import quex.engine.misc.error             as     error
 from   quex.engine.misc.file_in           import EndOfStreamException
 
 if "--hwut-info" in sys.argv:
-    print "Parse Indentation Setup;"
-    print "CHOICES: basic, twice, intersection, intersection-2, non-numeric;"
+    print("Parse Indentation Setup;")
+    print("CHOICES: basic, twice, intersection, intersection-2, non-numeric;")
     sys.exit()
 
 # choice = sys.argv[1]
@@ -21,11 +21,11 @@ def test(Text):
     count_n += 1
 
     if Text.find("\n") == -1:
-        print "(%i) |%s|\n" % (count_n, Text)
+        print("(%i) |%s|\n" % (count_n, Text))
     else:
-        print "(%i)\n::\n%s\n::\n" % (count_n, Text)
+        print("(%i)\n::\n%s\n::\n" % (count_n, Text))
 
-    sh      = StringIO(Text)
+    sh      = StringIO(Text.encode())
     sh.name = "test_string"
 
     descr = None
@@ -43,10 +43,10 @@ def test(Text):
         error.log("End of file reached while parsing 'indentation' section.", sh, DontExitF=True)
 
     except:
-        print "Exception!"
+        print("Exception!")
 
-    if descr is not None: print descr
-    print
+    if descr is not None: print(descr)
+    print()
 
 if False:
     test("[\\v\\a] => whitespace")

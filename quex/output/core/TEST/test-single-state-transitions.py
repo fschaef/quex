@@ -42,8 +42,8 @@ Setup.language_db = languages.db["C++"]()
 Setup.buffer_setup("uint32_t", 4, "none")
 
 if "--hwut-info" in sys.argv:
-    print "Single DFA_State: Transition Code Generation;"
-    print "CHOICES: A, B, C, A-UTF8, B-UTF8, C-UTF8;"
+    print("Single DFA_State: Transition Code Generation;")
+    print("CHOICES: A, B, C, A-UTF8, B-UTF8, C-UTF8;")
     sys.exit(0)
 
 choice, codec = {
@@ -61,21 +61,21 @@ random.seed(110270)   # must set the seed for randomness, otherwise system time
 
 if choice == "A":
     tm0 = TransitionMap.from_iterable([
-        (Interval(10,20),    1L), 
-        (Interval(195,196),  1L),
-        (Interval(51,70),    2L), 
-        (Interval(261,280),  2L),
-        (Interval(90,100),   3L), 
-        (Interval(110,130),  3L),
-        (Interval(150,151),  4L), 
-        (Interval(151,190),  4L),
-        (Interval(190,195),  5L), 
-        (Interval(21,30),    5L),
-        (Interval(197, 198), 6L), 
-        (Interval(200,230),  7L), 
-        (Interval(231,240),  7L),
-        (Interval(250,260),  8L), 
-        (Interval(71,80),    8L), 
+        (Interval(10,20),    1), 
+        (Interval(195,196),  1),
+        (Interval(51,70),    2), 
+        (Interval(261,280),  2),
+        (Interval(90,100),   3), 
+        (Interval(110,130),  3),
+        (Interval(150,151),  4), 
+        (Interval(151,190),  4),
+        (Interval(190,195),  5), 
+        (Interval(21,30),    5),
+        (Interval(197, 198), 6), 
+        (Interval(200,230),  7), 
+        (Interval(231,240),  7),
+        (Interval(250,260),  8), 
+        (Interval(71,80),    8), 
     ])
 
     interval_end = 300
@@ -83,7 +83,7 @@ if choice == "A":
 elif choice == "B":
     def make(start):
         size               = int(random.random() * 4) + 1
-        target_state_index = long(random.random() * 10)
+        target_state_index = int(random.random() * 10)
         return (Interval(start, start + size), target_state_index)
 
     tm0            = TransitionMap()
@@ -98,7 +98,7 @@ elif choice == "C":
     def make(start, size=None):
         if size is None:
             size = int(random.random() * 3) + 1
-        target_state_index = long(random.random() * 5)
+        target_state_index = int(random.random() * 5)
         return (Interval(start, start + size), target_state_index)
 
     tm0            = TransitionMap()
@@ -108,7 +108,7 @@ elif choice == "C":
             tm0.append(make(interval_begin))
             interval_begin = tm0[-1][0].end
         else:
-            for dummy in xrange(0, int(random.random() * 5) + 2):
+            for dummy in range(0, int(random.random() * 5) + 2):
                 tm0.append(make(interval_begin, size=1))
                 interval_begin = tm0[-1][0].end + int(random.random() * 2)
 
@@ -123,7 +123,7 @@ def prepare(tm):
     iid_db = defaultdict(NumberSet)
     for interval, iid in tm:
         iid_db[iid].add_interval(interval)
-    iid_map = [ (character_set, iid) for iid, character_set in iid_db.iteritems() ]
+    iid_map = [ (character_set, iid) for iid, character_set in iid_db.items() ]
     return iid_map
 
 def get_transition_function(iid_map, Codec):
@@ -302,7 +302,7 @@ if True:
     try:    os.remove("./test")
     except: pass
 else:
-    print "re-install 'remove files'"
+    print("re-install 'remove files'")
 
 
 

@@ -12,22 +12,22 @@ import quex.blackboard             as     blackboard
 
 blackboard.setup.language_db = languages.db["C++"]()
 
-from   StringIO import StringIO
+from   io import StringIO
 
 def do(TxtList, DELETED_Op):
     mode_prep_prep_db = {}
     for txt in TxtList:
-        sh = StringIO(txt)
+        sh = StringIO(txt.encode())
         sh.name = "<string>"
         mode.parse(sh, mode_prep_prep_db)
 
     blackboard.initial_mode = CodeUser("X", SourceRef.from_FileHandle(sh))
 
     mode_prep_db = mode.__finalize_modes_prep(mode_prep_prep_db)
-    for x in sorted(mode_prep_db.itervalues(), key=lambda x: x.name):
-        print "Mode: '%s'" % x.name
+    for x in sorted(iter(mode_prep_db.values()), key=lambda x: x.name):
+        print("Mode: '%s'" % x.name)
         for i, pattern in enumerate(x.pattern_list):
             terminal = x.terminal_db[pattern.incidence_id]
-            print "(%i) %s {%s}" % (i, pattern.pattern_string(), "".join(terminal.pure_code()).strip())
+            print("(%i) %s {%s}" % (i, pattern.pattern_string(), "".join(terminal.pure_code()).strip()))
 
 

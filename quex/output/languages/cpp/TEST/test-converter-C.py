@@ -15,8 +15,8 @@ import shutil
 quex.blackboard.setup.analyzer_class_name = "TestAnalyzer"
 
 if "--hwut-info" in sys.argv:
-    print "Converter: Determine UTF-8 Range Map for Codec"
-    print "CHOICES:   cp037, cp737, cp866, cp1256;"
+    print("Converter: Determine UTF-8 Range Map for Codec")
+    print("CHOICES:   cp037, cp737, cp866, cp1256;")
     sys.exit()
 
 def test(CodecName):
@@ -35,7 +35,7 @@ def test(CodecName):
 
     compile_str = "g++ -ggdb -I./ -I../../../../code_base/TESTS/ -I%s converter-tester.cpp -o converter-tester" % define_str
 
-    print "##", compile_str
+    print("##", compile_str)
     os.system(compile_str)
 
     os.system("./converter-tester")
@@ -43,7 +43,7 @@ def test(CodecName):
         os.remove("./converter-tester")
         shutil.rmtree("./Conv")
     else:
-        print "#TODO delete temporary files"
+        print("#TODO delete temporary files")
 
 quex.blackboard.setup.language_db = languages.db["C"]()
 

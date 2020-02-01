@@ -1,6 +1,6 @@
 Core Engine
 ----------------------------------
-*.py
+python3 *.py
 --not filter_dominated_origins_test.py 
 --not test_NumberSet_base.py 
 ----------------------------------

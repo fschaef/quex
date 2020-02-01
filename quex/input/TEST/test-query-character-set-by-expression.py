@@ -10,7 +10,7 @@ import quex.blackboard               as blackboard
 
 
 if "--hwut-info" in sys.argv:
-    print "Quex Queries: Character Sets for Property Settings II"
+    print("Quex Queries: Character Sets for Property Settings II")
     sys.exit(0)
 
 def do(Argv):
@@ -18,17 +18,17 @@ def do(Argv):
     assert False == command_line.do(Argv)
 
 def test(simulated_argv):
-    print "----------------------------------------------------------------------"
-    print "ARGS: ", simulated_argv
+    print("----------------------------------------------------------------------")
+    print("ARGS: ", simulated_argv)
     try:    do(["--set-by-expression"] + simulated_argv)
     except: pass
-    print
+    print()
     try:    do(["--set-by-expression"] + simulated_argv + ["--numeric"])
     except: pass
-    print
+    print()
     try:    do(["--set-by-expression"] + simulated_argv + ["--numeric" , "--intervals"])
     except: pass
-    print
+    print()
 
 test(["intersection(\P{ID_Start}, \P{Script=Runic})"])
 test(["intersection(\G{Nd}, \P{Script=Runic})"])

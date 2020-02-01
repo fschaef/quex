@@ -13,7 +13,7 @@ def do(ARGV):
     elif exception == "AssertionError":    raise AssertionError()
     elif exception == "Exception":         raise Exception()
     # If we did not raise an exception here, we didn't do anything
-    print "No exception was triggered."
+    print("No exception was triggered.")
     return False
 
 def do_on_import(ARGV):
@@ -25,23 +25,23 @@ def handle(TheException):
 
     if "--debug-exception" in sys.argv:
         import traceback 
-        print traceback.format_exc()
+        print(traceback.format_exc())
         return
 
     if   isinstance(TheException, AssertionError):
-        print "Assertion error -- please report a bug under\n" + \
-              " https://sourceforge.net/tracker/?group_id=168259&atid=846112"
+        print("Assertion error -- please report a bug under\n" + \
+              " https://sourceforge.net/tracker/?group_id=168259&atid=846112")
 
     elif isinstance(TheException, KeyboardInterrupt): 
-        print
-        print "#\n# Keyboard Interrupt -- Processing unfinished.\n#"
+        print()
+        print("#\n# Keyboard Interrupt -- Processing unfinished.\n#")
 
     elif isinstance(TheException, SystemExit):
         pass
 
     elif isinstance(TheException, Exception):
-        print "Exception occurred -- please, report a bug under\n" + \
-              " https://sourceforge.net/tracker/?group_id=168259&atid=846112"
+        print("Exception occurred -- please, report a bug under\n" + \
+              " https://sourceforge.net/tracker/?group_id=168259&atid=846112")
     
     # Indicate Error For 'make'-procedures, etc.
     sys.exit(-1)

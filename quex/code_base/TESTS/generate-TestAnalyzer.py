@@ -133,5 +133,5 @@ elif "C" in sys.argv:
     append_variable_definitions("%s/TestAnalyzer-dummy.c" % output_dir)
 
 else:
-    print "pass 'C' or C++' as first command line argument"
+    print("pass 'C' or C++' as first command line argument")
 

@@ -100,8 +100,8 @@ def get_fold_set(CharacterCode, Flags):
 
     if t_flag: 
         # Turkish case folding is different
-        forbidden_fold_set = set(  db_T.upper_to_lower.keys() \
-                                 + db_T.lower_to_upper.keys())
+        forbidden_fold_set = set(  list(db_T.upper_to_lower.keys()) \
+                                 + list(db_T.lower_to_upper.keys()))
     else:
         forbidden_fold_set = set()
 

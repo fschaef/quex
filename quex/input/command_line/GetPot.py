@@ -4,6 +4,7 @@
 """
 import string
 import copy
+from functools import reduce
 
 class GetPot_variable:
     def __init__(self, name, str_value):
@@ -61,7 +62,7 @@ class GetPot:
         arg_list = []
 
         i = -1
-        for arg in filter(lambda arg: arg.strip() != "", argv_):
+        for arg in [arg for arg in argv_ if arg.strip() != ""]:
             i += 1
             arg = arg.strip()  # avoid problems with "\r\n"
 
@@ -132,40 +133,42 @@ class GetPot:
                 
         return argv
 
-    def __skip_whitespace(self, FH):
+    def __skip_whitespace(self, fh):
         """Skips whitespaces: space, tabulator, newline and #-comments."""
         tmp = ' '
+        pos = fh.tell()
         while 1+1==2:
             while tmp in [' ', '\t', '\n', '\r']:
-                tmp = FH.read(1)                
+                pos = fh.tell()
+                tmp = fh.read(1)                
                 if tmp == '': return     # end of file ?
 
             # found a non whitespace 
             if tmp != '#':
                 # put the last read letter back                
-                FH.seek(-1,1) # (seek -1 backwards from current position (code=1))
+                fh.seek(pos) # (seek -1 backwards from current position (code=1))
                 return
 
             # '#' - comment => skip until end of line
             while tmp != '\n':
-                tmp = FH.read(1)
+                tmp = fh.read(1)
                 if tmp == '': return # end of file ?
 
-    def __get_next_token(self, FH):
+    def __get_next_token(self, fh):
         """Reads next chunk of characters that are not separated by
         whitespace. Quotes and ${ ... }, however, allow to embrace whitespaces."""
         token = ''; tmp = 0; last_letter = 0
         while 1+1 == 2:
-            last_letter = tmp; tmp = FH.read(1);
+            last_letter = tmp; tmp = fh.read(1);
             if tmp == '' or \
                ((tmp == ' ' or tmp == '\t' or tmp == '\n') and last_letter != '\\'):
                 return token
             elif tmp == '\'' and not last_letter == '\\':
                 # QUOTES: un-backslashed quotes => it's a string
-                token += self.__get_string(FH)
+                token += self.__get_string(fh)
                 continue
             elif tmp == "{" and last_letter == '$':
-                token += '{' + self.__get_until_closing_bracket(FH)
+                token += '{' + self.__get_until_closing_bracket(fh)
                 continue
             elif tmp == "$" and last_letter == '\\':
                 token += tmp; tmp = 0 # so that last_letter will become = 0, not '$'
@@ -175,11 +178,11 @@ class GetPot:
 
             token += tmp
 
-    def __get_string(self, FH):
+    def __get_string(self, fh):
         """Reads characters until the next un-backslashed quote."""
         str = ''; tmp = 0
         while 1 + 1 == 2:
-            last_letter = tmp; tmp = FH.read(1)
+            last_letter = tmp; tmp = fh.read(1)
             if tmp == '': return str
             # un-backslashed quotes => it's the end of the string
             elif   tmp == '\'' and not last_letter == '\\':  return str
@@ -187,12 +190,12 @@ class GetPot:
 
             str += tmp
 
-    def __get_until_closing_bracket(self, FH):
+    def __get_until_closing_bracket(self, fh):
         """Reads characters until the next un-backslashed '}'."""
         str = ''; tmp = 0
         brackets = 1
         while 1 + 1 == 2:
-            last_letter = tmp; tmp = FH.read(1)
+            last_letter = tmp; tmp = fh.read(1)
             if tmp == '':                           return str
             elif tmp == '{' and last_letter == '$': brackets += 1
             elif tmp == '}':
@@ -556,9 +559,9 @@ class GetPot:
         return self.variables.size()
 
     def Print(self):
-        print "argc = %i" % len(self.argv)
+        print("argc = %i" % len(self.argv))
         for arg in self.argv:
-            print "%s" % arg
+            print("%s" % arg)
 
     # (*) dollar bracket expressions (DBEs) ------------------------------------
     #

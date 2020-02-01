@@ -1,4 +1,4 @@
-##sm0 init-state = 0L
+##sm0 init-state = 0
 00000 <~ (0, 0)
       == 'a' ==> 00001
       <no epsilon>
@@ -15,7 +15,7 @@
 00004* <~ (0, 4)
       <no epsilon>
 
-##sm1 init-state = 5L
+##sm1 init-state = 5
 00005 <~ (1, 5)
       == ['a', 'h') ==> 00006
       <no epsilon>
@@ -29,7 +29,7 @@
 00008* <~ (1, 8)
       <no epsilon>
 
-##sm2 init-state = 9L
+##sm2 init-state = 9
 00009 <~ (2, 9)
       == 'g' ==> 00010
       <no epsilon>
@@ -47,7 +47,7 @@
       <no epsilon>
 
 -------------------------------------------------------------------------------
-##result =  init-state = 32L
+##result =  init-state = 32
 00018 <~ (0, 0)
       == 'a' ==> 00019
       <no epsilon>

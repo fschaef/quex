@@ -38,29 +38,29 @@ from   quex.constants                     import E_StateIndices, E_R
 
 
 if "--hwut-info" in sys.argv:
-    print "Template states handling recursion;"
-    print "CHOICES: 0, 0b, 1, 1b, 1c;"
+    print("Template states handling recursion;")
+    print("CHOICES: 0, 0b, 1, 1b, 1c;")
     sys.exit(0)
 
 def test(analyzer, state_a, state_b, DrawF=True):
-    print
-    print "(Straight)---------------------------------------"
+    print()
+    print("(Straight)---------------------------------------")
     combine(analyzer, state_a, state_b, "A", "B", DrawF)
-    print "(Vice Versa)-------------------------------------"
+    print("(Vice Versa)-------------------------------------")
     combine(analyzer, state_b, state_a, "A", "B", DrawF)
 
 def recursive_tm(Trigger, StateIndex):
     return [ 
-        (Interval(Trigger), long(StateIndex))
+        (Interval(Trigger), int(StateIndex))
     ]
 
 def basic_setup(Triggers):
-    state_index_list = [ index.get() for i in xrange(2) ]
+    state_index_list = [ index.get() for i in range(2) ]
 
     # FSM_State-s: The base.
     setup_list = [   
         # StateIndex, TransitionMap
-        (long(state_index), recursive_tm(Triggers[i], long(state_index)))
+        (int(state_index), recursive_tm(Triggers[i], int(state_index)))
         for i, state_index in enumerate(state_index_list)
     ] 
 
@@ -82,19 +82,19 @@ elif "0b" in sys.argv:
 
 elif "1" in sys.argv:
     analyzer, a, b = basic_setup([10, 10]) # Recursion on trigger = 10 in both states
-    print "NOTE: Set SAME command list in recursion."
+    print("NOTE: Set SAME command list in recursion.")
     set_recursive_command_list(a, [ Op.Increment(E_R.InputP) ])
     set_recursive_command_list(b, [ Op.Increment(E_R.InputP) ])
     
 elif "1b" in sys.argv:
     analyzer, a, b = basic_setup([10, 10]) # Recursion on trigger = 10 in both states
-    print "NOTE: Set DIFFERENT command list in recursion."
+    print("NOTE: Set DIFFERENT command list in recursion.")
     set_recursive_command_list(a, [ Op.Increment(E_R.InputP) ])
     set_recursive_command_list(b, [ Op.Decrement(E_R.InputP) ])
     
 elif "1c" in sys.argv:
     analyzer, a, b = basic_setup([10, 11]) # Recursion on trigger = 10 in both states
-    print "NOTE: Set SAME command list in recursion ON DIFFERENT triggers."
+    print("NOTE: Set SAME command list in recursion ON DIFFERENT triggers.")
     set_recursive_command_list(a, [ Op.Increment(E_R.InputP) ])
     set_recursive_command_list(b, [ Op.Increment(E_R.InputP) ])
     

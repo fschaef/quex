@@ -69,7 +69,7 @@ standard_incidence_db = {
 }
 
 def standard_incidence_db_get_event_handler(IncidenceId):
-    for name, entry in standard_incidence_db.iteritems():
+    for name, entry in standard_incidence_db.items():
         if entry[0] == IncidenceId: return name
     return None
 
@@ -177,7 +177,7 @@ fragment_db = {
     "memento_unpack": "memento_unpack_extension",
 }
 
-all_section_title_list = ["start", "define", "token", "mode", "repeated_token", "token_type" ] + fragment_db.keys()
+all_section_title_list = ["start", "define", "token", "mode", "repeated_token", "token_type" ] + list(fragment_db.keys())
 
 #-----------------------------------------------------------------------------------------
 # shorthand_db: user defined names for regular expressions.

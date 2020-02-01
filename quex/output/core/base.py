@@ -96,7 +96,7 @@ def do_backward_read_position_detectors(BipdDb, dial_db):
     The 'bipd_entry_door_id_db' is used by 'do_main()' later.
     """
     result = []
-    for incidence_id, bipd_sm in BipdDb.iteritems():
+    for incidence_id, bipd_sm in BipdDb.items():
         txt, analyzer = __do_state_machine(bipd_sm, 
                                            engine.Class_BACKWARD_INPUT_POSITION(incidence_id), 
                                            dial_db,
@@ -132,7 +132,7 @@ def require_position_registers(TheAnalyzer):
     if TheAnalyzer.position_register_map is None:
         position_register_n = 0
     else:
-        position_register_n = len(set(TheAnalyzer.position_register_map.itervalues()))
+        position_register_n = len(set(TheAnalyzer.position_register_map.values()))
 
     if position_register_n != 0:
         initial_array  = "{ " + ("0, " * (position_register_n - 1) + "0") + "}"

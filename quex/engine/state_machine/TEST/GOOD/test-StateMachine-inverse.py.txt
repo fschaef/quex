@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
-sm       =  init-state = 0L
+sm       =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -16,7 +16,7 @@ sm       =  init-state = 0L
 00004 A
     
 
-inverse  =  init-state = 0L
+inverse  =  init-state = 0
 00000 
      == 'e' ==> 00001
     
@@ -34,7 +34,7 @@ inverse  =  init-state = 0L
     
 
 -------------------------------------------------------------------------------
-sm       =  init-state = 0L
+sm       =  init-state = 0
 00000 
      == ['a', 'g'] ==> 00001
     
@@ -48,7 +48,7 @@ sm       =  init-state = 0L
 00003 A
     
 
-inverse  =  init-state = 0L
+inverse  =  init-state = 0
 00000 
      == 'f' ==> 00001
     
@@ -69,7 +69,7 @@ inverse  =  init-state = 0L
     
 
 -------------------------------------------------------------------------------
-sm       =  init-state = 0L
+sm       =  init-state = 0
 00000 
      == 'g' ==> 00001
     
@@ -86,7 +86,7 @@ sm       =  init-state = 0L
 00004 A
     
 
-inverse  =  init-state = 0L
+inverse  =  init-state = 0
 00000 
      == 'e' ==> 00001
     
@@ -104,7 +104,7 @@ inverse  =  init-state = 0L
     
 
 -------------------------------------------------------------------------------
-sm       =  init-state = 0L
+sm       =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -117,7 +117,7 @@ sm       =  init-state = 0L
 00003 A
     
 
-inverse  =  init-state = 0L
+inverse  =  init-state = 0
 00000 
      == 'c' ==> 00001
     

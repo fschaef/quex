@@ -123,7 +123,7 @@ class QuexSetup:
             self.__buffer_encoding.adapt_ranges_to_lexatom_type_range(self.lexatom.type_range)
 
     def init(self, SetupInfo):
-        for key, entry in SetupInfo.items():
+        for key, entry in list(SetupInfo.items()):
             if type(entry) != list:                         
                 default_value = entry
             elif entry[1] in SetupParTypes:

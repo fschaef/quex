@@ -3,7 +3,7 @@ from   quex.engine.state_machine.core                  import DFA
 import quex.engine.state_machine.algorithm.beautifier  as     beautifier
 
 from copy import copy
-from itertools import izip
+
 
 def do(Dfa, N, ConcernedCharacterSet):
     """A 'transposition' switches two adjacent characters. A DFA matching "nice"
@@ -69,7 +69,7 @@ def _unique_iter(PathList):
     def _is_equal(PathX, PathY):
         if len(PathX) != len(PathY): return False
         return all(x[0] == y[0] and ((x[1] is None and y[1] is None) or x[1].is_equal(y[1]))
-                   for x, y in izip(PathX, PathY))
+                   for x, y in zip(PathX, PathY))
 
     def _is_present(Path, PathList):
         """RETURNS: True, if 'Path' is in 'PathList'.

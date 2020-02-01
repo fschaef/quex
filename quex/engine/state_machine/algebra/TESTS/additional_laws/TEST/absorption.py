@@ -9,8 +9,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test2, union, \
                                                            add_more_DFAs
 
 if "--hwut-info" in sys.argv:
-    print "Absorbtion;"
-    print "HAPPY: [0-9]+;"
+    print("Absorbtion;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -25,4 +25,4 @@ def absorbtion(A, B):
 
 test2(absorbtion)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)

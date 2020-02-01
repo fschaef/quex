@@ -64,7 +64,7 @@ def do_map_id_to_name_cases():
     name of the token id.
     """
     if not token_db.token_id_db: return ""
-    L = max(len(name) for name in token_db.token_id_db.keys())
+    L = max(len(name) for name in list(token_db.token_id_db.keys()))
 
     def get_case(token_name, token):
         if token_name.startswith("--"):
@@ -78,7 +78,7 @@ def do_map_id_to_name_cases():
     # -- define the function for token names
     switch_cases = [
         get_case(token_name, token)
-        for token_name, token in sorted(token_db.token_id_db.iteritems())
+        for token_name, token in sorted(token_db.token_id_db.items())
         if token_name not in standard_token_id_list
     ]
 
@@ -130,9 +130,9 @@ def __get_token_id_definition_txt():
 
     # Considering 'items' allows to sort by name. The name is the 'key' in 
     # the dictionary 'token_id_db'.
-    L      = max(map(len, token_db.token_id_db.iterkeys()))
+    L      = max(list(map(len, iter(token_db.token_id_db.keys()))))
     result = [prolog]
-    for dummy, token in sorted(token_db.token_id_db.iteritems()):
+    for dummy, token in sorted(token_db.token_id_db.items()):
         define_this(result, token, L)
     result.append(epilog)
 
@@ -175,7 +175,7 @@ $$TOKEN_ID_CASES$$
 
 def __autogenerate_token_id_numbers():
     # Automatically assign numeric token id to token id name
-    for dummy, token in sorted(token_db.token_id_db.iteritems()):
+    for dummy, token in sorted(token_db.token_id_db.items()):
         if token.number is not None: continue
         token.number = __get_free_token_id()
 
@@ -191,7 +191,7 @@ def has_specific_token_ids():
                       ones like 'TERMINATION', 'UNINITIALIZED', etc.
                 False, else.
     """
-    all_token_id_set = set(token_db.token_id_db.iterkeys())
+    all_token_id_set = set(token_db.token_id_db.keys())
     all_token_id_set.difference_update(standard_token_id_list)
     if all_token_id_set: return True
     else:                return False
@@ -210,7 +210,7 @@ def __warn_on_double_definition():
 
     clash_db = defaultdict(list)
 
-    token_list = token_db.token_id_db.values()
+    token_list = list(token_db.token_id_db.values())
     for i, x in enumerate(token_list):
         for y in token_list[i+1:]:
             if x.number != y.number: continue
@@ -220,7 +220,7 @@ def __warn_on_double_definition():
     if not clash_db: return
 
     sr        = None
-    item_list = clash_db.items()
+    item_list = list(clash_db.items())
     item_list.sort()
     for x, token_id_list in item_list:
         done = set()
@@ -270,7 +270,7 @@ def __warn_implicit_token_definitions():
         tid[0] for tid in token_db.token_id_implicit_list
     ]
     defined_list = [
-        tid.name for tid in token_db.token_id_db.values()
+        tid.name for tid in list(token_db.token_id_db.values())
         if tid.name not in implicit_list
     ]
 
@@ -293,7 +293,7 @@ def __error_on_no_specific_token_ids():
 
     token_id_str = [
         "    %s%s\n" % (Setup.token_id_prefix, name)
-        for name in sorted(token_db.token_id_db.iterkeys())
+        for name in sorted(token_db.token_id_db.keys())
     ]
 
     error.log("No token id beyond the standard token ids are defined. Found:\n" \

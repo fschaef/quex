@@ -4,10 +4,10 @@ import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from quex.engine.misc.file_in import read_until_closing_bracket
-from StringIO            import StringIO
+from io            import StringIO
 
 if "--hwut-info" in sys.argv:
-    print "File Input: Function read_until_closing_bracket(...)"
+    print("File Input: Function read_until_closing_bracket(...)")
     sys.exit(0)
 
 def test(Text, Opener, Closer, IgnoreRegions=[]):
@@ -15,14 +15,14 @@ def test(Text, Opener, Closer, IgnoreRegions=[]):
     try:
         accumulated_text = read_until_closing_bracket(sh, Opener, Closer, IgnoreRegions) 
     except:
-        print "ERROR"
+        print("ERROR")
         return
 
-    print "##-----------------------------------------------------------------------"
-    print Text
-    print "##"
-    print accumulated_text + "[[END]]"
-    print "##"
+    print("##-----------------------------------------------------------------------")
+    print(Text)
+    print("##")
+    print(accumulated_text + "[[END]]")
+    print("##")
 
 
 test(" This is a simple test }", "{", "}")

@@ -26,10 +26,10 @@ example_db = {
     # ANY NEW ENTRY MUST BE STORED IN 'NEW_ENTRIES'
     #  
     E_Op.StoreInputPosition: [ 
-        Op.StoreInputPosition((4711L,), 7777, 0),
-        Op.StoreInputPosition((4711L,), 7777, 1000) 
+        Op.StoreInputPosition((4711,), 7777, 0),
+        Op.StoreInputPosition((4711,), 7777, 1000) 
     ],
-    E_Op.PreContextOK:                     [ Op.PreContextOK(4711L) ],
+    E_Op.PreContextOK:                     [ Op.PreContextOK(4711) ],
     E_Op.TemplateStateKeySet:              [ Op.TemplateStateKeySet(66) ],
     E_Op.PathIteratorSet:                  [ Op.PathIteratorSet(11, 22, 1000) ],
     E_Op.PrepareAfterReload:               [ Op.PrepareAfterReload(DoorID(33, 44, dial_db), 
@@ -63,7 +63,7 @@ example_db = {
         Op.AssignConstant(E_R.Column, 2), 
     ],
     E_Op.IfAcceptanceConditionSetPositionAndGoto: [
-        Op.IfAcceptanceConditionSetPositionAndGoto((24L,), RouterContentElement(66, 1)),
+        Op.IfAcceptanceConditionSetPositionAndGoto((24,), RouterContentElement(66, 1)),
     ],
     E_Op.IndentationHandlerCall: [ 
         Op.IndentationHandlerCall("SLEEPY"),
@@ -79,8 +79,8 @@ example_db = {
         Op.QuexDebug("Hello Bug!"),
     ],
     E_Op.RouterOnStateKey: [
-        Op.RouterOnStateKey(E_Compression.PATH, 0x4711L, 
-                         [(1L, 100L), (2L, 200L), (3L, 300L)], 
+        Op.RouterOnStateKey(E_Compression.PATH, 0x4711, 
+                         [(1, 100), (2, 200), (3, 300)], 
                          lambda x: DoorID(x,1,dial_db)),
     ],
     # ANY NEW ENTRY MUST BE STORED IN 'NEW_ENTRIES'
@@ -125,7 +125,7 @@ NEW_ENTRIES = set([
 ])
 
 accepter = Op.Accepter()
-accepter.content.add((55L,), 66L)
+accepter.content.add((55,), 66)
 example_db[E_Op.Accepter] = [ accepter ]
 
 router = Op.RouterByLastAcceptance()
@@ -136,7 +136,7 @@ def generator():
     """Iterable over all commands from the example_db.
     """
     index = 0
-    for op_id, example_list in example_db.iteritems():
+    for op_id, example_list in example_db.items():
         if op_id in NEW_ENTRIES: continue
         for example in example_list:
             index += 1
@@ -171,7 +171,7 @@ def get_two_lists(FirstSize):
 def rw_generator(N):
     """Iterable over all commands from the example_db.
     """
-    for write_n in xrange(N):
+    for write_n in range(N):
         base = ["R"] + [" "] * (N - write_n - 1) + ["W"] * write_n
         for setting in set(permutations(base, N)):
             yield setting 
@@ -190,7 +190,7 @@ def string_cl(Name, Cl):
     return txt
 
 def print_cl(Name, Cl):
-    print string_cl(Name, Cl)
+    print(string_cl(Name, Cl))
 
 class MiniAnalyzer:
     def __init__(self):

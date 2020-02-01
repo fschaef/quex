@@ -11,32 +11,32 @@ import quex.engine.state_machine.construction.repeat     as repeat
 import quex.engine.state_machine.algorithm.nfa_to_dfa as nfa_to_dfa
 
 if "--hwut-info" in sys.argv:
-    print "NFA: Conversion to DFA (subset construction)"
+    print("NFA: Conversion to DFA (subset construction)")
     sys.exit(0)
     
 while state_machine_index.get() < 10000:
     pass
 
-print "_______________________________________________________________________________"
-print "Example A:"
+print("_______________________________________________________________________________")
+print("Example A:")
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=True)
 sm = repeat.do(sm, 1)
 dfa = nfa_to_dfa.do(sm)
-print dfa
+print(dfa)
 
-print "_______________________________________________________________________________"
-print "Example B:"
+print("_______________________________________________________________________________")
+print("Example B:")
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=True)
 sm = repeat.do(sm)
 dfa = nfa_to_dfa.do(sm)
-print dfa
+print(dfa)
 
-print "_______________________________________________________________________________"
-print "Example C:"
+print("_______________________________________________________________________________")
+print("Example C:")
 # (*) create a simple state machine:  
 #                                            ,--<------------ eps ------------------.
 #                                           /                                        \
@@ -73,11 +73,11 @@ sm.add_epsilon_transition(n8, n3)
 
 # (*) create the DFA from the specified NFA
 dfa = nfa_to_dfa.do(sm)
-print dfa
+print(dfa)
 
-print "_______________________________________________________________________________"
-print "Example D:"
+print("_______________________________________________________________________________")
+print("Example D:")
 tmp = repeat.do(sm3)
 ## print tmp.get_string(NormalizeF=False)
 dfa = nfa_to_dfa.do(tmp)
-print dfa
+print(dfa)

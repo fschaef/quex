@@ -11,8 +11,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test1, \
 import sys
 
 if "--hwut-info" in sys.argv:
-    print "Idempotency;"
-    print "HAPPY: [0-9]+;"
+    print("Idempotency;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -27,7 +27,7 @@ def idempotency(A):
 add_more_DFAs()
 test1(idempotency)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 
 
 

@@ -45,13 +45,13 @@ for line in fh.readlines():
             error_f |= (n[pos0] != "0" or n[pos1] != "0")
 
         if error_f:
-            print "#error:", line
+            print("#error:", line)
                             
         continue
     else:
-        print line,
+        print(line, end=' ')
 
 if error_f:
-    print "".join(text)
+    print("".join(text))
 else:
-    print "VALGRIND:   All heap blocks were freed -- no leaks are possible"
+    print("VALGRIND:   All heap blocks were freed -- no leaks are possible")

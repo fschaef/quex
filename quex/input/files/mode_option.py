@@ -65,7 +65,7 @@ class Loopers:
         be able to point at least to some position.
         """
         iterable           = iter(self.skip)
-        pattern, total_set = iterable.next()
+        pattern, total_set = next(iterable)
         pattern_str        = pattern.pattern_string()
         source_reference   = pattern.sr
         for ipattern, icharacter_set in iterable:
@@ -86,7 +86,7 @@ class OptionSetting:
             if hasattr(X, "clone"): 
                 return X.clone()
             else:
-                assert type(X) in (str, unicode, int, long, float)
+                assert type(X) in (str, str, int, int, float)
                 return X
         if   type(self.value) == list:   new_value = [cloney(x) for x in self.value]
         elif type(self.value) == tuple:  new_value = tuple(cloney(x) for x in self.value)
@@ -169,7 +169,7 @@ class OptionDB(dict):
         def setting_list_iterable(BaseModeSequence):
             for i, mode_pp in enumerate(BaseModeSequence):
                 option_db = mode_pp.option_db
-                for name, info in mode_option_info_db.iteritems():
+                for name, info in mode_option_info_db.items():
                     if not info.inherited_f and mode_pp.name != mode_name:
                         continue
                     setting_list = option_db.__get_setting_list(name)
@@ -184,7 +184,7 @@ class OptionDB(dict):
             result.__enter_setting_list(name, setting_list) 
 
         # Options which have not been set (or inherited) are set to the default value.
-        for name, info in mode_option_info_db.iteritems():
+        for name, info in mode_option_info_db.items():
             if   name in result: continue
             elif info.default_setting(mode_name) is None: continue
             result.__enter_setting(name, info.default_setting(mode_name).clone())
@@ -335,7 +335,7 @@ def parse(fh, new_mode):
     identifier = read_option_start(fh)
     if identifier is None: return False
 
-    error.verify_word_in_list(identifier, mode_option_info_db.keys(),
+    error.verify_word_in_list(identifier, list(mode_option_info_db.keys()),
                               "mode option", fh)
 
     if   identifier == "skip":
@@ -442,7 +442,6 @@ def read_option_start(fh):
 
     # (*) base modes 
     if fh.read(1) != "<": 
-        ##fh.seek(-1, 1) 
         return None
 
     skip_whitespace(fh)

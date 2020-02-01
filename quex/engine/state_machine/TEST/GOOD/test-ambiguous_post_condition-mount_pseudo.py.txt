@@ -1,7 +1,7 @@
 ---------------------------------------------------------
 core pattern            = "xy"+
 post condition pattern  = ((ab)+|xy)
-ambigous post condition = init-state = 0L
+ambigous post condition = init-state = 0
 00000 
      == 'x' ==> 00001
     
@@ -26,7 +26,7 @@ ambigous post condition = init-state = 0L
      == 'x' ==> 00005
     
 
-backward detector = init-state = 0L
+backward detector = init-state = 0
 00000 
      == 'b' ==> 00001
      == 'y' ==> 00003
@@ -46,7 +46,7 @@ backward detector = init-state = 0L
 ---------------------------------------------------------
 core pattern            = "xz"+
 post condition pattern  = [a-z]{2}
-ambigous post condition = init-state = 0L
+ambigous post condition = init-state = 0
 00000 
      == 'x' ==> 00001
     
@@ -71,7 +71,7 @@ ambigous post condition = init-state = 0L
      == 'x' ==> 00005
     
 
-backward detector = init-state = 0L
+backward detector = init-state = 0
 00000 
      == ['a', 'z'] ==> 00001
     
@@ -84,7 +84,7 @@ backward detector = init-state = 0L
 ---------------------------------------------------------
 core pattern            = "xyz"+
 post condition pattern  = "xyz"
-ambigous post condition = init-state = 0L
+ambigous post condition = init-state = 0
 00000 
      == 'x' ==> 00001
     
@@ -107,7 +107,7 @@ ambigous post condition = init-state = 0L
      == 'x' ==> 00004
     
 
-backward detector = init-state = 0L
+backward detector = init-state = 0
 00000 
      == 'z' ==> 00001
     
@@ -123,7 +123,7 @@ backward detector = init-state = 0L
 ---------------------------------------------------------
 core pattern            = (a)+
 post condition pattern  = ab
-ambigous post condition = init-state = 0L
+ambigous post condition = init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -137,7 +137,7 @@ ambigous post condition = init-state = 0L
 00003 A
     
 
-backward detector = init-state = 0L
+backward detector = init-state = 0
 00000 
      == 'b' ==> 00001
     
@@ -150,7 +150,7 @@ backward detector = init-state = 0L
 ---------------------------------------------------------
 core pattern            = (.)+a
 post condition pattern  = (.)+
-ambigous post condition = init-state = 0L
+ambigous post condition = init-state = 0
 00000 
      == [-oo, '\t'], ['\v', oo] ==> 00001
     
@@ -165,7 +165,7 @@ ambigous post condition = init-state = 0L
      == [-oo, '\t'], ['\v', oo] ==> 00003
     
 
-backward detector = init-state = 0L
+backward detector = init-state = 0
 00000 
      == [-oo, '\t'], ['\v', oo] ==> 00001
     

@@ -9,8 +9,8 @@ from   quex.constants                       import E_InputActions
 import quex.engine.analyzer.TEST.help        as     help
 
 if "--hwut-info" in sys.argv:
-    print "Track Analyzis: With Pre- and Post-Contexts;"
-    print "CHOICES: 1, 2, 3, 4, 5, 6, 7, 8, 9;"
+    print("Track Analyzis: With Pre- and Post-Contexts;")
+    print("CHOICES: 1, 2, 3, 4, 5, 6, 7, 8, 9;")
     sys.exit()
 
 if   "1" in sys.argv:

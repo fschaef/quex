@@ -23,7 +23,7 @@ from   quex.engine.misc.tools import r_enumerate, \
 from   quex.constants         import INTEGER_MAX
 
 from   copy      import copy
-from   itertools import izip, islice
+from   itertools import islice
 
 
 class Interval(object):
@@ -311,7 +311,7 @@ class Interval(object):
 
     def UT_iterable_integers(self):
         """Function only used for UTs."""
-        for i in xrange(self.begin, self.end): 
+        for i in range(self.begin, self.end): 
             yield i
 
 class NumberSet(object):
@@ -389,7 +389,7 @@ class NumberSet(object):
         if not IntervalList: return result
 
         iterable = iter(sorted(IntervalList))
-        prev     = iterable.next()
+        prev     = next(iterable)
         result.__intervals.append(prev)
         for interval in iterable:
             if interval.begin <= prev.end: 
@@ -501,7 +501,7 @@ class NumberSet(object):
         # 'y' intersects with 'X', y is going to 'eat'
         # delete all intervals which are covered by 'X'
         if i + 1 < L:
-            for k in xrange(i+1, L):
+            for k in range(i+1, L):
                 z = self.__intervals[k]
                 if X.end < z.begin: break
                 end = max(end, z.end)
@@ -558,7 +558,7 @@ class NumberSet(object):
         """
         if len(self.__intervals) != len(Other.__intervals): 
             return False
-        for interval, other in izip(self.__intervals, Other.__intervals):
+        for interval, other in zip(self.__intervals, Other.__intervals):
             if   interval.begin != other.begin: return False
             elif interval.end   != other.end:   return False
         return True
@@ -1061,7 +1061,7 @@ class NumberSet(object):
         elif self.__intervals[-1].end == INTEGER_MAX:   return None
 
         return flatten(
-            xrange(interval.begin, interval.end)
+            range(interval.begin, interval.end)
             for interval in self.__intervals
         )
 

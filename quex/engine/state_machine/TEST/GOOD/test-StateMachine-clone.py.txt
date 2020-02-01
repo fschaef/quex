@@ -1,5 +1,5 @@
 ------------------------------------------
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -16,7 +16,7 @@ init-state = 0L
 00004 A
     
 
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -34,7 +34,7 @@ init-state = 0L
     
 
 ------------------------------------------
-init-state = 0L
+init-state = 0
 00000 
      == ['a', 'g'] ==> 00001
     
@@ -48,7 +48,7 @@ init-state = 0L
 00003 A
     
 
-init-state = 0L
+init-state = 0
 00000 
      == ['a', 'g'] ==> 00001
     
@@ -63,7 +63,7 @@ init-state = 0L
     
 
 ------------------------------------------
-init-state = 0L
+init-state = 0
 00000 
      == 'g' ==> 00001
     
@@ -80,7 +80,7 @@ init-state = 0L
 00004 A
     
 
-init-state = 0L
+init-state = 0
 00000 
      == 'g' ==> 00001
     
@@ -98,7 +98,7 @@ init-state = 0L
     
 
 ------------------------------------------
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -111,7 +111,7 @@ init-state = 0L
 00003 A(3)
     
 
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     

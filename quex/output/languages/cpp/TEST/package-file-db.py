@@ -14,7 +14,7 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 import quex.output.languages.cpp.source_package as source_package
 
 if "--hwut-info" in sys.argv:
-    print "Files for Packaging vs. Files in Code Base;"
+    print("Files for Packaging vs. Files in Code Base;")
     sys.exit()
 
 package_set = source_package.__collect_files(None)
@@ -36,10 +36,10 @@ def test(Title, A, B, MustBeEmptyF):
     result = A.difference(B)
     if MustBeEmptyF: comment = "(no output is good output)"
     else:            comment = ""
-    print "%s %s {" % (Title, comment)
+    print("%s %s {" % (Title, comment))
     for f in sorted(result):
-        print "    %s" % f
-    print "}" 
+        print("    %s" % f)
+    print("}") 
     assert MustBeEmptyF == False or len(result) == 0
 
 test("Files in package but not in code base", package_set, code_base_set, 

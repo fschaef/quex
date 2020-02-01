@@ -25,12 +25,12 @@
 #    
 # (C) Frank-Rene Schaefer
 #______________________________________________________________________________
-import generator_test
+from . import generator_test
 import sys
 
 if "--hwut-info" in sys.argv:
-    print "Special Cases;"
-    print "CHOICES: l2, l3, long-way-back, pc-l2, pc-l3, pc-long-way-back, dtc-l2, dtc-l3, dtc-long-way-back;"
+    print("Special Cases;")
+    print("CHOICES: l2, l3, long-way-back, pc-l2, pc-l3, pc-long-way-back, dtc-l2, dtc-l3, dtc-long-way-back;")
     sys.exit(0)
 
 if "l2" in sys.argv:

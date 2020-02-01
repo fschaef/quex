@@ -125,7 +125,7 @@ class AccepterContent:
     def __hash__(self): 
         xor_sum = 0
         for x in self.__list:
-            if isinstance(x.acceptance_id, (int, long)): xor_sum ^= x.acceptance_id
+            if isinstance(x.acceptance_id, int): xor_sum ^= x.acceptance_id
         return xor_sum
 
     def __eq__(self, Other):

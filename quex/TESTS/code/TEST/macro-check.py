@@ -3,7 +3,7 @@ import os
 import sys
 
 if "--hwut-info" in sys.argv:
-    print "Propper undefinition of configuration parameters."
+    print("Propper undefinition of configuration parameters.")
     sys.exit()
 
 BaseDir = os.environ["QUEX_PATH"] + "/quex/code_base/analyzer/"
@@ -56,16 +56,16 @@ undefined_list = get_undef_macro_list()
 if "help" not in sys.argv:
     for macro in sorted(set(defined_list)):
         if macro not in sorted(undefined_list):
-            print "Macro %s defined but not undefined." % macro
+            print("Macro %s defined but not undefined." % macro)
 
     for macro in sorted(set(undefined_list)):
         if macro not in sorted(defined_list):
-            print "Macro %s undefined but not defined." % macro
-    print "## Call this script with help get the definitions automatically for copy/paste"
+            print("Macro %s undefined but not defined." % macro)
+    print("## Call this script with help get the definitions automatically for copy/paste")
 
 else:
     for macro in sorted(set(defined_list)):
         if macro not in sorted(undefined_list):
-            print "#ifdef    %s" % macro
-            print "#   undef %s" % macro
-            print "#endif"
+            print("#ifdef    %s" % macro)
+            print("#   undef %s" % macro)
+            print("#endif")

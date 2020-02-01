@@ -10,9 +10,9 @@ from quex.engine.state_machine.algebra.TESTS.helper import test2, test1, test3, 
                                                            add_more_DFAs, sample_DFAs
 
 if "--hwut-info" in sys.argv:
-    print "Complement: Relativity in difference operations;"
-    print "CHOICES: 1, 2, 3;"
-    print "HAPPY: [0-9]+;"
+    print("Complement: Relativity in difference operations;")
+    print("CHOICES: 1, 2, 3;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -63,6 +63,6 @@ elif "3" in sys.argv:
     test3(three)
 
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 
 

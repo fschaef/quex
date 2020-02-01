@@ -1,7 +1,7 @@
 import quex.engine.misc.error as error
 
 from   quex.constants import INTEGER_MAX
-import StringIO
+import io
 
 utf8_char_db = {
     -INTEGER_MAX:   "-oo",
@@ -17,10 +17,10 @@ utf8_char_db = {
 }
 
 # The largest number which can be displayed in utf8 with this module.
-UTF8_MAX     = 0x80000000L - 1
+UTF8_MAX     = 0x80000000 - 1
 
 # Borders of the different ranges
-UTF8_BORDERS = [ 0x80, 0x800, 0x10000, 0x00200000, 0x04000000L, 0x80000000L ] 
+UTF8_BORDERS = [ 0x80, 0x800, 0x10000, 0x00200000, 0x04000000, 0x80000000 ] 
 
 def unicode_to_utf8(UnicodeValue):
     if UnicodeValue < 0x80:
@@ -40,14 +40,14 @@ def unicode_to_utf8(UnicodeValue):
                  0x80 | ((UnicodeValue >> 12) & 0x3F),
                  0x80 | ((UnicodeValue >>  6) & 0x3F),
                  0x80 | ((UnicodeValue      ) & 0x3F)]
-    elif UnicodeValue < 0x04000000L:
+    elif UnicodeValue < 0x04000000:
         # Bits: 2 + 6 + 6 + 6 + 6
         return [ 0xF8 | ((UnicodeValue >> 24) & 0x03),
                  0x80 | ((UnicodeValue >> 18) & 0x3F),
                  0x80 | ((UnicodeValue >> 12) & 0x3F),
                  0x80 | ((UnicodeValue >>  6) & 0x3F),
                  0x80 | ((UnicodeValue      ) & 0x3F)]
-    elif UnicodeValue < 0x80000000L:
+    elif UnicodeValue < 0x80000000:
         # Bits: 1 + 6 + 6 + 6 + 6 + 6
         return [ 0xFC | ((UnicodeValue >> 30) & 0x01),
                  0x80 | ((UnicodeValue >> 24) & 0x3F),
@@ -65,12 +65,12 @@ def unicode_to_pretty_utf8(Code, QuoteF=True):
     elif Code == INTEGER_MAX:          return "oo"
     elif Code < 0 or Code > 0x10FFFF: return "<%i>" % Code
 
-    if utf8_char_db.has_key(Code): return utf8_char_db[Code]
+    if Code in utf8_char_db: return utf8_char_db[Code]
     elif Code < ord(' '):          return "\\" + repr(Code) #  from ' ' to '9' things are 'visible'
     elif not QuoteF:
         char_str = "".join(map(chr, unicode_to_utf8(Code)))
     else:
-        char_str = "".join(["'"] + map(chr, unicode_to_utf8(Code)) + ["'"])
+        char_str = "".join(["'"] + list(map(chr, unicode_to_utf8(Code))) + ["'"])
     return char_str
 
 def utf8_to_unicode(ByteSequence):
@@ -118,7 +118,7 @@ def map_utf8_to_unicode(utf8_string_or_stream):
     elif utf8_string_or_stream.__class__.__name__ == "str":
        utf8_string = utf8_string_or_stream
 
-    stream = StringIO.StringIO(utf8_string)
+    stream = io.StringIO(utf8_string)
     ucs_character_code = __read_one_utf8_code_from_stream(stream)
     remainder = stream.read()  
     return ucs_character_code, remainder 
@@ -130,7 +130,7 @@ def map_n_utf8_to_unicode(utf8_string, N=-1, RemainderF=False):
 
        Returns: unicode value and if RemainderF=True: remaining string.
     """   
-    stream = StringIO.StringIO(utf8_string)
+    stream = io.StringIO(utf8_string)
     result = []
     if N == 0: 
        if RemainderF: return result, utf8_string
@@ -197,7 +197,7 @@ def __read_one_utf8_code_from_stream(char_stream):
         char_n = 1
     
     # (*) read the bytes from the char_stream that are needed
-    try:    bytes = [head_char] + map(lambda x: ord(x), char_stream.read(char_n))
+    try:    bytes = [head_char] + [ord(x) for x in char_stream.read(char_n)]
     except:
         assert False, "utf8.py: could not read %i utf-follow bytes" % char_n
     

@@ -9,8 +9,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test2, union, \
                                                            add_more_DFAs
 
 if "--hwut-info" in sys.argv:
-    print "Complement: DeMorgan's Law;"
-    print "HAPPY: [0-9]+;"
+    print("Complement: DeMorgan's Law;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -25,5 +25,5 @@ def de_morgan(A, B):
 
 test2(de_morgan)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 

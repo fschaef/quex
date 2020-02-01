@@ -1,5 +1,5 @@
 #! /usr/bin/env python
-import generator_test
+from . import generator_test
 
 choice = generator_test.hwut_input("Pseudo Ambgiguous Post Condition: Part II", "SAME;", 
                                    DeleteChoices=["Cpp-PathUniform", "Cpp-PathUniform-CG"])
@@ -21,7 +21,7 @@ pattern_list = [
     # whitespace
     '[ \\t\\n]+'
 ]
-pattern_action_pair_list = map(lambda x: [x, x.replace("\\", "\\\\")], pattern_list)
+pattern_action_pair_list = [[x, x.replace("\\", "\\\\")] for x in pattern_list]
 
 test_str = "heyheyhey hey yhey eyhey heyhey heyhe"
 

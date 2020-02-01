@@ -13,6 +13,7 @@ from quex.constants import E_AcceptanceCondition, \
                            E_IncidenceIDs, \
                            E_PostContextIDs, \
                            E_R
+from functools import reduce
 
 class SeOp:
     def __init__(self, AcceptanceId):
@@ -144,7 +145,7 @@ class SeAccept(SeOp):
         else:   return "A"
 
 class SeStoreInputPosition(SeOp):
-    @typed(RegisterId=long)
+    @typed(RegisterId=int)
     def __init__(self, RegisterId=E_PostContextIDs.NONE):
         SeOp.__init__(self, RegisterId)
 

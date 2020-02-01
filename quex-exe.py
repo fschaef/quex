@@ -1,26 +1,16 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 """SPDX license identifier: MIT; Project 'http://quex.sf.net';
    (C) Frank-Rene Schaefer
 """
-
-try:
-    # Prevent 'SIGPIPE' error when quex's caller breaks his pipe!
-    #
-    # The SIGPIPE is NOT available under some operating systems. So, the
-    # procedure has been setup in a try-except frame.
-    import signal
-    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
-except:
-    pass
 
 import sys
 import os
 
 import quex.engine.misc.exception_checker as exception_checker
 
-if sys.version_info[0] >= 3:
-    print("error: This version of quex was not implemented for Python >= 3.0")
-    print("error: Please, use Python versions 2.x.")
+if sys.version_info[0] < 3:
+    print("error: This version of quex requires Python >= 3.0")
+    print("error: Detected Python %s.%s", (sys.version_info[0], sys.version_info[1]))
     sys.exit(-1)
 
 if "QUEX_PATH" not in os.environ:

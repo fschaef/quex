@@ -19,9 +19,9 @@ import quex.engine.state_machine.edit_distance.TEST.helper   as     helper
 from   quex.engine.state_machine.TEST_help.many_shapes       import get_sm_list
 
 if "--hwut-info" in sys.argv:
-    print "Up-to 'N' operations;"
-    print "CHOICES: insert, delete, substitute, transpose;"
-    print "SAME;"
+    print("Up-to 'N' operations;")
+    print("CHOICES: insert, delete, substitute, transpose;")
+    print("SAME;")
     sys.exit()
 
 if "insert" in sys.argv:
@@ -91,9 +91,9 @@ def test(dfa, N, FuncUptoN, FuncExactN):
     assert identity.do(dfa, dfa_before)
 
 for i, dfa in enumerate(get_sm_list(NoLoopsF=True)):
-    print "%i" % i
+    print("%i" % i)
     if "insert" in sys.argv and i % 2 == 0: continue # cut the test number for 'insert'
     test(dfa, operation_n, FuncUptoN=upto_n, FuncExactN=exact_n)
 
-print "<terminated %i>" % (i+1)
+print("<terminated %i>" % (i+1))
 

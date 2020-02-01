@@ -11,53 +11,53 @@ import quex.engine.analyzer.examine.core                        as     examinati
 from quex.constants import E_IncidenceIDs, E_AcceptanceCondition
 
 if "--hwut-info" in sys.argv:
-    print "Complete Process;"
-    print "CHOICES: %s;" % get_sm_shape_names()
+    print("Complete Process;")
+    print("CHOICES: %s;" % get_sm_shape_names())
     sys.exit()
 
 name             = sys.argv[1]
 sm, state_n, pic = get_sm_shape_by_name(name)
 
-print pic
+print(pic)
 
-add_SeStoreInputPosition(sm, sm.init_state_index, 100L)
-add_SeStoreInputPosition(sm, 1L, 11111L)
-add_SeAccept(sm, 1L, 11L, 111L)
-add_SeAccept(sm, 2L, 22L, 222L)
-add_SeAccept(sm, 3L, 33L)
-add_SeAccept(sm, 4L, 44L)
-add_SeAccept(sm, 5L, 55L)
+add_SeStoreInputPosition(sm, sm.init_state_index, 100)
+add_SeStoreInputPosition(sm, 1, 11111)
+add_SeAccept(sm, 1, 11, 111)
+add_SeAccept(sm, 2, 22, 222)
+add_SeAccept(sm, 3, 33)
+add_SeAccept(sm, 4, 44)
+add_SeAccept(sm, 5, 55)
 # Post-Context: Store in '0', restore in '6'
-add_SeAccept(sm, 6L, 66L, 666L, True)
+add_SeAccept(sm, 6, 66, 666, True)
 # Post-Context: Store in '1', restore in '7'
-add_SeAccept(sm, 7L, 77L, None, True)
-print
+add_SeAccept(sm, 7, 77, None, True)
+print()
 
 linear_db, mouth_db = examination.do(sm, RecipeAcceptance)
-all_set = set(linear_db.iterkeys())
-all_set.update(mouth_db.iterkeys())
+all_set = set(linear_db.keys())
+all_set.update(iter(mouth_db.keys()))
 
-print "All states present in 'sm' are either linear states or mouth states? ",
-print all_set == set(sm.states.iterkeys())
-print "There are no undetermined mouth states? ",
-print len([x for x in mouth_db.itervalues() if x.recipe is None]) == 0
-print "There are no undetermined entry recipes into mouth states? ",
-for mouth in mouth_db.itervalues():
-    for recipe in mouth.entry_recipe_db.itervalues():
+print("All states present in 'sm' are either linear states or mouth states? ", end=' ')
+print(all_set == set(sm.states.keys()))
+print("There are no undetermined mouth states? ", end=' ')
+print(len([x for x in mouth_db.values() if x.recipe is None]) == 0)
+print("There are no undetermined entry recipes into mouth states? ", end=' ')
+for mouth in mouth_db.values():
+    for recipe in mouth.entry_recipe_db.values():
         if recipe is None: 
-            print False 
+            print(False) 
             break
 else:
-    print True
+    print(True)
 
-print "Linear States: ",
-print sorted(linear_db.keys())
-print "Mouth States: ",
-print sorted(mouth_db.keys())
-print
-print
-print "Linear States:"
-for si, info in linear_db.iteritems():
+print("Linear States: ", end=' ')
+print(sorted(linear_db.keys()))
+print("Mouth States: ", end=' ')
+print(sorted(mouth_db.keys()))
+print()
+print()
+print("Linear States:")
+for si, info in linear_db.items():
     print_recipe(si, info.recipe)
 
 # print "Mouth States:"

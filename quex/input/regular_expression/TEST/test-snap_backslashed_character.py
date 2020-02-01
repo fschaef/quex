@@ -2,32 +2,32 @@
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
-from StringIO import StringIO
+from io import StringIO
 
 import quex.input.regular_expression.snap_backslashed_character as snap
 
 if "--hwut-info" in sys.argv:
-    print "Backslashed Characters: General"
+    print("Backslashed Characters: General")
     # print "CHOICES: ALL, REDUCED"
     sys.exit(0)
 
 
 def test(Title, TestString):
-    print Title + ":"
-    print "    characters      = \"" + TestString + "\""
+    print(Title + ":")
+    print("    characters      = \"" + TestString + "\"")
 
     result_list = []
-    sh = StringIO(TestString)
+    sh = StringIO(TestString.encode())
     while 1 + 1 == 2:
         letter = sh.read(1)
         if letter == "": break
         if letter != "\\":
-            print "[end of sequence]"
+            print("[end of sequence]")
             break
         code = snap.do(sh)
         result_list.append("%04X" % code)
     
-    print "    character codes = " + repr(result_list) 
+    print("    character codes = " + repr(result_list)) 
 
 test("Hex Numbers I",         "\\xA\\xAB")
 test("Hex Numbers II",        "\\X1\\X12\\X123\\X1234")

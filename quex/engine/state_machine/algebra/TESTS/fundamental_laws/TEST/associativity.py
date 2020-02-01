@@ -8,8 +8,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test3, union, \
                                                            add_more_DFAs
 
 if "--hwut-info" in sys.argv:
-    print "Associativity;"
-    print "HAPPY: [0-9]+;"
+    print("Associativity;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -30,4 +30,4 @@ def associativity(A, B, C):
 
 test3(associativity)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)

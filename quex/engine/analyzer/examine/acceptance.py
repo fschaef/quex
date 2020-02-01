@@ -172,8 +172,8 @@ class RecipeAcceptance(Recipe):
 
         # Acceptance is always necessary. It must be clear what pattern matched.
         # Add states are 
-        cls.tag_iterable(result, SM.states.iterkeys(), E_R.AcceptanceRegister)
-        cls.tag_iterable(result, SM.states.iterkeys(),
+        cls.tag_iterable(result, iter(SM.states.keys()), E_R.AcceptanceRegister)
+        cls.tag_iterable(result, iter(SM.states.keys()),
                            (E_R.PositionRegister, E_IncidenceIDs.CONTEXT_FREE_MATCH))
 
         # Superset upon 'store-input position':
@@ -244,7 +244,7 @@ class RecipeAcceptance(Recipe):
     @staticmethod
     def get_string_input_offset_db(IpOffsetDb):
         txt = []
-        for register_id, offset in sorted(IpOffsetDb.iteritems()):
+        for register_id, offset in sorted(IpOffsetDb.items()):
             if offset is not None:
                 txt.append("      [%s] offset: %s\n" % (register_id, offset))
             else:
@@ -258,7 +258,7 @@ class RecipeAcceptance(Recipe):
 
         txt = []
         L = max(len("%s" % repr(register)) for register in SnapshotSetDb)
-        for register, state_index_set in sorted(SnapshotSetDb.iteritems()):
+        for register, state_index_set in sorted(SnapshotSetDb.items()):
             if not state_index_set: continue
             txt.append("      %s%s@" % (repr(register), " " * (L-len("%s" % repr(register)))))
             state_index_list = sorted(list(state_index_set))
@@ -269,7 +269,7 @@ class RecipeAcceptance(Recipe):
 
     def __str__(self):
         snapshot_set_db_empty_f = True
-        for state_index in self.snapshot_set_db.itervalues():
+        for state_index in self.snapshot_set_db.values():
             if state_index is not None: snapshot_set_db_empty_f = False
 
         return "".join([

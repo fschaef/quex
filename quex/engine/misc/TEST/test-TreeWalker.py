@@ -6,8 +6,8 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 from quex.engine.misc.tree_walker import TreeWalker, TreeIterator
 
 if "--hwut-info" in sys.argv:
-    print "Tree Walker;"
-    print "CHOICES: walker, iterator;"
+    print("Tree Walker;")
+    print("CHOICES: walker, iterator;")
     sys.exit()
 
 # Example: Some tree about regions in the world and beyond. 
@@ -32,20 +32,20 @@ if "walker" in sys.argv:
     class TestWalker(TreeWalker):
         def __init__(self):  
             self.path = []
-            self.depth = 0
+            ## self.depth = 0
             TreeWalker.__init__(self)
 
         def on_enter(self, node):  
-            self.depth += 1
-            print "    " * self.depth + " + " + node.name
+            ## self.depth += 1
+            print("    " * self.depth + " + " + node.name)
             self.path.append(node.name)
             if node.places is None: return []
             # print repr(self.path)[1:-1]
             return node.places
 
         def on_finished(self, node):   
-            print "    " * self.depth + " - " + node.name
-            self.depth -= 1
+            print("    " * self.depth + " - " + node.name)
+            ## self.depth -= 1
             self.path.pop()
 
     TestWalker().do(a)
@@ -57,7 +57,7 @@ else:
             TreeWalker.__init__(self)
 
         def on_enter(self, node):  
-            self.depth += 1
+            ## self.depth += 1
             self.path.append(node.name)
             if node.places is None: return [],          [ self.path ]
             else:                   return node.places, []
@@ -66,4 +66,4 @@ else:
             self.path.pop()
 
     for path in TestWalker().do(a):
-        print ".".join(path)
+        print(".".join(path))

@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 import os
-from StringIO import StringIO
+from io import StringIO
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 import quex.input.regular_expression.engine as core
@@ -13,15 +13,15 @@ Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "Replacement: Regular Expression DFAs"
+    print("Replacement: Regular Expression DFAs")
     sys.exit(0)
 
 def test(TestString, PatternDict):
     try:
-        print "expression    = " + TestString 
-        print "state machine\n", core.do(TestString, PatternDict)
-    except RegularExpressionException, x:
-        print "Expression Expansion:\n" + repr(x)
+        print("expression    = " + TestString) 
+        print("state machine\n", core.do(TestString, PatternDict))
+    except RegularExpressionException as x:
+        print("Expression Expansion:\n" + repr(x))
 
 pattern_dict = { "DIGIT":      '[0-9]', 
                  "NAME":       '[A-Z][a-z]+', 
@@ -32,8 +32,8 @@ pattern_dict = { "DIGIT":      '[0-9]',
 
 try:
     adapted_dict = {}
-    for key, regular_expression in pattern_dict.items():
-        string_stream = StringIO(regular_expression)
+    for key, regular_expression in list(pattern_dict.items()):
+        string_stream = StringIO(regular_expression.encode())
         state_machine = core.do(string_stream, adapted_dict).extract_sm()
         # It is ESSENTIAL that the state machines of defined patterns do not 
         # have origins! Actually, there are not more than patterns waiting
@@ -41,8 +41,8 @@ try:
         # can later be origins.
 
         adapted_dict[key] = PatternShorthand(key, state_machine)
-except RegularExpressionException, x:
-    print "Dictionary Creation:\n" + repr(x)
+except RegularExpressionException as x:
+    print("Dictionary Creation:\n" + repr(x))
 
 
 test('{DIGIT}("."{DIGIT}*)?', adapted_dict)

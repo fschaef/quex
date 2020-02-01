@@ -49,7 +49,7 @@ def run(cl, Argv):
         elif Setup.query_property_match:       __handle_property_match(cl)
         else:
             assert False # No query option(s) !
-    except RegularExpressionException, x:
+    except RegularExpressionException as x:
         error.log(x.message)
 
     Setup.buffer_limit_code = backup_buffer_limit_code
@@ -58,7 +58,7 @@ def run(cl, Argv):
 
 def get_supported_command_line_option_description():
     txt = ""
-    for key, description in OPTION_DB.items():
+    for key, description in list(OPTION_DB.items()):
         txt += "    " + key
         if len(description) >= 2: 
             txt += " (only with "
@@ -73,9 +73,9 @@ def __handle_codec(cl):
     character_set = codec_db.get_supported_unicode_character_set(CodecAlias=codec_name)
     __display_set(character_set, cl)
 
-    print
-    print "Codec is designed for:"
-    print repr(codec_db.get_supported_language_list(codec_name))[1:-1]
+    print()
+    print("Codec is designed for:")
+    print(repr(codec_db.get_supported_language_list(codec_name))[1:-1])
 
 def __handle_codec_list(cl):
     codec_list = codec_db.get_supported_codec_list(IncludeAliasesF=True)
@@ -95,8 +95,8 @@ def __handle_codec_list(cl):
             length += 2
     txt.append(".\n")
 
-    print "List of supported engine encodings:\n"
-    print "".join(txt)
+    print("List of supported engine encodings:\n")
+    print("".join(txt))
 
 def __handle_codec_file(cl):
     file_name = cl.follow("", "--encoding-file-info")
@@ -118,21 +118,21 @@ def __handle_codec_for_language(cl):
         txt = txt[:-2] + "."
         error.log(txt)
 
-    print "Possible Codecs: " + repr(codec_db.get_codecs_for_language(language_name))[1:-1]
+    print("Possible Codecs: " + repr(codec_db.get_codecs_for_language(language_name))[1:-1])
 
 def __handle_property(cl):
     if Setup.query_property == "":
         # no specific property => display all properties in the database
         sys.stderr.write("(please, wait for database parsing to complete)\n")
         ucs_property_db.init_db()
-        print ucs_property_db.get_property_descriptions()
+        print(ucs_property_db.get_property_descriptions())
 
     else:
         # specific property => display information about it
         sys.stderr.write("(please, wait for database parsing to complete)\n")
         property = __get_property(Setup.query_property)
         if property is None: return True
-        print property
+        print(property)
 
 def __handle_property_match(cl):
     property_follower = Setup.query_property_match
@@ -140,7 +140,7 @@ def __handle_property_match(cl):
 
     sys.stderr.write("(please, wait for database parsing to complete)\n")
 
-    fields = map(lambda x: x.strip(), property_follower.split("="))
+    fields = [x.strip() for x in property_follower.split("=")]
     if len(fields) != 2:
         error.log("Wrong property setting '%s'." % property_follower)
 
@@ -158,7 +158,7 @@ def __handle_property_match(cl):
         error.log("Binary property '%s' is not subject to value wild card matching.\n" % property.name)
 
     for value in property.get_wildcard_value_matches(wild_card_expression):
-        print value
+        print(value)
 
 def __handle_set_by_property(cl):
     result = Setup.query_set_by_property
@@ -168,7 +168,7 @@ def __handle_set_by_property(cl):
         return 
 
     sys.stderr.write("(please, wait for database parsing to complete)\n")
-    fields = map(lambda x: x.strip(), result.split("="))
+    fields = [x.strip() for x in result.split("=")]
     if len(fields) not in [1, 2]:
         error.log("Wrong property setting '%s'." % result)
 
@@ -205,9 +205,9 @@ def __display_set(CharSet, cl):
 
     CharSet.intersect_with(NumberSet(Interval(0, 0x110000)))
 
-    print "Characters:\n"
+    print("Characters:\n")
     if CharSet.is_empty(): 
-        print "    <empty>"
+        print("    <empty>")
     elif Setup.query_interval_f:
         __print_set_in_intervals(CharSet, display, 80)
     elif Setup.query_unicode_names_f:
@@ -215,18 +215,18 @@ def __display_set(CharSet, cl):
     else:
         __print_set_single_characters(CharSet, display, 80)
 
-    print 
+    print() 
    
 def __get_property(Name_or_Alias):
     
     ucs_property_db.init_db()
     property = ucs_property_db[Name_or_Alias]
     if property.__class__.__name__ != "PropertyInfo":
-        print property
+        print(property)
         if Name_or_Alias.find("=") != -1: 
-            print "Use command line option `--set-by-property` to investigate property settings."
+            print("Use command line option `--set-by-property` to investigate property settings.")
         if Name_or_Alias.find("(") != -1:
-            print "Use command line option `--set-by-expression` to investigate character set operations."
+            print("Use command line option `--set-by-expression` to investigate character set operations.")
         return None
     
     property.init_code_point_db()
@@ -250,12 +250,12 @@ def __print_set_in_intervals(CharSet, Display, ScreenWidth):
             line_size += interval_string_length
         txt += interval_string
 
-    print txt
+    print(txt)
 
 def __print_set_character_names(CharSet, Display, ScreenWidth):
     for interval in CharSet.get_intervals(PromiseToTreatWellF=True):
         for code_point in range(interval.begin, interval.end):
-            print "%06X: %s" % (code_point, ucs_property_db.map_code_point_to_character_name(code_point))
+            print("%06X: %s" % (code_point, ucs_property_db.map_code_point_to_character_name(code_point)))
 
 class CharacterList:
     def __init__(self, CharacterSet):
@@ -280,7 +280,7 @@ class CharacterList:
     def is_empty(self):
         return self.__interval_list_size == 0
 
-    def next(self):
+    def __next__(self):
         tmp = self.__current_character
 
         if tmp is None: return None
@@ -318,7 +318,7 @@ def __print_set_single_characters(CharSet, Display, ScreenWidth):
     last_start_character_of_line = -1
     last_horizontal_offset       = 0
     while 1 + 1 == 2:
-        character_code = character_list.next()
+        character_code = next(character_list)
         if character_code is None: break
 
         start_character_of_line = character_code - character_code % CharactersPerLine
@@ -344,10 +344,10 @@ def __print_set_single_characters(CharSet, Display, ScreenWidth):
         last_horizontal_offset       = horizontal_offset
         
 def print_version():
-    print "Quex - Fast Universal Lexical FSM Generator"
-    print "Version " + QUEX_VERSION
-    print "(C) Frank-Rene Schaefer"
-    print "ABSOLUTELY NO WARRANTY"
+    print("Quex - Fast Universal Lexical FSM Generator")
+    print("Version " + QUEX_VERSION)
+    print("(C) Frank-Rene Schaefer")
+    print("ABSOLUTELY NO WARRANTY")
 
 help_txt = \
 """
@@ -420,4 +420,4 @@ GENERATOR MODE (selected options):
 Please, report bugs at http://quex.sourceforge.net.
 """
 def print_help():
-    print help_txt
+    print(help_txt)

@@ -10,30 +10,30 @@ import quex.engine.analyzer.engine_supply_factory      as     engine
 from   quex.engine.analyzer.core       import FSM
 from   quex.constants                  import E_Compression
 
-from   helper import find_core
+from   .helper import find_core
 
 if "--hwut-info" in sys.argv:
-    print "Paths: find_path (mean tests);"
-    print "CHOICES: 1, 2, 3, 4a, 4b;"
-    print "HAPPY:   DROP_OUT, d=[0-9]+;"
+    print("Paths: find_path (mean tests);")
+    print("CHOICES: 1, 2, 3, 4a, 4b;")
+    print("HAPPY:   DROP_OUT, d=[0-9]+;")
     sys.exit(0)
 
 if len(sys.argv) < 2:
-    print "Call this with: --hwut-info"
+    print("Call this with: --hwut-info")
     sys.exit(0)
 
 def test(sm, SelectF=False):
     for state_index in sm.get_orphaned_state_index_list():
         sm.states.pop(state_index)
 
-    sm.add_transition(7777L, ord('0'), sm.init_state_index)
-    sm.init_state_index = 7777L
+    sm.add_transition(7777, ord('0'), sm.init_state_index)
+    sm.init_state_index = 7777
 
     # print Skeleton
     result = find_core(sm, SelectF)
 
     for path in result:
-        print "# " + repr(path).replace("\n", "\n# ")
+        print("# " + repr(path).replace("\n", "\n# "))
 
 # Hint: Use 'dot' (graphviz utility) to print the graphs.
 # EXAMPLE:
@@ -52,11 +52,11 @@ if "1" in sys.argv:
           == 'a' ==> 00009
           == 'b' ==> 00008
     """
-    sm.init_state_index = 7L
-    sm.add_transition(7L, ord('a'), 9L, AcceptanceF=True)
-    sm.add_transition(7L, ord('b'), 8L, AcceptanceF=True)
-    sm.add_transition(8L, ord('a'), 9L)
-    sm.add_transition(8L, ord('b'), 8L)
+    sm.init_state_index = 7
+    sm.add_transition(7, ord('a'), 9, AcceptanceF=True)
+    sm.add_transition(7, ord('b'), 8, AcceptanceF=True)
+    sm.add_transition(8, ord('a'), 9)
+    sm.add_transition(8, ord('b'), 8)
 
     test(sm)
 
@@ -78,16 +78,16 @@ elif "2" in sys.argv:
           == 'c' ==> 00019
     00019(A, S) <~ (2009, 1009, A, S)
     """
-    sm.init_state_index = 14L
-    sm.add_transition(14L, ord('a'), 16L, AcceptanceF=True)
-    sm.add_transition(14L, ord('b'), 17L, AcceptanceF=True)
-    sm.add_transition(14L, ord('c'), 15L, AcceptanceF=True)
-    sm.add_transition(15L, ord('a'), 16L)
-    sm.add_transition(15L, ord('b'), 18L)
-    sm.add_transition(15L, ord('c'), 19L)
-    sm.add_transition(18L, ord('a'), 16L)
-    sm.add_transition(18L, ord('b'), 18L, AcceptanceF=True)
-    sm.add_transition(18L, ord('c'), 19L, AcceptanceF=True)
+    sm.init_state_index = 14
+    sm.add_transition(14, ord('a'), 16, AcceptanceF=True)
+    sm.add_transition(14, ord('b'), 17, AcceptanceF=True)
+    sm.add_transition(14, ord('c'), 15, AcceptanceF=True)
+    sm.add_transition(15, ord('a'), 16)
+    sm.add_transition(15, ord('b'), 18)
+    sm.add_transition(15, ord('c'), 19)
+    sm.add_transition(18, ord('a'), 16)
+    sm.add_transition(18, ord('b'), 18, AcceptanceF=True)
+    sm.add_transition(18, ord('c'), 19, AcceptanceF=True)
 
     test(sm)
 
@@ -103,18 +103,18 @@ elif "3" in sys.argv:
           == 'c' ==> 00011
     00013(A, S) <~ (10002, 66, A, S)
     """
-    sm.init_state_index = 10L
-    sm.add_transition(10L, ord('a'), 12L, AcceptanceF=True)
-    sm.add_transition(10L, ord('b'), 11L, AcceptanceF=True)
-    sm.add_transition(11L, ord('a'), 12L)
-    sm.add_transition(11L, ord('b'), 13L, AcceptanceF=True)
-    sm.add_transition(11L, ord('c'), 11L)
+    sm.init_state_index = 10
+    sm.add_transition(10, ord('a'), 12, AcceptanceF=True)
+    sm.add_transition(10, ord('b'), 11, AcceptanceF=True)
+    sm.add_transition(11, ord('a'), 12)
+    sm.add_transition(11, ord('b'), 13, AcceptanceF=True)
+    sm.add_transition(11, ord('c'), 11)
 
     test(sm)
 
 else:
     def state_index_by_node(LayerIndex, NodeIndex, NodeNperLayer):
-        return long((NodeIndex + LayerIndex * NodeNperLayer) + 1)
+        return int((NodeIndex + LayerIndex * NodeNperLayer) + 1)
 
     def setup_fork(sm, LayerN, NodeNperLayer):
         """Generate a larger grid where all would allow a path:
@@ -124,33 +124,33 @@ else:
                     '--( )--a-->( )--a-->( )--a-->( )
 
         """
-        sm.init_state_index = 0L
+        sm.init_state_index = 0
         # Generate the states.
-        for layer_i in xrange(LayerN):
-            for node_i in xrange(NodeNperLayer):
+        for layer_i in range(LayerN):
+            for node_i in range(NodeNperLayer):
                 # Only the nodes at the end 'accept'
                 acceptance_f = (node_i == NodeNperLayer - 1)
                 sm.create_new_state(acceptance_f, state_index_by_node(layer_i, node_i, NodeNperLayer))
             # Let each state at the end be a different acceptance state
             state_index = state_index_by_node(layer_i, NodeNperLayer - 1, NodeNperLayer)
-            sm.states[state_index].mark_acceptance_id(AcceptanceID=long(layer_i)) 
+            sm.states[state_index].mark_acceptance_id(AcceptanceID=int(layer_i)) 
 
-        for layer_i in xrange(LayerN):
+        for layer_i in range(LayerN):
             # Fork into the different lines 
             target_state_index = state_index_by_node(layer_i, 0, NodeNperLayer)
             sm.add_transition(sm.init_state_index, ord('A') + layer_i, target_state_index)
             # Generate transitions along the lines (all on 'a')
-            for node_i in xrange(NodeNperLayer - 1):
+            for node_i in range(NodeNperLayer - 1):
                 state_index                   = state_index_by_node(layer_i, node_i, NodeNperLayer)
                 straight_follower_state_index = state_index_by_node(layer_i, node_i + 1, NodeNperLayer)
-                print "# %s ----> %s" % (state_index, straight_follower_state_index)
+                print("# %s ----> %s" % (state_index, straight_follower_state_index))
                 sm.add_transition(state_index, ord('a'), straight_follower_state_index)
 
     def create_common_nucleus(sm, LayerN, NodeNperLayer):
         NodeN               = LayerN * NodeNperLayer
-        nucleus_state_index = long(NodeN + 1)
-        for layer_i in xrange(LayerN):
-            for node_i in xrange(NodeNperLayer - 1):
+        nucleus_state_index = int(NodeN + 1)
+        for layer_i in range(LayerN):
+            for node_i in range(NodeNperLayer - 1):
                 state_index = state_index_by_node(layer_i, node_i, NodeNperLayer)
                 sm.add_transition(state_index, ord('b'), nucleus_state_index, AcceptanceF=True)
 
@@ -171,9 +171,9 @@ else:
         setup_fork(sm, 5, 50)
         create_common_nucleus(sm, 5, 50)
     test(sm, SelectF=True)
-    print "#DONE"
+    print("#DONE")
 
-print "#"
-print "# Some recursions are possible, if the skeleton contains them."
-print "# In this case, the path cannot contain but the 'iterative' char"
-print "# plus some exit character."
+print("#")
+print("# Some recursions are possible, if the skeleton contains them.")
+print("# In this case, the path cannot contain but the 'iterative' char")
+print("# plus some exit character.")

@@ -1,6 +1,6 @@
 # (C) 2005-2011 Frank-Rene Schaefer
 import quex.engine.state_machine.index as state_machine_index
-from   itertools   import islice, ifilter, chain
+from   itertools   import islice, chain
 from   collections import defaultdict
 
 class HopcroftMinization:
@@ -73,12 +73,12 @@ class HopcroftMinization:
         #     map: state index --> index of the state set that contains it
         self.map = {} 
         #    from_map: target index --> from what states the target state is entered
-        self.from_map = dict([(i, []) for i in self.sm.states.iterkeys()])
-        for origin_index, state in self.sm.states.iteritems():
-            for target_index in state.target_map.get_map().iterkeys():
+        self.from_map = dict([(i, []) for i in self.sm.states.keys()])
+        for origin_index, state in self.sm.states.items():
+            for target_index in state.target_map.get_map().keys():
                 self.from_map[target_index].append(origin_index)
         #    to_map: state_index --> list of target states
-        self.to_map = dict([(i, self.sm.states[i].target_map.get_map()) for i in self.sm.states.keys()])
+        self.to_map = dict([(i, self.sm.states[i].target_map.get_map()) for i in list(self.sm.states.keys())])
 
         # (*) Initial split 
         #     --> initial state_set_list
@@ -151,7 +151,7 @@ class HopcroftMinization:
         #       state sets only.
 
         def get_target_state_set_list(StateIndex):
-            target_list = self.to_map[StateIndex].iterkeys()
+            target_list = iter(self.to_map[StateIndex].keys())
             return set(self.map[i] for i in target_list)
 
         state_set = self.state_set_list[StateSetIndex]
@@ -210,7 +210,7 @@ class HopcroftMinization:
 
         def normalized_map(DB):
             result = {}
-            for target_index, trigger_map in DB.iteritems():
+            for target_index, trigger_map in DB.items():
                 # Target in terms of equivalent state sets
                 target = self.map[target_index]
                 entry  = result.get(target)
@@ -236,7 +236,7 @@ class HopcroftMinization:
         # Loop over all remaining states from state set
         for state_index in islice(state_set, 1, None):
             state_map = normalized_map(self.to_map[state_index])
-            for target in prototype_map.iterkeys():
+            for target in prototype_map.keys():
                 if not prototype_map[target].is_equal(state_map[target]): break
             else:
                 equivalent_state_set.append(state_index)
@@ -244,7 +244,7 @@ class HopcroftMinization:
         # The transitions have been investigated. Now, we can judge whether 
         # a state set is done. If all target state sets are done, then 
         # no further split can happen and the state set itself is done.
-        all_done_f = self.__todo.isdisjoint(prototype_map.keys())  
+        all_done_f = self.__todo.isdisjoint(list(prototype_map.keys()))  
 
         if len(equivalent_state_set) == len(state_set): 
             self.non_homogenous_remove(StateSetIndex)
@@ -282,11 +282,11 @@ class HopcroftMinization:
         if they are combinable during the initial split of hopcroft minimization.
         """
         distinguisher_db = defaultdict(list)
-        for state_index, state in self.sm.states.iteritems():
+        for state_index, state in self.sm.states.items():
             key = state.single_entry.hopcroft_combinability_key()
             distinguisher_db[key].append(state_index)
 
-        for state_set in distinguisher_db.itervalues():
+        for state_set in distinguisher_db.values():
             i = self.__add_state_set(state_set)
             if len(state_set) != 1: self.non_homogenous_add(i)
 
@@ -342,7 +342,7 @@ class HopcroftMinization:
             considerable_set.update([self.map[i] for i in origin_state_list])
 
         # Exception: state set is of size 'one', then it cannot be non-homogenous
-        for state_set_index in ifilter(lambda x: len(self.state_set_list[x]) != 1, considerable_set):
+        for state_set_index in filter(lambda x: len(self.state_set_list[x]) != 1, considerable_set):
             # A state_set cannot be 'done' if one of the target state_sets is not done
             # Such a case, would be caught by the assert inside 'non_homogenous_add'.
             self.non_homogenous_add(state_set_index)
@@ -398,14 +398,14 @@ def create_state_machine(SM, Result, Class_StateMachine, Class_State):
     # If all states are of size one, this means, that there were no states that
     # could have been combined. In this case a simple copy of the original
     # state machine will do.
-    if len(filter(lambda state_set: len(state_set) != 1, Result.state_set_list)) == 0:
+    if len([state_set for state_set in Result.state_set_list if len(state_set) != 1]) == 0:
         return SM.clone()
     
     # Define a mapping from the state set to a new target state index
     #
     # map:  state_set_index  --->  index of the state that represents it
     #
-    map_new_state_index = dict([(i, state_machine_index.get()) for i in xrange(len(Result.state_set_list))])
+    map_new_state_index = dict([(i, state_machine_index.get()) for i in range(len(Result.state_set_list))])
                 
     # The state set that contains the initial state becomes the initial state of 
     # the new state machine.   
@@ -463,10 +463,10 @@ def adapt_state_machine(sm, Result):
             (i, prototype_i) for i in state_set if i != prototype_i)
 
     # Replace the indices of the thrown out states
-    for state_idx in replacement_dict.iterkeys():
+    for state_idx in replacement_dict.keys():
         sm.states.pop(state_idx)
 
-    for state in sm.states.itervalues():
+    for state in sm.states.values():
         state.target_map.replace_target_indices(replacement_dict)
 
     return sm    

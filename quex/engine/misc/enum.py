@@ -1,4 +1,11 @@
 # (C) Frank-Rene Schaefer
+# License MIT
+from enum import Enum, auto
+
+class QuexEnum(Enum):
+    def _generate_next_value_(name, start, count, last_values):
+        return name
+
 enum_id_counter = -1
 def NewFaster_Enum(*names):
     """(C) Frank-Rene Schaefer
@@ -12,11 +19,16 @@ def NewFaster_Enum(*names):
         def __init__(self, enum_id_counter):
             for i, name in enumerate(names):
                 self.__setattr__(name, (enum_id_counter, i))
-            MyEnum.values = tuple((enum_id_counter, i) for i in xrange(len(names)))
+            MyEnum.values = tuple((enum_id_counter, i) for i in range(len(names)))
 
         def __iter__(self):
             for element in MyEnum.values:
                 yield element
+
+        def __cmp__(self, Other):
+            x = self.value
+            y = Other.value
+            return (x>y)-(x<y)
 
     enum_id_counter += 1
     return MyEnum(enum_id_counter)
@@ -73,9 +85,9 @@ def Enum(*names):
             if not self.EnumType is other.EnumType: return -1 
             return cmp(self.__value, other.__value)
 
-        def __invert__(self):      return constants[maximum - self.__value]
-        def __nonzero__(self):     return True # bool(self.__value)
-        def __repr__(self):        return str(names[self.__value])
+        def __invert__(self):  return constants[maximum - self.__value]
+        def __bool__(self):    return True # bool(self.__value)
+        def __repr__(self):    return str(names[self.__value])
 
     maximum   = len(names) - 1
     constants = [None] * len(names)

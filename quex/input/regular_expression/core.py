@@ -4,7 +4,7 @@ from   quex.engine.state_machine.core           import DFA
 from   quex.input.regular_expression.exception  import RegularExpressionException
 import quex.blackboard                          as     blackboard
 import quex.input.regular_expression.engine     as     regex
-from   StringIO                                 import StringIO
+from   io                                       import StringIO, TextIOWrapper as FileType
 
 def parse(Txt_or_File, Terminator=None, Name=None, 
           AllowAcceptanceOnNothingF=False, AllowPreContextF=True, 
@@ -25,8 +25,8 @@ def parse_character_set(Txt_or_File, Terminator=None):
     return __parse(Txt_or_File, DFA.get_number_set, "character set", Terminator)
 
 def __stream(Txt_or_File):
-    if Txt_or_File.__class__ in [file, StringIO]: return Txt_or_File
-    else:                                         return StringIO(Txt_or_File)
+    if isinstance(Txt_or_File, (FileType, StringIO)): return Txt_or_File
+    else:                                             return StringIO(Txt_or_File.encode())
 
 def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None, 
             AllowAcceptanceOnNothingF=False):
@@ -67,7 +67,7 @@ def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowOrAfterPostContextF=Fa
             sh.seek(start_position)
             error.log("Expression does not result in regular expression.", sh)
 
-    except RegularExpressionException, x:
+    except RegularExpressionException as x:
         sh.seek(start_position)
         error.log("Regular expression parsing:\n" + x.message, sh)
 

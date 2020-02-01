@@ -51,7 +51,7 @@ def get_TemplateState(State, DropOutCatcher, Name=None):
         State = PseudoTemplateState(State, DropOutCatcher)
 
     if Name is not None:
-        print "State %s:" % Name, State.state_index_sequence()
+        print("State %s:" % Name, State.state_index_sequence())
         print_tm(State.transition_map, State.state_index_sequence())
 
     return State
@@ -69,11 +69,11 @@ def get_Analyzer(StatesDescription):
     global dial_db
     # Use 'BACKWARD_PRE_CONTEXT' so that the drop-out objects are created
     # without larger analysis.
-    init_state_index = 7777L
+    init_state_index = 7777
     analyzer = FSM(engine.BACKWARD_PRE_CONTEXT, init_state_index, dial_db=dial_db)
     all_state_index_set = set()
     for state_index, transition_map in StatesDescription:
-        assert isinstance(state_index, long)
+        assert isinstance(state_index, int)
         assert isinstance(transition_map, list)
         tm = TransitionMap.from_iterable(transition_map)
         tm.fill_gaps(E_StateIndices.DROP_OUT,
@@ -95,16 +95,16 @@ def get_Analyzer(StatesDescription):
     # states. Collect transition information.
     for state_index, transition_map in StatesDescription:
         for interval, target_index in transition_map:
-            if not isinstance(target_index, (long, int)): continue
+            if not isinstance(target_index, int): continue
             analyzer.state_db[target_index].entry.enter(target_index, state_index, TransitionAction())
         analyzer.state_db[state_index].entry.enter(state_index, init_state_index, TransitionAction())
 
-    for state in analyzer.state_db.itervalues():
+    for state in analyzer.state_db.values():
         state.entry.categorize(state.index)
 
     # Make sure that every state has its entry into drop-out
     empty_cl = OpList()
-    for i in analyzer.state_db.iterkeys():
+    for i in analyzer.state_db.keys():
         analyzer.drop_out.entry.enter_OpList(E_StateIndices.DROP_OUT, i, copy(empty_cl))
     analyzer.drop_out.entry.categorize(E_StateIndices.DROP_OUT)
 
@@ -147,8 +147,8 @@ def setup_TemplateState(analyzer, StateIndexList):
 
 def configure_States(TriggerMapA, StateN_A, TriggerMapB, StateN_B):
     state_setup = []
-    StateListA = [ long(i) for i in xrange(StateN_A) ]
-    StateListB = [ long(i) for i in xrange(StateN_A, StateN_A + StateN_B) ]
+    StateListA = [ int(i) for i in range(StateN_A) ]
+    StateListB = [ int(i) for i in range(StateN_A, StateN_A + StateN_B) ]
     def extract_transition_map(XTM, Index):
         result = []
         for interval, specification in XTM:
@@ -175,32 +175,32 @@ def configure_States(TriggerMapA, StateN_A, TriggerMapB, StateN_B):
 def combine(analyzer, A, B, A_Name="A", B_Name="B", DrawF=False):
     # Make sure, that the states are 'TemplateState'-s, because the 
     # combination algo does only work on TemplateState-s.
-    print "_" * 80
+    print("_" * 80)
     A = get_TemplateState(A, analyzer.drop_out, A_Name)
     B = get_TemplateState(B, analyzer.drop_out, B_Name)
-    print
+    print()
 
     candidate = TemplateStateCandidate(A, B)
     result    = TemplateState(candidate)
     result.finalize(analyzer, CompressionType=E_Compression.TEMPLATE) # CompressionType not used for templates
 
-    print "_ _" * 20
+    print("_ _" * 20)
     print_combination_result(result, A, B, A_Name, B_Name)
     return result
 
 def print_combination_result(combined, A, B, A_name, B_name):
-    print "State %s:" % A_name, A.state_index_sequence()
-    print "State %s:" % B_name, B.state_index_sequence()
+    print("State %s:" % A_name, A.state_index_sequence())
+    print("State %s:" % B_name, B.state_index_sequence())
 
     #if True:
     #    cmd_tree = CommandTree.from_AnalyzerState(combined)
     #    print "".join(cmd_tree.shared_tail_db.get_tree_text())
-    print "Result:\n"
+    print("Result:\n")
     TargetByStateKey.assign_scheme_ids(combined.transition_map)
     print_tm(combined.transition_map, combined.state_index_sequence())
-    print 
+    print() 
     print_metric(combined.transition_map)
-    print "\n"
+    print("\n")
 
 def print_tm(TM, StateIndexList, OnlyStateIndexF=False):
     tm_str = [("  [INTERVAL]", "[SCHEME_ID]", "[TARGET/STATE %s]" % [int(x) for x in StateIndexList])]
@@ -220,10 +220,10 @@ def print_tm(TM, StateIndexList, OnlyStateIndexF=False):
     L0 = max(len(x[0]) for x in tm_str)
     L1 = max(len(x[1]) for x in tm_str)
     for interval_str, scheme_id_str, target_str in tm_str:
-        print "%s%s %s%s %s" % \
+        print("%s%s %s%s %s" % \
               (interval_str, " " * (L0 - len(interval_str)), \
                scheme_id_str, " " * (L1-len(scheme_id_str)), \
-               target_str)
+               target_str))
 
 def print_metric(TM):
     def get_target_scheme_list(TM):
@@ -237,5 +237,5 @@ def print_metric(TM):
     SL = get_target_scheme_list(TM)
     SL.sort(key=lambda x: tuple(x.iterable_door_id_scheme()))
 
-    print "  BorderN = %i" % (len(TM) - 1)
+    print("  BorderN = %i" % (len(TM) - 1))
 

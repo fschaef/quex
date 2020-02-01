@@ -1,11 +1,11 @@
 #! /usr/bin/env python
-import generator_test
+from . import generator_test
 
 choice = generator_test.hwut_input("Pre- and Post- Conditions: Priorities", "SAME;")
 
 def test(Info, PatternActionPairList, TestStr, Choice):
-    print "=========================================================================="
-    print info
+    print("==========================================================================")
+    print(info)
     generator_test.do(PatternActionPairList, TestStr, {}, Choice)    
 
 #=====================================================================================

@@ -30,12 +30,12 @@ from   quex.engine.operations.TEST.helper         import *
 from   quex.engine.analyzer.door_id_address_label import DoorID, DialDB
 
 from   collections import defaultdict
-from   itertools   import izip, permutations
+from   itertools   import permutations
 from   copy        import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "SharedTailDB;"
-    print "CHOICES: init, pop_best;"
+    print("SharedTailDB;")
+    print("CHOICES: init, pop_best;")
     sys.exit()
 
 dial_db = DialDB()
@@ -59,41 +59,41 @@ alias_db = { A: "A", B: "B", C: "C", D: "D", E: "E", F: "F", G: "G", }
 
 def test_init(Index, DidCl_Iterable):
     global dial_db
-    stdb = SharedTailDB(4711L, DidCl_Iterable, dial_db)
+    stdb = SharedTailDB(4711, DidCl_Iterable, dial_db)
 
-    print "_" * 80
-    print "##", Index
-    print
-    print "Setup:"
+    print("_" * 80)
+    print("##", Index)
+    print()
+    print("Setup:")
     for door_id, command_list in DidCl_Iterable:
-         print "    %s: [%s]" % (str(door_id), ("".join("%s " % alias_db[cmd] for cmd in command_list)).strip())
-    print
-    print "SharedTailDB:" 
-    print
-    print "    " + stdb.get_string(alias_db).replace("\n", "\n    ")
+         print("    %s: [%s]" % (str(door_id), ("".join("%s " % alias_db[cmd] for cmd in command_list)).strip()))
+    print()
+    print("SharedTailDB:") 
+    print()
+    print("    " + stdb.get_string(alias_db).replace("\n", "\n    "))
 
 def test_pop(Index, DidCl_Iterable):
     global dial_db
-    stdb = SharedTailDB(4711L, DidCl_Iterable, dial_db)
+    stdb = SharedTailDB(4711, DidCl_Iterable, dial_db)
 
-    print "_" * 80
-    print "##", Index
-    print
-    print "Setup:"
+    print("_" * 80)
+    print("##", Index)
+    print()
+    print("Setup:")
     for door_id, command_list in DidCl_Iterable:
-        print "    %s: [%s]" % (str(door_id), ("".join("%s " % alias_db[cmd] for cmd in command_list)).strip())
+        print("    %s: [%s]" % (str(door_id), ("".join("%s " % alias_db[cmd] for cmd in command_list)).strip()))
 
-    print
-    print "___ Initial ___"
-    print
-    print "".join(stdb.get_tree_text(alias_db))
+    print()
+    print("___ Initial ___")
+    print()
+    print("".join(stdb.get_tree_text(alias_db)))
 
     i = 0
     while stdb.pop_best():
         i += 1
-        print "___ Step %i ____" % i
-        print
-        print "".join(stdb.get_tree_text(alias_db))
+        print("___ Step %i ____" % i)
+        print()
+        print("".join(stdb.get_tree_text(alias_db)))
 
         
 setup_list = [
@@ -162,7 +162,7 @@ elif "pop_best" in sys.argv:
 
 elif "large_init" in sys.argv:
     door_id_command_list = []
-    for i in xrange(200):
+    for i in range(200):
         door_id      = get_DoorID(0, i)
         command_list = random_command_list(5, Seed=0)
         door_id_command_list.append((door_id, command_list))

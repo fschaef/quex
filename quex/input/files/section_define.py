@@ -48,7 +48,7 @@ def parse(fh):
         
         skip_whitespace(fh)
         # Get the name of the pattern
-        for command, parse_function in command_db.iteritems():
+        for command, parse_function in command_db.items():
             if check(fh, command):
                 name, value = parse_function(fh)
                 break
@@ -258,7 +258,7 @@ def _parse_shorthand(fh):
     name = read_identifier(fh, 
                            OnMissingStr="Missing identifier for pattern definition.")
 
-    if blackboard.shorthand_db.has_key(name):
+    if name in blackboard.shorthand_db:
         error.log("Second definition of pattern '%s'.\n" % name + \
                   "Pattern names must be unique.", fh)
 

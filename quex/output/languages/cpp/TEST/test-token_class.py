@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 import os
-from StringIO import StringIO
+from io import StringIO
 sys.path.append(os.environ["QUEX_PATH"])
 from   quex.input.files.token_type     import TokenTypeDescriptor
 import quex.output.token.core          as token_class
@@ -23,17 +23,17 @@ blackboard.setup.language_db             = languages.db["C++"]()
 blackboard.setup.language_db.extension_db = blackboard.setup.language_db.all_extension_db[""]
 
 if "--hwut-info" in sys.argv:
-    print "Token Class Template"
-    print "HAPPY: line [0-9]+;"
+    print("Token Class Template")
+    print("HAPPY: line [0-9]+;")
     sys.exit(0)
 
 def test(Txt):
-    sh = StringIO(Txt)
+    sh = StringIO(Txt.encode())
     sh.name = "a string"
     descriptor = parser.parse(sh)
     token_db.token_type_definition = descriptor
     txt, txt_i = token_class._do(descriptor)
-    print txt
+    print(txt)
 
 test0 = "{ "
 test1 = \

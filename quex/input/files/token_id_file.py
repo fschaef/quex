@@ -132,10 +132,10 @@ def __show_extern_token_id_definitions(found_db):
         return
 
     txt = [] 
-    for file_name, result in found_db.iteritems():
+    for file_name, result in found_db.items():
         if not result: continue
         result = set(result)
-        L = max(map(len, result))
+        L = max(list(map(len, result)))
         txt.append("Token ids found in file '%s' {" % file_name)
         for name in sorted(result):
             shorty = cut_token_id_prefix(name)

@@ -27,7 +27,7 @@ class Checker:
         """
         # (*) Determine the states behind the indices
         sm1_state      = self.sm1.states[SM1_StateIndex]
-        sm0_state_list = map(lambda index: self.sm0.states[index], SM0_StateIndexList)
+        sm0_state_list = [self.sm0.states[index] for index in SM0_StateIndexList]
         #     Bookkeeping
         self.visited_state_index_db[SM1_StateIndex] = True
         #     Union of all triggers were the 'mimiking' sm0 states trigger.
@@ -53,7 +53,7 @@ class Checker:
 
         #     -- All 'mimiking sm0 states' must trigger on the given trigger_set to 
         #        a subsequent state of the same 'type' as the 'sm1 state'.
-        for target_index, trigger_set in sm1_state.target_map.get_map().items():
+        for target_index, trigger_set in list(sm1_state.target_map.get_map().items()):
             target_state = self.sm1.states[target_index]
 
             # (*) Collect the states in the 'sm0' that can be reached via the 'trigger_set'
@@ -70,7 +70,7 @@ class Checker:
                 return False
 
             # (*) No need to go along loops, do not follow paths to states already visited.
-            if not self.visited_state_index_db.has_key(target_index):
+            if target_index not in self.visited_state_index_db:
                 if self.__dive(target_index, sm0_target_state_index_list) == False: return False
 
         # If the condition held for all sub-pathes of all trigger_sets then we can reports

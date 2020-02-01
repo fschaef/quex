@@ -6,7 +6,7 @@ sys.path.append(os.environ["QUEX_PATH"])
 import quex.blackboard         
 from quex.input.files.token_type import *
 from   quex.input.setup import NotificationDB         
-from StringIO import StringIO
+from io import StringIO
 import quex.output.languages.core as     languages
 quex.blackboard.setup.language_db = languages.db["C++"]()
 
@@ -16,30 +16,30 @@ quex.blackboard.setup.token_class_name_space  = ""
 quex.blackboard.setup.token_class_name        = "Token"
 
 if "--hwut-info" in sys.argv:
-    print "token_type: Buildt-In Members;"
-    print "CHOICES: None, One, All, Forbidden, Forbidden-2, Error, Error-2, Twice;"
+    print("token_type: Buildt-In Members;")
+    print("CHOICES: None, One, All, Forbidden, Forbidden-2, Error, Error-2, Twice;")
     sys.exit(0)
 
 OptionList = ["id", "column_n", "line_n"]
 
 def test(Txt):
     descr   = TokenTypeDescriptorCore()
-    sh      = StringIO("standard " + Txt)
+    sh      = StringIO(("standard " + Txt).encode())
     sh.name = "string"
-    print "-----------------------------"
-    print "IN:"
-    print "    [" + Txt.replace("\n", "\n    ") + "]"
-    print 
-    print "OUT:"
-    print 
+    print("-----------------------------")
+    print("IN:")
+    print("    [" + Txt.replace("\n", "\n    ") + "]")
+    print() 
+    print("OUT:")
+    print() 
     parse_section(sh, descr, [])
     try:
         pass
-    except Exception, inst:
-        print "Exception Caught: " + inst.__class__.__name__ 
+    except Exception as inst:
+        print("Exception Caught: " + inst.__class__.__name__) 
         pass
 
-    print TokenTypeDescriptor(descr)
+    print(TokenTypeDescriptor(descr))
 
 
 if "One" in sys.argv:

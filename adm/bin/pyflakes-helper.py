@@ -89,11 +89,11 @@ def call_merge(FilenameOrig, FilenameNew):
 
 todo = get_flaws(sys.argv[1:])
 
-for file_name, line_n_list in todo.iteritems():
+for file_name, line_n_list in todo.items():
     for line_n in line_n_list:
         tmp_file_name, prev_name_set, indentation = get_import_disabled(file_name, line_n)
         name_set =  get_new_undefined_names(tmp_file_name, prev_name_set)
-        print "##", name_set
+        print("##", name_set)
         replace_new_import_statement(file_name, tmp_file_name, name_set, indentation)
         call_merge(file_name, tmp_file_name)
         os.remove(tmp_file_name)

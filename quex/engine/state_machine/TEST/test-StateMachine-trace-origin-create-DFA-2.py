@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
@@ -9,7 +9,7 @@ import quex.engine.state_machine.algorithm.nfa_to_dfa as nfa_to_dfa
 import quex.engine.state_machine.construction.parallelize as parallelize
 
 if "--hwut-info" in sys.argv:
-    print "Tracing origin: NFA to DFA (subset construction) II"
+    print("Tracing origin: NFA to DFA (subset construction) II")
     sys.exit(0)
     
 sm1 = regex.do('[A-Z]+', {}).extract_sm()
@@ -19,8 +19,8 @@ sm2 = regex.do('"PR"', {}).extract_sm()
 sm1.mark_state_origins()
 sm2.mark_state_origins()
 
-print "## sm1 = ", sm1.get_string(OriginalStatesF=False, NormalizeF=True)
-print "## sm2 = ", sm2.get_string(OriginalStatesF=False, NormalizeF=True)
+print("## sm1 = ", sm1.get_string(OriginalStatesF=False, NormalizeF=True))
+print("## sm2 = ", sm2.get_string(OriginalStatesF=False, NormalizeF=True))
 
 sm = parallelize.do([sm1, sm2])
 
@@ -28,5 +28,5 @@ sm = parallelize.do([sm1, sm2])
 # print "## parallelized:", sm.get_string(NormalizeF=False)
 
 dfa = nfa_to_dfa.do(sm)
-print dfa.get_string(OriginalStatesF=False, NormalizeF=True)
+print(dfa.get_string(OriginalStatesF=False, NormalizeF=True))
 

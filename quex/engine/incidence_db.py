@@ -59,7 +59,7 @@ class IncidenceDB(dict):
         result    = IncidenceDB()
 
         # Collect all possible incidence handlers.
-        for incidence_name, info in standard_incidence_db.iteritems():
+        for incidence_name, info in standard_incidence_db.items():
 
             # (1) Find handler definition in base mode sequence
             code = find_in_mode_hierarchy(BaseModeSequence, incidence_name)
@@ -108,7 +108,7 @@ class IncidenceDB(dict):
                              ...
         """
         result = {}
-        for incidence_id, code_fragment in self.iteritems():
+        for incidence_id, code_fragment in self.items():
             terminal_type = standard_incidence_db_get_terminal_type(incidence_id)
             if terminal_type is None:
                 continue

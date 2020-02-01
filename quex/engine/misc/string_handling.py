@@ -36,7 +36,7 @@ def blue_print(BluePrintStr, Replacements, CommonStart="$"):
     """
     # -- sort the replacements so that long strings
     #    are replaced first
-    Replacements.sort(lambda a, b: cmp(len(b[0]), len(a[0])))
+    Replacements.sort(key=lambda x: len(x[0]))
 
     # -- the longest original
     L = len(Replacements[0][0])
@@ -52,9 +52,9 @@ def blue_print(BluePrintStr, Replacements, CommonStart="$"):
                 return "".join(result)
             except: 
                 for original, replacement in Replacements:
-                    if not isinstance(replacement, (str, unicode)):
-                        print "##", original, "  ->  ", repr(replacement.__class__.__name__)
-                        print "##>>", replacement
+                    if not isinstance(replacement, str):
+                        print("##", original, "  ->  ", repr(replacement.__class__.__name__))
+                        print("##>>", replacement)
                 assert False
 
         for orig, replacement in Replacements:

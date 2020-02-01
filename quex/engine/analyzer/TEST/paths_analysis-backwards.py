@@ -7,11 +7,11 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 import quex.input.regular_expression.engine  as regex
 import quex.engine.analyzer.engine_supply_factory as     engine
 from   quex.constants                            import E_InputActions
-import help
+from . import help
 
 if "--hwut-info" in sys.argv:
-    print "Track Analyzis: Backwards - For Pre-Context;"
-    print "CHOICES: 0, 1;"
+    print("Track Analyzis: Backwards - For Pre-Context;")
+    print("CHOICES: 0, 1;")
     sys.exit()
 
 if "0" in sys.argv:

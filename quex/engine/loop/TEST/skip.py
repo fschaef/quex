@@ -7,19 +7,19 @@ from quex.engine.misc.interval_handling import NumberSet, Interval
 from quex.output.core.TEST.generator_test   import __Setup_init_language_database, REMOVE_FILES
 
 if "--hwut-info" in sys.argv:
-    print "Skip-Characters: Varrying Buffer Size"
-    print "CHOICES: 3, 4, 5, 6, 7, 8;"
-    print "SAME;"
+    print("Skip-Characters: Varrying Buffer Size")
+    print("CHOICES: 3, 4, 5, 6, 7, 8;")
+    print("SAME;")
     sys.exit(0)
 
 if len(sys.argv) < 2: 
-    print "Argument not acceptable, use --hwut-info"
+    print("Argument not acceptable, use --hwut-info")
     sys.exit(0)
 
 buffer_size = int(sys.argv[1])
 
 if buffer_size not in [3, 4, 5, 6, 7, 8]:
-    print "Argument not acceptable, use --hwut-info"
+    print("Argument not acceptable, use --hwut-info")
     sys.exit(0)
 
 trigger_set = NumberSet([Interval(ord('a'), ord('z') + 1), 
@@ -79,6 +79,6 @@ if REMOVE_FILES:
         try: os.remove(tmp_file)
         except: pass
 else:
-    print "#exe:",      exe
-    print "#tmp_file:", tmp_file
+    print("#exe:",      exe)
+    print("#tmp_file:", tmp_file)
 

@@ -48,7 +48,7 @@ def do(StateMachine_List, FilterDominatedOriginsF=True,
         ttn = 0
         for sm in SM_List:
             ttn += sum(state.target_map.get_transition_n() 
-                       for state in sm.states.itervalues())
+                       for state in sm.states.values())
         error.insight("Combine Patterns: %i patterns; %i total transition number;" \
                       % (len(SM_List), ttn))
 

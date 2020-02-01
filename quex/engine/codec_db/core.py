@@ -34,7 +34,7 @@ def get_supported_codec_list(IncludeAliasesF=False):
     codec_db_list = parser.get_codec_list_db()
     for codec_name, aliases_list, dummy in codec_db_list:
         if codec_name in _supported_codec_list: 
-            _supported_codec_list_plus_aliases.extend(filter(lambda x: x != "", aliases_list))
+            _supported_codec_list_plus_aliases.extend([x for x in aliases_list if x != ""])
         
     _supported_codec_list_plus_aliases.sort()
     if IncludeAliasesF: return _supported_codec_list_plus_aliases

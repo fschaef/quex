@@ -9,19 +9,19 @@ from quex.constants import INTEGER_MAX
 all = NumberSet.from_range(-INTEGER_MAX, INTEGER_MAX)
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Inverse"
-    print "CHOICES: 1, 2, serious;"
+    print("NumberSet: Inverse")
+    print("CHOICES: 1, 2, serious;")
     sys.exit(0)
 
 def test(NSet):
-    print "# write output in temporary file: 'tmp'"    
-    print "# plot with gnuplot:"
-    print "# > plot \"tmp\" w l"
+    print("# write output in temporary file: 'tmp'")    
+    print("# plot with gnuplot:")
+    print("# > plot \"tmp\" w l")
     
-    print NSet.gnuplot_string(1)
+    print(NSet.gnuplot_string(1))
     result = NSet.get_complement(all)
     result.assert_consistency()
-    print result.gnuplot_string(0)
+    print(result.gnuplot_string(0))
 
 if "1" in sys.argv:
     test(NumberSet([Interval(10,20),   Interval(21,30),
@@ -33,17 +33,17 @@ if "1" in sys.argv:
                     Interval(250,260), Interval(261,280)]))
 elif "2" in sys.argv:
     NSet = NumberSet(Interval(1, 0x10FFFE))
-    print NSet.get_complement(all)
+    print(NSet.get_complement(all))
 
 elif "serious" in sys.argv:
     def test(X):
-        print "#_______________________________________________"
+        print("#_______________________________________________")
         nset  = NumberSet([ Interval(x, y) for x, y in X])
         clone = nset.clone()
-        print "#NumberSet:         %s" % nset
+        print("#NumberSet:         %s" % nset)
         result = nset.clone()
         result.complement(all)
-        print "#NumberSet.inverse: %s" % result
+        print("#NumberSet.inverse: %s" % result)
         assert result.is_equal(nset.get_complement(all))
         assert result.intersection(nset).is_empty()
         assert result.union(nset).is_all()
