@@ -240,8 +240,11 @@ function repository_update() {
     cd $QUEX_PATH;
     pwd
 
+    branch=$(git status | head -n 1 | sed -e 's/On branch //g')
     git commit -a -m "Releasing Quex $1"
     git push
+    git checkout master
+    git merge $branch
 }
 
 function clean_up() {
