@@ -10,7 +10,10 @@ def UniStream(TextOrStream):
     if isinstance(TextOrStream, str): return UniStreamBytesIO(TextOrStream)
     else:                             return UniStreamStream(TextOrStream)
 
-class UniStreamStream:
+class UniStreamBase:
+    pass
+
+class UniStreamStream(UniStreamBase):
     def __init__(self, Stream):
         self.stream = Stream
 
@@ -33,7 +36,7 @@ class UniStreamStream:
     def string_f(self):
         return False
 
-class UniStreamBytesIO:
+class UniStreamBytesIO(UniStreamBase):
     def __init__(self, Text):
         self.stringio = io.StringIO(Text)
 

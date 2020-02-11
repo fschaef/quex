@@ -672,7 +672,7 @@ class _Trace(object):
             elif isinstance(info.transition_n_since_positioning, int): data.append(info.transition_n_since_positioning)
             else:                                                       data.append(0x4D4D4D4D)
 
-        self.__equivalence_hash = crc32(bytes(data))
+        self.__equivalence_hash = crc32(str(data).encode())
         # HINT: -- One single acceptance on current state.
         #       -- No restore of position from previous states.
         #       => Store the acceptance_id of the winning pattern.

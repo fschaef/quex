@@ -1,11 +1,14 @@
 from   quex.output.core.state.transition_map.bisection           import Bisection
 from   quex.output.core.state.transition_map.branch_table        import BranchTable
 from   quex.output.core.state.transition_map.comparison_sequence import ComparisonSequence
-from   quex.engine.analyzer.state.transition_map                            import TransitionMap  
+from   quex.engine.analyzer.state.transition_map                 import TransitionMap  
 
-from   quex.engine.misc.enum import Enum
+from   quex.engine.misc.quex_enum import QuexEnum, auto
 
-E_Solution = Enum("COMPARISON_SEQUENCE", "BRANCH_TABLE", "BISECTIONING", "__DEBUG_Solution")
+class E_Solution(QuexEnum):
+    COMPARISON_SEQUENCE = auto()
+    BRANCH_TABLE        = auto()
+    BISECTIONING        = auto()
 
 def do(TM):
     return get_structure(TM)

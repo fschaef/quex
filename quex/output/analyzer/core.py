@@ -34,7 +34,7 @@ def do(ModeDB, Epilog):
     token_class_name      = token_db.token_type_definition.class_name
     token_class_name_safe = token_db.token_type_definition.class_name_safe
 
-    template_code_txt = Lng.open_template(Lng.analyzer_template_file())
+    template_code_txt     = Lng.open_template(Lng.analyzer_template_file())
 
     template_code_txt, \
     member_function_signature_list = declare_member_functions(template_code_txt)
@@ -61,7 +61,7 @@ def do(ModeDB, Epilog):
         ["$$USER_DEFINED_HEADER$$",              Lng.SOURCE_REFERENCED(blackboard.header) + "\n"],
         ["$$USER_DEFINED_FOOTER$$",              Lng.SOURCE_REFERENCED(blackboard.footer) + "\n"],
         ["$$EPILOG$$",                           Epilog],
-     ])
+    ])
 
     return txt, member_function_signature_list
 

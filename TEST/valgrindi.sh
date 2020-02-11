@@ -30,5 +30,5 @@ valgrind --log-file=$raw_log_file \
 # echo "END: _________________________________________________________"
 
 # -- filter experiment results
-python $QUEX_PATH/TEST/show-valgrind.py $raw_log_file > $output_file
+python3 $QUEX_PATH/TEST/show-valgrind.py $raw_log_file > $output_file
 rm $raw_log_file

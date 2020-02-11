@@ -1,5 +1,5 @@
-from quex.engine.misc.enum  import Enum
-from quex.DEFINITIONS       import QUEX_PATH
+from quex.engine.misc.quex_enum  import QuexEnum, auto
+from quex.DEFINITIONS            import QUEX_PATH
 
 from   itertools   import islice, combinations
 import functools
@@ -67,7 +67,13 @@ def pair_combinations(iterable):
         for y in islice(other, i+1, None):
             yield x, y
 
-E_Values = Enum("UNASSIGNED", "VOID", "DISABLED", "SIGMA", "RESTORE", "_DEBUG_E_Values")
+class E_Values(QuexEnum):
+    UNASSIGNED = auto()
+    VOID       = auto()
+    DISABLED   = auto()
+    SIGMA      = auto()
+    RESTORE    = auto()
+    
 # 'SIGMA' is something that is always different. It will cause always the 
 # content to become 'VOID', i.e. not uniform in UniformObject.
 

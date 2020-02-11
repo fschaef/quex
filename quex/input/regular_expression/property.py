@@ -60,7 +60,7 @@ def __parse_property_expression(stream, PropertyLetter, EqualConditionPossibleF=
     # verify '\?'
     x = stream.read(2)
     if x != "\\" + PropertyLetter: 
-        raise RegularExpressionException("Unicode property letter '\\%s' expected, received '%s'." % x)
+        raise RegularExpressionException("Unicode property letter '\\%s' expected, received '%s'." % (PropertyLetter, x))
     
     skip_whitespace(stream)
 

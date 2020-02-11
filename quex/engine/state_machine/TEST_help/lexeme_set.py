@@ -50,7 +50,7 @@ import sys
 sys.path.insert(0, os.path.abspath("../../../../"))
 
 from quex.engine.misc.interval_handling import NumberSet
-from quex.engine.misc.enum              import Enum
+from quex.engine.misc.quex_enum         import Enum
 from copy import copy
 from collections import defaultdict, namedtuple
 

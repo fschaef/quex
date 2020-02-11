@@ -1,5 +1,5 @@
 from enum import Enum, auto
-from quex.engine.misc.enum  import QuexEnum
+from quex.engine.misc.quex_enum  import QuexEnum
 # import sys
 
 INTEGER_MAX = 0x7fffffff

@@ -79,15 +79,6 @@ def _do_core(Descr):
     else:
         quex_lib_dir = "%s/lib/quex" % Setup.output_directory
 
-    helper_variable_replacements = [
-        ["$$HELPER_DEFINITIONS$$", helper_definitions],
-        ["$$OUTPUT_DIR$$",         Setup.output_directory],
-        ["$$QUEX_LIB_DIR$$",       quex_lib_dir],
-        ["$$NAMESPACE_OPEN$$",     Lng.NAMESPACE_OPEN(Descr.class_name_space)],
-        ["$$NAMESPACE_CLOSE$$",    Lng.NAMESPACE_CLOSE(Descr.class_name_space)],
-        ["$$TOKEN_CLASS$$",        token_class_name],
-    ]
-
     template_str = Lng.open_template(Lng.token_template_file())
     txt = blue_print(template_str, [
         ["$$BODY$$",                    Lng.SOURCE_REFERENCED(Descr.body)],
@@ -116,8 +107,18 @@ def _do_core(Descr):
         ["$$TOKEN_CLASS_HEADER$$",         token_db.token_type_definition.get_file_name()],
     ])
 
-    txt   = blue_print(txt, helper_variable_replacements)
-    txt_i = blue_print(txt_i, helper_variable_replacements)
+    # Helper macros can only be expanded AFTER insertion of all regions.
+    helper_macros = [
+        ["$$HELPER_DEFINITIONS$$", helper_definitions],
+        ["$$OUTPUT_DIR$$",         Setup.output_directory],
+        ["$$QUEX_LIB_DIR$$",       quex_lib_dir],
+        ["$$NAMESPACE_OPEN$$",     Lng.NAMESPACE_OPEN(Descr.class_name_space)],
+        ["$$NAMESPACE_CLOSE$$",    Lng.NAMESPACE_CLOSE(Descr.class_name_space)],
+        ["$$TOKEN_CLASS$$",        token_class_name],
+    ]
+
+    txt   = blue_print(txt, helper_macros)
+    txt_i = blue_print(txt_i, helper_macros)
 
     if Setup.token_class_only_f:
         # All type definitions need to be replaced!

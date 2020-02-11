@@ -260,7 +260,7 @@ def __print_set_character_names(CharSet, Display, ScreenWidth):
 class CharacterList:
     def __init__(self, CharacterSet):
         interval_list = CharacterSet.get_intervals(PromiseToTreatWellF=True)
-        interval_list.sort(lambda x, y: cmp(x.begin, y.begin))
+        interval_list.sort(key=lambda x: x.begin)
 
 
         self.__interval_list      = interval_list

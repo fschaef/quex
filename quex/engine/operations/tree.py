@@ -254,7 +254,7 @@ class SharedTailDB:
                          map:    shared tail --> SharedTailCandidateInfo
     ____________________________________________________________________________                     
     """
-    __slots__ = ("state_index", "door_id_set", "db")
+    __slots__ = ("state_index", "door_id_set", "db", "dial_db", "root", "door_db", "_tail_db", "_candidate_db")
 
     @typed(DoorId_OpList=[tuple])
     def __init__(self, StateIndex, DoorId_OpList, dial_db):

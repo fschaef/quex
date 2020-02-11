@@ -343,7 +343,7 @@ def snap_primary(stream, PatternDict):
         raise RegularExpressionException("lonely operator '%s' without expression proceeding." % x) 
 
     elif x == "\\":
-        result = snap_command(stream, PatternDict)
+        result = snap_command(stream, pos, PatternDict)
 
     elif x not in CONTROL_CHARACTERS and x != SPECIAL_TERMINATOR:
         # NOTE: The '\' is not inside the control characters---for a reason.
@@ -436,7 +436,7 @@ def snap_case_folded_pattern(sh, PatternDict, NumberSetF=False):
 
     return result
 
-def snap_command(stream, PatternDict):
+def snap_command(stream, positionOfBackslash, PatternDict):
     global CommandDB
     pos       = stream.tell()
     char_code = snap_backslashed_character.do(stream, ExceptionOnNoMatchF=False, 
@@ -446,15 +446,15 @@ def snap_command(stream, PatternDict):
 
     stream.seek(pos)
     identifier = read_identifier(stream)
-    if not identifier:         stream.seek(pos); return None
+    if not identifier: stream.seek(pos); return None
 
     entry = CommandDB.get(identifier)
     if entry:
         position_required_f, snap_func = entry
         if position_required_f:
-            return snap_func(stream, PatternDict)
+            return snap_func(stream, positionOfBackslash, PatternDict)
         else:
-            return snap_func(stream, position, PatternDict)
+            return snap_func(stream, PatternDict)
 
     if any(identifier.startswith(letter) for letter in ("x", "X", "U")):
         stream.seek(pos + 1)

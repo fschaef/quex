@@ -235,12 +235,12 @@ class Entry(object):
             action.command_list.delete_superfluous_commands()
         return
 
-    def itervalues(self):
+    def values(self):
         for ta in self.__db.values():
             assert ta.door_id is not None, ".categorize() needs to be called before this!"
             yield ta
 
-    def iteritems(self):
+    def items(self):
         return iter(self.__db.items())
 
     def __setitem__(self, Key, Value):

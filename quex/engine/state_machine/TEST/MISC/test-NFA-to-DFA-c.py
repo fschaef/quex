@@ -22,7 +22,7 @@ paralellize.result_state_machine = DFA()
 def test(combination_0):
     paralellize.append_macro_state_transitions(combination_0)
     tmp = list(paralellize.map_combination_to_index.items())
-    tmp.sort(lambda a, b: cmp(a[1],b[1]))
+    tmp.sort(key=lambda x: x[1])
     for combination, index in tmp: 
         print(index, combination)
     print(paralellize.result_state_machine)

@@ -240,9 +240,7 @@ class TerminalFactory:
         cmd_list                     = SmLineColumnCountInfo.get_OpList(LCCI, ModeName=self.mode_name)
 
         self.run_time_counter_required_f |= run_time_counter_required_f
-        for cmd in cmd_list:
-            print("#cmd:", cmd)
-        text                              = Lng.COMMAND_LIST(cmd_list, self.dial_db)
+        text = Lng.COMMAND_LIST(cmd_list, self.dial_db)
         return "".join(Lng.REPLACE_INDENT(text))
 
     def __adorn_user_code(self, Code, MatchF):

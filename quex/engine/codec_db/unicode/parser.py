@@ -18,7 +18,7 @@ comment_deleter_re   = re.compile(r"#[^\n]*")
 
 def open_data_base_file(Filename):
     try: 
-        fh = open(unicode_db_directory + "/" + Filename, "rb")
+        fh = open(unicode_db_directory + "/" + Filename, "r")
     except:
         error.log("Fatal---Unicode Database File '%s' not found!\n" % Filename + \
                   "QUEX_PATH='%s'\n" % QUEX_PATH + \
@@ -584,7 +584,7 @@ class PropertyInfoDB:
         Lt = max([len(property.type) for property in list(self.db.values())])
 
         txt = "# Abbreviation, Name, Type\n"
-        item_list.sort(lambda a, b: cmp(a[0], b[0]))
+        item_list.sort(key=lambda x: x[0]) 
         for key, property in item_list:
             txt += "%s, %s%s, %s%s" % \
                     (property.alias, " " * (La - len(property.alias)),
@@ -603,7 +603,7 @@ class PropertyInfoDB:
             self.init_db()
 
         alias_list = list(self.db.keys())
-        alias_list.sort(lambda a, b: cmp(self.db[a], self.db[b]))
+        alias_list.sort(key=lambda x: self.db[x])
 
         txt = []
         for alias in sorted(alias_list):
@@ -617,7 +617,7 @@ class PropertyInfoDB:
         if self.db == {}: self.init_db()
 
         alias_list = list(self.db.keys())
-        alias_list.sort(lambda a, b: cmp(self.db[a], self.db[b]))
+        alias_list.sort(key=lambda x: self.db[x].name)
 
         result = copy(alias_list)
         result.extend(
@@ -637,7 +637,7 @@ class PropertyInfoDB:
 
 
         def list_to_string(the_list):
-            the_list.sort(lambda a, b: cmp(a.name, b.name))
+            the_list.sort(key=lambda x: x.name)
             txt = ""
             for property in the_list:
                 txt += property.name + "(%s), " % property.alias

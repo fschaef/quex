@@ -1,8 +1,9 @@
 from   quex.engine.misc.tools      import typed
 import quex.engine.misc.similarity as     similarity
+from   quex.engine.misc.unistream  import UniStreamBase
 from   quex.input.code.base        import SourceRef, SourceRef_VOID
 
-from   io import StringIO, TextIOWrapper as FileType
+from   io import StringIO, TextIOWrapper 
 
 import time
 import types
@@ -14,11 +15,11 @@ def specify_setup_object(TheSetup):
     global __reference_to_setup 
     __reference_to_setup = TheSetup
 
-@typed(Fh_or_Sr=(int, SourceRef, FileType, StringIO), Prefix=str)
+@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, StringIO), Prefix=str)
 def warning(ErrMsg, Fh_or_Sr=-1, Prefix="", SuppressCode=None):
     log(ErrMsg, Fh_or_Sr, DontExitF=True, WarningF=True, NoteF=False, SuppressCode=SuppressCode)
 
-@typed(Fh_or_Sr=(int, SourceRef, FileType, StringIO), DontExitF=bool)
+@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, StringIO), DontExitF=bool)
 def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=False, SuppressCode=None):
     # Fh_or_Sr        = filehandle [1] or filename [2]
     # LineN     = line_number of error
@@ -45,7 +46,7 @@ def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=F
         sr = Fh_or_Sr
     elif hasattr(Fh_or_Sr, "reference_sr"):
         sr = SourceRef.from_FileHandle_and_Reference(Fh_or_Sr)
-    elif isinstance(Fh_or_Sr, (FileType, StringIO)):
+    elif isinstance(Fh_or_Sr, (TextIOWrapper, StringIO)):
         sr = SourceRef.from_FileHandle(Fh_or_Sr)
     else:
         assert False
@@ -119,7 +120,7 @@ def log_file_not_found(FileName, Comment="", FH=-1):
     verify_word_in_list(FileName, files_in_directory, 
                         "File '%s' %snot found%s" % (FileName, comment, suffix), FH)
     
-@typed(Fh_or_Sr=(int, SourceRef, FileType, StringIO), WordList=(dict, list, tuple, set))
+@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, UniStreamBase, StringIO), WordList=(dict, list, tuple, set))
 def verify_word_in_list(Word, WordList, Comment, Fh_or_Sr=-1, ExitF=True, SuppressCode=None):
     """FH, and LineN work exactly the same as for error.log(...)"""
 

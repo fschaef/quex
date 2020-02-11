@@ -198,7 +198,7 @@ def __copy_files(OutputDir, FileSet):
 
     # Copy
     for source_file, drain_file in file_pair_list:
-        content = open_file_or_die(source_file, "rb").read()
+        content = open_file_or_die(source_file, "r").read()
         for path, origin, replacement in include_db:
             if not source_file.endswith(path): continue
             content = content.replace(origin, replacement)

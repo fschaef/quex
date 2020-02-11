@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import quex.engine.misc.error                        as     error
 import quex.engine.misc.file_in                      as     file_in
-from   quex.engine.misc.enum                         import Enum
+from   quex.engine.misc.quex_enum                    import QuexEnum, auto
 from   quex.engine.misc.interval_handling            import Interval, Interval_All
 from   quex.constants                                import INTEGER_MAX, E_Files
 
@@ -211,7 +211,13 @@ class QuexSetup:
         self.output_token_class_file_implementation = implementation_file
         assert self.output_token_class_file != self.output_token_class_file_implementation
 
-SetupParTypes = Enum("LIST", "INT_LIST", "FLAG", "NEGATED_FLAG", "STRING", "OPTIONAL_STRING")
+class SetupParTypes(QuexEnum):
+    FLAG            = auto()
+    INT_LIST        = auto()
+    LIST            = auto()
+    NEGATED_FLAG    = auto()
+    OPTIONAL_STRING = auto()
+    STRING          = auto()
 
 SETUP_INFO = {         
     # [Name in Setup]                 [ Flags ]                                [Default / Type]

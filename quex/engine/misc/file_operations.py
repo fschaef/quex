@@ -12,7 +12,7 @@ def open_file_or_die(FileName, Mode="r", Env=None, CodecCheckF=True, Encoding="u
     return fh
 
 def get_file_content_or_die(FileName, Mode="r"):
-    fh = open_file_or_die(FileName, Mode)
+    fh  = open_file_or_die(FileName, Mode)
     txt = fh.read()
     fh.close()
     return txt

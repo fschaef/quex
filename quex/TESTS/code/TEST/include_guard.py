@@ -120,7 +120,7 @@ def check_include_guard_undefinition():
     L = max([len(x.name) for x in stranger_list])
 
     print("Following include guards are not undefined in %s:" % undef_file_name.replace(os.environ["QUEX_PATH"], "<<QUEX_PATH>>"))
-    stranger_list.sort(lambda a,b: cmp(a.name, b.name))
+    stranger_list.sort(key=lambda x: x.name)
     for x in stranger_list:
         ext = os.path.splitext(x.file_name)[1]
         base_file_name = os.path.basename(x.file_name)

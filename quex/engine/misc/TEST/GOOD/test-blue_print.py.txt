@@ -1,0 +1,8 @@
+"$$X" 	-> "x"
+" $$X" 	-> " x"
+"$$X " 	-> "x "
+" $$X " 	-> " x "
+"$$X$$Y" 	-> "xy"
+"$$X$$$$Y$$" 	-> "xy"
+"QUEX_TYPE_TOKEN" 	-> "Token"
+"  QUEX_TYPE_TOKEN" 	-> "  Token"

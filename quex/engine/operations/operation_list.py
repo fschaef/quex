@@ -111,7 +111,6 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
         if Id in self.fly_weight_db: return self.fly_weight_db[Id]
         
         content_type = _content_db[Id]
-        print("#type:", type(content_type))
         if content_type is None:
             # No content
             content = None
@@ -302,7 +301,6 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
     @staticmethod
     def PasspartoutCounterCall(ModeName, EndPosition):
         result = Op(E_Op.PasspartoutCounterCall, ModeName, EndPosition)
-        print("#result", result)
         return result
 
     @staticmethod

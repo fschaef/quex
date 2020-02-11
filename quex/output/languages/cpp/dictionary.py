@@ -761,7 +761,7 @@ class Language(dict):
             templates._terminal_state_prolog
         ]
         terminal_door_id_list = []
-        for terminal in sorted(TerminalStateList, key=lambda x: x.incidence_id()):
+        for terminal in sorted(TerminalStateList, key=lambda x: str(x.incidence_id())):
             terminal_door_id_list.append(terminal.door_id)
 
             t_txt = ["%s\n    __quex_debug(\"* TERMINAL %s\\n\");\n" % \
@@ -1594,7 +1594,7 @@ class Language(dict):
             ("QUEX_LEXEME_TERMINATING_ZERO_UNDO", "QUEX_%s_LEXEME_TERMINATING_ZERO_UNDO" % Setup.analyzer_name_safe),
         ])
 
-        txt = blue_print(Txt, replacements, CommonStart="QUEX_")
+        txt = blue_print(Txt, replacements)
 
         txt = self.replace_class_definitions(txt)
 

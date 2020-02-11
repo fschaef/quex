@@ -19,7 +19,7 @@ result = paralellize.do([sm0, sm1, sm2])
 print(result)
 
 tmp = list(paralellize.map_combination_to_index.items())
-tmp.sort(lambda a, b: cmp(a[1],b[1]))
+tmp.sort(key=lambda x: x[1])
 for combination, index in tmp: 
     print(index, combination)
 

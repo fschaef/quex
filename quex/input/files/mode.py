@@ -250,7 +250,7 @@ def __parse_action(new_mode, fh, pattern_list):
             return
 
         fh.seek(position)
-        word, dummy, position_before_marker = read_until_letter(fh, [";"])
+        word, dummy, position_before_marker = read_until_letter(fh, [";"], Verbose=True)
         if   word == "PRIORITY-MARK":
             error.log("PRIORITY-MARK is has been renamed to 'DEMOTION'.", fh)
         elif word == "DEMOTION":

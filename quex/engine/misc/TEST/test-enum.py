@@ -4,7 +4,7 @@ import os
 
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
-from quex.engine.misc.enum import Enum
+from quex.engine.misc.quex_enum import Enum
 
 if "--hwut-info" in sys.argv:
     print "Enums -- Functionality Test"
