@@ -1,14 +1,14 @@
-import quex.engine.misc.error as error
 import codecs
 import os
 
 def open_file_or_die(FileName, Mode="r", Env=None, CodecCheckF=True, Encoding="utf-8-sig"):
     fh = __open_safely(FileName, Mode, Encoding)
     if fh is None:
+        # NOTE: Use 'print()' instead of 'quex.engine.misc.error.log()'
+        #       => avoid circular import
+        print("Cannot open file '%s'" % FileName)
         if Env is not None:
-            error.log("Is environment variable '%s' set propperly?" % Env, 
-                      DontExitF=True, NoteF=True)
-        error.log("Cannot open file '%s'" % FileName)
+            print("Is environment variable '%s' set propperly?" % Env) 
     return fh
 
 def get_file_content_or_die(FileName, Mode="r"):

@@ -219,9 +219,10 @@ def __parse_element(new_mode, fh):
 
     try:
         fh.seek(position)
-        pattern_list     = regular_expression.parse_multiple_result(fh)
+        pattern_list   = regular_expression.parse_multiple_result(fh)
         for pattern in pattern_list:
-            pattern.set_source_reference(SourceRef.from_FileHandle(fh, new_mode.name))
+            sr = SourceRef.from_FileHandle(fh, new_mode.name)
+            pattern.set_source_reference(sr)
 
     except EndOfStreamException:
         error.error_eof("regular expression for pattern", fh, position)

@@ -313,7 +313,7 @@ def do(fh, mode_prep_prep_db, CustomizedTokenTypeF):
     command_line_settings_overwrite(CustomizedTokenTypeF)
 
 def parse(fh):
-    sr = SourceRef.from_FileHandle(fh)
+    sr         = SourceRef.from_FileHandle(fh)
     descriptor = TokenTypeDescriptorCore()
 
     if not check(fh, "{"):

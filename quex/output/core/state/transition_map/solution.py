@@ -66,7 +66,7 @@ def get_Bisection(TM):
 
     then, the bisectioning is better done at Q rather than N.
     """
-    L = len(TM) / 2
+    L = len(TM) >> 1 # /2, but safe that the result is an integeR
     assert L >= 1
 
     tm0 = TM[:L]

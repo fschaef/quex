@@ -1,4 +1,3 @@
-import quex.engine.misc.utf8                                    as     utf8
 from   quex.engine.state_machine.core                           import DFA
 import quex.input.regular_expression.snap_backslashed_character as     snap_backslashed_character
 from   quex.input.regular_expression.exception                  import RegularExpressionException
@@ -33,21 +32,23 @@ def do(sh):
     result.states[state_idx].set_acceptance()
     return result
 
+charCode_backslash = ord("\\")
+charCode_quote     = ord("\"")
 def get_character_code_sequence(sh):
     # Only \" is a special character '"', any other backslashed character
     # remains as the sequence 'backslash' + character
     sequence = []
     while 1 + 1 == 2:
-        char_code = utf8.__read_one_utf8_code_from_stream(sh)
+        char_code = ord(sh.read(1))
         if char_code is None:
             raise RegularExpressionException("End of file reached while parsing quoted string.")
 
-        elif char_code == ord("\\"): 
+        elif char_code == charCode_backslash:
             char_code = snap_backslashed_character.do(sh)
             if char_code is None: 
                 raise RegularExpressionException("Unidentified backslash-sequence in quoted string.")
 
-        elif char_code == ord('"'):
+        elif char_code == charCode_quote:
             break
 
         sequence.append(char_code)

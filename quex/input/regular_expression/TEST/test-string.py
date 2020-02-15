@@ -13,7 +13,7 @@ if "--hwut-info" in sys.argv:
     
 def test(TestString):
     print("expression    = \"" + TestString + "\"")
-    print("state machine\n", snap_character_string.do(StringIO(TestString + '"'))
+    print("state machine\n", snap_character_string.do(StringIO(TestString + '"')))
 
 test("a-z")
 test("ABCDE0-9")

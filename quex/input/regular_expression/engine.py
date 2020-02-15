@@ -326,7 +326,9 @@ def snap_primary(stream, PatternDict):
     if   x == "": return __debug_exit(None, stream)
 
     # -- 'primary' primary
-    if   x == "\"": result = snap_character_string.do(stream)
+    if   x == "\"": 
+        result = snap_character_string.do(stream)
+
     elif x == "[":  
         stream.seek(pos); 
         result = snap_character_set_expression(stream, PatternDict)
@@ -1219,6 +1221,7 @@ def _snap_expansion(stream, PatternDict, StateMachineF=True, IntegerF=False):
                   stream)
 
     macro = reference.get_MacroCall()
+    debug_pos = stream.tell(); print("#debug: [%s]" % stream.read(10)); stream.seek(debug_pos)
     if macro is not None:
         argument_setting_db = _macro_parse_argument_setting(stream, 
                                                             macro.argument_list, 

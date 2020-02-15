@@ -4,7 +4,7 @@ import sys
 sys.path.append(os.environ["QUEX_PATH"])
 
 from   operator import attrgetter
-from   quex.input.code.base       import get_current_line_info_number
+from   quex.input.code.base       import __get_line_number_at_position
 from   quex.engine.misc.file_in   import skip_whitespace
 
 class info:
@@ -55,7 +55,7 @@ for root, dir_list, file_list in os.walk(os.environ["QUEX_PATH"] + "/quex"):
                 continue
 
             include_guard_list.append(info(file_name, 
-                                           get_current_line_info_number(fh), 
+                                           __get_line_number_at_position(fh, fh.tell()), 
                                            include_guard))
             if len(fields[1]) > max_length: max_length = len(include_guard)
             break

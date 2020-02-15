@@ -1,6 +1,6 @@
 expression    = "a-z"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -15,7 +15,7 @@ init-state = 0L
 
 expression    = "ABCDE0-9"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
      == 'A' ==> 00001
     
@@ -45,7 +45,7 @@ init-state = 0L
 
 expression    = "ABCD\aE0-9"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
      == 'A' ==> 00001
     
@@ -78,7 +78,7 @@ init-state = 0L
 
 expression    = "A-Z\n^CD\""
 state machine
-init-state = 0L
+ init-state = 0
 00000 
      == 'A' ==> 00001
     
@@ -108,7 +108,7 @@ init-state = 0L
 
 expression    = "\""
 state machine
-init-state = 0L
+ init-state = 0
 00000 
      == '"' ==> 00001
     
@@ -117,7 +117,7 @@ init-state = 0L
 
 expression    = "\\"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
      == '\' ==> 00001
     
@@ -126,7 +126,7 @@ init-state = 0L
 
 expression    = "\\n"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
      == '\' ==> 00001
     
@@ -138,9 +138,9 @@ init-state = 0L
 
 expression    = "ÿ"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
-     == 'ÿ' ==> 00001
+     == 'Ã¿' ==> 00001
     
 00001 A
     
