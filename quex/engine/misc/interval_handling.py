@@ -224,7 +224,7 @@ class Interval(object):
                                else "oo" if x == INTEGER_MAX - 1 \
                                else "%04X" % x
         elif Option == "utf8": 
-            __repr = lambda x: utf8.unicode_to_pretty_utf8(x, QuoteF=False)
+            __repr = lambda x: "%s" % chr(x)
         else: 
             __repr = lambda x:     "-oo" if x == - INTEGER_MAX   \
                                else "oo" if x == INTEGER_MAX - 1 \

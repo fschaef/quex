@@ -1,5 +1,6 @@
 import codecs
 import os
+import sys
 
 def open_file_or_die(FileName, Mode="r", Env=None, CodecCheckF=True, Encoding="utf-8-sig"):
     fh = __open_safely(FileName, Mode, Encoding)
@@ -9,6 +10,7 @@ def open_file_or_die(FileName, Mode="r", Env=None, CodecCheckF=True, Encoding="u
         print("Cannot open file '%s'" % FileName)
         if Env is not None:
             print("Is environment variable '%s' set propperly?" % Env) 
+        sys.exit(-1)
     return fh
 
 def get_file_content_or_die(FileName, Mode="r"):
@@ -59,6 +61,8 @@ def __open_safely(FileName, Mode, Encoding):
         if not __ensure_directory_for_file_exists(file_name):
             return None
 
-    try:    return open(file_name, Mode, encoding=Encoding)
-    except: return None
+    return open(file_name, Mode, encoding=Encoding)
+    print("#RESET try'")
+## try:    return open(file_name, Mode, encoding=Encoding)
+## except: return None
 

@@ -24,7 +24,7 @@ def get_defined_macro_list():
     result = []
     for file_name in ["TXT", "derived"]:
         line_n = 0
-        for line in open(BaseDir + "configuration/" + file_name, "rb").readlines():
+        for line in open(BaseDir + "configuration/" + file_name, "r").readlines():
             line_n += 1
             line = line.strip()
             if line == "": continue
@@ -38,7 +38,7 @@ def get_defined_macro_list():
 def get_undef_macro_list():
     result = []
     FileName = BaseDir + "configuration/undefine"
-    for line in open(FileName, "rb").readlines():
+    for line in open(FileName, "r").readlines():
         line = line.strip()
         if line == "": continue
         line = line.replace("#", "#   ") # handle case safely where '#undef'

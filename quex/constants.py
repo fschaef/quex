@@ -89,8 +89,8 @@ class E_Compression(QuexEnum):
 
 class E_Count(QuexEnum):
     VIRGIN = auto()
-    VOID = auto()
-    NONE = auto()
+    VOID   = auto()
+    NONE   = auto()
     _DEBUG_Count = auto()
 
 class E_CharacterCountType(QuexEnum):

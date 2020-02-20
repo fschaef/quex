@@ -14,7 +14,6 @@ from   quex.input.setup                           import NotificationDB
 import quex.input.regular_expression.snap_backslashed_character as snap_backslashed_character
 from   quex.input.code.core                       import CodeUser 
 from   quex.engine.codec_db.unicode.parser        import ucs_property_db
-from   quex.engine.misc.utf8                      import __read_one_utf8_code_from_stream
 import quex.token_db                              as     token_db
 from   quex.token_db                              import token_id_db_enter
 
@@ -127,7 +126,7 @@ def read_character_code(fh):
             # snap_backslashed_character throws an exception if 'backslashed char' is nonsense.
             character_code = snap_backslashed_character.do(fh, ReducedSetOfBackslashedCharactersF=True)
         else:
-            character_code = __read_one_utf8_code_from_stream(fh)
+            character_code = fh.read(1)
 
         if character_code is None:
             error.log("Missing utf8-character for definition of character code by character.", 

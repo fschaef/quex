@@ -8,17 +8,17 @@
 
 ## Map: Trigger Intervals (sorted) --> Target Index
 
-    [-oo, -1] 	---> DROP_OUT
+    [-oo, -1] 	---> <E_StateIndices.DROP_OUT: 0>
     [0, 9] 	---> 1
     [10, 15] 	---> 2
-    [16] 	---> DROP_OUT
+    [16] 	---> <E_StateIndices.DROP_OUT: 0>
     [17] 	---> 2
-    [18, 19] 	---> DROP_OUT
+    [18, 19] 	---> <E_StateIndices.DROP_OUT: 0>
     [20, 29] 	---> 1
-    [30] 	---> DROP_OUT
+    [30] 	---> <E_StateIndices.DROP_OUT: 0>
     [31, 39] 	---> 2
     [40, 49] 	---> 1
-    [50, 54] 	---> DROP_OUT
+    [50, 54] 	---> <E_StateIndices.DROP_OUT: 0>
     [55, 59] 	---> 3
     [60] 	---> 4
-    [61, oo] 	---> DROP_OUT
+    [61, oo] 	---> <E_StateIndices.DROP_OUT: 0>

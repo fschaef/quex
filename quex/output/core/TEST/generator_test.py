@@ -340,7 +340,7 @@ def compile(Language, SourceCode, AssertsActionvation_str="", StrangeStream_str=
     # If computed gotos are involved, then make sure that the option is really active.
     # if compile_str.find("-DQUEX_OPTION_COMPUTED_GOTOS_EXT") != -1:
     #   run_this(compile_str + " -E") # -E --> expand macros
-    #   content = open(filename_tmp, "rb").read()
+    #   content = open(filename_tmp, "r").read()
     #   if content.find("QUEX_STATE_ROUTER"):
     #       print "##Error: computed gotos contain state router."
     #       sys.exit()

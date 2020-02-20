@@ -282,8 +282,7 @@ class SmLineColumnCountInfo(object):
                 self.line_n_increment_by_lexeme_length  = float(self.line_n_increment_by_lexeme_length) / lexatom_n_per_char
 
     def __str__(self):
-        return \
-               "line_n_increment                    = %s;\n" \
+        return "line_n_increment                    = %s;\n" \
                "column_index                        = %s;\n" \
                "column_n_increment                  = %s;\n" \
                "grid_step_n                         = %s;\n" \

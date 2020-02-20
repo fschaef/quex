@@ -162,7 +162,6 @@ class DFA(object):
             -- Number
             -- Character
         """
-        assert type(Sequence) == list
         result = DFA()
         result.add_transition_sequence(result.init_state_index, Sequence)
         return result

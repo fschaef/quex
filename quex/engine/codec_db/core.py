@@ -82,7 +82,7 @@ def get_supported_unicode_character_set(CodecAlias=None, FileName=None):
     return source_set
 
 def load(result_list, FileName, ExitOnErrorF):
-    fh = open_file_or_die(FileName, "rb")
+    fh = open_file_or_die(FileName, "r")
     source_set, drain_set, error_str = parser.do(result_list, fh)
 
     if error_str is not None:

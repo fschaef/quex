@@ -2,6 +2,7 @@
 """SPDX license identifier: MIT; Project 'http://quex.sf.net';
    (C) Frank-Rene Schaefer
 """
+from   quex.engine.misc.tools              import print_callstack
 import quex.engine.misc.error              as     error
 from   quex.engine.misc.unistream          import UniStream
 from   quex.engine.misc.interval_handling  import NumberSet
@@ -240,7 +241,7 @@ def get_number_base(fh):
     decimal_digits = "0123456789"
 
     first = fh.read(1)
-    if first == "" or first.isdigit() == False: 
+    if not first or not first.isdigit(): 
         fh.seek(pos)
         return None, None
     elif first != "0":
@@ -249,7 +250,7 @@ def get_number_base(fh):
 
     pos2   = fh.tell()
     second = fh.read(1)
-    if second == "":  
+    if not second:  
         fh.seek(pos) 
         return 10, decimal_digits
     elif second.isdigit():
@@ -279,7 +280,7 @@ def get_number_base(fh):
                   "           and no prefix for decimal numbers.", fh)
 
 def read_integer(fh):
-    pos = fh.tell()
+    postion_0 = fh.tell()
 
     base, digit_list = get_number_base(fh)
     if base is None: return None
@@ -297,10 +298,10 @@ def read_integer(fh):
         error.log("Digit '%s' cannot be part of an expression of base %s." % (tmp, base), fh)
 
     txt = txt.replace(".", "")
-    if len(txt) == 0:
+    if not txt:
         if base in [2, 8, 16, "roman", "Napier"]:
-            error.log("Missing digits after for number of base %s, found '%s'." % (str(base), tmp), fh)
-        fh.seek(pos)
+            error.log("Missing digits of number base %s, found '%s'." % (str(base), tmp), fh)
+        fh.seek(postion_0)
         return None
 
     # Octal, decimal, and hexadecimal numbers

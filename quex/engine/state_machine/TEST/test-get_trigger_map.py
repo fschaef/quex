@@ -12,6 +12,10 @@ if "--hwut-info" in sys.argv:
     print("CHOICES: 1, 2, 3, 4, 5, 6, 7, 8;")
     sys.exit(0)
 
+def show(T):
+    if isinstance(T, Enum): return T.name
+    else:                   return 
+
 def test(state):
     print("\n## Map: Target Index --> Trigger Set\n")
     # (*) compute the trigger map

@@ -96,7 +96,7 @@ class GetPot:
     def __read_in_file(self, Filename):
         """Parses a file and returns a vector of arguments."""
         try:
-            fh = open(Filename, "rb")
+            fh = open(Filename, "r")
         except:
             raise "GetPot: could not open file '%s'" % Filename
 

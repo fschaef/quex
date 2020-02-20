@@ -6,3 +6,5 @@
 "$$X$$$$Y$$" 	-> "xy"
 "QUEX_TYPE_TOKEN" 	-> "Token"
 "  QUEX_TYPE_TOKEN" 	-> "  Token"
+"  $$QUEX_LIB_DIR$$" 	-> "  LibDir"
+"  $$QUEX_LIB_DIR$$$$QUEX_LIB_DIR$$" 	-> "  LibDirLibDir"

@@ -123,7 +123,7 @@ class StateStatistics:
                   % (self.state_index, self.mode_name))
 
 def do(Filename):
-    fh = open(Filename, "rb")
+    fh = open(Filename, "r")
 
     db = {}
     try:

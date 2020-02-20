@@ -46,8 +46,10 @@ def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=F
         sr = Fh_or_Sr
     elif hasattr(Fh_or_Sr, "reference_sr"):
         sr = SourceRef.from_FileHandle_and_Reference(Fh_or_Sr)
-    elif isinstance(Fh_or_Sr, (TextIOWrapper, StringIO)):
+    elif isinstance(Fh_or_Sr, (TextIOWrapper)):
         sr = SourceRef.from_FileHandle(Fh_or_Sr)
+    elif isinstance(Fh_or_Sr, (StringIO)):
+        sr = SourceRef.from_CommandLine()
     else:
         assert False
 
@@ -195,5 +197,4 @@ def insight(Msg):
 
     time_sec = time.time() - __insight_time_begin
     #memory = 4711 # psutils.memory_usage()
-    print("%5is  %s%s" % (time_sec, __insight_ref_str, Msg))
 

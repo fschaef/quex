@@ -123,8 +123,8 @@ def _do_core(Descr):
     if Setup.token_class_only_f:
         # All type definitions need to be replaced!
         replacements = Lng.type_replacements(DirectF=True)
-        txt   = blue_print(txt, replacements, "QUEX_TYPE_")
-        txt_i = blue_print(txt_i, replacements, "QUEX_TYPE_")
+        txt   = blue_print(txt, replacements)
+        txt_i = blue_print(txt_i, replacements)
 
     return txt, txt_i
 

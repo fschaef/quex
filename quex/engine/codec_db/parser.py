@@ -60,7 +60,7 @@ def get_codec_list_db():
     global _codec_list_db
     if _codec_list_db: return _codec_list_db
 
-    fh = open_file_or_die(QUEX_CODEC_DB_PATH + "/00-ALL.txt", "rb")
+    fh = open_file_or_die(QUEX_CODEC_DB_PATH + "/00-ALL.txt", "r")
     # FIELD SEPARATOR:  ';'
     # RECORD SEPARATOR: '\n'
     # FIELDS:           [Python Coding Name]   [Aliases]   [Languages] 

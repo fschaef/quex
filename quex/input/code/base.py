@@ -1,15 +1,17 @@
 from   quex.engine.misc.file_operations import open_file_or_die
+from   quex.engine.misc.unistream       import UniStreamBytesIO
 from   quex.engine.misc.tools           import typed, \
                                                all_isinstance, \
                                                none_isinstance
 
 from   collections import namedtuple
+from   io import StringIO
 
 import os
 import types
 import re
 
-class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position", "mode_name", "line_n_offset", "current_directory", "computed_line_n"))):
+class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position", "mode_name", "line_n_offset", "current_directory"))):
     """A reference into source code:
     _______________________________________________________________________________
       
@@ -19,7 +21,9 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
     """
     @typed(FileF=bool, FileName=str, Position=(int, None))
     def __new__(self, FileF=False, FileName="<default>", Position=None, ModeName="", LineNOffset=0):
-        return super(SourceRef, self).__new__(self, FileF, FileName, Position, ModeName, LineNOffset, os.getcwd(), None)
+        self.computed_line_n = None
+        assert not FileF or FileName != 'string'
+        return super(SourceRef, self).__new__(self, FileF, FileName, Position, ModeName, LineNOffset, os.getcwd())
 
     @property
     def line_n(self):
@@ -27,9 +31,9 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
             if self.file_f and self.position:
                 os.chdir(self.current_directory)
                 fh = open_file_or_die(self.file_name)
-                return _get_line_number_at_position(fh, self.position) + self.line_n_offset
+                self.computed_line_n = _get_line_number_at_position(fh, self.position) + self.line_n_offset
             else:
-                self.computed_line_n = -1
+                self.computed_line_n = 1
         return self.computed_line_n
 
     @staticmethod
@@ -42,9 +46,10 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
 
         if BeginPos: position = BeginPos
         else:        position = Fh.tell()
-        if hasattr(Fh, "name"): file_name = Fh.name
-        else:                   file_name = "command line"
-        return SourceRef(True, file_name, position, ModeName)
+        if isinstance(Fh, StringIO):           file_name = "<string>"; file_f = False
+        elif isinstance(Fh, UniStreamBytesIO): file_name = "<string>"; file_f = False
+        else:                                  file_name = Fh.name;    file_f = True
+        return SourceRef(file_f, file_name, position, ModeName)
 
     @staticmethod
     def from_FileHandle_and_Reference(FhWithReferenceSr):

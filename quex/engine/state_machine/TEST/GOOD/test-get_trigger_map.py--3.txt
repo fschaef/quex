@@ -5,8 +5,8 @@
 
 ## Map: Trigger Intervals (sorted) --> Target Index
 
-    [-oo, 45] 	---> DROP_OUT
+    [-oo, 45] 	---> <E_StateIndices.DROP_OUT: 0>
     [46] 	---> 1
-    [47] 	---> DROP_OUT
+    [47] 	---> <E_StateIndices.DROP_OUT: 0>
     [48] 	---> 1
-    [49, oo] 	---> DROP_OUT
+    [49, oo] 	---> <E_StateIndices.DROP_OUT: 0>

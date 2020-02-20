@@ -50,7 +50,7 @@ if "existing" in sys.argv:
     mexpr = re.compile(r"\b(on_[_a-z0-9]+)\b")
     for file_name in file_list:
         if "input-stream" in file_name and "intro.rst" in file_name: continue
-        txt          = open(file_name, "rb").read()
+        txt          = open(file_name, "r").read()
         handler_list = set(mexpr.findall(txt))
         for name in handler_list:
             count += 1
@@ -69,7 +69,7 @@ if "existing" in sys.argv:
 
 elif "mentioned" in sys.argv:
     mexpr            = re.compile(r"function[ ]*::[ ]+(on_[_a-z]+)\b")
-    txt              = open(doc_file_name, "rb").read()
+    txt              = open(doc_file_name, "r").read()
     description_list = set(mexpr.findall(txt))
 
     def is_described(Name):
@@ -88,7 +88,7 @@ elif "mentioned" in sys.argv:
     print()
 
 elif "error-flags" in sys.argv:
-    txt = open(doc_file_name, "rb").read()
+    txt = open(doc_file_name, "r").read()
     begin_f   = False
     count_bar = 0
     doc_db    = {}

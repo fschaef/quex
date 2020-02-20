@@ -11,6 +11,7 @@ Setup.language_db = db["C++"]()
 
 if "--hwut-info" in sys.argv:
     print("String Handling: blue_print")
+    print("CHOICES: basic, file")
     sys.exit(0)
 
 def test(Txt, Replacements):
@@ -58,7 +59,7 @@ elif sys.argv[1] == "file":
         ["$$SETTERS_GETTERS$$",         "setters_getters"],
         ["$$UNION_MEMBERS$$",           "union_members"],
         ["$$VIRTUAL_DESTRUCTOR$$",      "virtual_destructor"],
-    ] + helper_variable_replacements, DebugF=True)
+    ] + helper_variable_replacements)
     print(txt)
 
 else:

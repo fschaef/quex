@@ -50,7 +50,6 @@ import quex.input.regular_expression.property                   as     unicode_p
 from   quex.input.regular_expression.pattern                    import Pattern_Prep
 import quex.input.regular_expression.snap_backslashed_character as snap_backslashed_character
 from   quex.input.regular_expression.snap_backslashed_character import __parse_hex_number
-import quex.input.regular_expression.snap_character_string      as snap_character_string
 from   quex.input.regular_expression.debug                      import __debug_entry, \
                                                                        __debug_exit, \
                                                                        __debug_print, \
@@ -105,14 +104,13 @@ def do(UTF8_String_or_Stream, PatternDict,
         tmp = stream.read(1)
         if tmp == "" or tmp.isspace() or tmp == SPECIAL_TERMINATOR:
             stream.seek(pos)
-            return
-
-        end_position = stream.tell() - 1
-        stream.seek(InitialPos)
-        pattern_str = stream.read(end_position - InitialPos)
-        error.log("Pattern definition '%s' not followed by whitespace.\n" % pattern_str + \
-                  "Found subsequent character '%s'." % tmp, 
-                  stream)
+        else:
+            end_position = stream.tell() - 1
+            stream.seek(InitialPos)
+            pattern_str = stream.read(end_position - InitialPos)
+            error.log("Pattern definition '%s' not followed by whitespace.\n" % pattern_str + \
+                      "Found subsequent character '%s'." % tmp, 
+                      stream)
 
     stream = UniStream(UTF8_String_or_Stream)
 
@@ -202,12 +200,10 @@ def read_pattern_string(fh, StartPos):
     """
     end_position = fh.tell()
     fh.seek(StartPos)
-    result = fh.read(end_position - StartPos)
-    if not result:
-        pos    = fh.tell()
-        result = fh.read(1)
-        fh.seek(pos)
-    return result
+    result = []
+    while fh.tell() != end_position:
+        result.append(fh.read(1))
+    return "".join(result)
 
 def snap_conditional_expression(stream, PatternDict):
     """conditional expression: expression
@@ -323,12 +319,11 @@ def snap_primary(stream, PatternDict):
     __debug_entry("primary", stream)    
     pos = stream.tell()
     x   = stream.read(1)
-    if   x == "": return __debug_exit(None, stream)
-
-    # -- 'primary' primary
-    if   x == "\"": 
-        result = snap_character_string.do(stream)
-
+    if not x: 
+        stream.seek(pos); 
+        return __debug_exit(None, stream)
+    elif   x == "\"": 
+        result = DFA.from_sequence(snap_character_code_iterable(stream))
     elif x == "[":  
         stream.seek(pos); 
         result = snap_character_set_expression(stream, PatternDict)
@@ -460,7 +455,8 @@ def snap_command(stream, positionOfBackslash, PatternDict):
 
     if any(identifier.startswith(letter) for letter in ("x", "X", "U")):
         stream.seek(pos + 1)
-        return CommandDB[identifier[0]](stream, PatternDict)
+        position_required_f, snap_func = CommandDB[identifier[0]]
+        return snap_func(stream, PatternDict)
 
     if "\\%s" % identifier in DEFINE_SECTION_COMMAND_SET:
         error.log("Found command '\\%s' in regular expression.\n" % identifier \
@@ -473,12 +469,11 @@ def snap_non_control_character(stream, PatternDict):
     __debug_entry("non-control characters", stream)
 
     # (*) read first character
-    char_code = utf8.__read_one_utf8_code_from_stream(stream)
+    char_code = ord(stream.read(1))
     if char_code is None:
         error.log("Character could not be interpreted as UTF8 code or End of File reached prematurely.", 
                   stream)
-    result = DFA()
-    result.add_transition(result.init_state_index, char_code, AcceptanceF=True)
+    result = DFA.from_character_set(char_code)
     return __debug_exit(result, stream)
     
 def __snap_repetition_range(the_state_machine, stream):    
@@ -1221,7 +1216,6 @@ def _snap_expansion(stream, PatternDict, StateMachineF=True, IntegerF=False):
                   stream)
 
     macro = reference.get_MacroCall()
-    debug_pos = stream.tell(); print("#debug: [%s]" % stream.read(10)); stream.seek(debug_pos)
     if macro is not None:
         argument_setting_db = _macro_parse_argument_setting(stream, 
                                                             macro.argument_list, 
@@ -1334,3 +1328,38 @@ def __error_check(ConditionLine, ConditionStream, Sm, stream, Name):
         error.log("More than one %s." % Name, stream)
         # mention only to prevent 'unused'
         __debug_print_stream("<none>", stream)
+
+charCode_backslash = ord("\\")
+charCode_quote     = ord("\"")
+def snap_character_code_iterable(sh):
+    """Converts a uni-code string into a state machine that parses 
+       its letters sequentially. Each state in the sequence correponds
+       to the sucessful triggering of a letter. Only the last state, though,
+       is an acceptance state. Any bailing out before is 'not accepted'. 
+       Example:
+
+       "hey" is translated into the state machine:
+
+           (0)-- 'h' -->(1)-- 'e' -->(2)-- 'y' --> ACCEPTANCE
+            |            |            |
+           FAIL         FAIL         FAIL
+    
+      Note: The state indices are globally unique. But, they are not necessarily
+            0, 1, 2, ... 
+    """
+    while 1 + 1 == 2:
+        # Only \" is a special character '"', any other backslashed character
+        # remains as the sequence 'backslash' + character
+        char_code = ord(sh.read(1))
+        if char_code is None:
+            raise RegularExpressionException("End of file reached while parsing quoted string.")
+        elif char_code == charCode_backslash:
+            char_code = snap_backslashed_character.do(sh)
+            if char_code is None: 
+                raise RegularExpressionException("Unidentified backslash-sequence in quoted string.")
+        elif char_code != charCode_quote:
+            yield char_code
+        else:
+            return None
+
+

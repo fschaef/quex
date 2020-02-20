@@ -5,6 +5,8 @@ from enum import Enum, auto
 class QuexEnum(Enum):
     def _generate_next_value_(name, start, count, last_values):
         return name
+    def __str__(self):
+        return self.name
 
 def cmpQuexEnumWithInt(X, Y):
     def cmp(A, B):
@@ -17,6 +19,10 @@ def cmpQuexEnumWithInt(X, Y):
     else:
         if y_enum_f: return -1                    # cmp(Enum, int) -> Enum is bigger
         else:        return cmp(X, Y)             # cmp(int, int)
+
+def keyQuexEnumWithPositiveInt(X):
+    if isinstance(X, Enum): return - X.value
+    else:                   return X
 
 ### enum_id_counter = -1
 ### def NewFaster_Enum(*names):

@@ -58,7 +58,7 @@ def do(sh):
     quote_checker = DoubleQuoteChecker() # Checks for " appearing twice. Some users did use
     #                                    # constructs such as "-" and ended up in confusing behavior.
     while 1 + 1 == 2:
-        char_code = utf8.__read_one_utf8_code_from_stream(sh)
+        char_code = ord(sh.read(1))
 
         quote_checker.do(char_code)
         if char_code == ord("-"):
@@ -75,7 +75,7 @@ def do(sh):
             tracker.consider_letter(char_code)
         else:
             # (*) Character range:  'character0' '-' 'character1'
-            char_code_2 = utf8.__read_one_utf8_code_from_stream(sh)
+            char_code_2 = ord(sh.read(1))
             quote_checker.do(char_code_2)
             if char_code_2 in [None, ord(']')]: 
                 raise RegularExpressionException("Character range: '-' requires a character following '-'.")

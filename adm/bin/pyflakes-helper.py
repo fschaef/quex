@@ -12,7 +12,7 @@ def get_flaws(FilenameList):
     fh.close()
 
     # Find the lines with 'unable ....'
-    fh = open("pyflakes.log", "rb")
+    fh = open("pyflakes.log", "r")
     result = defaultdict(list)
     for line in fh.readlines():
         if line.find("unable") == -1: continue
@@ -28,8 +28,8 @@ def get_import_disabled(Filename, LineN):
     # Go through each file
     file_name_0 = Filename
     file_name_1 = "tmp-" + Filename.replace("/", "--")
-    fh0 = open(file_name_0, "rb")
-    fh1 = open(file_name_1, "wb")
+    fh0 = open(file_name_0, "r")
+    fh1 = open(file_name_1, "w")
     prev_name_set = set()
     indentation = None
     for i, line in enumerate(fh0.readlines(), 1):
@@ -54,7 +54,7 @@ def get_new_undefined_names(Filename, PrevNameSet):
     fh.close()
 
     # Extract the missing names
-    fh = open("pyflakes.log", "rb")
+    fh = open("pyflakes.log", "r")
     name_set = set()
     for line in fh.readlines():
         i    = line.find("undefined name")
@@ -74,8 +74,8 @@ def replace_new_import_statement(FilenameOrig, FilenameNew, NameSet, Indentation
         if i != last_i: new_content += " " * Indentation
 
     # Now, write the new file
-    fh0 = open(FilenameOrig, "rb")
-    fh1 = open(FilenameNew, "wb")
+    fh0 = open(FilenameOrig, "r")
+    fh1 = open(FilenameNew, "w")
     for i, line in enumerate(fh0.readlines(), 1):
         if i == line_n: 
             line = line.replace("*", "").strip()

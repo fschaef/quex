@@ -1002,7 +1002,7 @@ def doc(Formatter, TemplateFile, OutFile):
     global compile_option_doc
     command_line_doc_txt   = Formatter.do(command_line_option_doc)
     ## compile_option_doc_txt = Formatter.do(compile_option_doc)
-    page = open(TemplateFile, "rb").read()
+    page = open(TemplateFile, "r").read()
     page = page.replace("$$OPTIONS$$",         command_line_doc_txt)
     ## page = page.replace("$$COMPILE_OPTIONS$$", compile_option_doc_txt)
     page = page.replace("$$VERSION$$",         "%s" % QUEX_VERSION)

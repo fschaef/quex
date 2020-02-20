@@ -33,7 +33,7 @@ for root, dir_list, file_list in os.walk(os.environ["QUEX_PATH"] + "/quex"):
         elif file.lower() in ["makefile", "tags", "readme", "readme.txt"]: continue
         file_name = root + "/" + file
 
-        fh = open(file_name, "rb")
+        fh = open(file_name, "r")
         try:    skip_whitespace(fh)
         except: continue 
         for line in fh.readlines():
