@@ -21,7 +21,7 @@ Setup.language_db = languages.db["C++"]()
 
 class X:
     def __init__(self, Name):
-        sh = StringIO(b"[:\\P{Script=%s}:]" % Name)
+        sh = StringIO("[:\\P{Script=%s}:]" % Name)
         self.name = Name
         self.charset = regex.snap_set_expression(sh, {})
         self.sm = DFA()
@@ -272,6 +272,7 @@ def test_plug_sequence(ByteSequenceDB):
 
     sm = DFA()
     end_index = state_machine.index.get()
+    assert end_index is not None
     sm.states[end_index] = DFA_State()
 
     Setup.buffer_setup("", 1, "utf8")
@@ -289,10 +290,10 @@ def test_plug_sequence(ByteSequenceDB):
     if bad_lexatom_si is not None:
         new_first_tm[bad_lexatom_si] = trafo._error_range_by_code_unit_db[0]
 
-    # Generate the 'bad lexatom accepter'.
-    bad_lexatom_state = DFA_State(AcceptanceF=True)
-    bad_lexatom_state.mark_acceptance_id(E_IncidenceIDs.BAD_LEXATOM)
-    sm.states[bad_lexatom_si] = bad_lexatom_state
+        # Generate the 'bad lexatom accepter'.
+        bad_lexatom_state = DFA_State(AcceptanceF=True)
+        bad_lexatom_state.mark_acceptance_id(E_IncidenceIDs.BAD_LEXATOM)
+        sm.states[bad_lexatom_si] = bad_lexatom_state
 
     first_tm = sm.get_init_state().target_map.get_map() 
     if end_index in first_tm: del first_tm[end_index]

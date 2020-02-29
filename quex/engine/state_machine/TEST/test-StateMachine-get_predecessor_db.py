@@ -34,7 +34,7 @@ class MyStates(dict):
         self.iteritems_call_count_n  = 0 # Double check, that 'iteritems()' has been called.
         MyStates.constructor_call_n += 1
 
-    def iteritems(self):
+    def items(self):
         # Make sure, that no sequence appears twice
         assert sequence not in MyStates.sequence_set
         MyStates.sequence_set.add(sequence)

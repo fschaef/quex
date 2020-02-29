@@ -55,7 +55,7 @@ def test(A, B):
     __core(B, A)
 
 def assert_considerations(A, B, result):
-    """Set of rules which must hold in case the '\NotBegin' has been applied.
+    """Set of rules which must hold in case the '\\NotEnd' has been applied.
     """
     assert superset.do(A, result)
     assert intersection.do([result, B]).is_Empty()

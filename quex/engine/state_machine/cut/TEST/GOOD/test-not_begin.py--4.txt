@@ -6,7 +6,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -30,7 +30,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -54,7 +54,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -90,7 +90,7 @@ Cutter   = "12"+yz
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -102,7 +102,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -179,7 +179,7 @@ Cutter   = abc("123"+)xyz
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -191,7 +191,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -228,7 +228,7 @@ Cutter   = abc("123"?)xyz
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -240,7 +240,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -278,7 +278,7 @@ Cutter   = abc("123"*)xyz
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -290,7 +290,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -334,7 +334,7 @@ Cutter   = abc("123"|"ABC")?xyz
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -346,7 +346,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -384,7 +384,7 @@ Cutter   = abc("123"|"ABC")?xyz
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -396,7 +396,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -442,7 +442,7 @@ Cutter   = abc("123"|"ABC")*xyz
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -454,7 +454,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -522,7 +522,7 @@ Cutter   = abc("123"|"ABC")*xyz
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 

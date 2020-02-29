@@ -1,12 +1,9 @@
-import quex.engine.state_machine.index                      as index
 from   quex.engine.analyzer.core                            import FSM
-from   quex.engine.analyzer.state.transition_map                  import TransitionMap
+from   quex.engine.analyzer.state.transition_map            import TransitionMap
 from   quex.engine.analyzer.state.core                      import FSM_State, Processor
 from   quex.engine.analyzer.state.entry                     import Entry
 from   quex.engine.analyzer.state.entry_action              import TransitionAction, \
                                                                    TransitionID
-from   quex.engine.analyzer.door_id_address_label           import DoorID, DialDB
-import quex.engine.analyzer.engine_supply_factory           as     engine
 from   quex.engine.analyzer.mega_state.core                 import MegaState
 import quex.engine.analyzer.mega_state.template.core        as     templates 
 from   quex.engine.analyzer.mega_state.target               import TargetByStateKey, \
@@ -14,11 +11,15 @@ from   quex.engine.analyzer.mega_state.target               import TargetByState
 from   quex.engine.analyzer.mega_state.template.state       import TemplateState, \
                                                                    PseudoTemplateState
 from   quex.engine.analyzer.mega_state.template.candidate   import TemplateStateCandidate
-from   quex.engine.operations.operation_list                            import OpList
+from   quex.engine.analyzer.door_id_address_label           import DoorID, DialDB
+import quex.engine.analyzer.engine_supply_factory           as     engine
+from   quex.engine.operations.operation_list                import OpList
 from   quex.engine.operations.tree                          import CommandTree
+import quex.engine.state_machine.index                      as     index
 from   quex.engine.state_machine.state.core                 import DFA_State
 from   quex.engine.misc.interval_handling                   import NumberSet, Interval
 from   quex.engine.misc.tools                               import typed
+from   quex.engine.misc.quex_enum                           import keyQuexEnumWithPositiveInt
 
 from   quex.constants import INTEGER_MAX
 
@@ -226,7 +227,7 @@ def print_tm(TM, StateIndexList, OnlyStateIndexF=False):
                target_str))
 
 def print_metric(TM):
-    def get_target_scheme_list(TM):
+    def _target_scheme_list(TM):
         result = []
         for interval, target in TM:
             assert isinstance(target, TargetByStateKey)
@@ -234,8 +235,15 @@ def print_metric(TM):
             result.append(target)
         return result
 
-    SL = get_target_scheme_list(TM)
-    SL.sort(key=lambda x: tuple(x.iterable_door_id_scheme()))
+    def _key(Scheme):
+        global dial_db
+        return tuple(
+            DoorID(keyQuexEnumWithPositiveInt(door_id.state_index), door_id.door_index, dial_db)
+            for door_id in Scheme.iterable_door_id_scheme()
+        )
+
+    SL = _target_scheme_list(TM)
+    SL.sort(key=_key)
 
     print("  BorderN = %i" % (len(TM) - 1))
 

@@ -1,7 +1,7 @@
 A = (abc)+
 B = (abc)+
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -19,7 +19,7 @@ union =  init-state = 0L
 A = (abc)+
 B = (def)+
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
      == 'd' ==> 00004
@@ -47,7 +47,7 @@ union =  init-state = 0L
 A = (Xbc)+
 B = (abc)+
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'X' ==> 00001
      == 'a' ==> 00004
@@ -75,7 +75,7 @@ union =  init-state = 0L
 A = (aXc)+
 B = (abc)+
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -106,7 +106,7 @@ union =  init-state = 0L
 A = (abX)+
 B = (abc)+
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
     

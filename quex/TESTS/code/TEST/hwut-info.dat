@@ -1,7 +1,7 @@
 Test Collection on Source Code
 ---------------------------------------
 bash *.sh
-python *.py
+python3 *.py
 --not compilation-independence.sh
 --not macro-check.*
 --not function-check-example.py

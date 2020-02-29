@@ -1,6 +1,6 @@
 Pathwalker DFA_State Construction
 ------------------------
-*.py
+python3 *.py
 --not __init__.py
 --not helper.py
 --not run_coverage.sh

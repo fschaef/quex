@@ -1,5 +1,5 @@
 #! /usr/bin/env python
-"""PURPOSE: Test the '\NotBegin' operations.
+"""PURPOSE: Test the '\\NotBegin' operations.
 
 NotBegin{P Q} operates on the level of lexemes sets. The result of this operation
 consists of:
@@ -11,8 +11,8 @@ matching set. The present prunes the set.
 
 ADDITIONAL TESTS: 
 
-    (1) \Intersection{\NotBegin{P Q} Q} = \Empty
-    (2) \\Union{\NotBegin{P Q}} P}       = P
+    (1) \Intersection{\\NotBegin{P Q} Q} = \Empty
+    (2) \\Union{\\NotBegin{P Q}} P}       = P
 
 AUTHOR: Frank-Rene Schaefer
 """
@@ -73,7 +73,7 @@ def test(A, B):
     __core(B, A)
 
 def assert_considerations(A, B, result):
-    """Set of rules which must hold in case the '\NotBegin' has been applied.
+    """Set of rules which must hold in case the '\\NotBegin' has been applied.
     """
     assert superset.do(A, result)
     assert intersection.do([result, B]).is_Empty()

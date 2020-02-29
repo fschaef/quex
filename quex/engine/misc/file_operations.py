@@ -41,6 +41,28 @@ Bad_BOM_list = [
     codecs.BOM_UTF32_LE
 ]
 
+def count_until_position(fh, Pos, Char):
+    fh.seek(0)
+    # When reading 'position' number of characters from '0', then we are
+    # at position 'position' at the end of the read. That means, we are where
+    # we started. With UTF8 streams, the position is no longer linear with
+    # the position. So reading until position is more difficult.
+    count = 1
+    while fh.tell() < Pos:
+        if fh.read(1) == Char: count += 1
+    return count
+
+def read_between_positions(fh, Start, End):
+    fh.seek(Start)
+    # When reading 'position' number of characters from '0', then we are
+    # at position 'position' at the end of the read. That means, we are where
+    # we started. With UTF8 streams, the position is no longer linear with
+    # the position. So reading until position is more difficult.
+    txt = []
+    while fh.tell() < End:
+        txt.append(fh.read(1))
+    return "".join(txt)
+
 def __ensure_directory_for_file_exists(FileName):
     directory = os.path.dirname(FileName)
     if not directory:

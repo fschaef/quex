@@ -52,9 +52,11 @@ Setup.analyzer_class_name     = "TestAnalyzer"
 
 # Generate a temporary file containing a dumb token class where Quex will not
 # complain about line and column numbers not being defined.
-fh = NamedTemporaryFile("r+w")
+fh = NamedTemporaryFile("w")
 fh.write("class Token { size_t line_n; size_t column_n; size_t number; };")
 fh.seek(0)
+fh.close()
+fh = NamedTemporaryFile("r")
 Setup.extern_token_class_file = fh.name
 
 token_db.support_take_text    = lambda : True

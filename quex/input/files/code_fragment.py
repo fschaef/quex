@@ -126,7 +126,7 @@ def read_character_code(fh):
             # snap_backslashed_character throws an exception if 'backslashed char' is nonsense.
             character_code = snap_backslashed_character.do(fh, ReducedSetOfBackslashedCharactersF=True)
         else:
-            character_code = fh.read(1)
+            character_code = ord(fh.read(1))
 
         if character_code is None:
             error.log("Missing utf8-character for definition of character code by character.", 

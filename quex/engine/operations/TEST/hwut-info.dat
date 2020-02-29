@@ -1,5 +1,5 @@
 Operations on DFAs
 ---------------------------------
-python *.py
+python3 *.py
 --not helper.py __init__.py
 ---------------------------------

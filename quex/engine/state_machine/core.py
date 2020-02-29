@@ -299,7 +299,7 @@ class DFA(object):
         return result
 
     def normalized_clone(self, ReplDbPreContext=None):
-        index_map, dummy, dummy  = self.get_state_index_normalization()
+        index_map, dummy  = self.get_state_index_mapping_normalized()
         acceptance_condition_db, \
         pattern_id_map           = self.get_pattern_and_pre_context_normalization()
         
@@ -629,24 +629,23 @@ class DFA(object):
         """
         return self.get_init_state().target_map.get_trigger_set_union()
 
-    def get_state_index_normalization(self, NormalizeF=True):
+    def get_state_index_mapping(self):
         index_map         = {}
-        inverse_index_map = {}
+        index_sequence = self.states.keys()
+        for state_i in index_sequence:
+            index_map[state_i]         = state_i
 
-        if NormalizeF:
-            index_sequence = self.__get_state_sequence_for_normalization()
-            counter = -1
-            for state_i in index_sequence:
-                counter += 1
-                index_map[state_i]         = counter
-                inverse_index_map[counter] = state_i
-        else:
-            index_sequence = list(self.states.keys())
-            for state_i in index_sequence:
-                index_map[state_i]         = state_i
-                inverse_index_map[state_i] = state_i
+        return index_map, index_sequence
 
-        return index_map, inverse_index_map, index_sequence
+    def get_state_index_mapping_normalized(self, NormalizeF=True):
+        index_map         = {}
+        index_sequence    = self.__get_state_sequence_for_normalization()
+        counter = -1
+        for state_i in index_sequence:
+            counter += 1
+            index_map[state_i]         = counter
+
+        return index_map, index_sequence
 
     def get_pattern_and_pre_context_normalization(self, PreContextID_Offset=None, 
                                                   AcceptanceID_Offset=None):
@@ -680,9 +679,10 @@ class DFA(object):
         assert Option in ("hex", "dec", "utf8")
 
         # (*) normalize the state indices
-        index_map,         \
-        inverse_index_map, \
-        index_sequence     = self.get_state_index_normalization(NormalizeF)
+        if NormalizeF:
+            index_map, index_sequence = self.get_state_index_mapping_normalized()
+        else:
+            index_map, index_sequence = self.get_state_index_mapping()
 
         # (*) construct text 
         msg = "init-state = " + repr(index_map[self.init_state_index]) + "\n"
@@ -699,7 +699,10 @@ class DFA(object):
         assert Option in ("hex", "dec", "utf8")
 
         # (*) normalize the state indices
-        index_map, inverse_index_map, index_sequence = self.get_state_index_normalization(NormalizeF)
+        if NormalizeF:
+            index_map, index_sequence = self.get_state_index_mapping_normalized()
+        else:
+            index_map, index_sequence = self.get_state_index_mapping()
 
         # (*) Border of plot block
         frame_txt  = "digraph state_machine_%i {\n" % self.get_id()
@@ -722,46 +725,38 @@ class DFA(object):
                                       ["$$TRANSITIONS$$",       transition_str]])
         
     def __get_state_sequence_for_normalization(self):
+        def _key(state_db, tm, A):
+            """Decide which target state is to be considered next. Sort by 'lowest trigger'.
+            """
+            trigger_set_to_A = tm.get(A)
+            assert trigger_set_to_A is not None
+            trigger_set_min = trigger_set_to_A.minimum()
+            target_tm       = state_db[A].target_map.get_map()
+            target_branch_n = len(target_tm)
+            if not target_tm: target_tm_min = -INTEGER_MAX
+            else:             target_tm_min = min([x.minimum() for x in iter(target_tm.values())])
+            return (trigger_set_min, target_branch_n, target_tm_min, A)
+
         result     = []
         work_stack = [ self.init_state_index ]
         done_set   = set()
-        while len(work_stack) != 0:
+        while work_stack:
             i = work_stack.pop()
             if i in done_set: continue
 
             result.append(i)
             done_set.add(i)
-            state = self.states[i]
 
-            # Decide which target state is to be considered next.
-            # sort by 'lowest trigger'
-            def comparison_key(state_db, tm, A):
-                trigger_set_to_A = tm.get(A)
-                assert trigger_set_to_A is not None
-                trigger_set_min = trigger_set_to_A.minimum()
-                target_tm       = state_db[A].target_map.get_map()
-                target_branch_n = len(target_tm)
-                if len(target_tm) == 0: target_tm_min = -INTEGER_MAX
-                else:                   target_tm_min = min([x.minimum() for x in iter(target_tm.values())])
-                return (trigger_set_min, target_branch_n, target_tm_min, A)
-
-            tm = state.target_map.get_map()
+            tm = self.states[i].target_map.get_map()
             target_state_index_list = [ k for k in tm.keys() if k not in done_set ]
-            target_state_index_list.sort(key=lambda x: comparison_key(self.states, tm, x), reverse=True)
+            target_state_index_list.sort(key=lambda x: _key(self.states, tm, x), reverse=True)
 
             work_stack.extend(target_state_index_list)
                                          
-        # There might be 'orphans' which are not at all connected. Append them
-        # sorted by a simple rule: by state index.
-        if len(self.states) != len(result):
-            for i in sorted(self.states.keys()):
-                if i in result: continue
-                result.append(i)
-
-        # DEBUG: double check that the sequence is complete
-        x = list(self.states.keys()); x.sort()  # DEBUG
-        y = deepcopy(result);   y.sort()  # DEBUG
-        assert x == y                     # DEBUG
+        # Append 'orphans' sorted by state index. 
+        if len(self.states) != len(done_set):
+            orphans = set(self.states.keys()).subtract(done_set)
+            result.extend(sorted(orphans))
 
         return result
 

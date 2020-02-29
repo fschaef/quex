@@ -197,14 +197,14 @@ class TransitionMap(list):
 
         RETURNS: 
          
-        int > 0, the character that the wild card shall take so that the
-                 path's transition map matches the TransitionMap.
-
         - 1,     if path's transition map and TransitionMap match anyway 
                  and no wild card plug is necessary.
 
         None,    if there is no way that the path's transition map and the
                  TransitionMap could match.
+
+        DoorId,  the target that the wild card shall hit so that the
+                 path's transition map matches the TransitionMap.
         """
         wildcard_target = -1
         for begin, end, a_target, b_target in TransitionMap.izip(self, Other):
@@ -223,6 +223,7 @@ class TransitionMap(list):
                 return None
 
         # Here: The transition maps match, but possibly require the use of a wildcard.
+        assert isinstance(wildcard_target, DoorID) or wildcard_target == -1
         return wildcard_target
 
     def get_target(self, Character):

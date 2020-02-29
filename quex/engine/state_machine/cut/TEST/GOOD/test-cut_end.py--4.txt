@@ -2,7 +2,7 @@
 Original = ab"12"+
 Cutter   = 1212
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -22,7 +22,7 @@ result =  init-state = 0L
 Original = ab"12"+
 Cutter   = ab1212
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'a' ==> 00001
     
@@ -55,7 +55,7 @@ result =  init-state = 0L
 Original = ab("12"+)yz
 Cutter   = ab1212yz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'a' ==> 00001
     
@@ -95,7 +95,7 @@ result =  init-state = 0L
 Original = ab("12"?)yz
 Cutter   = abyz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'a' ==> 00001
     
@@ -121,7 +121,7 @@ result =  init-state = 0L
 Original = ab("12"*)yz
 Cutter   = abyz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'a' ==> 00001
     
@@ -148,7 +148,7 @@ result =  init-state = 0L
 Original = ab("12"|"AB")?yz
 Cutter   = abyz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'a' ==> 00001
     
@@ -178,7 +178,7 @@ result =  init-state = 0L
 Original = ab("12"|"AB")?yz
 Cutter   = abAByz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'a' ==> 00001
     
@@ -205,7 +205,7 @@ result =  init-state = 0L
 Original = ab("12"|"AB")*yz
 Cutter   = abyz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'a' ==> 00001
     
@@ -237,7 +237,7 @@ result =  init-state = 0L
 Original = ab("12"|"AB")*yz
 Cutter   = abAB12yz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'a' ==> 00001
     

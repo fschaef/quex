@@ -24,12 +24,7 @@ def test(state):
 
     print("\n## Map: Trigger Intervals (sorted) --> Target Index\n")
     tm = TransitionMap.from_TargetMap(state.target_map)
-    # (*) print the trigger map entries
-    prev_end = None
-    for trigger_interval, target_index in tm:
-        print("    %s \t---> %s" % (repr(trigger_interval), repr(target_index)))
-        if prev_end is not None and trigger_interval.begin != prev_end:
-            print("    <ERROR !>")
+    print(tm.get_string("dec"))
 
 
 if "1" in sys.argv:

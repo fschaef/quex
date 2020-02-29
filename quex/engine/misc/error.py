@@ -15,11 +15,11 @@ def specify_setup_object(TheSetup):
     global __reference_to_setup 
     __reference_to_setup = TheSetup
 
-@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, StringIO), Prefix=str)
+@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, StringIO, UniStreamBase), Prefix=str)
 def warning(ErrMsg, Fh_or_Sr=-1, Prefix="", SuppressCode=None):
     log(ErrMsg, Fh_or_Sr, DontExitF=True, WarningF=True, NoteF=False, SuppressCode=SuppressCode)
 
-@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, StringIO), DontExitF=bool)
+@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, StringIO, UniStreamBase), DontExitF=bool)
 def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=False, SuppressCode=None):
     # Fh_or_Sr        = filehandle [1] or filename [2]
     # LineN     = line_number of error
@@ -46,7 +46,7 @@ def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=F
         sr = Fh_or_Sr
     elif hasattr(Fh_or_Sr, "reference_sr"):
         sr = SourceRef.from_FileHandle_and_Reference(Fh_or_Sr)
-    elif isinstance(Fh_or_Sr, (TextIOWrapper)):
+    elif isinstance(Fh_or_Sr, (TextIOWrapper, UniStreamBase)):
         sr = SourceRef.from_FileHandle(Fh_or_Sr)
     elif isinstance(Fh_or_Sr, (StringIO)):
         sr = SourceRef.from_CommandLine()

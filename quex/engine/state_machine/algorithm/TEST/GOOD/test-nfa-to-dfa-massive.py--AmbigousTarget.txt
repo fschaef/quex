@@ -1,6 +1,6 @@
 state number: 6001
 result:
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     

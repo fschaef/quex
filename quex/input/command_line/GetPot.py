@@ -12,7 +12,7 @@ class GetPot_variable:
         self.take(str_value)
 
     def take(self, str_value):
-        self.value    = string.split(str_value)
+        self.value    = str_value.split()
         self.original = str_value
 
 class GetPot:

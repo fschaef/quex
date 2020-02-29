@@ -2,7 +2,7 @@
 Original = [a-n]
 Cutter   = [m-z]
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == ['a', 'l'] ==> 00001
     
@@ -13,7 +13,7 @@ result =  init-state = 0L
 Original = [m-z]
 Cutter   = [a-n]
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == ['o', 'z'] ==> 00001
     
@@ -24,7 +24,7 @@ result =  init-state = 0L
 Original = "1234"|"ABC"
 Cutter   = "123"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'A' ==> 00001
     
@@ -41,7 +41,7 @@ result =  init-state = 0L
 Original = "123"
 Cutter   = "1234"|"ABC"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -58,7 +58,7 @@ result =  init-state = 0L
 Original = "12"|"A"
 Cutter   = "1"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'A' ==> 00001
     
@@ -69,7 +69,7 @@ result =  init-state = 0L
 Original = "1"
 Cutter   = "12"|"A"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -80,7 +80,7 @@ result =  init-state = 0L
 Original = 12
 Cutter   = 1
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -88,7 +88,7 @@ result =  init-state = 0L
 Original = 1
 Cutter   = 12
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -99,7 +99,7 @@ result =  init-state = 0L
 Original = "1BAC"|"1BBC"
 Cutter   = "1ABC"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -119,7 +119,7 @@ result =  init-state = 0L
 Original = "1ABC"
 Cutter   = "1BAC"|"1BBC"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -139,7 +139,7 @@ result =  init-state = 0L
 Original = alb|albertikus
 Cutter   = bert
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -156,7 +156,7 @@ result =  init-state = 0L
 Original = bert
 Cutter   = alb|albertikus
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'b' ==> 00001
     

@@ -11,7 +11,7 @@ import quex.engine.analyzer.trace_analysis.position_register_map as position_reg
 import quex.engine.analyzer.engine_supply_factory as     engine
 from   quex.constants                             import  E_TransitionN
 from   operator import itemgetter
-from . import help
+import help
 
 if "--hwut-info" in sys.argv:
     print("Position Register vs. Post-Context and Last Acceptance")

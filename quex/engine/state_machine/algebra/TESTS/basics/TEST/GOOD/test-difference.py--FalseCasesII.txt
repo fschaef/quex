@@ -1,7 +1,7 @@
 ---------------------------
 super = ab("123"+)yz
 sub   = abz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -30,7 +30,7 @@ result =  init-state = 0L
 
 super = abz
 sub   = ab("123"+)yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -46,7 +46,7 @@ result =  init-state = 0L
 ---------------------------
 super = ab("123"|"ABC")yz
 sub   = ab1B3yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -81,7 +81,7 @@ result =  init-state = 0L
 
 super = ab1B3yz
 sub   = ab("123"|"ABC")yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -109,7 +109,7 @@ result =  init-state = 0L
 ---------------------------
 super = ab("123"|"ABCD")yz
 sub   = abABCyc
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -147,7 +147,7 @@ result =  init-state = 0L
 
 super = abABCyc
 sub   = ab("123"|"ABCD")yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     

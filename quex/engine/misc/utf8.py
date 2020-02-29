@@ -23,6 +23,7 @@ UTF8_MAX     = 0x80000000 - 1
 UTF8_BORDERS = [ 0x80, 0x800, 0x10000, 0x00200000, 0x04000000, 0x80000000 ] 
 
 def unicode_to_utf8(UnicodeValue):
+    UnicodeValue = int(UnicodeValue)
     if UnicodeValue < 0x80:
         return [ UnicodeValue, ]
     elif UnicodeValue < 0x800:

@@ -1,5 +1,6 @@
 from   quex.engine.analyzer.mega_state.path_walker.path import CharacterPath
 from   quex.engine.misc.tools                           import flatten
+from   quex.engine.misc.quex_enum                       import Enum
 from   quex.engine.misc.tree_walker                     import TreeWalker
 from   quex.constants                                   import E_Compression, E_StateIndices
 
@@ -152,7 +153,7 @@ class PathFinder(TreeWalker):
             plug = path.transition_map.match_with_wildcard(transition_map, transition_char, EqualCmp=DropOutConsideration_cmp)
             if   plug is None:
                 continue # No match possible 
-            elif plug > 0  and not path.has_wildcard(): 
+            elif plug != -1 and not path.has_wildcard(): 
                 continue # Wilcard required for match, but there is no wildcard open.
             new_path = path.extended_clone(fsm_state, transition_char, plug) 
 

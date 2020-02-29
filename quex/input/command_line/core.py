@@ -113,7 +113,7 @@ def __extra_option_extract_from_file(FileName):
         if idx == -1: continue
         options = line[idx:].split()
 
-        location_list.append((SourceRef(FileName, line_n), options))
+        location_list.append((SourceRef(True, FileName, line_n), options))
         result.extend(options)
 
     if not result: return None, location_list

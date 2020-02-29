@@ -26,7 +26,7 @@ ADDITIONAL TESTS:
 
     () \CutEnd{P Q}                  = \CutEnd{P Q+} 
     () \Intersection{Q \CutEnd{P Q}} = \Empty
-    () \NotEnd{\CutEnd{P Q}} Q}      = \CutEnd{P Q} 
+    () \\NotEnd{\CutEnd{P Q}} Q}      = \CutEnd{P Q} 
     () \IsEnd{\CutEnd{P Q}} Q}       = \Empty
 
 AUTHOR: Frank-Rene Schaefer

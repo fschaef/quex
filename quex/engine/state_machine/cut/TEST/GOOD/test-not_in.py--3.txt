@@ -2,7 +2,7 @@
 Original = ab("12"+)yz
 Cutter   = abz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -29,7 +29,7 @@ result =  init-state = 0L
 Original = abz
 Cutter   = ab("12"+)yz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -46,7 +46,7 @@ result =  init-state = 0L
 Original = ab("12"|"AB")yz
 Cutter   = ab1B3yz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -76,7 +76,7 @@ result =  init-state = 0L
 Original = ab1B3yz
 Cutter   = ab("12"|"AB")yz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -105,7 +105,7 @@ result =  init-state = 0L
 Original = ab("12"|"ABD")yz
 Cutter   = abAByc
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -138,7 +138,7 @@ result =  init-state = 0L
 Original = abAByc
 Cutter   = ab("12"|"ABD")yz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     

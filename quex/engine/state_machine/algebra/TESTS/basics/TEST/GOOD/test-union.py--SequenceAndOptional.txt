@@ -1,7 +1,7 @@
 A = ab(c?)
 B = abc
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -18,7 +18,7 @@ union =  init-state = 0L
 A = ab(c?)
 B = def
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
      == 'd' ==> 00004
@@ -42,7 +42,7 @@ union =  init-state = 0L
 A = Xb(c?)
 B = abc
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'X' ==> 00001
      == 'a' ==> 00004
@@ -66,7 +66,7 @@ union =  init-state = 0L
 A = aX(c?)
 B = abc
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -87,7 +87,7 @@ union =  init-state = 0L
 A = ab(X?)
 B = abc
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -104,7 +104,7 @@ union =  init-state = 0L
 A = (a?)b(c?)
 B = abc
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00002
@@ -122,7 +122,7 @@ union =  init-state = 0L
 A = (a?)b(c?)
 B = def
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00002
@@ -147,7 +147,7 @@ union =  init-state = 0L
 A = (X?)b(c?)
 B = abc
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'X' ==> 00001
      == 'a' ==> 00004
@@ -172,7 +172,7 @@ union =  init-state = 0L
 A = (a?)X(c?)
 B = abc
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'X' ==> 00001
      == 'a' ==> 00003
@@ -194,7 +194,7 @@ union =  init-state = 0L
 A = (a?)b(X?)
 B = abc
 ---------------------------
-union =  init-state = 0L
+union =  init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00004

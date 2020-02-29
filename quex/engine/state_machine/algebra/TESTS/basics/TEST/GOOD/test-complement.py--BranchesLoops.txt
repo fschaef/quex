@@ -1,6 +1,6 @@
 _____________________________________________________________________
 A = (AB|XY)+
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '@'], ['B', 'W'], ['Y', oo] ==> 00001
      == 'A' ==> 00002
@@ -29,7 +29,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = (AB|XY)((DE|FG)*)
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '@'], ['B', 'W'], ['Y', oo] ==> 00001
      == 'A' ==> 00002
@@ -66,7 +66,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = (((AB|XY)+)(DE|FG)+)(HI|JK)+
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '@'], ['B', 'W'], ['Y', oo] ==> 00001
      == 'A' ==> 00002
@@ -125,7 +125,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = ((AB|XY)(DE|FG)(HI|JK)|(DE|FG)(HI|JK)|(HI|JK))+
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '@'], ['B', 'C'], 'E', 'G', 'I', ['K', 'W'], ['Y', oo] ==> 00001
      == 'A' ==> 00002

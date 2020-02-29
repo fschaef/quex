@@ -2,7 +2,7 @@
 Original = X("a"|"x"?|"e"|"g")
 Cutter   = X
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -10,7 +10,7 @@ result =  init-state = 0L
 Original = X
 Cutter   = X("a"|"x"?|"e"|"g")
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -18,7 +18,7 @@ result =  init-state = 0L
 Original = X("a"|"x"?|"e"|"g")
 Cutter   = Xx
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -32,7 +32,7 @@ result =  init-state = 0L
 Original = Xx
 Cutter   = X("a"|"x"?|"e"|"g")
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -40,7 +40,7 @@ result =  init-state = 0L
 Original = "a"|"x"+|"e"|"g"
 Cutter   = x{5}
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a', 'e', 'g' ==> 00001
      == 'x' ==> 00002
@@ -61,7 +61,7 @@ result =  init-state = 0L
 Original = x{5}
 Cutter   = "a"|"x"+|"e"|"g"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -69,7 +69,7 @@ result =  init-state = 0L
 Original = X("a"|"x"*|"e"|"g")
 Cutter   = X
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -77,7 +77,7 @@ result =  init-state = 0L
 Original = X
 Cutter   = X("a"|"x"*|"e"|"g")
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -85,7 +85,7 @@ result =  init-state = 0L
 Original = X("a"|"x"*|"e"|"g")
 Cutter   = Xx{5}
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -109,7 +109,7 @@ result =  init-state = 0L
 Original = Xx{5}
 Cutter   = X("a"|"x"*|"e"|"g")
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -117,7 +117,7 @@ result =  init-state = 0L
 Original = ab("12"|("AB"|"XY")+)+"12"("AA"|"BB"|"CC")?yz
 Cutter   = ab12AB12AAyz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -201,7 +201,7 @@ result =  init-state = 0L
 Original = ab12AB12AAyz
 Cutter   = ab("12"|("AB"|"XY")+)+"12"("AA"|"BB"|"CC")?yz
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -209,7 +209,7 @@ result =  init-state = 0L
 Original = (((a+)b)+c)+
 Cutter   = abcbc
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -229,7 +229,7 @@ result =  init-state = 0L
 Original = abcbc
 Cutter   = (((a+)b)+c)+
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -237,7 +237,7 @@ result =  init-state = 0L
 Original = (pri|ri|i)+
 Cutter   = priri
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'i' ==> 00001
      == 'p' ==> 00002
@@ -266,7 +266,7 @@ result =  init-state = 0L
 Original = priri
 Cutter   = (pri|ri|i)+
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -274,7 +274,7 @@ result =  init-state = 0L
 Original = (pri|ri|i)+
 Cutter   = (((p+)r)+i)+
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'i' ==> 00001
      == 'r' ==> 00002
@@ -291,7 +291,7 @@ result =  init-state = 0L
 Original = (((p+)r)+i)+
 Cutter   = (pri|ri|i)+
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 

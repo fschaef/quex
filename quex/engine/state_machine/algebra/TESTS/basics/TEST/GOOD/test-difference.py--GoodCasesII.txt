@@ -1,7 +1,7 @@
 ---------------------------
 super = ab("12"+)yz
 sub   = ab121212yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -47,14 +47,14 @@ result =  init-state = 0L
 
 super = ab121212yz
 sub   = ab("12"+)yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = ab("12"?)yz
 sub   = abyz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -79,14 +79,14 @@ result =  init-state = 0L
 
 super = abyz
 sub   = ab("12"?)yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = ab("12"*)yz
 sub   = abyz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -112,14 +112,14 @@ result =  init-state = 0L
 
 super = abyz
 sub   = ab("12"*)yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = ab("12"|"AB")?yz
 sub   = abyz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -148,14 +148,14 @@ result =  init-state = 0L
 
 super = abyz
 sub   = ab("12"|"AB")?yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = ab("12"|"AB")?yz
 sub   = abAByz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -181,14 +181,14 @@ result =  init-state = 0L
 
 super = abAByz
 sub   = ab("12"|"AB")?yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = ab("12"|"AB")*yz
 sub   = abyz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -219,14 +219,14 @@ result =  init-state = 0L
 
 super = abyz
 sub   = ab("12"|"AB")*yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = ab("12"|"AB")*yz
 sub   = abAB12yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -273,7 +273,7 @@ result =  init-state = 0L
 
 super = abAB12yz
 sub   = ab("12"|"AB")*yz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 

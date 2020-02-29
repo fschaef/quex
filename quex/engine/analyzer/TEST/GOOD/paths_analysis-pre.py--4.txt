@@ -1,4 +1,4 @@
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -41,15 +41,15 @@ if PreContext_1: goto Pattern2;
 pos -= 2;  goto Pattern1;
 
 State 0:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [      1]: NONE/set([1L])
+        [      1]: NONE/{1}
 
 State 2:
-        [      1]: NONE/set([1L])
+        [      1]: NONE/{1}
 
 State 3:
-        [      1]: NONE/set([1L])
-        [      2]: 1/set([3L])
+        [      1]: NONE/{1}
+        [      2]: 1/{3}
 

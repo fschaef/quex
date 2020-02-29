@@ -44,7 +44,7 @@ def do(sh, ReducedSetOfBackslashedCharactersF=False, ExceptionOnNoMatchF=True, H
     if not tmp:
         raise RegularExpressionException("End of file while parsing backslash sequence.")
 
-    if   tmp in backslashed_character_list: 
+    elif tmp in backslashed_character_list: 
         return backslashed_character_db[tmp]
     elif tmp.isdigit():                     
         sh.seek(pos) 

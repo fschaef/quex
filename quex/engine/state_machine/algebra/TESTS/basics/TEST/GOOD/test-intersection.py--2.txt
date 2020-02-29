@@ -1,7 +1,7 @@
 ---------------------------
 A = "123"+
 B = "123"
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -17,7 +17,7 @@ intersection =  init-state = 0L
 
 A = "123"
 B = "123"+
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -34,7 +34,7 @@ identity: True
 ---------------------------
 A = X"123"?
 B = X"123"
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -53,7 +53,7 @@ intersection =  init-state = 0L
 
 A = X"123"
 B = X"123"?
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -73,7 +73,7 @@ identity: True
 ---------------------------
 A = "123"?X
 B = "123"X
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -92,7 +92,7 @@ intersection =  init-state = 0L
 
 A = "123"X
 B = "123"?X
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -112,7 +112,7 @@ identity: True
 ---------------------------
 A = "123"*X
 B = "123"X
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -131,7 +131,7 @@ intersection =  init-state = 0L
 
 A = "123"X
 B = "123"*X
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -151,7 +151,7 @@ identity: True
 ---------------------------
 A = X"123"*
 B = X"123"
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -170,7 +170,7 @@ intersection =  init-state = 0L
 
 A = X"123"
 B = X"123"*
-intersection =  init-state = 0L
+intersection =  init-state = 0
 00000 
      == 'X' ==> 00001
     

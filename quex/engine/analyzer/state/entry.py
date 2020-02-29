@@ -292,7 +292,7 @@ class Entry(object):
         def sort_key(X):
             return (X[0].target_state_index, X[0].source_state_index, X[0].trigger_id)
 
-        for transition_id, action in sorted(work_list, key=sort_key): # NOT: 'iteritems()'
+        for transition_id, action in sorted(work_list, key=sort_key): 
             action.door_id                       = _get_door_id(action.command_list)
             command_list_db[action.command_list] = action.door_id
 

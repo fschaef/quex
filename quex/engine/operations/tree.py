@@ -384,7 +384,7 @@ class SharedTailDB:
 
         self.door_db[new_door_id] = new_door
 
-        for door_id, cut_index_list in list(Candidate.cut_db.items()): # NOT: 'iteritems()'
+        for door_id, cut_index_list in list(Candidate.cut_db.items()): 
             door = self._candidate_db[door_id]
             # The cut_index_list MUST be sorted in a way, that last index comes
             # first. Otherwise, the 'del' operator cannot be applied conveniently. 

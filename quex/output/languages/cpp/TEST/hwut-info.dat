@@ -1,4 +1,4 @@
 Output Cpp
 -------------------
-python *.py
+python3 *.py
 -------------------

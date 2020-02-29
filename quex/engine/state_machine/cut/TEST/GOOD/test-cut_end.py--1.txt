@@ -2,7 +2,7 @@
 Original = [a-n]
 Cutter   = [m-z]
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == ['a', 'l'] ==> 00001
     
@@ -13,7 +13,7 @@ result =  init-state = 0L
 Original = "1234"|"ABC"
 Cutter   = 123
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
      == 'A' ==> 00005
@@ -40,7 +40,7 @@ result =  init-state = 0L
 Original = "12"|"A"
 Cutter   = 2
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1', 'A' ==> 00001
     
@@ -51,7 +51,7 @@ result =  init-state = 0L
 Original = 12
 Cutter   = 2
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -62,7 +62,7 @@ result =  init-state = 0L
 Original = "1BAC"|"1BBC"
 Cutter   = 1ABC
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -82,7 +82,7 @@ result =  init-state = 0L
 Original = alb|albertikus
 Cutter   = albertiku
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     

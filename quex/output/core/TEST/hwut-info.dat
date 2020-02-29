@@ -1,6 +1,6 @@
 Output Core Generator
 ------------------------------------------------------
-python *.py
+python3 *.py
 --not generator_test.py 
 --not nonsense.py 
 --not test-priority.py 

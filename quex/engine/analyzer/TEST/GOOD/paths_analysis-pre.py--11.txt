@@ -1,4 +1,4 @@
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00004
@@ -96,36 +96,36 @@ if PreContext_2: pos = position[PostContext_2] ; goto Pattern2;
 pos = lexeme_start_p + 1;  goto Failure;
 
 State 0:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      1]: 1/set([1L])
+        [MATCH_FAILURE]: NONE/{0}
+        [      1]: 1/{1}
 
 State 2:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      1]: 1/set([1L])
-    (*) [      2]: 2/set([4L])
+        [MATCH_FAILURE]: NONE/{0}
+        [      1]: 1/{1}
+    (*) [      2]: 2/{4}
 
 State 3:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      1]: 1/set([1L])
-    (*) [      2]: 2/set([4L])
-        [      3]: 3/set([3L])
-        [      4]: 4/set([3L])
-        [      5]: 5/set([3L])
+        [MATCH_FAILURE]: NONE/{0}
+        [      1]: 1/{1}
+    (*) [      2]: 2/{4}
+        [      3]: 3/{3}
+        [      4]: 4/{3}
+        [      5]: 5/{3}
 
 State 4:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      2]: 2/set([4L])
+        [MATCH_FAILURE]: NONE/{0}
+        [      2]: 2/{4}
 
 State 5:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      2]: 2/set([4L])
+        [MATCH_FAILURE]: NONE/{0}
+        [      2]: 2/{4}
 
 State 6:
-        [MATCH_FAILURE]: NONE/set([0L])
-    (*) [      2]: 2/set([4L])
+        [MATCH_FAILURE]: NONE/{0}
+    (*) [      2]: 2/{4}
 
 
 --- Optimized States ---

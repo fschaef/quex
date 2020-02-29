@@ -9,7 +9,7 @@ import quex.engine.state_machine.algorithm.nfa_to_dfa   as     nfa_to_dfa
 import quex.engine.analyzer.mega_state.path_walker.core as     paths 
 from   quex.constants                                   import E_Compression
 
-from   .helper import find_core
+from   helper import find_core
 
 if "--hwut-info" in sys.argv:
     print("Paths: collect;")

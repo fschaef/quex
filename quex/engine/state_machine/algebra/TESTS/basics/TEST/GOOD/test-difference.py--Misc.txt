@@ -1,7 +1,7 @@
 ---------------------------
 super = X("a"|"x"?|"e"|"g")
 sub   = X
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -14,14 +14,14 @@ result =  init-state = 0L
 
 super = X
 sub   = X("a"|"x"?|"e"|"g")
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = X("a"|"x"?|"e"|"g")
 sub   = Xx
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -34,14 +34,14 @@ result =  init-state = 0L
 
 super = Xx
 sub   = X("a"|"x"?|"e"|"g")
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = "a"|"x"+|"e"|"g"
 sub   = x{4}
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a', 'e', 'g' ==> 00001
      == 'x' ==> 00002
@@ -67,14 +67,14 @@ result =  init-state = 0L
 
 super = x{4}
 sub   = "a"|"x"+|"e"|"g"
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = X("a"|"x"*|"e"|"g")
 sub   = X
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -91,14 +91,14 @@ result =  init-state = 0L
 
 super = X
 sub   = X("a"|"x"*|"e"|"g")
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = X("a"|"x"*|"e"|"g")
 sub   = Xx{4}
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -127,14 +127,14 @@ result =  init-state = 0L
 
 super = Xx{4}
 sub   = X("a"|"x"*|"e"|"g")
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = ab("12"|("AB"|"XY")+)+"12"("AA"|"BB")?z
 sub   = ab12AB12AAz
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -209,7 +209,7 @@ result =  init-state = 0L
 
 super = ab12AB12AAz
 sub   = ab("12"|("AB"|"XY")+)+"12"("AA"|"BB")?z
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 

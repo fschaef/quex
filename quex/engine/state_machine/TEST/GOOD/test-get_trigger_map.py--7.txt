@@ -5,5 +5,6 @@
 
 ## Map: Trigger Intervals (sorted) --> Target Index
 
-    [-oo, -1] 	---> DROP_OUT
-    [0, oo] 	---> 1
+   [-oo, -1] DROP_OUT
+   [0, oo]   1
+

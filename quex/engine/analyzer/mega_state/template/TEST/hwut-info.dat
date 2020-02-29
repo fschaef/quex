@@ -1,6 +1,6 @@
 Template State Construction
 --------------------------------------------
-*.py
+python3 *.py
 --not __init__.py
 --not templates_aux.py
 --not run_coverage.sh

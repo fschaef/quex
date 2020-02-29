@@ -1,7 +1,7 @@
 ---------------------------
 super = "123"+
 sub   = "123"
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -27,14 +27,14 @@ result =  init-state = 0L
 
 super = "123"
 sub   = "123"+
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = X"123"?
 sub   = X"123"
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -44,14 +44,14 @@ result =  init-state = 0L
 
 super = X"123"
 sub   = X"123"?
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = "123"?X
 sub   = "123"X
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -61,14 +61,14 @@ result =  init-state = 0L
 
 super = "123"X
 sub   = "123"?X
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = "123"*X
 sub   = "123"X
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
      == 'X' ==> 00007
@@ -98,14 +98,14 @@ result =  init-state = 0L
 
 super = "123"X
 sub   = "123"*X
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = X"123"*
 sub   = X"123"
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -134,7 +134,7 @@ result =  init-state = 0L
 
 super = X"123"
 sub   = X"123"*
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 

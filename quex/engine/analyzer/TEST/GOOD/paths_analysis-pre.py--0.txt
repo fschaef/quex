@@ -1,4 +1,4 @@
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -31,12 +31,12 @@ State 2:
 goto Pattern2;
 
 State 0:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      1]: 1/set([1L])
+        [MATCH_FAILURE]: NONE/{0}
+        [      1]: 1/{1}
 
 State 2:
-        [      2]: NONE/set([2L])
+        [      2]: NONE/{2}
 

@@ -8,7 +8,7 @@ import quex.input.regular_expression.engine  as regex
 import quex.engine.state_machine.construction.combination             as     combination
 import quex.engine.analyzer.engine_supply_factory      as     engine
 from   quex.constants                       import E_InputActions
-from . import help
+import help
 
 from   operator import attrgetter
 

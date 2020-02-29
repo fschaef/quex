@@ -1,4 +1,5 @@
-from   quex.engine.misc.file_operations import open_file_or_die
+from   quex.engine.misc.file_operations import open_file_or_die, \
+                                               count_until_position
 from   quex.engine.misc.unistream       import UniStreamBytesIO
 from   quex.engine.misc.tools           import typed, \
                                                all_isinstance, \
@@ -31,7 +32,7 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
             if self.file_f and self.position:
                 os.chdir(self.current_directory)
                 fh = open_file_or_die(self.file_name)
-                self.computed_line_n = _get_line_number_at_position(fh, self.position) + self.line_n_offset
+                self.computed_line_n = count_until_position(fh, self.position, '\n') + self.line_n_offset
             else:
                 self.computed_line_n = 1
         return self.computed_line_n
@@ -193,15 +194,4 @@ class SourceRefObject:
 
     def set_f(self):
         return self.__set_f
-
-def _get_line_number_at_position(fh, Pos):
-    fh.seek(0)
-    # When reading 'position' number of characters from '0', then we are
-    # at position 'position' at the end of the read. That means, we are where
-    # we started. With UTF8 streams, the position is no longer linear with
-    # the position. So reading until position is more difficult.
-    count = 1
-    while fh.tell() < Pos:
-        if fh.read() == "\n": count += 1
-    return count
 

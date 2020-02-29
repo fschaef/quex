@@ -6,7 +6,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -37,7 +37,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -58,7 +58,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -92,7 +92,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -125,7 +125,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -162,7 +162,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'a' ==> 00001
     

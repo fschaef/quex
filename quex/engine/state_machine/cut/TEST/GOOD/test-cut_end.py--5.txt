@@ -2,7 +2,7 @@
 Original = X("a"|"x"?|"e"|"g")
 Cutter   = X
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'X' ==> 00001
     
@@ -16,7 +16,7 @@ result =  init-state = 0L
 Original = X("a"|"x"?|"e"|"g")
 Cutter   = Xx
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'X' ==> 00001
     
@@ -30,7 +30,7 @@ result =  init-state = 0L
 Original = "a"|"x"+|"e"|"g"
 Cutter   = x{5}
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'a', 'e', 'g' ==> 00001
      == 'x' ==> 00002
@@ -51,7 +51,7 @@ result =  init-state = 0L
 Original = X("a"|"x"*|"e"|"g")
 Cutter   = X
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'X' ==> 00001
     
@@ -69,7 +69,7 @@ result =  init-state = 0L
 Original = X("a"|"x"*|"e"|"g")
 Cutter   = Xx{5}
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 A
      == 'X' ==> 00001
     

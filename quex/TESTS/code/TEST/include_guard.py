@@ -3,9 +3,10 @@ import os
 import sys
 sys.path.append(os.environ["QUEX_PATH"])
 
+from   quex.engine.misc.file_in         import skip_whitespace
+from   quex.engine.misc.file_operations import count_until_position
+
 from   operator import attrgetter
-from   quex.input.code.base       import __get_line_number_at_position
-from   quex.engine.misc.file_in   import skip_whitespace
 
 class info:
     def __init__(self, FileName, LineN, Name):
@@ -55,7 +56,7 @@ for root, dir_list, file_list in os.walk(os.environ["QUEX_PATH"] + "/quex"):
                 continue
 
             include_guard_list.append(info(file_name, 
-                                           __get_line_number_at_position(fh, fh.tell()), 
+                                           count_until_position(fh, fh.tell(), '\n'), 
                                            include_guard))
             if len(fields[1]) > max_length: max_length = len(include_guard)
             break

@@ -1,5 +1,7 @@
 from quex.constants import E_TransitionN, \
                            E_IncidenceIDs
+from quex.engine.misc.quex_enum import keyQuexEnumWithPositiveInt
+
 
 from collections import defaultdict
 from operator    import itemgetter
@@ -183,10 +185,11 @@ def get_mapping(combinable_list):
 
 def print_this(TheAnalyzer):
     brief_db = TheAnalyzer.state_brief_db_for_printing
-    for state_index, state_brief in sorted(iter(brief_db.items()),key=itemgetter(0)):
+    for state_index, state_brief in sorted(iter(brief_db.items()),key=lambda x: keyQuexEnumWithPositiveInt(x[0])):
         print("State %i:" % state_index)
         txt = ""
-        for acceptance_id, x in sorted(state_brief.restore.position_db.items()): # , key=attrgetter("acceptance_id")): 
+        for acceptance_id, x in sorted(state_brief.restore.position_db.items(),
+                                       key=lambda x: keyQuexEnumWithPositiveInt(x[0])): 
             if x.transition_n_since_positioning == E_TransitionN.VOID:
                 txt += "    (*) "
             else: 

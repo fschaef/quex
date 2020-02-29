@@ -4,7 +4,8 @@ from enum import Enum, auto
 
 class QuexEnum(Enum):
     def _generate_next_value_(name, start, count, last_values):
-        return name
+        return count
+        
     def __str__(self):
         return self.name
 

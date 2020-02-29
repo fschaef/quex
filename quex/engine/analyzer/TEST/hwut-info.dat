@@ -1,6 +1,6 @@
 Track Analysis
 --------------------------
-python *.py
+python3 *.py
 --not help.py
 --not __init__.py
 --------------------------

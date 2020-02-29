@@ -6,7 +6,7 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 
 import quex.input.regular_expression.engine  as regex
 from   quex.constants                       import E_InputActions
-from . import help
+import help
 
 if "--hwut-info" in sys.argv:
     print("Track Analyzis: With Pre-Contexts;")

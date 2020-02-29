@@ -67,6 +67,7 @@ import quex.engine.codec_db.unicode.case_fold_parser           as ucs_case_fold
 from   quex.engine.misc.interval_handling  import Interval, NumberSet, NumberSet_All
 import quex.engine.misc.error              as     error
 from   quex.engine.misc.unistream          import UniStream
+from   quex.engine.misc.file_operations    import read_between_positions
 from   quex.engine.misc.file_in            import check, \
                                                   check_whitespace, \
                                                   snap_until, \
@@ -105,9 +106,8 @@ def do(UTF8_String_or_Stream, PatternDict,
         if tmp == "" or tmp.isspace() or tmp == SPECIAL_TERMINATOR:
             stream.seek(pos)
         else:
-            end_position = stream.tell() - 1
-            stream.seek(InitialPos)
-            pattern_str = stream.read(end_position - InitialPos)
+            stream.seek(pos)
+            pattern_str = read_between_positions(stream, InitialPos, stream.tell())
             error.log("Pattern definition '%s' not followed by whitespace.\n" % pattern_str + \
                       "Found subsequent character '%s'." % tmp, 
                       stream)
@@ -1357,9 +1357,8 @@ def snap_character_code_iterable(sh):
             char_code = snap_backslashed_character.do(sh)
             if char_code is None: 
                 raise RegularExpressionException("Unidentified backslash-sequence in quoted string.")
-        elif char_code != charCode_quote:
-            yield char_code
-        else:
-            return None
+        elif char_code == charCode_quote:
+            return
+        yield char_code
 
 

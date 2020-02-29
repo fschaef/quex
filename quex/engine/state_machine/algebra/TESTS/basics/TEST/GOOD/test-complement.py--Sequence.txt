@@ -1,6 +1,6 @@
 _____________________________________________________________________
 A = [0-9]
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '/'], [':', oo] ==> 00001
      == ['0', '9'] ==> 00002
@@ -18,7 +18,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = [0-9][0-9]
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '/'], [':', oo] ==> 00001
      == ['0', '9'] ==> 00002
@@ -40,7 +40,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = [0-9][0-9][0-9]
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '/'], [':', oo] ==> 00001
      == ['0', '9'] ==> 00002
@@ -66,7 +66,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = a(b?)
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '`'], ['b', oo] ==> 00001
      == 'a' ==> 00002
@@ -88,7 +88,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = ab(c?)
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '`'], ['b', oo] ==> 00001
      == 'a' ==> 00002
@@ -114,7 +114,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = ab|abcd
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '`'], ['b', oo] ==> 00001
      == 'a' ==> 00002

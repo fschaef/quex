@@ -4,7 +4,7 @@ Cutter   = "123"
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -14,7 +14,7 @@ Cutter   = "123"+
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -26,7 +26,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -39,7 +39,7 @@ Cutter   = X"123"?
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -51,7 +51,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -64,7 +64,7 @@ Cutter   = "123"?X
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -76,7 +76,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -89,7 +89,7 @@ Cutter   = "123"*X
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -101,7 +101,7 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'X' ==> 00001
     
@@ -133,7 +133,7 @@ Cutter   = X"123"*
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 

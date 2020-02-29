@@ -1,6 +1,6 @@
 state number: 4
 result:
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -9,7 +9,7 @@ init-state = 0L
 
 state number: 6143
 result:
-init-state = 0L
+init-state = 0
 00000 
      == \0 ==> 00001
      == \1 ==> 00002

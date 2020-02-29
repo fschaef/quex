@@ -10,7 +10,7 @@ import quex.engine.analyzer.engine_supply_factory      as     engine
 from   quex.engine.analyzer.core       import FSM
 from   quex.constants                  import E_Compression
 
-from   .helper import find_core
+from   helper import find_core
 
 if "--hwut-info" in sys.argv:
     print("Paths: find_path (mean tests);")

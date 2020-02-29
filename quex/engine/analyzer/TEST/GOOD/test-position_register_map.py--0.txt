@@ -1,7 +1,7 @@
 No Post Context at all
 (no output is good output)
 DFA _____________________________________
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -10,8 +10,8 @@ init-state = 0L
 
 Positioning Info __________________________________
 State 0:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [      1]: NONE/set([1L])
+        [      1]: NONE/{1}
 

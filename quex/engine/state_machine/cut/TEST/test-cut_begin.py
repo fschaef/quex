@@ -22,15 +22,15 @@ ADDITIONAL TESTS:
     () \CutBegin{P          \Empty}     --> inadmissible
     () \CutBegin{\Empty     P}          --> inadmissible
 
-    () \CutBegin{Q          Q}          = \Nothing
-    () \CutBegin{P          \Nothing}   = P
+    () \CutBegin{Q          Q}          = \\Nothing
+    () \CutBegin{P          \\Nothing}   = P
 
-    () \CutBegin{P          \\Universal} = \Nothing
+    () \CutBegin{P          \\Universal} = \\Nothing
     (not) \CutBegin{\\Universal P}       = \\Universal  # Does not hold 'p = 1+'
     (not) \CutBegin{Q*P Q}              = Q*P        => Does not hold if P starts with Q
 
     () \Intersection{Q \CutBegin{P Q+}} = \Empty
-    () \NotBegin{\CutBegin{P Q+}} Q}    = \CutBegin{P Q+} 
+    () \\NotBegin{\CutBegin{P Q+}} Q}    = \CutBegin{P Q+} 
     () \Begin{\CutBegin{P Q+}} Q}     = \Empty
 
 AUTHOR: Frank-Rene Schaefer
@@ -87,7 +87,7 @@ def __binary_checks(P, Q, Q_plus, Q_star_P):
     # \Intersection{Q \CutBegin{P Q+}} == \Empty
     assert intersection.do([Q, cut_P_Qp]).is_Empty()
 
-    # \NotBegin{\CutBegin{P Q+} Q} == \CutBegin{P Q+}
+    # \\NotBegin{\CutBegin{P Q+} Q} == \CutBegin{P Q+}
     assert identity.do(derived.not_begin(cut_P_Qp, Q), cut_P_Qp)
 
     # \IsBegin{\CutBegin{P Q+} Q} == \Empty

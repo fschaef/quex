@@ -1,6 +1,6 @@
 _____________________________________________________________________
 A = A+
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '@'], ['B', oo] ==> 00001
      == 'A' ==> 00002
@@ -19,7 +19,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = A(B*)
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '@'], ['B', oo] ==> 00001
      == 'A' ==> 00002
@@ -38,7 +38,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = A((BC)*)
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '@'], ['B', oo] ==> 00001
      == 'A' ==> 00002
@@ -61,7 +61,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = ((A+)B+)C+
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '@'], ['B', oo] ==> 00001
      == 'A' ==> 00002
@@ -90,7 +90,7 @@ intersection(A, complement(A)):     None = True
 identity(A, complement(complement(A)): True
 _____________________________________________________________________
 A = (ABC|BC|C)+
-complement(A): init-state = 0L
+complement(A): init-state = 0
 00000 A
      == [-oo, '@'], ['D', oo] ==> 00001
      == 'A' ==> 00002

@@ -1,6 +1,6 @@
 Two Registers
 DFA _____________________________________
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00008
@@ -45,36 +45,36 @@ init-state = 0L
 
 Positioning Info __________________________________
 State 0:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [      1]: NONE/set([1L])
+        [      1]: NONE/{1}
 
 State 2:
-        [      1]: NONE/set([2L])
+        [      1]: NONE/{2}
 
 State 3:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
     (*) [      1]: NONE/set([1L, 2L])
 
 State 4:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
     (*) [      1]: NONE/set([1L, 2L])
 
 State 5:
-        [      2]: NONE/set([5L])
+        [      2]: NONE/{5}
 
 State 6:
-    (*) [      1]: NONE/set([1L])
+    (*) [      1]: NONE/{1}
 
 State 7:
-    (*) [      3]: NONE/set([1L])
+    (*) [      3]: NONE/{1}
 
 State 8:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
 
 State 9:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
 
 State 10:
     (*) [      4]: NONE/set([8L])

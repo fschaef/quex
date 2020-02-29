@@ -6,7 +6,7 @@ sys.path.insert(0, "./")
 from   .track_analysis                                         import choice_str, \
                                                                      pattern_list_db, \
                                                                      choice
-from . import help
+import help
 
 if "--hwut-info" in sys.argv:
     print("Paths Analyzis: Without Pre- and Post-Contexts;")

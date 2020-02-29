@@ -26,7 +26,7 @@ def parse_character_set(Txt_or_File, Terminator=None):
 
 def __stream(Txt_or_File):
     if isinstance(Txt_or_File, (FileType, StringIO)): return Txt_or_File
-    else:                                             return StringIO(Txt_or_File.encode())
+    else:                                             return StringIO(Txt_or_File)
 
 def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None, 
             AllowAcceptanceOnNothingF=False):

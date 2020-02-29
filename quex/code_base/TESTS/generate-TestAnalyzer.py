@@ -94,7 +94,7 @@ def append_variable_definitions(FileName):
     fh = open(FileName)
     content = fh.read()
     fh.close()
-    fh = open(FileName, "wb")
+    fh = open(FileName, "w")
     fh.write("%s\n" % adapt.do(content, output_dir))
     fh.write("\n")
     fh.write("bool UserConstructor_UnitTest_return_value = true;\n")

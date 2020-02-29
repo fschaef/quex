@@ -19,7 +19,8 @@ class UniStreamStream(UniStreamBase):
 
     @property
     def name(self):
-        return self.stream.name
+        if hasattr(self.stream, "name"): return self.stream.name
+        else:                            return "<nameless stream>"
 
     def read(self, N=None):
         return self.stream.read(N)
@@ -42,7 +43,7 @@ class UniStreamBytesIO(UniStreamBase):
 
     @property
     def name(self):
-        return "string"
+        return "<nameless string>"
 
     def read(self, N=None):
         return self.stringio.read(N)

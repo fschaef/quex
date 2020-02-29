@@ -169,7 +169,7 @@ class CandidateList(list):
         #                                = even + even = even
         # 
         #       => division by two without remainder 
-        MaxSize = (L * (L - 1)) / 2
+        MaxSize = (L * (L - 1)) >> 1 # Divide by two with the result as integer
         result  = [None] * MaxSize
         n       = 0
         for i, i_state in enumerate(state_list):

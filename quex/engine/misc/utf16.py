@@ -6,6 +6,7 @@ def unicode_to_utf16(UnicodeValue):
     """Do not do this by hand in order to have a 'reference' to double check
        whether otherwise hand coded values are correct.
     """
+    UnicodeValue = int(UnicodeValue)
     if UnicodeValue < 0x10000:
         return [UnicodeValue,]
     else:

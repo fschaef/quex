@@ -1,7 +1,7 @@
 ---------------------------
 super = [0-9]+
 sub   = 0
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '0' ==> 00001
      == ['1', '9'] ==> 00002
@@ -16,21 +16,21 @@ result =  init-state = 0L
 
 super = 0
 sub   = [0-9]+
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = 123
 sub   = 123(4?)
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 
 super = 123(4?)
 sub   = 123
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -49,14 +49,14 @@ result =  init-state = 0L
 ---------------------------
 super = 12
 sub   = 1(2?)
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 
 super = 1(2?)
 sub   = 12
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -66,14 +66,14 @@ result =  init-state = 0L
 ---------------------------
 super = 1
 sub   = 1(2?)
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 
 super = 1(2?)
 sub   = 1
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '1' ==> 00001
     
@@ -86,7 +86,7 @@ result =  init-state = 0L
 ---------------------------
 super = "123"|"ABC"
 sub   = "123"
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == 'A' ==> 00001
     
@@ -102,21 +102,21 @@ result =  init-state = 0L
 
 super = "123"
 sub   = "123"|"ABC"
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 ---------------------------
 super = \n
 sub   = (\r\n)|\n
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
 
 super = (\r\n)|\n
 sub   = \n
-result =  init-state = 0L
+result =  init-state = 0
 00000 
      == '\r' ==> 00001
     

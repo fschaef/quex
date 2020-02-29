@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, "./")
 from   .track_analysis_single_pattern                   import choice_str, pattern_db, choice
 import quex.engine.state_machine.cut.stem_and_branches as     stem_and_branches
-from . import help
+import help
 
 if "--hwut-info" in sys.argv:
     print("Paths Analysis: Single Pattern;")
