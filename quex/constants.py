@@ -1,5 +1,6 @@
+from quex.engine.misc.quex_enum  import QuexEnum, \
+                                        keyQuexEnumWithPositiveInt
 from enum import Enum, auto
-from quex.engine.misc.quex_enum  import QuexEnum
 # import sys
 
 INTEGER_MAX = 0x7fffffff
@@ -31,15 +32,15 @@ class E_StateIndices(QuexEnum):
     VOID = auto()
 
 class E_AcceptanceCondition (QuexEnum):
-    BEGIN_OF_LINE = auto()
-    BEGIN_OF_STREAM = auto()
     END_OF_STREAM = auto()
+    BEGIN_OF_STREAM = auto()
+    BEGIN_OF_LINE = auto()
     _DEBUG_NAME_E_AcceptanceCondition = auto()
 
 def E_AcceptanceConditionSet_string(ACSet):
     if not ACSet: return ""
     result = []
-    for acc_condition_id in sorted(ACSet):
+    for acc_condition_id in sorted(ACSet, key=keyQuexEnumWithPositiveInt):
         if   acc_condition_id == E_AcceptanceCondition.BEGIN_OF_LINE:
             result.append("pre=bol")
         elif acc_condition_id == E_AcceptanceCondition.BEGIN_OF_STREAM:

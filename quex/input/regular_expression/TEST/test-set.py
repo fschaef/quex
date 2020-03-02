@@ -18,10 +18,9 @@ if "--hwut-info" in sys.argv:
     
 def test(TestString):
     print("expression    = \"" + TestString + "\"")
-    sm = DFA()
     try:
         trigger_set = character_set.do(StringIO(TestString + "]"))
-        sm.add_transition(sm.init_state_index, trigger_set, AcceptanceF=True)
+        sm          = DFA.from_character_set(trigger_set)
         print("state machine\n", sm) 
     except RegularExpressionException as x:
         print(repr(x))

@@ -1,7 +1,7 @@
 -------------------------------------------------------------------
 expression    = "\RNA{GAUC}"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'G' ==> 00001
     
@@ -20,7 +20,7 @@ init-state = 0L
 -------------------------------------------------------------------
 expression    = "\RNA{RYMKSWHBVDN}"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'A', 'G' ==> 00001
     
@@ -59,17 +59,17 @@ init-state = 0L
 
 -------------------------------------------------------------------
 expression    = "\RNA{gatc}"
-command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
-command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
+<string>:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+<string>:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
 -------------------------------------------------------------------
 expression    = "\RNA{rymkswhbvdn}"
-command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
-command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
+<string>:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+<string>:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
 -------------------------------------------------------------------
 expression    = "\RNA{T}"
-command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
-command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
+<string>:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+<string>:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
 -------------------------------------------------------------------
 expression    = "\RNA{X}"
-command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
-command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.
+<string>:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+<string>:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, U, V, W, Y.

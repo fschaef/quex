@@ -30,7 +30,7 @@ utf8_list    = ""
 utf16_list   = ""
 unicode_list = ""
 for char in unicode_character_list:
-    utf8_list    += utf8.map_unicode_to_utf8(char)
+    utf8_list    += char
     utf16_list   += word_4_split(utf16.unicode_to_utf16(char))
     unicode_list += byte_4_split(char)
 

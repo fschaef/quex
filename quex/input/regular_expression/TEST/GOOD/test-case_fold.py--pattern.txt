@@ -1,7 +1,7 @@
 -------------------------------------------------------------------
 expression    = "a\C{[a-zﬀİ]}a"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -27,7 +27,7 @@ init-state = 0L
 -------------------------------------------------------------------
 expression    = "a\C(s){[a-zﬀİ]}a"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -43,7 +43,7 @@ init-state = 0L
 -------------------------------------------------------------------
 expression    = "a\C(t){[a-gk-zﬀİ]}a"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -58,4 +58,4 @@ init-state = 0L
 
 -------------------------------------------------------------------
 expression    = "a\C(t){[a-hj-zﬀİ]/}a"
-command line:1:error: Pre- or post contexts are not allowed in case fold operator \C{...} expressions.
+<string>:1:error: Pre- or post contexts are not allowed in case fold operator \C{...} expressions.

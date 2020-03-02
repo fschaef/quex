@@ -1,6 +1,6 @@
 expression    = ""a"|"c"|"e"|"g""
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a', 'c', 'e', 'g' ==> 00001
     
@@ -9,7 +9,7 @@ init-state = 0L
 
 expression    = ""ac"|"bd""
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00003
@@ -25,7 +25,7 @@ init-state = 0L
 
 expression    = ""aac"|"bad""
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00004
@@ -47,7 +47,7 @@ init-state = 0L
 
 expression    = ""aac"|"bad"|bcad"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00004
@@ -73,7 +73,7 @@ init-state = 0L
 
 expression    = "you[a-b]|[a-e]|[g-m]you"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == ['a', 'e'] ==> 00001
      == ['g', 'm'] ==> 00002
@@ -102,7 +102,7 @@ init-state = 0L
 
 expression    = "a(a|b)*"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -112,7 +112,7 @@ init-state = 0L
 
 expression    = "[: [0-9] :]z"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == ['0', '9'] ==> 00001
     

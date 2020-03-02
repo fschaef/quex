@@ -35,7 +35,6 @@ def test(TestString, NumbersF=False):
     except exception.RegularExpressionException as x:
         print(x.message)
 
-
 test("[: alnum :]",         NumbersF=True)    
 test("[: [\\100-\\0] :]",   NumbersF=True)    
 test("[: [\\x10-\\x40] :]", NumbersF=True)    

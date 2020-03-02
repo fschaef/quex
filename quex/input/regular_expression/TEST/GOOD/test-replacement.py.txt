@@ -1,6 +1,6 @@
 expression    = {DIGIT}("."{DIGIT}*)?
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == ['0', '9'] ==> 00001
     
@@ -13,7 +13,7 @@ init-state = 0L
 
 expression    = {NAME}("."{DIGIT}*)?
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == ['A', 'Z'] ==> 00001
     
@@ -30,7 +30,7 @@ init-state = 0L
 
 expression    = FOR{SPACE}+{NAME}{SPACE}={NUMBER}
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'F' ==> 00001
     

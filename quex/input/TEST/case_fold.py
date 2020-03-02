@@ -10,7 +10,6 @@ import os
 sys.path.append(os.environ["QUEX_PATH"])
 
 import quex.engine.codec_db.unicode.case_fold_parser as parser
-from   quex.engine.misc.utf8              import map_unicode_to_utf8
 
 
 if "--hwut-info" in sys.argv:
@@ -34,11 +33,11 @@ def pump(LetterList):
     LetterList.sort()
     for x in LetterList:
         if type(x) != list:
-            txt += map_unicode_to_utf8(x) 
+            txt += x 
             txt += "(%04X)" % x
         else:
             for xe in x:
-                txt += map_unicode_to_utf8(xe)
+                txt += xe
                 txt += "(%04X)" % xe
         txt += ", "
 

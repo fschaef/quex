@@ -1,7 +1,7 @@
 -------------------------------------------------------------------
 expression    = ""a"/";""
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -14,7 +14,7 @@ init-state = 0L
 -------------------------------------------------------------------
 expression    = "(a|z)/c"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a', 'z' ==> 00001
     
@@ -27,7 +27,7 @@ init-state = 0L
 -------------------------------------------------------------------
 expression    = ""aac"|"bad"/"z"|congo"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == 'a' ==> 00001
      == 'b' ==> 00009

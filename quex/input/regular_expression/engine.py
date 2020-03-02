@@ -1053,12 +1053,7 @@ def snap_character_set_expression(stream, PatternDict):
     elif trigger_set.is_empty():
         error.warning("Regular Expression: Character set expression results in empty set.", stream)
 
-    # Create state machine that triggers with the trigger set to SUCCESS
-    # NOTE: The default for the ELSE transition is FAIL.
-    sm = DFA()
-    sm.add_transition(sm.init_state_index, trigger_set, AcceptanceF=True)
-
-    return __debug_exit(sm, stream)
+    return __debug_exit(DFA.from_character_set(trigger_set), stream)
 
 def snap_set_expression(stream, PatternDict):
     __debug_entry("set_expression", stream)

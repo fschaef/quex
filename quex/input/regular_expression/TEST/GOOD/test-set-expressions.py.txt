@@ -37,7 +37,7 @@ result     = ['A', 'Z'], ['a', 'z']
 
 Check the range cut ...
 expression = "[^a]"
-result     = init-state = 0L
+result     = init-state = 0
 00000 
      == [-oo, 0060] [0062, oo]  ==> 00001
     
@@ -45,7 +45,7 @@ result     = init-state = 0L
     
 
 expression = "[:complement([a]):]"
-result     = init-state = 0L
+result     = init-state = 0
 00000 
      == [-oo, 0060] [0062, oo]  ==> 00001
     

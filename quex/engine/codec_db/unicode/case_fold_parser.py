@@ -53,14 +53,11 @@ def __init():
     }
 
     for row in table:
-        upper  = row[0]
+        upper  = row[0]; assert isinstance(upper, int)
         status = row[1]
-        lower  = row[2]
+        lower  = row[2]; assert isinstance(lower, list)
 
-        if len(lower) == 1:
-            db_set[status].upper_to_lower.setdefault(upper, []).append(lower[0])
-        else:
-            db_set[status].upper_to_lower.setdefault(upper, []).append(lower)
+        db_set[status].upper_to_lower.setdefault(upper, []).extend(lower)
 
         if status == "F": continue
 
@@ -96,7 +93,7 @@ def get_fold_set(CharacterCode, Flags):
 
     # The character itself shall always be part of the fold
     worklist = [ CharacterCode ]
-    result   = []
+    result   = set([])
 
     if t_flag: 
         # Turkish case folding is different
@@ -125,9 +122,7 @@ def get_fold_set(CharacterCode, Flags):
         # need to be added.
         new_list = [ x for x in partner_list if x not in result ]
         worklist.extend(new_list)
-        result.extend(new_list)
-
-        if character_code not in result:
-            result.append(character_code)
+        result.update(new_list)
+        result.add(character_code)
        
     return sorted(result)

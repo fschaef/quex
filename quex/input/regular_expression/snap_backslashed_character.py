@@ -53,11 +53,11 @@ def do(sh, ReducedSetOfBackslashedCharactersF=False, ExceptionOnNoMatchF=True, H
         if   tmp == 'x': return __parse_hex_number(sh, 2)
         elif tmp == 'X': return __parse_hex_number(sh, 4)
         elif tmp == 'U': return __parse_hex_number(sh, 6)
-        else:
-            if ExceptionOnNoMatchF:
-                raise RegularExpressionException("Backslashed '%s' is unknown to quex." % tmp)
-            sh.seek(pos)
-            return None
+
+    if ExceptionOnNoMatchF:
+        raise RegularExpressionException("Backslashed '%s' is unknown to quex." % tmp)
+    sh.seek(pos)
+    return None
 
 def __parse_octal_number(sh, MaxL):
     return __parse_base_number(sh, MaxL, 
@@ -77,14 +77,15 @@ def __parse_base_number(sh, MaxL, DigitSet, Base, NumberName):
     number_str = ""
     pos        = sh.tell()
     tmp        = sh.read(1)
-    while tmp != "" and tmp in DigitSet:
+    while tmp and tmp in DigitSet:
         number_str += tmp
         if len(number_str) == MaxL: break
+        pos = sh.tell()
         tmp = sh.read(1)
     else:
-        if tmp != "": sh.seek(pos)
+        if tmp: sh.seek(pos)
         
-    if number_str == "": 
+    if not number_str: 
         raise RegularExpressionException("Missing %s number." % NumberName)
 
     return int(number_str, Base)

@@ -17,7 +17,7 @@ class Tracker:
         if Begin > End:
             raise RegularExpressionException("Character range: '-' requires character with 'lower code' to preceed\n" + \
                                              "found range '%s-%s' which corresponds to %i-%i as unicode code points." % \
-                                             (utf8.map_unicode_to_utf8(Begin), utf8.map_unicode_to_utf8(End), Begin, End))
+                                             (Begin, End, Begin, End))
 
         self.match_set.add_interval(Interval(Begin, End))
 
@@ -61,6 +61,7 @@ def do(sh):
         char_code = ord(sh.read(1))
 
         quote_checker.do(char_code)
+        
         if char_code == ord("-"):
             raise RegularExpressionException("Character range operator '-' requires a preceding character as in 'a-z'.")
         elif char_code is None: 
@@ -86,9 +87,8 @@ def do(sh):
 
             # value denotes 'end', i.e first character outside the interval => add 1
             if char_code == char_code_2:
-                utf8_string = utf8.map_unicode_to_utf8(char_code)
                 raise RegularExpressionException("Character range '%s-%s' has only one element.\n" \
-                                                 % (utf8_string, utf8_string) + \
+                                                 % (chr(char_code), chr(char_code)) + \
                                                  "In this case avoid range expression for clarity.")
             tracker.consider_interval(char_code, char_code_2 + 1)
 

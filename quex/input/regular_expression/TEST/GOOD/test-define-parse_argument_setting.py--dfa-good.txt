@@ -1,6 +1,6 @@
 _____________________________________________________________
 expression:    '}'
-variable_list: [dfa x=init-state = 0L
+variable_list: [dfa x=init-state = 0
 00000 
      == \1 ==> 00001
     
@@ -9,7 +9,7 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    init-state = 0L
+    init-state = 0
     00000 
          == \1 ==> 00001
         
@@ -20,7 +20,7 @@ x: {
 
 _____________________________________________________________
 expression:    'a+}'
-variable_list: [dfa x=init-state = 0L
+variable_list: [dfa x=init-state = 0
 00000 
      == \1 ==> 00001
     
@@ -29,7 +29,7 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    init-state = 0L
+    init-state = 0
     00000 
          == 'a' ==> 00001
         
@@ -41,13 +41,13 @@ x: {
 
 _____________________________________________________________
 expression:    '}'
-variable_list: [dfa x=init-state = 0L
+variable_list: [dfa x=init-state = 0
 00000 
      == \1 ==> 00001
     
 00001 A
     
-; dfa y=init-state = 0L
+; dfa y=init-state = 0
 00000 
      == \2 ==> 00001
     
@@ -56,7 +56,7 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    init-state = 0L
+    init-state = 0
     00000 
          == \1 ==> 00001
         
@@ -65,7 +65,7 @@ x: {
     
 }
 y: {
-    init-state = 0L
+    init-state = 0
     00000 
          == \2 ==> 00001
         
@@ -76,13 +76,13 @@ y: {
 
 _____________________________________________________________
 expression:    'a+}'
-variable_list: [dfa x=init-state = 0L
+variable_list: [dfa x=init-state = 0
 00000 
      == \1 ==> 00001
     
 00001 A
     
-; dfa y=init-state = 0L
+; dfa y=init-state = 0
 00000 
      == \2 ==> 00001
     
@@ -91,7 +91,7 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    init-state = 0L
+    init-state = 0
     00000 
          == 'a' ==> 00001
         
@@ -101,7 +101,7 @@ x: {
     
 }
 y: {
-    init-state = 0L
+    init-state = 0
     00000 
          == \2 ==> 00001
         
@@ -112,13 +112,13 @@ y: {
 
 _____________________________________________________________
 expression:    'a+ b+}'
-variable_list: [dfa x=init-state = 0L
+variable_list: [dfa x=init-state = 0
 00000 
      == \1 ==> 00001
     
 00001 A
     
-; dfa y=init-state = 0L
+; dfa y=init-state = 0
 00000 
      == \2 ==> 00001
     
@@ -127,7 +127,7 @@ variable_list: [dfa x=init-state = 0L
 ;]
 
 x: {
-    init-state = 0L
+    init-state = 0
     00000 
          == 'a' ==> 00001
         
@@ -137,7 +137,7 @@ x: {
     
 }
 y: {
-    init-state = 0L
+    init-state = 0
     00000 
          == 'b' ==> 00001
         

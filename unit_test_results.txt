@@ -85,8 +85,8 @@ TEST                                                                 <no date>
     3357694 Matches too long when using certain post condition
         bug-3357694.sh Normal ........................................[OK]
                        PathCompression ...............................[OK]
-                       PathTemplateCompression .....................[FAIL]
-                       TemplateCompression .........................[FAIL]
+                       PathTemplateCompression .......................[OK]
+                       TemplateCompression ...........................[OK]
     3392478 UTF-8 Backward Input Position Detection Error
         bug-3392478.sh ...............................................[OK]
 
@@ -283,7 +283,7 @@ TEST                                                                 <no date>
  * patrikj-kt:
 
     298 Quex exception in loop generation.
-        bug-298.sh .................................................[FAIL]
+        bug-298.sh ...................................................[OK]
     299 LoopRestartP -- generated code does not compile
         bug-299.sh original ..........................................[OK]
                    with-derivation ...................................[OK]
@@ -341,7 +341,7 @@ TEST                                                                 <no date>
     3524729 0.62.4 token_type distinct members cause overloading error
         bug-3524729.sh ...............................................[OK]
     3538026 Handling of spurious transition in PathWalkerState
-        bug-3538026.sh .............................................[FAIL]
+        bug-3538026.sh ...............................................[OK]
 
  * sphericalcow:
 
@@ -418,7 +418,7 @@ TEST                                                                 <no date>
     2087087 0.31.1 --set-by switches suppress command error diagnostics
         bug-2087087.sh ...............................................[OK]
     2095970 0.31.3 Mode change without immediate return
-        bug-2095970.sh CONTINUE ................................[TIME_OUT]
+        bug-2095970.sh CONTINUE ......................................[OK]
                        CONTINUE_w_Asserts ............................[OK]
                        DEFAULT .......................................[OK]
                        DEFAULT_w_Asserts .............................[OK]
@@ -503,8 +503,6 @@ TEST                                                                 <no date>
 -------------------------------------------------------------------------------
     [FAIL] bug-3474524.sh
     [FAIL] bug-3479354.sh
-    [FAIL] bug-3357694.sh _ PathTemplateCompression
-                        \__ TemplateCompression
     [FAIL] bug-257.sh
     [FAIL] bug-1952133.sh _ 127
                         \__ 128
@@ -541,7 +539,6 @@ TEST                                                                 <no date>
                         \__ utf8
                         \__ utf8-error
                         \__ utf8-with-bom
-    [FAIL] bug-298.sh
     [FAIL] bug-3178600.sh
     [FAIL] feature-185.sh
     [FAIL] bug-3295781.sh
@@ -550,7 +547,6 @@ TEST                                                                 <no date>
                             \__ nnc
                             \__ nnn
     [FAIL] bug-3009642.sh
-    [FAIL] bug-3538026.sh
     [FAIL] bug-1889692.sh
     [FAIL] bug-1894130.sh
     [FAIL] bug-1894185.sh
@@ -558,7 +554,6 @@ TEST                                                                 <no date>
     [FAIL] bug-1908092.sh
     [FAIL] bug-1935701.sh _ FILE
                         \__ fstream
-    [FAIL] bug-2095970.sh _ CONTINUE
     [FAIL] bug-2796383.sh _ case-1
     [FAIL] bug-3106424.sh
 ===============================================================================
@@ -589,17 +584,15 @@ demo/TEST                                                            <no date>
                               09-WithBisonParser .....................[OK]
                               10-SocketsAndTerminal ..................[OK]
                               11-ManualBufferFilling .................[OK]
-                              12-EngineEncoding ................[TIME_OUT]
+                              12-EngineEncoding ......................[OK]
                               13-MultipleLexers ......................[OK]
                               14-MultipleLexersSameToken .............[OK]
                               15-FuzzyMatch ..........................[OK]
                               16-OSAL-Embedded .......................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] same-build-results.sh _ 12-EngineEncoding
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -1626,7 +1619,7 @@ quex/TESTS/misc/TEST                                                 <no date>
  * Respect max. recursion depth upon base mode inclusion.
         huge-inheritance.sh ..........................................[OK]
  * Run with --config-by-cmake
-        cmake-example.sh ...........................................[FAIL]
+        cmake-example.sh .............................................[OK]
  * Test code comments
         comment.sh .................................................[FAIL]
  * Testing the implementation of line number pragmas
@@ -1656,7 +1649,6 @@ quex/TESTS/misc/TEST                                                 <no date>
 -------------------------------------------------------------------------------
     [FAIL] debug_show.sh
     [FAIL] commonality.sh _ skip
-    [FAIL] cmake-example.sh
     [FAIL] comment.sh
 ===============================================================================
                                                                                
@@ -2328,12 +2320,12 @@ quex/engine/state_machine/TEST                                       <no date>
     Get elementary trigger sets (target index --> trigger sets)
         test-StateMachine-elementary_trigger_sets.py .................[OK]
     Get elementary trigger sets II
-        test-StateMachine-elementary_trigger_sets-2.py ...............[OK]
+        test-StateMachine-elementary_trigger_sets-2.py .............[FAIL]
 
  * Plot:
 
     Get graphviz string of state machine.
-        test-StateMachine-get_graphviz_string.py 1 ...................[OK]
+        test-StateMachine-get_graphviz_string.py 1 ............[NO OUTPUT]
                                                  2 ...................[OK]
 
  * Predetermined Character Count:
@@ -2382,6 +2374,8 @@ quex/engine/state_machine/TEST                                       <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
+    [FAIL] test-StateMachine-elementary_trigger_sets-2.py
+    [FAIL] test-StateMachine-get_graphviz_string.py _ 1
     [FAIL] test-count_character_n-codec.py _ UTF8
 ===============================================================================
                                                                                
@@ -2911,15 +2905,15 @@ quex/engine/state_machine/construction/TEST                          <no date>
     Append Post Condition
         test-setup_border_conditions.py ..............................[OK]
     Append Post Condition
-        test-setup_post_condition.py .................................[OK]
+        test-setup_post_condition.py ...............................[FAIL]
     Mount Paralell
         test-parallelize.py ..........................................[OK]
     Repetition with min and max repetition numbers
-        test-repeat.py ...............................................[OK]
+        test-repeat.py .............................................[FAIL]
     Repetitions Kleene closure 0 or arbitrary repetitions
-        test-repeat-pure.py ..........................................[OK]
+        test-repeat-pure.py ........................................[FAIL]
     Sequence
-        test-sequentialize.py simply-three ...........................[OK]
+        test-sequentialize.py simply-three .........................[FAIL]
     Setup Pre-Condition
         test-setup_pre_condition.py ..................................[OK]
 
@@ -2937,6 +2931,10 @@ quex/engine/state_machine/construction/TEST                          <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
+    [FAIL] test-setup_post_condition.py
+    [FAIL] test-repeat.py
+    [FAIL] test-repeat-pure.py
+    [FAIL] test-sequentialize.py _ simply-three
     [FAIL] digest.py
 ===============================================================================
                                                                                
@@ -3669,27 +3667,27 @@ quex/engine/analyzer/mega_state/template/TEST                        <no date>
                         3 ............................................[OK]
                         4 ............................................[OK]
  * Combine Simple
-        combine-simple.py distinguished ............................[FAIL]
-                          plain ....................................[FAIL]
-                          recursive ................................[FAIL]
+        combine-simple.py distinguished ..............................[OK]
+                          plain ......................................[OK]
+                          recursive ..................................[OK]
  * Template states handling recursion
-        recursion.py 0 .............................................[FAIL]
-                     0b ............................................[FAIL]
-                     1 .............................................[FAIL]
-                     1b ............................................[FAIL]
-                     1c ............................................[FAIL]
+        recursion.py 0 ...............................................[OK]
+                     0b ..............................................[OK]
+                     1 ...............................................[OK]
+                     1b ..............................................[OK]
+                     1c ..............................................[OK]
 
  * Transition Map Templates:
 
     Combine Combined Trigger Maps
-        combine-maps-2.py 1 ........................................[FAIL]
-                          2 ........................................[FAIL]
+        combine-maps-2.py 1 ..........................................[OK]
+                          2 ..........................................[OK]
     Get Best Matching Pair
-        best_matching_pair.py 0 ...............................[NO OUTPUT]
-                              1 ...............................[NO OUTPUT]
-                              2 ...............................[NO OUTPUT]
-                              3 ...............................[NO OUTPUT]
-                              recursive .......................[NO OUTPUT]
+        best_matching_pair.py 0 ......................................[OK]
+                              1 ......................................[OK]
+                              2 ......................................[OK]
+                              3 ......................................[OK]
+                              recursive ..............................[OK]
     Target Idx Combination Metric
         metric.py 1 ..................................................[OK]
                   2 ..................................................[OK]
@@ -3698,26 +3696,10 @@ quex/engine/analyzer/mega_state/template/TEST                        <no date>
                   3b .................................................[OK]
                   4 ..................................................[OK]
                   recursive ..........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] combine-simple.py _ distinguished
-                           \__ plain
-                           \__ recursive
-    [FAIL] recursion.py _ 0
-                      \__ 0b
-                      \__ 1
-                      \__ 1b
-                      \__ 1c
-    [FAIL] combine-maps-2.py _ 1
-                           \__ 2
-    [FAIL] best_matching_pair.py _ 0
-                               \__ 1
-                               \__ 2
-                               \__ 3
-                               \__ recursive
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                       Code Generation for Transition Map                       
@@ -3880,10 +3862,10 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-       60  241   [FAIL] TEST                                                          
+       55  241   [FAIL] TEST                                                          
            60      [OK] demo/C/TEST                                                   
            60      [OK] ..../Cpp/TEST                                                 
-        1  20    [FAIL] ..../TEST                                                     
+           20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         6  10    [FAIL] ........../code/TEST                                          
         2  2     [FAIL] ........../command-line/TEST                                  
@@ -3898,7 +3880,7 @@ SUMMARY:
         2  32    [FAIL] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
        38  45    [FAIL] ........../match-precedence/TEST                              
-        4  35    [FAIL] ........../misc/TEST                                          
+        3  35    [FAIL] ........../misc/TEST                                          
        22  55    [FAIL] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            9       [OK] ........../token-class/TEST                                   
@@ -3921,18 +3903,18 @@ SUMMARY:
         3  42    [FAIL] ..../engine/TEST                                              
        50  92    [FAIL] .........../analyzer/TEST                                     
         1  29    [FAIL] ..................../mega_state/path_walker/TEST              
-       15  27    [FAIL] .............................../template/TEST                 
+           27      [OK] .............................../template/TEST                 
         5  5     [FAIL] .........../loop/TEST                                         
         1  15    [FAIL] .........../misc/TEST                                         
        11  17    [FAIL] .........../operations/TEST                                   
-        1  58    [FAIL] .........../state_machine/TEST                                
+        3  58    [FAIL] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
            5       [OK] ......................................./fundamental_laws/TEST 
            4       [OK] ......................................./subset/TEST           
         1  11    [FAIL] ........................./algorithm/TEST                      
            16      [OK] ........................./check/TEST                          
-        1  9     [FAIL] ........................./construction/TEST                   
+        5  9     [FAIL] ........................./construction/TEST                   
            39      [OK] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
         4  62    [FAIL] ........................./transformation/TEST                 
@@ -3945,11 +3927,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _   ____   _  _            
-    |  ___|_ _(_) |___     | || | |___ \ | || |     __  __
-    | |_ / _` | | / __|    | || |_  __) || || |_    \ \/ /
-    |  _| (_| | | \__ \    |__   _ / __/ |__   _     >  < 
-    |_|  \__,_|_|_|___/       |_| |_____|   |_|     /_/\_\
+     _____     _ _          _  _    ___    ___            
+    |  ___|_ _(_) |___     | || |  / _ \  ( _ )     __  __
+    | |_ / _` | | / __|    | || |_| | | | / _ \     \ \/ /
+    |  _| (_| | | \__ \    |__   _| |_| || (_) |     >  < 
+    |_|  \__,_|_|_|___/       |_|  \___/  \___/     /_/\_\
                                                                    (1673 tests)
 
 ===============================================================================

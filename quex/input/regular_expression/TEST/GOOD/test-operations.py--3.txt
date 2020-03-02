@@ -1,16 +1,16 @@
 -------------------------------------------------------------------
 expression    = "\A{[a-k]+ [g-p]+ [j-z]+}"
-command line:1:error: Exactly 1 pattern required between '{' and '}'
+<string>:1:error: Exactly 1 pattern required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\C{[a-k]+ [g-p]+ [j-z]+}"
-command line:1:error: Exactly 1 pattern required between '{' and '}'
+<string>:1:error: Exactly 1 pattern required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Diff{[a-k]+ [g-p]+ [j-z]+}"
-command line:1:error: Exactly 2 patterns required between '{' and '}'
+<string>:1:error: Exactly 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Intersection{[a-k]+ [g-p]+ [j-z]+}"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == ['j', 'k'] ==> 00001
     
@@ -21,7 +21,7 @@ init-state = 0L
 -------------------------------------------------------------------
 expression    = "\NotBegin{[a-k]+ [g-p]+ [j-z]+}"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == ['a', 'f'] ==> 00001
     
@@ -32,7 +32,7 @@ init-state = 0L
 -------------------------------------------------------------------
 expression    = "\NotEnd{[a-k]+ [g-p]+ [j-z]+}"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == ['a', 'f'] ==> 00001
      == ['g', 'k'] ==> 00000
@@ -44,17 +44,17 @@ init-state = 0L
 
 -------------------------------------------------------------------
 expression    = "\Not{[a-k]+ [g-p]+ [j-z]+}"
-command line:1:error: Exactly 1 pattern required between '{' and '}'
+<string>:1:error: Exactly 1 pattern required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\R{[a-k]+ [g-p]+ [j-z]+}"
-command line:1:error: Exactly 1 pattern required between '{' and '}'
+<string>:1:error: Exactly 1 pattern required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\SymDiff{[a-k]+ [g-p]+ [j-z]+}"
-command line:1:error: Exactly 2 patterns required between '{' and '}'
+<string>:1:error: Exactly 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Union{[a-k]+ [g-p]+ [j-z]+}"
 state machine
-init-state = 0L
+init-state = 0
 00000 
      == ['a', 'f'] ==> 00001
      == ['g', 'i'] ==> 00002

@@ -249,12 +249,12 @@ class Interval(object):
         if self.begin == self.end: 
             return "''"
         elif self.end - self.begin == 1: 
-            return utf8.unicode_to_pretty_utf8(self.begin) 
+            return chr(self.begin) 
         else:                          
             if   self.end == -INTEGER_MAX: end_char = "-oo"
             elif self.end == INTEGER_MAX:  end_char = "oo"
-            else:                         end_char = utf8.unicode_to_pretty_utf8(self.end-1)
-            return "[" + utf8.unicode_to_pretty_utf8(self.begin) + ", " + end_char + "]"
+            else:                          end_char = chr(self.end-1)
+            return "[%s,%s]" % (chr(self.begin), end_char)
 
     def gnuplot_string(self, y_coordinate):
         if self.begin == self.end: return ""
