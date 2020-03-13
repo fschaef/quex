@@ -121,25 +121,25 @@ State 2:
 
 State 3:
         [MATCH_FAILURE]: NONE/{0}
-    (*) [      1]: 1/set([2L, 6L])
-    (*) [      2]: 2/set([1L, 7L])
+    (*) [      1]: 1/{2, 6}
+    (*) [      2]: 2/{1, 7}
 
 State 4:
         [MATCH_FAILURE]: NONE/{0}
-    (*) [      1]: 1/set([2L, 6L])
-    (*) [      2]: 2/set([1L, 7L])
+    (*) [      1]: 1/{2, 6}
+    (*) [      2]: 2/{1, 7}
 
 State 5:
         [      3]: NONE/{5}
 
 State 6:
         [MATCH_FAILURE]: NONE/{0}
-        [      1]: 1/set([6L])
+        [      1]: 1/{6}
 
 State 7:
         [MATCH_FAILURE]: NONE/{0}
-    (*) [      1]: 1/set([6L])
-        [      2]: 2/set([7L])
+    (*) [      1]: 1/{6}
+        [      2]: 2/{7}
 
 
 --- Optimized States ---

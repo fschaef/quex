@@ -630,21 +630,16 @@ class DFA(object):
         return self.get_init_state().target_map.get_trigger_set_union()
 
     def get_state_index_mapping(self):
-        index_map         = {}
-        index_sequence = self.states.keys()
+        index_map      = {}
+        index_sequence = self.__get_state_sequence_for_normalization()
         for state_i in index_sequence:
-            index_map[state_i]         = state_i
+            index_map[state_i] = state_i
 
         return index_map, index_sequence
 
     def get_state_index_mapping_normalized(self, NormalizeF=True):
-        index_map         = {}
-        index_sequence    = self.__get_state_sequence_for_normalization()
-        counter = -1
-        for state_i in index_sequence:
-            counter += 1
-            index_map[state_i]         = counter
-
+        index_sequence = self.__get_state_sequence_for_normalization()
+        index_map      = dict( (state_i, counter) for counter, state_i in enumerate(index_sequence))
         return index_map, index_sequence
 
     def get_pattern_and_pre_context_normalization(self, PreContextID_Offset=None, 

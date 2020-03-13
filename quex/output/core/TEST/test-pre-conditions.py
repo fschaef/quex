@@ -1,5 +1,5 @@
 #! /usr/bin/env python
-from . import generator_test
+import generator_test
 
 import sys
 if "--hwut-info" in sys.argv:

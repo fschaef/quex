@@ -24,7 +24,7 @@ OptionList = ["id", "column_n", "line_n"]
 
 def test(Txt):
     descr   = TokenTypeDescriptorCore()
-    sh      = StringIO(("standard " + Txt).encode())
+    sh      = StringIO(("standard " + Txt))
     sh.name = "string"
     print("-----------------------------")
     print("IN:")

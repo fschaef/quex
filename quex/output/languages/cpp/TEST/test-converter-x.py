@@ -41,8 +41,9 @@ elif "2" in sys.argv:
     #             RangeIndex  CI_Begin_in_Unicode  CI_Begin   CI_Size
     ConvInfo = [ [1,          0,                   0x100000,  0x10], 
                  [2,          0x80,                0x200000,  0x10],
-                 [3,          0x800,               0x300000,  0x10],
-                 [4,          0x10000,             0x400000,  0x10] ]
+                  [3,          0x800,               0x300000,  0x10],
+                  [4,          0x10000,             0x400000,  0x10] 
+    ]
     test("4 Intervals", ConvInfo)
 
 elif "3" in sys.argv:

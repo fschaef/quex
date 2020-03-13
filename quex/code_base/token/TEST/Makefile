@@ -26,7 +26,7 @@ clean:
 	rm -rf *.o *.E tmp.* tmp_dir/* $(PROGRAMS) ut
 
 ut:
-	python ../../TESTS/code_base_instatiation.py ut token quex --lang-C
+	python3 ../../TESTS/code_base_instatiation.py ut token quex --lang-C
 
 .PHONY: hwut-info
 hwut-info: 

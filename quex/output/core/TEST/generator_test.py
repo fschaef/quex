@@ -175,7 +175,7 @@ def do(PatternActionPairList, TestStr, PatternDictionary={}, Language="ANSI-C-Pl
     try:
         adapted_dict = {}
         for key, regular_expression in list(PatternDictionary.items()):
-            string_stream = StringIO(regular_expression.encode())
+            string_stream = StringIO(regular_expression)
             pattern_list  = regex.do(string_stream, adapted_dict, AllowOrAfterPostContextF=True)
             # It is ESSENTIAL that the state machines of defined patterns do not 
             # have origins! Actually, there are not more than patterns waiting
@@ -317,7 +317,7 @@ def compile(Language, SourceCode, AssertsActionvation_str="", StrangeStream_str=
 
     fd, filename_tmp = mkstemp(extension, "tmp-", dir=os.getcwd())
 
-    os.write(fd, SourceCode) 
+    os.write(fd, SourceCode.encode()) 
     os.close(fd)    
     
     os.system("mv -f %s tmp%s" % (filename_tmp, extension)); 

@@ -29,7 +29,7 @@ nonsense.exe: nonsense.cpp
 	$(CC) $< -o $@ 
 
 ut:
-	python ../../TESTS/code_base_instatiation.py ut 
+	python3 ../../TESTS/code_base_instatiation.py ut 
 
 clean: 
 	rm -rf $(PROGRAMS) ut

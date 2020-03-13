@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 sys.path.append("../../../../")
-from . import generator_test
+import generator_test
 
 import sys
 

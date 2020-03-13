@@ -193,7 +193,7 @@ GotoDoorIdIfInputPNotEqualPointer
    }
 
 IfAcceptanceConditionSetPositionAndGoto
-   <IfAcceptanceConditionSetPositionAndGoto: { acceptance_condition_set=(24L,), router_element=case 66: pos -= 1;  goto Pattern66;,  }>
+   <IfAcceptanceConditionSetPositionAndGoto: { acceptance_condition_set=(24,), router_element=case 66: pos -= 1;  goto Pattern66;,  }>
    Registers:    InputP(wr),  PreContextFlags(r),  PositionRegister(r),  ThreadOfControl(w), 
    IsBranching: True
    Cost:         1
@@ -357,7 +357,7 @@ RouterByLastAcceptance
    }
 
 RouterOnStateKey
-   <on last_acceptance:(1L, DoorID(s=100, d=1))(2L, DoorID(s=200, d=1))(3L, DoorID(s=300, d=1))>
+   <on last_acceptance:(1, DoorID(s=100, d=1))(2, DoorID(s=200, d=1))(3, DoorID(s=300, d=1))>
    Registers:    PathIterator(r),  TemplateStateKey(r),  ThreadOfControl(w), 
    IsBranching: True
    Cost:         1

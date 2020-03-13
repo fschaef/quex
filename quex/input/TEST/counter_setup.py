@@ -32,14 +32,10 @@ def test(Text):
     else:
         print("(%i)\n::\n%s\n::\n" % (count_n, Text))
 
-    sh      = StringIO(Text.encode())
+    sh      = StringIO(Text)
     sh.name = "test_string"
 
     descr = None
-    if "debug" in sys.argv and "%s" % count_n == sys.argv[3]:
-        # Try beyond an exception catcher
-        descr = counter.parse_CountActionMap(sh)
-
     try:    
         descr = counter.parse_CountActionMap(sh)
 

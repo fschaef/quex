@@ -25,7 +25,7 @@ def test(Text):
     else:
         print("(%i)\n::\n%s\n::\n" % (count_n, Text))
 
-    sh      = StringIO(Text.encode())
+    sh      = StringIO(Text)
     sh.name = "test_string"
 
     descr = None

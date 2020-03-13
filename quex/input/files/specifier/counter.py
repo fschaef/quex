@@ -367,7 +367,7 @@ def _read_value_specifier(fh, Keyword, Default=None):
 
     # not a number received, is it an identifier?
     variable = read_identifier(fh)
-    if   variable != "":      return variable
+    if   variable:            return variable
     elif Default is not None: return Default
 
     error.log("Missing integer or variable name after keyword '%s'." % Keyword, fh) 

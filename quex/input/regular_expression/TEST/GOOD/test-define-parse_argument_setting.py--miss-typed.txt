@@ -2,24 +2,24 @@ _____________________________________________________________
 expression:    'a+}'
 variable_list: [integer x=5555;]
 
-<string>:1:error: Missing integer for parameter 1 'x'.
+<command line>:1:error: Missing integer for parameter 1 'x'.
 _____________________________________________________________
 expression:    '[a-z]}'
 variable_list: [integer x=5555;]
 
-<string>:1:error: Missing integer for parameter 1 'x'.
+<command line>:1:error: Missing integer for parameter 1 'x'.
 _____________________________________________________________
 expression:    '123}'
 variable_list: [set x=[[55, 66]];]
 
-<string>:1:error: Missing set for parameter 1 'x'.
+<command line>:1:error: Missing set for parameter 1 'x'.
 _____________________________________________________________
 expression:    'a+}'
 variable_list: [set x=[[55, 66]];]
 
-<string>:1:error: Missing set for parameter 1 'x'.
+<command line>:1:error: Missing set for parameter 1 'x'.
 _____________________________________________________________
 expression:    'a b}'
 variable_list: [set x=[[55, 66]];]
 
-<string>:1:error: Too many arguments in macro expansion 'unit test pattern'.
+<command line>:1:error: Too many arguments in macro expansion 'unit test pattern'.

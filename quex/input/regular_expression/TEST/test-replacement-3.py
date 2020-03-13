@@ -25,7 +25,7 @@ if "--hwut-info" in sys.argv:
 def test(TestString, PatternDict):
     print("-------------------------------------------")
     TestString = "[:" + TestString + ":]"
-    stream = StringIO(TestString.encode())
+    stream = StringIO(TestString)
     print("expression    = " + TestString) 
     try:
         print("character set = " + snap_set_expression(stream, PatternDict).get_string(Option="hex", NormalizeF=True))

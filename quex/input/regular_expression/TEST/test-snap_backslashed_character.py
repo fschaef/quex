@@ -17,7 +17,7 @@ def test(Title, TestString):
     print("    characters      = \"" + TestString + "\"")
 
     result_list = []
-    sh = StringIO(TestString.encode())
+    sh = StringIO(TestString)
     while 1 + 1 == 2:
         letter = sh.read(1)
         if letter == "": break

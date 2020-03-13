@@ -114,13 +114,13 @@ State 5:
     (*) [      1]: NONE/{1}
 
 State 6:
-        [      1]: NONE/set([6L])
+        [      1]: NONE/{6}
 
 State 7:
-        [      1]: NONE/set([6L])
+        [      1]: NONE/{6}
 
 State 8:
-        [      1]: NONE/set([8L])
+        [      1]: NONE/{8}
 
 
 --- Optimized States ---

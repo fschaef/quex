@@ -48,7 +48,7 @@ import quex.input.regular_expression.traditional_character_set  as     tradition
 from   quex.input.regular_expression.macro                      import PatternShorthand
 import quex.input.regular_expression.property                   as     unicode_property
 from   quex.input.regular_expression.pattern                    import Pattern_Prep
-import quex.input.regular_expression.snap_backslashed_character as snap_backslashed_character
+import quex.input.regular_expression.snap_backslashed_character as     snap_backslashed_character
 from   quex.input.regular_expression.snap_backslashed_character import __parse_hex_number
 from   quex.input.regular_expression.debug                      import __debug_entry, \
                                                                        __debug_exit, \
@@ -378,13 +378,11 @@ def snap_case_folded_pattern(sh, PatternDict, NumberSetF=False):
 
     def __add_case_fold(sm, Flags, trigger_set, start_state_idx, target_state_idx):
         for interval in trigger_set.get_intervals(PromiseToTreatWellF=True):
-            for i in range(interval.begin, interval.end):
-                fold = ucs_case_fold.get_fold_set(i, Flags)
-                for x in fold:
-                    if type(x) == list:
-                        __add_intermediate_states(sm, x, start_state_idx, target_state_idx)
-                    else:
-                        trigger_set.add_interval(Interval(x, x+1))
+            for fold in ucs_case_fold.get_fold_set_for_interval(interval, Flags):
+                if len(fold) > 1:
+                    __add_intermediate_states(sm, fold, start_state_idx, target_state_idx)
+                else:
+                    trigger_set.add_interval(Interval(fold[0]))
 
 
     pos = sh.tell()
@@ -417,11 +415,8 @@ def snap_case_folded_pattern(sh, PatternDict, NumberSetF=False):
 
         # -- perform the case fold for Sets!
         for interval in trigger_set.get_intervals(PromiseToTreatWellF=True):
-            for i in range(interval.begin, interval.end):
-                fold = ucs_case_fold.get_fold_set(i, flag_txt)
-                for x in fold:
-                    assert type(x) != list
-                    trigger_set.add_interval(Interval(x, x+1))
+            for fold in ucs_case_fold.get_fold_set_for_interval(interval, flag_txt):
+                trigger_set.add_interval(Interval(fold[0]))
 
         result = trigger_set
 

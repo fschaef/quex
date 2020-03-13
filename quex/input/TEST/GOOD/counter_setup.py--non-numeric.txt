@@ -1,53 +1,55 @@
 (1) |[\v\a] => grid variable;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
       1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
 grid:
     variable by '\a', '\v'
-
-
 (2) |[\v\a] => grid variable kongo;>|
 
-test_string:1:error: Missing ';' after 'grid' specification.
-Exception!
 
+<string>:1:error: Missing ';' after 'grid' specification.
+
+Exception!
 (3) |[\v\a] => columns variable2;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+
+<string>:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
       1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
     variable2 by '\a', '\v'
-
-
 (4) |[\v\a] => columns variable 2;>|
+<string>:1:error: Missing ';' after 'columns' specification.
 
-test_string:1:error: Missing ';' after 'columns' specification.
+
 Exception!
 
 (5) |>|
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: ('--suppress 12' to avoid this message)
+
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
       1 by [\0, 'ÿ']
-
-
 (6) |/* empty will do */>|
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+
+<string>:1:warning: ('--suppress 12' to avoid this message)
+
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
       1 by [\0, 'ÿ']
+
+
 
 

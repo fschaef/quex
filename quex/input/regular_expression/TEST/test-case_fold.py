@@ -18,15 +18,15 @@ if "--hwut-info" in sys.argv:
 def test(TestString):
     print("-------------------------------------------------------------------")
     print("expression    = \"" + TestString + "\"")
-    sm = core.do(TestString, {}).extract_sm()
     try: 
-        sm = core.do(TestString, {}).extract_sm()
-        print("state machine\n", sm) 
-
+        pattern = core.do(TestString, {})
     except RegularExpressionException as x:
         print(x._message)
+        return
     except:
-        pass
+        return
+
+    print("state machine\n", pattern.extract_sm()) 
 
 if "set" in sys.argv:
     test('[:\\C{[ﬀİ]}:]')

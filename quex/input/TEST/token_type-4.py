@@ -26,7 +26,7 @@ if "--hwut-info" in sys.argv:
 
 def test(Tag, Txt):
     descr = TokenTypeDescriptorCore()
-    sh = StringIO((Tag + Txt).encode())
+    sh = StringIO((Tag + Txt))
     sh.name = "string"
     print("-----------------------------")
     print("IN:")

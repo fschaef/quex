@@ -1,7 +1,7 @@
 -------------------------------------------------------------------
 expression    = "a\C{[a-zﬀİ]}a"
 state machine
-init-state = 0
+ init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -27,7 +27,7 @@ init-state = 0
 -------------------------------------------------------------------
 expression    = "a\C(s){[a-zﬀİ]}a"
 state machine
-init-state = 0
+ init-state = 0
 00000 
      == 'a' ==> 00001
     
@@ -43,7 +43,7 @@ init-state = 0
 -------------------------------------------------------------------
 expression    = "a\C(t){[a-gk-zﬀİ]}a"
 state machine
-init-state = 0
+ init-state = 0
 00000 
      == 'a' ==> 00001
     

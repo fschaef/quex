@@ -25,7 +25,7 @@
 #    
 # (C) Frank-Rene Schaefer
 #______________________________________________________________________________
-from . import generator_test
+import generator_test
 import sys
 
 if "--hwut-info" in sys.argv:
@@ -33,7 +33,7 @@ if "--hwut-info" in sys.argv:
     print("CHOICES: l2, l3, long-way-back, pc-l2, pc-l3, pc-long-way-back, dtc-l2, dtc-l3, dtc-long-way-back;")
     sys.exit(0)
 
-if "l2" in sys.argv:
+elif "l2" in sys.argv:
     pattern_action_pair_list = [
         ('[ ]+/x+/', "WHITESPACE / X+ /"),
         ('x+',       "X+"),
@@ -42,7 +42,7 @@ if "l2" in sys.argv:
     test_str_list = ["xx ", " xx", "xx    ", "     xx", "xx xx  xx   xx    xx"]
     lexeme_size = 2
 
-if "l3" in sys.argv:
+elif "l3" in sys.argv:
     pattern_action_pair_list = [
         ('[ ]+/x+/', "WHITESPACE / X+ /"),
         ('x+',       "X+"),
@@ -51,7 +51,7 @@ if "l3" in sys.argv:
     test_str_list = ["xxx ", " xxx", "xxx    ", "     xxx", "xxx xxx  xxx   xxx    xxx"]
     lexeme_size = 3
 
-if "long-way-back" in sys.argv:
+elif "long-way-back" in sys.argv:
     pattern_action_pair_list = [
         ('long-way-back/x+/', "LONG WAY BACK / X+ /"),
         ('x+',                "X+"),
@@ -60,7 +60,7 @@ if "long-way-back" in sys.argv:
     test_str_list = ["xxlong-way-back", "long-way-backxx", "xxlong-way-back", "long-way-backxx"]
     lexeme_size = 2
 
-if "pc-l2" in sys.argv:
+elif "pc-l2" in sys.argv:
     pattern_action_pair_list = [
         ('[ ]+/x/y', "WHITESPACE / X / Y"),
         ('x+',       "X+"),
@@ -70,7 +70,7 @@ if "pc-l2" in sys.argv:
     test_str_list = ["xy ", " xy", "xy    ", "     xy", "xy xy  xy   xy    xy"]
     lexeme_size = 2
 
-if "pc-l3" in sys.argv:
+elif "pc-l3" in sys.argv:
     pattern_action_pair_list = [
         ('[ ]+/x+/y', "WHITESPACE / X+ / Y"),
         ('x+',       "X+"),
@@ -80,7 +80,7 @@ if "pc-l3" in sys.argv:
     test_str_list = ["xxy ", " xxy", "xxy    ", "     xxy", "xxy xxy  xxy   xxy    xxy"]
     lexeme_size = 3
 
-if "pc-long-way-back" in sys.argv:
+elif "pc-long-way-back" in sys.argv:
     pattern_action_pair_list = [
         ('long-way-back/x+/y', "LONG WAY BACK / X+ / Y"),
         ('x+',                 "X+"),
@@ -90,7 +90,7 @@ if "pc-long-way-back" in sys.argv:
     test_str_list = ["xylong-way-back", "long-way-backxy", "xylong-way-back", "long-way-backxy"]
     lexeme_size = 2
 
-if "dtc-l2" in sys.argv:
+elif "dtc-l2" in sys.argv:
     pattern_action_pair_list = [
         ('[ ]+/x+/x', "WHITESPACE / X+ / X"),
         ('x+',        "X+"),
@@ -99,7 +99,7 @@ if "dtc-l2" in sys.argv:
     test_str_list = ["xx ", " xx", "xx    ", "     xx", "xx xx  xx   xx    xx"]
     lexeme_size = 2
 
-if "dtc-l3" in sys.argv:
+elif "dtc-l3" in sys.argv:
     pattern_action_pair_list = [
         ('[ ]+/x+/x', "WHITESPACE / X+ / X"),
         ('x+',        "X+"),
@@ -108,7 +108,7 @@ if "dtc-l3" in sys.argv:
     test_str_list = ["xxx ", " xxx", "xxx    ", "     xxx", "xxx xxx  xxx   xxx    xxx"]
     lexeme_size = 3
 
-if "dtc-long-way-back" in sys.argv:
+elif "dtc-long-way-back" in sys.argv:
     pattern_action_pair_list = [
         ('long-way-back/x+/x', "LONG WAY BACK / X+ / X"),
         ('x+',                "X+"),
@@ -116,6 +116,9 @@ if "dtc-long-way-back" in sys.argv:
     ]
     test_str_list = ["xxlong-way-back", "long-way-backxx", "xxlong-way-back", "long-way-backxx"]
     lexeme_size = 2
+
+else: 
+    assert False
 
 # Minimal buffer size:   lexeme size 
 #                      + 1 lexatom to detect end 

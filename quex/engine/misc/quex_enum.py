@@ -6,8 +6,14 @@ class QuexEnum(Enum):
     def _generate_next_value_(name, start, count, last_values):
         return count
         
+    def __repr__(self):
+        return self.name
+
     def __str__(self):
         return self.name
+
+    def __lt__(self, Other):
+        return self.value < Other.value
 
 def cmpQuexEnumWithInt(X, Y):
     def cmp(A, B):

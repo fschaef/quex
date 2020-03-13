@@ -29,20 +29,21 @@ flags = {
         }[choice]
 
 def pump(LetterList):
-    txt = ""
+    txt = []
     LetterList.sort()
-    for x in LetterList:
-        if type(x) != list:
-            txt += x 
-            txt += "(%04X)" % x
-        else:
-            for xe in x:
-                txt += xe
-                txt += "(%04X)" % xe
-        txt += ", "
+    last_i = len(LetterList) - 1
+    for i, x in enumerate(LetterList):
+        if len(x) > 1: txt.append("[")
+        last_k = len(x) - 1
+        for k, xe in enumerate(x):
+            txt.append("%s (%04X)" % (chr(xe), xe))
+            if k != last_k: txt.append(", ")
+        if txt and i == last_i and txt[-1] == ", ": txt = txt[:-1]
+        if len(x) > 1: txt.append("]")
+        if i != last_i: txt.append(", ")
 
-    if len(txt) != 0: txt = txt[:-2]
-    return txt
+    if txt and txt[-1] == ", ": txt = txt[:-1]
+    return "".join(txt)
 
 print("---------------------------------------------")
 

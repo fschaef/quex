@@ -200,7 +200,7 @@ def get_test_application(encoding, ca_map):
                                                 expect_reference_p_f)
 
     counter_str = adapt.do(counter_str, "data", "")
-    open("./data/test.c", "wb").write("#include <data/check.h>\n\n" + counter_str)
+    open("./data/test.c", "w").write("#include <data/check.h>\n\n" + counter_str)
 
     # (*) Compile _____________________________________________________________
     #
@@ -251,7 +251,7 @@ def determine_ca_map(without_reference_p_f, UsedCharacterSet):
            \\else   => columns 1;>
         """ % all_character_str
 
-    fh      = StringIO(bytes(spec_txt.encode("utf8")))
+    fh      = StringIO(spec_txt)
     fh.name = "<string>"
     ca_map  = counter.parse_CountActionMap(fh)
 

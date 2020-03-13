@@ -336,7 +336,7 @@ def __print_set_single_characters(CharSet, Display, ScreenWidth):
             sys.stdout.write("%05X " % character_code)
         else:
             if character_code >= 0x20:
-                sys.stdout.write("%s " % character_code)
+                sys.stdout.write("%s " % chr(character_code))
             else:
                 sys.stdout.write("? ")
 

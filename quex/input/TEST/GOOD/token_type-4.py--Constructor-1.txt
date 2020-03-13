@@ -4,4 +4,4 @@ IN:
 
 OUT:
 
-string:1:error: End of file reached while parsing 'token_type' section.
+<command line>:1:error: End of file reached while parsing 'token_type' section.

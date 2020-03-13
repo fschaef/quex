@@ -324,7 +324,7 @@ class PropertyInfo:
         if self.code_point_db is None:
             self.init_code_point_db()
 
-        the_list = list(self.code_point_db.keys())
+        the_list = sorted(self.code_point_db.keys())
         n = min(len(the_list), MaxN)
         selection = the_list[:n]
         selection.sort()

@@ -4,8 +4,8 @@
 [\t] => whitespace;>
 ::
 
-test_string:2:error: 'whitespace' has been defined before;
-test_string:1:error: at this place.
+<string>:2:error: 'whitespace' has been defined before;
+<string>:1:error: at this place.
 Exception!
 
 (2)
@@ -14,8 +14,8 @@ Exception!
 [\t] => newline;>
 ::
 
-test_string:2:error: 'newline' has been defined before;
-test_string:1:error: at this place.
+<string>:2:error: 'newline' has been defined before;
+<string>:1:error: at this place.
 Exception!
 
 (3)
@@ -24,8 +24,8 @@ Exception!
 [\t] => suppressor;>
 ::
 
-test_string:2:error: 'suppressor' has been defined before;
-test_string:1:error: at this place.
+<string>:2:error: 'suppressor' has been defined before;
+<string>:1:error: at this place.
 Exception!
 
 (4)
@@ -35,7 +35,7 @@ Exception!
 ::
 
 <default>:0:error: 'whitespace' may eat into beginning of 'suspend'.
-test_string:2:error: 'suspend' defined here.
+<string>:2:error: 'suspend' defined here.
 Exception!
 
 (5)
@@ -44,14 +44,7 @@ Exception!
 [\t] => bad;>
 ::
 
-test_string:2:error: 'bad' has been defined before;
-test_string:1:error: at this place.
+<string>:2:error: 'bad' has been defined before;
+<string>:1:error: at this place.
 Exception!
-
-
-
-
-
-
-
 

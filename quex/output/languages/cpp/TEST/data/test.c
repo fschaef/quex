@@ -7,10 +7,10 @@ Lexer_TEST_MODE_counter_on_arbitrary_lexeme(struct Lexer_tag* me, Lexer_lexatom_
 /*  'QUEX_GOTO_STATE' requires 'QUEX_LABEL_STATE_ROUTER' */
 #   define QUEX_LABEL_STATE_ROUTER _51
     Lexer_lexatom_t    input                   = (Lexer_lexatom_t)(0x00);
-    Lexer_goto_label_t target_state_else_index = (Lexer_goto_label_t)-1;
-    Lexer_goto_label_t target_state_index      = (Lexer_goto_label_t)-1;
-    const size_t         PositionRegisterN       = (size_t)1;
     Lexer_lexatom_t*   position[1]             = { 0};
+    const size_t         PositionRegisterN       = (size_t)1;
+    Lexer_goto_label_t target_state_index      = (Lexer_goto_label_t)-1;
+    Lexer_goto_label_t target_state_else_index = (Lexer_goto_label_t)-1;
     (void)position; (void)PositionRegisterN;
     me->counter._column_number_at_begin = me->counter._column_number_at_end;    me->counter._line_number_at_begin = me->counter._line_number_at_end;    /* Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)
      * => Caller does not need to check
@@ -52,10 +52,10 @@ case 0xD0: case 0xD1: case 0xD2: case 0xD3: case 0xD4: case 0xD5: case 0xD6: cas
 case 0xD8: case 0xD9: case 0xDA: case 0xDB: case 0xDC: case 0xDD: case 0xDE: case 0xDF: goto _14;
 case 0xE0: goto _8;
 case 0xE1: case 0xE2: case 0xE3: case 0xE4: case 0xE5: case 0xE6: case 0xE7: 
-case 0xE8: case 0xE9: case 0xEA: case 0xEB: case 0xEC: case 0xED: case 0xEE: case 0xEF: goto _9;
-case 0xF0: goto _11;
-case 0xF1: case 0xF2: case 0xF3: goto _12;
-case 0xF4: goto _13;
+case 0xE8: case 0xE9: case 0xEA: case 0xEB: case 0xEC: case 0xED: case 0xEE: case 0xEF: goto _12;
+case 0xF0: goto _9;
+case 0xF1: case 0xF2: case 0xF3: goto _10;
+case 0xF4: goto _11;
 case 0xF5: case 0xF6: case 0xF7: 
 case 0xF8: case 0xF9: case 0xFA: case 0xFB: case 0xFC: case 0xFD: goto _21;
 case 0xFE: case 0xFF: goto _7;
@@ -65,7 +65,7 @@ default: goto _6;
 
     __quex_assert_no_passage();
 _23:
-    /* (DROP_OUT from 59) (DROP_OUT from 60) (DROP_OUT from 55) (DROP_OUT from 58)  */
+    /* (DROP_OUT from 55) (DROP_OUT from 58) (DROP_OUT from 59) (DROP_OUT from 60)  */
 
     me->buffer._read_p -= 1;
 goto _30;
@@ -117,7 +117,7 @@ goto _34;
 
     __quex_assert_no_passage();
 _24:
-    /* (DROP_OUT from 56) (DROP_OUT from 64)  */
+    /* (DROP_OUT from 62) (DROP_OUT from 64)  */
     __quex_assert(position[0] != (void*)0);
     me->buffer._read_p = position[0];
 goto _30;
@@ -144,7 +144,7 @@ else                      goto _24;
 
     __quex_assert_no_passage();
 _15:
-    /* (64 from 56) (64 from 55)  */
+    /* (64 from 62) (64 from 55)  */
     goto _36;
 
 
@@ -206,7 +206,7 @@ goto _19;
 
     __quex_assert_no_passage();
 _6:
-    /* (48 from 50) (48 from 64)  */
+    /* (48 from 64) (48 from 50)  */
 
     ++(me->buffer._read_p);
 
@@ -221,7 +221,7 @@ goto _20;
 
     __quex_assert_no_passage();
 _7:
-    /* (51 from 50) (51 from 64) (51 from 60) (51 from 56) (51 from 59) (51 from 55) (51 from 58)  */
+    /* (51 from 64) (51 from 50) (51 from 55) (51 from 58) (51 from 59) (51 from 60) (51 from 62)  */
 
     ++(me->buffer._read_p);
 
@@ -251,31 +251,7 @@ else                      goto _23;
 
 
     __quex_assert_no_passage();
-_10:
-    /* (56 from 59) (56 from 58) (56 from 60)  */
-_47:
-    ++(me->buffer._read_p);
-
-    input = *(me->buffer._read_p);
-
-
-    __quex_debug_state(56);
-if     ( input >= 0xC0 )  goto _7;
-else if( input >= 0x80 )  goto _15;
-else if( input >= 0x1 )   goto _7;
-else                      goto _24;
-
-
-    __quex_assert_no_passage();
 _9:
-    /* (56 from 50)  */
-    position[0] = me->buffer._read_p; __quex_debug("position[0] = input_p;\n");
-
-    goto _47;
-
-
-    __quex_assert_no_passage();
-_11:
     /* (58 from 50)  */
     position[0] = me->buffer._read_p; __quex_debug("position[0] = input_p;\n");
 
@@ -286,14 +262,14 @@ _11:
 
     __quex_debug_state(58);
 if     ( input >= 0xC0 )  goto _7;
-else if( input >= 0x90 )  goto _10;
+else if( input >= 0x90 )  goto _13;
 else if( input >= 0x80 )  goto _23;
 else if( input >= 0x1 )   goto _7;
 else                      goto _23;
 
 
     __quex_assert_no_passage();
-_12:
+_10:
     /* (59 from 50)  */
     position[0] = me->buffer._read_p; __quex_debug("position[0] = input_p;\n");
 
@@ -304,13 +280,13 @@ _12:
 
     __quex_debug_state(59);
 if     ( input >= 0xC0 )  goto _7;
-else if( input >= 0x80 )  goto _10;
+else if( input >= 0x80 )  goto _13;
 else if( input >= 0x1 )   goto _7;
 else                      goto _23;
 
 
     __quex_assert_no_passage();
-_13:
+_11:
     /* (60 from 50)  */
     position[0] = me->buffer._read_p; __quex_debug("position[0] = input_p;\n");
 
@@ -322,9 +298,33 @@ _13:
     __quex_debug_state(60);
 if     ( input >= 0xC0 )  goto _7;
 else if( input >= 0x90 )  goto _23;
-else if( input >= 0x80 )  goto _10;
+else if( input >= 0x80 )  goto _13;
 else if( input >= 0x1 )   goto _7;
 else                      goto _23;
+
+
+    __quex_assert_no_passage();
+_13:
+    /* (62 from 59) (62 from 60) (62 from 58)  */
+_50:
+    ++(me->buffer._read_p);
+
+    input = *(me->buffer._read_p);
+
+
+    __quex_debug_state(62);
+if     ( input >= 0xC0 )  goto _7;
+else if( input >= 0x80 )  goto _15;
+else if( input >= 0x1 )   goto _7;
+else                      goto _24;
+
+
+    __quex_assert_no_passage();
+_12:
+    /* (62 from 50)  */
+    position[0] = me->buffer._read_p; __quex_debug("position[0] = input_p;\n");
+
+    goto _50;
 
     /* (*) Terminal states _______________________________________________________
      *

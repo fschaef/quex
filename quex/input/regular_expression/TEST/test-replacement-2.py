@@ -20,7 +20,7 @@ if "--hwut-info" in sys.argv:
 def test(TestString, PatternDict):
     print("-------------------------------------------")
     TestString = "[:" + TestString + ":]"
-    stream = StringIO(TestString.encode())
+    stream = StringIO(TestString)
     print("expression    = " + TestString) 
     try:
         print("character set = " + snap_set_expression(stream, PatternDict).get_string(Option="hex"))
@@ -36,7 +36,7 @@ pattern_dict = { "DIGIT":      '[0-9]',
 try:
     adapted_dict = {}
     for key, regular_expression in list(pattern_dict.items()):
-        string_stream = StringIO(regular_expression.encode())
+        string_stream = StringIO(regular_expression)
 
         state_machine = core.do(string_stream, adapted_dict).extract_sm()
 

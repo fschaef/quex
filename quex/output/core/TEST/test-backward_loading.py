@@ -2,7 +2,7 @@
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
-from . import generator_test
+import generator_test
 
 choice = generator_test.hwut_input("Buffer Reload: Backwards",
                                    "SAME;",

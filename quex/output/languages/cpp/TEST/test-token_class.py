@@ -28,7 +28,7 @@ if "--hwut-info" in sys.argv:
     sys.exit(0)
 
 def test(Txt):
-    sh = StringIO(Txt.encode())
+    sh = StringIO(Txt)
     sh.name = "a string"
     descriptor = parser.parse(sh)
     token_db.token_type_definition = descriptor

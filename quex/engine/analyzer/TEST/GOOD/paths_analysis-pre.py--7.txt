@@ -80,8 +80,8 @@ State 2:
 
 State 3:
         [MATCH_FAILURE]: NONE/{0}
-    (*) [      1]: BEGIN_OF_LINE/set([1L, 5L])
-[      1]: BEGIN_OF_STREAM/set([1L, 5L])
+    (*) [      1]: BEGIN_OF_LINE/{1, 5}
+[      1]: BEGIN_OF_STREAM/{1, 5}
 
 State 4:
         [      2]: NONE/{4}

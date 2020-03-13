@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 sys.path.append("../../../../")
-from . import generator_test
+import generator_test
 
 choice = generator_test.hwut_input("Buffer Reload: No Backward Reload -- Precondition at Border",
                                    "SAME;",

@@ -4,4 +4,4 @@ IN:
 
 OUT:
 
-string:1:error: missing ';'
+<command line>:1:error: missing ';'

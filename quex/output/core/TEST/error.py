@@ -1,6 +1,6 @@
 #! /usr/bin/env python
 import sys
-from . import generator_test
+import generator_test
 
 if "--hwut-info" in sys.argv:
     print("Pre-conditions: The forth test;")

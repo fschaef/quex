@@ -59,21 +59,6 @@ def unicode_to_utf8(UnicodeValue):
     else:
         error.log("Unicode character 0x%8X > 0x7FFFFFFF detected. Cannot be handled." % UnicodeValue)
 
-def unicode_to_pretty_utf8(Code, QuoteF=True):
-    global utf8_char_db
-    
-    if   Code == -INTEGER_MAX:         return "-oo"
-    elif Code == INTEGER_MAX:          return "oo"
-    elif Code < 0 or Code > 0x10FFFF: return "<%i>" % Code
-
-    if Code in utf8_char_db: return utf8_char_db[Code]
-    elif Code < ord(' '):          return "\\" + repr(Code) #  from ' ' to '9' things are 'visible'
-    elif not QuoteF:
-        char_str = "".join(map(chr, unicode_to_utf8(Code)))
-    else:
-        char_str = "".join(["'"] + list(map(chr, unicode_to_utf8(Code))) + ["'"])
-    return char_str
-
 def utf8_to_unicode(ByteSequence):
     """Unfortunately, there is no elegant way to do the utf8-decoding 
        safely in libPython, since due to strange behavior of a python 

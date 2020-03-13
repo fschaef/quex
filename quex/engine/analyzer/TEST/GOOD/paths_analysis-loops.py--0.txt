@@ -123,12 +123,12 @@ State 1:
 
 State 2:
         [      2]: NONE/{4}
-        [      3]: NONE/set([6L])
+        [      3]: NONE/{6}
         [      4]: NONE/{1}
 
 State 3:
         [      2]: NONE/{4}
-        [      3]: NONE/set([6L])
+        [      3]: NONE/{6}
         [      4]: NONE/{1}
 
 State 4:
@@ -138,16 +138,16 @@ State 5:
         [      2]: NONE/{4}
 
 State 6:
-        [      3]: NONE/set([6L])
+        [      3]: NONE/{6}
 
 State 7:
-        [      3]: NONE/set([6L])
+        [      3]: NONE/{6}
 
 State 8:
         [      2]: NONE/{4}
-        [      3]: NONE/set([6L])
+        [      3]: NONE/{6}
         [      4]: NONE/{1}
 
 State 9:
-        [      1]: NONE/set([9L])
+        [      1]: NONE/{9}
 

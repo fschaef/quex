@@ -17,7 +17,7 @@ from   io import StringIO
 def do(TxtList, DELETED_Op):
     mode_prep_prep_db = {}
     for txt in TxtList:
-        sh = StringIO(txt.encode())
+        sh = StringIO(txt)
         sh.name = "<string>"
         mode.parse(sh, mode_prep_prep_db)
 

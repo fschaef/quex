@@ -218,20 +218,11 @@ class Interval(object):
 
     def get_string(self, Option="", Delimiter=", "):
         assert Option in ("hex", "dec", "utf8", "")
+
         assert self.end >= self.begin
-        if   Option == "hex":  
-            __repr = lambda x:     "-oo" if x == - INTEGER_MAX   \
-                               else "oo" if x == INTEGER_MAX - 1 \
-                               else "%04X" % x
-        elif Option == "utf8": 
-            __repr = lambda x:     "-oo"         if x == - INTEGER_MAX   \
-                              else "oo"          if x == INTEGER_MAX - 1 \
-                              else "%s" % chr(x) if x > 0 and x < 0x110000 \
-                              else "\\%s" % x      
-        else: 
-            __repr = lambda x:     "-oo" if x == - INTEGER_MAX   \
-                               else "oo" if x == INTEGER_MAX - 1 \
-                               else "%s" % x
+        if   Option == "hex":  __repr = _character_code_to_hex
+        elif Option == "utf8": __repr = _character_code_to_utf8
+        else:                  __repr = _character_code_to_decimal
         
         if   self.begin == self.end:     
             content = "" 
@@ -249,12 +240,10 @@ class Interval(object):
         if self.begin == self.end: 
             return "''"
         elif self.end - self.begin == 1: 
-            return chr(self.begin) 
+            return "%s" % _character_code_to_utf8(self.begin) 
         else:                          
-            if   self.end == -INTEGER_MAX: end_char = "-oo"
-            elif self.end == INTEGER_MAX:  end_char = "oo"
-            else:                          end_char = chr(self.end-1)
-            return "[%s,%s]" % (chr(self.begin), end_char)
+            return "[%s, %s]" % (_character_code_to_utf8(self.begin), 
+                                 _character_code_to_utf8(self.end-1))
 
     def gnuplot_string(self, y_coordinate):
         if self.begin == self.end: return ""
@@ -1140,4 +1129,25 @@ def NumberSet_All():
     return NumberSet(Interval_All())
 
 
+def _character_code_to_hex(x):
+        return      "-oo" if x == - INTEGER_MAX   \
+               else "oo" if x == INTEGER_MAX - 1 \
+               else "%04X" % x
 
+def _character_code_to_utf8(x):
+    return     "-oo"            if x == - INTEGER_MAX   \
+           else "oo"            if x == INTEGER_MAX - 1 \
+           else "'\\t'"         if x == ord('\t') \
+           else "'\\n'"         if x == ord('\n') \
+           else "'\\b'"         if x == ord('\b') \
+           else "'\\f'"         if x == ord('\f') \
+           else "'\\r'"         if x == ord('\r') \
+           else "'\\a'"         if x == ord('\a') \
+           else "'\\v'"         if x == ord('\v') \
+           else "'%s'" % chr(x) if x >= 32 and x < 0x110000 \
+           else "\\%s" % x      
+
+def _character_code_to_decimal(x):
+    return     "-oo" if x == - INTEGER_MAX   \
+           else "oo" if x == INTEGER_MAX - 1 \
+           else "%s" % x

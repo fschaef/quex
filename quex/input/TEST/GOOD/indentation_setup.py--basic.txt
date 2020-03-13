@@ -1,51 +1,51 @@
 (1) |[\v\a]|
 
-test_string:1:error: Missing '=>' after character set definition.
+<command line>:1:error: Missing '=>' after character set definition.
+
 Exception!
 
 (2) |[\v\a] >|
+<command line>:1:error: Missing '=>' after character set definition.
 
-test_string:1:error: Missing '=>' after character set definition.
 Exception!
 
 (3) |[\v\a] => whitespace|
 
-test_string:1:error: End of file reached while parsing 'indentation' section.
+<command line>:1:error: End of file reached while parsing 'indentation' section.
 
 (4) |[\v\a] => bytespace|
+<command line>:1:error: Unrecognized specifier 'bytespace'.
+<command line>:1:error: Acceptable: bad, newline, suppressor, suspend, whitespace.
 
-test_string:1:error: Unrecognized specifier 'bytespace'.
-test_string:1:error: Acceptable: bad, newline, suppressor, suspend, whitespace.
 Exception!
 
 (5) |[\v\a] => newline;>|
-
 Whitespace:
-    init-state = 0L
+    init-state = 0
     00000 
-         == '\t', ' ' ==> 00001
         
+         == '\t', ' ' ==> 00001
     00001 A
          == '\t', ' ' ==> 00001
 Newline:
-    init-state = 0L
+    init-state = 0
     00000 
-         == '\a', '\v' ==> 00001
         
-    00001 A
+         == '\a', '\v' ==> 00001
 
+
+    00001 A
 
 (6) |[\v\a] => suppressor;>|
-
 Whitespace:
-    init-state = 0L
+    init-state = 0
     00000 
-         == '\t', ' ' ==> 00001
         
+         == '\t', ' ' ==> 00001
     00001 A
          == '\t', ' ' ==> 00001
 Newline:
-    init-state = 0L
+    init-state = 0
     00000 
          == '\n' ==> 00001
          == '\r' ==> 00002
@@ -54,110 +54,119 @@ Newline:
         
     00002 
          == '\n' ==> 00003
-        
     00003 A
+        
 Suppressed Nl:
-    init-state = 0L
+    init-state = 0
     00000 
          == '\a', '\v' ==> 00001
-        
     00001 
+        
          == '\n' ==> 00002
          == '\r' ==> 00003
-        
     00002 A
-        
     00003 
-         == '\n' ==> 00002
-
-
-(7) |[\v\a] => bad;>|
-
-Whitespace:
-    init-state = 0L
-    00000 
-         == '\t', ' ' ==> 00001
         
+         == '\n' ==> 00002
+        
+(7) |[\v\a] => bad;>|
+Whitespace:
+    init-state = 0
+
+
+    00000 
+
+         == '\t', ' ' ==> 00001
     00001 A
          == '\t', ' ' ==> 00001
 Bad:
-    init-state = 0L
+        
+    init-state = 0
     00000 
          == '\a', '\v' ==> 00001
-        
     00001 A
 Newline:
-    init-state = 0L
+    init-state = 0
+        
     00000 
          == '\n' ==> 00001
          == '\r' ==> 00002
-        
     00001 A
-        
     00002 
          == '\n' ==> 00003
-        
     00003 A
-
-
-(8) |[\v\a] => suspend;>|
-
-Whitespace:
-    init-state = 0L
-    00000 
-         == '\t', ' ' ==> 00001
         
+(8) |[\v\a] => suspend;>|
+        
+Whitespace:
+    init-state = 0
+    00000 
+        
+         == '\t', ' ' ==> 00001
+
+
     00001 A
+
          == '\t', ' ' ==> 00001
 Newline:
-    init-state = 0L
+    init-state = 0
     00000 
+        
          == '\n' ==> 00001
          == '\r' ==> 00002
-        
     00001 A
-        
     00002 
          == '\n' ==> 00003
-        
     00003 A
 Comment:
-    init-state = 0L
+    init-state = 0
+        
     00000 
+        
          == '\a', '\v' ==> 00001
-        
     00001 A
-
-
 (9) |>|
-
+        
 Whitespace:
-    init-state = 0L
+    init-state = 0
     00000 
          == '\t', ' ' ==> 00001
-        
     00001 A
+        
          == '\t', ' ' ==> 00001
+
+
 Newline:
-    init-state = 0L
+
+    init-state = 0
     00000 
          == '\n' ==> 00001
          == '\r' ==> 00002
         
     00001 A
-        
     00002 
          == '\n' ==> 00003
-        
     00003 A
-
-
 (10) |[\v\a] =>|
-
-test_string:1:error: End of file reached while parsing 'indentation' section.
-
+<command line>:1:error: End of file reached while parsing 'indentation' section.
 (11) |[\v\a] =>>|
-
-test_string:1:error: Missing identifier following '=>'.
+<command line>:1:error: Missing identifier following '=>'.
+        
 Exception!
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

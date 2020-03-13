@@ -4,4 +4,4 @@ IN:
 
 OUT:
 
-string:1:error: End of file reached while parsing 'union' section.
+<command line>:1:error: End of file reached while parsing 'union' section.

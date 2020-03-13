@@ -737,6 +737,17 @@ class OpList(list):
     def __ne__(self, Other):
         return not (self == Other)
 
+    def __lt__(self, Other):
+        if   self.id < Other.id:           return True
+        elif self.id > Other.id:           return False
+        elif self.content < Other.content: return True
+        elif self.content > Other.content: return False
+        elif self.branch < Other.branch:   return True
+        elif self.branch > Other.branch:   return False
+        # 'my_hash' is a function of 'id' and 'content'
+        else:                              return False
+        
+
     def __str__(self):
         return "".join("%s\n" % str(cmd) for cmd in self)
 

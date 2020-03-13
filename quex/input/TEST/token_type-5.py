@@ -28,7 +28,7 @@ if "--hwut-info" in sys.argv:
 def test(Txt):
     descr = TokenTypeDescriptorCore()
     txt = "{" + Txt + " " + "standard{ id: short; }" + "}"
-    sh = StringIO(txt.encode())
+    sh = StringIO(txt)
     sh.name = "string"
     print("-----------------------------")
     print("IN:")

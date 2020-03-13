@@ -209,7 +209,7 @@ def get_setter_getter(Descr):
     NL = Descr.variable_name_length_max()
     variable_db = Descr.get_member_db()
     txt = ""
-    for variable_name, info in list(variable_db.items()):
+    for variable_name, info in sorted(variable_db.items()):
         type_code = info[0]
         access    = info[1]
         type_str  = type_code.get_pure_text()
@@ -306,7 +306,7 @@ def get_quick_setters(Descr):
 
     # (*) Quick setters for union members
     complete_f = True
-    for name, type_info in list(Descr.union_db.items()):
+    for name, type_info in sorted(Descr.union_db.items()):
         if isinstance(type_info, OrderedDict): 
             setter_txt = __combined_quick_setters(type_info, used_signature_list)
         else:                                  

@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 # -*- coding: utf8 -*-
 import sys
-from . import generator_test
+import generator_test
 
 if "--hwut-info" in sys.argv:
     print("Pre-conditions: Test with UTF8;")

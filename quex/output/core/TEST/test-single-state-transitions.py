@@ -284,7 +284,7 @@ txt            = get_main_function(tm0, transition_txt, codec)
 
 Lng.REPLACE_INDENT(txt)
 
-fh = open("test.c", "wb")
+fh = open("test.c", "w")
 fh.write("".join(adapt.do(txt, "ut")))
 fh.close()
 try:    os.remove("./test")

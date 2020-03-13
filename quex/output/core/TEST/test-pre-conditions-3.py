@@ -1,5 +1,5 @@
 #! /usr/bin/env python
-from . import generator_test
+import generator_test
 
 choice = generator_test.hwut_input("Pre Conditions: Multiple Identical Pre-Conditions", "SAME;")
 

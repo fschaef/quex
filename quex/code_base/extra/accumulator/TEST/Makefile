@@ -38,7 +38,7 @@ accumulator.exe: accumulator.cpp test_cpp/TestAnalyzer-dummy.cpp
 	$(CC) -E -I./. $< -o $@ 
 
 test_cpp:
-	# python $(TESTENV)/code_base_instatiation.py test_cpp
+	# python3 $(TESTENV)/code_base_instatiation.py test_cpp
 	# quex --co -o TestAnalyzer --odir test_cpp --encoding unicode --bet char --csn lexeme
 
 clean: 

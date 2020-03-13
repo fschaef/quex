@@ -148,7 +148,7 @@ State 6:
     (*) [      8]: NONE/{3}
 
 State 7:
-        [      9]: NONE/set([7L])
+        [      9]: NONE/{7}
 
 
 --- Optimized States ---

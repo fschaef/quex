@@ -26,17 +26,6 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
         assert not FileF or FileName != 'string'
         return super(SourceRef, self).__new__(self, FileF, FileName, Position, ModeName, LineNOffset, os.getcwd())
 
-    @property
-    def line_n(self):
-        if not self.computed_line_n:
-            if self.file_f and self.position:
-                os.chdir(self.current_directory)
-                fh = open_file_or_die(self.file_name)
-                self.computed_line_n = count_until_position(fh, self.position, '\n') + self.line_n_offset
-            else:
-                self.computed_line_n = 1
-        return self.computed_line_n
-
     @staticmethod
     def from_CommandLine():
         return SourceRef(False, "<command line>", None)
@@ -47,10 +36,17 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
 
         if BeginPos: position = BeginPos
         else:        position = Fh.tell()
-        if isinstance(Fh, StringIO):           file_name = "<string>"; file_f = False
-        elif isinstance(Fh, UniStreamBytesIO): file_name = "<string>"; file_f = False
-        else:                                  file_name = Fh.name;    file_f = True
-        return SourceRef(file_f, file_name, position, ModeName)
+
+        if isinstance(Fh, StringIO) or isinstance(Fh, UniStreamBytesIO):
+            file_name     = "<string>" 
+            file_f        = False
+            line_n_offset = count_until_position(Fh, Fh.tell(), '\n') - 1
+        else:                                  
+            file_name     = Fh.name
+            file_f        = True
+            line_n_offset = 0
+
+        return SourceRef(file_f, file_name, position, ModeName, line_n_offset)
 
     @staticmethod
     def from_FileHandle_and_Reference(FhWithReferenceSr):
@@ -59,6 +55,17 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
                          FhWithReferenceSr.tell(), 
                          LineNOffset = FhWithReferenceSr.reference_sr.line_n)
 
+
+    @property
+    def line_n(self):
+        if not self.computed_line_n:
+            if self.file_f and self.position:
+                os.chdir(self.current_directory)
+                fh = open_file_or_die(self.file_name)
+                self.computed_line_n = count_until_position(fh, self.position, '\n') + self.line_n_offset
+            else:
+                self.computed_line_n = 1 + self.line_n_offset
+        return self.computed_line_n
 
     def is_void(self):
         return     (self.file_name == "<default>") \

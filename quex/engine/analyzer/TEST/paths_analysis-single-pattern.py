@@ -3,7 +3,7 @@
 import os
 import sys
 sys.path.insert(0, "./")
-from   .track_analysis_single_pattern                   import choice_str, pattern_db, choice
+from   track_analysis_single_pattern                   import choice_str, pattern_db, choice
 import quex.engine.state_machine.cut.stem_and_branches as     stem_and_branches
 import help
 

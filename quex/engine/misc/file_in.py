@@ -41,7 +41,7 @@ def skip_whitespace(fh, ExceptNewlineF=False):
         tmp = fh.read(1)
         if   ExceptNewlineF and tmp == "\n": fh.seek(pos); return
         elif tmp.isspace():                  continue
-        elif not tmp:                        raise EndOfStreamException()
+        elif not tmp:                        raise EndOfStreamException() # return # Let someone else raise 'EOF'
         elif tmp != "/":                     fh.seek(pos); return
 
         # Comment starting with '/'?
