@@ -1,7 +1,9 @@
 from  quex.engine.operations.content_accepter import repr_acceptance_id
+from  quex.engine.misc.quex_enum import keyQuexEnumWithPositiveInt
 from  quex.constants import E_TransitionN, \
                             E_IncidenceIDs, \
                             E_PostContextIDs
+
                              
 from copy import deepcopy
 
@@ -165,7 +167,9 @@ class RouterContent:
             msg = "%s" % AcceptanceId
             if msg == "MATCH_FAILURE": return "Failure"
             else:                      return msg
-        txt.extend("case %s: %s\n" % (case_str(x.acceptance_id), x.get_string()) for x in self.__list)
+        
+        caseList = sorted(self.__list, key=lambda x: keyQuexEnumWithPositiveInt(x.acceptance_id))
+        txt.extend("case %s: %s\n" % (case_str(x.acceptance_id), x.get_string()) for x in caseList)
         return "".join(txt)
 
     def __len__(self):

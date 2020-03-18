@@ -1,6 +1,7 @@
 from   quex.engine.misc.file_operations import open_file_or_die, \
                                                count_until_position
-from   quex.engine.misc.unistream       import UniStreamBytesIO
+from   quex.engine.misc.unistream       import UniStreamBytesIO, \
+                                               UniStreamStream
 from   quex.engine.misc.tools           import typed, \
                                                all_isinstance, \
                                                none_isinstance
@@ -37,7 +38,7 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
         if BeginPos: position = BeginPos
         else:        position = Fh.tell()
 
-        if isinstance(Fh, StringIO) or isinstance(Fh, UniStreamBytesIO):
+        if isinstance(Fh, StringIO) or isinstance(Fh, UniStreamStream) or isinstance(Fh, UniStreamBytesIO):
             file_name     = "<string>" 
             file_f        = False
             line_n_offset = count_until_position(Fh, Fh.tell(), '\n') - 1

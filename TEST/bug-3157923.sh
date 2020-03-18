@@ -13,7 +13,7 @@ rm tmp.txt
 ../quex_pathify.sh tmp.log
 
 valgrind --leak-check=full ./lexer >& tmp.txt
-python ../show-valgrind.py
+python3 ../show-valgrind.py
 
 rm tmp.txt
 

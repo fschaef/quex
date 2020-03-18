@@ -4,8 +4,8 @@
 [cde] => newline;>
 ::
 
-<command line>:2:error: 'newline' may eat into beginning of 'whitespace'.
-<command line>:1:error: 'whitespace' defined here.
+<string>:2:error: 'newline' may eat into beginning of 'whitespace'.
+<string>:1:error: 'whitespace' defined here.
 Exception!
 
 (2)
@@ -14,8 +14,8 @@ Exception!
 [cde] => suppressor;>
 ::
 
-<command line>:1:error: 'whitespace' may eat into beginning of 'suppressor'.
-<command line>:2:error: 'suppressor' defined here.
+<string>:1:error: 'whitespace' may eat into beginning of 'suppressor'.
+<string>:2:error: 'suppressor' defined here.
 Exception!
 
 (3)
@@ -24,8 +24,8 @@ Exception!
 [cde] => bad;>
 ::
 
-<command line>:1:error: 'whitespace' and 'bad' match on common lexemes.
-<command line>:2:error: 'bad' defined here.
+<string>:1:error: 'whitespace' and 'bad' match on common lexemes.
+<string>:2:error: 'bad' defined here.
 Exception!
 
 (4)
@@ -34,8 +34,8 @@ Exception!
 [cde] => suspend;>
 ::
 
-<command line>:1:error: 'whitespace' may eat into beginning of 'suspend'.
-<command line>:2:error: 'suspend' defined here.
+<string>:1:error: 'whitespace' may eat into beginning of 'suspend'.
+<string>:2:error: 'suspend' defined here.
 Exception!
 
 (5)
@@ -44,8 +44,8 @@ Exception!
 [cde] => newline;>
 ::
 
-<command line>:2:error: 'newline' may eat into beginning of 'bad'.
-<command line>:1:error: 'bad' defined here.
+<string>:2:error: 'newline' may eat into beginning of 'bad'.
+<string>:1:error: 'bad' defined here.
 Exception!
 
 (6)
@@ -54,8 +54,8 @@ Exception!
 [cde] => suppressor;>
 ::
 
-<command line>:1:error: 'bad' may eat into beginning of 'suppressor'.
-<command line>:2:error: 'suppressor' defined here.
+<string>:1:error: 'bad' may eat into beginning of 'suppressor'.
+<string>:2:error: 'suppressor' defined here.
 Exception!
 
 (7)
@@ -64,8 +64,8 @@ Exception!
 [cde] => whitespace;>
 ::
 
-<command line>:2:error: 'whitespace' and 'bad' match on common lexemes.
-<command line>:1:error: 'bad' defined here.
+<string>:2:error: 'whitespace' and 'bad' match on common lexemes.
+<string>:1:error: 'bad' defined here.
 Exception!
 
 (8)
@@ -74,8 +74,8 @@ Exception!
 [cde] => suspend;>
 ::
 
-<command line>:1:error: 'bad' may eat into beginning of 'suspend'.
-<command line>:2:error: 'suspend' defined here.
+<string>:1:error: 'bad' may eat into beginning of 'suspend'.
+<string>:2:error: 'suspend' defined here.
 Exception!
 
 (9)
@@ -84,8 +84,8 @@ Exception!
 [cde] => bad;>
 ::
 
-<command line>:1:error: 'newline' may eat into beginning of 'bad'.
-<command line>:2:error: 'bad' defined here.
+<string>:1:error: 'newline' may eat into beginning of 'bad'.
+<string>:2:error: 'bad' defined here.
 Exception!
 
 (10)
@@ -94,8 +94,8 @@ Exception!
 [cde] => suppressor;>
 ::
 
-<command line>:1:error: 'newline' may eat into beginning of 'suppressor'.
-<command line>:2:error: 'suppressor' defined here.
+<string>:1:error: 'newline' may eat into beginning of 'suppressor'.
+<string>:2:error: 'suppressor' defined here.
 Exception!
 
 (11)
@@ -104,8 +104,8 @@ Exception!
 [cde] => whitespace;>
 ::
 
-<command line>:1:error: 'newline' may eat into beginning of 'whitespace'.
-<command line>:2:error: 'whitespace' defined here.
+<string>:1:error: 'newline' may eat into beginning of 'whitespace'.
+<string>:2:error: 'whitespace' defined here.
 Exception!
 
 (12)
@@ -114,8 +114,8 @@ Exception!
 [cde] => suspend;>
 ::
 
-<command line>:1:error: 'newline' may eat into beginning of 'suspend'.
-<command line>:2:error: 'suspend' defined here.
+<string>:1:error: 'newline' may eat into beginning of 'suspend'.
+<string>:2:error: 'suspend' defined here.
 Exception!
 
 (13)
@@ -124,8 +124,8 @@ Exception!
 [cde] => bad;>
 ::
 
-<command line>:2:error: 'bad' may eat into beginning of 'suppressor'.
-<command line>:1:error: 'suppressor' defined here.
+<string>:2:error: 'bad' may eat into beginning of 'suppressor'.
+<string>:1:error: 'suppressor' defined here.
 Exception!
 
 (14)
@@ -134,8 +134,8 @@ Exception!
 [cde] => whitespace;>
 ::
 
-<command line>:2:error: 'whitespace' may eat into beginning of 'suppressor'.
-<command line>:1:error: 'suppressor' defined here.
+<string>:2:error: 'whitespace' may eat into beginning of 'suppressor'.
+<string>:1:error: 'suppressor' defined here.
 Exception!
 
 (15)
@@ -144,8 +144,8 @@ Exception!
 [cde] => newline;>
 ::
 
-<command line>:2:error: 'newline' may eat into beginning of 'suppressor'.
-<command line>:1:error: 'suppressor' defined here.
+<string>:2:error: 'newline' may eat into beginning of 'suppressor'.
+<string>:1:error: 'suppressor' defined here.
 Exception!
 
 (16)
@@ -166,115 +166,107 @@ Newline:
     00000 
          == '\n' ==> 00001
          == '\r' ==> 00002
+        
     00001 A
         
     00002 
-        
          == '\n' ==> 00003
+        
     00003 A
 Suppressed Nl:
-        
     init-state = 0
     00000 
          == ['a', 'c'] ==> 00001
+        
     00001 
          == '\n' ==> 00002
-        
          == '\r' ==> 00003
+        
     00002 A
+        
     00003 
          == '\n' ==> 00002
-        
 Comment:
-        
     init-state = 0
     00000 
          == ['c', 'e'] ==> 00001
+        
     00001 A
+
+
 (17)
 ::
 [abc] => suspend;
-        
 [cde] => bad;>
-
-
 ::
-<command line>:2:error: 'bad' may eat into beginning of 'suspend'.
-<command line>:1:error: 'suspend' defined here.
-Exception!
-(18)
 
+<string>:2:error: 'bad' may eat into beginning of 'suspend'.
+<string>:1:error: 'suspend' defined here.
+Exception!
+
+(18)
 ::
 [abc] => suspend;
 [cde] => whitespace;>
-
 ::
-<command line>:2:error: 'whitespace' may eat into beginning of 'suspend'.
-<command line>:1:error: 'suspend' defined here.
-Exception!
-(19)
 
+<string>:2:error: 'whitespace' may eat into beginning of 'suspend'.
+<string>:1:error: 'suspend' defined here.
+Exception!
+
+(19)
 ::
 [abc] => suspend;
 [cde] => newline;>
-
 ::
-<command line>:2:error: 'newline' may eat into beginning of 'suspend'.
-<command line>:1:error: 'suspend' defined here.
-Exception!
-(20)
 
+<string>:2:error: 'newline' may eat into beginning of 'suspend'.
+<string>:1:error: 'suspend' defined here.
+Exception!
+
+(20)
 ::
 [abc] => suspend;
 [cde] => suppressor;>
-
 ::
+
 Whitespace:
     init-state = 0
     00000 
          == '\t', ' ' ==> 00001
-
+        
     00001 A
          == '\t', ' ' ==> 00001
 Newline:
     init-state = 0
-        
     00000 
          == '\n' ==> 00001
          == '\r' ==> 00002
+        
     00001 A
+        
     00002 
          == '\n' ==> 00003
+        
     00003 A
 Suppressed Nl:
-        
     init-state = 0
-        
     00000 
          == ['c', 'e'] ==> 00001
-    00001 
         
+    00001 
          == '\n' ==> 00002
          == '\r' ==> 00003
+        
     00002 A
+        
     00003 
          == '\n' ==> 00002
-        
 Comment:
     init-state = 0
     00000 
          == ['a', 'c'] ==> 00001
         
     00001 A
-        
-
-
-
-
-
-
-
-
-
 
 

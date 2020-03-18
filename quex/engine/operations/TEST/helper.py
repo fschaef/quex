@@ -136,7 +136,7 @@ def generator():
     """Iterable over all commands from the example_db.
     """
     index = 0
-    for op_id, example_list in example_db.items():
+    for op_id, example_list in sorted(example_db.items()):
         if op_id in NEW_ENTRIES: continue
         for example in example_list:
             index += 1

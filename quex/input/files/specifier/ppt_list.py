@@ -26,7 +26,7 @@ import quex.engine.analyzer.door_id_address_label   as     dial
 import quex.engine.misc.error_check                 as     error_check
 from   quex.engine.misc.tools                       import typed
 import quex.engine.misc.error                       as     error
-from   quex.engine.misc.quex_enum                   import cmpQuexEnumWithInt
+from   quex.engine.misc.quex_enum                   import cmpQuexEnumWithOther
 import quex.engine.loop.skip_character_set          as     skip_character_set
 import quex.engine.loop.skip_nested_range           as     skip_nested_range
 import quex.engine.loop.indentation_counter         as     indentation_counter
@@ -202,7 +202,7 @@ class PPT_List(list):
             # => They are not subject to repriorization!
             if priority.mode_hierarchy_index < 0: 
                 continue
-            elif cmpQuexEnumWithInt(pattern.incidence_id, prev_incidence_id) == 1:
+            elif cmpQuexEnumWithOther(pattern.incidence_id, prev_incidence_id) == 1:
                 prev_incidence_id = pattern.incidence_id
                 continue
 

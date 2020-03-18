@@ -141,7 +141,7 @@ def read_identifier(fh, TolerantF=False, OnMissingStr=None):
 
     result = __read(fh, TolerantF)
 
-    if len(result) == 0 and OnMissingStr is not None: 
+    if not result and OnMissingStr is not None: 
         error.log(OnMissingStr, fh)
     return result
 

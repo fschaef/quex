@@ -15,17 +15,17 @@ class QuexEnum(Enum):
     def __lt__(self, Other):
         return self.value < Other.value
 
-def cmpQuexEnumWithInt(X, Y):
+def cmpQuexEnumWithOther(X, Y):
     def cmp(A, B):
         return (A>B)-(A<B)
     x_enum_f = isinstance(X, Enum)
     y_enum_f = isinstance(Y, Enum)
     if x_enum_f:
         if y_enum_f: return cmp(X.value, Y.value) # cmp(Enum, Enum) 
-        else:        return 1                     # cmp(Enum, int)
+        else:        return 1                     # cmp(Enum, other)  -> Enum is bigger (other sorts first)
     else:
-        if y_enum_f: return -1                    # cmp(Enum, int) -> Enum is bigger
-        else:        return cmp(X, Y)             # cmp(int, int)
+        if y_enum_f: return -1                    # cmp(other, Enum)  -> other is lesser (other sorts first)
+        else:        return cmp(X, Y)             # cmp(other, other)
 
 def keyQuexEnumWithPositiveInt(X):
     if isinstance(X, Enum): return - X.value

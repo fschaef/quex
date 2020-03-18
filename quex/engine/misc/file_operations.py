@@ -49,7 +49,11 @@ def count_until_position(fh, Pos, Char):
     # the position. So reading until position is more difficult.
     count = 1
     while fh.tell() < Pos:
-        if fh.read(1) == Char: count += 1
+        try:
+            if fh.read(1) == Char: count += 1
+        except:
+            # Need to catch encoding errors and the like
+            break
     return count
 
 def read_between_positions(fh, Start, End):
@@ -60,7 +64,11 @@ def read_between_positions(fh, Start, End):
     # the position. So reading until position is more difficult.
     txt = []
     while fh.tell() < End:
-        txt.append(fh.read(1))
+        try:
+            txt.append(fh.read(1))
+        except:
+            # Need to catch encoding errors and the like
+            break
     return "".join(txt)
 
 def __ensure_directory_for_file_exists(FileName):

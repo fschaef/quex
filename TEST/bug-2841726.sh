@@ -7,7 +7,7 @@ fi
 
 cat << EOF
 ##
-## The reported error appears when python is compiled with 'narrow build'.
+## The reported error appears when python3 is compiled with 'narrow build'.
 ## This build options disallows the usage of unicode characters > 0xFFFF.
 ##
 ## In particular the function 'unichr()' will throw an error. This test

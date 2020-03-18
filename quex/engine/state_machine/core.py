@@ -750,7 +750,7 @@ class DFA(object):
                                          
         # Append 'orphans' sorted by state index. 
         if len(self.states) != len(done_set):
-            orphans = set(self.states.keys()).subtract(done_set)
+            orphans = set(self.states.keys()).difference(done_set)
             result.extend(sorted(orphans))
 
         return result

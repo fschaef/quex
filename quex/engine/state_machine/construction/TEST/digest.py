@@ -17,7 +17,7 @@ import quex.engine.state_machine.algebra.union              as     union
 import quex.engine.state_machine.algebra.intersection       as     intersection
 import quex.engine.state_machine.algebra.complement         as     complement
 from   quex.engine.state_machine.check.identity             import do as identity 
-print("recursionlimit:", sys.getrecursionlimit())
+# print("recursionlimit:", sys.getrecursionlimit())
 
 from   quex.engine.state_machine.algebra.TESTS.helper       import __dfa_list
 

@@ -34,7 +34,7 @@ Exception!
 [\t] => suspend;>
 ::
 
-<default>:0:error: 'whitespace' may eat into beginning of 'suspend'.
+<default>:1:error: 'whitespace' may eat into beginning of 'suspend'.
 <string>:2:error: 'suspend' defined here.
 Exception!
 
