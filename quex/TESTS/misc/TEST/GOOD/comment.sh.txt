@@ -10,7 +10,7 @@
 < #include "With/lib/buffer/Buffer"
 < #include "With/lib/token/TokenQueue"
 <     /* BEGIN: STATE MACHINE
-<      * init-state = 6L
+<      * init-state = 6
 <      * 00006 
 <      *      == 'a' ==> 00007
 <      *     
@@ -34,3 +34,8 @@
 <      * END: MODE PATTERNS
 <      */
 < #include "With/Lexer-token_ids"
+
+
+
+
+

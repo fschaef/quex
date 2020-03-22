@@ -38,7 +38,7 @@ INCLUDES := -I. -I$(HWUT_PATH)/support/C -I$(TEST_SUPPORT_DIR) -I../../../../TES
 CC := g++ $(INCLUDES) $(DEFS) \
 		-ggdb  \
 		-Wall -Werror \
-        -Werror-implicit-function-declaration  -DQUEX_INLINE=inline
+        -DQUEX_INLINE=inline
 
 all: $(FILES)
 

@@ -41,7 +41,7 @@ def print_filter(aux, line):
     if "_column_number_at_begin" not in line and "_line_number_at_begin" not in line: print(line)
 
 def core(Executable, BufferSize, TestStr):
-    fh = open("test.txt", "wb")
+    fh = open("test.txt", "w")
     fh.write(TestStr)
     fh.close()
     run_this("./%s test.txt %i" % (Executable, BufferSize), FilterFunc=print_filter)

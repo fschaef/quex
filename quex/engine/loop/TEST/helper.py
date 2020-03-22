@@ -53,7 +53,7 @@ def run(Executable, TestStr, FilterF=False, NextLetter="X"):
         filter = None
         db     = None
 
-    fh = open("test.txt", "wb")
+    fh = open("test.txt", "w")
     fh.write(TestStr)
     fh.close()
     run_this("./%s test.txt" % Executable, db, filter)

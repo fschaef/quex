@@ -44,7 +44,7 @@ def do(file_list):
             while 1 + 1 == 2:
                 parse_section(fh, mode_prep_prep_db)
         except EndOfStreamException:
-            pass
+            pass # ... next, please!
         except RegularExpressionException as x:
             error.log(x.message, fh)
         
@@ -57,8 +57,16 @@ def do(file_list):
     else:                 return dict()
 
 def parse_section(fh, mode_prep_prep_db, CustomizedTokenTypeF=True):
+    position = fh.tell()
+    word     = ""
+    skip_whitespace(fh)
     try:
-        __parse_section(fh)
+        word = read_identifier(fh)
+        if not word: 
+            __check_encoding(fh)
+            error.log("Missing section title", fh)
+
+        __parse_section(fh, position, word, mode_prep_prep_db, CustomizedTokenTypeF)
 
     except UnicodeDecodeError as x:
         error.log("Quex requires ASCII or UTF8 input character format.\n" \
@@ -66,9 +74,10 @@ def parse_section(fh, mode_prep_prep_db, CustomizedTokenTypeF=True):
 
     except EndOfStreamException:
         fh.seek(position)
+        if not word: word = "beyond any section"
         error.error_eof(word, fh)
 
-def __parse_section(fh):
+def __parse_section(fh, position, section_name, mode_prep_prep_db, CustomizedTokenTypeF):
     """  -- 'mode { ... }'        => define a mode
          -- 'start = ...;'        => define the name of the initial mode
          -- 'header { ... }'      => define code that is to be pasted on top
@@ -87,27 +96,22 @@ def __parse_section(fh):
     """ 
     # End of File is supposed to be reached when trying to read a new section. 
     # => end-of-file catcher does not encompass the beginning.
-    position = fh.tell()
-    skip_whitespace(fh)
-    word = read_identifier(fh)
-    if not word: __check_codec(fh)
-    else:        error.log("Missing section title", fh)
 
-    error.verify_word_in_list(word, blackboard.all_section_title_list, 
-                              "Unknown quex section '%s'" % word, fh)
+    error.verify_word_in_list(section_name, blackboard.all_section_title_list, 
+                              "Unknown quex section '%s'" % section_name, fh)
 
-    if word in list(blackboard.fragment_db.keys()):
-        element_name = blackboard.fragment_db[word]
-        fragment     = code_fragment.parse(fh, word, AllowBriefTokenSenderF=False)        
+    if section_name in list(blackboard.fragment_db.keys()):
+        element_name = blackboard.fragment_db[section_name]
+        fragment     = code_fragment.parse(fh, section_name, AllowBriefTokenSenderF=False)        
         blackboard.__dict__[element_name] = fragment
         return
 
-    elif word == "init":
+    elif section_name == "init":
         error.log("Section 'init' is no longer supported.\n"
                   "Keyword 'constructor' is provided instead.\n"
                   "Use 'destructor' to define destructor code.\n", fh)
 
-    elif word == "repeated_token":
+    elif section_name == "repeated_token":
         error.log("Section 'repeated_token' is no longer supported.\n"
                   "specify '\\repeatable' after a token definition in section 'token' to\n"
                   "to allow implicit repetitions of its kind.\n"
@@ -117,7 +121,7 @@ def __parse_section(fh):
                   "            TOKEN_B        \\repeatable;\n"
                   "         }\n", fh)
 
-    elif word == "start":
+    elif section_name == "start":
         mode_name = parse_identifier_assignment(fh)
         if mode_name == "":
             error.log("Missing mode_name after 'start ='", fh)
@@ -129,20 +133,20 @@ def __parse_section(fh):
         blackboard.initial_mode = CodeUser(mode_name, SourceRef.from_FileHandle(fh))
         return
 
-    elif word == "define":
+    elif section_name == "define":
         section_define.parse(fh)
-        error.insight("Section '%s'" % word)
+        error.insight("Section '%s'" % section_name)
         return
 
-    elif word == "token":       
+    elif section_name == "token":       
         parse_token_id_definitions(fh)
         return
 
-    elif word == "token_type":       
+    elif section_name == "token_type":       
         token_type.do(fh, mode_prep_prep_db, CustomizedTokenTypeF)
         return
 
-    elif word == "mode":
+    elif section_name == "mode":
         # When the first mode is parsed, a token_type definition must be 
         # present. If not, the default token type definition is considered.
         if token_db.token_type_definition is None:
@@ -262,7 +266,7 @@ def _token_consistency_check():
     error.log("Token with option '\\repeatable' defined, but current token class does not\n"
               "support implicit token repetition%s." % hint, token_db.token_repetition_source_reference_example)
 
-def __check_codec(fh):
+def __check_encoding(fh):
     global Bad_BOM_list
 
     content = fh.read()

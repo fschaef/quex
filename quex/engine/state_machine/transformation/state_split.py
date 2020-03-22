@@ -391,3 +391,42 @@ def _get_intermediate_transition_maps(FromSi, ToSi, interval_sequence_list):
 
     return tm_db, tm_end_inv, position_db
 
+def TODO_ALTERNATIVE_get_intermediate_transition_map():
+    """Plug a set of interval sequences betweens states.
+    """
+    def _find_transition(sm, from_db, target_si, interval):
+        """Find a state that transits to 'target_si' via the interval 'interval'.
+            
+        RETURNS: State index of state that transits to 'target_si' on the given 'interval'.
+                 None, if no such state exists.
+        """
+        for si in from_db[target_si]:
+            if sm.states[si].has_transition(interval, target_si): return si
+        return None 
+
+    def _insert(sm, from_db, start_si, end_si, sequence):
+        """Inserts the interval sequence 'sequence' in between the states
+        'start_si' and 'end_si'.
+        """
+        target_si = end_si
+        for i, interval in reversed(enumerate(sequence)):
+            if i == 0: 
+                si = start_si
+            else:
+                si = _find_transition(sm, from_db, sequence, target_si)
+                if not si:
+                    si = sm.create_new_state()
+                    break
+            sm[si].add_transition(interval, target_si)
+            from_db[target_si].add(start_si)
+            target_si = si
+
+        sm[si].add_transition(interval, target_si)
+        return intermediateSi
+
+    from_db = defaultdict(set)
+    for sequence in intervalSequenceList:
+        i = len(sequence) - 1
+        for i in range(len(sequence)-1, reverse=True):
+            _insert(sm, from_db, start_si, end_si, sequence)
+
