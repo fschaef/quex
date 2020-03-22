@@ -1,4 +1,3 @@
-import codecs
 import os
 import sys
 
@@ -20,7 +19,7 @@ def get_file_content_or_die(FileName, Mode="r"):
     return txt
 
 def write_safely_and_close(FileName, txt):
-    fh = open_file_or_die(FileName, Mode="w", CodecCheckF=False)
+    fh = open_file_or_die(FileName, Mode="w", CodecCheckF=False, Encoding="utf-8")
     if os.linesep != "\n": txt = txt.replace("\n", os.linesep)
     # NOTE: According to bug 2813381, maybe due to an error in python,
     #       there appeared two "\r" instead of one "\r\r".
@@ -28,18 +27,6 @@ def write_safely_and_close(FileName, txt):
         txt = txt.replace("\r\r", "\r")
     fh.write(txt)
     fh.close()
-
-# 'Bad' byte order marks (we only treat UTF8)
-Bad_BOM_list = [ 
-    codecs.BOM_BE, 
-    codecs.BOM_LE, 
-    codecs.BOM_UTF16, 
-    codecs.BOM_UTF16_BE, 
-    codecs.BOM_UTF16_LE, 
-    codecs.BOM_UTF32, 
-    codecs.BOM_UTF32_BE, 
-    codecs.BOM_UTF32_LE
-]
 
 def count_until_position(fh, Pos, Char):
     fh.seek(0)
@@ -91,8 +78,6 @@ def __open_safely(FileName, Mode, Encoding):
         if not __ensure_directory_for_file_exists(file_name):
             return None
 
-    return open(file_name, Mode, encoding=Encoding)
-    print("#RESET try'")
-## try:    return open(file_name, Mode, encoding=Encoding)
-## except: return None
+    try:    return open(file_name, Mode, encoding=Encoding)
+    except: return None
 

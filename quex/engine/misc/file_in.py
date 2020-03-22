@@ -185,7 +185,6 @@ def read_namespaced_name(FileHandle_or_String, Meaning, AllowEmptyF=False, Names
     # Error Check
     if not len(name_list[-1]): # Empty, or last name missing?
         if not AllowEmptyF: 
-            if fh.string_f(): fh = -1
             error.log("Missing identifier in %s name specification." % Meaning, fh)
 
     if fh.string_f(): 

@@ -1,6 +1,6 @@
 from   quex.engine.misc.tools      import typed
 import quex.engine.misc.similarity as     similarity
-from   quex.engine.misc.unistream  import UniStreamBase
+from   quex.engine.misc.unistream  import UniStreamBase, UniStreamStream
 from   quex.input.code.base        import SourceRef, SourceRef_VOID
 
 from   io import StringIO, TextIOWrapper 
@@ -20,7 +20,7 @@ def warning(ErrMsg, Fh_or_Sr=-1, Prefix="", SuppressCode=None):
 
 @typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, StringIO, UniStreamBase), DontExitF=bool)
 def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=False, SuppressCode=None):
-    # Fh_or_Sr        = filehandle [1] or filename [2]
+    # Fh_or_Sr  = filehandle [1] or filename [2]
     # LineN     = line_number of error
     # DontExitF = True then no exit from program
     #           = False then total exit from program

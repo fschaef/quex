@@ -36,6 +36,7 @@ def test(Txt):
     print() 
     print("OUT:")
     print() 
+    descr = parse(sh)
     try:
         descr = parse(sh)
     except Exception as inst:

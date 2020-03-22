@@ -268,8 +268,6 @@ def _token_consistency_check():
               "support implicit token repetition%s." % hint, token_db.token_repetition_source_reference_example)
 
 def _check_stream_issues(fh):
-    global Bad_BOM_list
-
     position = fh.tell()
     content  = fh.read()
     if content.count('\0') > 1:
