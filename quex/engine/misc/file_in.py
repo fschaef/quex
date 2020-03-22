@@ -2,7 +2,6 @@
 """SPDX license identifier: MIT; Project 'http://quex.sf.net';
    (C) Frank-Rene Schaefer
 """
-from   quex.engine.misc.tools              import print_callstack
 import quex.engine.misc.error              as     error
 from   quex.engine.misc.unistream          import UniStream
 from   quex.engine.misc.interval_handling  import NumberSet

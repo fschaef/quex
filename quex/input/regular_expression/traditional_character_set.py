@@ -2,7 +2,6 @@ import quex.input.regular_expression.snap_backslashed_character as     snap_back
 from   quex.engine.misc.interval_handling                       import Interval, \
                                                                        NumberSet
 
-import quex.engine.misc.utf8 as utf8
 from   quex.input.regular_expression.exception  import RegularExpressionException
 from   quex.blackboard import setup as Setup
 

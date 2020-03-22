@@ -1,5 +1,4 @@
 from quex.input.regular_expression.exception import RegularExpressionException
-from io       import StringIO
 
 backslashed_character_db = { 
         # inside string "..." and outside 

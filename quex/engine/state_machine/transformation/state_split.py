@@ -391,7 +391,7 @@ def _get_intermediate_transition_maps(FromSi, ToSi, interval_sequence_list):
 
     return tm_db, tm_end_inv, position_db
 
-def TODO_ALTERNATIVE_get_intermediate_transition_map():
+def TODO_ALTERNATIVE_get_intermediate_transition_map(sm, intervalSequenceList, start_si, end_si):
     """Plug a set of interval sequences betweens states.
     """
     def _find_transition(sm, from_db, target_si, interval):
@@ -418,11 +418,13 @@ def TODO_ALTERNATIVE_get_intermediate_transition_map():
                     si = sm.create_new_state()
                     break
             sm[si].add_transition(interval, target_si)
-            from_db[target_si].add(start_si)
+            from_db[target_si].add(si)
             target_si = si
+        else:
+             return
 
         sm[si].add_transition(interval, target_si)
-        return intermediateSi
+        from_db[target_si].add(si)
 
     from_db = defaultdict(set)
     for sequence in intervalSequenceList:

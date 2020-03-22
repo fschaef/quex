@@ -75,7 +75,6 @@ from   quex.engine.misc.file_in            import check, \
                                                   skip_whitespace, \
                                                   read_identifier, \
                                                   optional_flags
-import quex.engine.misc.utf8               as utf8
 from   quex.output.syntax_elements         import Argument
 
 from   quex.blackboard import setup as Setup
@@ -506,7 +505,7 @@ def __snap_repetition_range(the_state_machine, stream):
                 return result
             # a range of numbers is given       
             fields = repetition_range_str.split(",")
-            fields = [x.strip() for x in fields]
+            fields = [field.strip() for field in fields]
 
             number_1 = int(fields[0].strip())
             if fields[1] == "": number_2 = -1                      # e.g. {2,}

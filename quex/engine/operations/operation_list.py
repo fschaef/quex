@@ -78,7 +78,6 @@ from   quex.constants import E_Op, \
                              E_R
 
 from   collections import namedtuple
-import types
 import numbers
 
 class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):

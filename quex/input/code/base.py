@@ -1,7 +1,6 @@
 from   quex.engine.misc.file_operations import open_file_or_die, \
                                                count_until_position
-from   quex.engine.misc.unistream       import UniStreamBytesIO, \
-                                               UniStreamStream
+from   quex.engine.misc.unistream       import UniStreamBytesIO
 from   quex.engine.misc.tools           import typed, \
                                                all_isinstance, \
                                                none_isinstance
@@ -10,7 +9,6 @@ from   collections import namedtuple
 from   io import StringIO
 
 import os
-import types
 import re
 
 class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position", "mode_name", "line_n_offset", "current_directory"))):
@@ -33,7 +31,7 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
 
     @staticmethod
     def from_FileHandle(Fh, ModeName="", BeginPos=None):
-        if Fh == -1: return from_CommandLine()
+        if Fh == -1: return SourceRef.from_CommandLine()
 
         if BeginPos: position = BeginPos
         else:        position = Fh.tell()

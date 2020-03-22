@@ -14,7 +14,7 @@ from   quex.constants          import E_IncidenceIDs, \
                                       E_StateIndices, \
                                       INTEGER_MAX
 
-from   copy        import deepcopy, copy
+from   copy        import copy
 from   operator    import itemgetter
 
 from   collections import defaultdict

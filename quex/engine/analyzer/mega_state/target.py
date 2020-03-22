@@ -3,7 +3,6 @@ from quex.engine.misc.tools                     import UniformObject
 from quex.constants                             import E_StateIndices
 
 from   collections import namedtuple
-import types
 
 TargetByStateKey_DROP_OUT_hash = hash(E_StateIndices.DROP_OUT)
 

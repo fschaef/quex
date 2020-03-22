@@ -1,6 +1,5 @@
 from   quex.engine.analyzer.mega_state.path_walker.path import CharacterPath
 from   quex.engine.misc.tools                           import flatten
-from   quex.engine.misc.quex_enum                       import Enum
 from   quex.engine.misc.tree_walker                     import TreeWalker
 from   quex.constants                                   import E_Compression, E_StateIndices
 

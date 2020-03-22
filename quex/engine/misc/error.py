@@ -6,7 +6,6 @@ from   quex.input.code.base        import SourceRef, SourceRef_VOID
 from   io import StringIO, TextIOWrapper 
 
 import time
-import types
 import sys
 import os
 
@@ -187,6 +186,7 @@ __insight_ref_str    = ""
 __insight_time_begin = None
 
 def insight(Msg):
+    # TODO: Is this function supposed to to something?
     global __reference_to_setup
     global __insight_ref_str
     global __insight_time_begin 
@@ -195,6 +195,6 @@ def insight(Msg):
 
     if not __reference_to_setup.insight_f: return
 
-    time_sec = time.time() - __insight_time_begin
+    #time_sec = time.time() - __insight_time_begin
     #memory = 4711 # psutils.memory_usage()
 

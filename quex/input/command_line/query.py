@@ -1,7 +1,6 @@
 import sys
 
 import quex.engine.misc.error                   as error
-from   quex.engine.misc.utf8                    import map_unicode_to_utf8
 from   quex.engine.misc.interval_handling       import NumberSet, Interval
 from   quex.engine.codec_db.unicode.parser      import ucs_property_db
 

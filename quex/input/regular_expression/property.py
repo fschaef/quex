@@ -81,4 +81,4 @@ def __parse_property_expression(stream, PropertyLetter, EqualConditionPossibleF=
     if not EqualConditionPossibleF and len(fields) == 2:
         raise RegularExpressionException("Unicode property expression '\\%s' does not allow '=' conditions")
 
-    return [x.strip() for x in fields]
+    return [field.strip() for field in fields]

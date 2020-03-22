@@ -4,7 +4,6 @@ from quex.engine.misc.quex_enum import keyQuexEnumWithPositiveInt
 
 
 from collections import defaultdict
-from operator    import itemgetter
 
 
 def do(state_brief_db):

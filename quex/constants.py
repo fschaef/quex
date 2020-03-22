@@ -1,6 +1,6 @@
 from quex.engine.misc.quex_enum  import QuexEnum, \
                                         keyQuexEnumWithPositiveInt
-from enum import Enum, auto
+from enum import auto
 # import sys
 
 INTEGER_MAX = 0x7fffffff

@@ -2,7 +2,7 @@ from   quex.engine.state_machine.state.single_entry import SingleEntry, \
                                                            SeAccept, \
                                                            SeStoreInputPosition
 from   quex.engine.state_machine.state.target_map   import TargetMap
-from   quex.engine.misc.tools import typed, print_callstack
+from   quex.engine.misc.tools import typed
 from   quex.constants         import E_IncidenceIDs
 
 class DFA_State(object):
