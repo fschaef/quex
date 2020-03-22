@@ -546,7 +546,7 @@ demo/TEST                                                            <no date>
                               01-Trivial .............................[OK]
                               02-ModesAndStuff .......................[OK]
                               03-Indentation .........................[OK]
-                              04-ConvertersAndBOM ..................[FAIL]
+                              04-ConvertersAndBOM ....................[OK]
                               05-LexerForC ...........................[OK]
                               06-Include .............................[OK]
                               07-TrailingPostContext .................[OK]
@@ -559,12 +559,10 @@ demo/TEST                                                            <no date>
                               14-MultipleLexersSameToken .............[OK]
                               15-FuzzyMatch ..........................[OK]
                               16-OSAL-Embedded .......................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] same-build-results.sh _ 04-ConvertersAndBOM
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -955,7 +953,7 @@ quex/input/TEST                                                      <no date>
  * Parse Counter Setup
         counter_setup.py basic .....................................[FAIL]
                          intersection ................................[OK]
-                         intersection-2 ..............................[OK]
+                         intersection-2 ............................[FAIL]
                          non-numeric .................................[OK]
                          twice .......................................[OK]
  * Parse Indentation Setup
@@ -970,7 +968,7 @@ quex/input/TEST                                                      <no date>
     Character Sets for Property Settings
         test-query-character-set.py ..................................[OK]
     Character Sets for Property Settings II
-        test-query-character-set-by-expression.py ....................[OK]
+        test-query-character-set-by-expression.py ..................[FAIL]
     Information about Properties
         test-query.py CodecInfo ......................................[OK]
                       CodecList ......................................[OK]
@@ -993,10 +991,10 @@ quex/input/TEST                                                      <no date>
     Class Name and Namespace
         token_type-5.py 0 ............................................[OK]
                         1 ............................................[OK]
-                        2 ............................................[OK]
-                        3 ............................................[OK]
+                        2 ..........................................[FAIL]
+                        3 ..........................................[FAIL]
                         4 ............................................[OK]
-                        5 ............................................[OK]
+                        5 ..........................................[FAIL]
                         6 ............................................[OK]
     Constructor, Copy, Destructor
         token_type-4.py Constructor ..................................[OK]
@@ -1027,7 +1025,12 @@ quex/input/TEST                                                      <no date>
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] counter_setup.py _ basic
+                          \__ intersection-2
     [FAIL] indentation_setup.py _ basic
+    [FAIL] test-query-character-set-by-expression.py
+    [FAIL] token_type-5.py _ 2
+                         \__ 3
+                         \__ 5
 ===============================================================================
                                                                                
                   Acceptance Conditions: Begin/End of Stream                   
@@ -1148,13 +1151,15 @@ quex/TESTS/documentation/TEST                                        <no date>
         command_line_options-verify-doc.py man .......................[OK]
                                            sphinx ....................[OK]
  * Completeness of Event Handler description
-        event_handlers.py error-flags ................................[OK]
+        event_handlers.py error-flags ..............................[FAIL]
                           existing ...................................[OK]
                           mentioned ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] event_handlers.py _ error-flags
 ===============================================================================
                                                                                
                                    Drop Out                                    
@@ -1322,10 +1327,10 @@ quex/TESTS/indentation_count/TEST                                    <no date>
                customized-2 ..........................................[OK]
                default ...............................................[OK]
  * Commonalities of Indentation Counter vs. Patterns
-        commonalities.sh 1 ...........................................[OK]
+        commonalities.sh 1 .........................................[FAIL]
                          2 .........................................[FAIL]
                          3 .........................................[FAIL]
-                         4 ...........................................[OK]
+                         4 .........................................[FAIL]
                          5 .........................................[FAIL]
                          5b ..........................................[OK]
                          6 ...........................................[OK]
@@ -1361,8 +1366,10 @@ quex/TESTS/indentation_count/TEST                                    <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] commonalities.sh _ 2
+    [FAIL] commonalities.sh _ 1
+                          \__ 2
                           \__ 3
+                          \__ 4
                           \__ 5
 ===============================================================================
                                                                                
@@ -2021,7 +2028,7 @@ quex/engine/operations/TEST                                          <no date>
  * Check that there are no trailing unused Ops
         no-unused-ops.py .............................................[OK]
  * SharedTailDB
-        test-SharedTailDB.py init ....................................[OK]
+        test-SharedTailDB.py init ..................................[FAIL]
                              pop_best ................................[OK]
 
  * Command:
@@ -2040,24 +2047,33 @@ quex/engine/operations/TEST                                          <no date>
         can_be_moved_to_tail.py no-exceptions ......................[FAIL]
                                 with-exceptions ......................[OK]
     find_last_common
-        find_last_common.py 1-common .................................[OK]
-                            2-common .................................[OK]
-                            3-common .................................[OK]
+        find_last_common.py 1-common ...............................[FAIL]
+                            2-common ...............................[FAIL]
+                            3-common ...............................[FAIL]
                             EqualOp ..................................[OK]
-                            no-common ................................[OK]
+                            no-common ..............................[FAIL]
                             start-indices ............................[OK]
     find_last_common
-        test-shared_tail.py multiple .................................[OK]
-                            one-or-none ..............................[OK]
-                            two ......................................[OK]
-                            two-bad ..................................[OK]
+        test-shared_tail.py multiple ...............................[FAIL]
+                            one-or-none ............................[FAIL]
+                            two ....................................[FAIL]
+                            two-bad ................................[FAIL]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
+    [FAIL] test-SharedTailDB.py _ init
     [FAIL] basic.py
     [FAIL] can_be_moved_to_tail.py _ no-exceptions
+    [FAIL] find_last_common.py _ 1-common
+                             \__ 2-common
+                             \__ 3-common
+                             \__ no-common
+    [FAIL] test-shared_tail.py _ multiple
+                             \__ one-or-none
+                             \__ two
+                             \__ two-bad
 ===============================================================================
                                                                                
                                    DFA Tests                                   
@@ -2836,7 +2852,7 @@ quex/engine/state_machine/construction/TEST                          <no date>
  * DFA Operations:
 
     Append Post Condition
-        test-setup_border_conditions.py ..............................[OK]
+        test-setup_border_conditions.py .......................[NO OUTPUT]
     Append Post Condition
         test-setup_post_condition.py .................................[OK]
     Mount Paralell
@@ -2853,16 +2869,19 @@ quex/engine/state_machine/construction/TEST                          <no date>
  * Digest:
 
     Operations do not influence Operands
-        digest.py ....................................................[OK]
+        digest.py .............................................[NO OUTPUT]
 
  * Tracing origin:
 
     Paralellization
         test-parallelize-trace-origin.py .............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-setup_border_conditions.py
+    [FAIL] digest.py
 ===============================================================================
                                                                                
                               DFA Cut Arithmetic                               
@@ -3735,19 +3754,19 @@ SUMMARY:
        25  241   [FAIL] TEST                                                          
            60      [OK] demo/C/TEST                                                   
            60      [OK] ..../Cpp/TEST                                                 
-        1  20    [FAIL] ..../TEST                                                     
+           20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         5  10    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
-           5       [OK] ........../documentation/TEST                                 
+        1  5     [FAIL] ........../documentation/TEST                                 
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
            48      [OK] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
-        3  32    [FAIL] ........../indentation_count/TEST                             
+        5  32    [FAIL] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
         2  35    [FAIL] ........../misc/TEST                                          
@@ -3776,7 +3795,7 @@ SUMMARY:
            27      [OK] .............................../template/TEST                 
            23      [OK] .........../loop/TEST                                         
         1  15    [FAIL] .........../misc/TEST                                         
-        2  17    [FAIL] .........../operations/TEST                                   
+       11  17    [FAIL] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
@@ -3784,11 +3803,11 @@ SUMMARY:
            4       [OK] ......................................./subset/TEST           
            11      [OK] ........................./algorithm/TEST                      
            16      [OK] ........................./check/TEST                          
-           9       [OK] ........................./construction/TEST                   
+        2  9     [FAIL] ........................./construction/TEST                   
            39      [OK] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
-        2  58    [FAIL] ..../input/TEST                                               
+        7  58    [FAIL] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
            36      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
@@ -3797,11 +3816,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          ____    _____           
-    |  ___|_ _(_) |___     | ___|  |___  |    __  __
-    | |_ / _` | | / __|    |___ \     / /     \ \/ /
-    |  _| (_| | | \__ \     ___) |   / /       >  < 
-    |_|  \__,_|_|_|___/    |____/   /_/       /_/\_\
+     _____     _ _          _____  ____             
+    |  ___|_ _(_) |___     |___  || ___|      __  __
+    | |_ / _` | | / __|       / / |___ \      \ \/ /
+    |  _| (_| | | \__ \      / /   ___) |      >  < 
+    |_|  \__,_|_|_|___/     /_/   |____/      /_/\_\
                                                                    (1879 tests)
 
 ===============================================================================
