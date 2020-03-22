@@ -6,6 +6,7 @@ import quex.engine.misc.error                   as     error
 from   quex.engine.misc.file_operations         import open_file_or_die
 from   quex.engine.misc.file_in                 import EndOfStreamException, \
                                                        check, \
+                                                       check_end_of_file, \
                                                        parse_identifier_assignment, \
                                                        read_identifier, \
                                                        read_integer, \
@@ -37,7 +38,7 @@ def do(file_list):
 
     for file_name in file_list:
         error.insight("File '%s'" % file_name)
-        fh = open_file_or_die(file_name, CodecCheckF=True, Encoding="utf-8")
+        fh = open_file_or_die(file_name, CodecCheckF=True, Encoding="utf-8-sig")
 
         # Read all modes until end of file
         try:
@@ -59,25 +60,25 @@ def do(file_list):
 def parse_section(fh, mode_prep_prep_db, CustomizedTokenTypeF=True):
     position = fh.tell()
     word     = ""
-    skip_whitespace(fh)
     try:
+        skip_whitespace(fh)
         word = read_identifier(fh)
-        if not word: 
-            __check_encoding(fh)
-            error.log("Missing section title", fh)
+        if not word: _check_stream_issues(fh)
 
-        __parse_section(fh, position, word, mode_prep_prep_db, CustomizedTokenTypeF)
+        _parse_section(fh, position, word, mode_prep_prep_db, CustomizedTokenTypeF)
 
     except UnicodeDecodeError as x:
+        if x.start == 0: extra_str = " (Probably wrong byte order mark)."
+        else:            extra_str = "."
         error.log("Quex requires ASCII or UTF8 input character format.\n" \
-                  "Found encoding error at position '%s'" % x.start, fh)
+                  "Found encoding error at position '%s'%s" % (x.start, extra_str), fh)
 
-    except EndOfStreamException:
+    except EndOfStreamException as x:
         fh.seek(position)
-        if not word: word = "beyond any section"
-        error.error_eof(word, fh)
+        if word: error.error_eof(word, fh)
+        else:    raise x
 
-def __parse_section(fh, position, section_name, mode_prep_prep_db, CustomizedTokenTypeF):
+def _parse_section(fh, position, section_name, mode_prep_prep_db, CustomizedTokenTypeF):
     """  -- 'mode { ... }'        => define a mode
          -- 'start = ...;'        => define the name of the initial mode
          -- 'header { ... }'      => define code that is to be pasted on top
@@ -266,14 +267,16 @@ def _token_consistency_check():
     error.log("Token with option '\\repeatable' defined, but current token class does not\n"
               "support implicit token repetition%s." % hint, token_db.token_repetition_source_reference_example)
 
-def __check_encoding(fh):
+def _check_stream_issues(fh):
     global Bad_BOM_list
 
-    content = fh.read()
+    position = fh.tell()
+    content  = fh.read()
     if content.count('\0') > 1:
         error.log("Quex requires ASCII or UTF8 input character format.\n" \
                   "File contains one or more '0' characters. Is it UTF16/UTF32 encoded?.", fh)
+    fh.seek(position)
 
-    fh.seek(0)
-    return fh
+    if not check_end_of_file(fh) and not fh.tell() == 0:
+        error.log("Missing section title", fh)
 

@@ -1,12 +1,13 @@
 #! /usr/bin/env python
 import quex.engine.misc.error                        as     error
 import quex.engine.misc.file_in                      as     file_in
-from   quex.engine.misc.quex_enum                    import QuexEnum, auto
+from   quex.engine.misc.quex_enum                    import QuexEnum
 from   quex.engine.misc.interval_handling            import Interval, Interval_All
 from   quex.constants                                import INTEGER_MAX, E_Files
 
 import os  
 import sys
+from   enum import auto
 
 class Lexatom:
     def __init__(self, Lng, encoding, TypeName, SizeInByte):

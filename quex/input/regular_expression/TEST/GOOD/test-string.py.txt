@@ -140,7 +140,7 @@ expression    = "ÿ"
 state machine
  init-state = 0
 00000 
-     == 'Ã¿' ==> 00001
+     == 'ÿ' ==> 00001
     
 00001 A
     

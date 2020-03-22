@@ -1,2 +1,2 @@
 GBK.qx:1:error: Quex requires ASCII or UTF8 input character format.
-GBK.qx:1:error: Found encoding error at position '127'
+GBK.qx:1:error: Found encoding error at position '127'.

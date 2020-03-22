@@ -145,12 +145,6 @@ def map_n_utf8_to_unicode(utf8_string, N=-1, RemainderF=False):
     else:          
         return result
 
-def map_unicode_to_utf8(UCS_character_code):
-    """Returns a utf8 string that correspond to the unicode character
-       passed by UCS_character_code.
-    """
-    return "".join(map(chr, unicode_to_utf8(UCS_character_code)))
-
 def __read_one_utf8_code_from_stream(char_stream):
     """Interprets the subsequent characters as a UTF-8 coded
     character.

@@ -6,6 +6,10 @@ import sys
 from   copy import copy
 sys.path.append(os.environ["QUEX_PATH"])
 
+# "quex.engine.misc.utf8"
+#
+# CANNOT BE REPLACED, BECAUSE python's encoder cannot encode 'surrogates'!
+#
 from   quex.engine.misc.utf8                                import utf8_to_unicode, \
                                                                    unicode_to_utf8, \
                                                                    UTF8_MAX,        \

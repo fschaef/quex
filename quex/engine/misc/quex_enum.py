@@ -13,7 +13,7 @@ class QuexEnum(Enum):
         return self.name
 
     def __lt__(self, Other):
-        return self.value < Other.value
+        return cmpQuexEnumWithOther(self, Other)
 
 def cmpQuexEnumWithOther(X, Y):
     def cmp(A, B):

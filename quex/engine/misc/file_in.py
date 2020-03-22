@@ -577,6 +577,12 @@ def check(fh, Word, SkipWhitespaceExceptNewlineF=False):
     fh.seek(position)
     return False
 
+def check_end_of_file(fh):
+    position = fh.tell()
+    if not fh.read(1): return True
+    fh.seek(position)
+    return False
+
 def get_integer_parameter_value(MemberName, ValueStr):
     if type(ValueStr) == int: 
         return ValueStr

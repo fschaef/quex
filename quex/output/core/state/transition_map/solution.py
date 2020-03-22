@@ -3,7 +3,8 @@ from   quex.output.core.state.transition_map.branch_table        import BranchTa
 from   quex.output.core.state.transition_map.comparison_sequence import ComparisonSequence
 from   quex.engine.analyzer.state.transition_map                 import TransitionMap  
 
-from   quex.engine.misc.quex_enum import QuexEnum, auto
+from   quex.engine.misc.quex_enum import QuexEnum
+from   enum import auto
 
 class E_Solution(QuexEnum):
     COMPARISON_SEQUENCE = auto()

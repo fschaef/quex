@@ -16,7 +16,7 @@ class Tracker:
         if Begin > End:
             raise RegularExpressionException("Character range: '-' requires character with 'lower code' to preceed\n" + \
                                              "found range '%s-%s' which corresponds to %i-%i as unicode code points." % \
-                                             (Begin, End, Begin, End))
+                                             (chr(Begin), chr(End), Begin, End))
 
         self.match_set.add_interval(Interval(Begin, End))
 

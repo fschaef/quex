@@ -13,7 +13,7 @@ utf16c = codecs.getencoder("utf-16be")
 utf16d = codecs.getdecoder("utf-16be")
 
 def reference_utf16_encoder(UnicodeValue):
-    byte_seq = list(map(ord, utf16c(eval("u'\\U%08X'" % UnicodeValue))[0]))
+    byte_seq = list(utf16c(eval("u'\\U%08X'" % UnicodeValue))[0])
     if UnicodeValue >= 0x10000:
         word_seq = [ (byte_seq[0] << 8) + byte_seq[1], (byte_seq[2] << 8) + byte_seq[3] ]
     else:

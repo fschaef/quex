@@ -13,11 +13,12 @@ utf8c = codecs.getencoder("utf-8")
 utf8d = codecs.getdecoder("utf-8")
 
 def reference_utf8_encoder(UnicodeValue):
-    return list(map(ord, utf8c(eval("u'\\U%08X'" % UnicodeValue))[0]))
+    return list(utf8c(eval("u'\\U%08X'" % UnicodeValue))[0])
 
 error_n = 0
 def test(UC):
     global error_n
+    if UC >= 0xD800 and UC < 0xE000: return # reference cannot encode surrogates
     correct = reference_utf8_encoder(UC)
     output  = unicode_to_utf8(UC)
 

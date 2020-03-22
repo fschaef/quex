@@ -65,12 +65,12 @@ def do(ModePrepList):
         if mode.loopers.indentation_handler:
             if not token_db.support_repetition():
                 error.warning("Option 'indentation' defined token repetition is not supported.\n" \
-                              "May be: -- Define token 'DEDENT' as '\\repeatable'.\n" 
-                              "        -- If token type is customized, define 'repetition_n = member-name'.", 
+                              "May be: * Define 'token { DEDENT \\repeatable; }'.\n"
+                              "        * And, if token type is customized, define 'repetition_n = member-name'.", 
                               mode.sr)
             elif "DEDENT" not in token_db.token_repetition_token_id_list:   
                 error.warning("Option 'indentation' defined, but 'DEDENT' is not marked as repeatable.\n" \
-                              "May be: -- Define 'token { DEDENT \\repeatable; }'.\n",
+                              "Define 'token { DEDENT \\repeatable; }'.\n",
                               mode.sr)
 
     # (*) Start mode specified?

@@ -1,4 +1,4 @@
-from quex.engine.misc.quex_enum  import QuexEnum, auto
+from quex.engine.misc.quex_enum  import QuexEnum
 from quex.DEFINITIONS            import QUEX_PATH
 
 from   itertools   import islice, combinations
@@ -7,6 +7,7 @@ from   operator    import iconcat
 from   collections import deque
 import sys
 import os
+from   enum import auto
 
 def r_enumerate(x):
     """Reverse enumeration."""
