@@ -4,7 +4,9 @@ import os
 
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
-from quex.engine.misc.quex_enum import Enum
+from quex.engine.misc.quex_enum import QuexEnum, keyQuexEnumWithString, keyQuexEnumWithPositiveInt, keyQuexEnumWithOther
+from quex.engine.misc.tools     import cmp
+from enum import auto
 
 if "--hwut-info" in sys.argv:
     print("Enums -- Functionality Test")
@@ -15,19 +17,31 @@ if "--hwut-info" in sys.argv:
 print("(*) Creating an Enum from tuples of names and values:")
 print("   ", ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'])
 
-Days = Enum('Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su')
-Months = Enum('Ramadan', "Shawwal", "Dhu_alHidja", "Muharram")
+class Days(QuexEnum):
+    Mo = auto()
+    Tu = auto()
+    We = auto()
+    Th = auto()
+    Fr = auto()
+    Sa = auto()
+    Su = auto()
+
+class Months(QuexEnum):
+    Ramadan     = auto()
+    Shawwal     = auto()
+    Dhu_alHidja = auto()
+    Muharram    = auto()
 
 print()
 print("(*) String Representations and hash values")
 print("All:", Days)
-print("Mo: ", Days.Mo, hash(Days.Mo), Days.Mo.Value)
-print("Tu: ", Days.Tu, hash(Days.Tu), Days.Tu.Value)
-print("We: ", Days.We, hash(Days.We), Days.We.Value)
-print("Th: ", Days.Th, hash(Days.Th), Days.Th.Value)
-print("Fr: ", Days.Fr, hash(Days.Fr), Days.Fr.Value)
-print("Sa: ", Days.Sa, hash(Days.Sa), Days.Sa.Value)
-print("Su: ", Days.Su, hash(Days.Su), Days.Su.Value)
+print("Mo: ", Days.Mo, Days.Mo.value)
+print("Tu: ", Days.Tu, Days.Tu.value)
+print("We: ", Days.We, Days.We.value)
+print("Th: ", Days.Th, Days.Th.value)
+print("Fr: ", Days.Fr, Days.Fr.value)
+print("Sa: ", Days.Sa, Days.Sa.value)
+print("Su: ", Days.Su, Days.Su.value)
 
 print()
 print("(*) Length = %i" % len(Days))
@@ -61,13 +75,14 @@ db = {
         Days.Su: "Sunday",
 }
 print("  Original:")
-for key, value in sorted(db.items()):
+for key, value in sorted(db.items(), key=lambda x: keyQuexEnumWithString(x[0])):
     print("    ", key, ":", value)
 
 print("  Applying integers:")
 for i in range(7):
     db[i] = "Nonsense"
-for key, value in sorted(db.items()):
+
+for key, value in sorted(db.items(), key=lambda x: keyQuexEnumWithPositiveInt(x[0])):
     print("    ", key, ":", value)
 
 print("  Applying names:")
@@ -76,7 +91,8 @@ print("  the new strings used as keys. But the keys are not identical and")
 print("  therefore they names appear twice.")
 for name in ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']:
     db[name] = "Nonsense"
-for key, value in sorted(db.items()):
+
+for key, value in sorted(db.items(), key=lambda x: keyQuexEnumWithOther(x[0])):
     print("    ", key, ":", value)
 
 print() 
@@ -89,12 +105,14 @@ print()
 print("(*) Class Names and Identities")
 
 print("Days:",   Days.__class__.__name__)
-print("     ", Days)
+print("     ", [x for x in Days])
 print("Months:", Months.__class__.__name__)
-print("     ", Months)
+print("     ", [x for x in Months])
 print("Classes of two enums are:", end=' ') 
-if id(Days) == id(Months) or id(Days.__class__) == id(Months.__class__): 
-    print("identical (ERROR!)")
+if id(Days) == id(Months):
+    print("id() - identical (ERROR!)")
+# elif id(Days.__class__) == id(Months.__class__): 
+#    print("id(__class__) identical (ERROR!)")
 else:
     print("not identical (GOOD)")
 

@@ -13,10 +13,10 @@ class QuexEnum(Enum):
         return self.name
 
     def __lt__(self, Other):
-        return cmpQuexEnumWithOther(self, Other)
+        return cmpQuexEnumWithOther(self, Other) == -1
 
 def cmpQuexEnumWithOther(X, Y):
-    def cmp(A, B):
+    def cmp(A, B):  # Cannot use 'quex.engine.misc.tools.cmp' to avoid circular inclusion
         return (A>B)-(A<B)
     x_enum_f = isinstance(X, Enum)
     y_enum_f = isinstance(Y, Enum)
@@ -31,4 +31,11 @@ def keyQuexEnumWithPositiveInt(X):
     if isinstance(X, Enum): return - X.value
     else:                   return X
 
+def keyQuexEnumWithString(X):
+    if isinstance(X, Enum): return str(X.value)
+    else:                   return X
+
+def keyQuexEnumWithOther(X):
+    if isinstance(X, Enum): return str(X.value)
+    else:                   return str(X)
 

@@ -9,6 +9,9 @@ import sys
 import os
 from   enum import auto
 
+def cmp(A, B):
+    return (A>B)-(A<B)
+
 def r_enumerate(x):
     """Reverse enumeration."""
     return zip(reversed(range(len(x))), reversed(x))

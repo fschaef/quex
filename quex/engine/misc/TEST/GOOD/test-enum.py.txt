@@ -2,26 +2,26 @@
     ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 
 (*) String Representations and hash values
-All: enum [Mo, Tu, We, Th, Fr, Sa, Su]
-Mo:  Mo 0 0
-Tu:  Tu 1 1
-We:  We 2 2
-Th:  Th 3 3
-Fr:  Fr 4 4
-Sa:  Sa 5 5
-Su:  Su 6 6
+All: <enum 'Days'>
+Mo:  Mo 0
+Tu:  Tu 1
+We:  We 2
+Th:  Th 3
+Fr:  Fr 4
+Sa:  Sa 5
+Su:  Su 6
 
 (*) Length = 7
 
 (*) Compare Matrix (demonstrate iteration and comparison at once)
    Mo Tu We Th Fr Sa Su
-Mo  =  <  <  <  <  <  <
-Tu  >  =  <  <  <  <  <
-We  >  >  =  <  <  <  <
-Th  >  >  >  =  <  <  <
-Fr  >  >  >  >  =  <  <
-Sa  >  >  >  >  >  =  <
-Su  >  >  >  >  >  >  =
+Mo  =  <  <  <  <  <  < 
+Tu  >  =  <  <  <  <  < 
+We  >  >  =  <  <  <  < 
+Th  >  >  >  =  <  <  < 
+Fr  >  >  >  >  =  <  < 
+Sa  >  >  >  >  >  =  < 
+Su  >  >  >  >  >  >  = 
 Try: Days.Mo = 12
 Good, assignment failed!
 
@@ -35,13 +35,13 @@ Good, assignment failed!
      Sa : Saturday
      Su : Sunday
   Applying integers:
-     Mo : Monday
-     Tu : Tuesday
-     We : Wednesday
-     Th : Thursday
-     Fr : Friday
-     Sa : Saturday
      Su : Sunday
+     Sa : Saturday
+     Fr : Friday
+     Th : Thursday
+     We : Wednesday
+     Tu : Tuesday
+     Mo : Monday
      0 : Nonsense
      1 : Nonsense
      2 : Nonsense
@@ -54,18 +54,18 @@ Good, assignment failed!
   the new strings used as keys. But the keys are not identical and
   therefore they names appear twice.
      Mo : Monday
-     Tu : Tuesday
-     We : Wednesday
-     Th : Thursday
-     Fr : Friday
-     Sa : Saturday
-     Su : Sunday
      0 : Nonsense
+     Tu : Tuesday
      1 : Nonsense
+     We : Wednesday
      2 : Nonsense
+     Th : Thursday
      3 : Nonsense
+     Fr : Friday
      4 : Nonsense
+     Sa : Saturday
      5 : Nonsense
+     Su : Sunday
      6 : Nonsense
      Fr : Nonsense
      Mo : Nonsense
@@ -80,8 +80,8 @@ Mo in Days: True
 Ramadan in Days: False
 
 (*) Class Names and Identities
-Days: EnumClass
-      enum [Mo, Tu, We, Th, Fr, Sa, Su]
-Months: EnumClass
-      enum [Ramadan, Shawwal, Dhu_alHidja, Muharram]
+Days: EnumMeta
+      [Mo, Tu, We, Th, Fr, Sa, Su]
+Months: EnumMeta
+      [Ramadan, Shawwal, Dhu_alHidja, Muharram]
 Classes of two enums are: not identical (GOOD)

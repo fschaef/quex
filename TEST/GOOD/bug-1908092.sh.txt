@@ -2,7 +2,7 @@
 command line: File 'error.qx' (quex source file) not found.
 command line: Acceptable: simple.qx, something.qx.
 (2) --token-class-file with --token-class
-command line: Cannot open file 'Otto'
+Cannot open file 'Otto'
 (3) --token-class-file without --token-class
 command line: When an external token class file is defined, the class name and name space
 command line: must be defined on the command line.
@@ -35,21 +35,3 @@ Otto-token:1:: Variables for line and colum numbers in manually written token cl
 Otto-token:1:: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
 Otto-token:1:: or, consider using '--no-token-stamp'.
 command line: Missing mode definition in input files.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
