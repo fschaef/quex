@@ -25,6 +25,7 @@ from   quex.engine.operations.operation_list      import _cost_db, \
 from   quex.engine.operations.TEST.helper         import example_db
 from   quex.engine.analyzer.door_id_address_label import DoorID, DialDB
 import quex.engine.operations.shared_tail         as     command_list_shared_tail
+from   quex.engine.misc.quex_enum                 import keyQuexEnumWithOther
 from   quex.output.languages.core                import db
 
 from   quex.constants  import E_Op
@@ -50,7 +51,7 @@ def test(Op):
     print("%s" % Op.id)
     print("   <%s>" % str(Op).replace("\n", ""))
     print("   Registers:   ", end=' ') 
-    for register, right in sorted(Op.get_register_access_iterable()):
+    for register, right in sorted(Op.get_register_access_iterable(), key=keyQuexEnumWithOther):
         txt = ""
         if right.write_f: txt += "w"
         if right.read_f:  txt += "r"

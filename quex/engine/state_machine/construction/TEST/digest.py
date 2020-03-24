@@ -23,6 +23,7 @@ from   quex.engine.state_machine.algebra.TESTS.helper       import __dfa_list
 
 
 from   quex.blackboard import setup as Setup
+from   copy import deepcopy
 
 
 if "--hwut-info" in sys.argv:

@@ -15,6 +15,8 @@ import quex.engine.state_machine.check.identity      as identity_checker
 from   quex.engine.state_machine.TEST_help.some_dfas   import *
 from   quex.blackboard import setup as Setup
 
+from   copy import deepcopy
+
 
 Setup.dos_carriage_return_newline_f = False
 Setup.set_all_character_set_UNIT_TEST()

@@ -1,6 +1,7 @@
 # (C) Frank-Rene Schaefer
 # License MIT
 from enum import Enum
+from copy import deepcopy
 
 class QuexEnum(Enum):
     def _generate_next_value_(name, start, count, last_values):

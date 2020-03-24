@@ -1,6 +1,6 @@
 Accepter
    <if PreContext_55:  last_acceptance = Pattern66>
-   Registers:    AcceptanceRegister(w),  PreContextFlags(r), 
+   Registers:    AcceptanceRegister(w),  PreContextFlags(r),  
    Cost:         1
    C-code: {
        if( pre_context_55_fulfilled_f ) {
@@ -11,7 +11,7 @@ Accepter
 
 Assign
    <Assign: { source=LexemeStartP, target=InputP,  }>
-   Registers:    InputP(w),  LexemeStartP(r), 
+   Registers:    InputP(w),  LexemeStartP(r),  
    Cost:         1
    C-code: {
            (me->buffer._read_p) = (me->buffer._lexeme_start_p);
@@ -19,7 +19,7 @@ Assign
 
 AssignConstant
    <AssignConstant: { register=InputP, value=0,  }>
-   Registers:    InputP(w), 
+   Registers:    InputP(w),  
    Cost:         1
    C-code: {
            (me->buffer._read_p) = 0;
@@ -27,7 +27,7 @@ AssignConstant
 
 AssignConstant
    <AssignConstant: { register=CountReferenceP, value=1,  }>
-   Registers:    CountReferenceP(w), 
+   Registers:    CountReferenceP(w),  
    Cost:         1
    C-code: {
            count_reference_p = 1;
@@ -35,7 +35,7 @@ AssignConstant
 
 AssignConstant
    <AssignConstant: { register=Column, value=2,  }>
-   Registers:    Column(w), 
+   Registers:    Column(w),  
    Cost:         1
    C-code: {
            $$<count-column> (me->counter._column_number_at_end) = (size_t)2;$$
@@ -43,7 +43,7 @@ AssignConstant
 
 AssignPointerDifference
    <AssignPointerDifference: { big=LoopRestartP, result=InputP, small=LexemeStartP,  }>
-   Registers:    InputP(w),  LexemeStartP(r),  LoopRestartP(r), 
+   Registers:    InputP(w),  LexemeStartP(r),  LoopRestartP(r),  
    Cost:         1
    C-code: {
            (me->buffer._read_p) = loop_restart_p - (me->buffer._lexeme_start_p);
@@ -51,7 +51,7 @@ AssignPointerDifference
 
 ColumnCountAdd
    <ColumnCountAdd: { factor=1, value=1,  }>
-   Registers:    Column(wr), 
+   Registers:    Column(wr),  
    Cost:         1
    C-code: {
            me->counter._column_number_at_end += ((size_t)1); __quex_debug_counter();
@@ -59,7 +59,7 @@ ColumnCountAdd
 
 ColumnCountGridAdd
    <ColumnCountGridAdd: { grid_size=1, step_n=1,  }>
-   Registers:    Column(wr), 
+   Registers:    Column(wr),  
    Cost:         1
    C-code: {
        $$<count-column>--------------------------------------------
@@ -70,7 +70,7 @@ ColumnCountGridAdd
 
 ColumnCountGridAdd
    <ColumnCountGridAdd: { grid_size=2, step_n=1,  }>
-   Registers:    Column(wr), 
+   Registers:    Column(wr),  
    Cost:         1
    C-code: {
        $$<count-column>--------------------------------------------
@@ -82,7 +82,7 @@ ColumnCountGridAdd
 
 ColumnCountGridAdd
    <ColumnCountGridAdd: { grid_size=3, step_n=1,  }>
-   Registers:    Column(wr), 
+   Registers:    Column(wr),  
    Cost:         1
    C-code: {
        $$<count-column>--------------------------------------------
@@ -94,7 +94,7 @@ ColumnCountGridAdd
 
 ColumnCountGridAdd
    <ColumnCountGridAdd: { grid_size=4, step_n=1,  }>
-   Registers:    Column(wr), 
+   Registers:    Column(wr),  
    Cost:         1
    C-code: {
        $$<count-column>--------------------------------------------
@@ -106,7 +106,7 @@ ColumnCountGridAdd
 
 ColumnCountGridAdd
    <ColumnCountGridAdd: { grid_size=5, step_n=1,  }>
-   Registers:    Column(wr), 
+   Registers:    Column(wr),  
    Cost:         1
    C-code: {
        $$<count-column>--------------------------------------------
@@ -118,7 +118,7 @@ ColumnCountGridAdd
 
 ColumnCountReferencePDeltaAdd
    <ColumnCountReferencePDeltaAdd: { column_n_per_chunk=5555, pointer=LoopRestartP, subtract_one_f=False,  }>
-   Registers:    Column(wr),  LoopRestartP(r),  CountReferenceP(r), 
+   Registers:    Column(wr),  CountReferenceP(r),  LoopRestartP(r),  
    Cost:         1
    C-code: {
            me->counter._column_number_at_end += ((size_t)((loop_restart_p - count_reference_p) * 5555)); __quex_debug_counter();
@@ -126,7 +126,7 @@ ColumnCountReferencePDeltaAdd
 
 ColumnCountReferencePSet
    <ColumnCountReferencePSet: { offset=1000, pointer=LoopRestartP,  }>
-   Registers:    LoopRestartP(r),  CountReferenceP(w), 
+   Registers:    CountReferenceP(w),  LoopRestartP(r),  
    Cost:         1
    C-code: {
        $$<count-column> count_reference_p = loop_restart_p + 1000;$$
@@ -134,7 +134,7 @@ ColumnCountReferencePSet
 
 ColumnCountSet
    <ColumnCountSet: { value=4711,  }>
-   Registers:    Column(w), 
+   Registers:    Column(w),  
    Cost:         1
    C-code: {
            me->counter._column_number_at_end = (4711); __quex_debug_counter();
@@ -142,7 +142,7 @@ ColumnCountSet
 
 ColumnCountShift
    <ColumnCountShift>
-   Registers:    Column(wr), 
+   Registers:    Column(wr),  
    Cost:         1
    C-code: {
            me->counter._column_number_at_begin = me->counter._column_number_at_end;
@@ -150,7 +150,7 @@ ColumnCountShift
 
 Decrement
    <Decrement: { register=InputP,  }>
-   Registers:    InputP(wr), 
+   Registers:    InputP(wr),  
    Cost:         1
    C-code: {
            --(me->buffer._read_p);
@@ -158,7 +158,7 @@ Decrement
 
 GotoDoorId
    <GotoDoorId: { door_id=DoorID(s=33, d=44),  }>
-   Registers:    ThreadOfControl(w), 
+   Registers:    ThreadOfControl(w),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -167,7 +167,7 @@ GotoDoorId
 
 GotoDoorIdIfCounterEqualZero
    <GotoDoorIdIfCounterEqualZero: { door_id=DoorID(s=1, d=1),  }>
-   Registers:    Counter(r),  ThreadOfControl(w), 
+   Registers:    Counter(r),  ThreadOfControl(w),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -176,7 +176,7 @@ GotoDoorIdIfCounterEqualZero
 
 GotoDoorIdIfInputPEqualPointer
    <GotoDoorIdIfInputPEqualPointer: { door_id=DoorID(s=33, d=44), pointer=LoopRestartP,  }>
-   Registers:    InputP(r),  LoopRestartP(r),  ThreadOfControl(w), 
+   Registers:    InputP(r),  LoopRestartP(r),  ThreadOfControl(w),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -185,7 +185,7 @@ GotoDoorIdIfInputPEqualPointer
 
 GotoDoorIdIfInputPNotEqualPointer
    <GotoDoorIdIfInputPNotEqualPointer: { door_id=DoorID(s=33, d=44), pointer=LoopRestartP,  }>
-   Registers:    InputP(r),  LoopRestartP(r),  ThreadOfControl(w), 
+   Registers:    InputP(r),  LoopRestartP(r),  ThreadOfControl(w),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -194,7 +194,7 @@ GotoDoorIdIfInputPNotEqualPointer
 
 IfAcceptanceConditionSetPositionAndGoto
    <IfAcceptanceConditionSetPositionAndGoto: { acceptance_condition_set=(24,), router_element=case 66: pos -= 1;  goto Pattern66;,  }>
-   Registers:    InputP(wr),  PreContextFlags(r),  PositionRegister(r),  ThreadOfControl(w), 
+   Registers:    InputP(wr),  PositionRegister(r),  PreContextFlags(r),  ThreadOfControl(w),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -206,7 +206,7 @@ IfAcceptanceConditionSetPositionAndGoto
 
 Increment
    <Increment: { register=InputP,  }>
-   Registers:    InputP(wr), 
+   Registers:    InputP(wr),  
    Cost:         1
    C-code: {
            ++(me->buffer._read_p);
@@ -214,7 +214,7 @@ Increment
 
 IndentationBadHandlerCall
    <IndentationBadHandlerCall: { mode_name=MOODY,  }>
-   Registers:    Column(r),  Indentation(wr),  CountReferenceP(r), 
+   Registers:    Column(r),  CountReferenceP(r),  Indentation(wr),  
    Cost:         1
    C-code: {
            QUEX_NAME(MOODY_on_indentation_bad)(me);
@@ -222,7 +222,7 @@ IndentationBadHandlerCall
 
 IndentationHandlerCall
    <IndentationHandlerCall: { mode_name=SLEEPY,  }>
-   Registers:    Column(r),  Indentation(wr),  CountReferenceP(r), 
+   Registers:    Column(r),  CountReferenceP(r),  Indentation(wr),  
    Cost:         1
    C-code: {
            QUEX_NAME(SLEEPY_on_indentation)(me, (QUEX_TYPE_INDENTATION)me->counter._column_number_at_end, LexemeNull);
@@ -230,7 +230,7 @@ IndentationHandlerCall
 
 IndentationHandlerCall
    <IndentationHandlerCall: { mode_name=EXITED,  }>
-   Registers:    Column(r),  Indentation(wr),  CountReferenceP(r), 
+   Registers:    Column(r),  CountReferenceP(r),  Indentation(wr),  
    Cost:         1
    C-code: {
            QUEX_NAME(EXITED_on_indentation)(me, (QUEX_TYPE_INDENTATION)me->counter._column_number_at_end, LexemeNull);
@@ -238,7 +238,7 @@ IndentationHandlerCall
 
 InputPDereference
    <InputPDereference>
-   Registers:    Input(w),  InputP(r), 
+   Registers:    Input(w),  InputP(r),  
    Cost:         1
    C-code: {
            input = *(me->buffer._read_p);
@@ -246,7 +246,7 @@ InputPDereference
 
 LexemeResetTerminatingZero
    <LexemeResetTerminatingZero>
-   Registers:    Buffer(w),  Input(w),  InputP(r),  LexemeStartP(r), 
+   Registers:    Buffer(w),  Input(w),  InputP(r),  LexemeStartP(r),  
    Cost:         1
    C-code: {
            QUEX_LEXEME_TERMINATING_ZERO_UNDO(&me->buffer);
@@ -254,7 +254,7 @@ LexemeResetTerminatingZero
 
 LineCountAdd
    <LineCountAdd: { factor=1, value=1,  }>
-   Registers:    Line(wr), 
+   Registers:    Line(wr),  
    Cost:         1
    C-code: {
            me->counter._line_number_at_end += ((size_t)1); __quex_debug_counter();
@@ -262,7 +262,7 @@ LineCountAdd
 
 LineCountShift
    <LineCountShift>
-   Registers:    Line(wr), 
+   Registers:    Line(wr),  
    Cost:         1
    C-code: {
            me->counter._line_number_at_begin = me->counter._line_number_at_end;
@@ -270,7 +270,7 @@ LineCountShift
 
 PasspartoutCounterCall
    <PasspartoutCounterCall: { end_position=InputP, mode_name=Moody,  }>
-   Registers:    Buffer(r),  Column(wr),  InputP(r),  LexemeStartP(r),  Line(wr),  MinRequiredBufferPositionWithoutLexemeStartP(r), 
+   Registers:    Buffer(r),  Column(wr),  InputP(r),  LexemeStartP(r),  Line(wr),  MinRequiredBufferPositionWithoutLexemeStartP(r),  
    Cost:         1
    C-code: {
        QUEX_NAME(Moody_counter_on_arbitrary_lexeme)((QUEX_TYPE_ANALYZER*)me, LexemeBegin, (me->buffer._read_p));
@@ -278,7 +278,7 @@ PasspartoutCounterCall
 
 PathIteratorSet
    <PathIteratorSet: { offset=1000, path_id=22, path_walker_id=11,  }>
-   Registers:    PathIterator(w), 
+   Registers:    PathIterator(w),  
    Cost:         1
    C-code: {
            path_iterator  = path_walker_11_path_22 + 1000;
@@ -287,7 +287,7 @@ PathIteratorSet
 
 PointerAdd
    <PointerAdd: { condition=MY_CONDITION, offset=Counter, pointer=InputP,  }>
-   Registers:    Counter(r),  InputP(wr), 
+   Registers:    Counter(r),  InputP(wr),  
    Cost:         1
    C-code: {
            (me->buffer._read_p) = &(me->buffer._read_p)[counter];
@@ -295,7 +295,7 @@ PointerAdd
 
 PointerAssignMin
    <PointerAssignMin: { a=LoopRestartP, b=LexemeStartP, result=InputP,  }>
-   Registers:    InputP(w),  LexemeStartP(r),  LoopRestartP(r), 
+   Registers:    InputP(w),  LexemeStartP(r),  LoopRestartP(r),  
    Cost:         1
    C-code: {
            (me->buffer._read_p) = loop_restart_p < (me->buffer._lexeme_start_p) ? loop_restart_p : (me->buffer._lexeme_start_p);
@@ -303,7 +303,7 @@ PointerAssignMin
 
 PreContextOK
    <pre-context-fulfilled = 4711;>
-   Registers:    PreContextFlags(w), 
+   Registers:    PreContextFlags(w),  
    Cost:         1
    C-code: {
            pre_context_4711_fulfilled_f = 1;
@@ -312,7 +312,7 @@ PreContextOK
 
 PrepareAfterReload
    <PrepareAfterReload: { on_failure_door_id=DoorID(s=55, d=66), on_success_door_id=DoorID(s=33, d=44),  }>
-   Registers:    TargetStateElseIndex(w),  TargetStateIndex(w), 
+   Registers:    TargetStateElseIndex(w),  TargetStateIndex(w),  
    Cost:         1
    C-code: {
            target_state_index = 0; target_state_else_index = 1;
@@ -320,7 +320,7 @@ PrepareAfterReload
 
 QuexAssertNoPassage
    <QuexAssertNoPassage>
-   Registers:    StandardOutput(w),  ThreadOfControl(wr), 
+   Registers:    StandardOutput(w),  ThreadOfControl(wr),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -329,7 +329,7 @@ QuexAssertNoPassage
 
 QuexDebug
    <QuexDebug: { string=Hello Bug!,  }>
-   Registers:    StandardOutput(w), 
+   Registers:    StandardOutput(w),  
    Cost:         1
    C-code: {
        __quex_debug("Hello Bug!");
@@ -337,7 +337,7 @@ QuexDebug
 
 ReturnFromLexicalAnalysis
    <ReturnFromLexicalAnalysis>
-   Registers:    ThreadOfControl(w), 
+   Registers:    ThreadOfControl(w),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -346,7 +346,7 @@ ReturnFromLexicalAnalysis
 
 RouterByLastAcceptance
    <on last_acceptance:case 66: pos -= 1;  goto Pattern66;>
-   Registers:    AcceptanceRegister(r),  InputP(w),  ThreadOfControl(w), 
+   Registers:    AcceptanceRegister(r),  InputP(w),  ThreadOfControl(w),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -358,7 +358,7 @@ RouterByLastAcceptance
 
 RouterOnStateKey
    <on last_acceptance:(1, DoorID(s=100, d=1))(2, DoorID(s=200, d=1))(3, DoorID(s=300, d=1))>
-   Registers:    PathIterator(r),  TemplateStateKey(r),  ThreadOfControl(w), 
+   Registers:    PathIterator(r),  TemplateStateKey(r),  ThreadOfControl(w),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -371,7 +371,7 @@ RouterOnStateKey
 
 StoreInputPosition
    <if 'PreContext_4711': position[PostContext_7777]  = input_p;>
-   Registers:    InputP(r),  PreContextFlags(r),  PositionRegister:7777(w), 
+   Registers:    PositionRegister:7777(w),  InputP(r),  PreContextFlags(r),  
    Cost:         1
    C-code: {
            position[7777] = me->buffer._read_p; __quex_debug("position[7777] = input_p;\n");
@@ -379,7 +379,7 @@ StoreInputPosition
 
 StoreInputPosition
    <if 'PreContext_4711': position[PostContext_7777]  = input_p - 1000;>
-   Registers:    InputP(r),  PreContextFlags(r),  PositionRegister:7777(w), 
+   Registers:    PositionRegister:7777(w),  InputP(r),  PreContextFlags(r),  
    Cost:         1
    C-code: {
            position[7777] = me->buffer._read_p - 1000; __quex_debug("position[7777] = input_p - 1000;\n");
@@ -387,7 +387,7 @@ StoreInputPosition
 
 TemplateStateKeySet
    <TemplateStateKeySet: { state_key=66,  }>
-   Registers:    TemplateStateKey(w), 
+   Registers:    TemplateStateKey(w),  
    Cost:         1
    C-code: {
            state_key = 66;
