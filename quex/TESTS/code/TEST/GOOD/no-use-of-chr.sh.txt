@@ -1,0 +1,4 @@
+The function 'chr()' has problems with surogates. Not so the alternative
+'quex_chr()'. Make sure, that 'chr' is only used in the implementation of
+the latter.
+./engine/misc/tools.py:26:           else "'%s'" % chr(x) if x >= 32 and x < 0x110000 \

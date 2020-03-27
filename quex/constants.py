@@ -28,7 +28,6 @@ class E_StateIndices(QuexEnum):
     RELOAD_FORWARD = auto()
     RELOAD_BACKWARD = auto()
     BEFORE_ENTRY = auto()
-    AFTER_PATH_WALK = auto()
     VOID = auto()
 
 class E_AcceptanceCondition (QuexEnum):
@@ -61,7 +60,6 @@ def E_AcceptanceConditionSet_corresponance(AC0, AC1):
 
 class E_PostContextIDs(QuexEnum):
     NONE = auto()
-    IRRELEVANT = auto()
     _DEBUG_NAME_E_PostContextIDs = auto()
 
 class E_TransitionN(QuexEnum):
@@ -70,14 +68,9 @@ class E_TransitionN(QuexEnum):
     IRRELEVANT = auto()
     _DEBUG_NAME_TransitionNs = auto()
 
-class E_TriggerIDs(QuexEnum):
-    NONE = auto()
-    _DEBUG_NAME_TriggerIDs = auto()
-
 class E_InputActions(QuexEnum):
     DEREF = auto()
     INCREMENT_THEN_DEREF = auto()
-    DECREMENT = auto()
     DECREMENT_THEN_DEREF = auto()
     _DEBUG_InputActions = auto()
 

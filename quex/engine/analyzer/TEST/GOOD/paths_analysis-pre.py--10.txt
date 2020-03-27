@@ -1,26 +1,26 @@
 init-state = 0
 00000 
-     == 'a' ==> 00001
-     == 'b' ==> 00005
+     == a ==> 00001
+     == b ==> 00005
     
 00001 A(1,pre=1)
-     == 'a' ==> 00001
-     == 'd' ==> 00002
+     == a ==> 00001
+     == d ==> 00002
     
 00002 
-     == 'e' ==> 00003
+     == e ==> 00003
     
 00003 A(3)
-     == 'f' ==> 00004
+     == f ==> 00004
     
 00004 A(4,pre=3), A(5,pre=4), A(6,pre=5)
     
 00005 A(2,pre=2)
-     == 'c' ==> 00006
+     == c ==> 00006
     
 00006 
-     == 'c' ==> 00006
-     == 'd' ==> 00002
+     == c ==> 00006
+     == d ==> 00002
     
 
 State 0:
@@ -78,7 +78,7 @@ pos = lexeme_start_p + 1;  goto Failure;
 
 State 6:
   .entry:
-    .from 5: if 'PreContext_2': position[PostContext_2]  = input_p;
+    .from 5: if PreContext_2: position[PostContext_2]  = input_p;
     .from 6: 
 
 .drop_out:
@@ -131,7 +131,7 @@ case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 State 6:
   .entry:
-    .from 5: if 'PreContext_2': position[PostContext_0]  = input_p;
+    .from 5: if PreContext_2: position[PostContext_0]  = input_p;
     .from 6: 
 
 .drop_out:

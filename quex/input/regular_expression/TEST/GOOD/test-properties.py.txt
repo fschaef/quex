@@ -3,7 +3,7 @@ expression = "\P{White_Space}"
 result     = [[9, 13], [32], [133], [160], [5760], [8192, 8202], [8232, 8233], [8239], [8287], [12288]]
 
 expression = "\P{Hex_Digit}"
-result     = ['0', '9'], ['A', 'F'], ['a', 'f'], ['０', '９'], ['Ａ', 'Ｆ'], ['ａ', 'ｆ']
+result     = [0, 9], [A, F], [a, f], [０, ９], [Ａ, Ｆ], [ａ, ｆ]
 
 expression = "\P{Name=KANGXI RADICAL RICE}"
 result     = 12150
@@ -22,7 +22,7 @@ Property 'General_Category' cannot have a value or value alias 'KANGXI RADICAL R
 Possible Values: Close_Punctuation(Pe), Connector_Punctuation(Pc), Control(Cc), Currency_Symbol(Sc), Dash_Punctuation(Pd), Decimal_Number(Nd), Enclosing_Mark(Me), Final_Punctuation(Pf), Format(Cf), Initial_Punctuation(Pi), Letter_Number(Nl), Line_Separator(Zl), Lowercase_Letter(Ll), Math_Symbol(Sm), Modifier_Letter(Lm), Modifier_Symbol(Sk), Nonspacing_Mark(Mn), Open_Punctuation(Ps), Other_Letter(Lo), Other_Number(No), ... (9 more)
 
 expression = "\G{Nd}"
-result     = ['0', '9'], ['٠', '٩'], ['۰', '۹'], ['߀', '߉'], ['०', '९'], ['০', '৯'], ['੦', '੯'], ['૦', '૯'], ['୦', '୯'], ['௦', '௯'], ['౦', '౯'], ['೦', '೯'], ['൦', '൯'], ['෦', '෯'], ['๐', '๙'], ['໐', '໙'], ['༠', '༩'], ['၀', '၉'], ['႐', '႙'], ['០', '៩'], ['᠐', '᠙'], ['᥆', '᥏'], ['᧐', '᧙'], ['᪀', '᪉'], ['᪐', '᪙'], ['᭐', '᭙'], ['᮰', '᮹'], ['᱀', '᱉'], ['᱐', '᱙'], ['꘠', '꘩'], ['꣐', '꣙'], ['꤀', '꤉'], ['꧐', '꧙'], ['꧰', '꧹'], ['꩐', '꩙'], ['꯰', '꯹'], ['０', '９'], ['𐒠', '𐒩'], ['𑁦', '𑁯'], ['𑃰', '𑃹'], ['𑄶', '𑄿'], ['𑇐', '𑇙'], ['𑋰', '𑋹'], ['𑓐', '𑓙'], ['𑙐', '𑙙'], ['𑛀', '𑛉'], ['𑜰', '𑜹'], ['𑣠', '𑣩'], ['𖩠', '𖩩'], ['𖭐', '𖭙'], ['𝟎', '𝟿']
+result     = [0, 9], [٠, ٩], [۰, ۹], [߀, ߉], [०, ९], [০, ৯], [੦, ੯], [૦, ૯], [୦, ୯], [௦, ௯], [౦, ౯], [೦, ೯], [൦, ൯], [෦, ෯], [๐, ๙], [໐, ໙], [༠, ༩], [၀, ၉], [႐, ႙], [០, ៩], [᠐, ᠙], [᥆, ᥏], [᧐, ᧙], [᪀, ᪉], [᪐, ᪙], [᭐, ᭙], [᮰, ᮹], [᱀, ᱉], [᱐, ᱙], [꘠, ꘩], [꣐, ꣙], [꤀, ꤉], [꧐, ꧙], [꧰, ꧹], [꩐, ꩙], [꯰, ꯹], [０, ９], [𐒠, 𐒩], [𑁦, 𑁯], [𑃰, 𑃹], [𑄶, 𑄿], [𑇐, 𑇙], [𑋰, 𑋹], [𑓐, 𑓙], [𑙐, 𑙙], [𑛀, 𑛉], [𑜰, 𑜹], [𑣠, 𑣩], [𖩠, 𖩩], [𖭐, 𖭙], [𝟎, 𝟿]
 
 expression = "\E{iso8859_6}"
 result     = [0000, 00A0] [00A4] [00AD] [060C] [061B] [061F] [0621, 063A] [0640, 0652] 

@@ -17,6 +17,7 @@
 
 # import quex.output.languages.core as languages
 from   quex.engine.misc.tools import r_enumerate, \
+                                     quex_chr, \
                                      typed, \
                                      flatten
 from   quex.constants         import INTEGER_MAX
@@ -34,12 +35,12 @@ class Interval(object):
     def __init__(self, Begin=None, End=None):
         """NOTE: Begin = End signifies **empty** interval.
 
-        Begin is None and End is None   => Empty Interval
+        Begin is None and End is None => Empty Interval
 
-        Begin == int and End is None    => Interval of size '1' (one number = Begin)
+        Begin == int and End is None  => Interval of size '1' (one number = Begin)
         
-        Begin and End is not None           => Interval starting from 'Begin' and the last
-                                           element is 'End-1'
+        Begin and End is not None     => Interval starting from 'Begin' and the last
+                                         element is 'End-1'
 
         """
 
@@ -220,7 +221,7 @@ class Interval(object):
 
         assert self.end >= self.begin
         if   Option == "hex":  __repr = _character_code_to_hex
-        elif Option == "utf8": __repr = _character_code_to_utf8
+        elif Option == "utf8": __repr = quex_chr
         else:                  __repr = _character_code_to_decimal
         
         if   self.begin == self.end:     
@@ -239,10 +240,9 @@ class Interval(object):
         if self.begin == self.end: 
             return "''"
         elif self.end - self.begin == 1: 
-            return "%s" % _character_code_to_utf8(self.begin) 
+            return "%s" % quex_chr(self.begin) 
         else:                          
-            return "[%s, %s]" % (_character_code_to_utf8(self.begin), 
-                                 _character_code_to_utf8(self.end-1))
+            return "[%s, %s]" % (quex_chr(self.begin), quex_chr(self.end-1))
 
     def gnuplot_string(self, y_coordinate):
         if self.begin == self.end: return ""
@@ -1132,19 +1132,6 @@ def _character_code_to_hex(x):
         return      "-oo" if x == - INTEGER_MAX   \
                else "oo" if x == INTEGER_MAX - 1 \
                else "%04X" % x
-
-def _character_code_to_utf8(x):
-    return     "-oo"            if x == - INTEGER_MAX   \
-           else "oo"            if x == INTEGER_MAX - 1 \
-           else "'\\t'"         if x == ord('\t') \
-           else "'\\n'"         if x == ord('\n') \
-           else "'\\b'"         if x == ord('\b') \
-           else "'\\f'"         if x == ord('\f') \
-           else "'\\r'"         if x == ord('\r') \
-           else "'\\a'"         if x == ord('\a') \
-           else "'\\v'"         if x == ord('\v') \
-           else "'%s'" % chr(x) if x >= 32 and x < 0x110000 \
-           else "\\%s" % x      
 
 def _character_code_to_decimal(x):
     return     "-oo" if x == - INTEGER_MAX   \

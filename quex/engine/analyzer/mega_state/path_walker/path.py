@@ -1,7 +1,8 @@
 from   quex.engine.analyzer.state.core            import FSM_State
 from   quex.engine.analyzer.door_id_address_label import DoorID
-from   quex.engine.analyzer.state.transition_map        import TransitionMap       
-from   quex.engine.misc.tools                     import UniformObject
+from   quex.engine.analyzer.state.transition_map  import TransitionMap       
+from   quex.engine.misc.tools                     import UniformObject, \
+                                                         quex_chr
 
 from   quex.constants import E_Compression, E_StateIndices
 
@@ -265,7 +266,7 @@ class CharacterPath(object):
 
         sequence_txt = ""
         for x in self.__step_list[:-1]:
-            sequence_txt += "(%i)--'%s'-->" % (x.state_index, chr(x.trigger))
+            sequence_txt += "(%i)--'%s'-->" % (x.state_index, quex_chr(x.trigger))
         sequence_txt += "[%i]" % norm(self.__step_list[-1].state_index)
 
         return "".join(["start    = %i;\n" % norm(self.__step_list[0].state_index),

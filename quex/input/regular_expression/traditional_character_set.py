@@ -2,8 +2,9 @@ import quex.input.regular_expression.snap_backslashed_character as     snap_back
 from   quex.engine.misc.interval_handling                       import Interval, \
                                                                        NumberSet
 
-from   quex.input.regular_expression.exception  import RegularExpressionException
-from   quex.blackboard import setup as Setup
+from   quex.engine.misc.tools                  import quex_chr
+from   quex.input.regular_expression.exception import RegularExpressionException
+from   quex.blackboard                         import setup as Setup
 
 import io
 
@@ -16,7 +17,7 @@ class Tracker:
         if Begin > End:
             raise RegularExpressionException("Character range: '-' requires character with 'lower code' to preceed\n" + \
                                              "found range '%s-%s' which corresponds to %i-%i as unicode code points." % \
-                                             (chr(Begin), chr(End), Begin, End))
+                                             (quex_chr(Begin), quex_chr(End), Begin, End))
 
         self.match_set.add_interval(Interval(Begin, End))
 
@@ -86,8 +87,8 @@ def do(sh):
 
             # value denotes 'end', i.e first character outside the interval => add 1
             if char_code == char_code_2:
-                raise RegularExpressionException("Character range '%s-%s' has only one element.\n" \
-                                                 % (chr(char_code), chr(char_code)) + \
+                raise RegularExpressionException("Character range [%s-%s] has only one element.\n" \
+                                                 % (quex_chr(char_code), quex_chr(char_code)) + \
                                                  "In this case avoid range expression for clarity.")
             tracker.consider_interval(char_code, char_code_2 + 1)
 

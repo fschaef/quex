@@ -1,6 +1,6 @@
 from   quex.engine.misc.tools      import typed
 import quex.engine.misc.similarity as     similarity
-from   quex.engine.misc.unistream  import UniStreamBase, UniStreamStream
+from   quex.engine.misc.unistream  import UniStreamBase
 from   quex.input.code.base        import SourceRef, SourceRef_VOID
 
 from   io import StringIO, TextIOWrapper 

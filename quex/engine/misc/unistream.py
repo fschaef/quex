@@ -1,5 +1,4 @@
 import io
-from quex.engine.misc.tools import print_callstack
 
 def UniStream(TextOrStream):
     """This class is to replace 'StringIO' from Python 2 in Python 3.

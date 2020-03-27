@@ -349,7 +349,7 @@ class Entry(object):
 
     def __repr__(self):
         def get_accepters(AccepterList):
-            if len(AccepterList) == 0: return []
+            if not AccepterList: return []
             assert len(AccepterList) == 1
             return [ str(AccepterList[0]) ]
 
@@ -413,7 +413,7 @@ class Entry(object):
                 content = "\n        " + content.replace("\n", "\n        ") 
             result.append("%s\n" % content)
 
-        if len(result) == 0: return ""
+        if not result: return ""
         #return "-X--\n%s\n-X--" % "".join(result)
         return "".join(result)
 

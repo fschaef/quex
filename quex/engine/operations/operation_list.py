@@ -382,7 +382,7 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
             txt = ""
             if x.acceptance_condition_set:
                 for acceptance_condition_id in x.acceptance_condition_set:
-                    txt += "if '%s': " % repr_pre_context_id(acceptance_condition_id)
+                    txt += "if %s: " % repr_pre_context_id(acceptance_condition_id)
             pos_str = repr_position_register(x.position_register)
             if x.offset == 0:
                 txt += "%s = input_p;" % pos_str

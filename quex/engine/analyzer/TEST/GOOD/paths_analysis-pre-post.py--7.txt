@@ -1,27 +1,27 @@
 init-state = 0
 00000 
-     == 'a' ==> 00001
-     == 'b' ==> 00005
+     == a ==> 00001
+     == b ==> 00005
     
 00001 A(1,pre=1), S3
-     == 'a' ==> 00001
-     == 'd' ==> 00002
+     == a ==> 00001
+     == d ==> 00002
     
 00002 S4
-     == 'd' ==> 00002
-     == 'e' ==> 00003
+     == d ==> 00002
+     == e ==> 00003
     
 00003 S5
-     == 'f' ==> 00004
+     == f ==> 00004
     
 00004 A(3,pre=3,R3), A(4,pre=4,R4), A(5,pre=5,R5)
     
 00005 A(2,pre=2)
-     == 'c' ==> 00006
+     == c ==> 00006
     
 00006 S3
-     == 'c' ==> 00006
-     == 'd' ==> 00002
+     == c ==> 00006
+     == d ==> 00002
     
 
 State 0:
@@ -43,10 +43,10 @@ pos = lexeme_start_p + 1;  goto Failure;
 State 2:
   .entry:
     .from 1:
-        if 'PreContext_1': position[PostContext_1]  = input_p;
-        if 'PreContext_3': position[PostContext_3]  = input_p;
+        if PreContext_1: position[PostContext_1]  = input_p;
+        if PreContext_3: position[PostContext_3]  = input_p;
     .from 2: 
-    .from 6: if 'PreContext_3': position[PostContext_3]  = input_p;
+    .from 6: if PreContext_3: position[PostContext_3]  = input_p;
 
 .drop_out:
 on last_acceptance:
@@ -93,7 +93,7 @@ pos = lexeme_start_p + 1;  goto Failure;
 
 State 6:
   .entry:
-    .from 5: if 'PreContext_2': position[PostContext_2]  = input_p;
+    .from 5: if PreContext_2: position[PostContext_2]  = input_p;
     .from 6: 
 
 .drop_out:
@@ -106,10 +106,10 @@ pos = lexeme_start_p + 1;  goto Failure;
 State 2:
   .entry:
     .from 1:
-        if 'PreContext_1': position[PostContext_0]  = input_p;
-        if 'PreContext_3': position[PostContext_2]  = input_p;
+        if PreContext_1: position[PostContext_0]  = input_p;
+        if PreContext_3: position[PostContext_2]  = input_p;
     .from 2: 
-    .from 6: if 'PreContext_3': position[PostContext_2]  = input_p;
+    .from 6: if PreContext_3: position[PostContext_2]  = input_p;
 
 .drop_out:
 on last_acceptance:
@@ -148,7 +148,7 @@ case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 State 6:
   .entry:
-    .from 5: if 'PreContext_2': position[PostContext_1]  = input_p;
+    .from 5: if PreContext_2: position[PostContext_1]  = input_p;
     .from 6: 
 
 .drop_out:

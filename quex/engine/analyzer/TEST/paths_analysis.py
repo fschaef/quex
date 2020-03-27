@@ -3,7 +3,7 @@
 import os
 import sys
 sys.path.insert(0, "./")
-from   .track_analysis                                         import choice_str, \
+from   track_analysis                                         import choice_str, \
                                                                      pattern_list_db, \
                                                                      choice
 import help

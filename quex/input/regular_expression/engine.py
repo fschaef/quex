@@ -65,6 +65,7 @@ import quex.engine.state_machine.edit_distance.pseudo_damerau  as pseudo_damerau
 import quex.engine.codec_db.unicode.case_fold_parser           as ucs_case_fold
 
 from   quex.engine.misc.interval_handling  import Interval, NumberSet, NumberSet_All
+from   quex.engine.misc.tools              import quex_chr
 import quex.engine.misc.error              as     error
 from   quex.engine.misc.unistream          import UniStream
 from   quex.engine.misc.file_operations    import read_between_positions
@@ -896,7 +897,7 @@ def __snap_nucleotide_expresssion(stream, PatternDict, Name, NucleotideSet, Nucl
 
     if not NucleotideSet.is_superset(all_set):
         error.log("DNA pattern contains nucletoide bases beyond the admissible range.\n"
-                  "Use only: %s." % ", ".join(chr(x) for x in NucleotideSet.get_number_list()),
+                  "Use only: '%s'." % ", ".join(quex_chr(x) for x in NucleotideSet.get_number_list()),
                   stream)
     dfa.replace_triggers(NucleotidDb)
     return dfa

@@ -1,5 +1,6 @@
-from quex.engine.misc.quex_enum  import QuexEnum
-from quex.DEFINITIONS            import QUEX_PATH
+from   quex.engine.misc.quex_enum  import QuexEnum
+from   quex.DEFINITIONS            import QUEX_PATH
+from   quex.constants              import INTEGER_MAX
 
 from   itertools   import islice, combinations
 import functools
@@ -11,6 +12,22 @@ from   enum import auto
 
 def cmp(A, B):
     return (A>B)-(A<B)
+
+def quex_chr(x):
+    return     "-oo"              if x == - INTEGER_MAX   \
+           else "oo"              if x == INTEGER_MAX - 1 \
+           else "' '"             if x == ord(' ') \
+           else "\\t"             if x == ord('\t') \
+           else "\\n"             if x == ord('\n') \
+           else "\\b"             if x == ord('\b') \
+           else "\\f"             if x == ord('\f') \
+           else "\\r"             if x == ord('\r') \
+           else "\\a"             if x == ord('\a') \
+           else "\\v"             if x == ord('\v') \
+           else "\\%04X" % x      if x >= 0xD800 and x < 0xE000 \
+           else "%s"     % chr(x) if x >= 32 and x < 0x110000 \
+           else "\\%s"   % x      
+
 
 def r_enumerate(x):
     """Reverse enumeration."""

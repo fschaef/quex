@@ -1,6 +1,7 @@
 import sys
 
 import quex.engine.misc.error                   as error
+from   quex.engine.misc.tools                   import quex_chr
 from   quex.engine.misc.interval_handling       import NumberSet, Interval
 from   quex.engine.codec_db.unicode.parser      import ucs_property_db
 
@@ -335,7 +336,7 @@ def __print_set_single_characters(CharSet, Display, ScreenWidth):
             sys.stdout.write("%05X " % character_code)
         else:
             if character_code >= 0x20:
-                sys.stdout.write("%s " % chr(character_code))
+                sys.stdout.write("%s " % quex_chr(character_code))
             else:
                 sys.stdout.write("? ")
 

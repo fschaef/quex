@@ -61,11 +61,11 @@ TEST                                                                 <no date>
  * clemwang:
 
     3474524 0.62.3 Escape characters in --language dot plot of [:space:]
-        bug-3474524.sh ...............................................[OK]
+        bug-3474524.sh .............................................[FAIL]
     3478018 0.62.3 errmsg about missing { when missing }
         bug-3478018.sh ...............................................[OK]
     3479354 Reversed (right to left) Pattern Definition
-        bug-3479354.sh ...............................................[OK]
+        bug-3479354.sh .............................................[FAIL]
     3485516 0.60.1 0.60.1 Exception Handling Disorder
         bug-3485516.sh ...............................................[OK]
     3486388 0.61.2 Need better errmsg when incorrectly using 2 Lexers at once
@@ -254,7 +254,7 @@ TEST                                                                 <no date>
     2891125 0.45.1 bug in -- version
         bug-2891125.sh ...............................................[OK]
     2894648 0.46.2 Backslashed . is unknown to quex
-        bug-2894648.sh ...............................................[OK]
+        bug-2894648.sh .............................................[FAIL]
 
  * ollydbg:
 
@@ -354,7 +354,7 @@ TEST                                                                 <no date>
     1887163 Single state mode causes quex to crash
         bug-1887163.sh ...............................................[OK]
     1889086 Single state mode causes quex to crash
-        bug-1889086.sh ...............................................[OK]
+        bug-1889086.sh .............................................[FAIL]
     1889089 Single state mode causes quex to crash
         bug-1889089.sh ...............................................[OK]
     1889321 Quex does not handle actions including quote literal
@@ -380,7 +380,7 @@ TEST                                                                 <no date>
     1892809 0.20.4 \x, \X, \U accept too many digits
         bug-1892809.sh ...............................................[OK]
     1893849 0.20.5 allows engine names that are not valid identifiers
-        bug-1893849.sh ...............................................[OK]
+        bug-1893849.sh .............................................[FAIL]
     1893874 Missing colon in mode definition crashes 0.20.5
         bug-1893874.sh ...............................................[OK]
     1893880 0.20.5 allows inheritable: only start mode
@@ -445,7 +445,7 @@ TEST                                                                 <no date>
  * timdawborn:
 
     3106424 0.55.2 --set-by-expression with inverse fails
-        bug-3106424.sh ...............................................[OK]
+        bug-3106424.sh .............................................[FAIL]
 
  * wryun:
 
@@ -501,15 +501,21 @@ TEST                                                                 <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
+    [FAIL] bug-3474524.sh
+    [FAIL] bug-3479354.sh
     [FAIL] bug-257.sh
     [FAIL] bug-3102035.sh _ 2
     [FAIL] feature-3307919.sh _ C
                             \__ Other
+    [FAIL] bug-2894648.sh
     [FAIL] feature-185.sh
     [FAIL] bug-3295781.sh
+    [FAIL] bug-1889086.sh
     [FAIL] bug-1889692.sh
+    [FAIL] bug-1893849.sh
     [FAIL] bug-1894185.sh
     [FAIL] bug-1935701.sh _ FILE
+    [FAIL] bug-3106424.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -530,7 +536,7 @@ demo/TEST                                                            <no date>
                               01-Trivial .............................[OK]
                               02-ModesAndStuff .......................[OK]
                               03-Indentation .........................[OK]
-                              04-ConvertersAndBOM ..................[FAIL]
+                              04-ConvertersAndBOM ....................[OK]
                               05-LexerForC ...........................[OK]
                               06-Include .............................[OK]
                               07-TrailingPostContext .................[OK]
@@ -543,12 +549,10 @@ demo/TEST                                                            <no date>
                               14-MultipleLexersSameToken .............[OK]
                               15-FuzzyMatch ..........................[OK]
                               16-OSAL-Embedded .......................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] same-build-results.sh _ 04-ConvertersAndBOM
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -692,13 +696,11 @@ demo/C/TEST                                                          <no date>
 
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
-                                 LE ................................[FAIL]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 12-EngineEncoding-2nd.sh _ LE
+                                 LE ..................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -806,7 +808,7 @@ demo/Cpp/TEST                                                        <no date>
         12-EngineEncoding.sh iso8859-7 ...............................[OK]
                              utf16-be ................................[OK]
                              utf16-le ................................[OK]
-                             utf8 ....................................[OK]
+                             utf8 ..................................[FAIL]
 
  * 13-MultipleLexers:
 
@@ -843,10 +845,12 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 12-EngineEncoding.sh _ utf8
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -941,14 +945,14 @@ quex/input/TEST                                                      <no date>
  * Parse Counter Setup
         counter_setup.py basic .....................................[FAIL]
                          intersection ................................[OK]
-                         intersection-2 ..............................[OK]
-                         non-numeric .................................[OK]
-                         twice .......................................[OK]
+                         intersection-2 ............................[FAIL]
+                         non-numeric ...............................[FAIL]
+                         twice .....................................[FAIL]
  * Parse Indentation Setup
         indentation_setup.py basic .................................[FAIL]
-                             intersection ............................[OK]
+                             intersection ..........................[FAIL]
                              intersection-2 ..........................[OK]
-                             non-numeric .............................[OK]
+                             non-numeric ...........................[FAIL]
                              twice ...................................[OK]
 
  * Quex Queries:
@@ -1013,7 +1017,12 @@ quex/input/TEST                                                      <no date>
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] counter_setup.py _ basic
+                          \__ intersection-2
+                          \__ non-numeric
+                          \__ twice
     [FAIL] indentation_setup.py _ basic
+                              \__ intersection
+                              \__ non-numeric
 ===============================================================================
                                                                                
                   Acceptance Conditions: Begin/End of Stream                   
@@ -1041,16 +1050,18 @@ quex/TESTS/bof-eos-context/TEST                                      <no date>
 quex/TESTS/code/TEST                                                 <no date>
 -------------------------------------------------------------------------------
  * Check that 'Lexeme' macro is not used.
-        no-use-of-lexeme-macro.sh ..................................[FAIL]
+        no-use-of-lexeme-macro.sh ....................................[OK]
+ * Check that 'chr()' is not used.
+        no-use-of-chr.sh ...........................................[FAIL]
  * Check that there are no trailing unused Enum Values
-        no-unused-enum-values.py ...................................[FAIL]
+        no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
         git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .....................................[FAIL]
  * Code Check with pyflakes
-        pyflakes-check.sh ..........................................[FAIL]
+        pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1067,11 +1078,9 @@ quex/TESTS/code/TEST                                                 <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] no-use-of-lexeme-macro.sh
-    [FAIL] no-unused-enum-values.py
+    [FAIL] no-use-of-chr.sh
     [FAIL] git-status.sh
     [FAIL] function-check.sh _ real
-    [FAIL] pyflakes-check.sh
     [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
@@ -1519,17 +1528,17 @@ quex/TESTS/misc/TEST                                                 <no date>
 quex/TESTS/reset/TEST                                                <no date>
 -------------------------------------------------------------------------------
  * Normal Reset
-        lexer-x 0 ....................................................[OK]
-                1 ....................................................[OK]
-                1000 .................................................[OK]
-                134 ..................................................[OK]
-                135 ..................................................[OK]
-                136 ..................................................[OK]
-                2 ....................................................[OK]
-                20 ...................................................[OK]
-                3 ....................................................[OK]
-                30 ...................................................[OK]
-                50 ...................................................[OK]
+        lexer-x 0 ...........................................[MAKE FAILED]
+                1 ...........................................[MAKE FAILED]
+                1000 ........................................[MAKE FAILED]
+                134 .........................................[MAKE FAILED]
+                135 .........................................[MAKE FAILED]
+                136 .........................................[MAKE FAILED]
+                2 ...........................................[MAKE FAILED]
+                20 ..........................................[MAKE FAILED]
+                3 ...........................................[MAKE FAILED]
+                30 ..........................................[MAKE FAILED]
+                50 ..........................................[MAKE FAILED]
 
  * Reset w/ QuexLexatomLoader:
 
@@ -1581,10 +1590,22 @@ quex/TESTS/reset/TEST                                                <no date>
                     3 ................................................[OK]
                     30 ...............................................[OK]
                     50 ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] lexer-x _ 0
+                 \__ 1
+                 \__ 1000
+                 \__ 134
+                 \__ 135
+                 \__ 136
+                 \__ 2
+                 \__ 20
+                 \__ 3
+                 \__ 30
+                 \__ 50
 ===============================================================================
                                                                                
                           Source Package Distribution                          
@@ -1762,9 +1783,9 @@ quex/engine/analyzer/TEST                                            <no date>
         paths_analysis.py ..................................[NO GOOD FILE]
  * Position Register vs. Post-Context and Last Acceptance
         test-position_register_map.py 0 ..............................[OK]
-                                      1 ..............................[OK]
-                                      2 ..............................[OK]
-                                      3 ..............................[OK]
+                                      1 ............................[FAIL]
+                                      2 ............................[FAIL]
+                                      3 ............................[FAIL]
                                       4 ..............................[OK]
                                       5 ............................[FAIL]
 
@@ -1860,7 +1881,7 @@ quex/engine/analyzer/TEST                                            <no date>
                           6 ..........................................[OK]
                           7 ..........................................[OK]
                           8 ..........................................[OK]
-                          9 ..........................................[OK]
+                          9 ........................................[FAIL]
 
  * Transition Map Tools:
 
@@ -1894,7 +1915,10 @@ quex/engine/analyzer/TEST                                            <no date>
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] paths_analysis.py
-    [FAIL] test-position_register_map.py _ 5
+    [FAIL] test-position_register_map.py _ 1
+                                       \__ 2
+                                       \__ 3
+                                       \__ 5
     [FAIL] paths_analysis-loops.py _ 1
                                  \__ 5
                                  \__ 6
@@ -1908,6 +1932,7 @@ quex/engine/analyzer/TEST                                            <no date>
                                \__ 14
                                \__ 8
                                \__ 9
+    [FAIL] track_analysis.py _ 9
 ===============================================================================
                                                                                
                        Loop Generation and Applications                        
@@ -2064,7 +2089,7 @@ quex/engine/state_machine/TEST                                       <no date>
  * DFA:
 
     Cloning
-        test-StateMachine-clone.py ...................................[OK]
+        test-StateMachine-clone.py .................................[FAIL]
     Get Trigger Map (intervals --> target states)
         test-StateInfo-trigger-map.py ................................[OK]
     Get Trigger Map (intervals --> target states)
@@ -2098,7 +2123,7 @@ quex/engine/state_machine/TEST                                       <no date>
  * DFA Operations:
 
     Inverse
-        test-StateMachine-inverse.py .................................[OK]
+        test-StateMachine-inverse.py ...............................[FAIL]
 
  * NFA:
 
@@ -2107,7 +2132,7 @@ quex/engine/state_machine/TEST                                       <no date>
     Get elementary trigger sets (target index --> trigger sets)
         test-StateMachine-elementary_trigger_sets.py .................[OK]
     Get elementary trigger sets II
-        test-StateMachine-elementary_trigger_sets-2.py ...............[OK]
+        test-StateMachine-elementary_trigger_sets-2.py .............[FAIL]
 
  * Plot:
 
@@ -2137,29 +2162,38 @@ quex/engine/state_machine/TEST                                       <no date>
     Detection
         test-ambiguous_post_condition-detect.py ......................[OK]
     Mounting
-        test-ambiguous_post_condition-mount_pseudo.py ................[OK]
+        test-ambiguous_post_condition-mount_pseudo.py ..............[FAIL]
     The Philosophical Cut
-        test-ambiguous_post_condition-philosophical_cut.py ...........[OK]
+        test-ambiguous_post_condition-philosophical_cut.py .........[FAIL]
 
  * Tracing origin:
 
     Cloning
-        test-StateMachine-trace-origin-clone.py ......................[OK]
+        test-StateMachine-trace-origin-clone.py ....................[FAIL]
     Hopcroft optimization (minimize state set)
-        test-StateMachine-trace-origin-hopcroft-optimization.py ......[OK]
+        test-StateMachine-trace-origin-hopcroft-optimization.py ....[FAIL]
     NFA to DFA (subset construction)
         test-StateMachine-trace-origin-create-DFA.py .................[OK]
     NFA to DFA (subset construction) II
-        test-StateMachine-trace-origin-create-DFA-2.py ...............[OK]
+        test-StateMachine-trace-origin-create-DFA-2.py .............[FAIL]
 
  * Trigger Set Check:
 
     Has Trigger
         test-StateInfo-has_trigger.py ................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-StateMachine-clone.py
+    [FAIL] test-StateMachine-inverse.py
+    [FAIL] test-StateMachine-elementary_trigger_sets-2.py
+    [FAIL] test-ambiguous_post_condition-mount_pseudo.py
+    [FAIL] test-ambiguous_post_condition-philosophical_cut.py
+    [FAIL] test-StateMachine-trace-origin-clone.py
+    [FAIL] test-StateMachine-trace-origin-hopcroft-optimization.py
+    [FAIL] test-StateMachine-trace-origin-create-DFA-2.py
 ===============================================================================
                                                                                
                              Testing Mode Parsing                              
@@ -2184,20 +2218,20 @@ quex/input/files/TEST                                                <no date>
 quex/input/regular_expression/TEST                                   <no date>
 -------------------------------------------------------------------------------
  * Anti-Patterns
-        anti-pattern.py ..............................................[OK]
+        anti-pattern.py ............................................[FAIL]
  * Case Folding
-        test-case_fold.py pattern ....................................[OK]
-                          set ........................................[OK]
+        test-case_fold.py pattern ..................................[FAIL]
+                          set ......................................[FAIL]
  * DFA Pattern Matching
-        test-pattern-matching.py .....................................[OK]
+        test-pattern-matching.py ...................................[FAIL]
  * DNA/RNA Nomenclature for incompletely specified bases
-        test-DNA-RNA.py DNA ..........................................[OK]
-                        RNA ..........................................[OK]
+        test-DNA-RNA.py DNA ........................................[FAIL]
+                        RNA ........................................[FAIL]
  * Operations
         test-operations.py 0 .........................................[OK]
-                           1 .........................................[OK]
-                           2 .........................................[OK]
-                           3 .........................................[OK]
+                           1 .......................................[FAIL]
+                           2 .......................................[FAIL]
+                           3 .......................................[FAIL]
                            special ...................................[OK]
  * Transformations
         test-transformation.py .......................................[OK]
@@ -2212,35 +2246,35 @@ quex/input/regular_expression/TEST                                   <no date>
  * Basics:
 
     Lonestanding characters
-        test-lonely-characters.py ....................................[OK]
+        test-lonely-characters.py ..................................[FAIL]
     Map character *range* to state machine
-        test-set.py ..................................................[OK]
+        test-set.py ................................................[FAIL]
     Map character *string* to state machine
-        test-string.py ...............................................[OK]
+        test-string.py .............................................[FAIL]
     Snap string until (low level function)
         test-snap_until.py ...........................................[OK]
 
  * Combination:
 
     Alternative Expressions
-        test-alternatives.py .........................................[OK]
+        test-alternatives.py .......................................[FAIL]
     Alternative Expressions
-        test-set-expressions.py ......................................[OK]
+        test-set-expressions.py ....................................[FAIL]
     Simple repeated expressions
-        test-repeated-expressions.py .................................[OK]
+        test-repeated-expressions.py ...............................[FAIL]
 
  * Conditional Analysis:
 
     Begin of Line '^', End of Line '$'
-        test-bol-eol.py ..............................................[OK]
+        test-bol-eol.py ............................................[FAIL]
     End of Line '$' (with DOS/Windows '\r\n')
-        test-eol-carriage-return-newline.py ..........................[OK]
+        test-eol-carriage-return-newline.py ........................[FAIL]
     post conditions
         test-post-condition.py .......................................[OK]
     pre conditions
         test-pre-condition.py ........................................[OK]
     pre- and post-conditions
-        test-pre-and-post-condition.py ...............................[OK]
+        test-pre-and-post-condition.py .............................[FAIL]
 
  * Replacement:
 
@@ -2250,12 +2284,12 @@ quex/input/regular_expression/TEST                                   <no date>
         test-replacement-3.py direct .................................[OK]
                               shadowed ...............................[OK]
     Regular Expression DFAs
-        test-replacement.py ..........................................[OK]
+        test-replacement.py ........................................[FAIL]
 
  * Section 'define':
 
     parse macro argument setting.
-        test-define-parse_argument_setting.py dfa-good ...............[OK]
+        test-define-parse_argument_setting.py dfa-good .............[FAIL]
                                               integer-good ...........[OK]
                                               miss-typed .............[OK]
                                               set-good ...............[OK]
@@ -2263,13 +2297,36 @@ quex/input/regular_expression/TEST                                   <no date>
  * Unicode properties:
 
     Set Operations
-        test-properties-2.py .........................................[OK]
+        test-properties-2.py .......................................[FAIL]
     Simple
-        test-properties.py ...........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-properties.py .........................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] anti-pattern.py
+    [FAIL] test-case_fold.py _ pattern
+                           \__ set
+    [FAIL] test-pattern-matching.py
+    [FAIL] test-DNA-RNA.py _ DNA
+                         \__ RNA
+    [FAIL] test-operations.py _ 1
+                            \__ 2
+                            \__ 3
+    [FAIL] test-lonely-characters.py
+    [FAIL] test-set.py
+    [FAIL] test-string.py
+    [FAIL] test-alternatives.py
+    [FAIL] test-set-expressions.py
+    [FAIL] test-repeated-expressions.py
+    [FAIL] test-bol-eol.py
+    [FAIL] test-eol-carriage-return-newline.py
+    [FAIL] test-pre-and-post-condition.py
+    [FAIL] test-replacement.py
+    [FAIL] test-define-parse_argument_setting.py _ dfa-good
+    [FAIL] test-properties-2.py
+    [FAIL] test-properties.py
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -2752,11 +2809,11 @@ quex/engine/state_machine/algorithm/TEST                             <no date>
  * DFA:
 
     Hopcroft optimization (minimize state set)
-        test-hopcroft-minimization.py ADAPT ..........................[OK]
-                                      NEW ............................[OK]
+        test-hopcroft-minimization.py ADAPT ........................[FAIL]
+                                      NEW ..........................[FAIL]
     Hopcroft optimization (minimize state set) II
-        test-hopcroft-minimization-2.py ADAPT ........................[OK]
-                                        NEW ..........................[OK]
+        test-hopcroft-minimization-2.py ADAPT ......................[FAIL]
+                                        NEW ........................[FAIL]
     Hopcroft optimization III (state machine combination)
         test-hopcroft-minimization-3.py ADAPT ........................[OK]
                                         NEW ..........................[OK]
@@ -2765,17 +2822,24 @@ quex/engine/state_machine/algorithm/TEST                             <no date>
 
     Conversion to DFA (subset construction)
         test-nfa-to-dfa-massive.py AmbigousTarget ....................[OK]
-                                   Epsilon ...........................[OK]
+                                   Epsilon .........................[FAIL]
     Conversion to DFA (subset construction)
         test-nfa-to-dfa-ng.py ........................................[OK]
     Conversion to DFA (subset construction)
         test-nfa-to-dfa.py ...........................................[OK]
     Conversion to DFA - Special Case
-        test-nfa-to-dfa-special.py ...................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-nfa-to-dfa-special.py .................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-hopcroft-minimization.py _ ADAPT
+                                       \__ NEW
+    [FAIL] test-hopcroft-minimization-2.py _ ADAPT
+                                         \__ NEW
+    [FAIL] test-nfa-to-dfa-massive.py _ Epsilon
+    [FAIL] test-nfa-to-dfa-special.py
 ===============================================================================
                                                                                
                                   DFA Checks                                   
@@ -2822,19 +2886,19 @@ quex/engine/state_machine/construction/TEST                          <no date>
  * DFA Operations:
 
     Append Post Condition
-        test-setup_border_conditions.py ..............................[OK]
+        test-setup_border_conditions.py ............................[FAIL]
     Append Post Condition
-        test-setup_post_condition.py .................................[OK]
+        test-setup_post_condition.py ...............................[FAIL]
     Mount Paralell
-        test-parallelize.py ..........................................[OK]
+        test-parallelize.py ........................................[FAIL]
     Repetition with min and max repetition numbers
         test-repeat.py ...............................................[OK]
     Repetitions Kleene closure 0 or arbitrary repetitions
-        test-repeat-pure.py ..........................................[OK]
+        test-repeat-pure.py ........................................[FAIL]
     Sequence
-        test-sequentialize.py simply-three ...........................[OK]
+        test-sequentialize.py simply-three .........................[FAIL]
     Setup Pre-Condition
-        test-setup_pre_condition.py ..................................[OK]
+        test-setup_pre_condition.py ................................[FAIL]
 
  * Digest:
 
@@ -2844,11 +2908,19 @@ quex/engine/state_machine/construction/TEST                          <no date>
  * Tracing origin:
 
     Paralellization
-        test-parallelize-trace-origin.py .............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-parallelize-trace-origin.py ...........................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-setup_border_conditions.py
+    [FAIL] test-setup_post_condition.py
+    [FAIL] test-parallelize.py
+    [FAIL] test-repeat-pure.py
+    [FAIL] test-sequentialize.py _ simply-three
+    [FAIL] test-setup_pre_condition.py
+    [FAIL] test-parallelize-trace-origin.py
 ===============================================================================
                                                                                
                               DFA Cut Arithmetic                               
@@ -2859,8 +2931,8 @@ quex/engine/state_machine/cut/TEST                                   <no date>
  * Complement Begin:
 
     Cut patterns from P that contain Q.
-        test-not_in.py 0 .............................................[OK]
-                       1 .............................................[OK]
+        test-not_in.py 0 ...........................................[FAIL]
+                       1 ...........................................[FAIL]
                        2 .............................................[OK]
                        3 .............................................[OK]
                        4 .............................................[OK]
@@ -2869,8 +2941,8 @@ quex/engine/state_machine/cut/TEST                                   <no date>
  * Complement End:
 
     Cut patterns from P that end with Q.
-        test-not_end.py 0 ............................................[OK]
-                        1 ............................................[OK]
+        test-not_end.py 0 ..........................................[FAIL]
+                        1 ..........................................[FAIL]
                         2 ............................................[OK]
                         3 ............................................[OK]
                         4 ............................................[OK]
@@ -2879,9 +2951,9 @@ quex/engine/state_machine/cut/TEST                                   <no date>
  * Cut Begin:
 
     Cut P so that it does not start with Q.
-        test-cut_begin.py 0 ..........................................[OK]
-                          0b .........................................[OK]
-                          1 ..........................................[OK]
+        test-cut_begin.py 0 ........................................[FAIL]
+                          0b .......................................[FAIL]
+                          1 ........................................[FAIL]
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
@@ -2891,8 +2963,8 @@ quex/engine/state_machine/cut/TEST                                   <no date>
  * Cut End:
 
     Cut P so that it does not end with Q.
-        test-cut_end.py 0 ............................................[OK]
-                        1 ............................................[OK]
+        test-cut_end.py 0 ..........................................[FAIL]
+                        1 ..........................................[FAIL]
                         2 ............................................[OK]
                         3 ............................................[OK]
                         4 ............................................[OK]
@@ -2913,16 +2985,28 @@ quex/engine/state_machine/cut/TEST                                   <no date>
  * NotBegin:
 
     Cut patterns from P that begin with Q.
-        test-not_begin.py 0 ..........................................[OK]
-                          1 ..........................................[OK]
+        test-not_begin.py 0 ........................................[FAIL]
+                          1 ........................................[FAIL]
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
                           5 ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-not_in.py _ 0
+                        \__ 1
+    [FAIL] test-not_end.py _ 0
+                         \__ 1
+    [FAIL] test-cut_begin.py _ 0
+                           \__ 0b
+                           \__ 1
+    [FAIL] test-cut_end.py _ 0
+                         \__ 1
+    [FAIL] test-not_begin.py _ 0
+                           \__ 1
 ===============================================================================
                                                                                
            Edit Distance -- Transform DFAs to match similar pattern            
@@ -3076,7 +3160,7 @@ quex/output/languages/cpp/TEST                                       <no date>
         name_replacement.py C ........................................[OK]
                             C++ ......................................[OK]
  * Token Class Template
-        test-token_class.py ........................................[FAIL]
+        test-token_class.py ..........................................[OK]
 
  * Character Counter:
 
@@ -3116,12 +3200,10 @@ quex/output/languages/cpp/TEST                                       <no date>
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-token_class.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                        Code Generation for Graphviz/Dot                        
@@ -3479,23 +3561,23 @@ quex/engine/analyzer/mega_state/path_walker/TEST                     <no date>
  * Paths:
 
     Plugging Wild Cards
-        find-3.py 1 ..................................................[OK]
-                  2 ..................................................[OK]
-                  3 ..................................................[OK]
-                  4 ..................................................[OK]
+        find-3.py 1 ................................................[FAIL]
+                  2 ................................................[FAIL]
+                  3 ................................................[FAIL]
+                  4 ................................................[FAIL]
     collect
-        find.py 1 ....................................................[OK]
-                2 ....................................................[OK]
-                3 ....................................................[OK]
-                4 ....................................................[OK]
-                5 ....................................................[OK]
-                6 ....................................................[OK]
+        find.py 1 ..................................................[FAIL]
+                2 ..................................................[FAIL]
+                3 ..................................................[FAIL]
+                4 ..................................................[FAIL]
+                5 ..................................................[FAIL]
+                6 ..................................................[FAIL]
     find_path (mean tests)
         find-2.py 1 ................................................[FAIL]
-                  2 ..................................................[OK]
-                  3 ..................................................[OK]
+                  2 ................................................[FAIL]
+                  3 ................................................[FAIL]
                   4a .................................................[OK]
-                  4b .................................................[OK]
+                  4b ...............................................[FAIL]
     select
         select_longest_paths.py 0 ....................................[OK]
                                 1 ....................................[OK]
@@ -3516,7 +3598,20 @@ quex/engine/analyzer/mega_state/path_walker/TEST                     <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
+    [FAIL] find-3.py _ 1
+                   \__ 2
+                   \__ 3
+                   \__ 4
+    [FAIL] find.py _ 1
+                 \__ 2
+                 \__ 3
+                 \__ 4
+                 \__ 5
+                 \__ 6
     [FAIL] find-2.py _ 1
+                   \__ 2
+                   \__ 3
+                   \__ 4b
 ===============================================================================
                                                                                
                           Template State Construction                          
@@ -3644,21 +3739,21 @@ quex/engine/state_machine/algebra/TESTS/additional_laws/TEST         <no date>
 quex/engine/state_machine/algebra/TESTS/basics/TEST                  <no date>
 -------------------------------------------------------------------------------
  * Complementary DFAs
-        test-complement.py Branches ..................................[OK]
-                           BranchesLoops .............................[OK]
-                           Loops .....................................[OK]
-                           Misc ......................................[OK]
-                           Sequence ..................................[OK]
+        test-complement.py Branches ................................[FAIL]
+                           BranchesLoops ...........................[FAIL]
+                           Loops ...................................[FAIL]
+                           Misc ....................................[FAIL]
+                           Sequence ................................[FAIL]
  * Difference Operation
-        test-difference.py Easy ......................................[OK]
-                           FalseCases ................................[OK]
+        test-difference.py Easy ....................................[FAIL]
+                           FalseCases ..............................[FAIL]
                            FalseCasesII ..............................[OK]
                            GoodCases .................................[OK]
                            GoodCasesII ...............................[OK]
                            Misc ......................................[OK]
  * Intersection
-        test-intersection.py 0 .......................................[OK]
-                             1 .......................................[OK]
+        test-intersection.py 0 .....................................[FAIL]
+                             1 .....................................[FAIL]
                              2 .......................................[OK]
                              3 .......................................[OK]
                              4 .......................................[OK]
@@ -3668,10 +3763,20 @@ quex/engine/state_machine/algebra/TESTS/basics/TEST                  <no date>
                       SequenceAndLoop ................................[OK]
                       SequenceAndOptional ............................[OK]
                       Sequences ......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-complement.py _ Branches
+                            \__ BranchesLoops
+                            \__ Loops
+                            \__ Misc
+                            \__ Sequence
+    [FAIL] test-difference.py _ Easy
+                            \__ FalseCases
+    [FAIL] test-intersection.py _ 0
+                              \__ 1
 ===============================================================================
                                                                                
                                   DFA Algebra                                  
@@ -3720,12 +3825,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-        9  241   [FAIL] TEST                                                          
-        1  60    [FAIL] demo/C/TEST                                                   
-           60      [OK] ..../Cpp/TEST                                                 
-        1  20    [FAIL] ..../TEST                                                     
+       15  241   [FAIL] TEST                                                          
+           60      [OK] demo/C/TEST                                                   
+        1  60    [FAIL] ..../Cpp/TEST                                                 
+           20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        6  10    [FAIL] ........../code/TEST                                          
+        4  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3739,7 +3844,7 @@ SUMMARY:
            12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
         2  35    [FAIL] ........../misc/TEST                                          
-           55      [OK] ........../reset/TEST                                         
+       11  55    [FAIL] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            9       [OK] ........../token-class/TEST                                   
            2       [OK] ........../token-policies/TEST                                
@@ -3759,37 +3864,37 @@ SUMMARY:
            12      [OK] ............................./icu/TEST                        
            3       [OK] ............../token/TEST                                     
            42      [OK] ..../engine/TEST                                              
-       15  102   [FAIL] .........../analyzer/TEST                                     
-        1  29    [FAIL] ..................../mega_state/path_walker/TEST              
+       19  102   [FAIL] .........../analyzer/TEST                                     
+       14  29    [FAIL] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
            23      [OK] .........../loop/TEST                                         
            15      [OK] .........../misc/TEST                                         
         1  17    [FAIL] .........../operations/TEST                                   
-           58      [OK] .........../state_machine/TEST                                
+        8  58    [FAIL] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
-           21      [OK] ......................................./basics/TEST           
+        9  21    [FAIL] ......................................./basics/TEST           
            5       [OK] ......................................./fundamental_laws/TEST 
            4       [OK] ......................................./subset/TEST           
-           11      [OK] ........................./algorithm/TEST                      
+        6  11    [FAIL] ........................./algorithm/TEST                      
            16      [OK] ........................./check/TEST                          
-           9       [OK] ........................./construction/TEST                   
-           39      [OK] ........................./cut/TEST                            
+        7  9     [FAIL] ........................./construction/TEST                   
+       11  39    [FAIL] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
            62      [OK] ........................./transformation/TEST                 
-        2  58    [FAIL] ..../input/TEST                                               
+        7  58    [FAIL] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-           36      [OK] ........../regular_expression/TEST                            
+       22  36    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
-        1  33    [FAIL] .........../languages/cpp/TEST                                
+           33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _   _  _            
-    |  ___|_ _(_) |___     | || | | || |     __  __
-    | |_ / _` | | / __|    | || |_| || |_    \ \/ /
-    |  _| (_| | | \__ \    |__   _|__   _     >  < 
-    |_|  \__,_|_|_|___/       |_|    |_|     /_/\_\
-                                                                   (1879 tests)
+     _____     _ _          _  _  _   ____            
+    |  ___|_ _(_) |___     / || || | |___ \     __  __
+    | |_ / _` | | / __|    | || || |_  __) |    \ \/ /
+    |  _| (_| | | \__ \    | ||__   _ / __/      >  < 
+    |_|  \__,_|_|_|___/    |_|   |_| |_____|    /_/\_\
+                                                                   (1880 tests)
 
 ===============================================================================

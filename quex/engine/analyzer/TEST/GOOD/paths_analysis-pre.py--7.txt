@@ -1,21 +1,21 @@
 init-state = 0
 00000 
-     == 'a' ==> 00001
-     == 'b' ==> 00005
+     == a ==> 00001
+     == b ==> 00005
     
 00001 A(1,pre=bol, pre=bos)
-     == 'b' ==> 00002
+     == b ==> 00002
     
 00002 
-     == 'c' ==> 00003
+     == c ==> 00003
     
 00003 
-     == 'd' ==> 00004
+     == d ==> 00004
     
 00004 A(2)
     
 00005 A(1,pre=bol, pre=bos)
-     == 'c' ==> 00003
+     == c ==> 00003
     
 
 State 0:
@@ -35,7 +35,7 @@ pos = lexeme_start_p + 1;  goto Failure;
 
 State 2:
   .entry:
-    .from 1: if 'BeginOfLine': if 'BeginOfStream': position[PostContext_1]  = input_p;
+    .from 1: if BeginOfLine: if BeginOfStream: position[PostContext_1]  = input_p;
 
 .drop_out:
 if BEGIN_OF_LINE: if BEGIN_OF_STREAM: pos -= 1;  goto Pattern1;
@@ -44,7 +44,7 @@ pos = lexeme_start_p + 1;  goto Failure;
 State 3:
   .entry:
     .from 2: 
-    .from 5: if 'BeginOfLine': if 'BeginOfStream': position[PostContext_1]  = input_p;
+    .from 5: if BeginOfLine: if BeginOfStream: position[PostContext_1]  = input_p;
 
 .drop_out:
 if BEGIN_OF_LINE: if BEGIN_OF_STREAM: pos = position[PostContext_1] ; goto Pattern1;
@@ -96,7 +96,7 @@ State 5:
 
 State 2:
   .entry:
-    .from 1: if 'BeginOfLine': if 'BeginOfStream': position[PostContext_0]  = input_p;
+    .from 1: if BeginOfLine: if BeginOfStream: position[PostContext_0]  = input_p;
 
 .drop_out:
 if BEGIN_OF_LINE: if BEGIN_OF_STREAM: pos -= 1;  goto Pattern1;
@@ -105,7 +105,7 @@ pos = lexeme_start_p + 1;  goto Failure;
 State 3:
   .entry:
     .from 2: 
-    .from 5: if 'BeginOfLine': if 'BeginOfStream': position[PostContext_0]  = input_p;
+    .from 5: if BeginOfLine: if BeginOfStream: position[PostContext_0]  = input_p;
 
 .drop_out:
 if BEGIN_OF_LINE: if BEGIN_OF_STREAM: pos = position[PostContext_0] ; goto Pattern1;
