@@ -40,8 +40,8 @@ pos = lexeme_start_p + 1;  goto Failure;
 State 2:
   .entry:
     .from 1:
-        if 'PreContext_1': position[PostContext_1]  = input_p;
-        if 'PreContext_2': position[PostContext_2]  = input_p;
+        if PreContext_1: position[PostContext_1]  = input_p;
+        if PreContext_2: position[PostContext_2]  = input_p;
     .from 2: 
 
 .drop_out:
@@ -124,8 +124,8 @@ State 6:
 State 2:
   .entry:
     .from 1:
-        if 'PreContext_1': position[PostContext_0]  = input_p;
-        if 'PreContext_2': position[PostContext_0]  = input_p;
+        if PreContext_1: position[PostContext_0]  = input_p;
+        if PreContext_2: position[PostContext_0]  = input_p;
     .from 2: 
 
 .drop_out:

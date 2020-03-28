@@ -3,7 +3,7 @@ A = [a-n]
 B = [m-z]
 intersection =  init-state = 0
 00000 
-     == ['m', 'n'] ==> 00001
+     == [m, n] ==> 00001
     
 00001 A
     
@@ -13,7 +13,7 @@ A = [m-z]
 B = [a-n]
 intersection =  init-state = 0
 00000 
-     == ['m', 'n'] ==> 00001
+     == [m, n] ==> 00001
     
 00001 A
     

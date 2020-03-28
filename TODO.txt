@@ -1,11 +1,6 @@
-(/)  Introduced '\repeatable, instead of 'repeated_tokens'.
-(/)  Replaced 'repetition_n_Set/get' with 'repetition_n ='
-(/)  Remove 'on_n_dedent' => 'on_dedent' takes role of 'on_n_dedent'
-(/) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
-(/) Token: explicitly name token member carrying repetition number ("repetition_n = ...")
-(/)  UTs for tiny stdlib.
-(/)  Or-able post-contexts: provide parser infrastructure.
 Next Release:
+() Migration to Python3
+() check for new iteration in 'position_register_map.py' (see TODO)
 () introduce 'static_cast<>' to be replaced by (*) in C.
 ()  Avoid "goto ..; goto ..;"
 ()  There is a racing condition in the TERMINATION procedure of the OSAL example.

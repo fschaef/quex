@@ -13,10 +13,10 @@ from   enum import auto
 def cmp(A, B):
     return (A>B)-(A<B)
 
-def quex_chr(x):
+def quex_chr(x, SpaceIsSpaceF=False):
     return     "-oo"              if x == - INTEGER_MAX   \
            else "oo"              if x == INTEGER_MAX - 1 \
-           else "' '"             if x == ord(' ') \
+           else "' '"             if x == ord(' ')  and not SpaceIsSpaceF \
            else "\\t"             if x == ord('\t') \
            else "\\n"             if x == ord('\n') \
            else "\\b"             if x == ord('\b') \
@@ -24,7 +24,7 @@ def quex_chr(x):
            else "\\r"             if x == ord('\r') \
            else "\\a"             if x == ord('\a') \
            else "\\v"             if x == ord('\v') \
-           else "\\%04X" % x      if x >= 0xD800 and x < 0xE000 \
+           else "<%04x>" % x      if x >= 0xD800 and x < 0xE000 \
            else "%s"     % chr(x) if x >= 32 and x < 0x110000 \
            else "\\%s"   % x      
 

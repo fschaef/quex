@@ -336,7 +336,7 @@ def __print_set_single_characters(CharSet, Display, ScreenWidth):
             sys.stdout.write("%05X " % character_code)
         else:
             if character_code >= 0x20:
-                sys.stdout.write("%s " % quex_chr(character_code))
+                sys.stdout.write("%s " % quex_chr(character_code, SpaceIsSpaceF=True))
             else:
                 sys.stdout.write("? ")
 

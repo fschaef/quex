@@ -1,3 +1,3 @@
 ## commonalities of the suppressor are no longer forbidden.
 src/error-4.qx:6:warning: Option 'indentation' defined, but 'DEDENT' is not marked as repeatable.
-src/error-4.qx:6:warning: May be: -- Define 'token { DEDENT \repeatable; }'.
+src/error-4.qx:6:warning: Define 'token { DEDENT \repeatable; }'.

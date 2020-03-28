@@ -5,9 +5,9 @@
 <string>:1:warning: Setup does not define 'lines'.
 <string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
+      1 by [\0, \6], [\b, \n], [\f, ÿ]
 grid:
-    variable by '\a', '\v'
+    variable by \a, \v
 
 
 (2) |[\v\a] => grid variable kongo;>|
@@ -22,8 +22,8 @@ Exception!
 <string>:1:warning: Setup does not define 'lines'.
 <string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
-    variable2 by '\a', '\v'
+      1 by [\0, \6], [\b, \n], [\f, ÿ]
+    variable2 by \a, \v
 
 
 (4) |[\v\a] => columns variable 2;>|
@@ -38,7 +38,7 @@ Exception!
 <string>:1:warning: Setup does not define 'lines'.
 <string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, 'ÿ']
+      1 by [\0, ÿ]
 
 
 (6) |/* empty will do */>|
@@ -48,6 +48,6 @@ columns:
 <string>:1:warning: Setup does not define 'lines'.
 <string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, 'ÿ']
+      1 by [\0, ÿ]
 
 

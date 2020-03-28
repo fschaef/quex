@@ -127,26 +127,40 @@ def get_combinable_candidates(cannot_db):
 
     combinable_list = []
     done_set        = set()
-    for acceptance_id, cannot_set in cannot_db.items():
+    done_set        = set()
+    for acceptance_id, cannot_set in sorted(cannot_db.items()):
         candidate_list = list(all_post_context_id_list.difference(cannot_set))
         assert acceptance_id in candidate_list
 
         # Delete all candidates that cannot be be combined with the remainder
+        def _condition(candidate, acceptance_id, cannot_db, candidate_list, done_set):
+            cannot_set = cannot_db[candidate] # 'candidate' cannot be combined with 'cannot_set'
+            if   candidate in done_set:                 return False
+            elif candidate == acceptance_id:            return True
+            elif cannot_set.isdisjoint(candidate_list): return True
+            else:                                       return False
+
         # Consider those patterns first that have the largest set of 'cannot-s'.
-        candidate_list.sort(key=lambda x: -len(cannot_db[x]))
+        candidate_list.sort(key=lambda x: (-len(cannot_db[x]), x))
         i    = 0
         size = len(candidate_list)
         while i < size:
             candidate  = candidate_list[i]
-            cannot_set = cannot_db[candidate]
-            if      ((candidate == acceptance_id) or (cannot_set.isdisjoint(candidate_list))) \
-                and (candidate not in done_set):
-                i += 1                # candidate can stay, go to next
+            if _condition(candidate, acceptance_id, cannot_db, candidate_list, done_set):
+                 i += 1                # candidate can stay, go to next
             else:
-                del candidate_list[i] # candidate is deleted
-                size -= 1
+                 del candidate_list[i] # candidate is deleted
+                 size -= 1
 
-        if len(candidate_list) != 0:
+        # MORE ELEGANT! However, 'candidate_list' changes with iteration, so that
+        #               a different possibility of combinations is chosen. This 
+        #               causes some unit tests to fail. Use code fragment below
+        #               when all unit tests are working. (TODO)
+        # Consider those patterns first that have the largest set of 'cannot-s'.
+        ## for i, candidate in reversed(list(enumerate(candidate_list))):
+        ##    if not _condition(candidate, acceptance_id, cannot_db, candidate_list, done_set):
+        ##        del candidate_list[i] # candidate is deleted
+        if candidate_list:
             combinable_list.append(set(candidate_list))
             done_set.update(candidate_list)
 
@@ -174,11 +188,7 @@ def get_mapping(combinable_list):
         array_index += 1
 
         # Delete combinations that have become empty
-        size = len(combinable_list)
-        p    = 0
-        while p < size:
-            if len(combinable_list[p]) == 0: del combinable_list[p]; size -= 1
-            else:                            p += 1
+        combinable_list = [ x for x in combinable_list if len(x) ]
 
     return result
 
