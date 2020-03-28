@@ -19,7 +19,7 @@ def parse(Txt_or_File, Terminator=None, Name=None,
 
 def parse_multiple_result(fh): 
     return __core(fh, AllowNothingIsNecessaryF=False, 
-                  Terminator=None, AllowOrAfterPostContextF=True) 
+                  Terminator=None, AllowLogicOrAfterPostContextF=True) 
 
 def parse_character_set(Txt_or_File, Terminator=None):
     return __parse(Txt_or_File, DFA.get_number_set, "character set", Terminator)
@@ -53,8 +53,8 @@ def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None,
 
     return pattern, result
 
-def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowOrAfterPostContextF=False):
-    """RETURNS: pattern list, if AllowOrAfterPostContextF = True,
+def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowLogicOrAfterPostContextF=False):
+    """RETURNS: pattern list, if AllowLogicOrAfterPostContextF = True,
                 pattern,      else.
     """
     start_position = sh.tell()
@@ -62,7 +62,7 @@ def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowOrAfterPostContextF=Fa
         result = regex.do(sh, blackboard.shorthand_db, 
                           AllowNothingIsNecessaryF = AllowNothingIsNecessaryF,
                           SpecialTerminator        = Terminator,
-                          AllowOrAfterPostContextF = AllowOrAfterPostContextF)
+                          AllowLogicOrAfterPostContextF = AllowLogicOrAfterPostContextF)
         if result is None:
             sh.seek(start_position)
             error.log("Expression does not result in regular expression.", sh)

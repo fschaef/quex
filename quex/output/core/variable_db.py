@@ -76,9 +76,6 @@ class VariableDB:
     def get(self):
         return self.__db
 
-    def has_key(self, Key):
-        return Key in self.__db
-
     def __enter(self, Name, Type, ElementN, InitialValues, Condition, ConditionNegatedF, PriorityF):
         # (*) Determine unique key for Name, Condition, and ConditionNegatedF.
         if Condition is None: 

@@ -132,7 +132,7 @@ def __show_extern_token_id_definitions(found_db):
         return
 
     txt = [] 
-    for file_name, result in found_db.items():
+    for file_name, result in sorted(found_db.items()):
         if not result: continue
         result = set(result)
         L = max(list(map(len, result)))
@@ -157,7 +157,7 @@ def __error_detection(not_found_list, recursive_list):
 
         if recursive_list:
             recursive_list.sort()
-            sr = SourceRef.from_FileName(recursive_list[0][0], Offsetrecursive_list[0][1]) 
+            sr = SourceRef.from_FileName(recursive_list[0][0], recursive_list[0][1]) 
             error.warning("Files recursively included (ignored second inclusion):", 
                           sr)
             for file_name, line_n, included_file in recursive_list:

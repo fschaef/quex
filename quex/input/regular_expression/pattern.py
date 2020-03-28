@@ -224,14 +224,15 @@ class Pattern_Prep(object):
             check(name, sm, Sr)
 
     @staticmethod
-    def detect_path_of_nothing_is_necessary(sm, Name, PostContextPresentF, fh):
+    def detect_path_of_nothing_is_necessary(sm, Name, PostContextPresentF, Sr):
         assert Name in ["", "pre-context", "post-context"]
         if sm is None: 
             return
         elif not sm.get_init_state().is_acceptance(): 
             return
-        if len(Name) == 0: name_str = "core pattern"
-        else:              name_str = Name
+        else:
+            if not Name: name_str = "core pattern"
+            else:        name_str = Name
 
         msg = "The %s contains in a 'nothing is necessary' path in the state machine.\n"   \
               % name_str                                                                     + \
@@ -255,7 +256,7 @@ class Pattern_Prep(object):
             msg += "\n"                                                          \
                    "Note: A post context does not change anything to that fact." 
 
-        error.log(msg, fh)
+        error.log(msg, Sr)
 
     def finalize(self, CaMap):
         """Prepares for further processing:

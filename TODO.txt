@@ -1,5 +1,6 @@
 Next Release:
 () Migration to Python3
+() Logical Or in single patterns (multiple return pattern infrastructure is already in place)
 () check for new iteration in 'position_register_map.py' (see TODO)
 () introduce 'static_cast<>' to be replaced by (*) in C.
 ()  Avoid "goto ..; goto ..;"

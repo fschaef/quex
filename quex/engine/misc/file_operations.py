@@ -36,11 +36,14 @@ def count_until_position(fh, Pos, Char):
     # the position. So reading until position is more difficult.
     count = 1
     while fh.tell() < Pos:
-        try:
-            if fh.read(1) == Char: count += 1
-        except:
-            # Need to catch encoding errors and the like
-            break
+        tmp = fh.read(1)
+        if tmp == Char: count += 1
+        if False:
+            try:
+                if fh.read(1) == Char: count += 1
+            except:
+                # Need to catch encoding errors and the like
+                break
     return count
 
 def read_between_positions(fh, Start, End):

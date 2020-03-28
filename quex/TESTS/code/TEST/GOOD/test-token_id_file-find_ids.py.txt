@@ -3,21 +3,21 @@ command line: Token ids found in file 'data/example.h' {
 command line:      TKN_in_example => 'in_example'
 command line: }
 ##-----------------------------------------------------------------
-command line: Token ids found in file 'data/example.h' {
-command line:      TKN_in_example => 'in_example'
-command line: }
 command line: Token ids found in file 'data/example-x.h' {
 command line:      TKN_in_example_x => 'in_example_x'
+command line: }
+command line: Token ids found in file 'data/example.h' {
+command line:      TKN_in_example => 'in_example'
 command line: }
 ##-----------------------------------------------------------------
-command line: Token ids found in file 'data/example.h' {
-command line:      TKN_in_example => 'in_example'
+command line: Token ids found in file 'data/example-x-x.h' {
+command line:      TKN_in_example_x_x => 'in_example_x_x'
 command line: }
 command line: Token ids found in file 'data/example-x.h' {
 command line:      TKN_in_example_x => 'in_example_x'
 command line: }
-command line: Token ids found in file 'data/example-x-x.h' {
-command line:      TKN_in_example_x_x => 'in_example_x_x'
+command line: Token ids found in file 'data/example.h' {
+command line:      TKN_in_example => 'in_example'
 command line: }
 data/example-x-x.h:7:warning: Files not found:
 data/example-x-x.h:7:warning: data/not-found.h

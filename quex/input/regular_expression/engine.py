@@ -92,7 +92,7 @@ SPECIAL_TERMINATOR = None
 def do(UTF8_String_or_Stream, PatternDict, 
        AllowNothingIsNecessaryF = False, 
        SpecialTerminator = None,
-       AllowOrAfterPostContextF = False):
+       AllowLogicOrAfterPostContextF = False):
     global SPECIAL_TERMINATOR 
     assert type(AllowNothingIsNecessaryF) == bool
     assert type(PatternDict) == dict
@@ -127,6 +127,7 @@ def do(UTF8_String_or_Stream, PatternDict,
     if begin_of_stream_f: skip_whitespace(stream)
 
     # -- MAIN: transform the pattern into a state machine
+    sr = SourceRef.from_FileHandle(stream)
     pre, core, post = snap_conditional_expression(stream, PatternDict)
 
     if core is None: 
@@ -147,7 +148,7 @@ def do(UTF8_String_or_Stream, PatternDict,
     __ensure_whitespace_follows(initial_position, stream)
     
     if end_of_stream_f and end_of_line_f:
-        if not AllowOrAfterPostContextF:
+        if not AllowLogicOrAfterPostContextF:
             error.log("Post contexts 'end-of-line' and 'end-of-stream' may only appear together\n"
                       "in environments where logical disjunction of post contexts is admissible.\n", 
                       stream)
@@ -160,7 +161,7 @@ def do(UTF8_String_or_Stream, PatternDict,
                                  EndOfLineF     = end_of_line_f,
                                  EndOfStreamF   = False,
                                  PostContextSM  = post,
-                                 Sr             = SourceRef.from_FileHandle(stream),
+                                 Sr             = sr,
                                  PatternString  = read_pattern_string(stream, initial_position),
                                  AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
         pattern_1 = Pattern_Prep(CoreSM         = core, 
@@ -170,7 +171,7 @@ def do(UTF8_String_or_Stream, PatternDict,
                                  EndOfLineF     = False,
                                  EndOfStreamF   = True,
                                  PostContextSM  = None,
-                                 Sr             = SourceRef.from_FileHandle(stream),
+                                 Sr             = sr,
                                  PatternString  = read_pattern_string(stream, initial_position),
                                  AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
         result = [ pattern_0, pattern_1 ]
@@ -183,12 +184,12 @@ def do(UTF8_String_or_Stream, PatternDict,
                           EndOfLineF     = end_of_line_f,
                           EndOfStreamF   = end_of_stream_f,
                           PostContextSM  = post,
-                          Sr             = SourceRef.from_FileHandle(stream),
+                          Sr             = sr,
                           PatternString  = read_pattern_string(stream, initial_position),
                           AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
         ]
     
-    if AllowOrAfterPostContextF:
+    if AllowLogicOrAfterPostContextF:
         return result
     else: 
         assert len(result) == 1
