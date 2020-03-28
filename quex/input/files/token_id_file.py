@@ -150,18 +150,18 @@ def __error_detection(not_found_list, recursive_list):
     if ErrorN not in Setup.suppressed_notification_list:
         if not_found_list:
             not_found_list.sort()
-            sr = SourceRef(not_found_list[0][0], LineN=not_found_list[0][1]) 
+            sr = SourceRef.from_FileName(not_found_list[0][0], not_found_list[0][1]) 
             error.warning("Files not found:", sr)
             for file_name, line_n, included_file in not_found_list:
-                error.warning("%s" % included_file, SourceRef(file_name, line_n))
+                error.warning("%s" % included_file, SourceRef(True, file_name, LineNOffset=line_n))
 
         if recursive_list:
             recursive_list.sort()
-            sr = SourceRef(recursive_list[0][0], LineN=recursive_list[0][1]) 
+            sr = SourceRef.from_FileName(recursive_list[0][0], Offsetrecursive_list[0][1]) 
             error.warning("Files recursively included (ignored second inclusion):", 
                           sr)
             for file_name, line_n, included_file in recursive_list:
-                error.warning("%s" % included_file, SourceRef(file_name, line_n))
+                error.warning("%s" % included_file, SourceRef.from_FileName(file_name, line_n))
 
         if not_found_list or recursive_list:
             # source reference is taken from last setting
@@ -189,7 +189,7 @@ def __sort_token_ids(token_id_list, file_name, token_id_db, found_db, token_id_f
         # NOTE: The actual token value is not important, since the token's numeric
         #       identifier is defined in the user's header. We do not care.
         prefix_less_token_name = cut_token_id_prefix(token_name)
-        token_id_db_enter(SourceRef(True, file_name), prefix_less_token_name)
+        token_id_db_enter(SourceRef.from_FileName(file_name), prefix_less_token_name)
     
 def __get_line_n_of_include(FileName, IncludedFileName):
     fh = open_file_or_die(FileName, Mode="r")

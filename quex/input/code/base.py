@@ -50,6 +50,10 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
         return SourceRef(file_f, file_name, position, ModeName, line_n_offset)
 
     @staticmethod
+    def from_FileName(FileName, LineN=0):
+        return SourceRef(True, FileName, LineNOffset=LineN)
+
+    @staticmethod
     def from_FileHandle_and_Reference(FhWithReferenceSr):
         file_name = FhWithReferenceSr.reference_sr.file_name
         return SourceRef(True, file_name, 

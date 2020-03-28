@@ -2,8 +2,8 @@
 
 (1.1) Commands with no interferring access to registers ______________________
 
-   A: if 'PreContext_0': position[PostContext_0]  = input_p;
-   B: if 'PreContext_0': position[PostContext_1]  = input_p;
+   A: if PreContext_0: position[PostContext_0]  = input_p;
+   B: if PreContext_0: position[PostContext_1]  = input_p;
 
    is_switchable:  True
 
@@ -20,7 +20,7 @@
 (1.2) Commands with interferring access to registers, solely read ____________
 
    A: InputPDereference
-   B: if 'PreContext_0': position[PostContext_1]  = input_p;
+   B: if PreContext_0: position[PostContext_1]  = input_p;
 
    is_switchable:  True
 
@@ -37,7 +37,7 @@
 (1.3) Commands with interferring access to registers, one read other write ___
 
    A: Assign: { source=LoopRestartP, target=InputP,  }
-   B: if 'PreContext_0': position[PostContext_1]  = input_p;
+   B: if PreContext_0: position[PostContext_1]  = input_p;
 
    is_switchable:  False
 
@@ -53,8 +53,8 @@
 
 (1.4) Commands with interferring access to registers, both write _____________
 
-   A: if 'PreContext_0': position[PostContext_1]  = input_p;
-   B: if 'PreContext_0': position[PostContext_1]  = input_p;
+   A: if PreContext_0: position[PostContext_1]  = input_p;
+   B: if PreContext_0: position[PostContext_1]  = input_p;
 
    is_switchable:  False
 

@@ -20,6 +20,7 @@ CommentDelimiterList = [["//", "\n"], ["/*", "*/"]]
 def test(TokenIDFile, TokenPrefix):
     print("##-----------------------------------------------------------------")
     blackboard.setup.init(setup.SETUP_INFO)
+    blackboard.setup.extern_token_id_specification = []
     token_db.token_id_db.clear()
     command_line.do(["--foreign-token-id-file", "data/%s" % TokenIDFile, 
                      "--token-id-prefix", TokenPrefix,

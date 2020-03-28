@@ -682,7 +682,7 @@ demo/C/TEST                                                          <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ........................................[FAIL]
+        16-OSAL-Embedded.sh ..........................................[OK]
 
  * demo/006:
 
@@ -695,12 +695,10 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 16-OSAL-Embedded.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -813,7 +811,7 @@ demo/Cpp/TEST                                                        <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts ...............................[FAIL]
+        13-MultipleLexers.sh asserts .................................[OK]
                              no-asserts ..............................[OK]
 
  * 14-MultipleLexersSameToken:
@@ -845,12 +843,10 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 13-MultipleLexers.sh _ asserts
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -2021,12 +2017,12 @@ quex/engine/operations/TEST                                          <no date>
  * Command:
 
     Basic
-        basic.py ...................................................[FAIL]
+        basic.py .....................................................[OK]
 
  * Op:
 
     is_switchable
-        is_switchable.py ...........................................[FAIL]
+        is_switchable.py .............................................[OK]
 
  * Op.shared_tail:
 
@@ -2050,8 +2046,6 @@ quex/engine/operations/TEST                                          <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] basic.py
-    [FAIL] is_switchable.py
     [FAIL] can_be_moved_to_tail.py _ no-exceptions
 ===============================================================================
                                                                                
@@ -2112,7 +2106,7 @@ quex/engine/state_machine/TEST                                       <no date>
  * NFA:
 
     Epsilon closure (single state)
-        test-StateMachine-epsilon-closure.py .......................[FAIL]
+        test-StateMachine-epsilon-closure.py .........................[OK]
     Get elementary trigger sets (target index --> trigger sets)
         test-StateMachine-elementary_trigger_sets.py .................[OK]
     Get elementary trigger sets II
@@ -2121,8 +2115,8 @@ quex/engine/state_machine/TEST                                       <no date>
  * Plot:
 
     Get graphviz string of state machine.
-        test-StateMachine-get_graphviz_string.py 1 .................[FAIL]
-                                                 2 .................[FAIL]
+        test-StateMachine-get_graphviz_string.py 1 ...................[OK]
+                                                 2 ...................[OK]
 
  * Predetermined Character Count:
 
@@ -2157,7 +2151,7 @@ quex/engine/state_machine/TEST                                       <no date>
     Hopcroft optimization (minimize state set)
         test-StateMachine-trace-origin-hopcroft-optimization.py ......[OK]
     NFA to DFA (subset construction)
-        test-StateMachine-trace-origin-create-DFA.py ...............[FAIL]
+        test-StateMachine-trace-origin-create-DFA.py .................[OK]
     NFA to DFA (subset construction) II
         test-StateMachine-trace-origin-create-DFA-2.py ...............[OK]
 
@@ -2165,15 +2159,10 @@ quex/engine/state_machine/TEST                                       <no date>
 
     Has Trigger
         test-StateInfo-has_trigger.py ................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-StateMachine-epsilon-closure.py
-    [FAIL] test-StateMachine-get_graphviz_string.py _ 1
-                                                  \__ 2
-    [FAIL] test-StateMachine-trace-origin-create-DFA.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                              Testing Mode Parsing                              
@@ -3730,8 +3719,8 @@ SUMMARY:
     Fails: N:  Verdict: Directory:                                                    
 
        13  241   [FAIL] TEST                                                          
-        1  60    [FAIL] demo/C/TEST                                                   
-        1  60    [FAIL] ..../Cpp/TEST                                                 
+           60      [OK] demo/C/TEST                                                   
+           60      [OK] ..../Cpp/TEST                                                 
            20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         3  11    [FAIL] ........../code/TEST                                          
@@ -3773,8 +3762,8 @@ SUMMARY:
            27      [OK] .............................../template/TEST                 
            23      [OK] .........../loop/TEST                                         
            15      [OK] .........../misc/TEST                                         
-        3  17    [FAIL] .........../operations/TEST                                   
-        4  58    [FAIL] .........../state_machine/TEST                                
+        1  17    [FAIL] .........../operations/TEST                                   
+           58      [OK] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
            5       [OK] ......................................./fundamental_laws/TEST 
@@ -3794,11 +3783,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _   _           
-    |  ___|_ _(_) |___     | || | / |    __  __
-    | |_ / _` | | / __|    | || |_| |    \ \/ /
-    |  _| (_| | | \__ \    |__   _| |     >  < 
-    |_|  \__,_|_|_|___/       |_| |_|    /_/\_\
+     _____     _ _          _____  _____           
+    |  ___|_ _(_) |___     |___ / |___ /     __  __
+    | |_ / _` | | / __|      |_ \   |_ \     \ \/ /
+    |  _| (_| | | \__ \     ___) | ___) |     >  < 
+    |_|  \__,_|_|_|___/    |____/ |____/     /_/\_\
                                                                    (1890 tests)
 
 ===============================================================================

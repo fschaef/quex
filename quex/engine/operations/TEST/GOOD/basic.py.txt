@@ -370,7 +370,7 @@ RouterOnStateKey
    }
 
 StoreInputPosition
-   <if 'PreContext_4711': position[PostContext_7777]  = input_p;>
+   <if PreContext_4711: position[PostContext_7777]  = input_p;>
    Registers:    PositionRegister:7777(w),  InputP(r),  PreContextFlags(r),  
    Cost:         1
    C-code: {
@@ -378,7 +378,7 @@ StoreInputPosition
    }
 
 StoreInputPosition
-   <if 'PreContext_4711': position[PostContext_7777]  = input_p - 1000;>
+   <if PreContext_4711: position[PostContext_7777]  = input_p - 1000;>
    Registers:    PositionRegister:7777(w),  InputP(r),  PreContextFlags(r),  
    Cost:         1
    C-code: {
