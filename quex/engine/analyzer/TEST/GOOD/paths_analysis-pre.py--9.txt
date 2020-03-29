@@ -3,7 +3,7 @@ init-state = 0
      == a ==> 00001
      == b ==> 00005
     
-00001 A(1,pre=bol, pre=bos)
+00001 A(1,pre=bos, pre=bol)
      == b ==> 00002
     
 00002 
@@ -27,10 +27,10 @@ pos = lexeme_start_p + 1;  goto Failure;
 
 State 1:
   .entry:
-    .from 0: if BeginOfLineBeginOfStream:  last_acceptance = Pattern1
+    .from 0: if BeginOfStreamBeginOfLine:  last_acceptance = Pattern1
 
 .drop_out:
-if BEGIN_OF_LINE: if BEGIN_OF_STREAM: goto Pattern1;
+if BEGIN_OF_STREAM: if BEGIN_OF_LINE: goto Pattern1;
 pos = lexeme_start_p + 1;  goto Failure;
 
 State 2:
@@ -38,7 +38,7 @@ State 2:
     .from 1: 
 
 .drop_out:
-if BEGIN_OF_LINE: if BEGIN_OF_STREAM: pos -= 1;  goto Pattern1;
+if BEGIN_OF_STREAM: if BEGIN_OF_LINE: pos -= 1;  goto Pattern1;
 pos = lexeme_start_p + 1;  goto Failure;
 
 State 3:
@@ -71,20 +71,20 @@ State 0:
         [MATCH_FAILURE]: NONE/{0}
 
 State 1:
+        [      1]: BEGIN_OF_STREAM/{1}
+[      1]: BEGIN_OF_LINE/{1}
         [MATCH_FAILURE]: NONE/{0}
-        [      1]: BEGIN_OF_LINE/{1}
-[      1]: BEGIN_OF_STREAM/{1}
 
 State 2:
+        [      1]: BEGIN_OF_STREAM/{1}
+[      1]: BEGIN_OF_LINE/{1}
         [MATCH_FAILURE]: NONE/{0}
-        [      1]: BEGIN_OF_LINE/{1}
-[      1]: BEGIN_OF_STREAM/{1}
 
 State 3:
-        [MATCH_FAILURE]: NONE/{0}
-        [      1]: BEGIN_OF_LINE/{1}
-[      1]: BEGIN_OF_STREAM/{1}
+        [      1]: BEGIN_OF_STREAM/{1}
+[      1]: BEGIN_OF_LINE/{1}
         [      2]: NONE/{5}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 4:
         [      3]: NONE/{4}

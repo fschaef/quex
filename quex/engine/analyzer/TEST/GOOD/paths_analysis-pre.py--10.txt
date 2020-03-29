@@ -89,13 +89,13 @@ State 0:
         [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [MATCH_FAILURE]: NONE/{0}
         [      1]: 1/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 2:
-        [MATCH_FAILURE]: NONE/{0}
         [      1]: 1/{1}
     (*) [      2]: 2/{5}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 3:
         [      3]: NONE/{3}
@@ -107,12 +107,12 @@ State 4:
         [      6]: 5/{4}
 
 State 5:
-        [MATCH_FAILURE]: NONE/{0}
         [      2]: 2/{5}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 6:
-        [MATCH_FAILURE]: NONE/{0}
     (*) [      2]: 2/{5}
+        [MATCH_FAILURE]: NONE/{0}
 
 
 --- Optimized States ---

@@ -76,7 +76,7 @@ def __select_the_straight(OpTree, TheState):
 
     # (*) Otherwise, take the longest path to the root
     door_id = max(TheState.entry.door_id_set(), 
-                  key=lambda door_id: OpTree.get_step_n_to_root(door_id))
+                  key=lambda door_id: (OpTree.get_step_n_to_root(door_id), door_id.related_address))
 
     return door_id, False
 

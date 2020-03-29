@@ -3,6 +3,10 @@
 # AUTHOR: Frank-Rene Schaefer
 # LICENSE: MIT
 #______________________________________________________________________________
+job_n=$1
+if [ -z "$job_n" ]; then
+    job_n='-1'
+fi
 bash ./adm/bin/development-setup.sh
 hwut make clean
 
@@ -21,7 +25,7 @@ find -name TEST -type d | grep -v "$regex" >> $tmp_file
 # apply the demo/TEST after all 
 echo $avoided_mutex >> $tmp_file
 
-cat $tmp_file | parallel --jobs -1 'cd {}; hwut' 
+cat $tmp_file | parallel --jobs $job_n 'cd {}; hwut' 
 rm -f $tmp_file
 
 hwut i > unit_test_results.txt

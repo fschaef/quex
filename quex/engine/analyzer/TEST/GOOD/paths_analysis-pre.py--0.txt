@@ -34,8 +34,8 @@ State 0:
         [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [MATCH_FAILURE]: NONE/{0}
         [      1]: 1/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 2:
         [      2]: NONE/{2}

@@ -35,13 +35,6 @@ Good, assignment failed!
      Sa : Saturday
      Su : Sunday
   Applying integers:
-     Su : Sunday
-     Sa : Saturday
-     Fr : Friday
-     Th : Thursday
-     We : Wednesday
-     Tu : Tuesday
-     Mo : Monday
      0 : Nonsense
      1 : Nonsense
      2 : Nonsense
@@ -49,24 +42,17 @@ Good, assignment failed!
      4 : Nonsense
      5 : Nonsense
      6 : Nonsense
+     Mo : Monday
+     Tu : Tuesday
+     We : Wednesday
+     Th : Thursday
+     Fr : Friday
+     Sa : Saturday
+     Su : Sunday
   Applying names:
   The string representation of enum values are actually the same as
   the new strings used as keys. But the keys are not identical and
   therefore they names appear twice.
-     Mo : Monday
-     0 : Nonsense
-     Tu : Tuesday
-     1 : Nonsense
-     We : Wednesday
-     2 : Nonsense
-     Th : Thursday
-     3 : Nonsense
-     Fr : Friday
-     4 : Nonsense
-     Sa : Saturday
-     5 : Nonsense
-     Su : Sunday
-     6 : Nonsense
      Fr : Nonsense
      Mo : Nonsense
      Sa : Nonsense
@@ -74,6 +60,20 @@ Good, assignment failed!
      Th : Nonsense
      Tu : Nonsense
      We : Nonsense
+     0 : Nonsense
+     1 : Nonsense
+     2 : Nonsense
+     3 : Nonsense
+     4 : Nonsense
+     5 : Nonsense
+     6 : Nonsense
+     Mo : Monday
+     Tu : Tuesday
+     We : Wednesday
+     Th : Thursday
+     Fr : Friday
+     Sa : Saturday
+     Su : Sunday
 
 (*) Check 'in'
 Mo in Days: True

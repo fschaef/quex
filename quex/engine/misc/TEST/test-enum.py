@@ -92,7 +92,7 @@ print("  therefore they names appear twice.")
 for name in ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']:
     db[name] = "Nonsense"
 
-for key, value in sorted(db.items(), key=lambda x: keyQuexEnumWithOther(x[0])):
+for key, value in sorted(db.items(), key=lambda x: "%s" % str(keyQuexEnumWithOther(x[0]))):
     print("    ", key, ":", value)
 
 print() 

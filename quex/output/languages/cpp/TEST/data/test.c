@@ -125,10 +125,8 @@ goto _30;
 
 
     __quex_assert_no_passage();
-_14:
-    /* (64 from 50)  */
-    position[0] = me->buffer._read_p; __quex_debug("position[0] = input_p;\n");
-
+_15:
+    /* (64 from 62) (64 from 55)  */
 _36:
     ++(me->buffer._read_p);
 
@@ -143,8 +141,10 @@ else                      goto _24;
 
 
     __quex_assert_no_passage();
-_15:
-    /* (64 from 62) (64 from 55)  */
+_14:
+    /* (64 from 50)  */
+    position[0] = me->buffer._read_p; __quex_debug("position[0] = input_p;\n");
+
     goto _36;
 
 

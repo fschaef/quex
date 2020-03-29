@@ -238,7 +238,7 @@ def print_metric(TM):
     def _key(Scheme):
         global dial_db
         return tuple(
-            DoorID(keyQuexEnumWithPositiveInt(door_id.state_index), door_id.door_index, dial_db)
+            (keyQuexEnumWithPositiveInt(door_id.state_index), door_id.door_index, dial_db)
             for door_id in Scheme.iterable_door_id_scheme()
         )
 

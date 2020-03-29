@@ -27,15 +27,14 @@ def cmpQuexEnumWithOther(X, Y):
         if y_enum_f: return -1                    # cmp(other, Enum)  -> other is lesser (other sorts first)
         else:        return cmp(X, Y)             # cmp(other, other)
 
+def keyQuexEnumWithOther(X):
+    if isinstance(X, Enum): return (1, X.value)   # Enum is bigger
+    else:                   return (0, X)         # Other sorts first
+                            
 def keyQuexEnumWithPositiveInt(X):
-    if isinstance(X, Enum): return - X.value
-    else:                   return X
+    return keyQuexEnumWithOther(X)
 
 def keyQuexEnumWithString(X):
-    if isinstance(X, Enum): return str(X.value)
-    else:                   return X
+    return keyQuexEnumWithOther(X)
 
-def keyQuexEnumWithOther(X):
-    if isinstance(X, Enum): return str(X.value)
-    else:                   return str(X)
 

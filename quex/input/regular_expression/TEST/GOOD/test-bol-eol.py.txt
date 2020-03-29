@@ -1,7 +1,7 @@
 ___________________________________________________________________________
 expression    = "^[a-z]+$"
 pattern
-init-state = 0
+ init-state = 0
 00000 
      == [a, z] ==> 00001
     
@@ -9,18 +9,18 @@ init-state = 0
      == \n ==> 00002
      == [a, z] ==> 00001
     
-00002 A(pre=bol, pre=bos,R)
+00002 A(pre=bos, pre=bol,R)
     
 
 begin of line =  True
 ___________________________________________________________________________
 expression    = "^[a-z]+/"
 pattern
-init-state = 0
+ init-state = 0
 00000 
      == [a, z] ==> 00001
     
-00001 A(pre=bol, pre=bos)
+00001 A(pre=bos, pre=bol)
      == [a, z] ==> 00001
     
 
@@ -28,20 +28,20 @@ begin of line =  True
 ___________________________________________________________________________
 expression    = "^[a-z]*$"
 pattern
-init-state = 0
+ init-state = 0
 00000 S
      == \n ==> 00001
      == [a, z] ==> 00000
     
-00001 A(pre=bol, pre=bos,R)
+00001 A(pre=bos, pre=bol,R)
     
 
 begin of line =  True
 ___________________________________________________________________________
 expression    = "^[a-z]*/"
 pattern
-init-state = 0
-00000 A(pre=bol, pre=bos)
+ init-state = 0
+00000 A(pre=bos, pre=bol)
      == [a, z] ==> 00000
     
 
@@ -49,12 +49,12 @@ begin of line =  True
 ___________________________________________________________________________
 expression    = "^[a-z]?$"
 pattern
-init-state = 0
+ init-state = 0
 00000 S
      == \n ==> 00001
      == [a, z] ==> 00002
     
-00001 A(pre=bol, pre=bos,R)
+00001 A(pre=bos, pre=bol,R)
     
 00002 S
      == \n ==> 00001
@@ -64,18 +64,18 @@ begin of line =  True
 ___________________________________________________________________________
 expression    = "^[a-z]?/"
 pattern
-init-state = 0
-00000 A(pre=bol, pre=bos)
+ init-state = 0
+00000 A(pre=bos, pre=bol)
      == [a, z] ==> 00001
     
-00001 A(pre=bol, pre=bos)
+00001 A(pre=bos, pre=bol)
     
 
 begin of line =  True
 ___________________________________________________________________________
 expression    = "^[a-z]?/[a-z]/$"
 pattern
-init-state = 0
+ init-state = 0
 00000 
      == [a, z] ==> 00001
     
@@ -100,7 +100,7 @@ begin of line =  False
 ___________________________________________________________________________
 expression    = "^[a-z]?/[a-z]/"
 pattern
-init-state = 0
+ init-state = 0
 00000 
      == [a, z] ==> 00001
     

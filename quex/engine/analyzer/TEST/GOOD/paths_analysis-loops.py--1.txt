@@ -54,10 +54,10 @@ State 2:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_2] ; goto Pattern2;
 case 3: pos = position[PostContext_3] ; goto Pattern3;
 case 4: pos = position[PostContext_4] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 3:
@@ -66,10 +66,10 @@ State 3:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_2] ; goto Pattern2;
 case 3: pos = position[PostContext_3] ; goto Pattern3;
 case 4: pos = position[PostContext_4] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 4:
@@ -78,10 +78,10 @@ State 4:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: goto Pattern2;
 case 3: pos = position[PostContext_3] ; goto Pattern3;
 case 4: pos = position[PostContext_4] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 5:
@@ -90,10 +90,10 @@ State 5:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos -= 1;  goto Pattern2;
 case 3: pos = position[PostContext_3] ; goto Pattern3;
 case 4: pos = position[PostContext_4] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 6:
@@ -102,10 +102,10 @@ State 6:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_2] ; goto Pattern2;
 case 3: goto Pattern3;
 case 4: pos = position[PostContext_4] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 7:
@@ -114,10 +114,10 @@ State 7:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_2] ; goto Pattern2;
 case 3: pos -= 1;  goto Pattern3;
 case 4: pos = position[PostContext_4] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 8:
@@ -126,10 +126,10 @@ State 8:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_2] ; goto Pattern2;
 case 3: pos = position[PostContext_3] ; goto Pattern3;
 case 4: pos = position[PostContext_4] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 9:
@@ -138,68 +138,68 @@ State 9:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 1: goto Pattern1;
 case 2: pos = position[PostContext_2] ; goto Pattern2;
 case 3: pos = position[PostContext_3] ; goto Pattern3;
 case 4: pos = position[PostContext_4] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 0:
         [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [MATCH_FAILURE]: NONE/{0}
         [      4]: 4/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 2:
-        [MATCH_FAILURE]: NONE/{0}
     (*) [      2]: 2/{4}
     (*) [      3]: 3/{6}
     (*) [      4]: 4/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 3:
-        [MATCH_FAILURE]: NONE/{0}
     (*) [      2]: 2/{4}
     (*) [      3]: 3/{6}
     (*) [      4]: 4/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 4:
-        [MATCH_FAILURE]: NONE/{0}
         [      2]: 2/{4}
     (*) [      3]: 3/{6}
     (*) [      4]: 4/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 5:
-        [MATCH_FAILURE]: NONE/{0}
         [      2]: 2/{4}
     (*) [      3]: 3/{6}
     (*) [      4]: 4/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 6:
-        [MATCH_FAILURE]: NONE/{0}
     (*) [      2]: 2/{4}
         [      3]: 3/{6}
     (*) [      4]: 4/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 7:
-        [MATCH_FAILURE]: NONE/{0}
     (*) [      2]: 2/{4}
         [      3]: 3/{6}
     (*) [      4]: 4/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 8:
-        [MATCH_FAILURE]: NONE/{0}
     (*) [      2]: 2/{4}
     (*) [      3]: 3/{6}
     (*) [      4]: 4/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 9:
-        [MATCH_FAILURE]: NONE/{0}
         [      1]: 1/{9}
     (*) [      2]: 2/{4}
     (*) [      3]: 3/{6}
     (*) [      4]: 4/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 
 --- Optimized States ---
@@ -208,14 +208,14 @@ State 2:
   .entry:
     .from 1: if PreContext_4: position[PostContext_2]  = input_p;
     .from 5: 
-.from 7: 
+    .from 7: 
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_0] ; goto Pattern2;
 case 3: pos = position[PostContext_1] ; goto Pattern3;
 case 4: pos = position[PostContext_2] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 3:
@@ -224,10 +224,10 @@ State 3:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_0] ; goto Pattern2;
 case 3: pos = position[PostContext_1] ; goto Pattern3;
 case 4: pos = position[PostContext_2] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 4:
@@ -236,10 +236,10 @@ State 4:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: goto Pattern2;
 case 3: pos = position[PostContext_1] ; goto Pattern3;
 case 4: pos = position[PostContext_2] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 5:
@@ -248,10 +248,10 @@ State 5:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos -= 1;  goto Pattern2;
 case 3: pos = position[PostContext_1] ; goto Pattern3;
 case 4: pos = position[PostContext_2] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 6:
@@ -260,10 +260,10 @@ State 6:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_0] ; goto Pattern2;
 case 3: goto Pattern3;
 case 4: pos = position[PostContext_2] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 7:
@@ -272,10 +272,10 @@ State 7:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_0] ; goto Pattern2;
 case 3: pos -= 1;  goto Pattern3;
 case 4: pos = position[PostContext_2] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 8:
@@ -284,10 +284,10 @@ State 8:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 2: pos = position[PostContext_0] ; goto Pattern2;
 case 3: pos = position[PostContext_1] ; goto Pattern3;
 case 4: pos = position[PostContext_2] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 
 State 9:
@@ -296,10 +296,10 @@ State 9:
 
 .drop_out:
 on last_acceptance:
-case Failure: pos = lexeme_start_p + 1;  goto Failure;
 case 1: goto Pattern1;
 case 2: pos = position[PostContext_0] ; goto Pattern2;
 case 3: pos = position[PostContext_1] ; goto Pattern3;
 case 4: pos = position[PostContext_2] ; goto Pattern4;
+case Failure: pos = lexeme_start_p + 1;  goto Failure;
 
 

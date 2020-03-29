@@ -176,7 +176,7 @@ def do(PatternActionPairList, TestStr, PatternDictionary={}, Language="ANSI-C-Pl
         adapted_dict = {}
         for key, regular_expression in list(PatternDictionary.items()):
             string_stream = StringIO(regular_expression)
-            pattern_list  = regex.do(string_stream, adapted_dict, AllowOrAfterPostContextF=True)
+            pattern_list  = regex.do(string_stream, adapted_dict, AllowLogicOrAfterPostContextF=True)
             # It is ESSENTIAL that the state machines of defined patterns do not 
             # have origins! Actually, there are not more than patterns waiting
             # to be applied in regular expressions. The regular expressions 
@@ -456,7 +456,7 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
     pattern_action_list = []
 
     for pattern_str, action_str in PatternActionPairList:
-        pattern_list = regex.do(pattern_str, PatternDictionary, AllowOrAfterPostContextF=True)
+        pattern_list = regex.do(pattern_str, PatternDictionary, AllowLogicOrAfterPostContextF=True)
         for pattern in pattern_list:
             pattern_action_list.append((pattern,action_str))
     

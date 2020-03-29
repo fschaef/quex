@@ -54,12 +54,12 @@ State 2:
         [      1]: NONE/{2}
 
 State 3:
-        [MATCH_FAILURE]: NONE/{0}
     (*) [      1]: NONE/{1, 2}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 4:
-        [MATCH_FAILURE]: NONE/{0}
     (*) [      1]: NONE/{1, 2}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 5:
         [      2]: NONE/{5}
