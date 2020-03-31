@@ -3,8 +3,8 @@ import os
 import sys
 sys.path.append(os.environ["QUEX_PATH"])
 
-from   quex.engine.misc.file_in         import skip_whitespace
-from   quex.engine.misc.file_operations import count_until_position
+from   quex.engine.misc.file_in         import skip_whitespace, check_end_of_file
+from   quex.engine.misc.file_operations import count_until_position_raw
 
 from   operator import attrgetter
 
@@ -35,8 +35,9 @@ for root, dir_list, file_list in os.walk(os.environ["QUEX_PATH"] + "/quex"):
         file_name = root + "/" + file
 
         fh = open(file_name, "r")
-        try:    skip_whitespace(fh)
-        except: continue 
+        skip_whitespace(fh)
+        if check_end_of_file(fh): continue
+
         for line in fh.readlines():
             if line.find("INCLUDE_GUARD") == -1:  
                 continue
@@ -56,7 +57,7 @@ for root, dir_list, file_list in os.walk(os.environ["QUEX_PATH"] + "/quex"):
                 continue
 
             include_guard_list.append(info(file_name, 
-                                           count_until_position(fh, fh.tell(), '\n'), 
+                                           count_until_position_raw(fh, fh.tell(), '\n'), 
                                            include_guard))
             if len(fields[1]) > max_length: max_length = len(include_guard)
             break

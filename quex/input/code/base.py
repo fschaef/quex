@@ -1,4 +1,4 @@
-from   quex.engine.misc.file_operations import open_file_or_die, \
+from   quex.engine.misc.file_operations import count_until_position_raw, \
                                                count_until_position
 from   quex.engine.misc.unistream       import UniStreamBytesIO, \
                                                UniStreamStream
@@ -41,7 +41,7 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
            or (isinstance(Fh, UniStreamStream) and Fh.string_f()):
             file_name     = "<string>" 
             file_f        = False
-            line_n_offset = count_until_position(Fh, Fh.tell(), '\n') - 1
+            line_n_offset = count_until_position_raw(Fh, Fh.tell(), '\n') - 1
         else:                                  
             file_name     = Fh.name
             file_f        = True
@@ -66,8 +66,7 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
         if not self.computed_line_n:
             if self.file_f and self.position:
                 os.chdir(self.current_directory)
-                fh = open_file_or_die(self.file_name)
-                self.computed_line_n = count_until_position(fh, self.position, '\n') + self.line_n_offset
+                self.computed_line_n = count_until_position(self.file_name, self.position, '\n') + self.line_n_offset
             else:
                 self.computed_line_n = 1 + self.line_n_offset
         return self.computed_line_n

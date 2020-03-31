@@ -1,5 +1,6 @@
 import quex.engine.misc.error                   as     error
-from   quex.engine.misc.file_in                 import EndOfStreamException 
+from   quex.engine.misc.file_in                 import EndOfStreamException, \
+                                                       check_end_of_file
 from   quex.engine.state_machine.core           import DFA 
 from   quex.input.regular_expression.exception  import RegularExpressionException
 import quex.blackboard                          as     blackboard
@@ -64,15 +65,14 @@ def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowLogicOrAfterPostContex
                           SpecialTerminator        = Terminator,
                           AllowLogicOrAfterPostContextF = AllowLogicOrAfterPostContextF)
         if result is None:
+            if check_end_of_file(sh):
+                raise EndOfStreamException()
             sh.seek(start_position)
             error.log("Expression does not result in regular expression.", sh)
 
     except RegularExpressionException as x:
         sh.seek(start_position)
         error.log("Regular expression parsing:\n" + x.message, sh)
-
-    except EndOfStreamException:
-        error.error_eof("regular expression", sh, start_position)
 
     return result
 

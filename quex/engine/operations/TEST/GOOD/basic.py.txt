@@ -118,7 +118,7 @@ ColumnCountGridAdd
 
 ColumnCountReferencePDeltaAdd
    <ColumnCountReferencePDeltaAdd: { column_n_per_chunk=5555, pointer=LoopRestartP, subtract_one_f=False,  }>
-   Registers:    Column(wr),  CountReferenceP(r),  LoopRestartP(r),  
+   Registers:    Column(wr),  LoopRestartP(r),  CountReferenceP(r),  
    Cost:         1
    C-code: {
            me->counter._column_number_at_end += ((size_t)((loop_restart_p - count_reference_p) * 5555)); __quex_debug_counter();
@@ -126,7 +126,7 @@ ColumnCountReferencePDeltaAdd
 
 ColumnCountReferencePSet
    <ColumnCountReferencePSet: { offset=1000, pointer=LoopRestartP,  }>
-   Registers:    CountReferenceP(w),  LoopRestartP(r),  
+   Registers:    LoopRestartP(r),  CountReferenceP(w),  
    Cost:         1
    C-code: {
        $$<count-column> count_reference_p = loop_restart_p + 1000;$$
@@ -194,7 +194,7 @@ GotoDoorIdIfInputPNotEqualPointer
 
 IfAcceptanceConditionSetPositionAndGoto
    <IfAcceptanceConditionSetPositionAndGoto: { acceptance_condition_set=(24,), router_element=case 66: pos -= 1;  goto Pattern66;,  }>
-   Registers:    InputP(wr),  PositionRegister(r),  PreContextFlags(r),  ThreadOfControl(w),  
+   Registers:    InputP(wr),  PreContextFlags(r),  PositionRegister(r),  ThreadOfControl(w),  
    IsBranching: True
    Cost:         1
    C-code: {
@@ -214,7 +214,7 @@ Increment
 
 IndentationBadHandlerCall
    <IndentationBadHandlerCall: { mode_name=MOODY,  }>
-   Registers:    Column(r),  CountReferenceP(r),  Indentation(wr),  
+   Registers:    Column(r),  Indentation(wr),  CountReferenceP(r),  
    Cost:         1
    C-code: {
            QUEX_NAME(MOODY_on_indentation_bad)(me);
@@ -222,7 +222,7 @@ IndentationBadHandlerCall
 
 IndentationHandlerCall
    <IndentationHandlerCall: { mode_name=SLEEPY,  }>
-   Registers:    Column(r),  CountReferenceP(r),  Indentation(wr),  
+   Registers:    Column(r),  Indentation(wr),  CountReferenceP(r),  
    Cost:         1
    C-code: {
            QUEX_NAME(SLEEPY_on_indentation)(me, (QUEX_TYPE_INDENTATION)me->counter._column_number_at_end, LexemeNull);
@@ -230,7 +230,7 @@ IndentationHandlerCall
 
 IndentationHandlerCall
    <IndentationHandlerCall: { mode_name=EXITED,  }>
-   Registers:    Column(r),  CountReferenceP(r),  Indentation(wr),  
+   Registers:    Column(r),  Indentation(wr),  CountReferenceP(r),  
    Cost:         1
    C-code: {
            QUEX_NAME(EXITED_on_indentation)(me, (QUEX_TYPE_INDENTATION)me->counter._column_number_at_end, LexemeNull);

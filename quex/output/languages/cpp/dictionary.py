@@ -1743,7 +1743,6 @@ class Language(dict):
 
 cpp_implementation_headers_txt = """
 $$HEADER$$
-$$INC: analyzer/C-adaptions.h$$
 $$INC: implementations.i$$
 
 $$FOOTER$$

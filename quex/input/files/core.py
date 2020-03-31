@@ -63,9 +63,10 @@ def parse_section(fh, mode_prep_prep_db, CustomizedTokenTypeF=True):
     try:
         skip_whitespace(fh)
         word = read_identifier(fh)
-        if not word: _check_stream_issues(fh)
-
-        _parse_section(fh, position, word, mode_prep_prep_db, CustomizedTokenTypeF)
+        if not word: 
+            _check_stream_issues(fh)
+        else:
+            _parse_section(fh, position, word, mode_prep_prep_db, CustomizedTokenTypeF)
 
     except UnicodeDecodeError as x:
         if x.start == 0: extra_str = " (Probably wrong byte order mark)."
@@ -275,6 +276,8 @@ def _check_stream_issues(fh):
                   "File contains one or more '0' characters. Is it UTF16/UTF32 encoded?.", fh)
     fh.seek(position)
 
-    if not check_end_of_file(fh) and not fh.tell() == 0:
+    if check_end_of_file(fh):
+        raise EndOfStreamException()
+    elif fh.tell() != 0:
         error.log("Missing section title", fh)
 

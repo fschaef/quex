@@ -22,16 +22,15 @@ temporary_files = []
 
 def skip_whitespace(fh, ExceptNewlineF=False):
     def __skip_until_newline(fh):
-        tmp = ""
-        while tmp != '\n':
+        tmp = "X" # something not ""
+        while tmp and tmp != '\n':
             tmp = fh.read(1)
-            if not tmp: raise EndOfStreamException()
 
     def __skip_until_end_of_comment(fh):
         previous = " "
         while 1 + 1 == 2:
             tmp = fh.read(1)
-            if   tmp == "":                      raise EndOfStreamException()
+            if   not tmp:                        return
             elif previous == "*" and tmp == "/": return
             previous = tmp
 
@@ -40,8 +39,8 @@ def skip_whitespace(fh, ExceptNewlineF=False):
         tmp = fh.read(1)
         if   ExceptNewlineF and tmp == "\n": fh.seek(pos); return
         elif tmp.isspace():                  continue
-        elif not tmp:                        raise EndOfStreamException() # return # Let someone else raise 'EOF'
         elif tmp != "/":                     fh.seek(pos); return
+        elif not tmp:                        return
 
         # Comment starting with '/'?
         tmp = fh.read(1)

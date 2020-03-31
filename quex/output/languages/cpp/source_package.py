@@ -66,12 +66,10 @@ dir_db = {
         "Buffer_invariance.i",
     ],
     "analyzer/": [
-        "C-adaptions.h",
         "Mode",
         "Mode.i",
         "asserts",
         "asserts.i",
-        "configuration/derived",
         "configuration/undefine",
         "configuration/validation",
         "Counter",
