@@ -12,6 +12,7 @@ import quex.engine.misc.similarity        as     similarity
 from   quex.engine.misc.file_in           import EndOfStreamException, \
                                                  check, \
                                                  check_or_die, \
+                                                 check_end_of_file, \
                                                  read_identifier, \
                                                  read_until_letter, \
                                                  read_until_whitespace, \
@@ -35,6 +36,7 @@ def parse(fh, mode_prep_prep_db):
 
     # NOTE: Catching of EOF happens in caller: parse_section(...)
     skip_whitespace(fh)
+    position  = fh.tell()
     mode_name = read_identifier(fh, OnMissingStr="Missing identifier at beginning of mode definition.")
     error.insight("Mode '%s'" % mode_name)
 
@@ -58,8 +60,10 @@ def parse(fh, mode_prep_prep_db):
         __parse_option_list(new_mode, fh)
 
     # (*) read in pattern-action pairs and events
-    while __parse_element(new_mode, fh): 
-        pass
+    while not check(fh, "}"): 
+        if check_end_of_file(fh):
+            error.log("End of file reached while parsing mode '%s'." % mode_name, fh, position)
+        _parse_pattern_action_pair(new_mode, fh)
 
 def finalize_modes(ModePrepPrepDb):
     assert not Setup.token_class_only_f
@@ -143,9 +147,7 @@ def __parse_option_list(new_mode, fh):
     try:  
         # ':' => inherited modes/option_db follow
         skip_whitespace(fh)
-
         __parse_base_mode_list(fh, new_mode)
-        
         while mode_option.parse(fh, new_mode):
             pass
 
@@ -184,58 +186,24 @@ def __parse_base_mode_list(fh, new_mode):
                       "(The comma separator is mandatory since quex 0.53.1)", fh)
         fh.seek(pos)
 
-def __parse_element(new_mode, fh):
-    """Returns: False, if a closing '}' has been found.
-                True, else.
-    """
-    position = fh.tell()
-    try:
-        skip_whitespace(fh)
-        # NOTE: Do not use 'read_word' since we need to continue directly after
-        #       whitespace, if a regular expression is to be parsed.
-        position = fh.tell()
+def _parse_pattern_action_pair(new_mode, fh):
+    skip_whitespace(fh)
+    if   __parse_keyword_list_and_action(new_mode, fh): 
+        return
+    elif __parse_brief_and_action(new_mode, fh):        
+        return
+    elif __parse_event_and_action(new_mode, fh):              
+        return 
+    else: 
+       __parse_pattern_and_action(new_mode, fh)
 
-        identifier = read_identifier(fh)
-        if identifier == "keyword_list":
-            return __parse_keyword_list(new_mode, fh)
-        elif similarity.get(identifier, ["keyword_list", "key words"]) != -1:
-            error.warning("'%s' is similar to keyword 'keyword_list'.\n" 
-                          "For clarity, use quotes." % identifier, fh)
-        elif identifier == "brief":
-            return __parse_brief(new_mode, fh)
-        elif similarity.get(identifier, ["brief", "briefing", "briefly"]) != -1:
-            error.warning("'%s' is similar to keyword 'brief'.\n"
-                          "For clarity, use quotes." % identifier, fh)
+def __parse_pattern_and_action(new_mode, fh):
+    pattern_list = regular_expression.parse_multiple_result(fh)
+    for pattern in pattern_list:
+        sr = SourceRef.from_FileHandle(fh, new_mode.name)
+        pattern.set_source_reference(sr)
 
-        fh.seek(position)
-        word = read_until_whitespace(fh)
-        if word == "}":                         return False
-        # -- check for 'on_entry', 'on_exit', ...
-        elif __parse_event(new_mode, fh, word): return True
-
-    except EndOfStreamException:
-        error.error_eof("pattern or event handler", fh, position)
-
-
-    try:
-        fh.seek(position)
-        pattern_list   = regular_expression.parse_multiple_result(fh)
-        for pattern in pattern_list:
-            sr = SourceRef.from_FileHandle(fh, new_mode.name)
-            pattern.set_source_reference(sr)
-
-    except EndOfStreamException:
-        error.error_eof("regular expression for pattern", fh, position)
-
-
-    position = fh.tell()
-    try:
-        __parse_action(new_mode, fh, pattern_list)
-
-    except EndOfStreamException:
-        error.error_eof("start of mode element: code fragment for '%s'" % pattern_list[0].pattern_string(), fh, position)
-
-    return True
+    __parse_action(new_mode, fh, pattern_list)
 
 def __parse_action(new_mode, fh, pattern_list):
     position = fh.tell()
@@ -280,8 +248,9 @@ def __parse_action(new_mode, fh, pattern_list):
     except EndOfStreamException:
         error.error_eof("pattern action", fh, position)
 
-def __parse_event(new_mode, fh, word):
-    pos = fh.tell()
+def __parse_event_and_action(new_mode, fh):
+    pos  = fh.tell()
+    word = read_until_whitespace(fh)
 
     # Allow '<<EOF>>' and '<<FAIL>>' out of respect for classical tools like 'lex'
     if   word == "<<EOF>>":                  word = "on_end_of_stream"
@@ -289,7 +258,7 @@ def __parse_event(new_mode, fh, word):
     elif word in blackboard.all_section_title_list:
         error.log("Pattern '%s' is a quex section title. Has the closing '}' of mode %s \n" % (word, new_mode.name) \
                   + "been forgotten? Else use quotes, i.e. \"%s\"." % word, fh)
-    elif len(word) < 3 or word[:3] != "on_": return False
+    elif len(word) < 3 or word[:3] != "on_": fh.seek(pos); return False
 
     if word == "on_indentation":
         fh.seek(pos)
@@ -316,12 +285,21 @@ def __parse_event(new_mode, fh, word):
 
     return True
 
-def __parse_brief(new_mode, fh):
+def __parse_brief_and_action(new_mode, fh):
     """ADAPTS: new_mode.pattern_action_list where new pattern action pairs 
                                             are entered.
     RETURNS: True, in case of success.
     EXITS:   in case of syntax errors.
     """
+    position   = fh.tell()
+    identifier = read_identifier(fh)
+    if identifier != "brief":
+        if similarity.get(identifier, ["brief", "briefing", "briefly"]) != -1:
+            error.warning("'%s' is similar to keyword 'brief'.\n"
+                          "For clarity, use quotes." % identifier, fh)
+        fh.seek(position)
+        return False
+
     flags = optional_flags(fh, "brief pattern action pair list", "", 
                            {"N": "pass LexemeNull to token contructor.",
                             "L": "pass Lexeme to token constructor.",
@@ -362,12 +340,21 @@ def __parse_brief(new_mode, fh):
 
     return True
 
-def __parse_keyword_list(new_mode, fh):
+def __parse_keyword_list_and_action(new_mode, fh):
     """ADAPTS: new_mode.pattern_action_list where new pattern action pairs 
                                             are entered.
     RETURNS: True, in case of success.
     EXITS:   in case of syntax errors.
     """
+    position   = fh.tell()
+    identifier = read_identifier(fh)
+    if identifier != "keyword_list":
+        if similarity.get(identifier, ["keyword_list", "key words"]) != -1:
+            error.warning("'%s' is similar to keyword 'keyword_list'.\n"
+                          "For clarity, use quotes." % identifier, fh)
+        fh.seek(position)
+        return False
+
     def to_identifier(PatternCarryingIdentifier, fh):
         """RETURNS: Path in 'PatternCarryingIdentifier' given as string if 
                          there is single path on single characters that comply 

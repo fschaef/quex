@@ -1,16 +1,16 @@
 import quex.engine.misc.error                   as     error
+from   quex.engine.misc.unistream               import UniStream
 from   quex.engine.misc.file_in                 import EndOfStreamException, \
                                                        check_end_of_file
 from   quex.engine.state_machine.core           import DFA 
 from   quex.input.regular_expression.exception  import RegularExpressionException
 import quex.blackboard                          as     blackboard
 import quex.input.regular_expression.engine     as     regex
-from   io                                       import StringIO, TextIOWrapper as FileType
 
 def parse(Txt_or_File, Terminator=None, Name=None, 
           AllowAcceptanceOnNothingF=False, AllowPreContextF=True, 
           AllowPostContextF=True):
-    sh  = __stream(Txt_or_File)
+    sh  = UniStream(Txt_or_File)
     pos = sh.tell()
 
     pattern, dummy = __parse(sh, AllowAcceptanceOnNothingF=AllowAcceptanceOnNothingF, 
@@ -25,14 +25,10 @@ def parse_multiple_result(fh):
 def parse_character_set(Txt_or_File, Terminator=None):
     return __parse(Txt_or_File, DFA.get_number_set, "character set", Terminator)
 
-def __stream(Txt_or_File):
-    if isinstance(Txt_or_File, (FileType, StringIO)): return Txt_or_File
-    else:                                             return StringIO(Txt_or_File)
-
 def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None, 
             AllowAcceptanceOnNothingF=False):
 
-    sh = __stream(Txt_or_File)
+    sh = UniStream(Txt_or_File)
     start_position = sh.tell()
 
     # (*) Parse the pattern => A Pattern object

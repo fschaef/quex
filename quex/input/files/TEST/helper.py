@@ -1,5 +1,5 @@
 from   quex.input.files.specifier.mode import Mode_PrepPrep     
-from   quex.input.files.mode           import __parse_element as parse_mode_element
+from   quex.input.files.mode           import _parse_pattern_action_pair as parse_mode_element
 from   quex.input.files.core           import _parse_default_token_definition
 from   quex.input.code.base            import SourceRef
 import quex.output.languages.core      as     languages

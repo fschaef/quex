@@ -1,1 +1,1 @@
-error.qx:2:error: Missing identifier for pattern definition.
+error.qx:2:error: Missing identifier in 'define' section.

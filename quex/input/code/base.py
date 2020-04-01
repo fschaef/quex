@@ -36,10 +36,13 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
         if BeginPos: position = BeginPos
         else:        position = Fh.tell()
 
-        if    isinstance(Fh, StringIO) \
-           or isinstance(Fh, UniStreamBytesIO) \
-           or (isinstance(Fh, UniStreamStream) and Fh.string_f()):
+        if isinstance(Fh, StringIO):
             file_name     = "<string>" 
+            file_f        = False
+            line_n_offset = count_until_position_raw(Fh, Fh.tell(), '\n') - 1
+        elif    isinstance(Fh, UniStreamBytesIO) \
+             or (isinstance(Fh, UniStreamStream) and Fh.string_f()):
+            file_name     = Fh.name
             file_f        = False
             line_n_offset = count_until_position_raw(Fh, Fh.tell(), '\n') - 1
         else:                                  
@@ -59,7 +62,6 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
         return SourceRef(True, file_name, 
                          FhWithReferenceSr.tell(), 
                          LineNOffset = FhWithReferenceSr.reference_sr.line_n)
-
 
     @property
     def line_n(self):

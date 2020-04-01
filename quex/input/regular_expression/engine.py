@@ -1341,10 +1341,11 @@ def snap_character_code_iterable(sh):
     while 1 + 1 == 2:
         # Only \" is a special character '"', any other backslashed character
         # remains as the sequence 'backslash' + character
-        char_code = ord(sh.read(1))
-        if char_code is None:
+        char = sh.read(1)
+        if not char: 
             raise RegularExpressionException("End of file reached while parsing quoted string.")
-        elif char_code == charCode_backslash:
+        char_code = ord(char)
+        if char_code == charCode_backslash:
             char_code = snap_backslashed_character.do(sh)
             if char_code is None: 
                 raise RegularExpressionException("Unidentified backslash-sequence in quoted string.")

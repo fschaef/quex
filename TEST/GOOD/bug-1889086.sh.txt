@@ -9,7 +9,7 @@ error-3.qx:2:error: Missing ';' after token identifier 'A'.
 
 tokens on command line __________________________________
 (1)
-command line: Trailing characters '-' in 'TKN-'
-command line: for token prefix (options --token-id-prefix) name specification.
+<string>:1:error: Inadmissible character '-' in token prefix (options --token-id-prefix) specification.
 (2)
-command line: No input files.
+error-1.qx:3:error: Token identifier does not begin with token prefix 'SMOEREBROED'
+error-1.qx:3:error: found: 'QUEX_TKN_A'

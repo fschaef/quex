@@ -7,6 +7,7 @@ from   quex.input.files.token_id_file      import parse as token_id_file_parse
 from   quex.output.languages.core          import db as output_language_db
 from   quex.engine.misc.file_in            import read_namespaced_name
 import quex.engine.misc.error              as     error 
+from   quex.engine.misc.unistream          import UniStream
 
 from   quex.blackboard import setup as Setup
 from   quex.constants  import E_Compression
@@ -166,7 +167,7 @@ def __setup_token_id_prefix(Setup):
     Setup.token_id_prefix_plain,        \
     Setup.token_id_prefix_name_space,   \
     dummy                             = \
-         read_namespaced_name(Setup.token_id_prefix, 
+         read_namespaced_name(UniStream(Setup.token_id_prefix, "<command line>"), 
                               "token prefix (options --token-id-prefix)", 
                               AllowEmptyF=True,
                               NamespaceAllowedF=Setup.language not in ("C",))

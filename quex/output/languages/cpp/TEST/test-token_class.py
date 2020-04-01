@@ -3,6 +3,7 @@ import sys
 import os
 from io import StringIO
 sys.path.append(os.environ["QUEX_PATH"])
+from   quex.engine.misc.unistream      import UniStream
 from   quex.input.files.token_type     import TokenTypeDescriptor
 import quex.output.token.core          as token_class
 import quex.input.files.token_type     as parser
@@ -28,8 +29,7 @@ if "--hwut-info" in sys.argv:
     sys.exit(0)
 
 def test(Txt):
-    sh = StringIO(Txt)
-    sh.name = "a string"
+    sh = UniStream(Txt, Name="a string", UnsetStringF=True)
     descriptor = parser.parse(sh)
     token_db.token_type_definition = descriptor
     txt, txt_i = token_class._do(descriptor)

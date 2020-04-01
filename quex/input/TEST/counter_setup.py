@@ -6,6 +6,7 @@ sys.path.append(os.environ["QUEX_PATH"])
 from io import StringIO
 
 import quex.input.files.specifier.counter             as     counter
+from   quex.engine.misc.unistream                     import UniStream
 import quex.engine.misc.error                         as     error
 from   quex.engine.misc.file_in                       import EndOfStreamException
 from   quex.blackboard                                import setup as Setup
@@ -33,7 +34,7 @@ def test(Text):
         print("(%i)\n::\n%s\n::\n" % (count_n, Text))
 
     sh      = StringIO(Text)
-    sh.name = "test_string"
+    sh.name = "<string>"
 
     descr = None
     try:    

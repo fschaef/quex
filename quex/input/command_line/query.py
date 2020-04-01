@@ -1,6 +1,7 @@
 import sys
 
 import quex.engine.misc.error                   as error
+from   quex.engine.misc.unistream               import UniStream
 from   quex.engine.misc.tools                   import quex_chr
 from   quex.engine.misc.interval_handling       import NumberSet, Interval
 from   quex.engine.codec_db.unicode.parser      import ucs_property_db
@@ -196,7 +197,8 @@ def __handle_set_by_property(cl):
 def __handle_set_by_expression(cl):
     pattern_str = Setup.query_set_by_expression
     if not pattern_str : return
-    dummy, character_set = regular_expression.parse_character_set("[:" + pattern_str + ":]")
+    stream = UniStream("[:" + pattern_str + ":]", "<command line>")
+    dummy, character_set = regular_expression.parse_character_set(stream)
     __display_set(character_set, cl)
 
 def __display_set(CharSet, cl):

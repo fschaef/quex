@@ -5,9 +5,5 @@ if [[ $1 == "--hwut-info" ]]; then
     exit
 fi
 
-tmp=`pwd`
-cd $bug/ 
 quex --set-by-expression 'intersection(\P{ID_Start}, [\x00-\x7f)'
 
-# cleansening
-cd $tmp

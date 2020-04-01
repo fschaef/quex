@@ -256,7 +256,7 @@ def _perform_run(dfa, TestSeq, sr):
 def _parse_shorthand(fh):
     skip_whitespace(fh)
     name = read_identifier(fh, 
-                           OnMissingStr="Missing identifier for pattern definition.")
+                           OnMissingStr="Missing identifier in 'define' section.")
 
     if name in blackboard.shorthand_db:
         error.log("Second definition of pattern '%s'.\n" % name + \

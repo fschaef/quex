@@ -186,11 +186,13 @@ def read_namespaced_name(FileHandle_or_String, Meaning, AllowEmptyF=False, Names
         if not AllowEmptyF: 
             error.log("Missing identifier in %s name specification." % Meaning, fh)
 
-    ## if fh.string_f(): 
-    ##     trailing_chars = fh.read()
-    ##     if trailing_chars:
-    ##         error.log("Trailing characters '%s'\nfor %s name specification." % \
-    ##                   (trailing_chars, Meaning), FileHandle_or_String)
+    if fh.string_f(): 
+        pos = fh.tell()
+        trailing_chars = fh.read(1)
+        if trailing_chars:
+            error.log("Inadmissible character '%s' in %s specification." % \
+                      (trailing_chars, Meaning), fh)
+        fh.seek(pos)
 
     name       = name_list[-1]
     name_space = name_list[:-1]
