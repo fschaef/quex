@@ -35,7 +35,6 @@ def parse(fh, CodeFragmentName,
     pos0 = fh.tell()
     first = fh.read(1)
     if first == "{":
-        # fh.seek(pos0) 
         return __parse_normal(fh, CodeFragmentName)
 
     second = fh.read(1)
@@ -69,7 +68,7 @@ def __read_token_identifier(fh):
     name_space_list, \
     dummy            = read_namespaced_name(fh, "token identifier",
                                             NamespaceAllowedF=Setup.language not in ("C",))
-    if   identifier == "":    return ""
+    if   not identifier:      return ""
     elif not name_space_list: return identifier
     return Lng.NAME_IN_NAMESPACE(identifier, name_space_list) 
 

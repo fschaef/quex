@@ -1,7 +1,7 @@
-import quex.engine.misc.error as error
+import quex.engine.misc.error     as     error
+from   quex.engine.misc.unistream import UniStream
 
 from   quex.constants import INTEGER_MAX
-import io
 
 utf8_char_db = {
     -INTEGER_MAX:   "-oo",
@@ -104,7 +104,7 @@ def map_utf8_to_unicode(utf8_string_or_stream):
     elif utf8_string_or_stream.__class__.__name__ == "str":
        utf8_string = utf8_string_or_stream
 
-    stream = io.StringIO(utf8_string)
+    stream = UniStream(utf8_string)
     ucs_character_code = __read_one_utf8_code_from_stream(stream)
     remainder = stream.read()  
     return ucs_character_code, remainder 
@@ -116,7 +116,7 @@ def map_n_utf8_to_unicode(utf8_string, N=-1, RemainderF=False):
 
        Returns: unicode value and if RemainderF=True: remaining string.
     """   
-    stream = io.StringIO(utf8_string)
+    stream = UniStream(utf8_string)
     result = []
     if N == 0: 
        if RemainderF: return result, utf8_string

@@ -1,12 +1,12 @@
 -------------------------------------------------------------------
 expression    = "\A{[a-k]+ [g-p]+ [j-z]+}"
-<string>:1:error: Exactly 1 pattern required between '{' and '}'
+<command line>:1:error: Exactly 1 pattern required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\C{[a-k]+ [g-p]+ [j-z]+}"
-<string>:1:error: Exactly 1 pattern required between '{' and '}'
+<command line>:1:error: Exactly 1 pattern required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Diff{[a-k]+ [g-p]+ [j-z]+}"
-<string>:1:error: Exactly 2 patterns required between '{' and '}'
+<command line>:1:error: Exactly 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Intersection{[a-k]+ [g-p]+ [j-z]+}"
 state machine
@@ -44,13 +44,13 @@ state machine
 
 -------------------------------------------------------------------
 expression    = "\Not{[a-k]+ [g-p]+ [j-z]+}"
-<string>:1:error: Exactly 1 pattern required between '{' and '}'
+<command line>:1:error: Exactly 1 pattern required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\R{[a-k]+ [g-p]+ [j-z]+}"
-<string>:1:error: Exactly 1 pattern required between '{' and '}'
+<command line>:1:error: Exactly 1 pattern required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\SymDiff{[a-k]+ [g-p]+ [j-z]+}"
-<string>:1:error: Exactly 2 patterns required between '{' and '}'
+<command line>:1:error: Exactly 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Union{[a-k]+ [g-p]+ [j-z]+}"
 state machine

@@ -6,8 +6,6 @@ from   quex.engine.misc.tools                  import quex_chr
 from   quex.input.regular_expression.exception import RegularExpressionException
 from   quex.blackboard                         import setup as Setup
 
-import io
-
 class Tracker:
     def __init__(self):
         self.match_set  = NumberSet()
@@ -24,9 +22,6 @@ class Tracker:
     def consider_letter(self, CharCode):
         self.consider_interval(CharCode, CharCode+1)
  
-def do_string(UTF8_String):
-    return do(io.StringIO(UTF8_String))
-
 class DoubleQuoteChecker:
     def __init__(self):
         self.quote_n = 0

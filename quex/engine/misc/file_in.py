@@ -6,7 +6,6 @@ import quex.engine.misc.error              as     error
 from   quex.engine.misc.unistream          import UniStream
 from   quex.engine.misc.interval_handling  import NumberSet
 
-from   io import StringIO
 import os
 
 __reference_to_setup = None
@@ -499,9 +498,8 @@ def read_until_closing_bracket(fh, Opener, Closer,
             # the cache, then read until the end of the region that is to be ignored.
             if match_against_cache(cache, delimiter[0]): 
                 position = fh.tell()
-                txt += read_until_closing_bracket(fh, "", delimiter[1], IgnoreRegions=[]) 
                 try:
-                    pass
+                    txt += read_until_closing_bracket(fh, "", delimiter[1], IgnoreRegions=[]) 
                 except:
                     fh.seek(position)
                     error.log("Unbalanced '%s', reached end of file before closing '%s' was found." % \
@@ -586,7 +584,7 @@ def check_end_of_file(fh):
 def get_integer_parameter_value(MemberName, ValueStr):
     if type(ValueStr) == int: 
         return ValueStr
-    result = read_integer(StringIO(ValueStr))
+    result = read_integer(UniStream(ValueStr))
     if result is None:
         error.log("Cannot convert '%s' into an integer for '%s'.\n" % (ValueStr, MemberName) + \
                   "Use prefix '0x' for hexadecimal numbers.\n" + \

@@ -4,4 +4,4 @@ IN:
 
 OUT:
 
-<string>:1:error: Missing identifier in token_type name specification.
+<command line>:1:error: Missing identifier in token_type name specification.

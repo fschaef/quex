@@ -22,16 +22,16 @@ state machine
 
 -------------------------------------------------------------------
 expression    = "\Diff{[a-z]+}"
-<string>:1:error: Exactly 2 patterns required between '{' and '}'
+<command line>:1:error: Exactly 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Intersection{[a-z]+}"
-<string>:1:error: At minimum 2 patterns required between '{' and '}'
+<command line>:1:error: At minimum 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\NotBegin{[a-z]+}"
-<string>:1:error: At minimum 2 patterns required between '{' and '}'
+<command line>:1:error: At minimum 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\NotEnd{[a-z]+}"
-<string>:1:error: At minimum 2 patterns required between '{' and '}'
+<command line>:1:error: At minimum 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Not{[a-z]+}"
 state machine
@@ -61,7 +61,7 @@ state machine
 
 -------------------------------------------------------------------
 expression    = "\SymDiff{[a-z]+}"
-<string>:1:error: Exactly 2 patterns required between '{' and '}'
+<command line>:1:error: Exactly 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Union{[a-z]+}"
-<string>:1:error: At minimum 2 patterns required between '{' and '}'
+<command line>:1:error: At minimum 2 patterns required between '{' and '}'

@@ -32,19 +32,19 @@ Characters:
 
 ----------------------------------------------------------------------
 ARGS:  ['intersection(\\G{Nd}, \\P{Script=Runic})']
-<string>:1:warning: Regular Expression: Character set expression results in empty set.
+<command line>:1:warning: Regular Expression: Character set expression results in empty set.
 Characters:
 
     <empty>
 
 
-<string>:1:warning: Regular Expression: Character set expression results in empty set.
+<command line>:1:warning: Regular Expression: Character set expression results in empty set.
 Characters:
 
     <empty>
 
 
-<string>:1:warning: Regular Expression: Character set expression results in empty set.
+<command line>:1:warning: Regular Expression: Character set expression results in empty set.
 Characters:
 
     <empty>

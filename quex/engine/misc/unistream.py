@@ -16,7 +16,7 @@ def UniStream(TextOrStream, Name=None, UnsetStringF=False):
 
 class UniStreamBase:
     def __init__(self):
-        self._stream_name = "<string>"
+        self._stream_name = "<command line>"
         self._not_a_string_anyway_f = False
 
     @property
@@ -55,7 +55,7 @@ class UniStreamStream(UniStreamBase):
 
 class UniStreamBytesIO(UniStreamBase):
     def __init__(self, Text, Name=None):
-        self.stringio     = io.StringIO(Text)
+        self.stringio = io.StringIO(Text)
         if Name is not None: self._stream_name = Name
         UniStreamBase.__init__(self)
 

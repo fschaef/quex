@@ -1,2 +1,2 @@
-command line: Trailing characters '-e' in 'Engin-e'
-command line: for analyzer class (options -o, --analyzer-class) name specification.
+<command line>:1:error: Inadmissible character '-' in analyzer class (options -o, --analyzer-class) specification.
+

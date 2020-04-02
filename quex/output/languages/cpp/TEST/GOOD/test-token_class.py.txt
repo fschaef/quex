@@ -38,81 +38,81 @@ public:
     $$<token-stamp-column> QUEX_TYPE_TOKEN_COLUMN_N  column_n;$$
 
 
-#   line 5 "<string>"
+#   line 5 "<command line>"
     std::string      my_name;
 <<<<LINE_PRAGMA_WITH_CURRENT_LINE_N_AND_FILE_NAME>>>>
 
-#   line 6 "<string>"
+#   line 6 "<command line>"
     std::vector<int> numbers;
 <<<<LINE_PRAGMA_WITH_CURRENT_LINE_N_AND_FILE_NAME>>>>
 
     union {
         struct {
 
-#   line 10 "<string>"
+#   line 10 "<command line>"
             float            number;
 <<<<LINE_PRAGMA_WITH_CURRENT_LINE_N_AND_FILE_NAME>>>>
 
-#   line 11 "<string>"
+#   line 11 "<command line>"
             short            index;
 <<<<LINE_PRAGMA_WITH_CURRENT_LINE_N_AND_FILE_NAME>>>>
 
         } data_0;
         struct {
 
-#   line 14 "<string>"
+#   line 14 "<command line>"
             int16_t          x;
 <<<<LINE_PRAGMA_WITH_CURRENT_LINE_N_AND_FILE_NAME>>>>
 
-#   line 15 "<string>"
+#   line 15 "<command line>"
             int16_t          y;
 <<<<LINE_PRAGMA_WITH_CURRENT_LINE_N_AND_FILE_NAME>>>>
 
         } data_1;
 
-#   line 17 "<string>"
+#   line 17 "<command line>"
         uint32_t         stream_position;
 <<<<LINE_PRAGMA_WITH_CURRENT_LINE_N_AND_FILE_NAME>>>>
 
 
-#   line 18 "<string>"
+#   line 18 "<command line>"
         uint16_t         who_is_that;
 <<<<LINE_PRAGMA_WITH_CURRENT_LINE_N_AND_FILE_NAME>>>>
 
     } content;
 
 
-#   line 11 "<string>"
+#   line 11 "<command line>"
     short            get_index() const                           { return content.data_0.index; }
-#   line 11 "<string>"
+#   line 11 "<command line>"
     void             set_index(short Value)                      { content.data_0.index = Value; }
-#   line 5 "<string>"
+#   line 5 "<command line>"
     std::string      get_my_name() const                         { return my_name; }
-#   line 5 "<string>"
+#   line 5 "<command line>"
     void             set_my_name(std::string& Value)             { my_name = Value; }
-#   line 10 "<string>"
+#   line 10 "<command line>"
     float            get_number() const                          { return content.data_0.number; }
-#   line 10 "<string>"
+#   line 10 "<command line>"
     void             set_number(float Value)                     { content.data_0.number = Value; }
-#   line 6 "<string>"
+#   line 6 "<command line>"
     std::vector<int> get_numbers() const                         { return numbers; }
-#   line 6 "<string>"
+#   line 6 "<command line>"
     void             set_numbers(std::vector<int>& Value)        { numbers = Value; }
-#   line 17 "<string>"
+#   line 17 "<command line>"
     uint32_t         get_stream_position() const                 { return content.stream_position; }
-#   line 17 "<string>"
+#   line 17 "<command line>"
     void             set_stream_position(uint32_t Value)         { content.stream_position = Value; }
-#   line 18 "<string>"
+#   line 18 "<command line>"
     uint16_t         get_who_is_that() const                     { return content.who_is_that; }
-#   line 18 "<string>"
+#   line 18 "<command line>"
     void             set_who_is_that(uint16_t Value)             { content.who_is_that = Value; }
-#   line 14 "<string>"
+#   line 14 "<command line>"
     int16_t          get_x() const                               { return content.data_1.x; }
-#   line 14 "<string>"
+#   line 14 "<command line>"
     void             set_x(int16_t Value)                        { content.data_1.x = Value; }
-#   line 15 "<string>"
+#   line 15 "<command line>"
     int16_t          get_y() const                               { return content.data_1.y; }
-#   line 15 "<string>"
+#   line 15 "<command line>"
     void             set_y(int16_t Value)                        { content.data_1.y = Value; }
 <<<<LINE_PRAGMA_WITH_CURRENT_LINE_N_AND_FILE_NAME>>>>
 
@@ -173,7 +173,7 @@ MeinToken::MeinToken()
 #   define self (*this)
 #   define LexemeNull  (&QUEX_GNAME(LexemeNull))
 
-#   line 20 "<string>"
+#   line 20 "<command line>"
 
        this = is = a = constructor;
    
@@ -190,7 +190,7 @@ MeinToken::MeinToken(const MeinToken& Other)
 #   define self (*this)
 #   define LexemeNull  (&QUEX_GNAME(LexemeNull))
 
-#   line 20 "<string>"
+#   line 20 "<command line>"
 
        this = is = a = constructor;
    
@@ -206,7 +206,7 @@ MeinToken::~MeinToken()
 #   define self (*this)
 #   define LexemeNull  (&QUEX_GNAME(LexemeNull))
 
-#   line 24 "<string>"
+#   line 24 "<command line>"
 
        this = is = a = destructor;
    
@@ -242,7 +242,7 @@ QUEX_NAME_TOKEN(copy)(MeinToken* __this, const MeinToken* __That)
 #   define LexemeNull  (&QUEX_GNAME(LexemeNull))
     if( __this == __That ) { return; }
 
-#   line 30 "<string>"
+#   line 30 "<command line>"
 
        this = is = a = copy-code;
    
@@ -268,7 +268,7 @@ QUEX_NAME_TOKEN(take_text)(MeinToken*         __this,
 #   define LexemeNull  (&QUEX_GNAME(LexemeNull))
     (void)__this;
 
-#   line 27 "<string>"
+#   line 27 "<command line>"
 
        return true;
    

@@ -83,9 +83,6 @@ from   quex.constants  import INTEGER_MAX, \
                               DEFINE_SECTION_COMMAND_SET
 from   quex.input.regular_expression.exception import RegularExpressionException
 
-from   io import StringIO
-       
-
 CONTROL_CHARACTERS = [ "+", "*", "\"", "/", "(", ")", "{", "}", "|", "[", "]", "$"] 
 SPECIAL_TERMINATOR = None
 
@@ -1147,7 +1144,7 @@ def snap_set_term(stream, PatternDict):
 
     elif word in character_set_list:
         reg_expr = special_character_set_db[word]
-        result   = traditional_character_set.do_string(reg_expr)
+        result   = traditional_character_set.do(UniStream(reg_expr))
 
     elif word:
         error.verify_word_in_list(word, character_set_list + operation_list, 
@@ -1247,7 +1244,7 @@ def _macro_evaluate(macro, ArgumentSettingDb, PatternDict):
         for name, setting in ArgumentSettingDb.items())
 
     # Parse the regular expression
-    string_handle              = StringIO(macro.source_txt)
+    string_handle              = UniStream(macro.source_txt)
     string_handle.reference_sr = macro.sr
 
     result = __core(string_handle, PatternDict=PatternDict)

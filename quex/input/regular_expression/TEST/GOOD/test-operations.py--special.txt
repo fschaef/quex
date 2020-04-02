@@ -1,7 +1,7 @@
 -------------------------------------------------------------------
 expression    = "\Any"
 state machine
-init-state = 0
+ init-state = 0
 00000 
      == [-oo, oo] ==> 00001
     
@@ -11,7 +11,7 @@ init-state = 0
 -------------------------------------------------------------------
 expression    = "\Any+"
 state machine
-init-state = 0
+ init-state = 0
 00000 
      == [-oo, oo] ==> 00001
     
@@ -22,7 +22,7 @@ init-state = 0
 -------------------------------------------------------------------
 expression    = "x\Any*"
 state machine
-init-state = 0
+ init-state = 0
 00000 
      == x ==> 00001
     
@@ -33,7 +33,7 @@ init-state = 0
 -------------------------------------------------------------------
 expression    = "\Any*"
 state machine
-init-state = 0
+ init-state = 0
 00000 A
      == [-oo, oo] ==> 00000
     
@@ -41,7 +41,7 @@ init-state = 0
 -------------------------------------------------------------------
 expression    = "x\Empty"
 state machine
-init-state = 0
+ init-state = 0
 00000 
      == x ==> 00001
     
@@ -50,4 +50,4 @@ init-state = 0
 
 -------------------------------------------------------------------
 expression    = "\Empty"
-<string>:1:error: Empty pattern.
+<command line>:1:error: Empty pattern.
