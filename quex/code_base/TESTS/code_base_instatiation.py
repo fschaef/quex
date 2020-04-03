@@ -55,8 +55,6 @@ Setup.analyzer_class_name     = "TestAnalyzer"
 fh = NamedTemporaryFile("w")
 fh.write("class Token { size_t line_n; size_t column_n; size_t number; };")
 fh.seek(0)
-fh.close()
-fh = NamedTemporaryFile("r")
 Setup.extern_token_class_file = fh.name
 
 token_db.support_take_text    = lambda : True
@@ -107,3 +105,4 @@ else:
     try:    os.mkdir(target_dir)
     except: print("Directory '%s' already exists." % target_dir)
     source_package.do(target_dir, code_dir_list)
+fh.close()
