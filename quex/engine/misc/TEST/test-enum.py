@@ -4,7 +4,7 @@ import os
 
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
-from quex.engine.misc.quex_enum import QuexEnum, keyQuexEnumWithString, keyQuexEnumWithPositiveInt, keyQuexEnumWithOther
+from quex.engine.misc.quex_enum import QuexEnum
 from quex.engine.misc.tools     import cmp
 from enum import auto
 
@@ -75,14 +75,14 @@ db = {
         Days.Su: "Sunday",
 }
 print("  Original:")
-for key, value in sorted(db.items(), key=lambda x: keyQuexEnumWithString(x[0])):
+for key, value in sorted(db.items(), key=lambda x: QuexEnum.general_key(x[0])):
     print("    ", key, ":", value)
 
 print("  Applying integers:")
 for i in range(7):
     db[i] = "Nonsense"
 
-for key, value in sorted(db.items(), key=lambda x: keyQuexEnumWithPositiveInt(x[0])):
+for key, value in sorted(db.items(), key=lambda x: QuexEnum.general_key(x[0])):
     print("    ", key, ":", value)
 
 print("  Applying names:")
@@ -92,7 +92,7 @@ print("  therefore they names appear twice.")
 for name in ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']:
     db[name] = "Nonsense"
 
-for key, value in sorted(db.items(), key=lambda x: "%s" % str(keyQuexEnumWithOther(x[0]))):
+for key, value in sorted(db.items(), key=lambda x: "%s" % str(QuexEnum.general_key(x[0]))):
     print("    ", key, ":", value)
 
 print() 

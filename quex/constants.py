@@ -1,5 +1,4 @@
-from quex.engine.misc.quex_enum  import QuexEnum, \
-                                        keyQuexEnumWithPositiveInt
+from quex.engine.misc.quex_enum  import QuexEnum
 from enum import auto
 # import sys
 
@@ -39,7 +38,7 @@ class E_AcceptanceCondition (QuexEnum):
 def E_AcceptanceConditionSet_string(ACSet):
     if not ACSet: return ""
     result = []
-    for acc_condition_id in sorted(ACSet, key=keyQuexEnumWithPositiveInt):
+    for acc_condition_id in sorted(ACSet, key=QuexEnum.general_key):
         if   acc_condition_id == E_AcceptanceCondition.BEGIN_OF_LINE:
             result.append("pre=bol")
         elif acc_condition_id == E_AcceptanceCondition.BEGIN_OF_STREAM:

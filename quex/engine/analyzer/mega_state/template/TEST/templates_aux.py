@@ -19,7 +19,7 @@ import quex.engine.state_machine.index                      as     index
 from   quex.engine.state_machine.state.core                 import DFA_State
 from   quex.engine.misc.interval_handling                   import NumberSet, Interval
 from   quex.engine.misc.tools                               import typed
-from   quex.engine.misc.quex_enum                           import keyQuexEnumWithPositiveInt
+from   quex.engine.misc.quex_enum                           import QuexEnum
 
 from   quex.constants import INTEGER_MAX
 
@@ -238,7 +238,7 @@ def print_metric(TM):
     def _key(Scheme):
         global dial_db
         return tuple(
-            (keyQuexEnumWithPositiveInt(door_id.state_index), door_id.door_index, dial_db)
+            (QuexEnum.general_key(door_id.state_index), door_id.door_index, dial_db)
             for door_id in Scheme.iterable_door_id_scheme()
         )
 

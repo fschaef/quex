@@ -42,7 +42,7 @@
 (!) quex/engine/misc/file_operations.py
 (!) quex/engine/misc/exception_checker.py
 (!) quex/engine/misc/string_handling.py
-(!) quex/engine/misc/quex_enum.py
+(X) quex/engine/misc/quex_enum.py (fschaef 04/20)
 (!) quex/engine/misc/file_in.py
 (!) quex/engine/misc/unistream.py
 (!) quex/engine/misc/error_check.py

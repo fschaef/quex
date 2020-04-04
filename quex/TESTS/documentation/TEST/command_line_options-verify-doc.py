@@ -29,7 +29,7 @@ def get_option_db():
 
     return result
 
-os.system("python $QUEX_PATH/doc/command_line_options.py >& /dev/null")
+os.system("python3 $QUEX_PATH/doc/command_line_options.py >& /dev/null")
 
 option_db = get_option_db()
 

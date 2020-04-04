@@ -1,5 +1,5 @@
 from quex.engine.misc.tools               import typed
-from quex.engine.misc.quex_enum           import keyQuexEnumWithPositiveInt
+from quex.engine.misc.quex_enum           import QuexEnum
 from quex.engine.operations.se_operations import SeOp, \
                                                  SeAccept, \
                                                  SeStoreInputPosition
@@ -170,7 +170,7 @@ class SingleEntry(object):
         # given by its precedence, i.e. its acceptance id. Thus, the sorted
         # sequence of acceptance ids identifies the acceptance behavior.
         acceptance_info = tuple(sorted((x.acceptance_id() for x in self.get_iterable(SeAccept)), 
-                                       key=keyQuexEnumWithPositiveInt))
+                                       key=QuexEnum.general_key))
 
         # The storing of input positions in registers is independent of its
         # position in the command list (as long as it all happens before the increment

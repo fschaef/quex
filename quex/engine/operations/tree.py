@@ -86,7 +86,7 @@ import quex.engine.operations.shared_tail         as     shared_tail
 from   quex.engine.misc.tools                     import flatten
 
 from   quex.engine.misc.tools import typed 
-from   quex.engine.misc.quex_enum import keyQuexEnumWithPositiveInt
+from   quex.engine.misc.quex_enum import QuexEnum
 
 from   collections import OrderedDict
 
@@ -464,7 +464,7 @@ class SharedTailDB:
             ".shared_tails: {\n"
         ]
         
-        for tail, candidate_set in sorted(self._tail_db.items(), key=lambda x: (x[0], keyQuexEnumWithPositiveInt(x[1]))):
+        for tail, candidate_set in sorted(self._tail_db.items(), key=lambda x: (x[0], QuexEnum.general_key(x[1]))):
             txt.append("  (%s) -> {\n" % ("".join("%s " % CommandAliasDb[cmd] for cmd in tail)).strip())
             txt.append(str(candidate_set))
         txt.append("  }\n")

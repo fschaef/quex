@@ -1006,7 +1006,7 @@ def doc(Formatter, TemplateFile, OutFile):
     page = page.replace("$$OPTIONS$$",         command_line_doc_txt)
     ## page = page.replace("$$COMPILE_OPTIONS$$", compile_option_doc_txt)
     page = page.replace("$$VERSION$$",         "%s" % QUEX_VERSION)
-    open(OutFile, "wb").write(page)
+    open(OutFile, "w").write(page)
     print("Written: '%s'" % OutFile)
 
 doc(VisitorSphinx(), 
