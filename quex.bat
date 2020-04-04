@@ -79,7 +79,7 @@ SHIFT
 SET P30=%1
 SHIFT
 
-python "%QUEX_PATH%\quex-exe.py" %P1% %P2% %P3% %P4% %P5% %P6% %P7% %P8% %P9% %P10% %P11% %P12% %P13% %P14% %P15% %P16% %P17% %P18% %P19% %P20% %P21% %P22% %P23% %P24% %P25% %P26% %P27% %P28% %P29% %P30%
+python3 "%QUEX_PATH%\quex-exe.py" %P1% %P2% %P3% %P4% %P5% %P6% %P7% %P8% %P9% %P10% %P11% %P12% %P13% %P14% %P15% %P16% %P17% %P18% %P19% %P20% %P21% %P22% %P23% %P24% %P25% %P26% %P27% %P28% %P29% %P30%
 IF NOT ERRORLEVEL 0 EXIT 1
 
 goto end_proc
@@ -99,7 +99,7 @@ REM -- If %~dp0 still does not expand correctly within the nested cmd.exe proces
 REM -- modify QUEX_PATH, yielding the Windows 9X behavior.
 if "%~dp0" == "~dp0" goto os_winnt_noset
 
-REM -- Make sure %~dp0 yields a directory containing the python script.  There
+REM -- Make sure %~dp0 yields a directory containing the python3 script.  There
 REM -- are some unusual circumstances where %~dp0 may not work correctly.
 if not exist "%~dp0quex-exe.py" goto os_winnt_noset
 
@@ -111,7 +111,7 @@ echo of QUEX_PATH for base directory instead (%QUEX_PATH%).
 :os_winnt_noset
 
 REM -- The NT cmd.exe supports the %* var, which expands to all arguments except %0
-python "%QUEX_PATH%\quex-exe.py" %*
+python3 "%QUEX_PATH%\quex-exe.py" %*
 IF NOT ERRORLEVEL 0 EXIT 1
 goto end_proc
 
