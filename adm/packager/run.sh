@@ -55,7 +55,7 @@ function update_version_information()
 
 function create_man_page() {
     pushd $QUEX_PATH/doc/
-    python command_line_options.py
+    python3 command_line_options.py
     popd
 }
 
