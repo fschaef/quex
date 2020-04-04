@@ -199,7 +199,6 @@ function collect_packages()
           $INSTALLBUILDER_OUT/quex-$1*linux-installer.run          \
           $INSTALLBUILDER_OUT/quex-$1-freebsd-installer.run        \
           $INSTALLBUILDER_OUT/quex-$1-solaris-intel-installer.run  \
-          $QUEX_PATH/tmp-file-list.txt                             \
           /tmp/quex-packages
 
     # -- create the batch file for sftp
