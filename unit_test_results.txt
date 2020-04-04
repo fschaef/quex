@@ -1030,7 +1030,7 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ................................................[OK]
+        git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .......................................[OK]
@@ -1046,11 +1046,14 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py ...............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-token_id_file-find_ids.py .............................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] git-status.sh
+    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1980,7 +1983,7 @@ quex/engine/operations/TEST                                          <no date>
  * Command:
 
     Basic
-        basic.py ...................................................[FAIL]
+        basic.py .....................................................[OK]
 
  * Op:
 
@@ -1990,7 +1993,7 @@ quex/engine/operations/TEST                                          <no date>
  * Op.shared_tail:
 
     can_be_moved_to_tail
-        can_be_moved_to_tail.py no-exceptions ......................[FAIL]
+        can_be_moved_to_tail.py no-exceptions ........................[OK]
                                 with-exceptions ......................[OK]
     find_last_common
         find_last_common.py 1-common .................................[OK]
@@ -2004,13 +2007,10 @@ quex/engine/operations/TEST                                          <no date>
                             one-or-none ..............................[OK]
                             two ......................................[OK]
                             two-bad ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] basic.py
-    [FAIL] can_be_moved_to_tail.py _ no-exceptions
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                    DFA Tests                                   
@@ -3687,7 +3687,7 @@ SUMMARY:
            60      [OK] ..../Cpp/TEST                                                 
            20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-           11      [OK] ........../code/TEST                                          
+        2  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3726,7 +3726,7 @@ SUMMARY:
            27      [OK] .............................../template/TEST                 
            23      [OK] .........../loop/TEST                                         
            15      [OK] .........../misc/TEST                                         
-        2  17    [FAIL] .........../operations/TEST                                   
+           17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           

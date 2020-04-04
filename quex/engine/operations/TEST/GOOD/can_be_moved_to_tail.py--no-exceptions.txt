@@ -8,38 +8,58 @@ Size 1 _________________________________________________________________
 
 Size 2 _________________________________________________________________
 
-   Setting: [R ] True
    Setting: [ R] True
-   Setting: [WR] True
+   Setting: [R ] True
    Setting: [RW] False
+   Setting: [WR] True
 
 Size 3 _________________________________________________________________
 
    Setting: [  R] True
    Setting: [ R ] True
    Setting: [R  ] True
-   Setting: [R W] False
-   Setting: [RW ] False
-   Setting: [WR ] True
    Setting: [ RW] False
    Setting: [ WR] True
+   Setting: [R W] False
+   Setting: [RW ] False
    Setting: [W R] True
+   Setting: [WR ] True
    Setting: [RWW] False
    Setting: [WRW] False
    Setting: [WWR] True
 
 Size 4 _________________________________________________________________
 
-   Setting: [  R] True
-   Setting: [ R ] True
-   Setting: [R  ] True
-   Setting: [R W] False
-   Setting: [RW ] False
-   Setting: [WR ] True
-   Setting: [ RW] False
-   Setting: [ WR] True
-   Setting: [W R] True
-   Setting: [RWW] False
-   Setting: [WRW] False
-   Setting: [WWR] True
+   Setting: [   R] True
+   Setting: [  R ] True
+   Setting: [ R  ] True
+   Setting: [R   ] True
+   Setting: [  RW] False
+   Setting: [  WR] True
+   Setting: [ R W] False
+   Setting: [ RW ] False
+   Setting: [ W R] True
+   Setting: [ WR ] True
+   Setting: [R  W] False
+   Setting: [R W ] False
+   Setting: [RW  ] False
+   Setting: [W  R] True
+   Setting: [W R ] True
+   Setting: [WR  ] True
+   Setting: [ RWW] False
+   Setting: [ WRW] False
+   Setting: [ WWR] True
+   Setting: [R WW] False
+   Setting: [RW W] False
+   Setting: [RWW ] False
+   Setting: [W RW] False
+   Setting: [W WR] True
+   Setting: [WR W] False
+   Setting: [WRW ] False
+   Setting: [WW R] True
+   Setting: [WWR ] True
+   Setting: [RWWW] False
+   Setting: [WRWW] False
+   Setting: [WWRW] False
+   Setting: [WWWR] True
 

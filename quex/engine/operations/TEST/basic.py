@@ -51,7 +51,7 @@ def test(Op):
     print("%s" % Op.id)
     print("   <%s>" % str(Op).replace("\n", ""))
     print("   Registers:   ", end=' ') 
-    for register, right in sorted(Op.get_register_access_iterable(), key=keyQuexEnumWithOther):
+    for register, right in sorted(Op.get_register_access_iterable(), key=lambda x: keyQuexEnumWithOther(x[0])):
         txt = ""
         if right.write_f: txt += "w"
         if right.read_f:  txt += "r"

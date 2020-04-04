@@ -9,13 +9,13 @@
 Lexical Analysis
 ================
 
-Lexical analysis is the process of making sense out of a stream of 'signalling
-elements'.  Scripts use letters as signaling elements. The signalling elements
-of computers are bits and bytes. Signalling elements of DNA are the nucleotide
-basis Adenin, Guanin, Cytosin, Thymin, and Uracil. Lexical analysis relates to
-*information*, *information storage*, *knowledge*, *communication*, and it
-requires some type of *encoding*. This sections explores the concept and its
-environment in more detail.
+Lexical analysis :cite:`Hanks2013lexical` is the process of making sense out of
+a stream of 'signalling elements'.  Scripts use letters as signaling elements.
+The signalling elements of computers are bits and bytes. Signalling elements of
+DNA are the nucleotide basis Adenin, Guanin, Cytosin, Thymin, and Uracil.
+Lexical analysis relates to *information*, *information storage*, *knowledge*,
+*communication*, and it requires some type of *encoding*. This sections
+explores the concept and its environment in more detail.
 
 Information is what informs :cite:`wiki:Information`. It contains
 knowledge, to be observed by a conscious observer, or data to be processed.

@@ -173,7 +173,7 @@ def rw_generator(N):
     """
     for write_n in range(N):
         base = ["R"] + [" "] * (N - write_n - 1) + ["W"] * write_n
-        for setting in set(permutations(base, N)):
+        for setting in sorted(set(permutations(base, N))):
             yield setting 
 
 def rw_get(Flag):
