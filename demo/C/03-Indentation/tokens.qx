@@ -1,7 +1,7 @@
 
 token {
     INDENT;
-    DEDENT;
+    DEDENT \repeatable;
     NODENT;
     BRACKET_O;
     BRACKET_C;
@@ -28,11 +28,5 @@ token {
     DOTS;
 
     FAILURE;
-}
-
-/* Enables token repetition and defines the token to be
- * potentially repeated.                                */
-repeated_token { 
-    DEDENT;
 }
 

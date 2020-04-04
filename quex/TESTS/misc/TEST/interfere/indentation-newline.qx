@@ -1,2 +1,2 @@
-token { EMPTY; }
+token { EMPTY; DEDENT \repeatable; }
 mode X : <indentation: [x] => newline; > { "x" => QUEX_TKN_EMPTY; }

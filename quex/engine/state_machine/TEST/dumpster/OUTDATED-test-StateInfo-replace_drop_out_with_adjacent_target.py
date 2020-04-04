@@ -7,7 +7,7 @@ from quex.engine.state_machine.core import *
 from quex.blackboard                import E_StateIndices
 
 if "--hwut-info" in sys.argv:
-    print "Pseudo Ambigous Post Condition: Replace Drop-Out with Adjacent Target"
+    print("Pseudo Ambigous Post Condition: Replace Drop-Out with Adjacent Target")
     sys.exit(0)
 
 if "--show" in sys.argv: show_mode_f = True
@@ -39,33 +39,33 @@ def test(state):
 
 # (*) create a couple of number sets and put them as triggers to four 
 #     different target states
-print "#---------------------------------------------------------------------------------------"
+print("#---------------------------------------------------------------------------------------")
 s = DFA_State()
-s.add_transition(NumberSet(Interval(0, 10)).union(Interval(20, 30)).union(Interval(40, 50)), 1L)
-s.add_transition(NumberSet(Interval(10, 15)).union(Interval(31, 40)), 2L)
-s.add_transition(NumberSet(Interval(15, 16)).union(Interval(17, 18)), 2L)
-s.add_transition(NumberSet(Interval(55, 60)), 3L)
-s.add_transition(NumberSet(Interval(60,61)), 4L)
+s.add_transition(NumberSet(Interval(0, 10)).union(Interval(20, 30)).union(Interval(40, 50)), 1)
+s.add_transition(NumberSet(Interval(10, 15)).union(Interval(31, 40)), 2)
+s.add_transition(NumberSet(Interval(15, 16)).union(Interval(17, 18)), 2)
+s.add_transition(NumberSet(Interval(55, 60)), 3)
+s.add_transition(NumberSet(Interval(60,61)), 4)
 
-print "# in gnuplot: plot [0:70] \"tmp\" w l" 
+print("# in gnuplot: plot [0:70] \"tmp\" w l") 
 test(s)
 
 # (*) special case that appeared during other unit test: only two intervals
 #     are intermediate 'empty intervals' propperly dealt with?    
-print "#---------------------------------------------------------------------------------------"
+print("#---------------------------------------------------------------------------------------")
 s = DFA_State()
-s.add_transition(NumberSet([Interval(45, 46), Interval(47, 48)]), 1L)
+s.add_transition(NumberSet([Interval(45, 46), Interval(47, 48)]), 1)
 test(s)
 
-print "#---------------------------------------------------------------------------------------"
+print("#---------------------------------------------------------------------------------------")
 s = DFA_State()
-s.add_transition(NumberSet(Interval(46, 47)), 1L)
-s.add_transition(NumberSet(Interval(48, 49)), 1L)
+s.add_transition(NumberSet(Interval(46, 47)), 1)
+s.add_transition(NumberSet(Interval(48, 49)), 1)
 test(s)
         
 # (*) special case: only one interval at all
 s = DFA_State()
-s.add_transition(NumberSet(Interval(46, 47)), 1L)
+s.add_transition(NumberSet(Interval(46, 47)), 1)
 test(s)
     
 

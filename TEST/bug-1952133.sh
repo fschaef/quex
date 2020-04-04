@@ -19,7 +19,7 @@ make BUFFER_SIZE=$1 >& /dev/null
 # cat tmp.txt | awk '/[Ww][Aa][Rr][Nn][Ii][Nn][Gg]/ { print; } /[Ee][Rr][Rr][Oo][Rr]/ { print; }'
 # rm tmp.txt
 valgrind --leak-check=full ./lexer error-example.txt >& tmp.txt
-python ../show-valgrind.py
+python3 ../show-valgrind.py
 rm tmp.txt
 
 if [ "$3" == "LAST" ] || [ -z "$3" ]; then 

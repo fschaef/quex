@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 import os
-from StringIO import StringIO
+from io import StringIO
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 import quex.input.regular_expression.engine as core
@@ -18,19 +18,19 @@ Setup.buffer_limit_code = 0
 Setup.path_limit_code   = 0
 
 if "--hwut-info" in sys.argv:
-    print "Replacement: Macro Calls;"
-    print "CHOICES: direct, shadowed;"
+    print("Replacement: Macro Calls;")
+    print("CHOICES: direct, shadowed;")
     sys.exit(0)
 
 def test(TestString, PatternDict):
-    print "-------------------------------------------"
+    print("-------------------------------------------")
     TestString = "[:" + TestString + ":]"
     stream = StringIO(TestString)
-    print "expression    = " + TestString 
+    print("expression    = " + TestString) 
     try:
-        print "character set = " + snap_set_expression(stream, PatternDict).get_string(Option="hex", NormalizeF=True)
-    except RegularExpressionException, x:
-        print "Expression Expansion:\n" + repr(x)
+        print("character set = " + snap_set_expression(stream, PatternDict).get_string(Option="hex", NormalizeF=True))
+    except RegularExpressionException as x:
+        print("Expression Expansion:\n" + repr(x))
 
 
 argument_list1 = [ 

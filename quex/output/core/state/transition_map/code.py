@@ -14,7 +14,7 @@ def relate_to_TransitionCode(tm, dial_db):
 
     def make_str(X):
         txt = X.code()
-        if isinstance(X, (str, unicode)): return txt
+        if isinstance(X, str): return txt
         else:                             return "".join(txt)
 
     return TransitionMap.from_iterable(
@@ -48,7 +48,7 @@ class TransitionCodeFactory:
 
         if   isinstance(Target, TransitionCode): 
             return Target
-        elif isinstance(Target, (str, unicode)) or isinstance(Target, list):
+        elif isinstance(Target, str) or isinstance(Target, list):
             return TransitionCode(Target)
         elif isinstance(Target, DoorID):
             return TransitionCodeByDoorId(Target, dial_db)
@@ -72,7 +72,7 @@ class TransitionCode:
         self.__drop_out_f = DropOutF
         if isinstance(Code, list): self.__code = Code
         else:                      self.__code = [ Code ]
-        assert all_isinstance(self.__code, (int, str, unicode))
+        assert all_isinstance(self.__code, (int, str))
     def code(self):          
         return self.__code
     def drop_out_f(self):    

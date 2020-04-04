@@ -5,8 +5,8 @@ sys.path.insert(0, os.getcwd())
 from helper import *
 
 if "--hwut-info" in sys.argv:
-    print "Skip-NestedRange: Delimiters of different sizes;"
-    print "CHOICES: one, two, three, same-head, same-head-diff-length;"
+    print("Skip-NestedRange: Delimiters of different sizes;")
+    print("CHOICES: one, two, three, same-head, same-head-diff-length;")
     sys.exit(0)
 
 choice = sys.argv[1]
@@ -26,8 +26,8 @@ def build(Opener, Closer):
 
     opener_str, closer_str = Opener, Closer
 
-    open_sequence  = map(ord, Opener)
-    close_sequence = map(ord, Closer)
+    open_sequence  = list(map(ord, Opener))
+    close_sequence = list(map(ord, Closer))
     code_str = create_nested_range_skipper_code(Language, "<by command line>", 
                                                 open_sequence, 
                                                 close_sequence, 
@@ -46,9 +46,9 @@ def substitute(TestStr, InsertF):
     return TestStr.replace("-", "").replace("OPEN", opener_str).replace("CLOSE", closer_str) + "X"
 
 def my_run(executable, Name):
-    print
-    print "--( %s )------------" % Name
-    print
+    print()
+    print("--( %s )------------" % Name)
+    print()
     sys.stdout.flush()
 
     if Name == "WILD":

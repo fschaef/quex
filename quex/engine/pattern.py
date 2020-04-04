@@ -27,7 +27,7 @@ class Pattern:
             Tells how to determine the change of line and column 
             number upon match of this pattern.
     """
-    @typed(LCCI=(None, SmLineColumnCountInfo), PatternString=(str,unicode), Sr=SourceRef)
+    @typed(LCCI=(None, SmLineColumnCountInfo), PatternString=(str,str), Sr=SourceRef)
     def __init__(self, Sm, PreContextSmToBeReversed, BipdSmTobeReversed, LCCI, PatternString, Sr):
         self.incidence_id           = Sm.get_id()
         self.sm                     = Sm

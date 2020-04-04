@@ -1,10 +1,10 @@
 from core import *
 
-print "---[core.py]---"
+print("---[core.py]---")
 a = X()
 
-print "---[test.py]---"
+print("---[test.py]---")
 simple()
-print "##test:         ", id(global_var)
+print("##test:         ", id(global_var))
 not_so_simple()
-print "##test:         ", id(global_var)
+print("##test:         ", id(global_var))

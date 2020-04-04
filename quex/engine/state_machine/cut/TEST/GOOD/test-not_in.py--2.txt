@@ -2,7 +2,7 @@
 Original = "123"+
 Cutter   = "123"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -10,7 +10,7 @@ result =  init-state = 0L
 Original = "123"
 Cutter   = "123"+
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -18,9 +18,9 @@ result =  init-state = 0L
 Original = X"123"?
 Cutter   = X"123"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'X' ==> 00001
+     == X ==> 00001
     
 00001 A
     
@@ -29,7 +29,7 @@ result =  init-state = 0L
 Original = X"123"
 Cutter   = X"123"?
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -37,9 +37,9 @@ result =  init-state = 0L
 Original = "123"?X
 Cutter   = "123"X
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'X' ==> 00001
+     == X ==> 00001
     
 00001 A
     
@@ -48,7 +48,7 @@ result =  init-state = 0L
 Original = "123"X
 Cutter   = "123"?X
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -56,9 +56,9 @@ result =  init-state = 0L
 Original = "123"*X
 Cutter   = "123"X
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'X' ==> 00001
+     == X ==> 00001
     
 00001 A
     
@@ -67,7 +67,7 @@ result =  init-state = 0L
 Original = "123"X
 Cutter   = "123"*X
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -75,9 +75,9 @@ result =  init-state = 0L
 Original = X"123"*
 Cutter   = X"123"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'X' ==> 00001
+     == X ==> 00001
     
 00001 A
     
@@ -86,7 +86,7 @@ result =  init-state = 0L
 Original = X"123"
 Cutter   = X"123"*
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 

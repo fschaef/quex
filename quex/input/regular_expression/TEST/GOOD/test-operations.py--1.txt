@@ -1,10 +1,10 @@
 -------------------------------------------------------------------
 expression    = "\A{[a-z]+}"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
-     == [-oo, '`'], ['{', oo] ==> 00001
-     == ['a', 'z'] ==> 00000
+     == [-oo, `], [{, oo] ==> 00001
+     == [a, z] ==> 00000
     
 00001 A
     
@@ -12,61 +12,56 @@ init-state = 0L
 -------------------------------------------------------------------
 expression    = "\C{[a-z]+}"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
-     == ['A', 'Z'], ['a', 'z'], 'ſ', 'K' ==> 00001
+     == [A, Z], [a, z], ſ, K ==> 00001
     
 00001 A
-     == ['A', 'Z'], ['a', 'z'], 'ſ', 'K' ==> 00001
+     == [A, Z], [a, z], ſ, K ==> 00001
     
 
 -------------------------------------------------------------------
 expression    = "\Diff{[a-z]+}"
-command line:1:error: Exactly 2 patterns required between '{' and '}'
+<command line>:1:error: Exactly 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Intersection{[a-z]+}"
-command line:1:error: At minimum 2 patterns required between '{' and '}'
+<command line>:1:error: At minimum 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\NotBegin{[a-z]+}"
-command line:1:error: At minimum 2 patterns required between '{' and '}'
+<command line>:1:error: At minimum 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\NotEnd{[a-z]+}"
-command line:1:error: At minimum 2 patterns required between '{' and '}'
+<command line>:1:error: At minimum 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Not{[a-z]+}"
 state machine
-init-state = 0L
+ init-state = 0
 00000 A
-     == [-oo, '`'], ['{', oo] ==> 00001
-     == ['a', 'z'] ==> 00002
+     == [-oo, `], [{, oo] ==> 00001
+     == [a, z] ==> 00002
     
 00001 A
      == [-oo, oo] ==> 00001
     
 00002 
-     == [-oo, '`'], ['{', oo] ==> 00001
-     == ['a', 'z'] ==> 00002
+     == [-oo, `], [{, oo] ==> 00001
+     == [a, z] ==> 00002
     
 
 -------------------------------------------------------------------
 expression    = "\R{[a-z]+}"
 state machine
-    
-
-init-state = 0L
+ init-state = 0
 00000 
-     == ['a', 'z'] ==> 00001
-00001 A
-     == ['a', 'z'] ==> 00001
--------------------------------------------------------------------
+     == [a, z] ==> 00001
     
-expression    = "\SymDiff{[a-z]+}"
-command line:1:error: Exactly 2 patterns required between '{' and '}'
+00001 A
+     == [a, z] ==> 00001
     
 
+-------------------------------------------------------------------
+expression    = "\SymDiff{[a-z]+}"
+<command line>:1:error: Exactly 2 patterns required between '{' and '}'
 -------------------------------------------------------------------
 expression    = "\Union{[a-z]+}"
-command line:1:error: At minimum 2 patterns required between '{' and '}'
-
-
-
+<command line>:1:error: At minimum 2 patterns required between '{' and '}'

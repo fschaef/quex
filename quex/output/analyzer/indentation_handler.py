@@ -7,10 +7,6 @@ def do(Mode, ModeNameList):
     assert required_support_indentation_count()
     assert Mode.indentation_handling_f()
 
-    # 'on_dedent' and 'on_n_dedent cannot be defined at the same time.
-    assert not (    E_IncidenceIDs.INDENTATION_DEDENT   in Mode.incidence_db \
-                and E_IncidenceIDs.INDENTATION_N_DEDENT in Mode.incidence_db)
-
     code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_INDENT)
     if code_fragment is not None:
         on_indent_str   = Lng.SOURCE_REFERENCED(code_fragment)
@@ -23,17 +19,11 @@ def do(Mode, ModeNameList):
     else:
         on_nodent_str   = Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_NODENT")
 
-    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_DEDENT)
+    code_fragment   = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_DEDENT)
     if code_fragment is not None:
         on_dedent_str = Lng.SOURCE_REFERENCED(code_fragment)
     else:
-        on_dedent_str = Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_DEDENT")
-
-    code_fragment   = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_N_DEDENT)
-    if code_fragment is not None:
-        on_n_dedent_str = Lng.SOURCE_REFERENCED(code_fragment)
-    else:
-        on_n_dedent_str = Lng.TOKEN_SEND_N("ClosedN", "QUEX_SETTING_TOKEN_ID_DEDENT")
+        on_dedent_str = Lng.TOKEN_SEND_N("N", "QUEX_SETTING_TOKEN_ID_DEDENT")
 
     code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_MISFIT)
     on_indentation_misfit = ""
@@ -59,8 +49,7 @@ def do(Mode, ModeNameList):
         ["$$MODE_UNDEFINITION$$",                   Lng.MODE_UNDEFINITION(ModeNameList)],
         ["$$INDENT-PROCEDURE$$",                    on_indent_str],
         ["$$NODENT-PROCEDURE$$",                    on_nodent_str],
-        ["$$DEDENT-PROCEDURE$$",                    on_dedent_str],
-        ["$$N-DEDENT-PROCEDURE$$",                  on_n_dedent_str],
+        ["$$N-DEDENT-PROCEDURE$$",                  on_dedent_str],
         ["$$EVENT_HANDLER-on_indentation_misfit$$", on_indentation_misfit],
         ["$$EVENT_HANDLER-on_indentation_bad$$",    on_indentation_bad]
     ])
@@ -81,6 +70,11 @@ $$COUNTER_DEFINITIONS$$
 
     QUEX_NAME(IndentationStack)*  stack = &me->counter._indentation_stack;
     QUEX_TYPE_INDENTATION*        start = 0x0;
+    ptrdiff_t                     N = (ptrdiff_t)-1;
+    size_t                        IndentationStackSize;
+    QUEX_TYPE_INDENTATION*        IndentationStack = &stack->front[0];
+    QUEX_TYPE_INDENTATION         IndentationUpper;
+    QUEX_TYPE_INDENTATION         IndentationLower;
     (void)start;
 
     __quex_assert((long)Indentation >= 0);
@@ -101,42 +95,26 @@ $$NODENT-PROCEDURE$$
     else  {
         start = stack->back;
         --(stack->back);
-$$<not-token-repetition>-------------------------------------------------------
-#       define First true
-$$DEDENT-PROCEDURE$$
-#       undef  First
-$$-----------------------------------------------------------------------------
         while( Indentation < *(stack->back) ) {
             --(stack->back);
-$$<not-token-repetition>-------------------------------------------------------
-#           define First false
-$$DEDENT-PROCEDURE$$
-#           undef  First
-$$-----------------------------------------------------------------------------
         }
 
+        N = (ptrdiff_t)(start - stack->back);
+        (void)N;
         if( Indentation == *(stack->back) ) { 
             /* 'Landing' must happen on indentation border. */
-$$<token-repetition>-----------------------------------------------------------
-#           define ClosedN (start - stack->back)
 $$N-DEDENT-PROCEDURE$$
-#           undef  ClosedN
-$$-----------------------------------------------------------------------------
         } else { 
-#            define IndentationStackSize ((size_t)(1 + start - stack->front))
-#            define IndentationStack(I)  (*(stack->front + I))
-#            define IndentationUpper     (*(stack->back))
-#            define IndentationLower     ((stack->back == stack->front) ? *(stack->front) : *(stack->back - 1))
-#            define ClosedN              (start - stack->back)
-             QUEX_NAME(MF_error_code_set_if_first)(me,  
-                                                E_Error_OnIndentationMisfit);
+            IndentationStackSize = ((size_t)(1 + start - stack->front));
+            IndentationUpper     = stack->back[0];
+            IndentationLower     = ((stack->back == stack->front) ? *(stack->front) : *(stack->back - 1));
+            (void)IndentationLower;
+            (void)IndentationUpper;
+            (void)IndentationStack;
+            (void)IndentationStackSize;
+            QUEX_NAME(MF_error_code_set_if_first)(me,  E_Error_OnIndentationMisfit);
 $$EVENT_HANDLER-on_indentation_misfit$$
-#            undef IndentationStackSize 
-#            undef IndentationStack  
-#            undef IndentationUpper     
-#            undef IndentationLower     
-#            undef ClosedN
-             return;
+            return;
         }
     }
 

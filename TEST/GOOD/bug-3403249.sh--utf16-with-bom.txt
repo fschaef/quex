@@ -1,2 +1,2 @@
-command line: Quex requires ASCII or UTF8 input character format.
-command line: File 'utf16-with-bom.qx' contains Non-UTF8 Byte Order Mark.
+utf16-with-bom.qx:1:error: Quex requires ASCII or UTF8 input character format.
+utf16-with-bom.qx:1:error: Found encoding error at position '0' (Probably wrong byte order mark).

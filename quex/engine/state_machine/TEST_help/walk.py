@@ -24,10 +24,10 @@ def __print(StepList, InputPosition):
     lexatom_string      = __get_lexatom_string(StepList, cell_size, InputPosition)
     lower_border_string = __get_border_string(StepList, cell_size, UpperF=False)
 
-    print si_string
-    print upper_border_string
-    print lexatom_string
-    print lower_border_string
+    print(si_string)
+    print(upper_border_string)
+    print(lexatom_string)
+    print(lower_border_string)
 
 def __get_state_index_string(StepList, CellSize):
     def prepare(Si, CellSize):
@@ -52,7 +52,7 @@ def __get_lexatom_string(StepList, CellSize, InputPosition):
         space  = " " * (CellSize - 1 - len(si_str))
         return "%s%s|" % (si_str, space)
 
-    print "#StepList:", StepList
+    print("#StepList:", StepList)
     return "|" + "".join(prepare(step.lexatom, CellSize, position==InputPosition) 
                          for position, step in enumerate(StepList))
 

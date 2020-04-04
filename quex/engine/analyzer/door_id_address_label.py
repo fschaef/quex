@@ -51,10 +51,10 @@ import itertools
 #______________________________________________________________________________
 class DoorID(namedtuple("DoorID_tuple", ("state_index", "door_index", "related_address"))):
     def __new__(self, StateIndex, DoorIndex, dial_db=None):
-        assert isinstance(StateIndex, (int, long)) or StateIndex in E_StateIndices or StateIndex == E_IncidenceIDs.MATCH_FAILURE
+        assert isinstance(StateIndex, int) or StateIndex in E_StateIndices or StateIndex == E_IncidenceIDs.MATCH_FAILURE
         assert isinstance(dial_db, DialDB)
         # 'DoorIndex is None' --> right after the entry commands (targetted after reload).
-        assert isinstance(DoorIndex, (int, long))  or DoorIndex is None or DoorIndex in E_DoorIdIndex, "%s" % DoorIndex
+        assert isinstance(DoorIndex, int)  or DoorIndex is None or DoorIndex in E_DoorIdIndex, "%s" % DoorIndex
 
         # If the DoorID object already exists, than do not generate a second one.
         result = dial_db.find_door_id(StateIndex, DoorIndex)
@@ -80,17 +80,17 @@ class DoorID(namedtuple("DoorID_tuple", ("state_index", "door_index", "related_a
     @staticmethod                        
     def state_machine_entry(SM_Id, dial_db):      return DoorID(SM_Id,      E_DoorIdIndex.STATE_MACHINE_ENTRY, dial_db=dial_db)
     @staticmethod                        
-    def global_state_router(dial_db):             return DoorID(0L,         E_DoorIdIndex.GLOBAL_STATE_ROUTER, dial_db=dial_db)
+    def global_state_router(dial_db):             return DoorID(0,         E_DoorIdIndex.GLOBAL_STATE_ROUTER, dial_db=dial_db)
     @staticmethod                         
-    def global_end_of_pre_context_check(dial_db): return DoorID(0L,         E_DoorIdIndex.GLOBAL_END_OF_PRE_CONTEXT_CHECK, dial_db=dial_db)
+    def global_end_of_pre_context_check(dial_db): return DoorID(0,         E_DoorIdIndex.GLOBAL_END_OF_PRE_CONTEXT_CHECK, dial_db=dial_db)
     @staticmethod
-    def global_reentry(dial_db):                  return DoorID(0L,         E_DoorIdIndex.GLOBAL_REENTRY, dial_db=dial_db)
+    def global_reentry(dial_db):                  return DoorID(0,         E_DoorIdIndex.GLOBAL_REENTRY, dial_db=dial_db)
     @staticmethod
-    def return_with_on_after_match(dial_db):      return DoorID(0L,         E_DoorIdIndex.RETURN_WITH_ON_AFTER_MATCH, dial_db=dial_db)
+    def return_with_on_after_match(dial_db):      return DoorID(0,         E_DoorIdIndex.RETURN_WITH_ON_AFTER_MATCH, dial_db=dial_db)
     @staticmethod
-    def continue_with_on_after_match(dial_db):    return DoorID(0L,         E_DoorIdIndex.CONTINUE_WITH_ON_AFTER_MATCH, dial_db=dial_db)
+    def continue_with_on_after_match(dial_db):    return DoorID(0,         E_DoorIdIndex.CONTINUE_WITH_ON_AFTER_MATCH, dial_db=dial_db)
     @staticmethod
-    def continue_without_on_after_match(dial_db): return DoorID(0L,         E_DoorIdIndex.CONTINUE_WITHOUT_ON_AFTER_MATCH, dial_db=dial_db)
+    def continue_without_on_after_match(dial_db): return DoorID(0,         E_DoorIdIndex.CONTINUE_WITHOUT_ON_AFTER_MATCH, dial_db=dial_db)
 
     def drop_out_f(self):                  return self.state_index == E_StateIndices.DROP_OUT
     def last_acceptance_f(self):           return     self.door_index  == E_DoorIdIndex.ACCEPTANCE \
@@ -131,7 +131,7 @@ def new_incidence_id():
     return sm_index.get_state_machine_id()
 
 class DialDB(object):
-    __slots__ = ("__door_id_db", "__gotoed_address_set", "__routed_address_set", "__address_i", "__map_incidence_id_to_state_index", "__debug")
+    __slots__ = ("__door_id_db", "__gotoed_address_set", "__routed_address_set", "__map_incidence_id_to_state_index", "__debug")
 
     # Address counter to generate globally unique address
     __address_i = itertools.count(start=0)
@@ -148,8 +148,8 @@ class DialDB(object):
        
         # Track addresses which are subject to 'goto' and those which need to
         # be routed.
-        self.__gotoed_address_set = TypedSet(long)
-        self.__routed_address_set = TypedSet(long)
+        self.__gotoed_address_set = TypedSet(int)
+        self.__routed_address_set = TypedSet(int)
 
         # Mapping from incidence_id to terminal state index
         self.__map_incidence_id_to_state_index = {}
@@ -177,7 +177,7 @@ class DialDB(object):
         return DoorID(state_index, door_sub_index, dial_db=self)
 
     def new_address(self):
-        return long(next(self.__address_i))
+        return int(next(self.__address_i))
 
     def max_door_sub_index(self, StateIndex):
         """RETURN: The greatest door sub index for a given StateIndex. 
@@ -187,7 +187,7 @@ class DialDB(object):
         sub_db = self.__door_id_db.get(StateIndex)
         if sub_db is None: return result
 
-        for dsi in (x for x in sub_db.iterkeys() if isinstance(x, (int, long))):
+        for dsi in (x for x in sub_db.keys() if isinstance(x, int)):
             if dsi > result: result = dsi
         return result
 
@@ -223,7 +223,7 @@ class DialDB(object):
         self.mark_address_as_gotoed(Address)
 
     def map_incidence_id_to_state_index(self, IncidenceId):
-        assert    isinstance(IncidenceId, (int, long)) \
+        assert    isinstance(IncidenceId, int) \
                or IncidenceId in E_IncidenceIDs, \
                "Found <%s>" % IncidenceId
 
@@ -241,28 +241,28 @@ class DialDb_DebugOutput:
     def __init__(self, related_dial_db, SuspectAdrList):
         self._address_set = set(SuspectAdrList)
         self._dial_db_id  = id(related_dial_db)
-        print "CONTRUCTED(%li):" % self._dial_db_id
+        print("CONTRUCTED(%li):" % self._dial_db_id)
         print_callstack()
 
     def address_generation(self, DoorId, Address):
         """Prints the callstack if an address of SuspectAdrList is generated.
         """
         if Address not in self._address_set: return
-        print "#GENERATED(%li): DoorID %s <-> Address %s" % (self._dial_db_id, DoorId, Address)
+        print("#GENERATED(%li): DoorID %s <-> Address %s" % (self._dial_db_id, DoorId, Address))
         print_callstack()
 
     def address_is_gotoed(self, Address):
         """Prints the callstack if an address of SuspectAdrList is generated.
         """
         if Address not in self._address_set: return
-        print "#GOTOED(%li): Address %s" % (self._dial_db_id, Address)
+        print("#GOTOED(%li): Address %s" % (self._dial_db_id, Address))
         print_callstack()
 
     def query_if_address_is_gotoed(self, Address, VerdictF):
         """Prints the callstack if an address of SuspectAdrList is generated.
         """
         if Address not in self._address_set: return
-        print "#QUERY IF GOTOED(%li): Address %s (%s)" % (self._dial_db_id, Address, VerdictF)
+        print("#QUERY IF GOTOED(%li): Address %s (%s)" % (self._dial_db_id, Address, VerdictF))
         print_callstack()
 
 class DoorID_Scheme(tuple):
@@ -312,7 +312,7 @@ def get_plain_strings(txt_list, dial_db):
 
         elm = txt_list[i]
 
-        if type(elm) in [int, long]:    
+        if type(elm) in [int, int]:    
             # Indentation: elm = number of indentations
             txt_list[i] = "    " * elm
 
@@ -333,6 +333,6 @@ def get_plain_strings(txt_list, dial_db):
     return txt_list
 
 def __nice(SM_ID): 
-    assert isinstance(SM_ID, (long, int))
+    assert isinstance(SM_ID, int)
     return repr(SM_ID).replace("L", "").replace("'", "")
     

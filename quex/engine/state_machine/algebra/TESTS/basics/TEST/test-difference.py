@@ -8,21 +8,21 @@ import quex.engine.state_machine.algebra.difference as difference
 import quex.engine.state_machine.algorithm.beautifier as beautifier
 
 if "--hwut-info" in sys.argv:
-    print "Difference Operation"
-    print "CHOICES: Easy, FalseCases, GoodCases, FalseCasesII, GoodCasesII, Misc;" #, Pre-Post-Conditions;"
+    print("Difference Operation")
+    print("CHOICES: Easy, FalseCases, GoodCases, FalseCasesII, GoodCasesII, Misc;") #, Pre-Post-Conditions;"
     sys.exit(0)
     
 def test(A, B):
     def __core(SuperPattern, SubPattern):
-        print ("super = " + SuperPattern).replace("\n", "\\n").replace("\t", "\\t")
-        print ("sub   = " + SubPattern).replace("\n", "\\n").replace("\t", "\\t")
+        print(("super = " + SuperPattern).replace("\n", "\\n").replace("\t", "\\t"))
+        print(("sub   = " + SubPattern).replace("\n", "\\n").replace("\t", "\\t"))
         super_p = regex.do(SuperPattern, {}).extract_sm()
         sub_p   = regex.do(SubPattern, {}).extract_sm()
         result  = difference.do(super_p, sub_p)
-        print "result = ", beautifier.do(difference.do(super_p, sub_p)) # .get_string(NormalizeF=False)
-    print "---------------------------"
+        print("result = ", beautifier.do(difference.do(super_p, sub_p))) # .get_string(NormalizeF=False)
+    print("---------------------------")
     __core(A, B)
-    print
+    print()
     __core(B, A)
 
 if "Easy" in sys.argv:
@@ -77,8 +77,8 @@ elif "Pre-Post-Conditions" in sys.argv:
     test('A/B',      'AB')
     test('A/B/',     'B')
     test('A/B(C?)/', 'A/B/')
-    print "##NOTE: Pre-Context 'A+' is equivalent to 'A'"
-    print "##NOTE: In both cases a single 'A' is enough."
+    print("##NOTE: Pre-Context 'A+' is equivalent to 'A'")
+    print("##NOTE: In both cases a single 'A' is enough.")
     test('A/B(C?)/', 'A+/B/')
     test('B$',  'B')
     test('^B',  'B')

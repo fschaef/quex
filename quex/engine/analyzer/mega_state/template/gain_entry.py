@@ -7,8 +7,8 @@ def do(A, B):
     # => Entry cost is proportional to number of unique command lists.
     # => Gain =   number of unique command lists of A an B each
     #           - number of unique command lists of Combined(A, B)
-    A_unique_cl_set = set(ta.command_list for ta in A.action_db.itervalues())
-    B_unique_cl_set = set(ta.command_list for ta in B.action_db.itervalues())
+    A_unique_cl_set = set(ta.command_list for ta in A.action_db.values())
+    B_unique_cl_set = set(ta.command_list for ta in B.action_db.values())
     # (1) Compute sizes BEFORE setting Combined_cl_set = A_unique_cl_set
     A_size = len(A_unique_cl_set)
     B_size = len(B_unique_cl_set)

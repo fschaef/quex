@@ -49,7 +49,7 @@ def do(TheAnalyzer):
 
     # The 'remainder' keeps track of states which have not yet been
     # absorbed into a MegaState.
-    remainder = set(TheAnalyzer.state_db.iterkeys())
+    remainder = set(TheAnalyzer.state_db.keys())
     remainder.remove(TheAnalyzer.init_state_index)
 
     for ctype in Setup.compression_type_list:

@@ -12,8 +12,8 @@ from   copy import deepcopy
 from   itertools import islice
 
 if "--hwut-info" in sys.argv:
-    print "Transition Map Tools: prune;"
-    print "CHOICES: 1, 2, 3;"
+    print("Transition Map Tools: prune;")
+    print("CHOICES: 1, 2, 3;")
     sys.exit()
 
 B = 15
@@ -67,18 +67,18 @@ def nicey(Value):
    
 def show_scale():
     global B
-    print " " * B + "-oo       -10        0         10        oo "
-    print " " * B + " |         |         |         |         |  " 
-    print " " * B + " *- - -----+---------+---------+----- - -*  "
+    print(" " * B + "-oo       -10        0         10        oo ")
+    print(" " * B + " |         |         |         |         |  ") 
+    print(" " * B + " *- - -----+---------+---------+----- - -*  ")
 
 def show_tm(TM):
     global B
     if len(TM) == 0:
-        print " " * B + "                    < >"
+        print(" " * B + "                    < >")
         return
 
     x_iterable = [-INTEGER_MAX, -INTEGER_MAX+1] \
-                 + range(-18, 19)             \
+                 + list(range(-18, 19))             \
                  + [INTEGER_MAX-1, INTEGER_MAX]
     L          = len(TM)
     txt        = [" " * (B+1)]
@@ -100,7 +100,7 @@ def show_tm(TM):
         if target is None: txt.append(" ")
         else:              txt.append("%c" % chr(target))
 
-    print "".join(txt)
+    print("".join(txt))
 
 def show_pruner(Begin, End):
     begin_str = stringey(Begin)
@@ -115,14 +115,14 @@ def show_pruner(Begin, End):
     else:
         txt = "%s[%s)" % (s0, s1)
     info_txt = "[%s, %s)" % (begin_str, end_str)
-    print "%s %s%s" % (info_txt, " " * (B - len(info_txt)), txt)
+    print("%s %s%s" % (info_txt, " " * (B - len(info_txt)), txt))
 
 def test(*IntervalList):
     tm          = construct_tm(IntervalList)
     border_list = get_borders(IntervalList)
 
     show_scale()
-    print "original:"
+    print("original:")
     show_tm(tm)
     iterate(tm, border_list)
 
@@ -154,11 +154,11 @@ def show(TM):
     txt = TM.get_string(Option="dec")
     txt = txt.replace("%s" % -INTEGER_MAX, "-oo")
     txt = txt.replace("%s" % (INTEGER_MAX-1), "oo")
-    print txt
+    print(txt)
 
 def test(TM, Target="X"):
     tm = [ (Interval(x[0], x[1]), y) for x, y in TM ]
-    print "____________________________________________________________________"
+    print("____________________________________________________________________")
     range_list = [
         (-INTEGER_MAX, INTEGER_MAX),
         (-INTEGER_MAX, 10),
@@ -190,7 +190,7 @@ if "1" in sys.argv:
     test([((0, INTEGER_MAX),           "1")])
     test([((-INTEGER_MAX, INTEGER_MAX), "1")])
 
-    print "# Required: Smoothing ______________________________________________"
+    print("# Required: Smoothing ______________________________________________")
     test([((0, 1),                    "1")], "1")
     test([((-INTEGER_MAX, 1),          "1")], "1")
     test([((0, INTEGER_MAX),           "1")], "1")
@@ -204,7 +204,7 @@ elif "2-same" in sys.argv:
     test([((0, 1),           "1"), ((1, INTEGER_MAX), "1")])
     test([((-INTEGER_MAX, 1), "1"), ((1, INTEGER_MAX), "1")])
 
-    print "# Required: Smoothing ______________________________________________"
+    print("# Required: Smoothing ______________________________________________")
     test([((0, 1),           "1"), ((10, 11),        "1")], "1")
     test([((0, 1),           "1"), ((1, 2),          "1")], "1")
     test([((-INTEGER_MAX, 1), "1"), ((10, 11),        "1")], "1")
@@ -234,7 +234,7 @@ elif "3-same" in sys.argv:
     test([((-INTEGER_MAX, 1), "1"), ((9, 10),         "1"), ((10, INTEGER_MAX), "1")])
     test([((-INTEGER_MAX, 1), "1"), ((1, 2),          "1"), ((2,  INTEGER_MAX), "1")])
 
-    print "# Required: Smoothing ______________________________________________"
+    print("# Required: Smoothing ______________________________________________")
     test([((0, 1),           "1"), ((5, 6),          "1"), ((10, 11),        "1")], "1")
     test([((0, 1),           "1"), ((1, 2),          "1"), ((10, 11),        "1")], "1")
     test([((0, 1),           "1"), ((9, 10),         "1"), ((10, 11),        "1")], "1")
@@ -264,8 +264,8 @@ elif "3-diff" in sys.argv:
     test([((-INTEGER_MAX, 1), "1"), ((9, 10),         "2"), ((10, INTEGER_MAX), "1")])
     test([((-INTEGER_MAX, 1), "1"), ((1, 2),          "2"), ((2,  INTEGER_MAX), "1")])
 
-    print "# Required: Smoothing ______________________________________________"
-    print "# --> 1"
+    print("# Required: Smoothing ______________________________________________")
+    print("# --> 1")
     test([((0, 1),           "1"), ((5, 6),          "2"), ((10, 11),        "1")], "1")
     test([((0, 1),           "1"), ((1, 2),          "2"), ((10, 11),        "1")], "1")
     test([((0, 1),           "1"), ((9, 10),         "2"), ((10, 11),        "1")], "1")
@@ -279,7 +279,7 @@ elif "3-diff" in sys.argv:
     test([((-INTEGER_MAX, 1), "1"), ((9, 10),         "2"), ((10, INTEGER_MAX), "1")], "1")
     test([((-INTEGER_MAX, 1), "1"), ((1, 2),          "2"), ((2,  INTEGER_MAX), "1")], "1")
 
-    print "# --> 2"
+    print("# --> 2")
     test([((0, 1),           "1"), ((5, 6),          "2"), ((10, 11),        "1")], "2")
     test([((0, 1),           "1"), ((1, 2),          "2"), ((10, 11),        "1")], "2")
     test([((0, 1),           "1"), ((9, 10),         "2"), ((10, 11),        "1")], "2")

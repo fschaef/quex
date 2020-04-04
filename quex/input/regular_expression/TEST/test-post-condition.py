@@ -9,15 +9,15 @@ Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "Conditional Analysis: post conditions"
+    print("Conditional Analysis: post conditions")
     sys.exit(0)
     
 def test(TestString):
-    print "-------------------------------------------------------------------"
-    print "expression    = \"" + TestString + "\""
+    print("-------------------------------------------------------------------")
+    print("expression    = \"" + TestString + "\"")
     pattern = core.do(TestString, {}).finalize(None)
     sm = pattern.sm
-    print "state machine\n", sm 
+    print("state machine\n", sm) 
 
 test('"a"/";"')
 test('(a|z)/c')

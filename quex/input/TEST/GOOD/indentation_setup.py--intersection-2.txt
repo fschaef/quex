@@ -4,8 +4,8 @@ abc*  => newline;
 [ce] => whitespace;>
 ::
 
-test_string:1:error: 'newline' may swallow something matched by 'whitespace'.
-test_string:2:error: 'whitespace' defined here.
+<string>:1:error: 'newline' may swallow something matched by 'whitespace'.
+<string>:2:error: 'whitespace' defined here.
 Exception!
 
 (2)
@@ -14,8 +14,8 @@ abc*  => newline;
 [be] => whitespace;>
 ::
 
-test_string:1:error: 'newline' may eat into beginning of 'whitespace'.
-test_string:2:error: 'whitespace' defined here.
+<string>:1:error: 'newline' may eat into beginning of 'whitespace'.
+<string>:2:error: 'whitespace' defined here.
 Exception!
 
 (3)
@@ -24,8 +24,8 @@ ac*b? => newline;
 [ce] => whitespace;>
 ::
 
-test_string:1:error: 'newline' may swallow something matched by 'whitespace'.
-test_string:2:error: 'whitespace' defined here.
+<string>:1:error: 'newline' may swallow something matched by 'whitespace'.
+<string>:2:error: 'whitespace' defined here.
 Exception!
 
 (4)
@@ -34,7 +34,7 @@ ac*b  => newline;
 [ce] => whitespace;>
 ::
 
-test_string:1:error: 'newline' may swallow something matched by 'whitespace'.
-test_string:2:error: 'whitespace' defined here.
+<string>:1:error: 'newline' may swallow something matched by 'whitespace'.
+<string>:2:error: 'whitespace' defined here.
 Exception!
 

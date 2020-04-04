@@ -1,15 +1,16 @@
 import quex.engine.misc.error                   as     error
-from   quex.engine.misc.file_in                 import EndOfStreamException 
+from   quex.engine.misc.unistream               import UniStream
+from   quex.engine.misc.file_in                 import EndOfStreamException, \
+                                                       check_end_of_file
 from   quex.engine.state_machine.core           import DFA 
 from   quex.input.regular_expression.exception  import RegularExpressionException
 import quex.blackboard                          as     blackboard
 import quex.input.regular_expression.engine     as     regex
-from   StringIO                                 import StringIO
 
 def parse(Txt_or_File, Terminator=None, Name=None, 
           AllowAcceptanceOnNothingF=False, AllowPreContextF=True, 
           AllowPostContextF=True):
-    sh  = __stream(Txt_or_File)
+    sh  = UniStream(Txt_or_File)
     pos = sh.tell()
 
     pattern, dummy = __parse(sh, AllowAcceptanceOnNothingF=AllowAcceptanceOnNothingF, 
@@ -19,19 +20,15 @@ def parse(Txt_or_File, Terminator=None, Name=None,
 
 def parse_multiple_result(fh): 
     return __core(fh, AllowNothingIsNecessaryF=False, 
-                  Terminator=None, AllowOrAfterPostContextF=True) 
+                  Terminator=None, AllowLogicOrAfterPostContextF=True) 
 
 def parse_character_set(Txt_or_File, Terminator=None):
     return __parse(Txt_or_File, DFA.get_number_set, "character set", Terminator)
 
-def __stream(Txt_or_File):
-    if Txt_or_File.__class__ in [file, StringIO]: return Txt_or_File
-    else:                                         return StringIO(Txt_or_File)
-
 def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None, 
             AllowAcceptanceOnNothingF=False):
 
-    sh = __stream(Txt_or_File)
+    sh = UniStream(Txt_or_File)
     start_position = sh.tell()
 
     # (*) Parse the pattern => A Pattern object
@@ -53,8 +50,8 @@ def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None,
 
     return pattern, result
 
-def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowOrAfterPostContextF=False):
-    """RETURNS: pattern list, if AllowOrAfterPostContextF = True,
+def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowLogicOrAfterPostContextF=False):
+    """RETURNS: pattern list, if AllowLogicOrAfterPostContextF = True,
                 pattern,      else.
     """
     start_position = sh.tell()
@@ -62,17 +59,16 @@ def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowOrAfterPostContextF=Fa
         result = regex.do(sh, blackboard.shorthand_db, 
                           AllowNothingIsNecessaryF = AllowNothingIsNecessaryF,
                           SpecialTerminator        = Terminator,
-                          AllowOrAfterPostContextF = AllowOrAfterPostContextF)
+                          AllowLogicOrAfterPostContextF = AllowLogicOrAfterPostContextF)
         if result is None:
+            if check_end_of_file(sh):
+                raise EndOfStreamException()
             sh.seek(start_position)
             error.log("Expression does not result in regular expression.", sh)
 
-    except RegularExpressionException, x:
+    except RegularExpressionException as x:
         sh.seek(start_position)
         error.log("Regular expression parsing:\n" + x.message, sh)
-
-    except EndOfStreamException:
-        error.error_eof("regular expression", sh, start_position)
 
     return result
 

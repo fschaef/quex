@@ -12,9 +12,10 @@ import quex.engine.state_machine.TEST_help.many_shapes            as     sms
 import quex.engine.state_machine.index                            as     index
 from   quex.blackboard import setup as Setup, \
                               E_IncidenceIDs
-from   StringIO import StringIO
+from   io import StringIO
 import sys
 from   copy            import copy
+from functools import reduce
 
 Setup.language_db = languages.db["C++"]()
 
@@ -31,7 +32,7 @@ class X:
         """This function throws an exception as soon as one single value
            is not matched according to the expectation.
         """
-        print "## [%i] Name = %s" % (self.id, self.name), 
+        print("## [%i] Name = %s" % (self.id, self.name), end=' ') 
         interval_list  = self.charset.get_intervals(PromiseToTreatWellF=True)
         interval_count = len(interval_list)
         for interval in interval_list:
@@ -49,25 +50,25 @@ class X:
                     for cmd in state.single_entry.get_iterable(SeAccept)
                 ]
                 if acceptance_id_list and self.id not in acceptance_id_list: 
-                    print eval("u'\U%08X'" % i) 
-                    print "#Seq:  ", ["%02X" % x for x in lexatom_seq]
-                    print "#acceptance-ids:", acceptance_id_list
+                    print(eval("u'\\U%08X'" % i)) 
+                    print("#Seq:  ", ["%02X" % x for x in lexatom_seq])
+                    print("#acceptance-ids:", acceptance_id_list)
                     error(self.sm, SM, lexatom_seq)
 
-        print " (OK=%i)" % interval_count
+        print(" (OK=%i)" % interval_count)
 
 def error(SM_orig, SM_trafo, LexatomSeq):
-    print 
-    print "#sm.orig:  ", SM_orig.get_string(NormalizeF=False, Option="hex")
-    print "#sm.result:", SM_trafo.get_string(NormalizeF=False, Option="hex")
+    print() 
+    print("#sm.orig:  ", SM_orig.get_string(NormalizeF=False, Option="hex"))
+    print("#sm.result:", SM_trafo.get_string(NormalizeF=False, Option="hex"))
     # print "#UCS: { interval: %s; value: %s; }" % (interval.get_string(Option="hex"), i)
-    print "#Seq: ", ["0x%02X" % x for x in LexatomSeq]
+    print("#Seq: ", ["0x%02X" % x for x in LexatomSeq])
     assert False
 
 def check_negative(SM, ImpossibleIntervals, TransformFunc):
     """None of the given unicode values shall reach an acceptance state.
     """
-    print "Inverse Union Check:",
+    print("Inverse Union Check:", end=' ')
     for interval in ImpossibleIntervals:
         for i in [interval.begin, (interval.end + interval.begin) / 2, interval.end - 1]:
             lexatom_seq = TransformFunc(i)
@@ -80,7 +81,7 @@ def check_negative(SM, ImpossibleIntervals, TransformFunc):
             if any(state.single_entry.get_iterable(SeAccept)):
                 error(None, SM, lexatom_seq)
 
-    print " (OK)"
+    print(" (OK)")
 
 def test_on_UCS_sample_sets(Trafo, unicode_to_transformed_sequence):
     script_list = [
@@ -96,17 +97,17 @@ def test_on_UCS_sample_sets(Trafo, unicode_to_transformed_sequence):
     ]
     sets = [ X(name) for name in script_list ]
 
-    orig = combination.do(map(lambda x: x.sm, sets))
+    orig = combination.do([x.sm for x in sets])
     state_n_before, result = transform(Trafo, orig)
 
     # print result.get_graphviz_string(Option="hex")
 
     for set in sets:
         set.check(result, unicode_to_transformed_sequence)
-    print "Translated %i groups without abortion on error (OK)" % len(sets)
+    print("Translated %i groups without abortion on error (OK)" % len(sets))
 
     union = NumberSet()
-    for nset in map(lambda set: set.charset, sets):
+    for nset in [set.charset for set in sets]:
         union.unite_with(nset)
 
     inverse_union = NumberSet(Interval(0, 0x110000))
@@ -116,11 +117,11 @@ def test_on_UCS_sample_sets(Trafo, unicode_to_transformed_sequence):
                    unicode_to_transformed_sequence)
 
 def transform(Trafo, orig):
-    print "# Number of states in state machine:"
-    print "#   Unicode:       %i" % len(orig.states)
+    print("# Number of states in state machine:")
+    print("#   Unicode:       %i" % len(orig.states))
     state_n_before = len(orig.states)
     verdict_f, result = Trafo.do_state_machine(orig)
-    print "#   %s:            %i" % (Trafo.name, len(result.states))
+    print("#   %s:            %i" % (Trafo.name, len(result.states)))
     return state_n_before, result
 
 def test_on_UCS_range(Trafo, Source, Drain, CharacterBackwardTrafo):
@@ -152,7 +153,7 @@ def test_on_UCS_range(Trafo, Source, Drain, CharacterBackwardTrafo):
 
         count += 1
 
-    print "<terminated: %i transitions ok>" % count
+    print("<terminated: %i transitions ok>" % count)
 
 def assert_only_acceptance_id(states, TargetIndex, AcceptanceDb, FromChar, ToChar):
     if TargetIndex is None:
@@ -203,16 +204,16 @@ def get_bad_sequences(GoodSequenceList, Bad1st_list, BadOther_list):
     return result
 
 def test_good_and_bad_sequences(sm, good_sequences, bad_sequence_list):
-    print
-    print "Good Sequences: ________________________________________________________"
-    print
+    print()
+    print("Good Sequences: ________________________________________________________")
+    print()
     for sequence in good_sequences:
         state = sm.apply_sequence(sequence, StopAtBadLexatomF=True)
         print_sequence_result(state, sequence)
            
-    print
-    print "Bad Sequences: _________________________________________________________"
-    print
+    print()
+    print("Bad Sequences: _________________________________________________________")
+    print()
     for sequence in bad_sequence_list:
         state = sm.apply_sequence(sequence, StopAtBadLexatomF=True)
         print_sequence_result(state, sequence)
@@ -231,7 +232,7 @@ def result_string(state):
         return "No Accept"
 
 def print_sequence_result(state, sequence):
-    print "%s: %s" % (result_string(state), sequence_string(sequence))
+    print("%s: %s" % (result_string(state), sequence_string(sequence)))
 
 def test_plug_sequence(ByteSequenceDB):
     L = len(ByteSequenceDB[0])
@@ -253,24 +254,25 @@ def test_plug_sequence(ByteSequenceDB):
     if first_different_byte_index == -1:
         first_different_byte_index = 0
 
-    print "# Best To be Displayed by:"
-    print "#"
-    print "#  > " + sys.argv[0] + " " + sys.argv[1] + " | | sed -e 's/((//g' | sed -e 's/))//g' | dot -Tsvg -o tmp.svg"
-    print "#"
-    print "# -------------------------"
-    print "# Byte Sequences:     "
+    print("# Best To be Displayed by:")
+    print("#")
+    print("#  > " + sys.argv[0] + " " + sys.argv[1] + " | | sed -e 's/((//g' | sed -e 's/))//g' | dot -Tsvg -o tmp.svg")
+    print("#")
+    print("# -------------------------")
+    print("# Byte Sequences:     ")
     i = -1
     for seq in ByteSequenceDB:
         i += 1
-        print "# (%i) " % i,
+        print("# (%i) " % i, end=' ')
         for x in seq:
-            print "    " + x.get_string(Option="hex"), 
-        print
-    print "#    L    = %i" % L
-    print "#    DIdx = %i" % first_different_byte_index
+            print("    " + x.get_string(Option="hex"), end=' ') 
+        print()
+    print("#    L    = %i" % L)
+    print("#    DIdx = %i" % first_different_byte_index)
 
     sm = DFA()
     end_index = state_machine.index.get()
+    assert end_index is not None
     sm.states[end_index] = DFA_State()
 
     Setup.buffer_setup("", 1, "utf8")
@@ -288,10 +290,10 @@ def test_plug_sequence(ByteSequenceDB):
     if bad_lexatom_si is not None:
         new_first_tm[bad_lexatom_si] = trafo._error_range_by_code_unit_db[0]
 
-    # Generate the 'bad lexatom accepter'.
-    bad_lexatom_state = DFA_State(AcceptanceF=True)
-    bad_lexatom_state.mark_acceptance_id(E_IncidenceIDs.BAD_LEXATOM)
-    sm.states[bad_lexatom_si] = bad_lexatom_state
+        # Generate the 'bad lexatom accepter'.
+        bad_lexatom_state = DFA_State(AcceptanceF=True)
+        bad_lexatom_state.mark_acceptance_id(E_IncidenceIDs.BAD_LEXATOM)
+        sm.states[bad_lexatom_si] = bad_lexatom_state
 
     first_tm = sm.get_init_state().target_map.get_map() 
     if end_index in first_tm: del first_tm[end_index]
@@ -301,7 +303,7 @@ def test_plug_sequence(ByteSequenceDB):
 
     sm = beautifier.do(sm)
     if len(sm.get_orphaned_state_index_list()) != 0:
-        print "Error: Orphaned States Detected!"
+        print("Error: Orphaned States Detected!")
 
     # Double check, that there are no 'circles'
     predecessor_db = sm.get_predecessor_db()
@@ -315,12 +317,12 @@ def show_graphviz(sm):
         if line.startswith("digraph state_machine_"):
             line = line.replace("digraph state_machine_", "digraph ((state_machine_")
             line = line.replace(" {", ")) {")
-        if "->" not in line or "label" not in line: print line; continue
+        if "->" not in line or "label" not in line: print(line); continue
         fields = line.split()
         if len(fields) < 3: 
-            print line; continue;
+            print(line); continue;
         if len(fields) > 3:
             remainder = reduce(lambda x,y: "%s %s" % (x, y), fields[3:])
         else:
             remainder = ""
-        print "((%s)) -> ((%s)) %s" % (fields[0], fields[2], remainder)
+        print("((%s)) -> ((%s)) %s" % (fields[0], fields[2], remainder))

@@ -20,6 +20,7 @@ Contents:
    03-regular-expressions/00-main.rst
    04-modes/00-main.rst
    05-input/00-main.rst
+   06-input/00-main.rst
 
    algebra-and-arithmetic/main.rst
 

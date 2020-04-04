@@ -13,7 +13,7 @@ from   quex.blackboard import setup as Setup, \
 from   quex.constants  import E_IncidenceIDs
 from   operator import attrgetter
 
-@typed(ModeNameList = [(str, unicode)])
+@typed(ModeNameList = [(str, str)])
 def do(Mode, ModeNameList):
     """RETURNS: The analyzer code for a mode defined in 'Mode'.
     """
@@ -58,7 +58,7 @@ def do_core(Mode):
 
     variable_db.require_registers(flatten(
         terminal.required_register_set()
-        for terminal in TerminalDb.itervalues()
+        for terminal in TerminalDb.values()
     ))
 
     # (*) Pre Context DFA
@@ -92,7 +92,7 @@ def do_core(Mode):
     #      to the reloader.)
     Lng.debug_unit_name_set("%s:Terminals" % Mode.name)
 
-    terminals            = generator.do_terminals(TerminalDb.values(), 
+    terminals            = generator.do_terminals(list(TerminalDb.values()), 
                                                   main_analyzer, 
                                                   dial_db)
 
@@ -137,10 +137,10 @@ def wrap_up(ModeName, FunctionBody, VariableDefs, ModeNameList, dial_db):
     txt_function = Lng.ANALYZER_FUNCTION(ModeName, Setup, VariableDefs, 
                                          FunctionBody, dial_db, ModeNameList) 
     txt_header   = Lng.HEADER_DEFINITIONS(dial_db) 
-    assert isinstance(txt_header, (str, unicode))
+    assert isinstance(txt_header, str)
 
     txt_analyzer = get_plain_strings(txt_function, dial_db)
-    assert all_isinstance(txt_analyzer, (str, unicode))
+    assert all_isinstance(txt_analyzer, (str, str))
 
     return [ txt_header ] + txt_analyzer
 

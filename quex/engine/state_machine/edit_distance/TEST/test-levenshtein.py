@@ -31,9 +31,9 @@ import quex.engine.state_machine.edit_distance.TEST.helper   as     helper
 from   quex.engine.state_machine.TEST_help.many_shapes       import get_sm_list
 
 if "--hwut-info" in sys.argv:
-    print "Levenshtein Automaton;"
-    print "CHOICES: insert, delete, substitute, all;"
-    print "SAME;"
+    print("Levenshtein Automaton;")
+    print("CHOICES: insert, delete, substitute, all;")
+    print("SAME;")
     sys.exit()
 
 def vs_insert(Path, N, Cs):
@@ -70,11 +70,11 @@ N = 3
 for i, dfa in enumerate(get_sm_list(NoLoopsF=True)):
     cs  = dfa.get_union_of_number_sets()
     lam = levenshtein.do(dfa, N, cs, cs, cs, cs)
-    print "%i" % i
+    print("%i" % i)
     for path in dfa.iterable_paths(1):
         assert all(match(lam, p)     for p in iterable_mofications(path, N, cs))
         if sys.argv[1] not in ("delete", "substitute", "all"):
             assert all(not match(lam, p) for p in iterable_mofications(path, N+1, cs))
 
-print "<terminated %i>" % (i+1)
+print("<terminated %i>" % (i+1))
 

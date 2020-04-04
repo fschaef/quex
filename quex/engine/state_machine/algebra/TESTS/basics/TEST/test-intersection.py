@@ -8,26 +8,26 @@ import quex.engine.state_machine.algebra.intersection as intersection
 import quex.engine.state_machine.check.identity     as identity
 
 if "--hwut-info" in sys.argv:
-    print "Intersection"
-    print "CHOICES: 0, 1, 2, 3, 4, 5;"
+    print("Intersection")
+    print("CHOICES: 0, 1, 2, 3, 4, 5;")
     sys.exit(0)
     
 def test(A, B, OnlyOneF=False):
     def __core(A_str, B_str):
-        print ("A = " + A_str).replace("\n", "\\n").replace("\t", "\\t")
-        print ("B = " + B_str).replace("\n", "\\n").replace("\t", "\\t")
+        print(("A = " + A_str).replace("\n", "\\n").replace("\t", "\\t"))
+        print(("B = " + B_str).replace("\n", "\\n").replace("\t", "\\t"))
         a_pattern = regex.do(A_str, {})
         b_pattern = regex.do(B_str, {})
         result    = intersection.do([a_pattern.extract_sm(), b_pattern.extract_sm()])
-        print "intersection = ", result
+        print("intersection = ", result)
         return result
-    print "---------------------------"
+    print("---------------------------")
     x = __core(A, B)
     if OnlyOneF: return
-    print
+    print()
     y = __core(B, A)
 
-    print "identity: %s" % identity.do(x, y)
+    print("identity: %s" % identity.do(x, y))
 
 if "0" in sys.argv:
     test('[0-9]+', '[0-9]')

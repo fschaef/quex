@@ -37,6 +37,7 @@ def code(Language):
     global output_dir
     global tail_str
     command_line.do(["-i", "nothing.qx", "-o", "TestAnalyzer", 
+                     # "--token-repetition-n-member-name", "number",
                      "--odir", output_dir, "--language", Language,
                      "--debug-QUEX_TYPE_LEXATOM_EXT", 
                      "--config-by-macros"])
@@ -93,7 +94,7 @@ def append_variable_definitions(FileName):
     fh = open(FileName)
     content = fh.read()
     fh.close()
-    fh = open(FileName, "wb")
+    fh = open(FileName, "w")
     fh.write("%s\n" % adapt.do(content, output_dir))
     fh.write("\n")
     fh.write("bool UserConstructor_UnitTest_return_value = true;\n")
@@ -132,5 +133,5 @@ elif "C" in sys.argv:
     append_variable_definitions("%s/TestAnalyzer-dummy.c" % output_dir)
 
 else:
-    print "pass 'C' or C++' as first command line argument"
+    print("pass 'C' or C++' as first command line argument")
 

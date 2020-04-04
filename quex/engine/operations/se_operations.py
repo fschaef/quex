@@ -7,12 +7,14 @@ commands of multi-entry state machines.
 (C) Frank-Rene Schaefer
 """
 from quex.engine.misc.tools import typed
+from quex.engine.misc.quex_enum import keyQuexEnumWithPositiveInt
 
 from quex.constants import E_AcceptanceCondition, \
                            E_AcceptanceConditionSet_string, \
                            E_IncidenceIDs, \
                            E_PostContextIDs, \
                            E_R
+from functools import reduce
 
 class SeOp:
     def __init__(self, AcceptanceId):
@@ -95,7 +97,7 @@ class SeAccept(SeOp):
             self.__acceptance_condition_set.add(PatternId)
 
     def acceptance_condition_set(self):
-        return tuple(sorted(self.__acceptance_condition_set))
+        return tuple(sorted(self.__acceptance_condition_set, key=keyQuexEnumWithPositiveInt))
 
     def set_restore_position_register_f(self):
         self.__restore_position_register_f = True
@@ -144,7 +146,7 @@ class SeAccept(SeOp):
         else:   return "A"
 
 class SeStoreInputPosition(SeOp):
-    @typed(RegisterId=long)
+    @typed(RegisterId=int)
     def __init__(self, RegisterId=E_PostContextIDs.NONE):
         SeOp.__init__(self, RegisterId)
 

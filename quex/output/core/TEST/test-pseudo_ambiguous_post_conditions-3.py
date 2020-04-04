@@ -19,7 +19,7 @@ pattern_list = [
     # whitespace
     '[ \\t\\n]+'
 ]
-pattern_action_pair_list = map(lambda x: [x, x.replace("\\", "\\\\")], pattern_list)
+pattern_action_pair_list = [[x, x.replace("\\", "\\\\")] for x in pattern_list]
 
 test_str = "heyheyhe hey yhey eyhey heyhey heyhe"
 

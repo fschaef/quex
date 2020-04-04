@@ -11,7 +11,7 @@ import quex.blackboard               as blackboard
 
 
 if "--hwut-info" in sys.argv:
-    print "Quex Queries: Character Sets for Property Settings"
+    print("Quex Queries: Character Sets for Property Settings")
     sys.exit(0)
 
 
@@ -20,20 +20,20 @@ def do(simulated_argv):
     assert not command_line.do(simulated_argv)
 
 def test(simulated_argv):
-    print "----------------------------------------------------------------------"
-    print "ARGS: ", simulated_argv
+    print("----------------------------------------------------------------------")
+    print("ARGS: ", simulated_argv)
     
     try:    do(simulated_argv)
     except: pass
 
-    print
+    print()
     try:    do(simulated_argv + ["--numeric"])
     except: pass
 
-    print
+    print()
     try:    do(simulated_argv + ["--numeric" , "--intervals"])
     except: pass
-    print
+    print()
 
     try:    do(simulated_argv + ["--names"])
     except: pass

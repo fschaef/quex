@@ -12,10 +12,10 @@ from   quex.engine.state_machine.algebra.TESTS.helper import test1, test2, union
                                                              add_more_DFAs
 
 if "--hwut-info" in sys.argv:
-    print "Transitivity with respect to reversion;"
-    print "CHOICES: union, intersection, complement, difference, sym-difference;"
-    print "HAPPY: [0-9]+;"
-    print "SAME;"
+    print("Transitivity with respect to reversion;")
+    print("CHOICES: union, intersection, complement, difference, sym-difference;")
+    print("HAPPY: [0-9]+;")
+    print("SAME;")
     sys.exit()
 
 count = 0
@@ -64,10 +64,10 @@ elif "complement" in sys.argv:
         count += 1
     
     test1(worker)
-    print "<terminated: %i>" % count
+    print("<terminated: %i>" % count)
     sys.exit()
     
 test2(worker)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 

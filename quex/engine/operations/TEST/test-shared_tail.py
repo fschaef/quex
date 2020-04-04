@@ -29,12 +29,12 @@ from   quex.engine.operations.TEST.helper  import *
 from   quex.engine.analyzer.door_id_address_label import DoorID
 
 from   collections import defaultdict
-from   itertools   import izip, permutations
+from   itertools   import permutations
 from   copy        import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "Op.shared_tail: find_last_common;"
-    print "CHOICES: one-or-none, two, two-bad, multiple;"
+    print("Op.shared_tail: find_last_common;")
+    print("CHOICES: one-or-none, two, two-bad, multiple;")
     sys.exit()
 
 A = Op.Assign(E_R.LoopRestartP,  E_R.Input)
@@ -52,7 +52,7 @@ def print_tail_vs_cmd_list(CutList, OpList):
     for i, cmd in enumerate(OpList):
         if i in CutList: label = "<%i>" % t; t += 1
         else:            label = "   "
-        print "   %s %s" % (label, str(cmd))
+        print("   %s %s" % (label, str(cmd)))
 
 def test(Cl0, Cl1):
     result, x_cut_list, y_cut_list = shared_tail.get(Cl0, Cl1)
@@ -60,13 +60,13 @@ def test(Cl0, Cl1):
     assert len(x_cut_list) == len(y_cut_list) == len(result)
     assert set(result) == set(Cl0[i] for i in reversed(x_cut_list))
     assert set(result) == set(Cl1[k] for k in reversed(y_cut_list))
-    print
-    print "_" * 80
-    print "tail(A, B): {"
+    print()
+    print("_" * 80)
+    print("tail(A, B): {")
     print_tail_vs_cmd_list(x_cut_list, Cl0)
-    print "   - - - - - - "
+    print("   - - - - - - ")
     print_tail_vs_cmd_list(y_cut_list, Cl1)
-    print "}"
+    print("}")
 
     iresult, ix_cut_list, iy_cut_list = shared_tail.get(Cl1, Cl0)
     if iresult is None: iresult = (); ix_cut_list = iy_cut_list = []
@@ -75,15 +75,15 @@ def test(Cl0, Cl1):
     assert set(iresult) == set(Cl0[k] for k in reversed(iy_cut_list))
     assert set(result) == set(iresult)
 
-    print "tail(B, A): {"
+    print("tail(B, A): {")
     if ix_cut_list != y_cut_list or iy_cut_list != x_cut_list:
         # Print error case
         print_tail_vs_cmd_list(ix_cut_list, Cl0)
-        print "   - - - - - - "
+        print("   - - - - - - ")
         print_tail_vs_cmd_list(iy_cut_list, Cl1)
 
-    print "    %s x same" % len(result)
-    print "}"
+    print("    %s x same" % len(result))
+    print("}")
 
 if "one-or-none" in sys.argv:
     test([], [])

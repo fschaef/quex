@@ -5,5 +5,5 @@ Second Use Case:
 error-2.qx:5:error: End of file reached while parsing 'argument list for QUEX_TKN_A' section.
 
 Third Use Case:
-error-3.qx:6:error: End of file reached while parsing 'pattern or event handler' section.
+error-3.qx:3:error: End of file reached while parsing 'mode' section.
 

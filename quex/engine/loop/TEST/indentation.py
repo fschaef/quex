@@ -2,6 +2,7 @@
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
+import quex.token_db                               as     token_db
 from   quex.input.code.base                        import SourceRef_VOID
 from   quex.engine.pattern                         import Pattern
 from   quex.input.regular_expression.pattern       import Pattern_Prep
@@ -15,16 +16,18 @@ from   quex.output.core.TEST.generator_test        import __Setup_init_language_
 
 from   helper import *
 
-from   StringIO import StringIO
+from   io import StringIO
 from   copy import deepcopy
 
+token_db.token_repetition_token_id_list.append("DEDENT")
+
 if "--hwut-info" in sys.argv:
-    print "Indentation Counting: Without Tabulators;"
-    print "CHOICES: InAndOut, EmptyLines, NoDents, CloseMultiple;"
+    print("Indentation Counting: Without Tabulators;")
+    print("CHOICES: InAndOut, EmptyLines, NoDents, CloseMultiple;")
     sys.exit(0)
 
 if len(sys.argv) < 2: 
-    print "Argument not acceptable, use --hwut-info"
+    print("Argument not acceptable, use --hwut-info")
     sys.exit(0)
 
 def build(ISetup):

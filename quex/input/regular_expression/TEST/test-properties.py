@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 import os
-import StringIO
+import io
 
 sys.path.insert(0, os.environ["QUEX_PATH"])
 import quex.input.regular_expression.exception as exception
@@ -11,23 +11,23 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 from quex.input.regular_expression.engine import snap_set_expression
 
 if "--hwut-info" in sys.argv:
-    print "Unicode properties: Simple"
+    print("Unicode properties: Simple")
     sys.exit(0)
     
 def test(TestString, NumbersF=False, HexF=False):
-    print
-    print "expression = \"" + TestString + "\""
-    stream = StringIO.StringIO(TestString)
+    print()
+    print("expression = \"" + TestString + "\"")
+    stream = io.StringIO(TestString)
     try:
         result = snap_set_expression(stream, {})
         if NumbersF == False:
-            print "result     = " + result.get_utf8_string() 
+            print("result     = " + result.get_utf8_string()) 
         elif HexF:
-            print "result     = " + result.get_string(Option="hex") 
+            print("result     = " + result.get_string(Option="hex")) 
         else:
-            print "result     = " + repr(result) 
-    except exception.RegularExpressionException, x:
-        print x.message
+            print("result     = " + repr(result)) 
+    except exception.RegularExpressionException as x:
+        print(x.message)
 
 test("\\P{White_Space}", NumbersF=True)    
 test("\\P{Hex_Digit}")    

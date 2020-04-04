@@ -1,18 +1,18 @@
 -------------------------------------------------------------------
 expression    = "\DNA{GATC}"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
-     == 'G' ==> 00001
+     == G ==> 00001
     
 00001 
-     == 'A' ==> 00002
+     == A ==> 00002
     
 00002 
-     == 'T' ==> 00003
+     == T ==> 00003
     
 00003 
-     == 'C' ==> 00004
+     == C ==> 00004
     
 00004 A
     
@@ -20,56 +20,56 @@ init-state = 0L
 -------------------------------------------------------------------
 expression    = "\DNA{RYMKSWHBVDN}"
 state machine
-init-state = 0L
+ init-state = 0
 00000 
-     == 'A', 'G' ==> 00001
+     == A, G ==> 00001
     
 00001 
-     == 'C', 'T' ==> 00002
+     == C, T ==> 00002
     
 00002 
-     == 'A', 'C' ==> 00003
+     == A, C ==> 00003
     
 00003 
-     == 'G', 'T' ==> 00004
+     == G, T ==> 00004
     
 00004 
-     == 'C', 'G' ==> 00005
+     == C, G ==> 00005
     
 00005 
-     == 'A', 'T' ==> 00006
+     == A, T ==> 00006
     
 00006 
-     == 'A', 'C', 'T' ==> 00007
+     == A, C, T ==> 00007
     
 00007 
-     == 'C', 'G', 'T' ==> 00008
+     == C, G, T ==> 00008
     
 00008 
-     == 'A', 'C', 'G' ==> 00009
+     == A, C, G ==> 00009
     
 00009 
-     == 'A', 'G', 'T' ==> 00010
+     == A, G, T ==> 00010
     
 00010 
-     == 'A', 'C', 'G', 'T' ==> 00011
+     == A, C, G, T ==> 00011
     
 00011 A
     
 
 -------------------------------------------------------------------
 expression    = "\DNA{gatc}"
-command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
-command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, T, V, W, Y.
+<command line>:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+<command line>:1:error: Use only: 'A, B, C, D, G, H, K, M, N, R, S, T, V, W, Y'.
 -------------------------------------------------------------------
 expression    = "\DNA{rymkswhbvdn}"
-command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
-command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, T, V, W, Y.
+<command line>:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+<command line>:1:error: Use only: 'A, B, C, D, G, H, K, M, N, R, S, T, V, W, Y'.
 -------------------------------------------------------------------
 expression    = "\DNA{U}"
-command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
-command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, T, V, W, Y.
+<command line>:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+<command line>:1:error: Use only: 'A, B, C, D, G, H, K, M, N, R, S, T, V, W, Y'.
 -------------------------------------------------------------------
 expression    = "\DNA{X}"
-command line:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
-command line:1:error: Use only: A, B, C, D, G, H, K, M, N, R, S, T, V, W, Y.
+<command line>:1:error: DNA pattern contains nucletoide bases beyond the admissible range.
+<command line>:1:error: Use only: 'A, B, C, D, G, H, K, M, N, R, S, T, V, W, Y'.

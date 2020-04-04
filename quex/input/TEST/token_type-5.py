@@ -4,8 +4,9 @@ import os
 
 sys.path.append(os.environ["QUEX_PATH"])
 import quex.blackboard         
+from   quex.engine.misc.unistream  import UniStream
 from   quex.input.setup            import NotificationDB         
-import quex.output.languages.core as     languages
+import quex.output.languages.core  as     languages
 
 quex.blackboard.setup.language_db = languages.db["C++"]()
 quex.blackboard.setup.suppressed_notification_list = [ NotificationDB.warning_on_no_token_class_take_text ]
@@ -17,30 +18,29 @@ quex.blackboard.setup.token_class_support_token_stamp_line_n_f = False
 quex.blackboard.setup.token_class_support_token_stamp_column_n_f = False
 
 from quex.input.files.token_type import *
-from StringIO import StringIO
+from io import StringIO
 
 
 if "--hwut-info" in sys.argv:
-    print "token_type: Class Name and Namespace;"
-    print "CHOICES: 0, 1, 2, 3, 4, 5, 6;"
+    print("token_type: Class Name and Namespace;")
+    print("CHOICES: 0, 1, 2, 3, 4, 5, 6;")
     sys.exit(0)
 
 def test(Txt):
     descr = TokenTypeDescriptorCore()
     txt = "{" + Txt + " " + "standard{ id: short; }" + "}"
-    sh = StringIO(txt)
-    sh.name = "string"
-    print "-----------------------------"
-    print "IN:"
-    print "    [ " + txt.replace("\n", "\n    ") + "]"
-    print 
-    print "OUT:"
-    print 
+    sh = UniStream(txt, "string", UnsetStringF=True)
+    print("-----------------------------")
+    print("IN:")
+    print("    [ " + txt.replace("\n", "\n    ") + "]")
+    print() 
+    print("OUT:")
+    print() 
     try:
         descr = parse(sh)
-    except Exception, inst:
-        print "Exception Caught: " + inst.__class__.__name__ 
-    print TokenTypeDescriptor(descr)
+    except Exception as inst:
+        print("Exception Caught: " + inst.__class__.__name__) 
+    print(TokenTypeDescriptor(descr))
 
 arg = sys.argv[1]
 test({ 

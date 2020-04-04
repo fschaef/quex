@@ -58,7 +58,7 @@ aux_db = {
 class CountCmdFactory(object):
     __slots__ = ("run_time_counter_f", "mode_name", "ca_map", 
                  "allow_constant_terms_f", "insert_shift_commands_f")
-    @typed(ModeName=(str, unicode), ExcludeConstTermsF=bool)
+    @typed(ModeName=(str, str), ExcludeConstTermsF=bool)
     def __init__(self, ModeName, CaMap, AllowConstTermsF, InsertShiftCommandsF=True):
         self.run_time_counter_f      = False
         self.mode_name               = ModeName
@@ -240,7 +240,7 @@ class TerminalFactory:
         cmd_list                     = SmLineColumnCountInfo.get_OpList(LCCI, ModeName=self.mode_name)
 
         self.run_time_counter_required_f |= run_time_counter_required_f
-        text                              = Lng.COMMAND_LIST(cmd_list, self.dial_db)
+        text = Lng.COMMAND_LIST(cmd_list, self.dial_db)
         return "".join(Lng.REPLACE_INDENT(text))
 
     def __adorn_user_code(self, Code, MatchF):

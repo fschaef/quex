@@ -1,8 +1,9 @@
 from quex.constants import E_TransitionN, \
                            E_IncidenceIDs
+from quex.engine.misc.quex_enum import keyQuexEnumWithPositiveInt
+
 
 from collections import defaultdict
-from operator    import itemgetter
 
 
 def do(state_brief_db):
@@ -94,14 +95,14 @@ def get_cannot_db(state_brief_db):
         # FAILURE is excluded implicitly, since then 'transition_n_since_positioning'
         # is equal to 'LEXEME_START_PLUS_ONE' and not 'VOID'.
         entry_list = [
-             (acceptance_id, x) for acceptance_id, x in position_restore_db.iteritems() \
+             (acceptance_id, x) for acceptance_id, x in position_restore_db.items() \
              if x.transition_n_since_positioning == E_TransitionN.VOID
         ] 
 
         for i, x_entry in enumerate(entry_list):
             x_acceptance_id, x = x_entry
             # Ensure, the database has at least one entry.
-            if not db.has_key(x_acceptance_id): db[x_acceptance_id] = set()
+            if x_acceptance_id not in db: db[x_acceptance_id] = set()
             for y_acceptance_id, y in entry_list[i+1:]:
                 # If the positioning state differs, and we need to restore here, 
                 # then the position register cannot be shared.
@@ -114,7 +115,7 @@ def get_cannot_db(state_brief_db):
     # it cannot be combined.
     cannot_db = defaultdict(set)
 
-    for state_index, state_brief in state_brief_db.iteritems():
+    for state_index, state_brief in state_brief_db.items():
         cannot_db_update(cannot_db, state_brief.restore.position_db)
 
     return cannot_db
@@ -122,30 +123,44 @@ def get_cannot_db(state_brief_db):
 def get_combinable_candidates(cannot_db):
     """Determine sets of combinations that are allowed."""
 
-    all_post_context_id_list = set(cannot_db.iterkeys())
+    all_post_context_id_list = set(cannot_db.keys())
 
     combinable_list = []
     done_set        = set()
-    for acceptance_id, cannot_set in cannot_db.iteritems():
+    done_set        = set()
+    for acceptance_id, cannot_set in sorted(cannot_db.items()):
         candidate_list = list(all_post_context_id_list.difference(cannot_set))
         assert acceptance_id in candidate_list
 
         # Delete all candidates that cannot be be combined with the remainder
+        def _condition(candidate, acceptance_id, cannot_db, candidate_list, done_set):
+            cannot_set = cannot_db[candidate] # 'candidate' cannot be combined with 'cannot_set'
+            if   candidate in done_set:                 return False
+            elif candidate == acceptance_id:            return True
+            elif cannot_set.isdisjoint(candidate_list): return True
+            else:                                       return False
+
         # Consider those patterns first that have the largest set of 'cannot-s'.
-        candidate_list.sort(key=lambda x: -len(cannot_db[x]))
+        candidate_list.sort(key=lambda x: (-len(cannot_db[x]), x))
         i    = 0
         size = len(candidate_list)
         while i < size:
             candidate  = candidate_list[i]
-            cannot_set = cannot_db[candidate]
-            if      ((candidate == acceptance_id) or (cannot_set.isdisjoint(candidate_list))) \
-                and (candidate not in done_set):
-                i += 1                # candidate can stay, go to next
+            if _condition(candidate, acceptance_id, cannot_db, candidate_list, done_set):
+                 i += 1                # candidate can stay, go to next
             else:
-                del candidate_list[i] # candidate is deleted
-                size -= 1
+                 del candidate_list[i] # candidate is deleted
+                 size -= 1
 
-        if len(candidate_list) != 0:
+        # MORE ELEGANT! However, 'candidate_list' changes with iteration, so that
+        #               a different possibility of combinations is chosen. This 
+        #               causes some unit tests to fail. Use code fragment below
+        #               when all unit tests are working. (TODO)
+        # Consider those patterns first that have the largest set of 'cannot-s'.
+        ## for i, candidate in reversed(list(enumerate(candidate_list))):
+        ##    if not _condition(candidate, acceptance_id, cannot_db, candidate_list, done_set):
+        ##        del candidate_list[i] # candidate is deleted
+        if candidate_list:
             combinable_list.append(set(candidate_list))
             done_set.update(candidate_list)
 
@@ -162,7 +177,7 @@ def get_mapping(combinable_list):
         k           = max(enumerate(combinable_list), key=lambda x: len(x[1]))[0]
         combination = combinable_list.pop(k)
 
-        for acceptance_id in (x for x in combination if not result.has_key(x)):
+        for acceptance_id in (x for x in combination if x not in result):
             result[acceptance_id] = array_index
 
         # Since: -- The combinations only contain post_context_id's that have not been
@@ -173,20 +188,17 @@ def get_mapping(combinable_list):
         array_index += 1
 
         # Delete combinations that have become empty
-        size = len(combinable_list)
-        p    = 0
-        while p < size:
-            if len(combinable_list[p]) == 0: del combinable_list[p]; size -= 1
-            else:                            p += 1
+        combinable_list = [ x for x in combinable_list if len(x) ]
 
     return result
 
 def print_this(TheAnalyzer):
     brief_db = TheAnalyzer.state_brief_db_for_printing
-    for state_index, state_brief in sorted(brief_db.iteritems(),key=itemgetter(0)):
-        print "State %i:" % state_index
+    for state_index, state_brief in sorted(iter(brief_db.items()),key=lambda x: keyQuexEnumWithPositiveInt(x[0])):
+        print("State %i:" % state_index)
         txt = ""
-        for acceptance_id, x in sorted(state_brief.restore.position_db.iteritems()): # , key=attrgetter("acceptance_id")): 
+        for acceptance_id, x in sorted(state_brief.restore.position_db.items(),
+                                       key=lambda x: keyQuexEnumWithPositiveInt(x[0])): 
             if x.transition_n_since_positioning == E_TransitionN.VOID:
                 txt += "    (*) "
             else: 
@@ -201,5 +213,5 @@ def print_this(TheAnalyzer):
                     txt += "[%7s]: %s/%s\n" % (acceptance_id, 
                                                acceptance_condition_id, 
                                                x.storing_si_set)
-        print txt
+        print(txt)
 

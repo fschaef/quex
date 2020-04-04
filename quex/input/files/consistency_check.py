@@ -4,6 +4,7 @@ import quex.engine.misc.error          as     error
 from   quex.engine.misc.tools          import typed
 import quex.blackboard                 as     blackboard
 from   quex.blackboard                 import setup as Setup
+import quex.token_db                   as     token_db
 from   quex.constants                  import E_IncidenceIDs
 
 @typed(ModePrepList=[Mode_Prep])
@@ -58,6 +59,19 @@ def do(ModePrepList):
                           "Not all of those contain representations in the buffer's encoding '%s'." % Setup.buffer_encoding.name,
                           mode.sr, 
                           SuppressCode=NotificationDB.warning_codec_error_with_non_unicode)
+
+    # (*) on_n_dedent 
+    for mode in ModePrepList:
+        if mode.loopers.indentation_handler:
+            if not token_db.support_repetition():
+                error.warning("Option 'indentation' defined token repetition is not supported.\n" \
+                              "May be: * Define 'token { DEDENT \\repeatable; }'.\n"
+                              "        * And, if token type is customized, define 'repetition_n = member-name'.", 
+                              mode.sr)
+            elif "DEDENT" not in token_db.token_repetition_token_id_list:   
+                error.warning("Option 'indentation' defined, but 'DEDENT' is not marked as repeatable.\n" \
+                              "Define 'token { DEDENT \\repeatable; }'.\n",
+                              mode.sr)
 
     # (*) Start mode specified?
     __start_mode(implemented_mode_name_list, mode_name_list)

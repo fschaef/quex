@@ -26,56 +26,56 @@ from   itertools   import islice
 from   copy        import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "Op: is_switchable;"
+    print("Op: is_switchable;")
     sys.exit()
 
 
 dial_db = DialDB()
 
 def test(A, B):
-    print "   A: %s" % str(A).replace("\n", "")
-    print "   B: %s" % str(B).replace("\n", "")
+    print("   A: %s" % str(A).replace("\n", ""))
+    print("   B: %s" % str(B).replace("\n", ""))
     assert is_switchable(A, B) == is_switchable(B, A)
-    print
-    print "   is_switchable: ", is_switchable(A, B)
-    print
+    print()
+    print("   is_switchable: ", is_switchable(A, B))
+    print()
 
-print "(1) Non-branchers: ___________________________________________________________"
-print
-print "(1.1) Commands with no interferring access to registers ______________________"
-print
+print("(1) Non-branchers: ___________________________________________________________")
+print()
+print("(1.1) Commands with no interferring access to registers ______________________")
+print()
 test(Op.StoreInputPosition((0,), 0, 0), 
      Op.StoreInputPosition((0,), 1, 0))
 test(Op.Assign(E_R.InputP, E_R.LoopRestartP), 
      Op.Assign(E_R.LexemeStartP, E_R.CountReferenceP))
 test(Op.ColumnCountAdd(2), 
      Op.LineCountAdd(3))
-print "(1.2) Commands with interferring access to registers, solely read ____________"
-print
+print("(1.2) Commands with interferring access to registers, solely read ____________")
+print()
 test(Op.InputPDereference(), 
      Op.StoreInputPosition((0,), 1, 0))
 test(Op.Assign(E_R.InputP,       E_R.CountReferenceP), 
      Op.Assign(E_R.LexemeStartP, E_R.CountReferenceP))
 test(Op.ColumnCountReferencePDeltaAdd(E_R.InputP, 5, False), 
      Op.Assign(E_R.LoopRestartP, E_R.CountReferenceP))
-print "(1.3) Commands with interferring access to registers, one read other write ___"
-print
+print("(1.3) Commands with interferring access to registers, one read other write ___")
+print()
 test(Op.Assign(E_R.InputP, E_R.LoopRestartP),    
      Op.StoreInputPosition((0,), 1, 0))                
 test(Op.Assign(E_R.InputP,       E_R.CountReferenceP), 
      Op.Assign(E_R.LexemeStartP, E_R.InputP))
 test(Op.ColumnCountReferencePDeltaAdd(E_R.CountReferenceP, 5, False), 
      Op.Assign(E_R.CountReferenceP, E_R.InputP))
-print "(1.4) Commands with interferring access to registers, both write _____________"
-print
+print("(1.4) Commands with interferring access to registers, both write _____________")
+print()
 test(Op.StoreInputPosition((0,), 1, 0),
      Op.StoreInputPosition((0,), 1, 0))                
 test(Op.Assign(E_R.InputP, E_R.CountReferenceP), 
      Op.Assign(E_R.InputP, E_R.InputP))
 test(Op.ColumnCountReferencePDeltaAdd(E_R.CountReferenceP, 5, False), 
      Op.ColumnCountAdd(2))
-print "(2) Branchers: _______________________________________________________________"
-print
+print("(2) Branchers: _______________________________________________________________")
+print()
 test(Op.GotoDoorId(DoorID(2,2, dial_db)),
      Op.GotoDoorIdIfInputPNotEqualPointer(DoorID(1,1, dial_db), E_R.CountReferenceP))                
 test(Op.GotoDoorId(DoorID(2,2, dial_db)),

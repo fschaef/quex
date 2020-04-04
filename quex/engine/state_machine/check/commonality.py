@@ -74,7 +74,7 @@ def __core(A, B):
 
         # Follow the path of common trigger sets
         line_up = get_intersection_line_up((A_state.target_map, B_state.target_map))
-        for target_state_setup, trigger_set in line_up.iteritems():
+        for target_state_setup, trigger_set in line_up.items():
             A_target_si, B_target_si = target_state_setup
             if A_target_si in a_done_set and B_target_si in b_done_set: continue
 

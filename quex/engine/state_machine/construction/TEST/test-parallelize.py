@@ -24,16 +24,16 @@ import quex.engine.state_machine.algebra.complement       as     complement
 from   quex.blackboard import setup as Setup
 
 if "--hwut-info" in sys.argv:
-    print "DFA Operations: Mount Paralell"
+    print("DFA Operations: Mount Paralell")
     sys.exit(0)
 
 def test(SmList):
-    print "-------------------------------------------------------------------------------"
+    print("-------------------------------------------------------------------------------")
     for tsm in SmList:
-        print "##sm:", tsm
+        print("##sm:", tsm)
 
     sm = parallelize.do(SmList)
-    print "RESULT:", sm
+    print("RESULT:", sm)
 
     complement_sm = complement.do(sm)
     assert all(superset.do(sm, tsm) == True
@@ -48,11 +48,11 @@ test([tsm0, tsm1, tsm2])
 
 test([sm0, sm1, sm2])
 
-print "-------------------------------------------------------------------------------"
+print("-------------------------------------------------------------------------------")
 empty_state_machine = DFA(7777)    
 empty_state_machine.get_init_state().set_acceptance(True)
 test([empty_state_machine, sm0, 
       empty_state_machine, sm1, 
       empty_state_machine, sm2, 
       empty_state_machine]) 
-print "<terminated>"
+print("<terminated>")

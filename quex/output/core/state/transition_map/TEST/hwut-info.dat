@@ -1,5 +1,5 @@
 Code Generation for Transition Map
 -------------------------------------------
-python *.py
+python3 *.py
 --not run_coverage.sh
 -------------------------------------------

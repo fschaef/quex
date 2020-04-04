@@ -12,11 +12,11 @@ import test_machine
 
 from   quex.engine.state_machine.TEST_help.some_dfas   import *
 
-print sm0
+print(sm0)
 test_machine.do("abce", sm0)  # success of sm0
 test_machine.do("abcf", sm0)  # fail of sm0
 test_machine.do("ade", sm0)  # fail of sm0
 #
-print sm2
+print(sm2)
 test_machine.do("gehgehgehgehX", sm2)      # success of sm2
 

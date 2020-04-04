@@ -2,6 +2,7 @@ token {
     WORD;
     COLON;
     BAD;
+    DEDENT \repeatable;
 }
 
 mode X :

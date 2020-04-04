@@ -120,8 +120,8 @@ typedef struct QUEX_<PURE>SETTING_USER_CLASS_DECLARATION_EPILOG_EXT $$LEXER_CLAS
 
     $$MF: void send(QUEX_TYPE_TOKEN_ID Id)$$
     $$MF: void send_n(QUEX_TYPE_TOKEN_ID Id, size_t RepetitionN)$$
-    $$MF: bool send_text(QUEX_TYPE_TOKEN_ID Id, QUEX_TYPE_LEXATOM* BeginP, QUEX_TYPE_LEXATOM* EndP)$$
-    $$MF: bool send_string(QUEX_TYPE_TOKEN_ID Id, QUEX_TYPE_LEXATOM* ZeroTerminatedString)$$
+    $$MF: void send_text(QUEX_TYPE_TOKEN_ID Id, QUEX_TYPE_LEXATOM* BeginP, QUEX_TYPE_LEXATOM* EndP)$$
+    $$MF: void send_string(QUEX_TYPE_TOKEN_ID Id, QUEX_TYPE_LEXATOM* ZeroTerminatedString)$$
 
     /*__( Mode Handling )______________________________________________________
      *                                                                       */

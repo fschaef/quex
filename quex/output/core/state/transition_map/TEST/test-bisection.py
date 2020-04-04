@@ -25,7 +25,7 @@ from   quex.blackboard                                import setup as Setup, \
 from   collections import defaultdict
 
 if "--hwut-info" in sys.argv:
-    print "Code generation: Bisection;"
+    print("Code generation: Bisection;")
     sys.exit()
 
 dial_db = DialDB()
@@ -50,21 +50,21 @@ def interval(Size):
 
 def print_tm(tm):
     for interval, target in tm:
-        print "    %-7s -> %s" % (interval.get_string("hex"), target)
+        print("    %-7s -> %s" % (interval.get_string("hex"), target))
 
 def test(TM_plain):
     global interval_begin
 
-    print "#" + "-" * 79
+    print("#" + "-" * 79)
     tm = TransitionMap.from_iterable(
         (interval, "%s" % target.related_address) for interval, target in TM_plain
     )
     print_tm(tm)
     most_often_appearing_target, target_n = TransitionMap.get_target_statistics(tm)
     node = get_Bisection(copy(tm))
-    print "    ---"
+    print("    ---")
     for element in node.implement():
-        print "    %s" % element,
+        print("    %s" % element, end=' ')
 
     interval_begin = 0
 

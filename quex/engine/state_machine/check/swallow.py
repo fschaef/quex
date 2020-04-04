@@ -72,7 +72,7 @@ def ending_A_beginning_B(A, B):
         a terminating sequence of 'A'.
     """
     return any(__walk_ending_A_beginning_B(A, si, B) 
-               for si, state in A.states.iteritems() if not state.is_acceptance())
+               for si, state in A.states.items() if not state.is_acceptance())
 
 def __walk_inside_A_match_B(A, A_StartIdx, B):
     """RETURNS: True, if starting from A and B can walk together along their
@@ -95,7 +95,7 @@ def __walk_inside_A_match_B(A, A_StartIdx, B):
 
         # Follow the path of common trigger sets
         line_up = get_intersection_line_up((A_state.target_map, B_state.target_map))
-        for target_state_setup, trigger_set in line_up.iteritems():
+        for target_state_setup, trigger_set in line_up.items():
             A_target_si, B_target_si = target_state_setup
             if A_target_si in a_done_set and B_target_si in b_done_set: continue
 
@@ -127,7 +127,7 @@ def __walk_ending_A_beginning_B(A, A_StartIdx, B):
 
         # Follow the path of common trigger sets
         line_up = get_intersection_line_up((A_state.target_map, B_state.target_map))
-        for target_state_setup, trigger_set in line_up.iteritems():
+        for target_state_setup, trigger_set in line_up.items():
             A_target_si, B_target_si = target_state_setup
             if A_target_si in a_done_set and B_target_si in b_done_set: continue
 

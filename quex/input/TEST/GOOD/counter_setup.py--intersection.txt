@@ -4,8 +4,8 @@
 [cde] => columns 2;>
 ::
 
-test_string:2:error: The character set defined in 'columns' intersects
-test_string:1:error: with 'columns' at this place.
+<string>:2:error: The character set defined in 'columns' intersects
+<string>:1:error: with 'columns' at this place.
 Exception!
 
 (2)
@@ -14,8 +14,8 @@ Exception!
 [cde]  => grid  4;>
 ::
 
-test_string:2:error: The character set defined in 'grid' intersects
-test_string:1:error: with 'columns' at this place.
+<string>:2:error: The character set defined in 'grid' intersects
+<string>:1:error: with 'columns' at this place.
 Exception!
 
 (3)
@@ -24,8 +24,8 @@ Exception!
 [cde] => lines;>
 ::
 
-test_string:2:error: The character set defined in 'lines' intersects
-test_string:1:error: with 'columns' at this place.
+<string>:2:error: The character set defined in 'lines' intersects
+<string>:1:error: with 'columns' at this place.
 Exception!
 
 (4)
@@ -34,10 +34,10 @@ Exception!
 [cde] => grid 1;>
 ::
 
-test_string:2:warning: Indentation grid counts of '1' are equivalent of to a space
-test_string:2:warning: count of '1'. The latter is faster to compute.
-test_string:2:error: The character set defined in 'grid' intersects
-test_string:1:error: with 'grid' at this place.
+<string>:2:warning: Indentation grid counts of '1' are equivalent of to a space
+<string>:2:warning: count of '1'. The latter is faster to compute.
+<string>:2:error: The character set defined in 'grid' intersects
+<string>:1:error: with 'grid' at this place.
 Exception!
 
 (5)
@@ -46,8 +46,8 @@ Exception!
 [cde] => columns 1;>
 ::
 
-test_string:2:error: The character set defined in 'columns' intersects
-test_string:1:error: with 'grid' at this place.
+<string>:2:error: The character set defined in 'columns' intersects
+<string>:1:error: with 'grid' at this place.
 Exception!
 
 (6)
@@ -56,8 +56,8 @@ Exception!
 [cde] => lines;>
 ::
 
-test_string:2:error: The character set defined in 'lines' intersects
-test_string:1:error: with 'grid' at this place.
+<string>:2:error: The character set defined in 'lines' intersects
+<string>:1:error: with 'grid' at this place.
 Exception!
 
 (7)
@@ -66,8 +66,8 @@ Exception!
 [cde] => lines 5;>
 ::
 
-test_string:2:error: The character set defined in 'lines' intersects
-test_string:1:error: with 'lines' at this place.
+<string>:2:error: The character set defined in 'lines' intersects
+<string>:1:error: with 'lines' at this place.
 Exception!
 
 (8)
@@ -76,8 +76,8 @@ Exception!
 [cde] => grid  10;>
 ::
 
-test_string:2:error: The character set defined in 'grid' intersects
-test_string:1:error: with 'lines' at this place.
+<string>:2:error: The character set defined in 'grid' intersects
+<string>:1:error: with 'lines' at this place.
 Exception!
 
 (9)
@@ -86,7 +86,7 @@ Exception!
 [cde] => columns;>
 ::
 
-test_string:2:error: The character set defined in 'columns' intersects
-test_string:1:error: with 'lines' at this place.
+<string>:2:error: The character set defined in 'columns' intersects
+<string>:1:error: with 'lines' at this place.
 Exception!
 

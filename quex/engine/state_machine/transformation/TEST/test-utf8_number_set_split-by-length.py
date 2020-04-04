@@ -7,8 +7,8 @@ from   quex.engine.misc.interval_handling              import NumberSet, Interva
 import quex.engine.state_machine.transformation.utf8_state_split as trafo
 
 if "--hwut-info" in sys.argv:
-    print "UTF8 Split: Intervals"
-    print "CHOICES: 1, 2, Overlap1, Overlap2;"
+    print("UTF8 Split: Intervals")
+    print("CHOICES: 1, 2, Overlap1, Overlap2;")
     sys.exit(0)
 
 def pretty_sequence(Value):
@@ -19,18 +19,18 @@ def pretty_sequence(Value):
     
 def test(X):
     assert X.__class__.__name__ == "Interval"
-    print "-------------------------"
-    print "Interval:     " + X.get_string(Option="hex")
-    print "   .front --> " + pretty_sequence(X.begin)
-    print "   .back  --> " + pretty_sequence(X.end - 1)
-    print
+    print("-------------------------")
+    print("Interval:     " + X.get_string(Option="hex"))
+    print("   .front --> " + pretty_sequence(X.begin))
+    print("   .back  --> " + pretty_sequence(X.end - 1))
+    print()
 
     result = trafo._split_by_transformed_sequence_length(X)
-    print "Result:"
-    for n, interval in result.items():
-        print "      SubInterval (bytes=%i): %s " % (n, interval.get_string(Option="hex"))
-        print "         .front --> " + pretty_sequence(interval.begin)
-        print "         .back  --> " + pretty_sequence(interval.end - 1)
+    print("Result:")
+    for n, interval in list(result.items()):
+        print("      SubInterval (bytes=%i): %s " % (n, interval.get_string(Option="hex")))
+        print("         .front --> " + pretty_sequence(interval.begin))
+        print("         .back  --> " + pretty_sequence(interval.end - 1))
 
 # 0x00000000 - 0x0000007F: 1 byte  - 0xxxxxxx
 # 0x00000080 - 0x000007FF: 2 bytes - 110xxxxx 10xxxxxx

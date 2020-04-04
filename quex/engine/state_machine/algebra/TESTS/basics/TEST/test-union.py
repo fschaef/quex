@@ -10,14 +10,14 @@ import quex.engine.state_machine.check.identity       as identity
 #import quex.engine.state_machine.TEST_help.lexeme_set as lexeme_set
 
 if "--hwut-info" in sys.argv:
-    print "Union"
-    print "CHOICES: Sequences, SequenceAndOptional, SequenceAndLoop, Loops;"
+    print("Union")
+    print("CHOICES: Sequences, SequenceAndOptional, SequenceAndLoop, Loops;")
     sys.exit(0)
     
 def test(A_str, B_str):
-    print ("A = " + A_str).replace("\n", "\\n").replace("\t", "\\t")
-    print ("B = " + B_str).replace("\n", "\\n").replace("\t", "\\t")
-    print "---------------------------"
+    print(("A = " + A_str).replace("\n", "\\n").replace("\t", "\\t"))
+    print(("B = " + B_str).replace("\n", "\\n").replace("\t", "\\t"))
+    print("---------------------------")
 
     A = regex.do(A_str, {}).extract_sm()
     B = regex.do(B_str, {}).extract_sm()
@@ -38,8 +38,8 @@ def test(A_str, B_str):
     ##     print "#expect:", lexeme_set.lexeme_set_to_characters(expectation)
     ##     assert result == expectation
 
-    print "union = ", x
-    print
+    print("union = ", x)
+    print()
 
 if "Sequences" in sys.argv:
     test('abc', 'abc')          # same

@@ -20,7 +20,7 @@ class Processor(object):
     @property
     def index(self):            return self._index
 
-    def set_index(self, Value): assert isinstance(Value, long); self._index = Value
+    def set_index(self, Value): assert isinstance(Value, int); self._index = Value
 
 #__________________________________________________________________________
 #
@@ -51,7 +51,7 @@ class FSM_State(Processor):
     __slots__ = ("map_target_index_to_character_set", 
                  "transition_map") 
 
-    @typed(StateIndex=(int,long), TheTransitionMap=TransitionMap, dial_db=DialDB)
+    @typed(StateIndex=(int,int), TheTransitionMap=TransitionMap, dial_db=DialDB)
     def __init__(self, StateIndex, TheTransitionMap, dial_db):
         # Empty transition maps are reported as 'None'
         Processor.__init__(self, StateIndex, Entry(dial_db))
@@ -78,7 +78,7 @@ class FSM_State(Processor):
     def from_State(SM_State, StateIndex, EngineType, dial_db):
         assert isinstance(SM_State, DFA_State)
         assert SM_State.target_map.is_DFA_compliant()
-        assert isinstance(StateIndex, (int, long))
+        assert isinstance(StateIndex, int)
 
         x = FSM_State(StateIndex, TransitionMap.from_TargetMap(SM_State.target_map), dial_db)
 
@@ -255,7 +255,7 @@ class ReloadState(Processor):
         assert self.index == OtherReloadState.index
         self.entry.absorb(OtherReloadState.entry)
 
-    @typed(StateIndex=(int,long), OnSuccessDoorId=DoorID, OnFailureDoorId=DoorID)
+    @typed(StateIndex=(int,int), OnSuccessDoorId=DoorID, OnFailureDoorId=DoorID)
     def add_state(self, StateIndex, OnSuccessDoorId, OnFailureDoorId, BeforeReload=None):
         """Adds a state from where the reload state is entered. When reload is
         done it jumps to 'OnFailureDoorId' if the reload failed and to 'OnSuccessDoorId'

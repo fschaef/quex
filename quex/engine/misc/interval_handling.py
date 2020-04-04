@@ -16,14 +16,14 @@
 
 
 # import quex.output.languages.core as languages
-import quex.engine.misc.utf8  as     utf8
 from   quex.engine.misc.tools import r_enumerate, \
+                                     quex_chr, \
                                      typed, \
                                      flatten
 from   quex.constants         import INTEGER_MAX
 
 from   copy      import copy
-from   itertools import izip, islice
+from   itertools import islice
 
 
 class Interval(object):
@@ -35,12 +35,12 @@ class Interval(object):
     def __init__(self, Begin=None, End=None):
         """NOTE: Begin = End signifies **empty** interval.
 
-        Begin is None and End is None   => Empty Interval
+        Begin is None and End is None => Empty Interval
 
-        Begin == int and End is None    => Interval of size '1' (one number = Begin)
+        Begin == int and End is None  => Interval of size '1' (one number = Begin)
         
-        Begin and End is not None           => Interval starting from 'Begin' and the last
-                                           element is 'End-1'
+        Begin and End is not None     => Interval starting from 'Begin' and the last
+                                         element is 'End-1'
 
         """
 
@@ -218,17 +218,11 @@ class Interval(object):
 
     def get_string(self, Option="", Delimiter=", "):
         assert Option in ("hex", "dec", "utf8", "")
+
         assert self.end >= self.begin
-        if   Option == "hex":  
-            __repr = lambda x:     "-oo" if x == - INTEGER_MAX   \
-                               else "oo" if x == INTEGER_MAX - 1 \
-                               else "%04X" % x
-        elif Option == "utf8": 
-            __repr = lambda x: utf8.unicode_to_pretty_utf8(x, QuoteF=False)
-        else: 
-            __repr = lambda x:     "-oo" if x == - INTEGER_MAX   \
-                               else "oo" if x == INTEGER_MAX - 1 \
-                               else "%s" % x
+        if   Option == "hex":  __repr = _character_code_to_hex
+        elif Option == "utf8": __repr = quex_chr
+        else:                  __repr = _character_code_to_decimal
         
         if   self.begin == self.end:     
             content = "" 
@@ -246,12 +240,9 @@ class Interval(object):
         if self.begin == self.end: 
             return "''"
         elif self.end - self.begin == 1: 
-            return utf8.unicode_to_pretty_utf8(self.begin) 
+            return "%s" % quex_chr(self.begin) 
         else:                          
-            if   self.end == -INTEGER_MAX: end_char = "-oo"
-            elif self.end == INTEGER_MAX:  end_char = "oo"
-            else:                         end_char = utf8.unicode_to_pretty_utf8(self.end-1)
-            return "[" + utf8.unicode_to_pretty_utf8(self.begin) + ", " + end_char + "]"
+            return "[%s, %s]" % (quex_chr(self.begin), quex_chr(self.end-1))
 
     def gnuplot_string(self, y_coordinate):
         if self.begin == self.end: return ""
@@ -311,7 +302,7 @@ class Interval(object):
 
     def UT_iterable_integers(self):
         """Function only used for UTs."""
-        for i in xrange(self.begin, self.end): 
+        for i in range(self.begin, self.end): 
             yield i
 
 class NumberSet(object):
@@ -389,7 +380,7 @@ class NumberSet(object):
         if not IntervalList: return result
 
         iterable = iter(sorted(IntervalList))
-        prev     = iterable.next()
+        prev     = next(iterable)
         result.__intervals.append(prev)
         for interval in iterable:
             if interval.begin <= prev.end: 
@@ -501,7 +492,7 @@ class NumberSet(object):
         # 'y' intersects with 'X', y is going to 'eat'
         # delete all intervals which are covered by 'X'
         if i + 1 < L:
-            for k in xrange(i+1, L):
+            for k in range(i+1, L):
                 z = self.__intervals[k]
                 if X.end < z.begin: break
                 end = max(end, z.end)
@@ -558,7 +549,7 @@ class NumberSet(object):
         """
         if len(self.__intervals) != len(Other.__intervals): 
             return False
-        for interval, other in izip(self.__intervals, Other.__intervals):
+        for interval, other in zip(self.__intervals, Other.__intervals):
             if   interval.begin != other.begin: return False
             elif interval.end   != other.end:   return False
         return True
@@ -1061,7 +1052,7 @@ class NumberSet(object):
         elif self.__intervals[-1].end == INTEGER_MAX:   return None
 
         return flatten(
-            xrange(interval.begin, interval.end)
+            range(interval.begin, interval.end)
             for interval in self.__intervals
         )
 
@@ -1137,4 +1128,12 @@ def NumberSet_All():
     return NumberSet(Interval_All())
 
 
+def _character_code_to_hex(x):
+        return      "-oo" if x == - INTEGER_MAX   \
+               else "oo" if x == INTEGER_MAX - 1 \
+               else "%04X" % x
 
+def _character_code_to_decimal(x):
+    return     "-oo" if x == - INTEGER_MAX   \
+           else "oo" if x == INTEGER_MAX - 1 \
+           else "%s" % x

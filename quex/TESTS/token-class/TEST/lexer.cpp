@@ -11,14 +11,24 @@ int
 main(int argc, char** argv) 
 {        
     if( argc > 1 && strcmp("--hwut-info", argv[1]) == 0 ) {
+#       ifndef UNIT_TEST_REPETITION_N_MEMBER_TYPE
         printf("With token policy 'queue'.\n");
+#       else
+        printf("Token repetition: repetition_n = %s.\n", UNIT_TEST_REPETITION_N_MEMBER_TYPE);
+#       endif
         return 0;
     }
-    Simple           qlex("example.txt");
+#   ifndef UNIT_TEST_REPETITION_N_MEMBER_TYPE
+    Simple                 qlex("example.txt");
+#   else
+    Simple                 qlex("example-one-and-only.txt");
+#   endif
     ispringen::MeinToken*  token_p = qlex.token_p();
 
+#   ifndef UNIT_TEST_REPETITION_N_MEMBER_TYPE
     // (*) Access the '__nonsense__' member to ensure it has been generated
     token_p->__nonsense__ = 0;
+#   endif
 
     cout << "[START]\n";
 
@@ -29,6 +39,10 @@ main(int argc, char** argv)
         cout << Simple_map_token_id_to_name(token_p->id) << " ";
 
         switch( token_p->id ) {
+#       ifdef UNIT_TEST_REPETITION_N_MEMBER_TYPE
+        case QUEX_TKN_N: 
+            break;
+#       else
         case QUEX_TKN_N1a: 
         case QUEX_TKN_N2a: 
         case QUEX_TKN_N3a: 
@@ -47,6 +61,7 @@ main(int argc, char** argv)
         case QUEX_TKN_WHO: 
             cout << (int)token_p->get_who_is_that() << endl; 
             break;
+#       endif 
         }
 
         ++number_of_tokens;

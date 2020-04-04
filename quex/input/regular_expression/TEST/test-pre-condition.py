@@ -10,18 +10,18 @@ Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "Conditional Analysis: pre conditions"
-    print "HAPPY: pre=[0-9]+;"
+    print("Conditional Analysis: pre conditions")
+    print("HAPPY: pre=[0-9]+;")
     sys.exit(0)
     
 def test(TestString):
-    print "-------------------------------------------------------------------"
-    print "expression    = \"" + TestString + "\""
+    print("-------------------------------------------------------------------")
+    print("expression    = \"" + TestString + "\"")
     pattern = core.do(TestString, {}).finalize(None)
     # pattern.mount_pre_context_sm()
-    print "pattern\n"
-    print pattern.sm
-    print "pre-context =", reverse.do(pattern.sm_pre_context_to_be_reversed)
+    print("pattern\n")
+    print(pattern.sm)
+    print("pre-context =", reverse.do(pattern.sm_pre_context_to_be_reversed))
 
 test('"a"/";"/')
 test('(a|z)/c/')

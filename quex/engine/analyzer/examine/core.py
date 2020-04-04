@@ -43,7 +43,7 @@ def do(SM, RecipeType):
     # Determine starting states from where the recursive accumulation of 
     # recipes may begin.
     springs   = examiner.setup_initial_springs()
-    remainder = set(examiner.mouth_db.iterkeys())
+    remainder = set(examiner.mouth_db.keys())
 
     # Core Algorithm:
     #

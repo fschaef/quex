@@ -48,14 +48,14 @@ def do(Condition):
     elif Condition == "mode-on-entry-handler":
         return True                                  # NEEDS REWORK
         return any(
-            mode.incidence_db.has_key(E_IncidenceIDs.MODE_ENTRY)
-            for mode in blackboard.mode_db.values()
+            E_IncidenceIDs.MODE_ENTRY in mode.incidence_db
+            for mode in list(blackboard.mode_db.values())
         )
     elif Condition == "mode-on-exit-handler":
         return True                                  # NEEDS REWORK
         return any(
-            mode.incidence_db.has_key(E_IncidenceIDs.MODE_EXIT)
-            for mode in blackboard.mode_db.values()
+            E_IncidenceIDs.MODE_EXIT in mode.incidence_db
+            for mode in list(blackboard.mode_db.values())
         )
     elif Condition == "C":
         return Setup.language == "C"

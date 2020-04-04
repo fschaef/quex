@@ -222,15 +222,8 @@ QUEX_NAME(Accumulator__flush)(QUEX_NAME(Accumulator)*   me,
     /* That is: self_token_set_id(ID);                                        */             
     /*          QUEX_TOKEN_POLICY_PREPARE_NEXT();                             */             
     /*          BUT: We clear the text of the otherwise void token.           */             
-    if( ! QUEX_NAME(TokenQueue_push_text)(&me->the_lexer->_token_queue, TokenID,
-                                          begin_p, end_p) ) {
-        /* MEMORY OWNERSHIP *not* transferred to token. Reuse current memory. */
-        QUEX_NAME(Accumulator__clear)(me);                       
-    }          
-    else {                                                                   
-        /* MEMORY OWNERSHIP transferred to token. => Access new memory.       */
-        QUEX_NAME(Accumulator__memory_resources_allocate)(me);                 
-    }                                                                          
+    QUEX_NAME(TokenQueue_push_text)(&me->the_lexer->_token_queue, TokenID, begin_p, end_p);
+    QUEX_NAME(Accumulator__clear)(me);                       
 
     return true;
 }

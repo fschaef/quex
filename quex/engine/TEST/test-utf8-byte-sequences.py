@@ -6,31 +6,32 @@ from quex.engine.misc.utf8 import unicode_to_utf8, utf8_to_unicode
 import codecs
 
 if "--hwut-info" in sys.argv:
-    print "UTF8: Conversion from and to byte sequences"
+    print("UTF8: Conversion from and to byte sequences")
     sys.exit(0)
 
 utf8c = codecs.getencoder("utf-8")
 utf8d = codecs.getdecoder("utf-8")
 
 def reference_utf8_encoder(UnicodeValue):
-    return map(ord, utf8c(eval("u'\\U%08X'" % UnicodeValue))[0])
+    return list(utf8c(eval("u'\\U%08X'" % UnicodeValue))[0])
 
 error_n = 0
 def test(UC):
     global error_n
+    if UC >= 0xD800 and UC < 0xE000: return # reference cannot encode surrogates
     correct = reference_utf8_encoder(UC)
     output  = unicode_to_utf8(UC)
 
     if correct != output:
-        print "ERROR: unicode_to_utf8 with %06X" % UC
-        print correct
-        print output
+        print("ERROR: unicode_to_utf8 with %06X" % UC)
+        print(correct)
+        print(output)
         error_n += 1
 
     backward = utf8_to_unicode(correct)
 
     if backward != UC:
-       print "ERROR: utf8_to_unicode with %06X" % UC
+       print("ERROR: utf8_to_unicode with %06X" % UC)
        error_n += 1
 
 if False:
@@ -84,4 +85,4 @@ while value < 0x10FFFF:
                 break
     value  = cursor[0] * 0x3F + cursor[1] * 0xFFF + cursor[2] * 0x3FFFF
 
-print "ERROR COUNT:", error_n
+print("ERROR COUNT:", error_n)

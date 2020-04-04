@@ -38,7 +38,7 @@ def do(sm):
         init_state.set_acceptance(False)
 
     # (ii) Infinite iteration on any input => remove transition to itself.
-    for state_index, state in sm.states.iteritems():
+    for state_index, state in sm.states.items():
         if DFA.is_AcceptAllState(sm, state_index): 
             state.target_map.clear()   
 

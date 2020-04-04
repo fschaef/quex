@@ -10,17 +10,17 @@ from   quex.engine.analyzer.state.transition_map import TransitionMap
 from   copy import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "Transition Map Tools: set;"
-    print "CHOICES: Normal, Apart, AbsorbA, AbsorbB, AbsorbC;"
+    print("Transition Map Tools: set;")
+    print("CHOICES: Normal, Apart, AbsorbA, AbsorbB, AbsorbC;")
     sys.exit()
 
 def show(TM):
-    print TM.get_string(Option="dec")
+    print(TM.get_string(Option="dec"))
 
 def test(TM, Character, Target="<X>"):
     tm = TransitionMap.from_iterable(TM)
-    print "____________________________________________________________________"
-    print "   len(TM) = %i; Insert at %i;" % (len(TM), Character)
+    print("____________________________________________________________________")
+    print("   len(TM) = %i; Insert at %i;" % (len(TM), Character))
     tm.set_target(Character, Target)
     show(tm)
 

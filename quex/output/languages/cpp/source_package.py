@@ -66,12 +66,10 @@ dir_db = {
         "Buffer_invariance.i",
     ],
     "analyzer/": [
-        "C-adaptions.h",
         "Mode",
         "Mode.i",
         "asserts",
         "asserts.i",
-        "configuration/derived",
         "configuration/undefine",
         "configuration/validation",
         "Counter",
@@ -144,13 +142,13 @@ def dir_db_get_files(Dir):
 
     return [
         os.path.join(directory, path)
-        for directory, file_list in dir_db.iteritems() if directory.startswith(Dir)
+        for directory, file_list in dir_db.items() if directory.startswith(Dir)
         for path in file_list
         if condition(path)
     ]
 
 def __collect_files(DirList):
-    if DirList is None: dir_list = dir_db.keys() 
+    if DirList is None: dir_list = list(dir_db.keys()) 
     else:               dir_list = DirList
 
     if not Setup.implement_lib_quex_f:
@@ -168,10 +166,10 @@ def __collect_files(DirList):
 
 def __copy_files(OutputDir, FileSet):
     include_db = [
-        ("declarations",             "$$INCLUDE_TOKEN_CLASS_DEFINITION$$",     Lng.INCLUDE(Setup.output_token_class_file)),
-        ("implementations.i",        "$$INCLUDE_TOKEN_CLASS_IMPLEMENTATION$$", Lng.INCLUDE(Setup.output_token_class_file_implementation)),
-        ("token/TokenQueue",         "$$INCLUDE_TOKEN_CLASS_DEFINITION$$",     Lng.INCLUDE(Setup.output_token_class_file)),
-        ("token/TokenQueue",         "$$INCLUDE_LEXER_CLASS_DEFINITION$$",     Lng.INCLUDE(Setup.output_header_file)),
+        ("declarations",      "$$INCLUDE_TOKEN_CLASS_DEFINITION$$",     Lng.INCLUDE(Setup.output_token_class_file)),
+        ("implementations.i", "$$INCLUDE_TOKEN_CLASS_IMPLEMENTATION$$", Lng.INCLUDE(Setup.output_token_class_file_implementation)),
+        ("token/TokenQueue",  "$$INCLUDE_TOKEN_CLASS_DEFINITION$$",     Lng.INCLUDE(Setup.output_token_class_file)),
+        ("token/TokenQueue",  "$$INCLUDE_LEXER_CLASS_DEFINITION$$",     Lng.INCLUDE(Setup.output_header_file))
     ]
     if Setup.language != "C++":
         include_db.append(
@@ -198,7 +196,7 @@ def __copy_files(OutputDir, FileSet):
 
     # Copy
     for source_file, drain_file in file_pair_list:
-        content = open_file_or_die(source_file, "rb").read()
+        content = open_file_or_die(source_file, "r").read()
         for path, origin, replacement in include_db:
             if not source_file.endswith(path): continue
             content = content.replace(origin, replacement)

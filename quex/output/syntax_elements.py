@@ -42,7 +42,7 @@ class Symbol:
         return condition, SubString[end_i+1:]
 
 class Variable:
-    @typed(ElementN=(int,long,None))
+    @typed(ElementN=(int,None))
     def __init__(self, Name, Type, ElementN, InitialValue, Condition=None, ConditionNegatedF=False, PriorityF=False, ConstantF=False):
         """ElementN is None --> scalar value
                     is int  --> array of dimension ElementN

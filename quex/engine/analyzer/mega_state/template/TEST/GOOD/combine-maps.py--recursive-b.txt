@@ -1,6 +1,6 @@
-Involved states in First = 1L
-Involved states in Second = 2L
-=> when First triggers to 1L and Second to 2L, then both
+Involved states in First = 1
+Involved states in Second = 2
+=> when First triggers to 1 and Second to 2, then both
    are recursive and no distinction needs to be made.
 BUT: HERE STATE ENTRIES ARE NOT UNIFORM --> NO RECURSION DETECTION
 

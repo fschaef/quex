@@ -20,7 +20,7 @@ hwut-info:
 	$(LDCPP) $(INCLUDES) $(DEBUGF) $(OPTF) $< -o $@
 
 ut:
-	python $(TESTENV)/code_base_instatiation.py ut
+	python3 $(TESTENV)/code_base_instatiation.py ut
 
 clean:
 	rm -rf $(TEST_FILES) ut

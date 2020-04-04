@@ -2,11 +2,9 @@ import quex.input.regular_expression.snap_backslashed_character as     snap_back
 from   quex.engine.misc.interval_handling                       import Interval, \
                                                                        NumberSet
 
-import quex.engine.misc.utf8 as utf8
-from   quex.input.regular_expression.exception  import RegularExpressionException
-from   quex.blackboard import setup as Setup
-
-import StringIO
+from   quex.engine.misc.tools                  import quex_chr
+from   quex.input.regular_expression.exception import RegularExpressionException
+from   quex.blackboard                         import setup as Setup
 
 class Tracker:
     def __init__(self):
@@ -17,16 +15,13 @@ class Tracker:
         if Begin > End:
             raise RegularExpressionException("Character range: '-' requires character with 'lower code' to preceed\n" + \
                                              "found range '%s-%s' which corresponds to %i-%i as unicode code points." % \
-                                             (utf8.map_unicode_to_utf8(Begin), utf8.map_unicode_to_utf8(End), Begin, End))
+                                             (quex_chr(Begin), quex_chr(End), Begin, End))
 
         self.match_set.add_interval(Interval(Begin, End))
 
     def consider_letter(self, CharCode):
         self.consider_interval(CharCode, CharCode+1)
  
-def do_string(UTF8_String):
-    return do(StringIO.StringIO(UTF8_String))
-
 class DoubleQuoteChecker:
     def __init__(self):
         self.quote_n = 0
@@ -44,9 +39,6 @@ def do(sh):
     """Transforms an expression of the form [a-z0-9A-Z] into a NumberSet of
        code points that corresponds to the characters and character ranges mentioned.
     """
-    assert     sh.__class__.__name__ == "StringIO" \
-            or sh.__class__.__name__ == "file"
-
     def __check_letter(stream, letter):
         position = stream.tell()
         if stream.read(1) == letter: return True
@@ -61,9 +53,10 @@ def do(sh):
     quote_checker = DoubleQuoteChecker() # Checks for " appearing twice. Some users did use
     #                                    # constructs such as "-" and ended up in confusing behavior.
     while 1 + 1 == 2:
-        char_code = utf8.__read_one_utf8_code_from_stream(sh)
+        char_code = ord(sh.read(1))
 
         quote_checker.do(char_code)
+        
         if char_code == ord("-"):
             raise RegularExpressionException("Character range operator '-' requires a preceding character as in 'a-z'.")
         elif char_code is None: 
@@ -78,7 +71,7 @@ def do(sh):
             tracker.consider_letter(char_code)
         else:
             # (*) Character range:  'character0' '-' 'character1'
-            char_code_2 = utf8.__read_one_utf8_code_from_stream(sh)
+            char_code_2 = ord(sh.read(1))
             quote_checker.do(char_code_2)
             if char_code_2 in [None, ord(']')]: 
                 raise RegularExpressionException("Character range: '-' requires a character following '-'.")
@@ -89,9 +82,8 @@ def do(sh):
 
             # value denotes 'end', i.e first character outside the interval => add 1
             if char_code == char_code_2:
-                utf8_string = utf8.map_unicode_to_utf8(char_code)
-                raise RegularExpressionException("Character range '%s-%s' has only one element.\n" \
-                                                 % (utf8_string, utf8_string) + \
+                raise RegularExpressionException("Character range [%s-%s] has only one element.\n" \
+                                                 % (quex_chr(char_code), quex_chr(char_code)) + \
                                                  "In this case avoid range expression for clarity.")
             tracker.consider_interval(char_code, char_code_2 + 1)
 

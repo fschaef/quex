@@ -12,14 +12,15 @@ import quex.input.setup               as setup
 
 
 if "--hwut-info" in sys.argv:
-    print "User defined token id file: __parse_token_id_file"
-    print "HAPPY: data/example-x-x.h:[0-9]+:;"
+    print("User defined token id file: __parse_token_id_file")
+    print("HAPPY: data/example-x-x.h:[0-9]+:;")
     sys.exit(0)
 
 CommentDelimiterList = [["//", "\n"], ["/*", "*/"]]
 def test(TokenIDFile, TokenPrefix):
-    print "##-----------------------------------------------------------------"
+    print("##-----------------------------------------------------------------")
     blackboard.setup.init(setup.SETUP_INFO)
+    blackboard.setup.extern_token_id_specification = []
     token_db.token_id_db.clear()
     command_line.do(["--foreign-token-id-file", "data/%s" % TokenIDFile, 
                      "--token-id-prefix", TokenPrefix,

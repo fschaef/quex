@@ -6,14 +6,14 @@ def DFA_compare_path_iterables_in_state_machines(Sm0, Sm1, N):
     paths_1 = [[step[1] for step in path[1:]] for path in Sm1.iterable_paths(N) ]
 
     for path in paths_1:
-        print "path:", _repr_sequence(path)
+        print("path:", _repr_sequence(path))
 
     def _check(Name, Sm, PathSet):
         for path in PathSet:
             if not Sm.match_NumberSet_sequence(path):
-                print "#Sm0:", Sm0.get_string(Option="hex", NormalizeF=False)
-                print "#Sm1:", Sm1.get_string(Option="hex", NormalizeF=False)
-                print "#Not in Sm%s: %s" % (Name, _repr_sequence(path))
+                print("#Sm0:", Sm0.get_string(Option="hex", NormalizeF=False))
+                print("#Sm1:", Sm1.get_string(Option="hex", NormalizeF=False))
+                print("#Not in Sm%s: %s" % (Name, _repr_sequence(path)))
                 assert False
 
 
@@ -30,9 +30,9 @@ def DFA_compare_path_iterables(Pi0, Pi1):
     """RETURNS: True, if both path iterables are the same; False, else.
     """
     def _print_set(Name, PS):
-        print "#path_set:", Name
+        print("#path_set:", Name)
         for path in sorted(PS):
-            print "    " + path
+            print("    " + path)
 
     path_set_0 = set(_repr(path) for path in Pi0)
     path_set_1 = set(_repr(path) for path in Pi1)
@@ -41,13 +41,13 @@ def DFA_compare_path_iterables(Pi0, Pi1):
 
     _print_set("#path_set_0:", path_set_0)
     _print_set("#path_set_1:", path_set_1)
-    print "#symdiff:", path_set_0.symmetric_difference(path_set_1)
+    print("#symdiff:", path_set_0.symmetric_difference(path_set_1))
     
     only_in_0 = [ path for path in Pi0 if _repr(path) not in path_set_1 ]
     only_in_1 = [ path for path in Pi1 if _repr(path) not in path_set_0 ]
 
-    print "#only_in_1:", only_in_1
-    print "#only_in_0:", only_in_0
+    print("#only_in_1:", only_in_1)
+    print("#only_in_0:", only_in_0)
     assert False
     
 def DFA_from_SequenceList(SequenceList):
@@ -60,7 +60,7 @@ def DFA_from_SequenceList(SequenceList):
 
 def DFA_print_SequenceList(dfa, MaxLoopN, Indent="", SetF=False):
     def str_char(C):
-        if C > 0 and C < 0xFFFF: return eval("u'\U%08X'" % C)
+        if C > 0 and C < 0xFFFF: return eval("u'\\U%08X'" % C)
         else:           return "\\x%04X" % C
     def str_this(X):
         if X is None: 
@@ -78,31 +78,31 @@ def DFA_print_SequenceList(dfa, MaxLoopN, Indent="", SetF=False):
         for path in dfa.iterable_paths(MaxLoopN)
     )
 
-    print "\n".join(txt)
-    print
+    print("\n".join(txt))
+    print()
 
 def test_EditDistance(Function, SqL, N, Cs, ExtraCs=None):
     global test_EditDistance_index
     test_EditDistance_index += 1
 
-    print "#__ (%i) %s ____________________________________________" \
-          % (test_EditDistance_index, Function.__name__)
-    print "# before:"
+    print("#__ (%i) %s ____________________________________________" \
+          % (test_EditDistance_index, Function.__name__))
+    print("# before:")
     dfa    = DFA_from_SequenceList(SqL)
     DFA_print_SequenceList(dfa, 2, "            ")
     if not ExtraCs: result = Function(dfa, N, Cs)
     else:           result = Function(dfa, N, Cs, ExtraCs)
-    print "#_______"
-    print "# after:"
+    print("#_______")
+    print("# after:")
     DFA_print_SequenceList(result, 2, "            ")
 
 def test_EditDistance_samples(Function, N, Cs, ExtraCs=None):
     global test_EditDistance_index 
     test_EditDistance_index = 0
 
-    print "#________________________________________________________________"
-    print "# ONE "
-    print "#"
+    print("#________________________________________________________________")
+    print("# ONE ")
+    print("#")
     test_EditDistance(Function, ["1"],          N, Cs, ExtraCs)
     test_EditDistance(Function, ["12"],         N, Cs, ExtraCs)
     test_EditDistance(Function, ["123"],        N, Cs, ExtraCs)

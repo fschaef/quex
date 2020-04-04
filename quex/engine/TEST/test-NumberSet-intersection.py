@@ -7,21 +7,21 @@ sys.path.append(os.environ["QUEX_PATH"])
 from quex.engine.misc.interval_handling import Interval, NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Intersection"
+    print("NumberSet: Intersection")
     sys.exit(0)
 
 def the_intersection(Comment, A, B):
     if B.__class__ == Interval: B = NumberSet(B)
 
-    print "#\n#" + Comment
-    print "#  A          = " + repr(A)
-    print "#  B          = " + repr(B)
+    print("#\n#" + Comment)
+    print("#  A          = " + repr(A))
+    print("#  B          = " + repr(B))
     result = A.intersection(B)
     result.assert_consistency()
-    print "#  intersection(A,B) = " + repr(result)
+    print("#  intersection(A,B) = " + repr(result))
     result = B.intersection(A)
     result.assert_consistency()
-    print "#  intersection(B,A) = " + repr(result)
+    print("#  intersection(B,A) = " + repr(result))
 
 test_NumberSet_base.do("INTERSECTION", the_intersection)    
 

@@ -25,8 +25,7 @@ pattern_list = [
     '[ \\t\\n]+',      
     'ABC|XYZ',          
 ]
-pattern_action_pair_list = map(lambda re: (re, re.replace("\\t", "\\\\t").replace("\\n", "\\\\n")), 
-                               pattern_list)
+pattern_action_pair_list = [(re, re.replace("\\t", "\\\\t").replace("\\n", "\\\\n")) for re in pattern_list]
 
 test_str = """
   ABChelloABCworldABCworldly

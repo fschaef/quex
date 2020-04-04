@@ -1,21 +1,21 @@
 -------------------------------------------------------------------------------
-EXPRESSION =  init-state = 18L
+EXPRESSION =  init-state = 18
 00018 == 'a' ==> 00019
       <no epsilon>
 00019* <no epsilon>
 
-PRE-CONDITION =  init-state = 20L
+PRE-CONDITION =  init-state = 20
 00020 == ';' ==> 00021
       <no epsilon>
 00021* <no epsilon>
 
-with pre-condition =  init-state = 18L
+with pre-condition =  init-state = 18
 00018 <~ (4, 18, pre=9)
       == 'a' ==> 00019
       <no epsilon>
 00019* <~ (4, 19, S, pre=9)
       <no epsilon>
-pre-condition inverted = init-state = 28L
+pre-condition inverted = init-state = 28
 00028 <~ (4, 28)
       == ';' ==> 00029
       <no epsilon>
@@ -23,7 +23,7 @@ pre-condition inverted = init-state = 28L
       <no epsilon>
 
 -------------------------------------------------------------------------------
-EXPRESSION =  init-state = 5L
+EXPRESSION =  init-state = 5
 00005 == ['a', 'h') ==> 00006
       <no epsilon>
 00006 == [-oo, 'e'), ['f', oo) ==> 00006
@@ -33,7 +33,7 @@ EXPRESSION =  init-state = 5L
       <no epsilon>
 00008* <no epsilon>
 
-PRE-CONDITION =  init-state = 14L
+PRE-CONDITION =  init-state = 14
 00014 == 'a' ==> 00015
       <no epsilon>
 00015 == 'b' ==> 00016
@@ -42,7 +42,7 @@ PRE-CONDITION =  init-state = 14L
       <no epsilon>
 00017* <no epsilon>
 
-with pre-condition =  init-state = 5L
+with pre-condition =  init-state = 5
 00005 <~ (1, 5, pre=13)
       == ['a', 'h') ==> 00006
       <no epsilon>
@@ -55,7 +55,7 @@ with pre-condition =  init-state = 5L
       <no epsilon>
 00008* <~ (1, 8, S, pre=13)
       <no epsilon>
-pre-condition inverted = init-state = 40L
+pre-condition inverted = init-state = 40
 00040 <~ (1, 40)
       == 'c' ==> 00042
       <no epsilon>

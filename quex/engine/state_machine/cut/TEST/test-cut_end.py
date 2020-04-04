@@ -21,12 +21,12 @@ ADDITIONAL TESTS:
 
     () \CutEnd{Q Q}                   = \Empty
     () \CutEnd{P          \Empty}     = P
-    () \CutEnd{P          \Universal} = \Empty
+    () \CutEnd{P          \\Universal} = \Empty
     () \CutEnd{\Empty     P}          = \Empty
 
     () \CutEnd{P Q}                  = \CutEnd{P Q+} 
     () \Intersection{Q \CutEnd{P Q}} = \Empty
-    () \NotEnd{\CutEnd{P Q}} Q}      = \CutEnd{P Q} 
+    () \\NotEnd{\CutEnd{P Q}} Q}      = \CutEnd{P Q} 
     () \IsEnd{\CutEnd{P Q}} Q}       = \Empty
 
 AUTHOR: Frank-Rene Schaefer
@@ -50,8 +50,8 @@ import quex.engine.state_machine.check.superset             as     superset
 import quex.engine.state_machine.algorithm.beautifier       as     beautifier
 
 if "--hwut-info" in sys.argv:
-    print "Cut End: Cut P so that it does not end with Q."
-    print "CHOICES: 0, 1, 2, 3, 4, 5, wild;"
+    print("Cut End: Cut P so that it does not end with Q.")
+    print("CHOICES: 0, 1, 2, 3, 4, 5, wild;")
     sys.exit(0)
 
 def __operation(P, Q):
@@ -67,13 +67,13 @@ def test(A_txt, B_txt):
     """Performs: \CutEnd{P Q} and prints the result!
 
     """
-    print "---------------------------"
+    print("---------------------------")
 
     A, B   = parse_REs(A_txt, B_txt)
     result = core(A, B)
 
-    print
-    print "result = ", result.get_string(NormalizeF=True)
+    print()
+    print("result = ", result.get_string(NormalizeF=True))
 
 def core(P, Q):
     Q_star, Q_plus = unary_checks(Q, __operation)
@@ -171,5 +171,5 @@ elif "wild" in sys.argv:
         result = core(a_sm, b_sm)
         count += 1
 
-    print "<terminated: %i>" % count
+    print("<terminated: %i>" % count)
 

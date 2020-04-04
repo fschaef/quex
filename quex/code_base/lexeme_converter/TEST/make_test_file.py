@@ -22,15 +22,15 @@ def word_4_split(Values):
 #     0x80, 0x800, 0x10000, 0x10ffff (last code element)
 # (2) Critical Borders for UTF16: 
 #     0xD800, 0xE000
-unicode_character_list =   range(0x01, 0x7F)            \
-                         + range(0x800, 0x800 +10)      \
-                         + range(0x10000, 0x10000 + 10) 
+unicode_character_list =   list(range(0x01, 0x7F))            \
+                         + list(range(0x800, 0x800 +10))      \
+                         + list(range(0x10000, 0x10000 + 10)) 
 
 utf8_list    = ""
 utf16_list   = ""
 unicode_list = ""
 for char in unicode_character_list:
-    utf8_list    += utf8.map_unicode_to_utf8(char)
+    utf8_list    += char
     utf16_list   += word_4_split(utf16.unicode_to_utf16(char))
     unicode_list += byte_4_split(char)
 

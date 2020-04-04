@@ -1,12 +1,15 @@
+test.qx:13:warning: Option 'indentation' defined, but 'DEDENT' is not marked as repeatable.
+test.qx:13:warning: Define 'token { DEDENT \repeatable; }'.
 /* analyzer_function */ Simple_Y_analyzer_function
 /* analyzer_function */ Simple_X_analyzer_function
-__quex_debug_template_state("Y:skip", 377, state_key);
+__quex_debug_template_state("Y:skip", 384, state_key);
 Simple_Y_analyzer_function(struct Simple_tag* me) 
-__quex_debug_path_walker_state("Y:Core", 397, path_walker_397_path_base, path_iterator);
-__quex_debug_template_state("Y:Core", 398, state_key);
+__quex_debug_path_walker_state("Y:Core", 404, path_walker_404_path_base, path_iterator);
+__quex_debug_template_state("Y:Core", 405, state_key);
 Simple_X_analyzer_function(struct Simple_tag* me) 
-__quex_debug_path_walker_state("X:Core", 479, path_walker_479_path_base, path_iterator);
-__quex_debug_path_walker_state("X:Core", 480, path_walker_480_path_base, path_iterator);
-__quex_debug_path_walker_state("X:Core", 481, path_walker_481_path_base, path_iterator);
-__quex_debug_template_state("X:Core", 485, state_key);
+__quex_debug_path_walker_state("X:Core", 486, path_walker_486_path_base, path_iterator);
+__quex_debug_path_walker_state("X:Core", 487, path_walker_487_path_base, path_iterator);
+__quex_debug_path_walker_state("X:Core", 488, path_walker_488_path_base, path_iterator);
+__quex_debug_template_state("X:Core", 489, state_key);
+__quex_debug_template_state("X:Core", 490, state_key);
 ## Compile: No output is good output

@@ -13,6 +13,8 @@ line_n : int;
        number :  size_t;
    }
 
+    repetition_n = number;
+
    inheritable;
 
    copy {
@@ -24,12 +26,6 @@ line_n : int;
    }
 
    take_text {
-   }
-
-   repetition_set {
-   }
-
-   repetition_get {
    }
 
    footer {

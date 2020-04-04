@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
@@ -11,8 +11,8 @@ from   quex.engine.state_machine.TEST_help.some_dfas   import *
 import quex.engine.state_machine.edit_distance.TEST.helper  as helper
 
 if "--hwut-info" in sys.argv:
-    print "Find iterable of paths;"
-    print "CHOICES: loops, sequences;"
+    print("Find iterable of paths;")
+    print("CHOICES: loops, sequences;")
     sys.exit(0)
 
 if "sequences" in sys.argv:
@@ -27,7 +27,7 @@ if "sequences" in sys.argv:
 
 else:
     def print_loop(dfa):
-        print "#________________________________________________"
+        print("#________________________________________________")
         dfa = beautifier.do(dfa)
         for n in range(4):
             helper.DFA_print_SequenceList(dfa, MaxLoopN=n)

@@ -2,19 +2,19 @@
 Original = [01]+
 Cutter   = 0
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 00001 A
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 
 
 Original = 0
 Cutter   = [01]+
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -22,21 +22,21 @@ result =  init-state = 0L
 Original = 1[01]*
 Cutter   = 0
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 00001 A
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 
 
 Original = 0
 Cutter   = 1[01]*
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '0' ==> 00001
+     == 0 ==> 00001
     
 00001 A
     
@@ -45,18 +45,18 @@ result =  init-state = 0L
 Original = print|integer|ente
 Cutter   = int
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'e' ==> 00001
+     == e ==> 00001
     
 00001 
-     == 'n' ==> 00002
+     == n ==> 00002
     
 00002 
-     == 't' ==> 00003
+     == t ==> 00003
     
 00003 
-     == 'e' ==> 00004
+     == e ==> 00004
     
 00004 A
     
@@ -65,15 +65,15 @@ result =  init-state = 0L
 Original = int
 Cutter   = print|integer|ente
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'i' ==> 00001
+     == i ==> 00001
     
 00001 
-     == 'n' ==> 00002
+     == n ==> 00002
     
 00002 
-     == 't' ==> 00003
+     == t ==> 00003
     
 00003 A
     
@@ -82,7 +82,7 @@ result =  init-state = 0L
 Original = [0-9]+
 Cutter   = [0-9]
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -90,7 +90,7 @@ result =  init-state = 0L
 Original = [0-9]
 Cutter   = [0-9]+
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -98,19 +98,19 @@ result =  init-state = 0L
 Original = [0-9]+
 Cutter   = 0
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == ['1', '9'] ==> 00001
+     == [1, 9] ==> 00001
     
 00001 A
-     == ['1', '9'] ==> 00001
+     == [1, 9] ==> 00001
     
 
 
 Original = 0
 Cutter   = [0-9]+
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -118,25 +118,25 @@ result =  init-state = 0L
 Original = [0-9]+
 Cutter   = 01
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '0' ==> 00001
-     == ['1', '9'] ==> 00002
+     == 0 ==> 00001
+     == [1, 9] ==> 00002
     
 00001 A
-     == '0' ==> 00001
-     == ['2', '9'] ==> 00002
+     == 0 ==> 00001
+     == [2, 9] ==> 00002
     
 00002 A
-     == '0' ==> 00001
-     == ['1', '9'] ==> 00002
+     == 0 ==> 00001
+     == [1, 9] ==> 00002
     
 
 
 Original = 01
 Cutter   = [0-9]+
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -144,33 +144,33 @@ result =  init-state = 0L
 Original = [0-9]{2,}
 Cutter   = 01
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '0' ==> 00001
-     == ['1', '9'] ==> 00004
+     == 0 ==> 00001
+     == [1, 9] ==> 00004
     
 00001 
-     == '0' ==> 00002
-     == ['2', '9'] ==> 00003
+     == 0 ==> 00002
+     == [2, 9] ==> 00003
     
 00002 A
-     == '0' ==> 00002
-     == ['2', '9'] ==> 00003
+     == 0 ==> 00002
+     == [2, 9] ==> 00003
     
 00003 A
-     == '0' ==> 00002
-     == ['1', '9'] ==> 00003
+     == 0 ==> 00002
+     == [1, 9] ==> 00003
     
 00004 
-     == '0' ==> 00002
-     == ['1', '9'] ==> 00003
+     == 0 ==> 00002
+     == [1, 9] ==> 00003
     
 
 
 Original = 01
 Cutter   = [0-9]{2,}
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -178,7 +178,7 @@ result =  init-state = 0L
 Original = 123
 Cutter   = 123(4?)
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -186,7 +186,7 @@ result =  init-state = 0L
 Original = 123(4?)
 Cutter   = 123
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -194,7 +194,7 @@ result =  init-state = 0L
 Original = 12
 Cutter   = 1(2?)
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -202,9 +202,9 @@ result =  init-state = 0L
 Original = 1(2?)
 Cutter   = 12
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 00001 A
     
@@ -213,7 +213,7 @@ result =  init-state = 0L
 Original = 1
 Cutter   = 1(2?)
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -221,7 +221,7 @@ result =  init-state = 0L
 Original = 1(2?)
 Cutter   = 1
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -229,15 +229,15 @@ result =  init-state = 0L
 Original = "123"|"ABC"
 Cutter   = "123"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'A' ==> 00001
+     == A ==> 00001
     
 00001 
-     == 'B' ==> 00002
+     == B ==> 00002
     
 00002 
-     == 'C' ==> 00003
+     == C ==> 00003
     
 00003 A
     
@@ -246,7 +246,7 @@ result =  init-state = 0L
 Original = "123"
 Cutter   = "123"|"ABC"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -254,7 +254,7 @@ result =  init-state = 0L
 Original = \n
 Cutter   = (\r\n)|\n
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -262,7 +262,7 @@ result =  init-state = 0L
 Original = (\r\n)|\n
 Cutter   = \n
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 

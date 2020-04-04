@@ -1,6 +1,6 @@
 DFA Cut Arithmetic
 -------------------------------
-*.py
+python3 *.py
 --not *-DELETED
 --not common.py
 --not __init__.py

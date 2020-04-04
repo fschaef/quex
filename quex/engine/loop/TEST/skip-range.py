@@ -5,8 +5,8 @@ sys.path.insert(0, os.getcwd())
 from helper import *
 
 if "--hwut-info" in sys.argv:
-    print "Skip-Range: Varrying DelimiterLength (Buffer=length+3)"
-    print "CHOICES: 1, 2, 3, 4;"
+    print("Skip-Range: Varrying DelimiterLength (Buffer=length+3)")
+    print("CHOICES: 1, 2, 3, 4;")
     sys.exit(0)
 
 DL = sys.argv[1]
@@ -15,7 +15,7 @@ elif DL == "2": SEP = "\.\-"
 elif DL == "3": SEP = "\.\-="
 elif DL == "4": SEP = "\.\-=>"
 else:
-    print "Delimiter length argument '%s' not acceptable, use --hwut-info" % DL
+    print("Delimiter length argument '%s' not acceptable, use --hwut-info" % DL)
     sys.exit(0)
 
 buffer_size = len(SEP) + 2
@@ -33,7 +33,7 @@ test_suffix_with_missing_tail = [ test_suffix[:i] for i in range(len(test_suffix
 
 
 for i in range(26):
-    print "--( %i )---------------------------------------------------" % i
+    print("--( %i )---------------------------------------------------" % i)
     head = "".join(chr(ord('a') + k) for k in range(i))
     run(exe, head + test_suffix + "X", FilterF=True)
     for NOT_test_suffix in test_suffix_with_missing_tail:

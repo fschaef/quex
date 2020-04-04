@@ -12,7 +12,7 @@ def do(ModeDb):
     mode_setup_txt = __setup(ModeDb)
 
     # -- mode class member function definitions (on_entry, on_exit, has_base, ...)
-    mode_class_member_functions_txt = write_member_functions(ModeDb.values())
+    mode_class_member_functions_txt = write_member_functions(list(ModeDb.values()))
 
     txt  = Lng.FRAME_IN_NAMESPACE_MAIN("".join([
         mode_setup_txt,
@@ -217,7 +217,7 @@ def get_related_code_fragments(ModeDb):
                  -- friend declarations for the mode classes/functions
 
     """
-    Modes = ModeDb.values()
+    Modes = list(ModeDb.values())
     members_txt = "".join(
         "extern QUEX_NAME(Mode)  QUEX_NAME(%s);\n" % mode.name
         for mode in Modes
@@ -286,7 +286,7 @@ def __get_function_declaration(Modes, FriendF=False):
                     "%s;\n" % Lng.SIGNATURE(prolog, 
                                             function_name(name, mode.name), 
                                             ReturnType=db[name][0], ArgList=db[name][1]))
-            for name in sorted(db.iterkeys())
+            for name in sorted(db.keys())
         ) 
 
     return "".join(txt)
@@ -294,7 +294,7 @@ def __get_function_declaration(Modes, FriendF=False):
 def __setup(ModeDb):
     txt = [
         initialization(mode)
-        for mode in sorted(ModeDb.itervalues(), key=attrgetter("mode_id"))
+        for mode in sorted(iter(ModeDb.values()), key=attrgetter("mode_id"))
     ]
     txt.append("\n")
     return "".join(txt)
@@ -306,21 +306,21 @@ def __replace_function_names(txt, mode, NullFunctionsF=True):
     def name(Name, ModeName):
         return Lng.NAME_IN_NAMESPACE_MAIN("%s_%s" % (ModeName, Name))
 
-    if NullFunctionsF and not mode.incidence_db.has_key(E_IncidenceIDs.MODE_ENTRY):
+    if NullFunctionsF and E_IncidenceIDs.MODE_ENTRY not in mode.incidence_db:
         on_entry = Lng.NAME_IN_NAMESPACE_MAIN("Mode_on_entry_exit_null_function")
     else:
         on_entry = name("on_entry", mode.name)
 
-    if NullFunctionsF and not mode.incidence_db.has_key(E_IncidenceIDs.MODE_EXIT):
+    if NullFunctionsF and E_IncidenceIDs.MODE_EXIT not in mode.incidence_db:
         on_exit = Lng.NAME_IN_NAMESPACE_MAIN("Mode_on_entry_exit_null_function")
     else:
         on_exit = name("on_exit", mode.name)
 
-    if NullFunctionsF and not mode.incidence_db.has_key(E_IncidenceIDs.INDENTATION_HANDLER):
+    if NullFunctionsF and E_IncidenceIDs.INDENTATION_HANDLER not in mode.incidence_db:
         on_indentation = Lng.NAME_IN_NAMESPACE_MAIN("Mode_on_indentation_null_function")
     else:
         on_indentation = name("on_indentation", mode.name)
-    if NullFunctionsF and not mode.incidence_db.has_key(E_IncidenceIDs.INDENTATION_HANDLER):
+    if NullFunctionsF and E_IncidenceIDs.INDENTATION_HANDLER not in mode.incidence_db:
         on_bad_indentation = Lng.NAME_IN_NAMESPACE_MAIN("Mode_on_indentation_bad_null_function")
     else:
         on_bad_indentation = name("on_indentation_bad", mode.name)

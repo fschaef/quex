@@ -13,7 +13,7 @@ from   quex.blackboard import setup as Setup
 Setup.normalize_f = True
 
 if "--hwut-info" in sys.argv:
-    print "Plot: Pre-Context."
+    print("Plot: Pre-Context.")
     sys.exit(0)
 
 
@@ -30,9 +30,9 @@ my_plotter.do()
 # HWUT consideres '##' as comment
 for line in open(my_plotter.file_name_pre_context).readlines(): # .replace("#", "##")
     if line.find("digraph") != -1:
-        print "digraph state_machine {"
+        print("digraph state_machine {")
     else:
-        print "%s" % line,
+        print("%s" % line, end=' ')
 os.remove(my_plotter.file_name_pre_context)
 os.remove("test-plot.dot")
 

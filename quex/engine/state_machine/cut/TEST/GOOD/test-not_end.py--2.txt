@@ -4,7 +4,7 @@ Cutter   = "123"
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -14,7 +14,7 @@ Cutter   = "123"+
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -26,9 +26,9 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'X' ==> 00001
+     == X ==> 00001
     
 00001 A
     
@@ -39,7 +39,7 @@ Cutter   = X"123"?
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -51,9 +51,9 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'X' ==> 00001
+     == X ==> 00001
     
 00001 A
     
@@ -64,7 +64,7 @@ Cutter   = "123"?X
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -76,9 +76,9 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'X' ==> 00001
+     == X ==> 00001
     
 00001 A
     
@@ -89,7 +89,7 @@ Cutter   = "123"*X
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -101,30 +101,30 @@ superset(Original, result):           True
 intersection(Cutter, result) is None: True
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'X' ==> 00001
+     == X ==> 00001
     
 00001 A
-     == '1' ==> 00002
+     == 1 ==> 00002
     
 00002 
-     == '2' ==> 00003
+     == 2 ==> 00003
     
 00003 
-     == '3' ==> 00004
+     == 3 ==> 00004
     
 00004 
-     == '1' ==> 00005
+     == 1 ==> 00005
     
 00005 
-     == '2' ==> 00006
+     == 2 ==> 00006
     
 00006 
-     == '3' ==> 00007
+     == 3 ==> 00007
     
 00007 A
-     == '1' ==> 00005
+     == 1 ==> 00005
     
 
 
@@ -133,7 +133,7 @@ Cutter   = X"123"*
 
 union(Original, result) == Original:  True
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 

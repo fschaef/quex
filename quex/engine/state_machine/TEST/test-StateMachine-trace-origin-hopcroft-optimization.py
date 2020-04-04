@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 
 import sys
 import os
@@ -10,7 +10,7 @@ from   quex.engine.state_machine.TEST_help.some_dfas   import *
 import quex.engine.state_machine.algorithm.hopcroft_minimization as hopcroft
 
 if "--hwut-info" in sys.argv:
-    print "Tracing origin: Hopcroft optimization (minimize state set)"
+    print("Tracing origin: Hopcroft optimization (minimize state set)")
     sys.exit(0)
 
 # (*) create a simple state machine:  
@@ -35,15 +35,15 @@ sm.add_transition(n2, ord('b'), n2)
 sm.add_transition(n3, ord('c'), n3)
 sm.add_transition(n2, ord('c'), n3)
 sm.add_transition(n3, ord('b'), n2)
-print sm
+print(sm)
 
 #set_cmd_list(sm, n0, (0, 0,  False), (1, 0,  False), (2, 0,  False))
 set_cmd_list(sm, n1, (0, 66, True), (1, 66, True), (2, 66, True))
 set_cmd_list(sm, n2, (0, 77, True), (0, 77, True), (2, 77, True), (1, 77, True))
 set_cmd_list(sm, n3, (0, 88, True), (1, 88, True), (2, 88, True))
 
-print sm
+print(sm)
 # (*) minimize the number of states using hopcroft optimization
 optimal_sm = hopcroft.do(sm)
-print optimal_sm
+print(optimal_sm)
 

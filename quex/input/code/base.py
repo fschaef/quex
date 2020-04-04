@@ -1,13 +1,18 @@
-from   quex.engine.misc.tools   import typed, \
-                                       all_isinstance, \
-                                       none_isinstance
+from   quex.engine.misc.file_operations import count_until_position_raw, \
+                                               count_until_position
+from   quex.engine.misc.unistream       import UniStreamBytesIO, \
+                                               UniStreamStream
+from   quex.engine.misc.tools           import typed, \
+                                               all_isinstance, \
+                                               none_isinstance
 
 from   collections import namedtuple
+from   io import StringIO
 
-import types
+import os
 import re
 
-class SourceRef(namedtuple("SourceRef_tuple", ("file_name", "line_n", "mode_name"))):
+class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position", "mode_name", "line_n_offset", "current_directory"))):
     """A reference into source code:
     _______________________________________________________________________________
       
@@ -15,39 +20,67 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_name", "line_n", "mode_name
         line_n    = Number of line where code is found.
     _______________________________________________________________________________
     """
-    def __new__(self, FileName="<default>", LineN=0, ModeName=""):
-        assert isinstance(FileName, (str, unicode))
-        assert isinstance(LineN, (int, long))
-        return super(SourceRef, self).__new__(self, FileName, LineN, ModeName)
+    @typed(FileF=bool, FileName=str, Position=(int, None))
+    def __new__(self, FileF=False, FileName="<default>", Position=None, ModeName="", LineNOffset=0):
+        self.computed_line_n = None
+        return super(SourceRef, self).__new__(self, FileF, FileName, Position, ModeName, LineNOffset, os.getcwd())
+
+    @staticmethod
+    def from_CommandLine():
+        return SourceRef(False, "<command line>", None)
 
     @staticmethod
     def from_FileHandle(Fh, ModeName="", BeginPos=None):
-        if Fh != -1:
-            if BeginPos is not None: pos = Fh.tell(); Fh.seek(BeginPos)
-            if not hasattr(Fh, "name"): file_name = "command line"
-            else:                       file_name = Fh.name
-            line_n = get_current_line_info_number(Fh) 
-            if BeginPos is not None: Fh.seek(pos)
-        else:
-            file_name = "<command line>"
-            line_n    = -1
-        return SourceRef(file_name, line_n, ModeName)
+        if Fh == -1: return SourceRef.from_CommandLine()
+
+        if BeginPos: position = BeginPos
+        else:        position = Fh.tell()
+
+        if isinstance(Fh, StringIO):
+            file_name     = "<string>" 
+            file_f        = False
+            line_n_offset = count_until_position_raw(Fh, Fh.tell(), '\n') - 1
+        elif    isinstance(Fh, UniStreamBytesIO) \
+             or (isinstance(Fh, UniStreamStream) and Fh.string_f()):
+            file_name     = Fh.name
+            file_f        = False
+            line_n_offset = count_until_position_raw(Fh, Fh.tell(), '\n') - 1
+        else:                                  
+            file_name     = Fh.name
+            file_f        = True
+            line_n_offset = 0
+
+        return SourceRef(file_f, file_name, position, ModeName, line_n_offset)
+
+    @staticmethod
+    def from_FileName(FileName, LineN=0):
+        return SourceRef(True, FileName, LineNOffset=LineN)
 
     @staticmethod
     def from_FileHandle_and_Reference(FhWithReferenceSr):
         file_name = FhWithReferenceSr.reference_sr.file_name
-        line_n    = get_current_line_info_number(FhWithReferenceSr) \
-                    + FhWithReferenceSr.reference_sr.line_n
-        return SourceRef(file_name, line_n)
+        return SourceRef(True, file_name, 
+                         FhWithReferenceSr.tell(), 
+                         LineNOffset = FhWithReferenceSr.reference_sr.line_n)
 
+    @property
+    def line_n(self):
+        if not self.computed_line_n:
+            if self.file_f and self.position:
+                os.chdir(self.current_directory)
+                self.computed_line_n = count_until_position(self.file_name, self.position, '\n') + self.line_n_offset
+            else:
+                self.computed_line_n = 1 + self.line_n_offset
+        return self.computed_line_n
 
     def is_void(self):
         return     (self.file_name == "<default>") \
-               and not self.line_n                 \
-               and not self.mode_name
+               and self.file_f == False \
+               and not self.mode_name \
+               and self.position is None
 
-SourceRef_VOID    = SourceRef("<default>", 0)
-SourceRef_DEFAULT = SourceRef("<default>", 0)
+SourceRef_VOID    = SourceRef(False, "<default>", None)
+SourceRef_DEFAULT = SourceRef(False, "<default>", None)
 
 class CodeFragment(object):
     """base class for all kinds of generated code and code which
@@ -62,20 +95,20 @@ class CodeFragment(object):
     or is a default setting.
     """
     __slots__ = ("__code", "__source_reference")
-    @typed(Code=(list, str, unicode, types.NoneType), SourceReference=SourceRef)
+    @typed(Code=(list, str, str, type(None)), SourceReference=SourceRef)
     def __init__(self, Code=None, SourceReference=SourceRef_VOID):
         # Elements of 'Code' shall not be lists.
         assert not isinstance(Code, list) or none_isinstance(Code, list)
 
         if   Code is None:                     self.__code = []
-        elif isinstance(Code, (str, unicode)): self.__code = [ Code ]
+        elif isinstance(Code, str): self.__code = [ Code ]
         else:                                  self.__code = Code
 
         self.__source_reference = SourceReference
 
     def __check_code(self, condition):
         for string in self.get_code():
-            if not isinstance(string, (str, unicode)): continue
+            if not isinstance(string, str): continue
             elif condition(string):                    return True
         return False
 
@@ -115,7 +148,7 @@ class CodeFragment(object):
         May contain annotations to the code may by the derived class.
         """
         code = self.get_code()
-        assert all_isinstance(code, (str, unicode))
+        assert all_isinstance(code, (str, str))
         return "".join(code)
 
     def get_pure_text(self):
@@ -123,7 +156,7 @@ class CodeFragment(object):
 
         The returned text is free from any annotations.
         """
-        assert all_isinstance(self.__code, (str, unicode))
+        assert all_isinstance(self.__code, (str, str))
         return "".join(self.__code)
 
     def requires_lexeme_begin_f(self, Lng):            
@@ -174,15 +207,4 @@ class SourceRefObject:
 
     def set_f(self):
         return self.__set_f
-
-def get_current_line_info_number(fh):
-    return __get_line_number_at_position(fh, fh.tell())
-
-def __get_line_number_at_position(fh, Pos):
-    fh.seek(0)
-    # When reading 'position' number of characters from '0', then we are
-    # at position 'position' at the end of the read. That means, we are where
-    # we started.
-    passed_text = fh.read(Pos)
-    return passed_text.count("\n") + 1
 

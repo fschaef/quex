@@ -165,8 +165,8 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
 
     def lexatom_n_per_character_in_state_machine(self, SM):
         lexatom_n = None
-        for state in SM.states.itervalues():
-            for number_set in state.target_map.get_map().itervalues():
+        for state in SM.states.values():
+            for number_set in state.target_map.get_map().values():
                 candidate_lexatom_n = self.lexatom_n_per_character(number_set)
                 if   candidate_lexatom_n is None:      return None
                 elif lexatom_n is None:                lexatom_n = candidate_lexatom_n
@@ -197,7 +197,7 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
             # terminal 'ToSi'.
             equivalence_db = {}
             replacement_db = {}
-            for from_si, interval_list in tm_end_inv.iteritems():
+            for from_si, interval_list in tm_end_inv.items():
                 key           = tuple(sorted(interval_list))
                 equivalent_si = equivalence_db.get(key)
                 if equivalent_si is None: equivalence_db[key]     = from_si
@@ -205,14 +205,14 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
 
             # Replace target states which are equivalent
             result = {}
-            for from_si, tm in tm_db.iteritems():
+            for from_si, tm in tm_db.items():
                 new_tm = defaultdict(NumberSet)
-                for target_si, interval in tm.iteritems():
+                for target_si, interval in tm.items():
                     replacement_si = replacement_db.get(target_si)
                     if replacement_si is not None: target_si = replacement_si
                     new_tm[target_si].add_interval(interval)
 
-                assert not any(number_set.is_empty() for si, number_set in new_tm.items())
+                assert not any(number_set.is_empty() for si, number_set in list(new_tm.items()))
 
                 if from_si in tm_end_inv:
                     for interval in tm_end_inv[from_si]:
@@ -230,7 +230,7 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
         result_tm_db = simplify(tm_db, tm_end_inv, ToSi)
 
         if BadLexatomSi is not None:
-            for si, position in position_db.iteritems():
+            for si, position in position_db.items():
                 # The 'positon 0' is done by 'do_state_machine'. It is concerned
                 # with the first state's transition.
                 assert position != 0
@@ -238,15 +238,15 @@ class EncodingTrafoBySplit(base.EncodingTrafo):
                                                              BadLexatomSi,
                                                              position)
 
-        for tm in result_tm_db.itervalues():
-            assert not any(number_set.is_empty() for number_set in tm.itervalues())
+        for tm in result_tm_db.values():
+            assert not any(number_set.is_empty() for number_set in tm.values())
 
         # Generate the target map to be inserted into state 'FromSi'.
         # Generate list of intermediate states that implement the sequence
         # of intervals.
         first_tm     = result_tm_db.pop(FromSi)
         new_state_db = dict(
-            (si, DFA_State.from_TargetMap(tm)) for si, tm in result_tm_db.iteritems()
+            (si, DFA_State.from_TargetMap(tm)) for si, tm in result_tm_db.items()
         )
         return first_tm, new_state_db
 
@@ -390,4 +390,45 @@ def _get_intermediate_transition_maps(FromSi, ToSi, interval_sequence_list):
                 tm_end_inv[si].append(interval)
 
     return tm_db, tm_end_inv, position_db
+
+def TODO_ALTERNATIVE_get_intermediate_transition_map(sm, intervalSequenceList, start_si, end_si):
+    """Plug a set of interval sequences betweens states.
+    """
+    def _find_transition(sm, from_db, target_si, interval):
+        """Find a state that transits to 'target_si' via the interval 'interval'.
+            
+        RETURNS: State index of state that transits to 'target_si' on the given 'interval'.
+                 None, if no such state exists.
+        """
+        for si in from_db[target_si]:
+            if sm.states[si].has_transition(interval, target_si): return si
+        return None 
+
+    def _insert(sm, from_db, start_si, end_si, sequence):
+        """Inserts the interval sequence 'sequence' in between the states
+        'start_si' and 'end_si'.
+        """
+        target_si = end_si
+        for i, interval in reversed(enumerate(sequence)):
+            if i == 0: 
+                si = start_si
+            else:
+                si = _find_transition(sm, from_db, sequence, target_si)
+                if not si:
+                    si = sm.create_new_state()
+                    break
+            sm[si].add_transition(interval, target_si)
+            from_db[target_si].add(si)
+            target_si = si
+        else:
+             return
+
+        sm[si].add_transition(interval, target_si)
+        from_db[target_si].add(si)
+
+    from_db = defaultdict(set)
+    for sequence in intervalSequenceList:
+        i = len(sequence) - 1
+        for i in range(len(sequence)-1, reverse=True):
+            _insert(sm, from_db, start_si, end_si, sequence)
 

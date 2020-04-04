@@ -24,5 +24,5 @@ for file in file_list:
 db.sort()
 for entry in db:
     for element in entry:
-        print element,
-    print
+        print(element, end=' ')
+    print()

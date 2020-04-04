@@ -13,23 +13,23 @@ import quex.engine.state_machine.check.identity  as identity
 import quex.engine.state_machine.check.superset  as superset
 
 def test(A_str):
-    print "_____________________________________________________________________"
-    if isinstance(A_str, (str, unicode)):
-        print ("A = " + A_str).replace("\n", "\\n").replace("\t", "\\t")
+    print("_____________________________________________________________________")
+    if isinstance(A_str, str):
+        print(("A = " + A_str).replace("\n", "\\n").replace("\t", "\\t"))
         sm = regex.do(A_str, {}).extract_sm()
     else:
         sm = A_str
-        print "A = ", sm
+        print("A = ", sm)
 
     ## print "##sm:", sm.get_string(NormalizeF=False)
     result_1st    = complement.do(sm)
-    print "complement(A):", result_1st # .get_string(NormalizeF=False)
+    print("complement(A):", result_1st) # .get_string(NormalizeF=False)
     result_2nd    = complement.do(result_1st)
     ## print "##2nd:", result_2nd.get_string(NormalizeF=False)
-    print
-    print "union(A, complement(A)):            All  =", DFA.is_Universal(union.do([sm, result_1st]))
-    print "intersection(A, complement(A)):     None =", DFA.is_Empty(intersection.do([sm, result_1st]))
-    print "identity(A, complement(complement(A)):",     identity.do(sm, result_2nd)
+    print()
+    print("union(A, complement(A)):            All  =", DFA.is_Universal(union.do([sm, result_1st])))
+    print("intersection(A, complement(A)):     None =", DFA.is_Empty(intersection.do([sm, result_1st])))
+    print("identity(A, complement(complement(A)):",     identity.do(sm, result_2nd))
     assert not commonality(sm, result_1st)
     assert not commonality(result_1st, result_2nd)
 

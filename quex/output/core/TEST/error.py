@@ -3,13 +3,13 @@ import sys
 import generator_test
 
 if "--hwut-info" in sys.argv:
-    print "Pre-conditions: The forth test;"
-    print "CHOICES: ANSI-C, Cpp-Path-CG, Cpp-Template;"
-    print "SAME;"
+    print("Pre-conditions: The forth test;")
+    print("CHOICES: ANSI-C, Cpp-Path-CG, Cpp-Template;")
+    print("SAME;")
     sys.exit(0)
 
 if len(sys.argv) < 2:
-    print "Language argument not acceptable, use --hwut-info"
+    print("Language argument not acceptable, use --hwut-info")
     sys.exit(0)
 
 choice = "ANSI-C"
@@ -27,8 +27,7 @@ pattern_list = [
     '[hewo]*X',
     'wo',
 ]
-pattern_action_pair_list = map(lambda re: (re, re.replace("\\t", "\\\\t").replace("\\n", "\\\\n")), 
-                               pattern_list)
+pattern_action_pair_list = [(re, re.replace("\\t", "\\\\t").replace("\\n", "\\\\n")) for re in pattern_list]
 
 test_str = """Xhewo"""
 generator_test.do(pattern_action_pair_list, test_str, {}, choice, QuexBufferSize=60)    

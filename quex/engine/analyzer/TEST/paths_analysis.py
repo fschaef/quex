@@ -9,8 +9,8 @@ from   track_analysis                                         import choice_str,
 import help
 
 if "--hwut-info" in sys.argv:
-    print "Paths Analyzis: Without Pre- and Post-Contexts;"
-    print choice_str
+    print("Paths Analyzis: Without Pre- and Post-Contexts;")
+    print(choice_str)
     sys.exit()
 
 

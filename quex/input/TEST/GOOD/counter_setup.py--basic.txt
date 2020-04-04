@@ -1,82 +1,85 @@
 (1) |>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, 'ÿ']
+      1 by [\0, ÿ]
 
 
 (2) |[\v\a]|
 
-test_string:1:error: Missing '=>' after character set definition.
+<command line>:1:error: Missing '=>' after character set definition.
 Exception!
 
 (3) |[\v\a] >|
 
-test_string:1:error: Missing '=>' after character set definition.
+<command line>:1:error: Missing '=>' after character set definition.
 Exception!
 
 (4) |[\v\a] => grid|
 
-test_string:1:error: End of file reached while parsing 'counter' section.
+<string>:1:warning: Indentation grid counts of '1' are equivalent of to a space
+<string>:1:warning: count of '1'. The latter is faster to compute.
+<command line>:1:error: Missing ';' after 'grid' specification.
+Exception!
 
 (5) |[\v\a] => trid|
 
-test_string:1:error: Unrecognized specifier 'trid'.
-test_string:1:error: Did you mean 'grid'?
+<command line>:1:error: Unrecognized specifier 'trid'.
+<command line>:1:error: Did you mean 'grid'?
 Exception!
 
 (6) |[\v\a] => grid>|
 
-test_string:1:warning: Indentation grid counts of '1' are equivalent of to a space
-test_string:1:warning: count of '1'. The latter is faster to compute.
-test_string:1:error: Missing ';' after 'grid' specification.
+<string>:1:warning: Indentation grid counts of '1' are equivalent of to a space
+<string>:1:warning: count of '1'. The latter is faster to compute.
+<command line>:1:error: Missing ';' after 'grid' specification.
 Exception!
 
 (7) |[\v\a] => grid 4;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
+      1 by [\0, \6], [\b, \n], [\f, ÿ]
 grid:
-      4 by '\a', '\v'
+      4 by \a, \v
 
 
 (8) |[\v\a] => columns;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
-      1 by '\a', '\v'
+      1 by [\0, \6], [\b, \n], [\f, ÿ]
+      1 by \a, \v
 
 
 (9) |[\v\a] => columns 0rXVI;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
-     16 by '\a', '\v'
+      1 by [\0, \6], [\b, \n], [\f, ÿ]
+     16 by \a, \v
 
 
 (10) |[\v\a] => lines;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
 columns:
-      1 by [\0, \6], ['\b', '\n'], ['\f', 'ÿ']
+      1 by [\0, \6], [\b, \n], [\f, ÿ]
 lines:
-      1 by '\a', '\v'
+      1 by \a, \v
 
 
 (11)
@@ -85,7 +88,7 @@ lines:
 [\t] => grid 10;
 ::
 
-test_string:2:error: End of file reached while parsing 'counter' section.
+<command line>:1:error: End of file reached while parsing 'counter' section.
 
 (12)
 ::
@@ -93,36 +96,36 @@ test_string:2:error: End of file reached while parsing 'counter' section.
 [\t] => grid 10;>
 ::
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, \6], '\b', '\n', ['\f', 'ÿ']
-      1 by '\a', '\v'
+      1 by [\0, \6], \b, \n, [\f, ÿ]
+      1 by \a, \v
 grid:
-     10 by '\t'
+     10 by \t
 
 
 (13) |[\n]    => columns;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-      1 by [\0, '\t'], ['\v', 'ÿ']
-      1 by '\n'
+      1 by [\0, \t], [\v, ÿ]
+      1 by \n
 
 
 (14) |x        => lines; [\n]    => columns 2;>|
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
 columns:
-      1 by [\0, '\t'], ['\v', 'w'], ['y', 'ÿ']
-      2 by '\n'
+      1 by [\0, \t], [\v, w], [y, ÿ]
+      2 by \n
 lines:
-      1 by 'x'
+      1 by x
 
 

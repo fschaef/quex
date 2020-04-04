@@ -38,7 +38,7 @@ INCLUDES := -I. -I$(HWUT_PATH)/support/C -I$(TEST_SUPPORT_DIR) -I../../../../TES
 CC := g++ $(INCLUDES) $(DEFS) \
 		-ggdb  \
 		-Wall -Werror \
-        -Werror-implicit-function-declaration  -DQUEX_INLINE=inline
+        -DQUEX_INLINE=inline
 
 all: $(FILES)
 
@@ -61,7 +61,7 @@ hwut-end: clean
 	$(CC) $< $(BASIC_SOURCES) -o $@ -DQUEX_TYPE_LEXATOM_EXT=wchar_t 
 
 ut:
-	python ../../../../TESTS/code_base_instatiation.py ut buffer quex analyzer
+	python3 ../../../../TESTS/code_base_instatiation.py ut buffer quex analyzer
 
 %.E: %.cpp
 	g++ $(DEFS) $(INCLUDES) -E $< -o $@

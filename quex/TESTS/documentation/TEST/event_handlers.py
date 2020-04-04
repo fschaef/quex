@@ -23,9 +23,9 @@ from quex.output.languages.cpp.dictionary import Language
                             
 
 if "--hwut-info" in sys.argv:
-    print "Completeness of Event Handler description;"
-    print "CHOICES: existing, mentioned, error-flags;"
-    print "HAPPY: [0-9]+;"
+    print("Completeness of Event Handler description;")
+    print("CHOICES: existing, mentioned, error-flags;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 
@@ -44,13 +44,13 @@ if "existing" in sys.argv:
         "byte-loaders.rst": ["on_tell", "on_seek", "on_before_load", "on_after_load"],
     }
 
-    print "(*) Handlers referred in documentation which are not in 'standard_incidence_db'"
-    print "    (no output is good output)"
-    print
+    print("(*) Handlers referred in documentation which are not in 'standard_incidence_db'")
+    print("    (no output is good output)")
+    print()
     mexpr = re.compile(r"\b(on_[_a-z0-9]+)\b")
     for file_name in file_list:
         if "input-stream" in file_name and "intro.rst" in file_name: continue
-        txt          = open(file_name, "rb").read()
+        txt          = open(file_name, "r").read()
         handler_list = set(mexpr.findall(txt))
         for name in handler_list:
             count += 1
@@ -58,37 +58,37 @@ if "existing" in sys.argv:
                 continue
             elif name in standard_incidence_db: 
                 continue
-            for candidate, exceptions in exception_db.iteritems():
+            for candidate, exceptions in exception_db.items():
                 if file_name.endswith(candidate): break
             else:
                 ok_f = False
-                print "%s: '%s' not a valid handler." % (file_name, name)
+                print("%s: '%s' not a valid handler." % (file_name, name))
     if not ok_f:
-        print "valid: handlers: ", sorted(standard_incidence_db.keys())
-    print
+        print("valid: handlers: ", sorted(standard_incidence_db.keys()))
+    print()
 
 elif "mentioned" in sys.argv:
     mexpr            = re.compile(r"function[ ]*::[ ]+(on_[_a-z]+)\b")
-    txt              = open(doc_file_name, "rb").read()
+    txt              = open(doc_file_name, "r").read()
     description_list = set(mexpr.findall(txt))
 
     def is_described(Name):
         return any(Name in line for line in description_list)
 
     verdict_db = { True: " [DESCRIBED]", False: ["[--MISSING--]"] }
-    print "(*) All handlers from 'standard_incidence_db':"
-    print
+    print("(*) All handlers from 'standard_incidence_db':")
+    print()
     for event_handler_name in sorted(standard_incidence_db):
         verdict_f = is_described(event_handler_name)
-        print "%s %s" % (verdict_db[verdict_f], event_handler_name)
+        print("%s %s" % (verdict_db[verdict_f], event_handler_name))
         ok_f &= verdict_f
         count += 1
         
     assert ok_f
-    print
+    print()
 
 elif "error-flags" in sys.argv:
-    txt = open(doc_file_name, "rb").read()
+    txt = open(doc_file_name, "r").read()
     begin_f   = False
     count_bar = 0
     doc_db    = {}
@@ -102,24 +102,24 @@ elif "error-flags" in sys.argv:
         doc_db[fields[0]] = fields[1]
 
     if not doc_db:
-        print "#No event-handler error-code table found in"
-        print "# file '%s'" % doc_file_name
+        print("#No event-handler error-code table found in")
+        print("# file '%s'" % doc_file_name)
         assert False
 
-    print "(*) All documented errors are in database"
+    print("(*) All documented errors are in database")
     db = { True: "  [OK]", False: "[FAIL]" }
     lang = Language()
-    for handler, error_code in sorted(doc_db.iteritems()):
-        verdict_f = (error_code in lang.error_code_db.values())
+    for handler, error_code in sorted(doc_db.items()):
+        verdict_f = (error_code in list(lang.error_code_db.values()))
         if not verdict_f: ok_f = False
-        print "    %s '%s'" % (db[verdict_f], handler)
+        print("    %s '%s'" % (db[verdict_f], handler))
         count += 1
 
-    print
-    print "(*) All errors in database are documented"
+    print()
+    print("(*) All errors in database are documented")
     verdict1_db = { True: "[PRESENT]", False: "[MISSING]" }
     verdict2_db = { True: "[CORRECT]", False: "[BAD]    " }
-    for incidence_id, error_code in sorted(lang.error_code_db.iteritems()):
+    for incidence_id, error_code in sorted(lang.error_code_db.items()):
         handler_name = standard_incidence_db_get_event_handler(incidence_id)
         verdict_f = handler_name in doc_db
         if not verdict_f: ok_f = False
@@ -129,10 +129,10 @@ elif "error-flags" in sys.argv:
         if not verdict_f: ok_f = False
         verdict2  = verdict2_db[verdict_f]
 
-        print "      %s %s '%s' %s %s" % (verdict1, verdict2, incidence_id, handler_name, doc_db[handler_name])
+        print("      %s %s '%s' %s %s" % (verdict1, verdict2, incidence_id, handler_name, doc_db[handler_name]))
         count += 1
 else:
     assert False
         
-print "<terminated %i ok: %s>" % (count, ok_f)
+print("<terminated %i ok: %s>" % (count, ok_f))
 

@@ -1,15 +1,15 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 import quex.input.regular_expression.engine as     core
 import quex.input.files.specifier.counter   as     counter
-from   StringIO                             import StringIO
+from   io                             import StringIO
 
 if "--hwut-info" in sys.argv:
-    print "Predetermined Character Count: Characters"
-    print "CHOICES: Normal, BeginOfLine;"
+    print("Predetermined Character Count: Characters")
+    print("CHOICES: Normal, BeginOfLine;")
     sys.exit(0)
     
 spec_txt = """
@@ -25,10 +25,10 @@ def test(TestString):
     TestString = TestString.replace("\n", "\\n").replace("\t", "\\t")
     if "BeginOfLine" in sys.argv:
         TestString = "^%s" % TestString
-    print ("expr. = " + TestString).replace("\n", "\\n").replace("\t", "\\t")
+    print(("expr. = " + TestString).replace("\n", "\\n").replace("\t", "\\t"))
     pattern = core.do(TestString, {})
     pattern = pattern.finalize(ca_map)
-    print ("info  = {\n    %s\n}\n" % str(pattern.lcci).replace("\n", "\n    "))
+    print(("info  = {\n    %s\n}\n" % str(pattern.lcci).replace("\n", "\n    ")))
 
 test('[0-9]+')
 test('"123"')

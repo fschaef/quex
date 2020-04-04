@@ -16,12 +16,12 @@ from   quex.engine.state_machine.TEST_help.some_dfas   import *
 #
 # -- test
 result = paralellize.do([sm0, sm1, sm2])
-print result
+print(result)
 
-tmp = paralellize.map_combination_to_index.items()
-tmp.sort(lambda a, b: cmp(a[1],b[1]))
+tmp = list(paralellize.map_combination_to_index.items())
+tmp.sort(key=lambda x: x[1])
 for combination, index in tmp: 
-    print index, combination
+    print(index, combination)
 
 test_machine.do("abce", result)  # success of sm0
 test_machine.do("ade", result)   # success of sm0

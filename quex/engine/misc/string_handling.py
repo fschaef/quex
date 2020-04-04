@@ -1,75 +1,75 @@
-def trim(Str):
-    # TODO: replace by '.strip()'
-    """Deletes whitepspace borders of a string.
-       
-       Transforms: input  = "  hallo, du da   "
-       into        output = "hallo, du da"
-    """
-
-    if Str == "": return ""
-    L = len(Str)
-    for i in range(L):
-        if not Str[i].isspace():
-            break
-    else:
-        # reached end of string --> empty string
-        return ""
-
-    for k in range(1, L-i+1):
-        if not Str[L-k].isspace():
-            break
-
-    # note, if k = 1 then we would return Str[i:0]
-    if L-i != 1:
-        if k == 1:   return Str[i:]
-        else:        return Str[i:-k + 1]
-    else:            return Str[i:]
-
-def blue_print(BluePrintStr, Replacements, CommonStart="$"):
+def blue_print(BluePrintStr, replacementsRaw):
     """Takes a string acting as blue print and replaces all
-       replacements of the form r in Replacements:
+       replacements of the form r in replacements:
 
            r[0] = original pattern
            r[1] = replacements
-
-       Original pattern must start with '$'.
     """
-    # -- sort the replacements so that long strings
-    #    are replaced first
-    Replacements.sort(lambda a, b: cmp(len(b[0]), len(a[0])))
+    def error(replacements):
+        for original, replacement in replacements:
+            if not isinstance(replacement, str):
+                print("##", original, "  ->  ", repr(replacement.__class__.__name__))
+                print("##>>", replacement)
+        assert False
 
-    # -- the longest original
-    L = len(Replacements[0][0])
+    # Only consider replacements where orig != empty
+    replacements = [ x for x in replacementsRaw if x[0] ]
+
+    if not replacements: return BluePrintStr
+    start        = common_start([x[0] for x in replacements])
+    Lstart       = len(start)
+
+    # Only consider the part of the original which is not common start
+    replacements = [ (x[0][Lstart:], len(x[0][Lstart:]), x[1]) for x in replacements ]
+
+    # -- sort the replacements so that long strings are replaced first
+    replacements.sort(key=lambda x: (-x[1], x[0]))  # x[0] = original; x[1] = len(original)
 
     txt      = BluePrintStr
+    Lt       = len(txt)
     result   = []
     prev_end = 0
     while 1 + 1 == 2:
-        i = txt.find(CommonStart, prev_end)
+        i = txt.find(start, prev_end)
         if i == -1: 
             result.append(txt[prev_end:])
             try:    
                 return "".join(result)
             except: 
-                for original, replacement in Replacements:
-                    if not isinstance(replacement, (str, unicode)):
-                        print "##", original, "  ->  ", repr(replacement.__class__.__name__)
-                        print "##>>", replacement
-                assert False
+                error(replacements)
 
-        for orig, replacement in Replacements:
-            assert orig[0] == CommonStart[0]
-            if txt.find(orig, i, i + L) == i: 
+        # The 'orig' begins after the common start.
+        iStart = i + Lstart
+        for orig, Lo, replacement in replacements:
+            if iStart + Lo <= Lt and txt[iStart:iStart+Lo] == orig:
                 result.append(txt[prev_end:i])
                 result.append(replacement)
-                prev_end = i + len(orig)
+                prev_end = iStart + Lo
                 break
         else:
             # Nothing matched the expression starting with '$' simply
             # continue as if nothing happend.
             result.append(txt[prev_end:i+1])
             prev_end  = i + 1
-            pass
+
+def common_start(stringList):
+    """RETURNS: common string that all strings start with in 'stringList'.
+    """
+    if not stringList: 
+        return ""
+    stringList.sort(key=lambda x: len(x))
+    result = stringList[0]
+    rangeL = range(len(result))
+    for string in stringList[1:]:
+        if string.startswith(result): 
+            continue
+        for i in rangeL:
+            # Strings are sorted by length => always i <= len(string)
+            if result[i] != string[i]:
+                result = result[:i]
+                rangeL = range(len(result))
+                break
+    return result
 
 def pretty_code(Code, Base=4):
     """-- Delete empty lines at the beginning

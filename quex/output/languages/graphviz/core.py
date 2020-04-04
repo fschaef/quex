@@ -10,7 +10,7 @@ class Generator:
         self.file_name_pre_context = "%s-pre-context.dot" % self.mode.name
         self.file_name_bipd_db     = dict( 
             (sm.get_id(), "%s_%s\.dot" % (Mode.name, sm.get_id()))
-            for sm in Mode.bipd_sm_to_be_reversed_db.itervalues()
+            for sm in Mode.bipd_sm_to_be_reversed_db.values()
         )
 
     def do(self, Option="utf8"):
@@ -25,7 +25,7 @@ class Generator:
             self.__do(sm, self.file_name_pre_context, Option)
 
         if len(self.mode.bipd_sm_to_be_reversed_db) != 0:
-            for sm in self.mode.bipd_sm_to_be_reversed_db.itervalues():
+            for sm in self.mode.bipd_sm_to_be_reversed_db.values():
                 file_name = self.file_name_bipd_db[sm.get_id()] 
                 reversed_sm = reverse.do(sm)
                 self.__do(reversed_sm, file_name, Option)

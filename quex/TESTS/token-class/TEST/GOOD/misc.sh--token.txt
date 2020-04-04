@@ -1,3 +1,3 @@
 token_type-token.qx:2:error: Subsection 'token' not allowed in token_type section.
 token_type-token.qx:2:error: Acceptable: body, constructor, copy, destructor, distinct, file_name, footer, header, 
-token_type-token.qx:2:error: inheritable, name, noid, repetition_get, repetition_set, standard, take_text, union.
+token_type-token.qx:2:error: inheritable, name, noid, repetition_n, standard, take_text, union.

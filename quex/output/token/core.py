@@ -4,6 +4,7 @@ from   quex.input.files.token_type       import TokenTypeDescriptor
 from   quex.engine.misc.string_handling  import blue_print
 import quex.token_db                     as     token_db
 from   quex.blackboard                   import setup as Setup, Lng
+import quex.condition                    as     condition
 
 from   collections import OrderedDict
 
@@ -59,10 +60,9 @@ def _do_core(Descr):
     take_text_str                = _some_standard_stuff(Descr)
 
     # In case of plain 'C' the class name must incorporate the namespace (list)
-    if Setup.language == "C":
-        token_class_name = Setup.token_class_name_safe
-    else:
-        token_class_name = Descr.class_name
+    if Setup.language == "C": token_class_name = Descr.class_name_safe
+    else:                     token_class_name = Descr.class_name
+    assert token_class_name
 
     # ------------
     # TODO: Following should be always placed in front of footer/header:
@@ -79,29 +79,19 @@ def _do_core(Descr):
     else:
         quex_lib_dir = "%s/lib/quex" % Setup.output_directory
 
-    helper_variable_replacements = [
-        ["$$HELPER_DEFINITIONS$$", helper_definitions],
-        ["$$OUTPUT_DIR$$",         Setup.output_directory],
-        ["$$QUEX_LIB_DIR$$",       quex_lib_dir],
-        ["$$NAMESPACE_OPEN$$",     Lng.NAMESPACE_OPEN(Descr.name_space)],
-        ["$$NAMESPACE_CLOSE$$",    Lng.NAMESPACE_CLOSE(Descr.name_space)],
-        ["$$TOKEN_CLASS$$",        token_class_name],
-    ]
-
     template_str = Lng.open_template(Lng.token_template_file())
     txt = blue_print(template_str, [
         ["$$BODY$$",                    Lng.SOURCE_REFERENCED(Descr.body)],
         ["$$CONSTRUCTOR$$",             Lng.SOURCE_REFERENCED(Descr.constructor)],
         ["$$COPY$$",                    copy_str],
         ["$$DESTRUCTOR$$",              Lng.SOURCE_REFERENCED(Descr.destructor)],
+        ["$$STANDARD_MEMBERS$$",        get_standard_members(Descr)],
         ["$$DISTINCT_MEMBERS$$",        get_distinct_members(Descr)],
         ["$$FOOTER$$",                  Lng.SOURCE_REFERENCED(Descr.footer)],
         ["$$FUNC_TAKE_TEXT$$",          take_text_str],
         ["$$HEADER$$",                  Lng.SOURCE_REFERENCED(Descr.header)],
         ["$$QUICK_SETTERS$$",           get_quick_setters(Descr)],
         ["$$SETTERS_GETTERS$$",         get_setter_getter(Descr)],
-        ["$$TOKEN_REPETITION_N_GET$$",  Lng.SOURCE_REFERENCED(Descr.repetition_get)],
-        ["$$TOKEN_REPETITION_N_SET$$",  Lng.SOURCE_REFERENCED(Descr.repetition_set)],
         ["$$UNION_MEMBERS$$",           get_union_members(Descr)],
         ["$$VIRTUAL_DESTRUCTOR$$",      virtual_destructor_str],
     ])
@@ -115,18 +105,26 @@ def _do_core(Descr):
         ["$$FOOTER$$",                     Lng.SOURCE_REFERENCED(Descr.footer)],
         ["$$FUNC_TAKE_TEXT$$",             take_text_str],
         ["$$TOKEN_CLASS_HEADER$$",         token_db.token_type_definition.get_file_name()],
-        ["$$TOKEN_REPETITION_N_GET$$",     Lng.SOURCE_REFERENCED(Descr.repetition_get)],
-        ["$$TOKEN_REPETITION_N_SET$$",     Lng.SOURCE_REFERENCED(Descr.repetition_set)],
     ])
 
-    txt   = blue_print(txt, helper_variable_replacements)
-    txt_i = blue_print(txt_i, helper_variable_replacements)
+    # Helper macros can only be expanded AFTER insertion of all regions.
+    helper_macros = [
+        ["$$HELPER_DEFINITIONS$$", helper_definitions],
+        ["$$OUTPUT_DIR$$",         Setup.output_directory],
+        ["$$QUEX_LIB_DIR$$",       quex_lib_dir],
+        ["$$NAMESPACE_OPEN$$",     Lng.NAMESPACE_OPEN(Descr.class_name_space)],
+        ["$$NAMESPACE_CLOSE$$",    Lng.NAMESPACE_CLOSE(Descr.class_name_space)],
+        ["$$TOKEN_CLASS$$",        token_class_name],
+    ]
+
+    txt   = blue_print(txt, helper_macros)
+    txt_i = blue_print(txt_i, helper_macros)
 
     if Setup.token_class_only_f:
         # All type definitions need to be replaced!
         replacements = Lng.type_replacements(DirectF=True)
-        txt   = blue_print(txt, replacements, "QUEX_TYPE_")
-        txt_i = blue_print(txt_i, replacements, "QUEX_TYPE_")
+        txt   = blue_print(txt, replacements)
+        txt_i = blue_print(txt_i, replacements)
 
     return txt, txt_i
 
@@ -156,6 +154,17 @@ $$---------------------------------------------------------
 #    defined. 
 # => User is able to define 'packaging'.
 #______________________________________________________________________________
+def get_standard_members(Descr):
+    TL = Descr.type_name_length_max()
+
+    txt = []
+    if Descr.token_contains_token_id_f:
+        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.token_id_type.get_pure_text(), TL, "id"))
+    if condition.do("count-column"):
+        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.column_number_type.get_pure_text(), TL, "column_n"))
+    if condition.do("count-line"):
+        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.line_number_type.get_pure_text(), TL, "line_n"))
+    return "".join(txt)
 
 def get_distinct_members(Descr):
     TL = Descr.type_name_length_max()
@@ -163,7 +172,7 @@ def get_distinct_members(Descr):
 
     return "".join(
         __member(type_code, TL, name, NL)
-        for name, type_code in Descr.distinct_db.items()      # No sort! [MEMBER PACKAGING]
+        for name, type_code in list(Descr.distinct_db.items())      # No sort! [MEMBER PACKAGING]
     )
 
 def get_union_members(Descr):
@@ -172,12 +181,12 @@ def get_union_members(Descr):
     if not Descr.union_db: return ""
     
     txt = ["    union {\n"]
-    for name, type_descr in Descr.union_db.items():           # No sort! [MEMBER PACKAGING]
+    for name, type_descr in list(Descr.union_db.items()):           # No sort! [MEMBER PACKAGING]
         if isinstance(type_descr, OrderedDict):
             txt.append("        struct {\n")
             txt.extend(
                 __member(sub_type, TL, sub_name, NL, IndentationOffset=" " * 8)
-                for sub_name, sub_type in type_descr.items()  # No sort! [MEMBER PACKAGING]
+                for sub_name, sub_type in list(type_descr.items())  # No sort! [MEMBER PACKAGING]
             )
             txt.append("\n        } %s;\n" % name)
         else:
@@ -200,7 +209,7 @@ def get_setter_getter(Descr):
     NL = Descr.variable_name_length_max()
     variable_db = Descr.get_member_db()
     txt = ""
-    for variable_name, info in variable_db.items():
+    for variable_name, info in sorted(variable_db.items()):
         type_code = info[0]
         access    = info[1]
         type_str  = type_code.get_pure_text()
@@ -248,7 +257,7 @@ def get_quick_setters(Descr):
                  This is so, since functions are overloaded, have the same name
                  and only identify with their types.
         """
-        signature = map(lambda x: x[1].get_pure_text(), ArgList)
+        signature = [x[1].get_pure_text() for x in ArgList]
         if signature in used_signature_list:
             return []
         else:
@@ -281,11 +290,11 @@ def get_quick_setters(Descr):
         return txt
 
     def __combined_quick_setters(member_db, used_signature_list):
-        member_list = member_db.items()
+        member_list = list(member_db.items())
         if len(member_list) == 0: return []
 
         # sort the members with respect to their occurence in the token_type section
-        member_list.sort(lambda x, y: cmp(x[1].sr.line_n, y[1].sr.line_n))
+        member_list.sort(key=lambda x: x[1].sr.line_n)
         L        = len(member_list)
         # build the argument list consisting of a permutation of distinct members
         arg_list = [ member_list[i] for i in range(L) ]
@@ -297,7 +306,7 @@ def get_quick_setters(Descr):
 
     # (*) Quick setters for union members
     complete_f = True
-    for name, type_info in Descr.union_db.items():
+    for name, type_info in sorted(Descr.union_db.items()):
         if isinstance(type_info, OrderedDict): 
             setter_txt = __combined_quick_setters(type_info, used_signature_list)
         else:                                  

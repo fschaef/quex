@@ -1,7 +1,7 @@
 Check whether the begin of line support flag is set propperly.
 
 (1) A grammar with a begin of line pre-condition.
-if( (Simple_Buffer_is_begin_of_stream(&me->buffer)) || (me->buffer._lexatom_before_lexeme_start == '\n') ) {
+if( (me->buffer._lexatom_before_lexeme_start == '\n') || (Simple_Buffer_is_begin_of_stream(&me->buffer)) ) {
     me->buffer._lexatom_before_lexeme_start = *(me->buffer._read_p - 1);
 (2) A grammar without a begin of line pre-condition.
 without-begin-of-line.qx:43:warning: Suspicious 'FLUSH' in event handler 'END_OF_STREAM'.

@@ -12,27 +12,27 @@ from   quex.constants                                   import E_Compression
 from   helper import find_core
 
 if "--hwut-info" in sys.argv:
-    print "Paths: collect;"
-    print "CHOICES: 1, 2, 3, 4, 5, 6;"#, extreme;"
-    print "HAPPY:   DROP_OUT, d=[0-9]+;"
+    print("Paths: collect;")
+    print("CHOICES: 1, 2, 3, 4, 5, 6;")#, extreme;"
+    print("HAPPY:   DROP_OUT, d=[0-9]+;")
     sys.exit(0)
 
 def construct_path(sm, StartStateIdx, String, Skeleton):
     state_idx = StartStateIdx
     for i, letter in enumerate(String):
         char = int(ord(letter))
-        for target_idx, trigger_set in Skeleton.items():
+        for target_idx, trigger_set in list(Skeleton.items()):
             adapted_trigger_set = trigger_set.difference(NumberSet(char))
             end = sm.add_transition(state_idx, trigger_set, target_idx, True)
             sm.states[end].mark_acceptance_id(target_idx + 1000)
         
         state_idx = sm.add_transition(state_idx, char, None, True)
-        sm.states[state_idx].mark_acceptance_id((long)(i + 10000))
+        sm.states[state_idx].mark_acceptance_id((int)(i + 10000))
 
     return state_idx # Return end of the string path
 
 def number_set(IntervalList):
-    result = NumberSet(map(lambda x: Interval(x[0], x[1]), IntervalList))
+    result = NumberSet([Interval(x[0], x[1]) for x in IntervalList])
     return result
 
 filter_f = False
@@ -49,8 +49,8 @@ def test(Skeleton, *StringPaths):
 
     # Path analyzis may not consider the init state, so mount 
     # an init state before everything.
-    sm.add_transition(7777L, ord('0'), sm.init_state_index)
-    sm.init_state_index = 7777L
+    sm.add_transition(7777, ord('0'), sm.init_state_index)
+    sm.init_state_index = 7777
 
     sm = sm.normalized_clone()
     path_list = find_core(sm)
@@ -59,16 +59,16 @@ def test(Skeleton, *StringPaths):
         path_list = paths.select(path_list)
 
     for path in sorted(path_list, key=lambda x: (-len(x.step_list), x.step_list[-1].state_index)):
-        print "# " + path.get_string().replace("\n", "\n# ")
+        print("# " + path.get_string().replace("\n", "\n# "))
 
 skeleton_blah = { 
-   6666666L: NumberSet(Interval(ord('#'))),
+   6666666: NumberSet(Interval(ord('#'))),
 }
 skeleton_0 = { 
-   66L: NumberSet(Interval(ord('a'))),
+   66: NumberSet(Interval(ord('a'))),
 }
 skeleton_1 = { 
-   6666L: NumberSet(Interval(ord('a'), ord('z')+1)),
+   6666: NumberSet(Interval(ord('a'), ord('z')+1)),
 }
 
 skeleton_2 = {} 
@@ -76,14 +76,14 @@ for char in "abc":
     letter = ord(char)
     random = (letter % 15) + 1000
     trigger = NumberSet(Interval(letter))
-    skeleton_2.setdefault(long(random), NumberSet()).unite_with(NumberSet(int(letter)))
+    skeleton_2.setdefault(int(random), NumberSet()).unite_with(NumberSet(int(letter)))
 
 skeleton_3 = {} 
 for char in "bc":
     letter = ord(char)
     random = (letter % 15) + 1000
     trigger = NumberSet(Interval(letter))
-    skeleton_3.setdefault(long(random), NumberSet()).unite_with(NumberSet(int(letter)))
+    skeleton_3.setdefault(int(random), NumberSet()).unite_with(NumberSet(int(letter)))
 
 skeleton_4 = {} 
 for char in "cd":
@@ -92,7 +92,7 @@ for char in "cd":
     # Add intervals that have an extend of '2' so that they do not
     # add possible single paths.
     trigger = NumberSet(Interval((letter % 2) * 2, (letter % 2) * 2 + 2))
-    skeleton_4.setdefault(long(random), NumberSet()).unite_with(NumberSet(int(letter)))
+    skeleton_4.setdefault(int(random), NumberSet()).unite_with(NumberSet(int(letter)))
 
 # Hint: Use 'dot' (graphviz utility) to print the graphs.
 # EXAMPLE:
@@ -100,7 +100,7 @@ for char in "cd":
 #          > dot tmp.dot -Tfig -o tmp.fig       # produce .fig graph file 
 #          > xfig tmp.fig                       # use xfig to view
 if   len(sys.argv) < 2:
-    print "Call this with: --hwut-info"
+    print("Call this with: --hwut-info")
 elif "1" in sys.argv: test(skeleton_2, "cb")
 elif "2" in sys.argv: test(skeleton_0, "cc")
 elif "3" in sys.argv: test(skeleton_0, "ca")
@@ -112,5 +112,5 @@ elif "extreme" in sys.argv:
     # test_str = "abcdefghijklmnopqrstuvwxyz" * (- int(sys.argv[2]))
     test_str = "abcdefghijklmnopqrstuvw" * (- int(sys.argv[2]))
     test(skeleton_blah, test_str)
-    print "#", test_str
+    print("#", test_str)
 

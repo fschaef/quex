@@ -1,12 +1,12 @@
-init-state = 0L
+init-state = 0
 00000 
-     == 'a' ==> 00001
+     == a ==> 00001
     
 00001 A(1,pre=1)
-     == 'b' ==> 00002
+     == b ==> 00002
     
 00002 
-     == 'c' ==> 00003
+     == c ==> 00003
     
 00003 A(2)
     
@@ -42,16 +42,16 @@ State 3:
 goto Pattern2;
 
 State 0:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      1]: 1/set([1L])
+        [      1]: 1/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 2:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      1]: 1/set([1L])
+        [      1]: 1/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 3:
-        [      2]: NONE/set([3L])
+        [      2]: NONE/{3}
 

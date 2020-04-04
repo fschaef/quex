@@ -91,7 +91,7 @@ info  = {
     column_n_increment                  = VOID;
     grid_step_n                         = 0;
     line_n_increment_by_lexeme_length   = 0;
-    column_n_increment_by_lexeme_length = 0.333333333333;
+    column_n_increment_by_lexeme_length = 0.3333333333333333;
     grid_step_size_by_lexeme_length     = 0;
     
 }

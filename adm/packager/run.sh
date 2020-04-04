@@ -10,7 +10,7 @@
 # ABSOLUTELY NO WARRANTY
 #
 ###########################################################################
-cd ~/prj/quex/trunk
+cd ~/prj/quex/git
 mkdir -p /tmp/quex-packages
 
 orig_directory=$PWD
@@ -93,6 +93,7 @@ function collect_distribution_file_list()
          && ! /\.pdf$/    \
          && ! /\~$/       \
          && ! /\.bak$/    \
+         && ! /\.git$/    \
          && ! /\.htm$/    \
          && ! /\.html$/   \
          && ! /\.swo$/    \
@@ -108,20 +109,20 @@ function collect_distribution_file_list()
          && ! /\/quex\/engine\/analyzer\/examine\/doc\// \
          && ! /\/quex\/data_base\/misc\// { print; }' $file_list0 > $file_list1
 
-    # -- create tar file for ./trunk
+    # -- create tar file for ./git
     echo "-- Snapshot"
     tar cf /tmp/quex-$1.tar `cat $file_list1`
     echo `ls -lh /tmp/quex-$1.tar`
 
-    # -- change base directory from ./trunk to ./quex-$version
+    # -- change base directory from ./git to ./quex-$version
     echo "-- Place snapshot in temporary directory"
     cd /tmp/
     tar xf quex-$1.tar 
     rm quex-$1.tar 
 
-    # -- Rename trunk, so that it carries the name quex and version info
+    # -- Rename git, so that it carries the name quex and version info
     rm -rf quex-$1  # make sure that the directory does not exist
-    mv trunk quex-$1
+    mv git quex-$1
 }
 
 function create_packages() 

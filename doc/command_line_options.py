@@ -284,17 +284,24 @@ Option("token_class_support_take_text_f", None,
      When specifying an external token class which provides the 'take_text'
      member function, this option needs to be given.
      """),
-Option("token_class_support_repetition_f", None,
-     """
-     This option must be specified when specifying an external token class which 
-     provides the repetition count inside the token itself.
-     """),
 Option("token_id_type", "type name",
      """
-     \\v{type-name} defines the type of the token id. This defines internally the 
-     macro \\v{QUEX_TYPE_TOKEN_ID}. This macro is to be used when a customized
-     token class is defined. The types of Standard C99 'stdint.h' are encouraged.
+     \\v{type-name} defines the type of the token id. 
      """),
+Option("token_line_n_type", "type name",
+     """
+     \\v{type-name} defines the type of the token line number member variable of the
+     token class. 
+     """),
+Option("token_column_n_type", "type name",
+     """
+     \\v{type-name} defines the type of the token column number member variable of the
+     token class. 
+     """),
+Option("token_repetition_n_member_name", "string",
+       """\\v{string} defines the token class' member name that is supposed to carry 
+       the repetition number of a token.
+       """),
 Option("token_class_support_token_stamp_line_n_f", None,
        """
        When supplied, tokens are not stamped with the *line* number of their 
@@ -995,12 +1002,12 @@ def doc(Formatter, TemplateFile, OutFile):
     global compile_option_doc
     command_line_doc_txt   = Formatter.do(command_line_option_doc)
     ## compile_option_doc_txt = Formatter.do(compile_option_doc)
-    page = open(TemplateFile, "rb").read()
+    page = open(TemplateFile, "r").read()
     page = page.replace("$$OPTIONS$$",         command_line_doc_txt)
     ## page = page.replace("$$COMPILE_OPTIONS$$", compile_option_doc_txt)
     page = page.replace("$$VERSION$$",         "%s" % QUEX_VERSION)
     open(OutFile, "wb").write(page)
-    print "Written: '%s'" % OutFile
+    print("Written: '%s'" % OutFile)
 
 doc(VisitorSphinx(), 
     "%s/doc/source/appendix/command-line/intro.template" % os.environ["QUEX_PATH"], 

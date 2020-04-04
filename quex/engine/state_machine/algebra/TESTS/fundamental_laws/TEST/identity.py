@@ -8,8 +8,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test1, union, \
                                                            add_more_DFAs
 
 if "--hwut-info" in sys.argv:
-    print "Identity with. Empty and Universal;"
-    print "HAPPY: [0-9]+;"
+    print("Identity with. Empty and Universal;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -27,5 +27,5 @@ def identity_vs_empty_and_universal(A):
 add_more_DFAs()
 test1(identity_vs_empty_and_universal)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 

@@ -9,18 +9,18 @@ import quex.blackboard
 quex.blackboard.setup.language_db = languages.db["C++"]()
 
 if "--hwut-info" in sys.argv:
-    print "Converter: Determine UTF-8 Range Map for Codec"
-    print "CHOICES:   1, 2, 3, 4;"
+    print("Converter: Determine UTF-8 Range Map for Codec")
+    print("CHOICES:   1, 2, 3, 4;")
 
 def test(Msg, TrafoInfo):
-    print
-    print "(*) " + Msg
-    print 
+    print()
+    print("(*) " + Msg)
+    print() 
     for record in TrafoInfo:
-        print "    [%06X,%06X) --> %06X" % (record[0], record[1], record[2])
-    print
+        print("    [%06X,%06X) --> %06X" % (record[0], record[1], record[2]))
+    print()
     for record in lexeme_converter.ConverterWriterUTF8().get_conversion_table(TrafoInfo):
-        print "    " + repr(record)
+        print("    " + repr(record))
 
 if "1" in sys.argv:
     TrafoInfo = [ [0,       0x200000, 0x1000000]] 

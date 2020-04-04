@@ -8,7 +8,7 @@ import quex.engine.state_machine.index                   as     index
 from   quex.engine.misc.tools                            import UniformObject
 from   quex.constants                                    import E_Compression, E_Op
 
-from   itertools  import izip
+
 
 class PathWalkerState(MegaState):
     """________________________________________________________________________
@@ -196,7 +196,7 @@ class PathWalkerState(MegaState):
         # Find (transition char, DoorID) for given StateKey
         i      = 0
         offset = 0
-        for i in xrange(len(self.path_list)):
+        for i in range(len(self.path_list)):
             end = offset + len(self.path_list[i]) - 1
             if StateKey < end: 
                 break
@@ -232,12 +232,12 @@ class PathWalkerState(MegaState):
 
         # The door_id_sequence_list corresponds to the path_list.
         assert len(self.door_id_sequence_list) == len(self.path_list)
-        for door_id_sequence, step_list in izip(self.door_id_sequence_list, self.path_list):
+        for door_id_sequence, step_list in zip(self.door_id_sequence_list, self.path_list):
             # Path entry is not element of door_id_sequence => '-1'
             assert len(door_id_sequence) == len(step_list) - 1 
 
         # A OpList at a door can at maximum contain 1 path iterator command!
-        for action in self.entry.itervalues():
+        for action in self.entry.values():
             path_iterator_cmd_n = 0
             for cmd in action.command_list:
                 if cmd.id != E_Op.PathIteratorSet: continue

@@ -55,12 +55,11 @@ class IncidenceDB(dict):
             return found
 
         assert len(BaseModeSequence) > 0
-        mode_sr   = BaseModeSequence[-1].sr
         mode_name = BaseModeSequence[-1].name
         result    = IncidenceDB()
 
         # Collect all possible incidence handlers.
-        for incidence_name, info in standard_incidence_db.iteritems():
+        for incidence_name, info in standard_incidence_db.items():
 
             # (1) Find handler definition in base mode sequence
             code = find_in_mode_hierarchy(BaseModeSequence, incidence_name)
@@ -76,11 +75,6 @@ class IncidenceDB(dict):
             IncidenceDB.__insert_raise_error_flag_in_front_if_relevant(incidence_id, code)
 
             result[incidence_id] = code
-
-        if (    E_IncidenceIDs.INDENTATION_DEDENT   in result \
-            and E_IncidenceIDs.INDENTATION_N_DEDENT in result):
-             error.log("After deriving from base mode, mode '%s' contains 'on_dedent'\n" % mode_name
-                       + "and 'on_n_dedent' handler. Both are mutually exclusive.", mode_sr)
 
         return result
 
@@ -114,7 +108,7 @@ class IncidenceDB(dict):
                              ...
         """
         result = {}
-        for incidence_id, code_fragment in self.iteritems():
+        for incidence_id, code_fragment in self.items():
             terminal_type = standard_incidence_db_get_terminal_type(incidence_id)
             if terminal_type is None:
                 continue

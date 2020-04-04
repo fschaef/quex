@@ -7,8 +7,8 @@ from   quex.engine.misc.interval_handling              import NumberSet, Interva
 import quex.engine.state_machine.transformation.utf8_state_split as trafo
 
 if "--hwut-info" in sys.argv:
-    print "UTF8 Split: Contigous Byte Sequence Ranges"
-    print "CHOICES: 1, 2, 3, 4, 4b, misc;"
+    print("UTF8 Split: Contigous Byte Sequence Ranges")
+    print("CHOICES: 1, 2, 3, 4, 4b, misc;")
     sys.exit(0)
 
 def pretty_sequence(Value):
@@ -19,25 +19,25 @@ def pretty_sequence(Value):
     
 def test(Begin, End):
     X = Interval(Begin, End)
-    print "-------------------------"
-    print "Interval:     " + X.get_string(Option="hex")
-    print "   .front --> " + pretty_sequence(X.begin)
-    print "   .back  --> " + pretty_sequence(X.end - 1)
-    print
+    print("-------------------------")
+    print("Interval:     " + X.get_string(Option="hex"))
+    print("   .front --> " + pretty_sequence(X.begin))
+    print("   .back  --> " + pretty_sequence(X.end - 1))
+    print()
 
     L = len(trafo.unicode_to_utf8(X.begin))
     assert L == len(trafo.unicode_to_utf8(X.end - 1))
     result = trafo._get_contiguous_interval_sequences(X, L)
-    print "Result:"
+    print("Result:")
     previous_end = X.begin
     for interval in result:
-        print "      %s " % interval.get_string(Option="hex")
+        print("      %s " % interval.get_string(Option="hex"))
 
         # All sub intervals must be adjacent
         assert interval.begin == previous_end
 
-        print "         .front --> " + pretty_sequence(interval.begin)
-        print "         .back  --> " + pretty_sequence(interval.end - 1)
+        print("         .front --> " + pretty_sequence(interval.begin))
+        print("         .back  --> " + pretty_sequence(interval.end - 1))
         previous_end = interval.end
 
     # The whole interval has been spanned

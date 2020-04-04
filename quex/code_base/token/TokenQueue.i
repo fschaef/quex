@@ -22,6 +22,11 @@ $$INC: token/TokenQueue$$
 
 QUEX_NAMESPACE_MAIN_OPEN
 
+$$<token-repetition>-----------------------------------------------------------
+#define QUEX_TOKEN_ID_IS_REPEATABLE(ID) QUEX_TOKEN_ID_IS_REPETITION
+$$-----------------------------------------------------------------------------
+
+
 QUEX_INLINE void             
 QUEX_NAME(TokenQueue_push_core)(QUEX_NAME(TokenQueue)* me, QUEX_TYPE_TOKEN_ID Id);
 
@@ -143,7 +148,9 @@ QUEX_NAME(TokenQueue_push)(QUEX_NAME(TokenQueue)* me,
 /* Push a token and set only its token identifier.                           */
 {
 $$<token-repetition>-----------------------------------------------------------
-    QUEX_GNAME_TOKEN(repetition_n_set)(me->write_iterator, 1);
+    if( QUEX_TOKEN_ID_IS_REPEATABLE(Id) ) {
+        me->write_iterator->QUEX_TOKEN_MEMBER_REPETITION_N = 1;
+    }
 $$-----------------------------------------------------------------------------
     QUEX_NAME(TokenQueue_push_core)(me, Id);
 }
@@ -166,36 +173,31 @@ QUEX_NAME(TokenQueue_push_core)(QUEX_NAME(TokenQueue)* me,
 }
 
 $$<token-take-text>------------------------------------------------------------
-QUEX_INLINE bool             
+QUEX_INLINE void             
 QUEX_NAME(TokenQueue_push_text)(QUEX_NAME(TokenQueue)* me,
                                 QUEX_TYPE_TOKEN_ID     Id,
                                 QUEX_TYPE_LEXATOM*     BeginP,
                                 QUEX_TYPE_LEXATOM*     EndP)
 /* Push a token and set its 'text' member.                                    */
 {
-    bool ownership_transferred_to_token_f = false;
     QUEX_NAME(TokenQueue_assert_before_sending)(me);
-    ownership_transferred_to_token_f = QUEX_GNAME_TOKEN(take_text)(me->write_iterator, BeginP, EndP);
+    QUEX_GNAME_TOKEN(take_text)(me->write_iterator, BeginP, EndP);
     QUEX_NAME(TokenQueue_push)(me, Id);
-    return ownership_transferred_to_token_f;
 }
 $$-----------------------------------------------------------------------------
 
 $$<not-token-take-text>--------------------------------------------------------
-QUEX_INLINE bool             
+QUEX_INLINE void             
 QUEX_NAME(TokenQueue_push_text)(QUEX_NAME(TokenQueue)* me,
                                 QUEX_TYPE_TOKEN_ID     Id,
                                 QUEX_TYPE_LEXATOM*     BeginP,
                                 QUEX_TYPE_LEXATOM*     EndP)
-/* Notify that this function is meaningless without 'take_text' support.      */
 {
-    bool ownership_transferred_to_token_f = false;
     (void)me; (void)Id; (void)BeginP; (void)EndP;
     QUEX_NAME(TokenQueue_assert_before_sending)(me);
     __quex_assert((const char*)0 == "Token type does not support 'take text'.");
 
     QUEX_NAME(TokenQueue_set_token_TERMINATION)(me);
-    return ownership_transferred_to_token_f;
 }
 $$-----------------------------------------------------------------------------
 
@@ -209,8 +211,9 @@ QUEX_NAME(TokenQueue_push_repeated)(QUEX_NAME(TokenQueue)* me,
 {
     QUEX_NAME(TokenQueue_assert_before_sending)(me);  
     __quex_assert(RepetitionN != 0);        
+    __quex_assert(QUEX_TOKEN_ID_IS_REPEATABLE(Id));
 
-    QUEX_GNAME_TOKEN(repetition_n_set)(me->write_iterator, RepetitionN);
+    me->write_iterator->QUEX_TOKEN_MEMBER_REPETITION_N = RepetitionN;
     QUEX_NAME(TokenQueue_push_core)(me, Id);
 }
 
@@ -218,24 +221,23 @@ QUEX_NAME(TokenQueue_push_repeated)(QUEX_NAME(TokenQueue)* me,
 QUEX_INLINE QUEX_TYPE_TOKEN* 
 QUEX_NAME(TokenQueue_pop)(QUEX_NAME(TokenQueue)* me)
 {
-    size_t    repetition_count;
-
     __quex_assert(QUEX_NAME(TokenQueue_begin)(me) != 0x0);
 
     if( QUEX_NAME(TokenQueue_is_empty)(me) ) {        
         return (QUEX_TYPE_TOKEN*)0;
     }
-    else {
-        repetition_count = QUEX_GNAME_TOKEN(repetition_n_get)(me->read_iterator);
-        if( repetition_count > 1 ) { 
-            QUEX_GNAME_TOKEN(repetition_n_set)(me->read_iterator, 
-                      (QUEX_GNAME_TOKEN(repetition_n_get)(me->read_iterator) - 1));
-            return me->read_iterator;  
+    else if( QUEX_TOKEN_ID_IS_REPEATABLE(me->read_iterator->id) ) {
+        if( me->read_iterator->QUEX_TOKEN_MEMBER_REPETITION_N > 1 ) { 
+            me->read_iterator->QUEX_TOKEN_MEMBER_REPETITION_N -= 1;
+            if( me->read_iterator->QUEX_TOKEN_MEMBER_REPETITION_N != 0 ) {
+                return me->read_iterator;  
+            }
         }
     }
     /* Tokens are in queue --> take next token from queue                    */ 
     return me->read_iterator++;
 }
+#undef QUEX_TOKEN_ID_IS_REPEATABLE
 
 $$------------------------------------------------------------------------------
 $$<not-token-repetition>--------------------------------------------------------

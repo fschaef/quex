@@ -15,28 +15,30 @@ import quex.engine.state_machine.check.identity      as identity_checker
 from   quex.engine.state_machine.TEST_help.some_dfas   import *
 from   quex.blackboard import setup as Setup
 
+from   copy import deepcopy
+
 
 Setup.dos_carriage_return_newline_f = False
 Setup.set_all_character_set_UNIT_TEST()
 
 
 if "--hwut-info" in sys.argv:
-    print "DFA Operations: Append Post Condition"
+    print("DFA Operations: Append Post Condition")
     sys.exit(0)
 
 
 def test(Idx, sm_pre, sm, sm_post, BOL_F, EOL_F):    
     ## if Idx != 5: return
     result = sm.clone()
-    print "##-- %i -----------------------------------------------------------------------" % Idx
+    print("##-- %i -----------------------------------------------------------------------" % Idx)
 
-    if sm_pre is not None: print " -- pre-condition  = True"
-    else:                  print " -- pre-condition  = False"
+    if sm_pre is not None: print(" -- pre-condition  = True")
+    else:                  print(" -- pre-condition  = False")
         
-    if sm_post is not None: print " -- post-condition = True"
-    else:                   print " -- post-condition = False"
-    print " -- begin of line  = ", BOL_F
-    print " -- end of line    = ", EOL_F
+    if sm_post is not None: print(" -- post-condition = True")
+    else:                   print(" -- post-condition = False")
+    print(" -- begin of line  = ", BOL_F)
+    print(" -- end of line    = ", EOL_F)
 
     ipsb_sm                = setup_post_context.do(result, sm_post, EOL_F, False, SourceRef_VOID)
     pre_context_sm         = setup_pre_context.do(result, sm_pre, BOL_F, False)
@@ -52,10 +54,10 @@ def test(Idx, sm_pre, sm, sm_post, BOL_F, EOL_F):
     result = beautifier.do(result)
     #
     #
-    print
-    print "result sm.id     = ", result.get_id()
+    print()
+    print("result sm.id     = ", result.get_id())
     if inverse_pre_context_sm is not None:
-        print "result pre sm.id = ", inverse_pre_context_sm.get_id()
+        print("result pre sm.id = ", inverse_pre_context_sm.get_id())
 
     begin_of_line_f = None
     for state in result.get_acceptance_state_list():
@@ -63,10 +65,10 @@ def test(Idx, sm_pre, sm, sm_post, BOL_F, EOL_F):
         if begin_of_line_f is None: begin_of_line_f = BOF
         else:                       assert begin_of_line_f == BOF
 
-    print "result = ", result
+    print("result = ", result)
     if inverse_pre_context_sm is not None:
-        print "inverse_pre_context_sm = ", inverse_pre_context_sm
-    print "trivially pre-conditioned = ", begin_of_line_f
+        print("inverse_pre_context_sm = ", inverse_pre_context_sm)
+    print("trivially pre-conditioned = ", begin_of_line_f)
 
     ## if Idx == 1: sys.exit(-1)
 

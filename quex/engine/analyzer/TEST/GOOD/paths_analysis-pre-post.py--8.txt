@@ -1,26 +1,26 @@
-init-state = 0L
+init-state = 0
 00000 
-     == 'x' ==> 00001
+     == x ==> 00001
     
 00001 S1, S2
-     == 'a' ==> 00002
-     == 'b' ==> 00006
+     == a ==> 00002
+     == b ==> 00006
     
 00002 A(1,pre=1,R1)
-     == 'a' ==> 00002
-     == 'c' ==> 00003
+     == a ==> 00002
+     == c ==> 00003
     
 00003 
-     == 'd' ==> 00004
+     == d ==> 00004
     
 00004 
-     == 'e' ==> 00005
+     == e ==> 00005
     
 00005 A(3)
     
 00006 A(2,pre=2,R2)
-     == 'b' ==> 00006
-     == 'c' ==> 00003
+     == b ==> 00006
+     == c ==> 00003
     
 
 State 0:
@@ -41,8 +41,8 @@ State 2:
   .entry:
     .from 1:
         if PreContext_1:  last_acceptance = Pattern1
-        if 'PreContext_1': position[PostContext_1]  = input_p;
-        if 'PreContext_2': position[PostContext_2]  = input_p;
+        if PreContext_1: position[PostContext_1]  = input_p;
+        if PreContext_2: position[PostContext_2]  = input_p;
     .from 2: if PreContext_1:  last_acceptance = Pattern1
 
 .drop_out:
@@ -83,8 +83,8 @@ State 6:
   .entry:
     .from 1:
         if PreContext_2:  last_acceptance = Pattern2
-        if 'PreContext_1': position[PostContext_1]  = input_p;
-        if 'PreContext_2': position[PostContext_2]  = input_p;
+        if PreContext_1: position[PostContext_1]  = input_p;
+        if PreContext_2: position[PostContext_2]  = input_p;
     .from 6: if PreContext_2:  last_acceptance = Pattern2
 
 .drop_out:
@@ -98,8 +98,8 @@ State 2:
   .entry:
     .from 1:
         if PreContext_1:  last_acceptance = Pattern1
-        if 'PreContext_1': position[PostContext_0]  = input_p;
-        if 'PreContext_2': position[PostContext_0]  = input_p;
+        if PreContext_1: position[PostContext_0]  = input_p;
+        if PreContext_2: position[PostContext_0]  = input_p;
     .from 2: if PreContext_1:  last_acceptance = Pattern1
 
 .drop_out:
@@ -133,8 +133,8 @@ State 6:
   .entry:
     .from 1:
         if PreContext_2:  last_acceptance = Pattern2
-        if 'PreContext_1': position[PostContext_0]  = input_p;
-        if 'PreContext_2': position[PostContext_0]  = input_p;
+        if PreContext_1: position[PostContext_0]  = input_p;
+        if PreContext_2: position[PostContext_0]  = input_p;
     .from 6: if PreContext_2:  last_acceptance = Pattern2
 
 .drop_out:

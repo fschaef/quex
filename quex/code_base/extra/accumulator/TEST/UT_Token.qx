@@ -36,33 +36,22 @@ token_type {
         get_string() const 
         {
             std::string             tmp;
-
-            /* tmp = QUEX_NAME(map_token_id_to_name)(self.id); */
-
             tmp += " '" + QUEX_NAME(lexeme_to_pretty_char)(self.text) + "'";
-
             return tmp;
         }
    }
 
    take_text {
-        /* It cannot be assumed that the lexeme is zero terminated. */
+       /* It cannot be assumed that the lexeme is zero terminated. */
        const QUEX_TYPE_LEXATOM* B = (const uint8_t*)Begin;
-        __quex_assert(End >= Begin);
-        self.text.assign(B, (size_t)(End-Begin));
+       __quex_assert(End >= Begin);
+       self.text.assign(B, (size_t)(End-Begin));
 
-        printf("Lexical FSM Receives:\n");
-        printf("   '%s'\n", Begin);
-        return true;
+       printf("Lexical FSM Receives:\n");
+       printf("   '%s'\n", Begin);
    }
 
-   repetition_set {
-       self.number = N;
-   }
-
-   repetition_get {
-       return self.number;
-   }
+   repetition_n = number;
 
    footer {
         inline std::ostream&

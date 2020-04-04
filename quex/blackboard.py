@@ -52,7 +52,6 @@ standard_incidence_db = {
     "on_indent":               (E_IncidenceIDs.INDENTATION_INDENT,  "On opening indentation."),
     "on_nodent":               (E_IncidenceIDs.INDENTATION_NODENT,  "On same indentation."),
     "on_dedent":               (E_IncidenceIDs.INDENTATION_DEDENT,  "On closing indentation'."),
-    "on_n_dedent":             (E_IncidenceIDs.INDENTATION_N_DEDENT, "On closing indentation'."),
     "on_indentation_misfit":   (E_IncidenceIDs.INDENTATION_MISFIT,   "Closing indentation on non-border."),
     "on_indentation_bad":      (E_IncidenceIDs.INDENTATION_BAD,     "On bad character in indentation."),
     "on_indentation":          (E_IncidenceIDs.INDENTATION_HANDLER, "General Indentation Handler."),
@@ -70,7 +69,7 @@ standard_incidence_db = {
 }
 
 def standard_incidence_db_get_event_handler(IncidenceId):
-    for name, entry in standard_incidence_db.iteritems():
+    for name, entry in standard_incidence_db.items():
         if entry[0] == IncidenceId: return name
     return None
 
@@ -178,7 +177,7 @@ fragment_db = {
     "memento_unpack": "memento_unpack_extension",
 }
 
-all_section_title_list = ["start", "define", "token", "mode", "repeated_token", "token_type" ] + fragment_db.keys()
+all_section_title_list = ["start", "define", "token", "mode", "repeated_token", "token_type" ] + list(fragment_db.keys())
 
 #-----------------------------------------------------------------------------------------
 # shorthand_db: user defined names for regular expressions.

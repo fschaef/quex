@@ -47,32 +47,32 @@ from   quex.constants                import E_StateIndices
 
 
 if "--hwut-info" in sys.argv:
-    print "Combine Simple"
-    print "CHOICES: plain, recursive, distinguished;"
+    print("Combine Simple")
+    print("CHOICES: plain, recursive, distinguished;")
     sys.exit(0)
 
 if "plain" in sys.argv:
     def transition_map_for_state(i):
-        return [ (Interval(10), 100L) ]
+        return [ (Interval(10), 100) ]
 
 elif "recursive" in sys.argv:
     def transition_map_for_state(i):
-        return [ (Interval(10), long(i)) ]
+        return [ (Interval(10), int(i)) ]
 
 elif "distinguished" in sys.argv:
     def transition_map_for_state(i):
-        return [ (Interval(10), long(1000 + i)) ]
+        return [ (Interval(10), int(1000 + i)) ]
 
 # FSM_State-s: The base.
 analyzer = get_Analyzer( 
     [ 
         # (StateIndex, TransitionMap)
-        (long(i), transition_map_for_state(long(i))) 
-        for i in xrange(5)
+        (int(i), transition_map_for_state(int(i))) 
+        for i in range(5)
     ]
 )
 
-s = [ analyzer.state_db[i] for i in xrange(5) ]
+s = [ analyzer.state_db[i] for i in range(5) ]
 
 # (1) FSM + FSM -> Template
 t01     = combine(analyzer, s[0], s[1], "0", "1")

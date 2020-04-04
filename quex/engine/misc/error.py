@@ -1,11 +1,11 @@
 from   quex.engine.misc.tools      import typed
 import quex.engine.misc.similarity as     similarity
+from   quex.engine.misc.unistream  import UniStreamBase
 from   quex.input.code.base        import SourceRef, SourceRef_VOID
 
-from   StringIO import StringIO
+from   io import StringIO, TextIOWrapper 
 
 import time
-import types
 import sys
 import os
 
@@ -14,13 +14,13 @@ def specify_setup_object(TheSetup):
     global __reference_to_setup 
     __reference_to_setup = TheSetup
 
-@typed(Fh_or_Sr=(types.IntType, SourceRef, types.FileType, StringIO), Prefix=str)
+@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, StringIO, UniStreamBase), Prefix=str)
 def warning(ErrMsg, Fh_or_Sr=-1, Prefix="", SuppressCode=None):
     log(ErrMsg, Fh_or_Sr, DontExitF=True, WarningF=True, NoteF=False, SuppressCode=SuppressCode)
 
-@typed(Fh_or_Sr=(types.IntType, SourceRef, types.FileType, StringIO), DontExitF=bool)
+@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, StringIO, UniStreamBase), DontExitF=bool)
 def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=False, SuppressCode=None):
-    # Fh_or_Sr        = filehandle [1] or filename [2]
+    # Fh_or_Sr  = filehandle [1] or filename [2]
     # LineN     = line_number of error
     # DontExitF = True then no exit from program
     #           = False then total exit from program
@@ -45,8 +45,10 @@ def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=F
         sr = Fh_or_Sr
     elif hasattr(Fh_or_Sr, "reference_sr"):
         sr = SourceRef.from_FileHandle_and_Reference(Fh_or_Sr)
-    elif isinstance(Fh_or_Sr, (types.FileType, StringIO)):
+    elif isinstance(Fh_or_Sr, (TextIOWrapper, UniStreamBase)):
         sr = SourceRef.from_FileHandle(Fh_or_Sr)
+    elif isinstance(Fh_or_Sr, (StringIO)):
+        sr = SourceRef.from_CommandLine()
     else:
         assert False
 
@@ -60,17 +62,17 @@ def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=F
         
     if ErrMsg:
         for line in ErrMsg.splitlines():
-            print prefix + ": %s" % line
+            print(prefix + ": %s" % line)
 
     if SuppressCode is not None:
-        print prefix + ": ('--suppress %s' to avoid this message)" % SuppressCode
+        print(prefix + ": ('--suppress %s' to avoid this message)" % SuppressCode)
 
     if not DontExitF: sys.exit(-1)  # Here, sys.exit(-1) is accepted
 
 def note(Text, Sr, MorePrefix=""):
     prefix = __SourceRef_to_string(Sr)
     for line in Text.splitlines():
-        print prefix + ":%s %s" % (MorePrefix, line)
+        print(prefix + ":%s %s" % (MorePrefix, line))
 
 def __SourceRef_to_string(Sr, Prefix=None):
     if Sr == -1:
@@ -119,7 +121,7 @@ def log_file_not_found(FileName, Comment="", FH=-1):
     verify_word_in_list(FileName, files_in_directory, 
                         "File '%s' %snot found%s" % (FileName, comment, suffix), FH)
     
-@typed(Fh_or_Sr=(types.IntType, SourceRef, types.FileType, StringIO), WordList=(dict, list, tuple, set))
+@typed(Fh_or_Sr=(int, SourceRef, TextIOWrapper, UniStreamBase, StringIO), WordList=(dict, list, tuple, set))
 def verify_word_in_list(Word, WordList, Comment, Fh_or_Sr=-1, ExitF=True, SuppressCode=None):
     """FH, and LineN work exactly the same as for error.log(...)"""
 
@@ -136,9 +138,9 @@ def verify_word_in_list(Word, WordList, Comment, Fh_or_Sr=-1, ExitF=True, Suppre
 
     position_known_f = False
     if type(WordList) == dict:
-        word_list = WordList.keys()
+        word_list = list(WordList.keys())
     elif WordList[0].__class__.__name__ == "UserCodeFragment":
-        word_list        = map(lambda x: x.get_code(), WordList)
+        word_list        = [x.get_code() for x in WordList]
         position_known_f = True
     else:
         word_list        = WordList
@@ -184,6 +186,7 @@ __insight_ref_str    = ""
 __insight_time_begin = None
 
 def insight(Msg):
+    # TODO: Is this function supposed to to something?
     global __reference_to_setup
     global __insight_ref_str
     global __insight_time_begin 
@@ -192,7 +195,6 @@ def insight(Msg):
 
     if not __reference_to_setup.insight_f: return
 
-    time_sec = time.time() - __insight_time_begin
+    #time_sec = time.time() - __insight_time_begin
     #memory = 4711 # psutils.memory_usage()
-    print "%5is  %s%s" % (time_sec, __insight_ref_str, Msg)
 

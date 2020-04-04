@@ -83,11 +83,11 @@ class FSM:
         # (*) Prepare FSM_State Objects
         self.__state_db.update(
             (state_index, self.prepare_state(state, state_index, OnBeforeEntry))
-            for state_index, state in sorted(SM.states.iteritems(), key=itemgetter(0))
+            for state_index, state in sorted(iter(SM.states.items()), key=itemgetter(0))
         )
 
         self.__mega_state_list          = []
-        self.__non_mega_state_index_set = set(state_index for state_index in SM.states.iterkeys())
+        self.__non_mega_state_index_set = set(state_index for state_index in SM.states.keys())
 
     def add_mega_states(self, MegaStateList):
         """Add MegaState-s into the analyzer and remove the states which are 
@@ -99,7 +99,7 @@ class FSM:
                 self.remove_state(state_index)
 
         self.__mega_state_list          = MegaStateList
-        self.__non_mega_state_index_set = set(self.__state_db.iterkeys())
+        self.__non_mega_state_index_set = set(self.__state_db.keys())
 
         self.__state_db.update(
            (mega_state.index, mega_state) for mega_state in MegaStateList
@@ -136,7 +136,7 @@ class FSM:
         return self._from_db
 
     def iterable_target_state_indices(self, StateIndex):
-        for i in sorted(self.__state_db[StateIndex].map_target_index_to_character_set.iterkeys()):
+        for i in sorted(self.__state_db[StateIndex].map_target_index_to_character_set.keys()):
             yield i
         yield None
 
@@ -198,12 +198,12 @@ class FSM:
     def prepare_DoorIDs(self):
         """Assign DoorID-s to transition actions and relate transitions to DoorID-s.
         """
-        for si, state in sorted(self.__state_db.iteritems(), key=itemgetter(0)):
+        for si, state in sorted(iter(self.__state_db.items()), key=itemgetter(0)):
             state.entry.categorize(state.index)
 
         self.drop_out.entry.categorize(E_StateIndices.DROP_OUT)
 
-        for si, state in sorted(self.__state_db.iteritems(), key=itemgetter(0)):
+        for si, state in sorted(iter(self.__state_db.items()), key=itemgetter(0)):
             assert state.transition_map is not None
             state.transition_map = state.transition_map.relate_to_DoorIDs(self, state.index)
 
@@ -255,7 +255,7 @@ class FSM:
         """
         if not self.__engine_type.is_FORWARD(): 
             return False
-        for entry in itertools.imap(lambda x: x.entry, self.__state_db.itervalues()):
+        for entry in map(lambda x: x.entry, iter(self.__state_db.values())):
             if entry.has_command(E_Op.Accepter): return True
         return False
 
@@ -263,7 +263,7 @@ class FSM:
         return StateIndex == self.init_state_index and self.engine_type.is_FORWARD()     
                 
     def __iter__(self):
-        for x in self.__state_db.values():
+        for x in list(self.__state_db.values()):
             yield x
 
     def __repr__(self):
@@ -276,6 +276,6 @@ class FSM:
                 side_info = max(trigger_set.size() for trigger_set, t in X.transition_map)
             return (len(X.transition_map), side_info, X.index)
 
-        txt = [ repr(state) for state in sorted(self.__state_db.itervalues(), key=order) ]
+        txt = [ repr(state) for state in sorted(iter(self.__state_db.values()), key=order) ]
         return "".join(txt)
 

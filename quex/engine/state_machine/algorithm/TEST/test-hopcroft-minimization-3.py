@@ -14,31 +14,31 @@ import quex.engine.state_machine.algorithm.hopcroft_minimization as hopcroft
 import quex.engine.state_machine.check.identity as identity_checker
 
 if "--hwut-info" in sys.argv:
-    print "DFA: Hopcroft optimization III (state machine combination) "
-    print "CHOICES: NEW, ADAPT;"
+    print("DFA: Hopcroft optimization III (state machine combination) ")
+    print("CHOICES: NEW, ADAPT;")
     sys.exit(0)
 
 if   "NEW"   in sys.argv: CreateNewStateMachineF=True
 elif "ADAPT" in sys.argv: CreateNewStateMachineF=False
 else:
-    print "Require command line arguments: '--hwut-info', 'NEW', or 'ADAPT'"
+    print("Require command line arguments: '--hwut-info', 'NEW', or 'ADAPT'")
     sys.exit(-1)
 
 test_i = 0
 def test(sm, txt):
     global test_i
     backup_sm = deepcopy(sm)
-    print "_______________________________________________________________________________"
-    print ("(%i)" % test_i),
-    print txt
+    print("_______________________________________________________________________________")
+    print(("(%i)" % test_i), end=' ')
+    print(txt)
     optimal_sm = hopcroft.do(sm, CreateNewStateMachineF=CreateNewStateMachineF)
-    print optimal_sm
+    print(optimal_sm)
     test_i += 1
     orphan_state_index_list = optimal_sm.get_orphaned_state_index_list()
     if len(orphan_state_index_list) != 0:
-        print "ERROR: orphan states found = ", orphan_state_index_list
+        print("ERROR: orphan states found = ", orphan_state_index_list)
     if identity_checker.do(backup_sm, optimal_sm) == False:
-        print "ERROR: state machines not equivalent"
+        print("ERROR: state machines not equivalent")
 
 txt = """
 00000() 

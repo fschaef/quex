@@ -115,13 +115,7 @@ token_type {
         return false;      
    }
 
-   repetition_set {
-       self.number = N;
-   }
-
-   repetition_get {
-       return self.number;
-   }
+   repetition_n = number;
 
    footer {
         inline std::ostream&

@@ -7,10 +7,10 @@
 Sequential Data Streams
 =======================
 
-This section delivers precise definitions to be used in this text for the terms
-grapheme, glyph, character, letter, code point, code unit, and buffer element
-type. This shall provide a solid basis of discussion, since those terms often
-have slightly different meanings in different fields of science.
+This section delivers precise definitions for the terms grapheme, glyph,
+character, letter, code point, code unit, and buffer element type. This
+shall serve as a solid basis of discussion, since those terms often have
+slightly different meanings in different fields of science.
 
 Grapheme:
     A minimally distinctive unit of writing in the context of a particular 
@@ -22,8 +22,8 @@ Grapheme:
 .. |nbsp|   unicode:: U+00A0 .. NO-BREAK SPACE
 
 Glyph:
-    An graphical representation of a grapheme. This may include a specification
-    of font, slant, and style.
+    An graphical representation of a grapheme. This may include a 
+    specification of font, slant, and style.
 
 Code Point:
     A numeric value representing a grapheme. Unicode :cite:`Unicode2015` 
@@ -71,9 +71,9 @@ also use the term 'lexatom size' indicating how many bytes a lexatom requires
 to occupy.
 
 At a time, when there was only ASCII :cite:`Standard2018cs50` encoded text, the
-letter 'A', i.e.  the code point 65, was repesented by a single code unit,
+letter 'A', i.e.  the code point 65, was represented by a single code unit,
 namely 65, and it was stored in a single byte. A graphics chip might have
-directly displayed a pixelized glyph of 'A' when 65 was stored in a byte of its
+directly displayed a pixel-ized glyph of 'A' when 65 was stored in a byte of its
 memory region.  In this context, phrases such as '*a lexical analyzer iterates
 over bytes*' or '*the state machine triggers on the letter A*', made sense,
 indeed.  However, in a general context of arbitrary writing systems and

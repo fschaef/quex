@@ -14,7 +14,7 @@ from   quex.blackboard import setup as Setup
 Setup.normalize_f = True
 
 if "--hwut-info" in sys.argv:
-    print "Plot: Backward Detector (for pseudo-ambiguous post context)."
+    print("Plot: Backward Detector (for pseudo-ambiguous post context).")
     sys.exit(0)
 
 pattern = regex.do("a(((b+ee(fe)*)+(b+cd)?)|(b+cd))/bbb(cb)*(eebc)?de", {}).finalize(None)
@@ -29,12 +29,12 @@ my_plotter = plotter.Generator(mode)
 my_plotter.do()
 
 # HWUT consideres '##' as comment
-file_name_bipd = my_plotter.file_name_bipd_db.values()[0]
+file_name_bipd = list(my_plotter.file_name_bipd_db.values())[0]
 for line in open(file_name_bipd).readlines(): # .replace("#", "##")
     if line.find("digraph") != -1:
-        print "digraph state_machine {"
+        print("digraph state_machine {")
     else:
-        print "%s" % line,
+        print("%s" % line, end=' ')
 
 os.remove("test-plot.dot")
 os.remove(file_name_bipd)

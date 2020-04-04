@@ -13,6 +13,5 @@
 [OK]      on_indentation_misfit
 [OK]      on_load_failure
 [OK]      on_match
-[OK]      on_n_dedent
 [OK]      on_nodent
 [OK]      on_skip_range_open

@@ -18,7 +18,7 @@ comment_deleter_re   = re.compile(r"#[^\n]*")
 
 def open_data_base_file(Filename):
     try: 
-        fh = open(unicode_db_directory + "/" + Filename, "rb")
+        fh = open(unicode_db_directory + "/" + Filename, "r")
     except:
         error.log("Fatal---Unicode Database File '%s' not found!\n" % Filename + \
                   "QUEX_PATH='%s'\n" % QUEX_PATH + \
@@ -44,7 +44,7 @@ def parse_table(Filename, IntervalColumnList=[], NumberColumnList=[], NumberList
             continue
 
         # append content to record set
-        cells = map(lambda x: x.strip(), line.split(";"))
+        cells = [x.strip() for x in line.split(";")]
 
         for i in IntervalColumnList:
             fields = cells[i].split("..")    # range: value0..value1
@@ -113,7 +113,7 @@ def convert_table_to_associative_map(table, ValueColumnIdx, ValueType, KeyColumn
 
     # if the content was a number set, it might be simplified, try it.
     if ValueType == "NumberSet":
-        for key, number_set in db.items():
+        for key, number_set in list(db.items()):
             number_set.clean()
 
     return db
@@ -198,19 +198,19 @@ class PropertyInfo:
 
         adapted_value = Value.replace(" ", "_")
 
-        if   self.code_point_db.has_key(adapted_value): 
+        if   adapted_value in self.code_point_db: 
             # 'value' is present as name in the code point database
             value = adapted_value
 
-        elif Value in self.alias_to_name_map.keys():
+        elif Value in list(self.alias_to_name_map.keys()):
             # 'value' is present as alias in code pointer database
             value = self.alias_to_name_map[adapted_value]
 
-        elif Value in self.alias_to_alias_combination_db.keys():
+        elif Value in list(self.alias_to_alias_combination_db.keys()):
             # 'value' is present as a combination of aliases
             value = get_value_combination(adapted_value)
 
-        elif self.name_to_alias_map.has_key(adapted_value):
+        elif adapted_value in self.name_to_alias_map:
             # The value was a combination of values
             value = get_value_combination(self.name_to_alias_map[adapted_value])
 
@@ -312,7 +312,7 @@ class PropertyInfo:
                         "Canonical_Combining_Class": "extracted/DerivedCombiningClass.txt",
                     }[self.name]
             except:
-                print "warning: no database file for property `%s'." % self.name
+                print("warning: no database file for property `%s'." % self.name)
                 return
 
             self.code_point_db = load_db(filename, "NumberSet", 0, 1)
@@ -324,13 +324,13 @@ class PropertyInfo:
         if self.code_point_db is None:
             self.init_code_point_db()
 
-        the_list = self.code_point_db.keys()
+        the_list = sorted(self.code_point_db.keys())
         n = min(len(the_list), MaxN)
         selection = the_list[:n]
         selection.sort()
 
         txt = ""
-        alias_name_pair_list = self.alias_to_name_map.items()
+        alias_name_pair_list = list(self.alias_to_name_map.items())
         for element in selection:
             if element == "": continue
             txt += OpeningBracket + element 
@@ -347,7 +347,7 @@ class PropertyInfo:
 
     def get_wildcard_value_matches(self, WildCardValue):
         """Does not consider value aliases!"""
-        value_candidates = self.code_point_db.keys()
+        value_candidates = list(self.code_point_db.keys())
         match_value_list = fnmatch.filter(value_candidates, WildCardValue)
         match_value_list.sort()
         # No need to decouple, match_value_list is generated new for each call.
@@ -376,9 +376,9 @@ class PropertyInfoDB:
     def __getitem__(self, PropertyName):
         if self.db == {}: self.init_db()
 
-        if PropertyName in self.db.keys(): 
+        if PropertyName in list(self.db.keys()): 
             return self.db[PropertyName]
-        elif PropertyName in self.property_name_to_alias_map.keys():
+        elif PropertyName in list(self.property_name_to_alias_map.keys()):
             return self.db[self.property_name_to_alias_map[PropertyName]]
         else: 
             return None # "<unknown property or alias '%s'>" % PropertyName
@@ -453,7 +453,7 @@ class PropertyInfoDB:
             line = comment_deleter_re.sub("", line)
             if line.isspace() or line == "": continue
             # append content to record set
-            fields = map(lambda x: x.strip(), line.split(";"))
+            fields = [x.strip() for x in line.split(";")]
             property_alias = fields[0]
             property_name  = fields[1]
 
@@ -478,7 +478,7 @@ class PropertyInfoDB:
             # The 'General Category' property is different, in the sense that
             # important information may be stored in comments.
             if property_alias == "gc" and row[-1] is not None:
-                combination = map(lambda x: x.strip(), row[-1].split("|"))
+                combination = [x.strip() for x in row[-1].split("|")]
                 property_info.alias_to_alias_combination_db[property_value_alias] = combination
                 property_info.name_to_alias_map[property_value]                   = property_value_alias
             else:
@@ -488,9 +488,9 @@ class PropertyInfoDB:
         # property descriptions working with 'property names'
         db = load_db(DB_Filename, "NumberSet", 0, 1)
 
-        for key, number_set in db.items():
+        for key, number_set in list(db.items()):
 
-            if self.property_name_to_alias_map.has_key(key): 
+            if key in self.property_name_to_alias_map: 
                 property_name_alias = self.property_name_to_alias_map[key]
             else:
                 property_name_alias = key
@@ -523,7 +523,7 @@ class PropertyInfoDB:
 
         def convert(Property, ValueAlias):
             """Convert specified ValueAlias to Value of the given property."""
-            if Property.alias_to_name_map.has_key(ValueAlias):
+            if ValueAlias in Property.alias_to_name_map:
                 return Property.alias_to_name_map[ValueAlias]
             return ValueAlias
 
@@ -568,23 +568,23 @@ class PropertyInfoDB:
         if self.db["na"].code_point_db is None:
             self.load_UnicodeData()
         if len(self.__code_point_to_name_db) == 0:
-            for key, value in self.db["na"].code_point_db.items():
+            for key, value in list(self.db["na"].code_point_db.items()):
                 self.__code_point_to_name_db[value] = key
-            for key, value in self.db["na1"].code_point_db.items():
-                if self.__code_point_to_name_db.has_key(value): continue
+            for key, value in list(self.db["na1"].code_point_db.items()):
+                if value in self.__code_point_to_name_db: continue
                 self.__code_point_to_name_db[value] = key
 
         return self.__code_point_to_name_db.get(CodePoint, "UCS 0x%06X" % CodePoint)
 
     def get_property_descriptions(self):
-        item_list = self.db.items()
+        item_list = list(self.db.items())
 
-        L  = max(map(lambda property: len(property.name), self.db.values()))
-        La = max(map(lambda property: len(property.alias), self.db.values()))
-        Lt = max(map(lambda property: len(property.type), self.db.values()))
+        L  = max([len(property.name) for property in list(self.db.values())])
+        La = max([len(property.alias) for property in list(self.db.values())])
+        Lt = max([len(property.type) for property in list(self.db.values())])
 
         txt = "# Abbreviation, Name, Type\n"
-        item_list.sort(lambda a, b: cmp(a[0], b[0]))
+        item_list.sort(key=lambda x: x[0]) 
         for key, property in item_list:
             txt += "%s, %s%s, %s%s" % \
                     (property.alias, " " * (La - len(property.alias)),
@@ -602,8 +602,8 @@ class PropertyInfoDB:
         if self.db == {}:
             self.init_db()
 
-        alias_list = self.db.keys()
-        alias_list.sort(lambda a, b: cmp(self.db[a], self.db[b]))
+        alias_list = list(self.db.keys())
+        alias_list.sort(key=lambda x: self.db[x])
 
         txt = []
         for alias in sorted(alias_list):
@@ -616,8 +616,8 @@ class PropertyInfoDB:
     def get_property_name_list(self, BinaryOnlyF=False):
         if self.db == {}: self.init_db()
 
-        alias_list = self.db.keys()
-        alias_list.sort(lambda a, b: cmp(self.db[a], self.db[b]))
+        alias_list = list(self.db.keys())
+        alias_list.sort(key=lambda x: self.db[x].name)
 
         result = copy(alias_list)
         result.extend(
@@ -631,13 +631,13 @@ class PropertyInfoDB:
         binary_property_list     = []
         non_binary_property_list = []
 
-        for property in self.db.values():
+        for property in list(self.db.values()):
             if property.type == "Binary": binary_property_list.append(property)
             else:                         non_binary_property_list.append(property)
 
 
         def list_to_string(the_list):
-            the_list.sort(lambda a, b: cmp(a.name, b.name))
+            the_list.sort(key=lambda x: x.name)
             txt = ""
             for property in the_list:
                 txt += property.name + "(%s), " % property.alias
@@ -684,7 +684,7 @@ if __name__ == "__main__":
     ################################################################################
     # NOTE: Do not delete this. It is used to generate documentation automatically.
     ################################################################################
-    print ucs_property_db.get_documentation()
+    print(ucs_property_db.get_documentation())
 
     # print ucs_property_db.db["bc"].get_value_list_help()
     # print ucs_property_db.get_character_set("Block",  "Arabic")

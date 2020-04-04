@@ -1,24 +1,31 @@
-## state machine =  init-state = 30L
+## state machine =  init-state = 30
+00030 
+     == a ==> 00031
+    
+00031 
+     == b ==> 00032
+     == d ==> 00033
+    
 00032 
-     == 'c' ==> 00033
+     == c ==> 00033
     
 00033 
-     == 'e' ==> 00034
+     == e ==> 00034
     
 00034 A
      ==<epsilon>==> 00040
 00035 
-     == 'a' ==> 00036
+     == a ==> 00036
     
 00036 
-     == 'b' ==> 00037
-     == 'd' ==> 00038
+     == b ==> 00037
+     == d ==> 00038
     
 00037 
-     == 'c' ==> 00038
+     == c ==> 00038
     
 00038 
-     == 'e' ==> 00039
+     == e ==> 00039
     
 00039 
      ==<epsilon>==> 00035, 00041
@@ -26,16 +33,9 @@
      ==<epsilon>==> 00035, 00041
 00041 A
     
-00030 
-     == 'a' ==> 00031
-    
-00031 
-     == 'b' ==> 00032
-     == 'd' ==> 00033
-    
 
 ## compute epsilon closures of all states:
-state =  34 epsilon-closure =  [34L, 35L, 40L, 41L]
-state =  39 epsilon-closure =  [35L, 39L, 41L]
-state =  40 epsilon-closure =  [35L, 40L, 41L]
-## normal epsilon closures =  [30L, 31L, 32L, 33L, 35L, 36L, 37L, 38L, 41L]
+state =  34 epsilon-closure =  [34, 35, 40, 41]
+state =  39 epsilon-closure =  [35, 39, 41]
+state =  40 epsilon-closure =  [35, 40, 41]
+## normal epsilon closures =  [30, 31, 32, 33, 35, 36, 37, 38, 41]

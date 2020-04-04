@@ -1,24 +1,24 @@
 ---------------------------------------------------------
 core pattern            = "xy"+
 post condition pattern  = "xy"+
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == 'x' ==> 00001
+     == x ==> 00001
     
 00001 
-     == 'y' ==> 00002
+     == y ==> 00002
     
 00002 A
-     == 'x' ==> 00001
+     == x ==> 00001
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == 'x' ==> 00001
+     == x ==> 00001
     
 00001 
-     == 'y' ==> 00002
+     == y ==> 00002
     
 00002 A
     
@@ -26,22 +26,22 @@ init-state = 0L
 ---------------------------------------------------------
 core pattern            = (xy)+
 post condition pattern  = (xy)*z
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == 'x' ==> 00001
-     == 'z' ==> 00002
+     == x ==> 00001
+     == z ==> 00002
     
 00001 
-     == 'y' ==> 00000
+     == y ==> 00000
     
 00002 A
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == 'x' ==> 00001
-     == 'z' ==> 00002
+     == x ==> 00001
+     == z ==> 00002
     
 00001 
     
@@ -51,24 +51,24 @@ init-state = 0L
 ---------------------------------------------------------
 core pattern            = w(xy)*
 post condition pattern  = (xy)+
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == 'x' ==> 00001
+     == x ==> 00001
     
 00001 
-     == 'y' ==> 00002
+     == y ==> 00002
     
 00002 A
-     == 'x' ==> 00001
+     == x ==> 00001
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == 'x' ==> 00001
+     == x ==> 00001
     
 00001 
-     == 'y' ==> 00002
+     == y ==> 00002
     
 00002 A
     
@@ -76,22 +76,22 @@ init-state = 0L
 ---------------------------------------------------------
 core pattern            = w(xy)+
 post condition pattern  = (xy)*z
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == 'x' ==> 00001
-     == 'z' ==> 00002
+     == x ==> 00001
+     == z ==> 00002
     
 00001 
-     == 'y' ==> 00000
+     == y ==> 00000
     
 00002 A
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == 'x' ==> 00001
-     == 'z' ==> 00002
+     == x ==> 00001
+     == z ==> 00002
     
 00001 
     
@@ -101,30 +101,30 @@ init-state = 0L
 ---------------------------------------------------------
 core pattern            = w(xy)*
 post condition pattern  = (xy)+z
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == 'x' ==> 00001
+     == x ==> 00001
     
 00001 
-     == 'y' ==> 00002
+     == y ==> 00002
     
 00002 
-     == 'x' ==> 00001
-     == 'z' ==> 00003
+     == x ==> 00001
+     == z ==> 00003
     
 00003 A
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == 'x' ==> 00001
+     == x ==> 00001
     
 00001 
-     == 'y' ==> 00002
+     == y ==> 00002
     
 00002 
-     == 'z' ==> 00003
+     == z ==> 00003
     
 00003 A
     
@@ -132,166 +132,166 @@ init-state = 0L
 ---------------------------------------------------------
 core pattern            = "xy"+
 post condition pattern  = ("ab"|"xy")+
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == 'a' ==> 00001
-     == 'x' ==> 00003
+     == a ==> 00001
+     == x ==> 00003
     
 00001 
-     == 'b' ==> 00002
+     == b ==> 00002
     
 00002 A
-     == 'a' ==> 00001
-     == 'x' ==> 00003
+     == a ==> 00001
+     == x ==> 00003
     
 00003 
-     == 'y' ==> 00002
+     == y ==> 00002
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == 'a' ==> 00001
-     == 'x' ==> 00003
+     == a ==> 00001
+     == x ==> 00003
     
 00001 
-     == 'b' ==> 00002
+     == b ==> 00002
     
 00002 A
-     == 'a' ==> 00001
+     == a ==> 00001
     
 00003 
-     == 'y' ==> 00002
+     == y ==> 00002
     
 
 ---------------------------------------------------------
 core pattern            = "xy"+
 post condition pattern  = ("abc")|((x[a-z])+z)
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == 'a' ==> 00001
-     == 'x' ==> 00004
+     == a ==> 00001
+     == x ==> 00004
     
 00001 
-     == 'b' ==> 00002
+     == b ==> 00002
     
 00002 
-     == 'c' ==> 00003
+     == c ==> 00003
     
 00003 A
     
 00004 
-     == ['a', 'z'] ==> 00005
+     == [a, z] ==> 00005
     
 00005 
-     == 'x' ==> 00004
-     == 'z' ==> 00003
+     == x ==> 00004
+     == z ==> 00003
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == 'a' ==> 00001
-     == 'x' ==> 00004
+     == a ==> 00001
+     == x ==> 00004
     
 00001 
-     == 'b' ==> 00002
+     == b ==> 00002
     
 00002 
-     == 'c' ==> 00003
+     == c ==> 00003
     
 00003 A
     
 00004 
-     == ['a', 'z'] ==> 00005
+     == [a, z] ==> 00005
     
 00005 
-     == 'z' ==> 00003
+     == z ==> 00003
     
 
 ---------------------------------------------------------
 core pattern            = "xy"+
 post condition pattern  = ("abc")|(([a-z]y)+z)
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == 'a' ==> 00001
-     == ['b', 'z'] ==> 00005
+     == a ==> 00001
+     == [b, z] ==> 00005
     
 00001 
-     == 'b' ==> 00002
-     == 'y' ==> 00004
+     == b ==> 00002
+     == y ==> 00004
     
 00002 
-     == 'c' ==> 00003
+     == c ==> 00003
     
 00003 A
     
 00004 
-     == ['a', 'y'] ==> 00005
-     == 'z' ==> 00006
+     == [a, y] ==> 00005
+     == z ==> 00006
     
 00005 
-     == 'y' ==> 00004
+     == y ==> 00004
     
 00006 A
-     == 'y' ==> 00004
+     == y ==> 00004
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == 'a' ==> 00001
-     == ['b', 'z'] ==> 00005
+     == a ==> 00001
+     == [b, z] ==> 00005
     
 00001 
-     == 'b' ==> 00002
-     == 'y' ==> 00004
+     == b ==> 00002
+     == y ==> 00004
     
 00002 
-     == 'c' ==> 00003
+     == c ==> 00003
     
 00003 A
     
 00004 
-     == ['a', 'w'], 'y' ==> 00005
-     == 'z' ==> 00006
+     == [a, w], y ==> 00005
+     == z ==> 00006
     
 00005 
-     == 'y' ==> 00004
+     == y ==> 00004
     
 00006 A
-     == 'y' ==> 00004
+     == y ==> 00004
     
 
 ---------------------------------------------------------
 core pattern            = (hey)+
 post condition pattern  = (he[y]?)+
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == 'h' ==> 00001
+     == h ==> 00001
     
 00001 
-     == 'e' ==> 00002
+     == e ==> 00002
     
 00002 A
-     == 'h' ==> 00001
-     == 'y' ==> 00003
+     == h ==> 00001
+     == y ==> 00003
     
 00003 A
-     == 'h' ==> 00001
+     == h ==> 00001
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == 'h' ==> 00001
+     == h ==> 00001
     
 00001 
-     == 'e' ==> 00002
+     == e ==> 00002
     
 00002 A
-     == 'h' ==> 00001
-     == 'y' ==> 00003
+     == h ==> 00001
+     == y ==> 00003
     
 00003 A
     
@@ -299,18 +299,18 @@ init-state = 0L
 ---------------------------------------------------------
 core pattern            = (.)+a
 post condition pattern  = (.)+
-post condition sm =  init-state = 0L
+post condition sm =  init-state = 0
 00000 
-     == [-oo, '\t'], ['\v', oo] ==> 00001
+     == [-oo, \t], [\v, oo] ==> 00001
     
 00001 A
-     == [-oo, '\t'], ['\v', oo] ==> 00001
+     == [-oo, \t], [\v, oo] ==> 00001
     
 
 philosophical cut (in post condition) = 
-init-state = 0L
+init-state = 0
 00000 
-     == [-oo, '\t'], ['\v', oo] ==> 00001
+     == [-oo, \t], [\v, oo] ==> 00001
     
 00001 A
     

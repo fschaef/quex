@@ -115,8 +115,8 @@ pattern_db = {
 
 if __name__ == "__main__":
     if "--hwut-info" in sys.argv:
-        print "Track Analysis: Single Pattern Checks;"
-        print choice_str
+        print("Track Analysis: Single Pattern Checks;")
+        print(choice_str)
         sys.exit()
 
     stem_and_branches._unit_test_deactivate_branch_pruning_f = True

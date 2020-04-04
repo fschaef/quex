@@ -24,28 +24,28 @@ def get_section(Name, Prefix, LetterList):
     seq = get_sequence(LetterList)
     random.shuffle(seq)
 
-    print "%s{" % Name
+    print("%s{" % Name)
     for line in seq:
         position += 1
         line = line.replace("_position", "_position_%03i" % position)
-        print "   %s%s" % (Prefix, line)
-    print "}"
+        print("   %s%s" % (Prefix, line))
+    print("}")
 
-print "token_type {"
-print "take_text {}"
-print "constructor {}"
-print "destructor {}"
+print("token_type {")
+print("take_text {}")
+print("constructor {}")
+print("destructor {}")
 # get_section("distinct ", "", "ABCD")
 get_section("distinct ", "", "ABCDEFGHI")
 
-print "union {"
+print("union {")
 
 get_section("", "    A_union0_", "ABCD")
 get_section("", "    B_union1_", "ABCD")
 get_section("", "    C_union2_", "ABCD")
 get_section("", "    D_union3_", "ABCD")
-print "}"
+print("}")
 
-print "}"
+print("}")
 
 # print "token { X; Y; Z; }"

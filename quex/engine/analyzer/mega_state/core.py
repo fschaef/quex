@@ -142,7 +142,7 @@ class MegaState_Entry(Entry):
                     return
             command_list.append(cmd)
 
-        for transition_id, action in self.iteritems():
+        for transition_id, action in self.items():
 
             if transition_id.target_state_index != To:
                 # This transition does not concern the state which is meant.
@@ -234,7 +234,7 @@ class StateKeyIndexDB(dict):
         """RETURNS: List of pairs (state-key, state-index) for all pairs in the 
                     ski-database. Entries are sorted by state-key.
         """
-        for state_index, key in sorted(self.__map_state_index_to_state_key.iteritems(), 
+        for state_index, key in sorted(iter(self.__map_state_index_to_state_key.items()), 
                                        key=itemgetter(1)):
             yield key, state_index
 
@@ -307,7 +307,7 @@ class MegaState(FSM_State):
     @typed(TheTransitionMap=TransitionMap)
     def __init__(self, StateIndex, TheTransitionMap, SkiDb, dial_db):
         # A 'PseudoTemplateState' does not implement a 'MegaState_Entry'.
-        assert isinstance(StateIndex, long)
+        assert isinstance(StateIndex, int)
 
         self.__entry    = MegaState_Entry(dial_db)
         FSM_State.set_index(self, StateIndex)
@@ -465,7 +465,7 @@ class MegaState(FSM_State):
         by the derived class.
         """
         # Exceptions: replaced DoorID-s. No assumptions made on those targets.
-        replaced_door_id_set = set(self.entry.transition_reassignment_db.itervalues())
+        replaced_door_id_set = set(self.entry.transition_reassignment_db.values())
         self_DoorID_drop_out = TheAnalyzer.drop_out_DoorID(self.index)
 
         # Iterate over all represented states of the MegaState
@@ -484,15 +484,15 @@ class MegaState(FSM_State):
                 #elif     target_by_state_key == self_DoorID_drop_out  \
                 elif target.drop_out_f():                         continue 
 
-                print "#original:\n"    + original_tm.get_string("hex")
-                print "#scheme:\n"      + self.transition_map.get_string("hex")
-                print "#selfDropOut:\n" + str(self_DoorID_drop_out)
-                print "#StateKey:        ", state_key
-                print "#siseq:           ", self.ski_db.state_index_sequence
-                print "#siseq[StateKey]: ", self.ski_db.state_index_sequence[state_key]
-                print "# %s: tm -> %s; scheme[%s] -> %s;" % (Interval(begin, end).get_string("hex"), 
+                print("#original:\n"    + original_tm.get_string("hex"))
+                print("#scheme:\n"      + self.transition_map.get_string("hex"))
+                print("#selfDropOut:\n" + str(self_DoorID_drop_out))
+                print("#StateKey:        ", state_key)
+                print("#siseq:           ", self.ski_db.state_index_sequence)
+                print("#siseq[StateKey]: ", self.ski_db.state_index_sequence[state_key])
+                print("# %s: tm -> %s; scheme[%s] -> %s;" % (Interval(begin, end).get_string("hex"), 
                                                              target, 
-                                                             state_key, target_by_state_key)
+                                                             state_key, target_by_state_key))
                 return False
         return True
 
@@ -505,7 +505,7 @@ class MegaState(FSM_State):
 
         # A MegaState shall not change DoorID-s of entry actions,
         # except for transitions inside the MegaState itself.
-        for transition_id, action in self.entry.iteritems():
+        for transition_id, action in self.entry.items():
             if action.door_id.state_index != self.index: continue
             assert transition_id.target_state_index in self.implemented_state_index_set()
             assert transition_id.source_state_index in self.implemented_state_index_set()

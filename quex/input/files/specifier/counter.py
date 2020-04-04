@@ -107,7 +107,7 @@ class CountActionMapFromParser_Builder(CharacterSetVsAction_BuilderBase):
     def requires_count(self):
         return True
 
-    @typed(sr=SourceRef, Identifier=(str,unicode))
+    @typed(sr=SourceRef, Identifier=(str,str))
     def specify(self, Identifier, Pattern, Count, sr):
         if Pattern is None:
             self._ca_map_builder.define_else(cc_type_db[Identifier], Count, sr)
@@ -367,7 +367,7 @@ def _read_value_specifier(fh, Keyword, Default=None):
 
     # not a number received, is it an identifier?
     variable = read_identifier(fh)
-    if   variable != "":      return variable
+    if   variable:            return variable
     elif Default is not None: return Default
 
     error.log("Missing integer or variable name after keyword '%s'." % Keyword, fh) 
@@ -427,7 +427,7 @@ def _extract_trigger_set(sr, Keyword, Pattern):
 
     transition_map = sm.get_init_state().target_map.get_map()
     assert len(transition_map) == 1
-    return transition_map.values()[0]
+    return list(transition_map.values())[0]
 
 def _check_grid_values_integer_multiples(CaMap):
     """If there are no spaces and the grid is on a homogeneous scale,
@@ -440,7 +440,7 @@ def _check_grid_values_integer_multiples(CaMap):
             return
         elif info.cc_type != E_CharacterCountType.GRID: 
             continue
-        elif type(info.value) in (str, unicode): 
+        elif type(info.value) in (str, str): 
             # If there is one single 'variable' grid value, 
             # then no assumptions can be made.
             return
@@ -457,7 +457,7 @@ def _check_grid_values_integer_multiples(CaMap):
                       "widths are multiples of %i. The grid setup %s is equivalent to\n" \
                       % (min_info.value, repr(sorted(grid_value_list))[1:-1]) + \
                       "a setup with space counts %s. Space counts are faster to compute.\n" \
-                      % repr(map(lambda x: x / min_info.value, sorted(grid_value_list)))[1:-1],
+                      % repr([x / min_info.value for x in sorted(grid_value_list)])[1:-1],
                       min_info.sr)
     return
 

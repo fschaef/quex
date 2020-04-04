@@ -10,8 +10,8 @@ from   quex.constants                                  import E_InputActions
 import help
 
 if "--hwut-info" in sys.argv:
-    print "Track Analyzis: With Post-Contexts;"
-    print "CHOICES: 3, 4, 5, 6, 7, 8, 9, 10;"
+    print("Track Analyzis: With Post-Contexts;")
+    print("CHOICES: 3, 4, 5, 6, 7, 8, 9, 10;")
     sys.exit()
 
 if   "3" in sys.argv:

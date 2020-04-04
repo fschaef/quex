@@ -32,7 +32,7 @@ import quex.engine.state_machine.edit_distance.TEST.helper    as     helper
 from   quex.engine.state_machine.TEST_help.many_shapes        import get_sm_list
 
 if "--hwut-info" in sys.argv:
-    print "Damerau-Levenshtein Automaton;"
+    print("Damerau-Levenshtein Automaton;")
     sys.exit()
 
 def vs_all(Path, N, Cs):
@@ -50,11 +50,11 @@ def match(dfa, Path):
 N = 4
 for i, dfa in enumerate(get_sm_list(NoLoopsF=True)):
     if i % 3: continue
-    print "%i" % i
+    print("%i" % i)
     cs  = dfa.get_union_of_number_sets()
     lam = pseudo_damerau.do(dfa, N, cs, cs, cs, cs, cs)
     for path in dfa.iterable_paths(1):
         assert all(match(lam, p) for p in vs_all(path, N, cs))
 
-print "<terminated %i>" % (i+1)
+print("<terminated %i>" % (i+1))
 

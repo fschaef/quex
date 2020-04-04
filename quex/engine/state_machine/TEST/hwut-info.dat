@@ -1,6 +1,6 @@
 DFA Tests
 -------------------------------------------
-*.py
+python3 *.py
 --not NOT-YET-SUPPORTED-test-count_character_n_since_newline.py 
 --not OUTDATED-*.py 
 --not __init__.py 

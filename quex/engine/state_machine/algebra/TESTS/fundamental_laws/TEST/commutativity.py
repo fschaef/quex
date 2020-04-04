@@ -8,8 +8,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test2, union, \
                                                            add_more_DFAs
 
 if "--hwut-info" in sys.argv:
-    print "Commutativity;"
-    print "HAPPY: [0-9]+;"
+    print("Commutativity;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -28,4 +28,4 @@ def commutativity(A, B):
 
 test2(commutativity)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)

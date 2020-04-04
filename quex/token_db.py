@@ -17,7 +17,7 @@ class TokenInfo:
 token_id_db = {}
 
 def get_used_token_id_set():
-    return [ token.number for token in token_id_db.itervalues() if token.number is not None ]
+    return [ token.number for token in token_id_db.values() if token.number is not None ]
 
 def token_id_db_enter(fh, TokenIdName, NumericValue=None):
     global token_id_db
@@ -54,7 +54,8 @@ token_id_implicit_list = []
 # is disabled. Otherwise, token repetition in 'token-receiving.i' is enabled
 # and the token id that can be repeated is 'token_repetition_token_id'.
 #-----------------------------------------------------------------------------------------
-token_repetition_token_id_list = ""
+token_repetition_token_id_list = []
+token_repetition_source_reference_example = None
 
 #-----------------------------------------------------------------------------------------
 # token_type_definition: Object that defines a (user defined) token class.
@@ -78,7 +79,9 @@ def support_take_text():
         return token_type_definition.take_text is not None 
 
 def support_repetition():
-    return token_repetition_token_id_list or Setup.token_class_support_repetition_f
+    global token_type_definition
+    if not token_type_definition: return False
+    else:                         return not token_type_definition.token_repetition_n_member_name.sr.is_void()
 
 def support_token_stamp_line_n():
     # Consistency with token type definition is checked in 'token_type.py'

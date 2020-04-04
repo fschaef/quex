@@ -9,12 +9,12 @@ Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "Combination: Alternative Expressions"
+    print("Combination: Alternative Expressions")
     sys.exit(0)
     
 def test(TestString):
-    print "expression    = \"" + TestString + "\""
-    print "state machine\n", core.do(TestString, {}).extract_sm()
+    print("expression    = \"" + TestString + "\"")
+    print("state machine\n", core.do(TestString, {}).extract_sm())
 
 test('"a"|"c"|"e"|"g"')
 test('"ac"|"bd"')

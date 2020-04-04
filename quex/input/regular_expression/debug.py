@@ -8,7 +8,7 @@ def __debug_print(msg, msg2="", msg3=""):
     if type(msg3) != str: msg3 = repr(msg3)
     txt = "##" + "  " * __debug_recursion_depth + msg + " " + msg2 + " " + msg3
     txt = txt.replace("\n", "\n    " + "  " * __debug_recursion_depth)
-    print txt
+    print(txt)
     
 def __debug_exit(result, stream):
     global __debug_recursion_depth
@@ -34,6 +34,6 @@ def __debug_entry(function_name, stream):
 
 def __debug_print_stream(Prefix, stream):
     pos = stream.tell()
-    print "#%s: [%s]" % (Prefix, stream.read(64).replace("\n", "\\n"))
+    print("#%s: [%s]" % (Prefix, stream.read(64).replace("\n", "\\n")))
     stream.seek(pos)    
 

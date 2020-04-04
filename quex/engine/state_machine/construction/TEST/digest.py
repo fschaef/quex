@@ -12,36 +12,39 @@ import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from   quex.engine.state_machine.core import *
-import quex.engine.state_machine.construction.parallelize           as     parallelize 
-import quex.engine.state_machine.algebra.union                      as     union
-import quex.engine.state_machine.algebra.intersection               as     intersection
-import quex.engine.state_machine.algebra.complement                 as     complement
-from   quex.engine.state_machine.check.identity                     import do as identity 
+import quex.engine.state_machine.construction.parallelize   as     parallelize 
+import quex.engine.state_machine.algebra.union              as     union
+import quex.engine.state_machine.algebra.intersection       as     intersection
+import quex.engine.state_machine.algebra.complement         as     complement
+from   quex.engine.state_machine.check.identity             import do as identity 
+# print("recursionlimit:", sys.getrecursionlimit())
+
 from   quex.engine.state_machine.algebra.TESTS.helper       import __dfa_list
 
 
 from   quex.blackboard import setup as Setup
-from   itertools import izip
+from   copy import deepcopy
+
 
 if "--hwut-info" in sys.argv:
-    print "Digest: Operations do not influence Operands;"
+    print("Digest: Operations do not influence Operands;")
     sys.exit(0)
 
 dfa_list_copy = deepcopy(__dfa_list)
 count = 0
 
 def test(Name, function):
-    print "--( %s and complement )--------" % Name
+    print("--( %s and complement )--------" % Name)
     sm = function(dfa_list_copy)
     # Ensure operation did not effect operands
-    assert all(identity(dfa0, dfa1) for dfa0, dfa1 in izip(__dfa_list, dfa_list_copy))
+    assert all(identity(dfa0, dfa1) for dfa0, dfa1 in zip(__dfa_list, dfa_list_copy))
 
     # Modify the result
-    for state in sm.states.itervalues():
+    for state in sm.states.values():
         state.target_map.clear()
 
     # Ensure that modification to result did not influence operands
-    assert all(identity(dfa0, dfa1) for dfa0, dfa1 in izip(__dfa_list, dfa_list_copy))
+    assert all(identity(dfa0, dfa1) for dfa0, dfa1 in zip(__dfa_list, dfa_list_copy))
 
     # Perform compelemt on complete
     sm_copy = deepcopy(sm)
@@ -50,17 +53,17 @@ def test(Name, function):
 
     global count
     count += len(__dfa_list)
-    print "<ok>"
+    print("<ok>")
 
 def test_complement():
-    print "--( only complement )--------"
-    for dfa, dfa_copy in izip(__dfa_list, dfa_list_copy):
+    print("--( only complement )--------")
+    for dfa, dfa_copy in zip(__dfa_list, dfa_list_copy):
         dfa_c = complement.do(dfa)
         # Ensure operation did not effect operands
         assert identity(dfa, dfa_copy) 
 
         # Modify the result
-        for state in dfa_c.states.itervalues():
+        for state in dfa_c.states.values():
             state.target_map.clear()
 
         # Ensure that modification to result did not influence operands
@@ -68,10 +71,10 @@ def test_complement():
 
         global count
         count += 1
-    print "<ok>"
+    print("<ok>")
 
 test("parallelize",  parallelize.do)
 test("intersection", intersection.do)
 test("union",        union.do)
 test_complement()
-print "<terminated %s>" % count
+print("<terminated %s>" % count)

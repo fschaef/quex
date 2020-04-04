@@ -1,16 +1,16 @@
-states machine =  init-state = 0L
+states machine =  init-state = 0
 00000 
     
 00001 
-     == 'b' ==> 00003
+     == b ==> 00003
     
 00002 
-     == 'b' ==> 00003
+     == b ==> 00003
     
 00003 
     
 
-elementary trigger sets =  [[[100L], [[98]]]]
+elementary trigger sets =  [[[100], [[98]]]]
 98 11.000000
 98 11.000000
 98 11.800000
@@ -18,19 +18,19 @@ elementary trigger sets =  [[[100L], [[98]]]]
 98 11.000000
 
 
-states machine =  init-state = 0L
+states machine =  init-state = 0
 00000 
     
 00001 
-     == ['b', 'c'] ==> 00003
+     == [b, c] ==> 00003
     
 00002 
-     == 'b' ==> 00003
+     == b ==> 00003
     
 00003 
     
 
-elementary trigger sets =  [[[100L], [[98, 99]]]]
+elementary trigger sets =  [[[100], [[98, 99]]]]
 98 11.000000
 99 11.000000
 99 11.800000

@@ -5,7 +5,7 @@
 if True: 
     REMOVE_FILES = True; 
 else:     
-    print "NOTE:> Do not remove files!;"
+    print("NOTE:> Do not remove files!;")
     REMOVE_FILES = False
 
 # Switch: Verbose debug output: 
@@ -15,7 +15,7 @@ if True: # False: # True:
     SHOW_BUFFER_LOADS_STR = ""
 else:
     REMOVE_FILES = False
-    print "NOTE:> Print transitions and do not remove files!;"
+    print("NOTE:> Print transitions and do not remove files!;")
     SHOW_TRANSITIONS_STR  = "-DQUEX_OPTION_DEBUG_SHOW_EXT "  
     SHOW_BUFFER_LOADS_STR = "-DQUEX_OPTION_DEBUG_SHOW_LOADS_EXT " \
                             "-DQUEX_OPTION_INFORMATIVE_BUFFER_OVERFLOW_MESSAGE_EXT " \
@@ -31,7 +31,7 @@ else:
 import sys
 import os
 import subprocess
-from StringIO import StringIO
+from io import StringIO
 from tempfile import mkstemp
 sys.path.insert(0, os.environ["QUEX_PATH"])
 #
@@ -88,17 +88,17 @@ def hwut_input(Title, Extra="", AddChoices=[], DeleteChoices=[]):
     choices_str  = "CHOICES: " + repr(choices)[1:-1].replace("'", "") + ";"
 
     if "--hwut-info" in sys.argv:
-        print Title + ";"
-        print choices_str
-        print "SAME;"
+        print(Title + ";")
+        print(choices_str)
+        print("SAME;")
         sys.exit(0)
 
     if len(sys.argv) < 2:
-        print "Choice argument requested. Run --hwut-info"
+        print("Choice argument requested. Run --hwut-info")
         sys.exit(0)
 
     if sys.argv[1] not in choices:
-        print "Choice '%s' not acceptable." % sys.argv[1]
+        print("Choice '%s' not acceptable." % sys.argv[1])
         sys.exit(0)
 
     return sys.argv[1]
@@ -123,7 +123,7 @@ def __Setup_init_language_database(Language):
             "Cpp-PathUniform-CG": "C++",
         }[Language]
     except:
-        print "Error: missing language specifier: %s" % Language
+        print("Error: missing language specifier: %s" % Language)
         sys.exit()
 
     Setup.language_db = db[Setup.language]()
@@ -134,7 +134,7 @@ def do(PatternActionPairList, TestStr, PatternDictionary={}, Language="ANSI-C-Pl
        AssertsActionvation_str="-DQUEX_OPTION_ASSERTS",
        Encoding="unicode",
        CodeUnitSize_inByte=1):
-    assert type(TestStr) == list or isinstance(TestStr, (str, unicode))
+    assert type(TestStr) == list or isinstance(TestStr, str)
 
     assert QuexBufferFallbackN >= 0
     __Setup_init_language_database(Language)
@@ -174,9 +174,9 @@ def do(PatternActionPairList, TestStr, PatternDictionary={}, Language="ANSI-C-Pl
 
     try:
         adapted_dict = {}
-        for key, regular_expression in PatternDictionary.items():
+        for key, regular_expression in list(PatternDictionary.items()):
             string_stream = StringIO(regular_expression)
-            pattern_list  = regex.do(string_stream, adapted_dict, AllowOrAfterPostContextF=True)
+            pattern_list  = regex.do(string_stream, adapted_dict, AllowLogicOrAfterPostContextF=True)
             # It is ESSENTIAL that the state machines of defined patterns do not 
             # have origins! Actually, there are not more than patterns waiting
             # to be applied in regular expressions. The regular expressions 
@@ -185,8 +185,8 @@ def do(PatternActionPairList, TestStr, PatternDictionary={}, Language="ANSI-C-Pl
             for pattern in pattern_list:
                 adapted_dict[key] = PatternShorthand(key, pattern.extract_sm())
 
-    except RegularExpressionException, x:
-        print "Dictionary Creation:\n" + repr(x)
+    except RegularExpressionException as x:
+        print("Dictionary Creation:\n" + repr(x))
 
     if type(TestStr) != list:
         test_str = TestStr
@@ -265,13 +265,13 @@ def run_this(Str, filter_result_db=None, FilterFunc=None):
                         postponed_list.append("## IGNORED: " + line.replace(os.environ["QUEX_PATH"] + "/quex/", ""))
                         continue
             if FilterFunc is None:
-                print line
+                print(line)
             else:
                 FilterFunc(filter_result_db, line)
 
         if FilterFunc is None:
             for line in postponed_list:
-                print line
+                print(line)
         else:
             for line in postponed_list:
                 FilterFunc(filter_result_db, line)
@@ -279,7 +279,7 @@ def run_this(Str, filter_result_db=None, FilterFunc=None):
         os.remove("tmp.out")
         os.remove("tmp.err")
     else: #except:
-        print "<<execution failed>>"
+        print("<<execution failed>>")
 
 def compile_and_run(Language, SourceCode, AssertsActionvation_str="", StrangeStream_str="",
                     TestStrList=None):
@@ -287,12 +287,12 @@ def compile_and_run(Language, SourceCode, AssertsActionvation_str="", StrangeStr
     executable_name, filename_tmp = compile(Language, SourceCode, AssertsActionvation_str, 
                                             StrangeStream_str)
 
-    print "## (*) running the test"
+    print("## (*) running the test")
     if TestStrList is None:
         run_this("./%s" % executable_name)
     else:
         for test_str in TestStrList:
-            print "-----------------------------------------------------------------"
+            print("-----------------------------------------------------------------")
             with open("tmp.txt", "w") as fh:
                 fh.write(test_str)
                 fh.close()
@@ -304,7 +304,7 @@ def compile_and_run(Language, SourceCode, AssertsActionvation_str="", StrangeStr
         except: pass
 
 def compile(Language, SourceCode, AssertsActionvation_str="", StrangeStream_str=""):
-    print "## (2) compiling generated engine code and test"    
+    print("## (2) compiling generated engine code and test")    
     we_str = "-Wall -Werror -Wno-error=unused-function -Wno-missing-braces"
     if Language.find("ANSI-C") != -1:
         extension = ".c"
@@ -317,7 +317,7 @@ def compile(Language, SourceCode, AssertsActionvation_str="", StrangeStream_str=
 
     fd, filename_tmp = mkstemp(extension, "tmp-", dir=os.getcwd())
 
-    os.write(fd, SourceCode) 
+    os.write(fd, SourceCode.encode()) 
     os.close(fd)    
     
     os.system("mv -f %s tmp%s" % (filename_tmp, extension)); 
@@ -340,12 +340,12 @@ def compile(Language, SourceCode, AssertsActionvation_str="", StrangeStream_str=
     # If computed gotos are involved, then make sure that the option is really active.
     # if compile_str.find("-DQUEX_OPTION_COMPUTED_GOTOS_EXT") != -1:
     #   run_this(compile_str + " -E") # -E --> expand macros
-    #   content = open(filename_tmp, "rb").read()
+    #   content = open(filename_tmp, "r").read()
     #   if content.find("QUEX_STATE_ROUTER"):
     #       print "##Error: computed gotos contain state router."
     #       sys.exit()
 
-    print compile_str + "##" # DEBUG
+    print(compile_str + "##") # DEBUG
     run_this(compile_str)
     sys.stdout.flush()
 
@@ -429,9 +429,9 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
     terminal_factory = TerminalFactory(sm_name, incidence_db, dial_db, IndentationHandlingF=False)
 
     # -- Display Setup: Patterns and the related Actions
-    print "(*) Lexical Analyser Patterns:"
+    print("(*) Lexical Analyser Patterns:")
     for pair in PatternActionPairList:
-        print "%20s --> %s" % (pair[0], pair[1])
+        print("%20s --> %s" % (pair[0], pair[1]))
 
     def action(ThePattern, PatternName): 
         txt = []
@@ -456,7 +456,7 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
     pattern_action_list = []
 
     for pattern_str, action_str in PatternActionPairList:
-        pattern_list = regex.do(pattern_str, PatternDictionary, AllowOrAfterPostContextF=True)
+        pattern_list = regex.do(pattern_str, PatternDictionary, AllowLogicOrAfterPostContextF=True)
         for pattern in pattern_list:
             pattern_action_list.append((pattern,action_str))
     
@@ -501,7 +501,7 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
                 Documentation=ModeDocumentation([],[],[],[],[]),
                 IndentationHandlingF=False)
 
-    print "## (1) code generation"    
+    print("## (1) code generation")    
 
     txt = engine_generator.do_with_counter(mode, ["M", "M2"])
     assert all_isinstance(txt, str)
@@ -789,17 +789,17 @@ def __verify_code_generation(FullLanguage, SourceCode):
     if FullLanguage.find("Path") != -1:
         # Check whether paths have been defined
         if check_occurence("path_base", SourceCode)  == False:
-            print "ERROR: Option '%s' requires paths to be generated. None is." % FullLanguage
+            print("ERROR: Option '%s' requires paths to be generated. None is." % FullLanguage)
             sys.exit()
         else:
-            print "##verified path:", FullLanguage
+            print("##verified path:", FullLanguage)
 
     elif FullLanguage.find("Template") != -1:
         # Check whether paths have been defined
         if check_occurence("template_", SourceCode) == False: 
-            print "ERROR: Option '%s' requires templates to be generated. None is." % FullLanguage
+            print("ERROR: Option '%s' requires templates to be generated. None is." % FullLanguage)
             sys.exit()
         else:
-            print "##verified template:", FullLanguage
+            print("##verified template:", FullLanguage)
 
 

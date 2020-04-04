@@ -20,7 +20,7 @@ prefix_list = ["QUEX", "__QUEX" ]
 def add_finding(OptionName, FileName, LineN):
     global unique_option_db
 
-    if unique_option_db.has_key(OptionName):
+    if OptionName in unique_option_db:
         unique_option_db[OptionName].append([FileName, LineN])
     else:
         unique_option_db[OptionName] = [([FileName, LineN])]
@@ -63,11 +63,11 @@ for root, dir_list, file_list in os.walk(os.environ["QUEX_PATH"] + "/quex"):
         extract_options(fh.read())
         fh.close()
 
-the_list = unique_option_db.items()
+the_list = list(unique_option_db.items())
 the_list.sort()
 for key, finding_list in the_list:
-    print ".. cmacro:: %s" % key
+    print(".. cmacro:: %s" % key)
     if "user" not in sys.argv:
         for file_name, line_n in finding_list:
-            print "    %s:%i: here" % (file_name, line_n)
+            print("    %s:%i: here" % (file_name, line_n))
 

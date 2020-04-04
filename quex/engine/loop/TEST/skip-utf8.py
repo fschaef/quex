@@ -10,19 +10,19 @@ from   quex.output.core.TEST.generator_test           import __Setup_init_langua
 from   quex.blackboard                                import setup as Setup
 
 if "--hwut-info" in sys.argv:
-    print "Skip-Characters: UTF8 Engine -- Varrying Buffer Size"
-    print "CHOICES: 5, 6, 7, 8;"
-    print "SAME;"
+    print("Skip-Characters: UTF8 Engine -- Varrying Buffer Size")
+    print("CHOICES: 5, 6, 7, 8;")
+    print("SAME;")
     sys.exit(0)
 
 if len(sys.argv) < 2: 
-    print "Argument not acceptable, use --hwut-info"
+    print("Argument not acceptable, use --hwut-info")
     sys.exit(0)
 
 BS = int(sys.argv[1])
 
 if BS not in [5, 6, 7, 8]:
-    print "Argument not acceptable, use --hwut-info"
+    print("Argument not acceptable, use --hwut-info")
     sys.exit(0)
 
 Language = "Cpp"
@@ -38,10 +38,10 @@ def make(TriggerSet, BufferSize):
     return exe_name, tmp_file_name
 
 def print_filter(aux, line):
-    if "_column_number_at_begin" not in line and "_line_number_at_begin" not in line: print line
+    if "_column_number_at_begin" not in line and "_line_number_at_begin" not in line: print(line)
 
 def core(Executable, BufferSize, TestStr):
-    fh = open("test.txt", "wb")
+    fh = open("test.txt", "w")
     fh.write(TestStr)
     fh.close()
     run_this("./%s test.txt %i" % (Executable, BufferSize), FilterFunc=print_filter)

@@ -50,7 +50,7 @@ import sys
 sys.path.insert(0, os.path.abspath("../../../../"))
 
 from quex.engine.misc.interval_handling import NumberSet
-from quex.engine.misc.enum              import Enum
+from quex.engine.misc.quex_enum         import Enum
 from copy import copy
 from collections import defaultdict, namedtuple
 
@@ -62,7 +62,7 @@ Step = namedtuple("Step", ("by_trigger_set", "target_si"))
 
 def __unicode_char(X):
     """Avoid problems with python's narrow build--do not use 'UNICHR()'."""
-    return eval("u'\U%08X'" % N)
+    return eval("u'\\U%08X'" % N)
 
 def get(Dfa):
     """RETURNS: 'set' of lexeme which are matched by 'Dfa'.
@@ -220,7 +220,7 @@ def __find_paths(Dfa):
     #           from where:  with what trigger:
     work_list = [ (Step(None,   Dfa.init_state_index), []) ]
 
-    print "#Dfa:", Dfa.get_string(NormalizeF=False)
+    print("#Dfa:", Dfa.get_string(NormalizeF=False))
     while work_list:
         step, path = work_list.pop()
             
@@ -236,11 +236,11 @@ def __find_paths(Dfa):
             prev_pos = is_on_path(path, target_si)
             if prev_pos is not None:
                 loop_db[si].append([step] + path[prev_pos+1:])
-                print "#loop_db:", loop_db
+                print("#loop_db:", loop_db)
             else:
                 work_list.append((step, path))
 
-    print "#path_list:", path_list
+    print("#path_list:", path_list)
     return path_list, loop_db
 
 if "__main__" == __name__: 
@@ -254,4 +254,4 @@ if "__main__" == __name__:
     lexeme_set = get(dfa)
     for i, lexeme in enumerate(lexeme_set_to_characters(lexeme_set)):
     # for i, lexeme in enumerate(lexeme_set):
-        print "[%i] %s " % (i, lexeme)
+        print("[%i] %s " % (i, lexeme))

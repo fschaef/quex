@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 # -*- coding: utf8 -*-
 import sys
 import os
@@ -8,11 +8,11 @@ import quex.input.regular_expression.engine          as     core
 import quex.input.files.specifier.counter            as     counter
 import quex.engine.state_machine.transformation.core as     bc_factory
 from   quex.blackboard                               import setup as Setup
-from   StringIO                                      import StringIO
+from   io                                      import StringIO
 
 if "--hwut-info" in sys.argv:
-    print "Predetermined Character Count: Codec Engine"
-    print "CHOICES: UTF8, UTF16;"
+    print("Predetermined Character Count: Codec Engine")
+    print("CHOICES: UTF8, UTF16;")
     sys.exit(0)
     
 spec_txt = """
@@ -20,7 +20,7 @@ spec_txt = """
    [\\x03] => grid    4;
 >"""
 
-fh = StringIO(spec_txt)
+fh      = StringIO(spec_txt)
 fh.name = "<string>"
 ca_map  = counter.parse_CountActionMap(fh)
 
@@ -28,7 +28,7 @@ def test(TestString):
     TestString = TestString.replace("\n", "\\n").replace("\t", "\\t")
     if "BeginOfLine" in sys.argv:
         TestString = "^%s" % TestString
-    print ("expr. = " + TestString).replace("\n", "\\n").replace("\t", "\\t")
+    print(("expr. = " + TestString).replace("\n", "\\n").replace("\t", "\\t"))
     pattern = core.do(TestString, {})
 
     # Prepare transformation info according to choice.
@@ -38,33 +38,33 @@ def test(TestString):
 
     # Count
     pattern = pattern.finalize(ca_map)
-    print ("info  = {\n    %s\n}\n" % str(pattern.lcci).replace("\n", "\n    "))
+    print(("info  = {\n    %s\n}\n" % str(pattern.lcci).replace("\n", "\n    ")))
 
 if "UTF8" in sys.argv:
-    test("[\U000004-\U00007F]+")
-    test("[\U000004-\U0007FF]+")
-    test("[\U000004-\U00FFFF]+")
-    test("[\U000004-\U1FFFFF]+")
+    test("[\\U000004-\\U00007F]+")
+    test("[\\U000004-\\U0007FF]+")
+    test("[\\U000004-\\U00FFFF]+")
+    test("[\\U000004-\\U1FFFFF]+")
 
-    test("[\U000080-\U0007FF]+")
-    test("[\U000080-\U00FFFF]+")
-    test("[\U000080-\U1FFFFF]+")
+    test("[\\U000080-\\U0007FF]+")
+    test("[\\U000080-\\U00FFFF]+")
+    test("[\\U000080-\\U1FFFFF]+")
 
-    test("[\U000800-\U00FFFF]+")
-    test("[\U000800-\U1FFFFF]+")
+    test("[\\U000800-\\U00FFFF]+")
+    test("[\\U000800-\\U1FFFFF]+")
 
-    test("[\U010000-\U1FFFFF]+")
+    test("[\\U010000-\\U1FFFFF]+")
 
 if "UTF16" in sys.argv:
-    test("[\U000004-\U00FFFF]+")
-    test("[\U010000-\U1FFFFF]+")
-    test("[\U000004-\U1FFFFF]+")
+    test("[\\U000004-\\U00FFFF]+")
+    test("[\\U010000-\\U1FFFFF]+")
+    test("[\\U000004-\\U1FFFFF]+")
 
 test('[ا-ي]+')
 test('[ا-ي]{66}')
 test('[a-zا-ي]+')
 test('[a-zا-ي]{66}')
-test('[\U011234-\U015678]+')
-test('[\U011234-\U015678]{66}')
-test('[a-z\U011234-\U015678]+')
-test('[a-z\U011234-\U015678]{66}')
+test('[\\U011234-\\U015678]+')
+test('[\\U011234-\\U015678]{66}')
+test('[a-z\\U011234-\\U015678]+')
+test('[a-z\\U011234-\\U015678]{66}')

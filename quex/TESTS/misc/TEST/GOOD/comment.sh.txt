@@ -1,28 +1,23 @@
-< #include "With/Lexer"
-< #include "With/lib/analyzer/C-adaptions.h"
-< #include "With/lib/implementations.i"
 < case 0x0: goto _14; /* \0 */
-< case 0x9: goto _9; /* '\t' */
-< case 0xA: goto _8; /* '\n' */
-< goto _13; /* [\0, 'ÿ'] */
-< goto _11; /* [\0, 'ÿ'] */
-< goto _12; /* [\0, 'ÿ'] */
-< #include "With/lib/buffer/Buffer"
-< #include "With/lib/token/TokenQueue"
+< case 0x9: goto _9; /* \t */
+< case 0xA: goto _8; /* \n */
+< goto _13; /* [\0, ÿ] */
+< goto _11; /* [\0, ÿ] */
+< goto _12; /* [\0, ÿ] */
 <     /* BEGIN: STATE MACHINE
-<      * init-state = 6L
+<      * init-state = 6
 <      * 00006 
-<      *      == 'a' ==> 00007
+<      *      == a ==> 00007
 <      *     
 <      * 00007 A(1)
 <      *     
 <      * END: STATE MACHINE
 <      */
-< if     ( input >= 0x62 )  goto _29; /* ['b', 'ÿ'] */
-< else if( input == 0x61 )  goto _28; /* 'a' */
-< else if( input >= 0x1 )   goto _29; /* [\1, '`'] */
+< if     ( input >= 0x62 )  goto _29; /* [b, ÿ] */
+< else if( input == 0x61 )  goto _28; /* a */
+< else if( input >= 0x1 )   goto _29; /* [\1, `] */
 < else                      goto _31; /* \0 */
-< goto _30; /* [\0, 'ÿ'] */
+< goto _30; /* [\0, ÿ] */
 <     /* BEGIN: MODE PATTERNS
 <      * 
 <      * MODE: X
@@ -33,4 +28,3 @@
 <      * 
 <      * END: MODE PATTERNS
 <      */
-< #include "With/Lexer-token_ids"

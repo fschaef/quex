@@ -2,7 +2,7 @@ from quex.engine.misc.tools import flatten
 from quex.constants  import E_IncidenceIDs, E_TransitionN
 
 from collections     import namedtuple
-from itertools       import islice, izip
+from itertools       import islice
 #______________________________________________________________________________
 # Result of the analysis: For each state there is a list of AcceptSequences
 # each one representing a path through the state machine to that state. An 
@@ -29,7 +29,7 @@ class AcceptSequence:
     def acceptance_behavior_equal(self, Other):
         if len(self.__sequence) != len(Other.__sequence):    
             return False
-        for x, y in izip(self.__sequence, Other.__sequence):
+        for x, y in zip(self.__sequence, Other.__sequence):
             if   x.acceptance_condition_set != y.acceptance_condition_set: return False
             elif x.acceptance_id  != y.acceptance_id:  return False
         return True
@@ -187,7 +187,7 @@ class MergedTraces:
                 else:
                     positioning_info_by_pattern_id[x.acceptance_id].register(x)
 
-        self.__positioning_info = positioning_info_by_pattern_id.values()
+        self.__positioning_info = list(positioning_info_by_pattern_id.values())
         return self.__positioning_info
 
     def __iter__(self):

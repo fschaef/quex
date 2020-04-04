@@ -305,7 +305,7 @@ class LeaveBeginWalker(TreeWalker):
         sub_node_list = []
         A_map         = A_state.target_map
         B_map         = B_state.target_map
-        for si_pair, trigger_set in get_intersection_line_up((A_map, B_map)).iteritems():
+        for si_pair, trigger_set in get_intersection_line_up((A_map, B_map)).items():
             R_target_si = self.correspondance_db.get(si_pair)
             if R_target_si is not None: # Recursion in both DFAs (target state exits)
                 self.result.add_transition(result_si, trigger_set, R_target_si)

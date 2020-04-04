@@ -16,35 +16,35 @@ import quex.engine.state_machine.algorithm.hopcroft_minimization as hopcroft
 import quex.engine.state_machine.check.identity as identity_checker
 
 if "--hwut-info" in sys.argv:
-    print "DFA: Hopcroft optimization (minimize state set) II"
-    print "CHOICES: NEW, ADAPT;"
-    print "SAME;"
+    print("DFA: Hopcroft optimization (minimize state set) II")
+    print("CHOICES: NEW, ADAPT;")
+    print("SAME;")
     sys.exit(0)
 
 if "NEW" in sys.argv:     CreateNewStateMachineF=True
 elif "ADAPT" in sys.argv: CreateNewStateMachineF=False
 else:
-    print "Require command line arguments: '--hwut-info', 'NEW', or 'ADAPT'"
+    print("Require command line arguments: '--hwut-info', 'NEW', or 'ADAPT'")
     sys.exit(-1)
 
 
-print "NOTE: '((4[a])) stands for 'state number 4 which has accepts pattern 4'"
+print("NOTE: ((4[a])) stands for 'state number 4 which has accepts pattern 4'")
 
 test_i = 0
 def test(sm, txt):
     global test_i
     backup_sm = deepcopy(sm)
-    print "_______________________________________________________________________________"
-    print ("(%i)" % test_i),
-    print txt
+    print("_______________________________________________________________________________")
+    print(("(%i)" % test_i), end=' ')
+    print(txt)
     optimal_sm = hopcroft.do(sm, CreateNewStateMachineF=CreateNewStateMachineF)
-    print optimal_sm
+    print(optimal_sm)
     test_i += 1
     orphan_state_index_list = optimal_sm.get_orphaned_state_index_list()
     if len(orphan_state_index_list) != 0:
-        print "ERROR: orphan states found = ", orphan_state_index_list
+        print("ERROR: orphan states found = ", orphan_state_index_list)
     if identity_checker.do(backup_sm, optimal_sm) == False:
-        print "ERROR: state machines not equivalent"
+        print("ERROR: state machines not equivalent")
 
 txt = """
           (0)---a--->((1[a]))---a--->((2[b]))
@@ -80,7 +80,7 @@ txt = """
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=True)
-add_origin(sm.states[n1], 5555L, 1L)
+add_origin(sm.states[n1], 5555, 1)
 set_cmd_list(sm, n1, (5555, 1, True))
 n2 = sm.add_transition(n1, ord('a'), AcceptanceF=True)
 n2 = sm.add_transition(n2, ord('a'), n2, AcceptanceF=True)
@@ -97,12 +97,12 @@ txt = """
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=True)
-set_cmd_list(sm, n1, (5555L, 1L, True))
+set_cmd_list(sm, n1, (5555, 1, True))
 n2 = sm.add_transition(n1, ord('a'), AcceptanceF=True)
 n2 = sm.add_transition(n2, ord('a'), n2, AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 n3 = sm.add_transition(n1, ord('b'), AcceptanceF=True)
-set_cmd_list(sm, n3, (7777L, 1L, True))
+set_cmd_list(sm, n3, (7777, 1, True))
 test(sm, txt)
 
 
@@ -117,13 +117,13 @@ txt = """
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=True)
-set_cmd_list(sm, n1, (5555L, 1L, True))
+set_cmd_list(sm, n1, (5555, 1, True))
 n2 = sm.add_transition(n1, ord('a'), AcceptanceF=True)
 n2 = sm.add_transition(n2, ord('a'), n2, AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 n3 = sm.add_transition(n1, ord('b'), AcceptanceF=True)
 n3 = sm.add_transition(n3, ord('a'), n3, AcceptanceF=True)
-set_cmd_list(sm, n3, (5555L, 1L, True))
+set_cmd_list(sm, n3, (5555, 1, True))
 test(sm, txt)
 
 
@@ -140,14 +140,14 @@ txt = """
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n1, (5555L, 1L, True))
+set_cmd_list(sm, n1, (5555, 1, True))
 n2 = sm.add_transition(n1, ord('a'),     AcceptanceF=True)
 n2 = sm.add_transition(n2, ord('a'), n2, AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 n3 = sm.add_transition(n1, ord('b'),     AcceptanceF=False)
 n3 = sm.add_transition(n3, ord('b'), n3, AcceptanceF=False)
 n4 = sm.add_transition(n3, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n4, (5555L, 1L, True))
+set_cmd_list(sm, n4, (5555, 1, True))
 test(sm, txt)
 
 
@@ -161,17 +161,17 @@ sm = DFA()
 n0 = sm.init_state_index     
 
 n1 = sm.add_transition(n0, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n1, (5555L, 1L, True))
+set_cmd_list(sm, n1, (5555, 1, True))
 
 n2 = sm.add_transition(n1, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 n3 = sm.add_transition(n2, ord('a'),     AcceptanceF=True)
 n3 = sm.add_transition(n3, ord('a'), n3, AcceptanceF=True)
-set_cmd_list(sm, n3, (5555L, 1L, True))
+set_cmd_list(sm, n3, (5555, 1, True))
 
 n4 = sm.add_transition(n1, ord('b'),     AcceptanceF=True)
-set_cmd_list(sm, n4, (7777L, 1L, True))
+set_cmd_list(sm, n4, (7777, 1, True))
 test(sm, txt)
 
 txt = """
@@ -184,17 +184,17 @@ sm = DFA()
 n0 = sm.init_state_index     
 
 n1 = sm.add_transition(n0, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n1, (5555L, 1L, True))
+set_cmd_list(sm, n1, (5555, 1, True))
 
 n2 = sm.add_transition(n1, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 n3 = sm.add_transition(n2, ord('a'),     AcceptanceF=True)
 n3 = sm.add_transition(n3, ord('a'), n3, AcceptanceF=True)
-set_cmd_list(sm, n3, (5555L, 1L, True))
+set_cmd_list(sm, n3, (5555, 1, True))
 
 n4 = sm.add_transition(n1, ord('b'),     AcceptanceF=True)
-set_cmd_list(sm, n4, (5555L, 1L, True))
+set_cmd_list(sm, n4, (5555, 1, True))
 test(sm, txt)
 
 txt = """
@@ -207,17 +207,17 @@ sm = DFA()
 n0 = sm.init_state_index     
 
 n1 = sm.add_transition(n0, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n1, (5555L, 1L, True))
+set_cmd_list(sm, n1, (5555, 1, True))
 
 n2 = sm.add_transition(n1, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 n3 = sm.add_transition(n2, ord('a'),     AcceptanceF=True)
 n3 = sm.add_transition(n3, ord('a'), n3, AcceptanceF=True)
-set_cmd_list(sm, n3, (5555L, 1L, True))
+set_cmd_list(sm, n3, (5555, 1, True))
 
 n4 = sm.add_transition(n2, ord('b'),     AcceptanceF=True)
-set_cmd_list(sm, n4, (7777L, 1L, True))
+set_cmd_list(sm, n4, (7777, 1, True))
 test(sm, txt)
 
 txt = """
@@ -230,17 +230,17 @@ sm = DFA()
 n0 = sm.init_state_index     
 
 n1 = sm.add_transition(n0, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n1, (5555L, 1L, True))
+set_cmd_list(sm, n1, (5555, 1, True))
 
 n2 = sm.add_transition(n1, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 n3 = sm.add_transition(n2, ord('a'),     AcceptanceF=True)
 n3 = sm.add_transition(n3, ord('a'), n3, AcceptanceF=True)
-set_cmd_list(sm, n3, (7777L, 1L, True))
+set_cmd_list(sm, n3, (7777, 1, True))
 
 n4 = sm.add_transition(n2, ord('b'),     AcceptanceF=True)
-set_cmd_list(sm, n4, (7777L, 1L, True))
+set_cmd_list(sm, n4, (7777, 1, True))
 test(sm, txt)
 
 
@@ -262,27 +262,27 @@ n0 = sm.init_state_index
 
 # branch 1
 n1 = sm.add_transition(n0, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n1, (5555L, 1L, True))
+set_cmd_list(sm, n1, (5555, 1, True))
 
 n2 = sm.add_transition(n1, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 n3 = sm.add_transition(n2, ord('a'),     AcceptanceF=True)
 n3 = sm.add_transition(n3, ord('a'), n3, AcceptanceF=True)
-set_cmd_list(sm, n3, (5555L, 1L, True))
+set_cmd_list(sm, n3, (5555, 1, True))
 
 # branch 2
 n4 = sm.add_transition(n0, ord('b'),     AcceptanceF=True)
-set_cmd_list(sm, n4, (5555L, 1L, True))
+set_cmd_list(sm, n4, (5555, 1, True))
 
 n5 = sm.add_transition(n4, ord('a'),     AcceptanceF=True)
 n5 = sm.add_transition(n5, ord('a'), n5, AcceptanceF=True)
-set_cmd_list(sm, n5, (5555L, 1L, True))
+set_cmd_list(sm, n5, (5555, 1, True))
 
 # branch 3
 n6 = sm.add_transition(n0, ord('c'),     AcceptanceF=True)
 n6 = sm.add_transition(n6, ord('a'), n6, AcceptanceF=True)
-set_cmd_list(sm, n6, (5555L, 1L, True))
+set_cmd_list(sm, n6, (5555, 1, True))
 
 test(sm, txt)
 
@@ -309,7 +309,7 @@ n2 = sm.add_transition(n1, ord('a'),     AcceptanceF=False)
 n3 = sm.add_transition(n2, ord('a'),     AcceptanceF=False)
 n3 = sm.add_transition(n3, ord('a'), n3, AcceptanceF=False)
 n4 = sm.add_transition(n3, ord('b'),     AcceptanceF=True)
-set_cmd_list(sm, n4, (5555L, 1L, True))
+set_cmd_list(sm, n4, (5555, 1, True))
 
 # branch 2
 n5 = sm.add_transition(n0, ord('b'),     AcceptanceF=False)
@@ -317,13 +317,13 @@ n6 = sm.add_transition(n5, ord('a'),     AcceptanceF=False)
 n7 = sm.add_transition(n6, ord('a'),     AcceptanceF=False)
 n7 = sm.add_transition(n7, ord('a'), n7, AcceptanceF=False)
 n8 = sm.add_transition(n7, ord('b'),     AcceptanceF=True)
-set_cmd_list(sm, n8, (5555L, 1L, True))
+set_cmd_list(sm, n8, (5555, 1, True))
 
 # branch 3
 n9  = sm.add_transition(n0, ord('c'),     AcceptanceF=True)
 n9  = sm.add_transition(n9, ord('a'), n9, AcceptanceF=True)
 n10 = sm.add_transition(n9, ord('b'),     AcceptanceF=True)
-set_cmd_list(sm, n10, (5555L, 1L, True))
+set_cmd_list(sm, n10, (5555, 1, True))
 
 test(sm, txt)
 
@@ -345,13 +345,13 @@ n0 = sm.init_state_index
 n1 = sm.add_transition(n0, ord('b'),     AcceptanceF=False)
 n1 = sm.add_transition(n1, ord('c'), n1, AcceptanceF=False)
 n2 = sm.add_transition(n1, ord('b'),     AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 # branch 2
 n1 = sm.add_transition(n0, ord('c'),     AcceptanceF=False)
 n1 = sm.add_transition(n1, ord('b'), n1, AcceptanceF=False)
 n2 = sm.add_transition(n1, ord('c'),     AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 test(sm, txt)
 
@@ -369,13 +369,13 @@ n0 = sm.init_state_index
 # branch 1
 n1 = sm.add_transition(n0, ord('a'),     AcceptanceF=False)
 n2 = sm.add_transition(n1, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 # branch 2
 n1 = sm.add_transition(n0, ord('b'),     AcceptanceF=False)
 n1 = sm.add_transition(n1, ord('b'), n1, AcceptanceF=False)
 n2 = sm.add_transition(n1, ord('a'),     AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 test(sm, txt)
 
@@ -393,12 +393,12 @@ n0 = sm.init_state_index
 # branch 1
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=False)
 n2 = sm.add_transition(n1, ord('a'), AcceptanceF=True)
-set_cmd_list(sm, n2, (5555L, 1L, True))
+set_cmd_list(sm, n2, (5555, 1, True))
 
 # branch 2
 n3 = sm.add_transition(n0, ord('b'),                         AcceptanceF=False)
 n4 = sm.add_transition(n3, Interval(ord('a'), ord('b') + 1), AcceptanceF=True)
-set_cmd_list(sm, n4, (5555L, 1L, True))
+set_cmd_list(sm, n4, (5555, 1, True))
 
 # middle branch
 n4 = sm.add_transition(n1, ord('b'), n4, AcceptanceF=True)

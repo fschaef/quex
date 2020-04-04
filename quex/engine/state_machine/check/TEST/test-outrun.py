@@ -7,20 +7,20 @@ import quex.input.regular_expression.engine   as regex
 import quex.engine.state_machine.check.outrun as outrun_check
 
 if "--hwut-info" in sys.argv:
-    print "Outrun - Matching Same and More"
+    print("Outrun - Matching Same and More")
     # print "CHOICES: True, False, Pre-Post-Contexts-True, Pre-Post-Contexts-False;"
     sys.exit(0)
     
 def test(A, B):
     def __core(Pattern0, Pattern1):
-        print ("Pattern A = " + Pattern0).replace("\n", "\\n").replace("\t", "\\t")
-        print ("Pattern B = " + Pattern1).replace("\n", "\\n").replace("\t", "\\t")
+        print(("Pattern A = " + Pattern0).replace("\n", "\\n").replace("\t", "\\t"))
+        print(("Pattern B = " + Pattern1).replace("\n", "\\n").replace("\t", "\\t"))
         sm0 = regex.do(Pattern0, {}).extract_sm()
         sm1 = regex.do(Pattern1, {}).extract_sm()
-        print "claim     = ", outrun_check.do(sm0, sm1)
-    print "---------------------------"
+        print("claim     = ", outrun_check.do(sm0, sm1))
+    print("---------------------------")
     __core(A, B)
-    print
+    print()
     __core(B, A)
 
 test("b", "ab")

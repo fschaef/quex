@@ -30,9 +30,9 @@ def __get_transformation(encoder, CharCode):
         if   L == 1: return ord(result), 1
         elif L == 2: return ord(result[0]) * 256      + ord(result[1]), 2
         elif L == 3: return ord(result[0]) * 65536    + ord(result[1]) * 256 + ord(result[2]), 3
-        elif L == 4: return ord(result[0]) * 16777216L + ord(result[0]) * 65536 + ord(result[1]) * 256 + ord(result[2]), 4
+        elif L == 4: return ord(result[0]) * 16777216 + ord(result[0]) * 65536 + ord(result[1]) * 256 + ord(result[2]), 4
         else:
-            print "Character Encoding of > 4 Bytes."
+            print("Character Encoding of > 4 Bytes.")
             return -1, 5
 
 def __create_database_file(TargetEncoding, TargetEncodingName):
@@ -96,8 +96,8 @@ if __name__ == "__main__":
     for record in db_list:
         codec         = record[0]
         language_list = record[2]
-        print repr(language_list) + " (", codec, ")",
+        print(repr(language_list) + " (", codec, ")", end=' ')
         if __create_database_file(codec, language_list):
             fh_supported.write("%s " % codec)
-            print "[OK]"
+            print("[OK]")
             

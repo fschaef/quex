@@ -7,7 +7,7 @@
 # is not switchable with another (due to interferring register access).
 #
 # A command that reads a register A can obviously not be moved to the tail, 
-# if there is another command writes into register A. Let R be the reading
+# if there is another command that writes into register A. Let R be the reading
 # command and W the writing command.
 #
 #                        ..
@@ -40,18 +40,18 @@ import sys
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 from   quex.constants                             import E_Op
-from   quex.engine.operations.operation_list         import *
-from   quex.engine.operations.shared_tail  import r_can_be_moved_to_tail
-from   quex.engine.operations.TEST.helper  import *
+from   quex.engine.operations.operation_list      import *
+from   quex.engine.operations.shared_tail         import r_can_be_moved_to_tail
+from   quex.engine.operations.TEST.helper         import *
 from   quex.engine.analyzer.door_id_address_label import DoorID
 
 from   collections import defaultdict
-from   itertools   import izip, permutations
+from   itertools   import permutations
 from   copy        import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "Op.shared_tail: can_be_moved_to_tail;"
-    print "CHOICES: no-exceptions, with-exceptions;"
+    print("Op.shared_tail: can_be_moved_to_tail;")
+    print("CHOICES: no-exceptions, with-exceptions;")
     sys.exit()
 
 def test(Setting, ExceptionSet=set()):
@@ -65,7 +65,7 @@ def test(Setting, ExceptionSet=set()):
     else:       i = 0
     L = len(cl)
     if L == 0: 
-         print "len(cl) == 0 is not allowed."
+         print("len(cl) == 0 is not allowed.")
          return
 
     cl_r           = list(reversed(cl))
@@ -73,46 +73,46 @@ def test(Setting, ExceptionSet=set()):
     ExceptionSet_r = set(L - 1 - i for i in ExceptionSet)
     txt += " %s" % r_can_be_moved_to_tail(cl_r, i_r, ExceptionSet_r)
 
-    print txt
+    print(txt)
 
 if "no-exceptions" in sys.argv:
-    print "Size 0 _________________________________________________________________"
-    print
+    print("Size 0 _________________________________________________________________")
+    print()
     test([])
 
-    print
-    print "Size 1 _________________________________________________________________"
-    print
+    print()
+    print("Size 1 _________________________________________________________________")
+    print()
     test(["R"])
-    print
-    print "Size 2 _________________________________________________________________"
-    print
+    print()
+    print("Size 2 _________________________________________________________________")
+    print()
     for setting in rw_generator(2):
         test(setting)
 
-    print
-    print "Size 3 _________________________________________________________________"
-    print
+    print()
+    print("Size 3 _________________________________________________________________")
+    print()
     for setting in rw_generator(3):
         test(setting)
 
-    print
-    print "Size 4 _________________________________________________________________"
-    print
-    for setting in rw_generator(3):
+    print()
+    print("Size 4 _________________________________________________________________")
+    print()
+    for setting in rw_generator(4):
         test(setting)
-    print
+    print()
 
 if "with-exceptions" in sys.argv:
-    for i in xrange(3):
+    for i in range(3):
         test(["R", " ", " "], set([i]))
-    for i in xrange(3):
+    for i in range(3):
         test(["R", " ", "W"], set([i]))
-    for i in xrange(3):
+    for i in range(3):
         test(["R", "W", " "], set([i]))
-    for i in xrange(3):
+    for i in range(3):
         test(["R", "W", "W"], set([i]))
-    for i in xrange(3):
+    for i in range(3):
         test(["R", "W", "W"], set([1, i]))
 
 

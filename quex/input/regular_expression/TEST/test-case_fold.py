@@ -11,21 +11,22 @@ Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "Case Folding;"
-    print "CHOICES: set, pattern;"
+    print("Case Folding;")
+    print("CHOICES: set, pattern;")
     sys.exit(0)
     
 def test(TestString):
-    print "-------------------------------------------------------------------"
-    print "expression    = \"" + TestString + "\""
+    print("-------------------------------------------------------------------")
+    print("expression    = \"" + TestString + "\"")
     try: 
-        sm = core.do(TestString, {}).extract_sm()
-        print "state machine\n", sm 
-
-    except RegularExpressionException, x:
-        print x._message
+        pattern = core.do(TestString, {})
+    except RegularExpressionException as x:
+        print(x._message)
+        return
     except:
-        pass
+        return
+
+    print("state machine\n", pattern.extract_sm()) 
 
 if "set" in sys.argv:
     test('[:\\C{[ﬀİ]}:]')

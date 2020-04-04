@@ -4,6 +4,14 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+-- QUEX_TYPE_TOKEN*  token_p()
+.. [#f1] Section :ref:`sec-token-stamping` discusses when line and column numbers 
+   are required inside the token object.
+
+.. [#f2] In C the boolean values ``true`` and ``false`` are available as macro
+   definitions in ``stdbool.h``.
+
+
 -- documentation of 'tiny-stdlib' and the memory allocation procedures.
 
 -- dangerous to call 'X_construct' over placement new, because placement new calls the constructor which calls all member constructors.

@@ -11,29 +11,29 @@ Setup.path_limit_code   = -1
 Setup.post_context_end_of_line_implies_end_of_stream_f = False
 
 if "--hwut-info" in sys.argv:
-    print "Conditional Analysis: End of Line '$' (with DOS/Windows '\\r\\n')"
+    print("Conditional Analysis: End of Line '$' (with DOS/Windows '\\r\\n')")
     sys.exit(0)
 
 def test(TestString):
     test_core("^" + TestString + "$")
 
 def test_core(TestString):
-    print "___________________________________________________________________________"
-    print "expression    = \"" + TestString + "\""
+    print("___________________________________________________________________________")
+    print("expression    = \"" + TestString + "\"")
 
     Setup.dos_carriage_return_newline_f = True
 
     pattern_raw = core.do(TestString, {})
     pattern     = pattern_raw.finalize(None)
     if pattern is None: 
-        print "pattern syntax error"
+        print("pattern syntax error")
     else:
-        print "pattern\n", 
-        print pattern.sm
+        print("pattern\n", end=' ') 
+        print(pattern.sm)
         if pattern.sm_pre_context_to_be_reversed:
             reversed_sm = reverse.do(pattern.sm_pre_context_to_be_reversed)
-            print "pre-context =", reversed_sm
-            print "begin of line = ", pattern.has_acceptance_condition(E_AcceptanceCondition.BEGIN_OF_LINE)
+            print("pre-context =", reversed_sm)
+            print("begin of line = ", pattern.has_acceptance_condition(E_AcceptanceCondition.BEGIN_OF_LINE))
 
 test('[a-z]+')
 # test('[a-z]*')

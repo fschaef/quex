@@ -4,8 +4,8 @@ c+ => lines;
 [ce] => columns;>
 ::
 
-test_string:1:error: For 'lines' only patterns are addmissible which
-test_string:1:error: can be matched by a single character, e.g. " " or [a-z].
+<string>:1:error: For 'lines' only patterns are addmissible which
+<string>:1:error: can be matched by a single character, e.g. " " or [a-z].
 Exception!
 
 (2)
@@ -14,8 +14,8 @@ e+ => lines;
 [be] => columns;>
 ::
 
-test_string:1:error: For 'lines' only patterns are addmissible which
-test_string:1:error: can be matched by a single character, e.g. " " or [a-z].
+<string>:1:error: For 'lines' only patterns are addmissible which
+<string>:1:error: can be matched by a single character, e.g. " " or [a-z].
 Exception!
 
 (3)
@@ -24,9 +24,9 @@ a? => lines;
 [ce] => columns;>
 ::
 
-test_string:1:error: The core pattern contains in a 'nothing is necessary' path in the state machine.
-test_string:1:error: This means, that without reading a character the analyzer drops into
-test_string:1:error: an acceptance state. The analyzer would then stall.
+<string>:1:error: The core pattern contains in a 'nothing is necessary' path in the state machine.
+<string>:1:error: This means, that without reading a character the analyzer drops into
+<string>:1:error: an acceptance state. The analyzer would then stall.
 Exception!
 
 (4)
@@ -35,8 +35,8 @@ ae* => lines;
 [ce] => columns;>
 ::
 
-test_string:1:error: For 'lines' only patterns are addmissible which
-test_string:1:error: can be matched by a single character, e.g. " " or [a-z].
+<string>:1:error: For 'lines' only patterns are addmissible which
+<string>:1:error: can be matched by a single character, e.g. " " or [a-z].
 Exception!
 
 (5)
@@ -45,12 +45,12 @@ a => lines;
 c => columns;>
 ::
 
-test_string:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
-test_string:1:warning: ('--suppress 12' to avoid this message)
+<string>:1:warning: No '\else' defined in counter setup. Assume '\else => columns 1;'
+<string>:1:warning: ('--suppress 12' to avoid this message)
 columns:
-      1 by [\0, '`'], 'b', ['d', 'ÿ']
-      1 by 'c'
+      1 by [\0, `], b, [d, ÿ]
+      1 by c
 lines:
-      1 by 'a'
+      1 by a
 
 

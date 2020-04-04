@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
@@ -10,12 +10,12 @@ import quex.engine.state_machine.algorithm.nfa_to_dfa as nfa_to_dfa
 
 
 if "--hwut-info" in sys.argv:
-    print "Plot: Get graphviz string of state machine."
-    print "CHOICES: 1, 2"
+    print("Plot: Get graphviz string of state machine.")
+    print("CHOICES: 1, 2")
     sys.exit(0)
 
 if len(sys.argv) < 2:
-    print "Command line argument required. Try --hwut-info."
+    print("Command line argument required. Try --hwut-info.")
     
 # (*) create a simple state machine:  
 #                                            ,--<------------ eps ------------------.
@@ -51,11 +51,11 @@ sm.add_epsilon_transition(n2, n9)
 sm.add_epsilon_transition(n8, n3)
 
 if sys.argv[1] == "1":
-    print sm.get_graphviz_string(NormalizeF=True)
+    print(sm.get_graphviz_string(NormalizeF=True))
 
 else:
     # (*) create the DFA from the specified NFA
     dfa = nfa_to_dfa.do(sm)
 
-    print dfa.get_graphviz_string(NormalizeF=True)
+    print(dfa.get_graphviz_string(NormalizeF=True))
 

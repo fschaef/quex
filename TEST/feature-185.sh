@@ -4,7 +4,7 @@
 # This tests checks whether the sequence of occurrence of members of the
 # user defined token type is the same in the generated code. Only then,
 # the packaging of member variables can be controlled and is stable 
-# over different versions of quex and python.
+# over different versions of quex and python3.
 #
 # (C) Frank-Rene Schaefer
 #______________________________________________________________________________

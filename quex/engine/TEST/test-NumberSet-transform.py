@@ -7,12 +7,12 @@ sys.path.append(os.environ["QUEX_PATH"])
 from quex.engine.misc.interval_handling import Interval, NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Transform"
-    print "CHOICES:   1, 2, 3;"
+    print("NumberSet: Transform")
+    print("CHOICES:   1, 2, 3;")
     sys.exit(0)
 
 if len(sys.argv) < 2:
-    print "Require at least one argument."
+    print("Require at least one argument.")
     sys.exit(-1)
 
 def verify(A, TrafoInfo):
@@ -28,21 +28,21 @@ def verify(A, TrafoInfo):
     return result
 
 def test(Comment, A, TrafoInfo):
-    print "#\n# " + Comment + " " + "_" * (80 - len(Comment))
-    print "#"
+    print("#\n# " + Comment + " " + "_" * (80 - len(Comment)))
+    print("#")
     x = deepcopy(A)
-    print "#  A       = " + repr(x)
-    print "#  Trafo   = " + repr(TrafoInfo)
+    print("#  A       = " + repr(x))
+    print("#  Trafo   = " + repr(TrafoInfo))
     x.transform_by_table(TrafoInfo)
     x.assert_consistency()
-    print "#  Result  = " + repr(x)
+    print("#  Result  = " + repr(x))
     result = verify(A, TrafoInfo)
-    print "#  Verify  = " + repr(result)
-    print "#  CheckF  = " + repr(x.is_equal(result))
+    print("#  Verify  = " + repr(result))
+    print("#  CheckF  = " + repr(x.is_equal(result)))
     x = deepcopy(A)
     #  Adding unrelated transformations:
     x.transform_by_table([[0, 1, 5]] + TrafoInfo + [[30, 40, 200]])
-    print "#  ResultX = " + repr(x)
+    print("#  ResultX = " + repr(x))
 
 choice_i = int(sys.argv[1])
 # some more tests:

@@ -19,11 +19,11 @@ from   quex.constants import INTEGER_MAX
 dial_db = DialDB()
 
 if "--hwut-info" in sys.argv:
-    print "Combination of Two Transition Maps"
-    print "CHOICES: 1, 2, 2b, 3, 4;" 
+    print("Combination of Two Transition Maps")
+    print("CHOICES: 1, 2, 2b, 3, 4;") 
     sys.exit(0)
 
-def test(TMa, TMb, InvolvedStateListA=[10L], InvolvedStateListB=[20L], DrawF=False):
+def test(TMa, TMb, InvolvedStateListA=[10], InvolvedStateListB=[20], DrawF=False):
 
     analyzer = setup_AnalyzerStates([(InvolvedStateListA[0], TMa), 
                                      (InvolvedStateListB[0], TMb)])
@@ -31,20 +31,20 @@ def test(TMa, TMb, InvolvedStateListA=[10L], InvolvedStateListB=[20L], DrawF=Fal
     StateB = analyzer.state_db[InvolvedStateListB[0]]
 
     if DrawF:
-        print "DoorTree(A):"
+        print("DoorTree(A):")
         # StateA.entry.categorize()
         door_tree_root = entry_door_tree.do(StateA.index, StateA.entry)
-        print "    " + door_tree_root.get_string(StateA.entry).replace("\n", "\n    ")
+        print("    " + door_tree_root.get_string(StateA.entry).replace("\n", "\n    "))
 
         #StateB.entry.categorize()
         door_tree_root = entry_door_tree.do(StateB.index, StateB.entry)
-        print "DoorTree(B):"
-        print "    " + door_tree_root.get_string(StateB.entry).replace("\n", "\n    ")
+        print("DoorTree(B):")
+        print("    " + door_tree_root.get_string(StateB.entry).replace("\n", "\n    "))
 
-    print "(Straight)---------------------------------------"
+    print("(Straight)---------------------------------------")
     test_combination(StateA, StateB, analyzer, "A", "B", DrawF)
-    print
-    print "(Vice Versa)-------------------------------------"
+    print()
+    print("(Vice Versa)-------------------------------------")
     test_combination(StateB, StateA, analyzer, "A", "B", DrawF)
 
 def get_transition_map(TM, StateIndex, DropOutCatcher=None):
@@ -59,63 +59,63 @@ def get_transition_map(TM, StateIndex, DropOutCatcher=None):
 
 def test_core(tm_a, tm_b):
     result, scheme_n = combine_maps(tm_a, tm_b)
-    print result.get_string(Option="hex").replace("TargetByStateKey:", "*")
+    print(result.get_string(Option="hex").replace("TargetByStateKey:", "*"))
 
 def test(TMA, TMB):
-    tm_a = get_transition_map(TMA, 1L)
-    tm_b = get_transition_map(TMB, 2L)
-    print "TargetMap A:"
-    print tm_a.get_string(Option="hex").replace("TargetByStateKey:", "*")
-    print "TargetMap B:"
-    print tm_b.get_string(Option="hex").replace("TargetByStateKey:", "*")
-    print "Combined (A,B):"
+    tm_a = get_transition_map(TMA, 1)
+    tm_b = get_transition_map(TMB, 2)
+    print("TargetMap A:")
+    print(tm_a.get_string(Option="hex").replace("TargetByStateKey:", "*"))
+    print("TargetMap B:")
+    print(tm_b.get_string(Option="hex").replace("TargetByStateKey:", "*"))
+    print("Combined (A,B):")
     test_core(tm_a, tm_b)
-    print "Combined (B,A):"
+    print("Combined (B,A):")
     test_core(tm_b, tm_a)
 
 tm0 = [ 
-    (Interval(-INTEGER_MAX, 10), 1L),
-    (Interval(10, INTEGER_MAX),  2L),
+    (Interval(-INTEGER_MAX, 10), 1),
+    (Interval(10, INTEGER_MAX),  2),
 ]
 
 if "1" in sys.argv:
     tm1 = [ 
-        (Interval(-INTEGER_MAX, 30), 1L),
-        (Interval(30, INTEGER_MAX),  2L),
+        (Interval(-INTEGER_MAX, 30), 1),
+        (Interval(30, INTEGER_MAX),  2),
     ]
     test(tm0, tm1)
 
 elif "2" in sys.argv:
     tm1 = [ 
-        (Interval(-INTEGER_MAX, 10), 2L),
-        (Interval(10, INTEGER_MAX),  1L),
+        (Interval(-INTEGER_MAX, 10), 2),
+        (Interval(10, INTEGER_MAX),  1),
     ]
     test(tm0, tm1)
 
 elif "2b" in sys.argv:
     tm1 = [ 
-            (Interval(-INTEGER_MAX, 10), 1L),
-            (Interval(10, INTEGER_MAX),  2L),
+            (Interval(-INTEGER_MAX, 10), 1),
+            (Interval(10, INTEGER_MAX),  2),
           ]
     test(tm0, tm1)
 
 elif "3" in sys.argv:
     tm1 = [ 
-            (Interval(-INTEGER_MAX, 5),  2L),
-            (Interval(5, 20),           3L),
-            (Interval(20, 25),          4L),
-            (Interval(25, 35),          5L),
-            (Interval(35, INTEGER_MAX),  1L),
+            (Interval(-INTEGER_MAX, 5),  2),
+            (Interval(5, 20),           3),
+            (Interval(20, 25),          4),
+            (Interval(25, 35),          5),
+            (Interval(35, INTEGER_MAX),  1),
           ]
     test(tm0, tm1)
 
 elif "4" in sys.argv:
     tm0 = [ 
-            (Interval(-INTEGER_MAX, INTEGER_MAX), 2L),
+            (Interval(-INTEGER_MAX, INTEGER_MAX), 2),
           ]
     tm1 = [ 
-            (Interval(-INTEGER_MAX, 20), 2L),
-            (Interval(20, INTEGER_MAX),  1L),
+            (Interval(-INTEGER_MAX, 20), 2),
+            (Interval(20, INTEGER_MAX),  1),
           ]
     test(tm0, tm1)
 

@@ -86,6 +86,7 @@ import quex.engine.operations.shared_tail         as     shared_tail
 from   quex.engine.misc.tools                     import flatten
 
 from   quex.engine.misc.tools import typed 
+from   quex.engine.misc.quex_enum import keyQuexEnumWithPositiveInt
 
 from   collections import OrderedDict
 
@@ -113,7 +114,7 @@ class CommandTree:
     @staticmethod
     def from_AnalyzerState(TheState):
         door_id_command_list = [
-            (ta.door_id, ta.command_list) for ta in TheState.entry.itervalues()
+            (ta.door_id, ta.command_list) for ta in TheState.entry.values()
         ]
         return CommandTree(TheState.index, door_id_command_list, TheState.entry.dial_db)
 
@@ -142,7 +143,7 @@ class CommandTree:
 
     def get_string(self, CommandAliasDb=None):
         def cmd_iterable(DoorDb):
-            for door in self.door_db.itervalues():
+            for door in self.door_db.values():
                 for cmd in door.command_list:
                     yield cmd
 
@@ -196,7 +197,7 @@ class SharedTailCandidateInfo(object):
         self.cut_db[DoorId] = CutIndexList
 
     def door_id_iterable(self):
-        return self.cut_db.iterkeys()
+        return iter(self.cut_db.keys())
 
     def remove_door_id(self, DoorId):
         """Deletes the DoorId from the list of sharing DoorID-s.
@@ -214,7 +215,7 @@ class SharedTailCandidateInfo(object):
             "    .tail_length: %i;\n" % self.tail_length,
             "    .cut_db: {\n",
         ]
-        for door_id, cut_indices in sorted(self.cut_db.iteritems()):
+        for door_id, cut_indices in sorted(self.cut_db.items()):
             txt.append("        %s -> { %s }\n" % (str(door_id), "".join("%i, " % i for i in cut_indices)))
         txt.append("    }\n")
         return "".join(txt)
@@ -254,7 +255,7 @@ class SharedTailDB:
                          map:    shared tail --> SharedTailCandidateInfo
     ____________________________________________________________________________                     
     """
-    __slots__ = ("state_index", "door_id_set", "db")
+    __slots__ = ("state_index", "door_id_set", "db", "dial_db", "root", "door_db", "_tail_db", "_candidate_db")
 
     @typed(DoorId_OpList=[tuple])
     def __init__(self, StateIndex, DoorId_OpList, dial_db):
@@ -289,7 +290,7 @@ class SharedTailDB:
 
         # Drop non-sharing Door-s. 
         # (See [DROP_NON_SHARER])
-        for door_id in self._candidate_db.keys():
+        for door_id in list(self._candidate_db.keys()):
             if   door_id in good_set:                continue
             elif self._tail_db_has_door_id(door_id): continue
             del self._candidate_db[door_id]
@@ -320,7 +321,7 @@ class SharedTailDB:
 
         best_value     = -1
         best_candidate = None
-        for tail, candidate in self._tail_db.iteritems():
+        for tail, candidate in self._tail_db.items():
             # Combine a maximum number of operations --> consider only tail length
             value = candidate.tail_length
             if value <= best_value: continue
@@ -337,7 +338,7 @@ class SharedTailDB:
         combinations.
         """
         trash = []
-        for tail, candidate in self._tail_db.iteritems():
+        for tail, candidate in self._tail_db.items():
             if candidate.remove_door_id(DoorId) == True: continue
             # candidate is now empty --> no shared tail
             trash.append(tail)
@@ -384,7 +385,7 @@ class SharedTailDB:
 
         self.door_db[new_door_id] = new_door
 
-        for door_id, cut_index_list in Candidate.cut_db.items(): # NOT: 'iteritems()'
+        for door_id, cut_index_list in list(Candidate.cut_db.items()): 
             door = self._candidate_db[door_id]
             # The cut_index_list MUST be sorted in a way, that last index comes
             # first. Otherwise, the 'del' operator cannot be applied conveniently. 
@@ -420,7 +421,7 @@ class SharedTailDB:
         """
 
         shared_f = False
-        for door_id, door in self._candidate_db.iteritems():
+        for door_id, door in self._candidate_db.items():
             tail,   \
             x_cut_indices, y_cut_indices = shared_tail.get(NewDoor.command_list, 
                                                            door.command_list)
@@ -451,7 +452,7 @@ class SharedTailDB:
                              as a sharer.
                     False -- if no candidate contains the DoorId as sharer.
         """
-        for candidate in self._tail_db.itervalues():
+        for candidate in self._tail_db.values():
             if DoorId in candidate.cut_db: return True
         return False
 
@@ -459,11 +460,11 @@ class SharedTailDB:
         txt = [
             ".state_index:    %s;\n" % self.state_index,
             ".root:           door_id: %s; child_n: %i\n" % (str(self.root.door_id), len(self.root.child_set)),
-            ".candidate_db.keys(): %s;\n" % "".join("%s, " % str(door_id) for door_id in sorted(self._candidate_db.iterkeys())),
+            ".candidate_db.keys(): %s;\n" % "".join("%s, " % str(door_id) for door_id in sorted(self._candidate_db.keys())),
             ".shared_tails: {\n"
         ]
         
-        for tail, candidate_set in sorted(self._tail_db.iteritems()):
+        for tail, candidate_set in sorted(self._tail_db.items(), key=lambda x: (x[0], keyQuexEnumWithPositiveInt(x[1]))):
             txt.append("  (%s) -> {\n" % ("".join("%s " % CommandAliasDb[cmd] for cmd in tail)).strip())
             txt.append(str(candidate_set))
         txt.append("  }\n")

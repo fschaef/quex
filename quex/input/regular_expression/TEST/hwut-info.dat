@@ -1,6 +1,6 @@
 Regular Expression Parsing
 ----------------------------------
-*.py
+python3 *.py
 --not debug.py
 -----------------------------------
 

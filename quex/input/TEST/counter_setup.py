@@ -3,9 +3,10 @@ import sys
 import os
 sys.path.append(os.environ["QUEX_PATH"])
 
-from StringIO import StringIO
+from io import StringIO
 
 import quex.input.files.specifier.counter             as     counter
+from   quex.engine.misc.unistream                     import UniStream
 import quex.engine.misc.error                         as     error
 from   quex.engine.misc.file_in                       import EndOfStreamException
 from   quex.blackboard                                import setup as Setup
@@ -17,8 +18,8 @@ Setup.language_db = languages.db["C++"]()
 Setup.buffer_setup("", 1, "unicode", "")
 
 if "--hwut-info" in sys.argv:
-    print "Parse Counter Setup;"
-    print "CHOICES: basic, twice, intersection, intersection-2, non-numeric;"
+    print("Parse Counter Setup;")
+    print("CHOICES: basic, twice, intersection, intersection-2, non-numeric;")
     sys.exit()
 
 # choice = sys.argv[1]
@@ -28,18 +29,14 @@ def test(Text):
     count_n += 1
 
     if Text.find("\n") == -1:
-        print "(%i) |%s|\n" % (count_n, Text)
+        print("(%i) |%s|\n" % (count_n, Text))
     else:
-        print "(%i)\n::\n%s\n::\n" % (count_n, Text)
+        print("(%i)\n::\n%s\n::\n" % (count_n, Text))
 
     sh      = StringIO(Text)
-    sh.name = "test_string"
+    sh.name = "<string>"
 
     descr = None
-    if "debug" in sys.argv and "%s" % count_n == sys.argv[3]:
-        # Try beyond an exception catcher
-        descr = counter.parse_CountActionMap(sh)
-
     try:    
         descr = counter.parse_CountActionMap(sh)
 
@@ -47,10 +44,10 @@ def test(Text):
         error.log("End of file reached while parsing 'counter' section.", sh, DontExitF=True)
 
     except:
-        print "Exception!"
+        print("Exception!")
 
-    if descr is not None: print descr
-    print
+    if descr is not None: print(descr)
+    print()
 
 if "basic" in sys.argv:
 

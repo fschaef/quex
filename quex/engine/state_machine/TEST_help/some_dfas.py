@@ -41,7 +41,7 @@ def add_origin(state, StateMachineID_or_StateOriginInfo, StateIdx=None, StoreInp
 
 def set_cmd_list(sm, StateIndex, *TheList):
     sm.states[StateIndex].single_entry.set([ 
-        get_cmd(long(sm_id), long(state_index), acceptance_f) 
+        get_cmd(int(sm_id), int(state_index), acceptance_f) 
         for sm_id, state_index, acceptance_f in TheList 
     ])
 

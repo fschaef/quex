@@ -9,8 +9,8 @@ from   quex.constants                                            import E_InputA
 import help
 
 if "--hwut-info" in sys.argv:
-    print "Track Analyzis: Special Loops and Forks"
-    print "CHOICES: 0, 1, 2, 3, 4, 5, 6, 7;"
+    print("Track Analyzis: Special Loops and Forks")
+    print("CHOICES: 0, 1, 2, 3, 4, 5, 6, 7;")
     sys.exit()
 
 if "0" in sys.argv:

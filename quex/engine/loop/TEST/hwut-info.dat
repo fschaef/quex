@@ -1,8 +1,8 @@
 Loop Generation and Applications
 --------------------------------------
-python indentation*.py
-python skip*.py
-python loop*.py
-python test*.py
+python3 indentation*.py
+python3 skip*.py
+python3 loop*.py
+python3 test*.py
 --not tmp*.exe
 --------------------------------------

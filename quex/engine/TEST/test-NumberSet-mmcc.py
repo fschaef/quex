@@ -7,9 +7,9 @@ from quex.engine.misc.interval_handling import Interval, NumberSet
 from quex.constants import INTEGER_MAX
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Massive Mutual Consistency Check"
-    print "CHOICES:   union, intersection, symmetric_difference, difference, is_superset;"
-    print "SAME;"
+    print("NumberSet: Massive Mutual Consistency Check")
+    print("CHOICES:   union, intersection, symmetric_difference, difference, is_superset;")
+    print("SAME;")
     sys.exit(0)
 
 class Tester:
@@ -29,11 +29,11 @@ class Tester:
             result2.assert_consistency()
             if result1.is_equal(result2): return True
                 
-        print "Error: %s vs. %s" % (self.name1, self.name2)
-        print "Error: A = " + repr(A)
-        print "Error: B = " + repr(B)
-        print "%s: %s" % (self.name1, self.__operation_1(A, B))
-        print "%s: %s" % (self.name2, self.__operation_2(A, B))
+        print("Error: %s vs. %s" % (self.name1, self.name2))
+        print("Error: A = " + repr(A))
+        print("Error: B = " + repr(B))
+        print("%s: %s" % (self.name1, self.__operation_1(A, B)))
+        print("%s: %s" % (self.name2, self.__operation_2(A, B)))
         return False
 
 class NumberSetGenerator:
@@ -94,14 +94,14 @@ def test(N1, Op1, N2, Op2):
     for i, x in enumerate(number_set_list):
         for y in number_set_list[i + 1:]:
             if the_tester.do(x, y) == False: 
-                print "## experiment number = ", count_n
+                print("## experiment number = ", count_n)
                 return
             if the_tester.do(y, x) == False: 
-                print "## experiment number = ", count_n
+                print("## experiment number = ", count_n)
                 return
             count_n += 1
 
-    print "Oll Korreckt: " + repr(count_n)
+    print("Oll Korreckt: " + repr(count_n))
 
             
 if "union" in sys.argv:
@@ -172,7 +172,7 @@ elif "symmetric_difference" in sys.argv:
 
     test("symmetric_difference", symmetric_difference, "union minus intersection", A_union_B_minus_A_intersection_B)
     # No second test ... for uniformity:
-    print "Oll Korreckt: 4950"
+    print("Oll Korreckt: 4950")
 
 elif "is_superset" in sys.argv:
     # If A is a superset of B, then and only then 'B - A == 0' 
@@ -184,4 +184,4 @@ elif "is_superset" in sys.argv:
 
     test("is_superset", is_superset, "difference is empty", B_minus_A_is_empty)
     # No second test ... for uniformity:
-    print "Oll Korreckt: 4950"
+    print("Oll Korreckt: 4950")

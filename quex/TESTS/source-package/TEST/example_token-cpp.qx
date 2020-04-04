@@ -81,16 +81,9 @@ token_type {
 
         /* This token copied the text from the chunk into the string, 
          * so we do not claim owneship over it.                       */
-        return false;      
    }
 
-   repetition_set {
-       self.number = N;
-   }
-
-   repetition_get {
-       return self.number;
-   }
+   repetition_n = number;
 
    footer {
         QUEX_NAMESPACE_TOKEN_OPEN

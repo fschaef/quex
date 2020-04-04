@@ -2,7 +2,7 @@
 expression    = "µ/µ+/µ"
 pattern
 
-init-state = 0L
+init-state = 0
 00000 
      == [00C2]  ==> 00001
     
@@ -19,7 +19,7 @@ init-state = 0L
      == [00C2]  ==> 00003
     
 
-pre-context =  init-state = 0L
+pre-context =  init-state = 0
 00000 
      == [00B5]  ==> 00001
     
@@ -29,7 +29,7 @@ pre-context =  init-state = 0L
 00002 A
     
 
-post-context backward input position detector =  init-state = 0L
+post-context backward input position detector =  init-state = 0
 00000 
      == [00B5]  ==> 00001
     
@@ -43,7 +43,7 @@ post-context backward input position detector =  init-state = 0L
 expression    = "[aµ]+/[aµ]"
 pattern
 
-init-state = 0L
+init-state = 0
 00000 
      == [0061]  ==> 00001
      == [00C2]  ==> 00004
@@ -63,7 +63,7 @@ init-state = 0L
      == [00B5]  ==> 00001
     
 
-post-context backward input position detector =  init-state = 0L
+post-context backward input position detector =  init-state = 0
 00000 
      == [0061]  ==> 00001
      == [00B5]  ==> 00002
@@ -78,7 +78,7 @@ post-context backward input position detector =  init-state = 0L
 expression    = "\Intersection{[^a] [\X0000-\U10FFFF]}+/\Intersection{[^a] [\X0000-\U10FFFF]}a"
 pattern
 
-init-state = 0L
+init-state = 0
 00000 
      == [0000, 0060] [0062, 007F]  ==> 00001
      == [00C2, 00DF]  ==> 00010
@@ -146,7 +146,7 @@ init-state = 0L
      == [0080, 008F]  ==> 00012
     
 
-post-context backward input position detector =  init-state = 0L
+post-context backward input position detector =  init-state = 0
 00000 
      == [0061]  ==> 00001
     

@@ -16,30 +16,30 @@ quex.blackboard.setup.language_db = languages.db["C++"]()
 
 
 from quex.input.files.token_type import *
-from StringIO import StringIO
+from io import StringIO
 
 
 if "--hwut-info" in sys.argv:
-    print "token_type: Constructor, Copy, Destructor;"
-    print "CHOICES: Constructor, Constructor-1, Constructor-2, Destructor, Copy;"
+    print("token_type: Constructor, Copy, Destructor;")
+    print("CHOICES: Constructor, Constructor-1, Constructor-2, Destructor, Copy;")
     sys.exit(0)
 
 def test(Tag, Txt):
     descr = TokenTypeDescriptorCore()
-    sh = StringIO(Tag + Txt)
+    sh = StringIO((Tag + Txt))
     sh.name = "string"
-    print "-----------------------------"
-    print "IN:"
-    print "    [" + (Tag + Txt).replace("\n", "\n    ") + "]"
-    print 
-    print "OUT:"
-    print 
+    print("-----------------------------")
+    print("IN:")
+    print("    [" + (Tag + Txt).replace("\n", "\n    ") + "]")
+    print() 
+    print("OUT:")
+    print() 
     parse_section(sh, descr, [])
     try:
         pass
-    except Exception, inst:
-        print "Exception Caught: " + inst.__class__.__name__ 
-    print TokenTypeDescriptor(descr)
+    except Exception as inst:
+        print("Exception Caught: " + inst.__class__.__name__) 
+    print(TokenTypeDescriptor(descr))
 
 
 if   "Constructor" in sys.argv:

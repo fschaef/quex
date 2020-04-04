@@ -110,7 +110,7 @@ class PseudoTemplateState(MegaState):
         # Uniform Entry: In contrast to path compression, here we consider 
         #                all entries into the MegaState. 
         self.uniform_entry_OpList = UniformObject()
-        for action in Represented_AnalyzerState.entry.itervalues():
+        for action in Represented_AnalyzerState.entry.values():
             self.uniform_entry_OpList <<= action.command_list
             if self.uniform_entry_OpList.is_uniform() == False:
                 break # No more need to investigate

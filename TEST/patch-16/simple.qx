@@ -3,13 +3,9 @@ header {
 }
 
 token {
-	ATOKEN;
+	ATOKEN \repeatable;
 	BTOKEN;
 	TERMINATION;
-}
-
-repeated_token {
-	ATOKEN;
 }
 
 start = PROGRAM;

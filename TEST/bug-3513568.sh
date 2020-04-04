@@ -15,7 +15,7 @@ rm tmp.txt
 echo "Only output shall be: No memory leaks!"
 valgrind --log-file=tmp-valgrind.log --leak-check=full --show-leak-kinds=all \
          ./lexer >& tmp.txt
-python ../show-valgrind.py tmp.txt
+python3 ../show-valgrind.py tmp.txt
 
 rm -f tmp*
 

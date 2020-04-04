@@ -396,24 +396,32 @@ The following options support the definition of a independently customized token
 
 Default: false (disabled)
 
-.. cmdoption:: --token-class-support-repetition, --tcsr 
-
-    This option must be specified when specifying an external token class which provides the repetition 
-    count inside the token itself.  
-
-    
-
-Default: false (disabled)
-
 .. cmdoption:: --token-id-type type name
 
-    ``type-name`` defines the type of the token id. This defines internally the macro ``QUEX_TYPE_TOKEN_ID``. 
-    This macro is to be used when a customized token class is defined. 
-    The types of Standard C99 'stdint.h' are encouraged.  
+    ``type-name`` defines the type of the token id.  
 
     
 
-Default: uint32_t
+.. cmdoption:: --token-line-n-type type name
+
+    ``type-name`` defines the type of the token line number member variable of the token class. 
+     
+
+    
+
+.. cmdoption:: --token-column-n-type type name
+
+    ``type-name`` defines the type of the token column number member variable of the token class. 
+     
+
+    
+
+.. cmdoption:: --token-repetition-n-member-name, --trnmn string
+
+    ``string`` defines the token class' member name that is supposed to carry the repetition number 
+    of a token.  
+
+    
 
 .. cmdoption:: --no-token-stamp-line-count, --ntslc 
 
@@ -465,8 +473,9 @@ code:
 
 .. cmdoption:: --buffer-limit number
 
-    Defines the value used to mark buffer borders. This should be a number that does not occur as an 
-    input character.  
+    Defines the value used to mark buffer borders. Since version 0.70.0 the character is no longer 
+    exluded from occuring in the input stream. The lexer double checks on content borders. 
+     
 
     
 

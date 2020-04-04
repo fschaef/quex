@@ -23,8 +23,8 @@ pattern_action_pair_list = [
 ]
 
 
-print "## NOTE: The following setup guides the lexer into a buffer reload right after"
-print "##       the pre-conditions. No buffer reload backwards is to appear!"
+print("## NOTE: The following setup guides the lexer into a buffer reload right after")
+print("##       the pre-conditions. No buffer reload backwards is to appear!")
 test_str = "   0xxxxxa lola"
 generator_test.do(pattern_action_pair_list, test_str, {}, choice, 
                   QuexBufferSize=11, QuexBufferFallbackN=2, ShowBufferLoadsF=True,

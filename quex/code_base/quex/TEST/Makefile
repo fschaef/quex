@@ -14,7 +14,7 @@ hwut-info:
 	gcc -ggdb -Werror -Wall $(INCLUDE) -DQUEXLIB_OPTION_PRINT_POOL_EXT $< malloc_print.c common.c -o $@
 
 ut/tiny_stdlib: ../tiny_stdlib ../tiny_stdlib.i
-	python ../../TESTS/code_base_instatiation.py \
+	python3 ../../TESTS/code_base_instatiation.py \
            --specify TestAnalyzer ut ../tiny_stdlib ../tiny_stdlib.i ../types.h \
            --lang-C --tiny-stdlib
 	mkdir  ut/lib/quex -p

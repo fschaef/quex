@@ -78,7 +78,6 @@ from   quex.constants import E_Op, \
                              E_R
 
 from   collections import namedtuple
-import types
 import numbers
 
 class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
@@ -114,11 +113,11 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
         if content_type is None:
             # No content
             content = None
-        elif isinstance(content_type, types.ClassType):
+        elif ParameterList:
+            content = self._instantiate_parameter_list(content_type, ParameterList)
+        else:
             # Use 'real' constructor
             content = content_type() 
-        else:
-            content = self._instantiate_parameter_list(content_type, ParameterList)
 
         hash_value = hash(Id) ^ hash(content)
         
@@ -160,7 +159,7 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
         return Op(E_Op.StoreInputPosition, AccConditionSet, PositionRegister, Offset)
     
     @staticmethod
-    @typed(AccConditionID=long)
+    @typed(AccConditionID=int)
     def PreContextOK(AccConditionID):
         # 'PreContextOK' can only take one acceptance_condtion_id
         return Op(E_Op.PreContextOK, AccConditionID)
@@ -300,7 +299,8 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
 
     @staticmethod
     def PasspartoutCounterCall(ModeName, EndPosition):
-        return Op(E_Op.PasspartoutCounterCall, ModeName, EndPosition)
+        result = Op(E_Op.PasspartoutCounterCall, ModeName, EndPosition)
+        return result
 
     @staticmethod
     def LineCountShift():
@@ -334,7 +334,7 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
         """
         global _access_db
     
-        for register_id, access in _access_db[self.id].iteritems():
+        for register_id, access in _access_db[self.id].items():
             if isinstance(register_id, numbers.Integral):
                 register_id = self.content[register_id] # register_id == Argument number which contains E_R
             elif type(register_id) == tuple:
@@ -382,7 +382,7 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
             txt = ""
             if x.acceptance_condition_set:
                 for acceptance_condition_id in x.acceptance_condition_set:
-                    txt += "if '%s': " % repr_pre_context_id(acceptance_condition_id)
+                    txt += "if %s: " % repr_pre_context_id(acceptance_condition_id)
             pos_str = repr_position_register(x.position_register)
             if x.offset == 0:
                 txt += "%s = input_p;" % pos_str
@@ -406,7 +406,7 @@ class Op(namedtuple("Op_tuple", ("id", "content", "my_hash", "branch_f"))):
             def get_string(member, value):
                 if value is None: return ""
                 else:             return "%s=%s, " % (member, value) 
-            content_str = "".join(get_string(member, value) for member, value in sorted(self.content._asdict().iteritems()))
+            content_str = "".join(get_string(member, value) for member, value in sorted(self.content._asdict().items()))
             return "%s: { %s }" % (name_str, content_str)   
 
 def is_switchable(A, B):
@@ -484,13 +484,14 @@ def __configure():
         # -- parameters that specify the command
         if type(ParameterList) != tuple: 
             content_db[OpId] = ParameterList # Constructor
-        elif len(ParameterList) == 0:    
+        elif not ParameterList:    
             content_db[OpId] = None
         else:                            
-            content_type       = namedtuple("%s_content" % OpId, ParameterList)
+            content_type        = namedtuple("%s_content" % OpId.name, ParameterList)
+            content_type.__new__.__defaults__ = (None,)*len(ParameterList)
             #mapping            = dict((name, "copy(self.%s)" % name) for name in ParameterList)
             #content_type.clone = lambda self: self.__class__(**mapping)
-            content_db[OpId]   = content_type
+            content_db[OpId]    = content_type
         
         # -- computational cost of the command
         cost_db[OpId] = 1
@@ -669,7 +670,7 @@ class OpList(list):
         if not PositionRegisterMap: 
             return
 
-        for i in xrange(len(self)):
+        for i in range(len(self)):
             cmd = self[i]
             if cmd.id == E_Op.StoreInputPosition:
                 # Commands are immutable, so create a new one.
@@ -734,6 +735,17 @@ class OpList(list):
 
     def __ne__(self, Other):
         return not (self == Other)
+
+    def __lt__(self, Other):
+        if   self.id < Other.id:           return True
+        elif self.id > Other.id:           return False
+        elif self.content < Other.content: return True
+        elif self.content > Other.content: return False
+        elif self.branch < Other.branch:   return True
+        elif self.branch > Other.branch:   return False
+        # 'my_hash' is a function of 'id' and 'content'
+        else:                              return False
+        
 
     def __str__(self):
         return "".join("%s\n" % str(cmd) for cmd in self)

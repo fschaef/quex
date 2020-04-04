@@ -1,4 +1,4 @@
-"""PURPOSE: Complement of pattern: '\Not{P}'
+r"""PURPOSE: Complement of pattern: '\Not{P}'
 
    => Matches every lexeme that P does not match.
 
@@ -34,7 +34,7 @@ def do(SM):
     result.add_transition(accept_on_drop_out_si, NumberSet_All(), 
                           accept_on_drop_out_si)
 
-    for state_index, state in SM.states.iteritems():
+    for state_index, state in SM.states.items():
         result_state = result.states[state_index]
 
         # drop-out --> transition to 'Accept-All' state.
@@ -46,7 +46,7 @@ def do(SM):
 
     # acceptance state     --> non-acceptance state.
     # non-acceptance state --> acceptance state.
-    for state_index, state in SM.states.iteritems():
+    for state_index, state in SM.states.items():
         #if state_index == SM.init_state_index: continue
         # deepcopy --> use same state indices in SM and result
         result_state = result.states[state_index]

@@ -3,31 +3,27 @@ import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
-from   StringIO            import StringIO
+from   io                       import StringIO
 from   quex.engine.misc.file_in import read_integer
 
-
-
 if "--hwut-info" in sys.argv:
-    print "Integer conversion: read_integer(...)"
-    print "CHOICES: hex, octal, decimal, binary, roman, misc, Napier;"
+    print("Integer conversion: read_integer(...)")
+    print("CHOICES: hex, octal, decimal, binary, roman, misc, Napier;")
     sys.exit(0)
 
 def test(Input, Cmp=None, Base=10):
-    print "%s%s --> " % (Input, " " * (10 - len(Input))),
+    print("%s%s --> " % (Input, " " * (10 - len(Input))), end=' ')
 
     try:
         output = read_integer(StringIO(Input))
     except:
-        print
+        print()
         return
 
-    if Base == 10:
-        print output,
-    else:
-        print "%X" % output,
-    if Cmp is None: print
-    else:           print Cmp == output
+    if Base == 10:  print(output, end=' ')
+    else:           print("%X" % output, end=' ')
+    if Cmp is None: print()
+    else:           print(Cmp == output)
 
 if "misc" in sys.argv:
     test("  Frank")
@@ -100,7 +96,7 @@ elif "Napier" in sys.argv:
     # Check that all digits are recognized
     test("0n")
     # The basis
-    for i in xrange(26):
+    for i in range(26):
         test("0n%s" % chr(i + ord('a')), 2**i, 16)
         test("0n%s" % chr(i + ord('A')), 2**i, 16)
     # Multiple occurencies

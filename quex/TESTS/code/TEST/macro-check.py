@@ -3,7 +3,7 @@ import os
 import sys
 
 if "--hwut-info" in sys.argv:
-    print "Propper undefinition of configuration parameters."
+    print("Propper undefinition of configuration parameters.")
     sys.exit()
 
 BaseDir = os.environ["QUEX_PATH"] + "/quex/code_base/analyzer/"
@@ -24,7 +24,7 @@ def get_defined_macro_list():
     result = []
     for file_name in ["TXT", "derived"]:
         line_n = 0
-        for line in open(BaseDir + "configuration/" + file_name, "rb").readlines():
+        for line in open(BaseDir + "configuration/" + file_name, "r").readlines():
             line_n += 1
             line = line.strip()
             if line == "": continue
@@ -38,7 +38,7 @@ def get_defined_macro_list():
 def get_undef_macro_list():
     result = []
     FileName = BaseDir + "configuration/undefine"
-    for line in open(FileName, "rb").readlines():
+    for line in open(FileName, "r").readlines():
         line = line.strip()
         if line == "": continue
         line = line.replace("#", "#   ") # handle case safely where '#undef'
@@ -56,16 +56,16 @@ undefined_list = get_undef_macro_list()
 if "help" not in sys.argv:
     for macro in sorted(set(defined_list)):
         if macro not in sorted(undefined_list):
-            print "Macro %s defined but not undefined." % macro
+            print("Macro %s defined but not undefined." % macro)
 
     for macro in sorted(set(undefined_list)):
         if macro not in sorted(defined_list):
-            print "Macro %s undefined but not defined." % macro
-    print "## Call this script with help get the definitions automatically for copy/paste"
+            print("Macro %s undefined but not defined." % macro)
+    print("## Call this script with help get the definitions automatically for copy/paste")
 
 else:
     for macro in sorted(set(defined_list)):
         if macro not in sorted(undefined_list):
-            print "#ifdef    %s" % macro
-            print "#   undef %s" % macro
-            print "#endif"
+            print("#ifdef    %s" % macro)
+            print("#   undef %s" % macro)
+            print("#endif")

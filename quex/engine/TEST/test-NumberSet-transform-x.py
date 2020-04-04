@@ -8,12 +8,12 @@ sys.path.append(os.environ["QUEX_PATH"])
 from quex.engine.misc.interval_handling import Interval, NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Transform Large NumberSets / Transformations;"
-    print "CHOICES:   10, 100, 250, 500, 1000, 2000, 3000;"
+    print("NumberSet: Transform Large NumberSets / Transformations;")
+    print("CHOICES:   10, 100, 250, 500, 1000, 2000, 3000;")
     sys.exit(0)
 
 if len(sys.argv) < 2:
-    print "Require at least one argument."
+    print("Require at least one argument.")
     sys.exit(-1)
 
 maximum = float(sys.argv[1])
@@ -64,7 +64,7 @@ def create_random_transformation_info():
 
 def test(Comment, A, TrafoInfo):
     global maximum
-    print "#\n# " + repr(maximum) + " " + "_" * (80 - len(Comment))
+    print("#\n# " + repr(maximum) + " " + "_" * (80 - len(Comment)))
     x = deepcopy(A)
     ## print "#  A       = " + repr(x)
     ## print "#  Trafo   = " + repr(TrafoInfo)
@@ -73,7 +73,7 @@ def test(Comment, A, TrafoInfo):
     #print "#  Result  = " + repr(x)
     result = verify(A, TrafoInfo)
     ## print "#  Verify  = " + repr(result)
-    print "#  CheckF  = " + repr(x.is_equal(result))
-    print "#"
+    print("#  CheckF  = " + repr(x.is_equal(result)))
+    print("#")
 
 test("All in 1", create_random_number_set(), create_random_transformation_info())

@@ -11,14 +11,14 @@ import quex.engine.state_machine.algorithm.beautifier as beautifier
 import quex.engine.state_machine.algebra.reverse         as reverse
 
 if "--hwut-info" in sys.argv:
-    print "Tracing origin: Inverse"
+    print("Tracing origin: Inverse")
     sys.exit(0)
 
 def invert_this(sm):
-    print "-------------------------------------------------------------------------------"
-    print "sm       = ", sm
+    print("-------------------------------------------------------------------------------")
+    print("sm       = ", sm)
     tmp = reverse.do(sm)
-    print "inverse  = ", tmp 
+    print("inverse  = ", tmp) 
     return tmp
 
 sm0.mark_state_origins() 
@@ -31,7 +31,7 @@ sm2 = invert_this(sm2)
 
 sm = parallelize.do([sm0, sm2])  
 
-print "-------------------------------------------------------------------------------"
-print "## paralellized = ", sm
+print("-------------------------------------------------------------------------------")
+print("## paralellized = ", sm)
 sm = beautifier.do(sm)
-print "## result = ",  sm
+print("## result = ",  sm)

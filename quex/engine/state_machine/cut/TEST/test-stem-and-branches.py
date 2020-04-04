@@ -8,8 +8,8 @@ import quex.engine.state_machine.cut.stem_and_branches   as stem_and_branches
 import quex.engine.state_machine.algorithm.beautifier as beautifier
 
 if "--hwut-info" in sys.argv:
-    print "Stem and Branches;"
-    print "CHOICES: repetition, optional;"
+    print("Stem and Branches;")
+    print("CHOICES: repetition, optional;")
     sys.exit(0)
 
 def clean(SM):
@@ -18,20 +18,20 @@ def clean(SM):
     return repr(result)
     
 def test(Original):
-    print "---------------------------------------------------------"
-    print ("Original = " + Original).replace("\n", "\\n").replace("\t", "\\t")
+    print("---------------------------------------------------------")
+    print(("Original = " + Original).replace("\n", "\\n").replace("\t", "\\t"))
     orig   = regex.do(Original, {}, AllowNothingIsNecessaryF=True).extract_sm()
-    print
-    print "Head"
-    print "    " + clean(stem_and_branches.stem(orig)).replace("\n", "\n    ")
-    print 
+    print()
+    print("Head")
+    print("    " + clean(stem_and_branches.stem(orig)).replace("\n", "\n    "))
+    print() 
     tails = stem_and_branches.branches(orig)
     if not tails:
-        print "<no tails>"
+        print("<no tails>")
     else:
         for i, tail in enumerate(tails):
-            print "Tail[%i]" % i
-            print "    " + clean(tail).replace("\n", "\n    ")
+            print("Tail[%i]" % i)
+            print("    " + clean(tail).replace("\n", "\n    "))
 
 if "repetition" in sys.argv:
     test("x*")

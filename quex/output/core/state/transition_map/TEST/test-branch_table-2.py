@@ -25,12 +25,12 @@ from   quex.blackboard                      import setup as Setup, \
 from   collections import defaultdict
 
 if "--hwut-info" in sys.argv:
-    print "Code generation: Branch Table (switch-case) II;"
-    print "CHOICES: C-7, C-8, C-9, C-15, C-16, C-17, C-31, C-32, C-33;"
+    print("Code generation: Branch Table (switch-case) II;")
+    print("CHOICES: C-7, C-8, C-9, C-15, C-16, C-17, C-31, C-32, C-33;")
     sys.exit()
 
 if len(sys.argv) < 2: 
-    print "Not enough arguments"
+    print("Not enough arguments")
     exit()
 
 Lang, N = sys.argv[1].split("-")
@@ -50,12 +50,12 @@ def interval(Size):
 
 def print_tm(tm):
     for interval, target in tm:
-        print "    %-7s -> %s" % (interval, target)
+        print("    %-7s -> %s" % (interval, target))
 
 def test(TM_plain):
     global interval_begin
 
-    print "#" + "-" * 79
+    print("#" + "-" * 79)
     tm = TransitionMap.from_iterable(
         (interval, "%s" % target) for interval, target in TM_plain
     )
@@ -63,10 +63,10 @@ def test(TM_plain):
     most_often_appearing_target, target_n = TransitionMap.get_target_statistics(tm)
     node = BranchTable(copy(tm), most_often_appearing_target)
     prev = "\n"
-    print "    ---"
+    print("    ---")
     for element in node.implement():
-        if prev and prev[-1] == "\n": print "    %s" % element,
-        else:                         print element,
+        if prev and prev[-1] == "\n": print("    %s" % element, end=' ')
+        else:                         print(element, end=' ')
         prev = element
 
     interval_begin = 0

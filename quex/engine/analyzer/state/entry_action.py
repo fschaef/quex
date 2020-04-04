@@ -1,8 +1,6 @@
 from   quex.engine.operations.operation_list import OpList
 
-from   quex.constants import E_StateIndices, \
-                             E_TriggerIDs
-
+from   quex.constants  import E_StateIndices
 from   collections     import namedtuple
 
 class TransitionID(namedtuple("TransitionID_tuple", ("target_state_index", "source_state_index", "trigger_id"))):
@@ -20,9 +18,9 @@ class TransitionID(namedtuple("TransitionID_tuple", ("target_state_index", "sour
 
     """
     def __new__(self, StateIndex, FromStateIndex, TriggerId):
-        assert isinstance(StateIndex, (int, long))     or StateIndex     in E_StateIndices
-        assert isinstance(FromStateIndex, (int, long)) or FromStateIndex in E_StateIndices
-        assert isinstance(TriggerId, (int, long))      or TriggerId      in E_TriggerIDs
+        assert isinstance(StateIndex, int)     or StateIndex     in E_StateIndices
+        assert isinstance(FromStateIndex, int) or FromStateIndex in E_StateIndices
+        assert isinstance(TriggerId, int)      
         return super(TransitionID, self).__new__(self, StateIndex, FromStateIndex, TriggerId)
 
     def __repr__(self):

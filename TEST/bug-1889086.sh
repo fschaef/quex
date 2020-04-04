@@ -18,8 +18,8 @@ quex --cbm -i error-3.qx -o Simple
 echo 
 echo "tokens on command line __________________________________"
 echo '(1)'
-quex --cbm --token-id-prefix TKN-
+quex --cbm --token-id-prefix TKN- -i error-1.qx
 echo '(2)'
-quex --cbm --token-id-prefix SMOEREBROED
+quex --cbm --token-id-prefix SMOEREBROED -i error-1.qx
 rm -rf Lexer Simple  Simple.cpp  Simple-token_ids
 cd $tmp

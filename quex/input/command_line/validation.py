@@ -6,6 +6,7 @@ from   quex.input.setup              import SETUP_INFO, DEPRECATED, \
                                             SetupParTypes
 import quex.engine.codec_db.core     as     codec_db
 import quex.engine.misc.error        as     error
+from   quex.engine.misc.tools        import flatten
 from   quex.engine.misc.file_in      import is_identifier
 import os.path
 
@@ -22,7 +23,7 @@ def do(setup, command_line, argv):
                   setup.character_display)
 
     # ensure that options are not specified twice
-    for parameter, info in SETUP_INFO.items():
+    for parameter, info in list(SETUP_INFO.items()):
         if type(info) != list: continue
         occurence_n = 0 
         for option in info[0]:
@@ -32,7 +33,7 @@ def do(setup, command_line, argv):
                       "%s" % repr(info[0])[1:-1])
 
     # (*) Check for 'Depraceted' Options ___________________________________________________
-    for name, info in DEPRECATED.items():
+    for name, info in list(DEPRECATED.items()):
         command_line_options = SETUP_INFO[name][0]
         comment                   = info[0]
         depreciated_since_version = info[1]
@@ -45,12 +46,12 @@ def do(setup, command_line, argv):
                           "http://quex.org for further information.")
                           
     # (*) Check for 'Straying' Options ___________________________________________________
-    options = []
-    for key, info in SETUP_INFO.items():
-        if type(info) != list: continue
-        if key in DEPRECATED: continue
-        if info[1] is not None: options.extend(info[0])
-    options.sort(lambda a,b: cmp(a.replace("-",""), b.replace("-","")))
+    options = flatten(
+        info[0]
+        for key, info in list(SETUP_INFO.items())
+        if type(info) == list and key not in DEPRECATED and info[1] is not None 
+    )
+    options.sort(key = lambda x: x.replace("-", ""))
 
     ufos = command_line.unidentified_options(options)
     if len(ufos) != 0:

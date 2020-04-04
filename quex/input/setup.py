@@ -1,12 +1,13 @@
 #! /usr/bin/env python
 import quex.engine.misc.error                        as     error
 import quex.engine.misc.file_in                      as     file_in
-from   quex.engine.misc.enum                         import Enum
+from   quex.engine.misc.quex_enum                    import QuexEnum
 from   quex.engine.misc.interval_handling            import Interval, Interval_All
 from   quex.constants                                import INTEGER_MAX, E_Files
 
 import os  
 import sys
+from   enum import auto
 
 class Lexatom:
     def __init__(self, Lng, encoding, TypeName, SizeInByte):
@@ -123,7 +124,7 @@ class QuexSetup:
             self.__buffer_encoding.adapt_ranges_to_lexatom_type_range(self.lexatom.type_range)
 
     def init(self, SetupInfo):
-        for key, entry in SetupInfo.items():
+        for key, entry in list(SetupInfo.items()):
             if type(entry) != list:                         
                 default_value = entry
             elif entry[1] in SetupParTypes:
@@ -211,80 +212,88 @@ class QuexSetup:
         self.output_token_class_file_implementation = implementation_file
         assert self.output_token_class_file != self.output_token_class_file_implementation
 
-SetupParTypes = Enum("LIST", "INT_LIST", "FLAG", "NEGATED_FLAG", "STRING", "OPTIONAL_STRING")
+class SetupParTypes(QuexEnum):
+    FLAG            = auto()
+    INT_LIST        = auto()
+    LIST            = auto()
+    NEGATED_FLAG    = auto()
+    OPTIONAL_STRING = auto()
+    STRING          = auto()
 
 SETUP_INFO = {         
     # [Name in Setup]                 [ Flags ]                                [Default / Type]
+    "__buffer_lexatom_size_in_byte":  [["--buffer-element-size", "-b", "--bes"], -1],  # [Bytes] => ".lexatom.size_in_byte"
+    "__buffer_lexatom_type":          [["--lexatom-type", "--buffer-element-type", "--bet"],     ""],
+    "__no_count_line_and_column_f":   [["--no-count", "--nc"],                 SetupParTypes.FLAG],
+    "__no_token_class_support_token_stamp_f":     [["--no-token-stamp",           "--nts"],   SetupParTypes.FLAG],
+    "_debug_QUEX_TYPE_LEXATOM_EXT":   [["--debug-QUEX_TYPE_LEXATOM_EXT"],      SetupParTypes.FLAG], 
     "_debug_exception_f":             [["--debug-exception"],                  SetupParTypes.FLAG], 
     "_debug_limit_recursion":         [["--debug-limit-recursion"],            0], 
     "_debug_reference_original_paths_f": [["--debug-original-paths"],          SetupParTypes.FLAG], 
-    "_debug_QUEX_TYPE_LEXATOM_EXT":   [["--debug-QUEX_TYPE_LEXATOM_EXT"],      SetupParTypes.FLAG], 
-    "fallback_mandatory_f":           [["--fallback-mandatory", "--fbm"],  SetupParTypes.FLAG],
-    "fallback_optional_f":            [["--fallback-optional", "--fbo"],  SetupParTypes.FLAG],
-    "quex_lib":                       [["--ql", "--quex-lib"],                 ""],    
-    "configuration_by_macros_f":      [["--cbm",  "--config-by-macros"],        SetupParTypes.FLAG],    
-    "configuration_by_cmake_f":       [["--cbcm", "--config-by-cmake"],        SetupParTypes.FLAG],    
     "analyzer_class":                 [["-o", "--analyzer-class"],             ""],    
     "analyzer_derived_class_file":    [["--derived-class-file"],               ""],
     "analyzer_derived_class_name":    [["--derived-class", "--dc"],            ""],
     "bad_lexatom_detection_f":        [["--no-bad-lexatom-detection", "--nbld"], SetupParTypes.NEGATED_FLAG],
-    "buffer_encoding_name":           [["--encoding"],                         "unicode"],
     "buffer_encoding_file":           [["--encoding-file"],                    ""],
+    "buffer_encoding_name":           [["--encoding"],                         "unicode"],
     "buffer_limit_code":              [["--buffer-limit"],                     0x0],
-    "__buffer_lexatom_size_in_byte":  [["--buffer-element-size", "-b", "--bes"], -1],  # [Bytes] => ".lexatom.size_in_byte"
-    "__buffer_lexatom_type":          [["--lexatom-type", "--buffer-element-type", "--bet"],     ""],
-    "memory_management_extern_f":     [["--extern-memory-management", "--emm"], SetupParTypes.FLAG],
+    "character_display":              [["--character-display"],                "utf8"],
+    "comment_mode_patterns_f":        [["--comment-mode-patterns"],            SetupParTypes.FLAG],
     "comment_state_machine_f":        [["--comment-state-machine"],            SetupParTypes.FLAG],
     "comment_transitions_f":          [["--comment-transitions"],              SetupParTypes.FLAG],
-    "comment_mode_patterns_f":        [["--comment-mode-patterns"],            SetupParTypes.FLAG],
-    "computed_gotos_f":               [["--computed-gotos", "--cg"],           SetupParTypes.FLAG],
-    "compression_template_f":         [["--template-compression"],             SetupParTypes.FLAG],
-    "compression_template_uniform_f": [["--template-compression-uniform"],     SetupParTypes.FLAG],
-    "compression_template_min_gain":  [["--template-compression-min-gain"],    0],
     "compression_path_f":             [["--path-compression"],                 SetupParTypes.FLAG],
     "compression_path_uniform_f":     [["--path-compression-uniform"],         SetupParTypes.FLAG],
-    "__no_count_line_and_column_f":   [["--no-count", "--nc"],                 SetupParTypes.FLAG],
-    "count_line_number_f":            [["--no-count-lines", "--ncl"],          SetupParTypes.NEGATED_FLAG],
-    "count_column_number_f":          [["--no-count-columns", "--ncc"],        SetupParTypes.NEGATED_FLAG],
-    "character_display":              [["--character-display"],                "utf8"],
-    "pre_context_begin_of_line_implies_begin_of_stream_f": [["--not-bol-is-bos", "--nbib"], SetupParTypes.NEGATED_FLAG],
-    "post_context_end_of_line_implies_end_of_stream_f":    [["--not-eol-is-eos", "--neie"], SetupParTypes.NEGATED_FLAG],
-    "path_limit_code":                [["--path-termination"],                 0x1],
-    "dos_carriage_return_newline_f":  [["--no-DOS"],                           SetupParTypes.NEGATED_FLAG],
-    "implement_lexeme_null_f":        [["--no-lexeme-null", "--nln"],          SetupParTypes.NEGATED_FLAG],
-    "insight_f":                      [["--insight"],                          SetupParTypes.FLAG],
+    "compression_template_f":         [["--template-compression"],             SetupParTypes.FLAG],
+    "compression_template_min_gain":  [["--template-compression-min-gain"],    0],
+    "compression_template_uniform_f": [["--template-compression-uniform"],     SetupParTypes.FLAG],
+    "computed_gotos_f":               [["--computed-gotos", "--cg"],           SetupParTypes.FLAG],
+    "configuration_by_cmake_f":       [["--cbcm", "--config-by-cmake"],        SetupParTypes.FLAG],    
+    "configuration_by_macros_f":      [["--cbm",  "--config-by-macros"],        SetupParTypes.FLAG],    
     "converter_only_f":               [["--converter-only", "--co"],           SetupParTypes.FLAG],
     "converter_source_name":          [["--converter-source-name", "--csn"],  ""],
-    "input_mode_files":               [["-i"],                                 SetupParTypes.LIST],
-    "suppressed_notification_list":   [["--suppress", "-s"],                   SetupParTypes.INT_LIST],
+    "count_column_number_f":          [["--no-count-columns", "--ncc"],        SetupParTypes.NEGATED_FLAG],
+    "count_line_number_f":            [["--no-count-lines", "--ncl"],          SetupParTypes.NEGATED_FLAG],
+    "dos_carriage_return_newline_f":  [["--no-DOS"],                           SetupParTypes.NEGATED_FLAG],
     "extern_token_class_file":        [["--token-class-file"],                 ""],
-    "token_class":                    [["--token-class", "--tc"],              ""],
-    "token_class_support_take_text_f":  [["--token-class-support-take-text",  "--tcstt"], SetupParTypes.FLAG],
-    "token_class_support_repetition_f": [["--token-class-support-repetition", "--tcsr"],  SetupParTypes.FLAG],
-    "token_class_support_token_stamp_line_n_f":   [["--no-token-stamp-line-count",   "--ntslc"], SetupParTypes.NEGATED_FLAG],
-    "token_class_support_token_stamp_column_n_f": [["--no-token-stamp-column-count", "--ntscc"], SetupParTypes.NEGATED_FLAG],
-    "__no_token_class_support_token_stamp_f":        [["--no-token-stamp",           "--nts"],   SetupParTypes.FLAG],
-    "token_class_only_f":             [["--token-class-only", "--tco"],        SetupParTypes.FLAG],
-    "extern_token_id_specification":  [["--foreign-token-id-file"],            SetupParTypes.LIST],  
     "extern_token_id_file_show_f":    [["--foreign-token-id-file-show"],       SetupParTypes.FLAG],
-    "token_id_counter_offset":        [["--token-id-offset"],                10000],
-    "token_id_type":                  [["--token-id-type"],                  "uint32_t"],
-    "token_id_prefix":                [["--token-id-prefix"],                "QUEX_TKN_"],
-    "token_queue_size":               [["--token-queue-size"],               64],
-    "mode_transition_check_f":        [["--no-mode-transition-check"],       SetupParTypes.NEGATED_FLAG],
-    "language":                       [["--language", "-l"],                 "C++"],
-    "normalize_f":                    [["--normalize"],                      SetupParTypes.FLAG],
-    "output_file_naming_scheme":      [["--file-extension-scheme", "--fes"], ""],
-    "output_directory":               [["--output-directory", "--odir"],     ""],
-    "show_name_spaces_f":             [["--show-name-spaces", "--sns"],      SetupParTypes.FLAG],
-    "user_application_version_id":    [["--version-id"],                     "0.0.0-pre-release"],
-    "standard_library_usage_f":       [["--no-stdlib", "--nostdlib", "--nsl"], SetupParTypes.NEGATED_FLAG],
-    "standard_library_tiny_f":        [["--tiny-stdlib",  "--tsl"],            SetupParTypes.FLAG],
-    "implement_lib_quex_f":           [["--no-lib-quex", "--nlq"],           SetupParTypes.NEGATED_FLAG],
+    "extern_token_id_specification":  [["--foreign-token-id-file"],            SetupParTypes.LIST],  
+    "fallback_mandatory_f":           [["--fallback-mandatory", "--fbm"],  SetupParTypes.FLAG],
+    "fallback_optional_f":            [["--fallback-optional", "--fbo"],  SetupParTypes.FLAG],
+    "implement_lexeme_null_f":        [["--no-lexeme-null", "--nln"],          SetupParTypes.NEGATED_FLAG],
     "implement_lib_lexeme_f":         [["--no-lib-lexeme", "--nll"],         SetupParTypes.NEGATED_FLAG],
-    "unit_test_f":                    [["--unit-test"],                      SetupParTypes.NEGATED_FLAG],
-    "mode_stack_size":                [["--mode-stack-size",        "--mss" ],   64],
+    "implement_lib_quex_f":           [["--no-lib-quex", "--nlq"],           SetupParTypes.NEGATED_FLAG],
     "indentation_stack_size":         [["--indentation-stack-size", "--indss" ], 1024],
+    "input_mode_files":               [["-i"],                                 SetupParTypes.LIST],
+    "insight_f":                      [["--insight"],                          SetupParTypes.FLAG],
+    "language":                       [["--language", "-l"],                 "C++"],
+    "memory_management_extern_f":     [["--extern-memory-management", "--emm"], SetupParTypes.FLAG],
+    "mode_stack_size":                [["--mode-stack-size",        "--mss" ],   64],
+    "mode_transition_check_f":        [["--no-mode-transition-check"],       SetupParTypes.NEGATED_FLAG],
+    "normalize_f":                    [["--normalize"],                      SetupParTypes.FLAG],
+    "output_directory":               [["--output-directory", "--odir"],     ""],
+    "output_file_naming_scheme":      [["--file-extension-scheme", "--fes"], ""],
+    "path_limit_code":                [["--path-termination"],                 0x1],
+    "post_context_end_of_line_implies_end_of_stream_f":    [["--not-eol-is-eos", "--neie"], SetupParTypes.NEGATED_FLAG],
+    "pre_context_begin_of_line_implies_begin_of_stream_f": [["--not-bol-is-bos", "--nbib"], SetupParTypes.NEGATED_FLAG],
+    "quex_lib":                       [["--ql", "--quex-lib"],                 ""],    
+    "show_name_spaces_f":             [["--show-name-spaces", "--sns"],      SetupParTypes.FLAG],
+    "standard_library_tiny_f":        [["--tiny-stdlib",  "--tsl"],            SetupParTypes.FLAG],
+    "standard_library_usage_f":       [["--no-stdlib", "--nostdlib", "--nsl"], SetupParTypes.NEGATED_FLAG],
+    "suppressed_notification_list":   [["--suppress", "-s"],                   SetupParTypes.INT_LIST],
+    "token_class":                    [["--token-class", "--tc"],              ""],
+    "token_class_only_f":             [["--token-class-only", "--tco"],        SetupParTypes.FLAG],
+    "token_class_support_take_text_f":            [["--token-class-support-take-text",  "--tcstt"], SetupParTypes.FLAG],
+    "token_class_support_token_stamp_column_n_f": [["--no-token-stamp-column-count", "--ntscc"], SetupParTypes.NEGATED_FLAG],
+    "token_class_support_token_stamp_line_n_f":   [["--no-token-stamp-line-count",   "--ntslc"], SetupParTypes.NEGATED_FLAG],
+    "token_id_counter_offset":        [["--token-id-offset"],                10000],
+    "token_id_prefix":                [["--token-id-prefix"],                "QUEX_TKN_"],
+    "token_id_type":                  [["--token-id-type"],                  ""],
+    "token_line_n_type":              [["--token-line-n-type"],              ""],
+    "token_column_n_type":            [["--token-column-n-type"],            ""],
+    "token_queue_size":               [["--token-queue-size"],               64],
+    "token_repetition_n_member_name": [["--token-repetition-n-member-name", "--trnmn"], ""],
+    "unit_test_f":                    [["--unit-test"],                      SetupParTypes.NEGATED_FLAG],
+    "user_application_version_id":    [["--version-id"],                     "0.0.0-pre-release"],
     #
     "warning_on_outrun_f":            [["--warning-on-outrun", "--woo"],   SetupParTypes.FLAG],
     #
@@ -336,6 +345,7 @@ SETUP_INFO = {
     #
     # DEPRECATED
     #______________________________________________________________________________________________________
+    "XX_token_class_support_repetition_f": [["--token-class-support-repetition", "--tcsr"],  SetupParTypes.FLAG],
     "XX_OLD_query_codec":                [["--codec-info", "--ci"],          ""],
     "XX_OLD_query_codec_list":           [["--codec-list", "--cl"],          SetupParTypes.FLAG],
     "XX_OLD_query_codec_file":           [["--codec-info-file", "--cif"],    ""], 
@@ -425,6 +435,8 @@ class NotificationDB:
     warning_incidence_handler_overwrite              = 19
 
 DEPRECATED = { 
+  "XX_token_class_support_repetition_f": 
+    ("Options '--token-class-support-repetition', respectively '--tcsr' no longer supported."),
   "XX_converter_ucs_coding_name": 
     ("Option '--converter-ucs-coding-name' no longer supported.",
      "0.69.1"),

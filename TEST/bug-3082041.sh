@@ -16,7 +16,7 @@ g++ -I. test.cpp EasyLexer/EasyLexer.cpp -o test \
 
 valgrind --log-file=tmp-valgrind.log --leak-check=full --show-leak-kinds=all \
          ./test > tmp.txt 2>&1
-python ../show-valgrind.py tmp.txt
+python3 ../show-valgrind.py tmp.txt
 
 
 # cleaning

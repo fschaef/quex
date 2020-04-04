@@ -12,6 +12,7 @@ import quex.engine.misc.similarity        as     similarity
 from   quex.engine.misc.file_in           import EndOfStreamException, \
                                                  check, \
                                                  check_or_die, \
+                                                 check_end_of_file, \
                                                  read_identifier, \
                                                  read_until_letter, \
                                                  read_until_whitespace, \
@@ -20,7 +21,6 @@ from   quex.engine.misc.file_in           import EndOfStreamException, \
                                                  optional_flags
 from   quex.output.token.id_generator     import token_id_db_enter
 
-import quex.token_db   as token_db
 import quex.blackboard as     blackboard
 from   quex.blackboard import setup as Setup, \
                               Lng, \
@@ -36,6 +36,7 @@ def parse(fh, mode_prep_prep_db):
 
     # NOTE: Catching of EOF happens in caller: parse_section(...)
     skip_whitespace(fh)
+    position  = fh.tell()
     mode_name = read_identifier(fh, OnMissingStr="Missing identifier at beginning of mode definition.")
     error.insight("Mode '%s'" % mode_name)
 
@@ -59,8 +60,10 @@ def parse(fh, mode_prep_prep_db):
         __parse_option_list(new_mode, fh)
 
     # (*) read in pattern-action pairs and events
-    while __parse_element(new_mode, fh): 
-        pass
+    while not check(fh, "}"): 
+        if check_end_of_file(fh):
+            error.log("End of file reached while parsing mode '%s'." % mode_name, fh, position)
+        _parse_pattern_action_pair(new_mode, fh)
 
 def finalize_modes(ModePrepPrepDb):
     assert not Setup.token_class_only_f
@@ -70,14 +73,14 @@ def finalize_modes(ModePrepPrepDb):
     mode_prep_db = __finalize_modes_prep(ModePrepPrepDb)
 
     return dict((name, mode_prep.finalize(mode_prep_db)) 
-                for name, mode_prep in mode_prep_db.iteritems() 
+                for name, mode_prep in mode_prep_db.items() 
                 if mode_prep.implemented_f())
 
 def __finalize_modes_prep(ModePrepPrepDb):
     assert not Setup.token_class_only_f
     assert not Setup.converter_only_f
 
-    assert all(isinstance(x, Mode_PrepPrep) for x in ModePrepPrepDb.itervalues())
+    assert all(isinstance(x, Mode_PrepPrep) for x in ModePrepPrepDb.values())
 
     _add_entry_exit_permissions_to_all_if_none_is_set(ModePrepPrepDb)
 
@@ -93,17 +96,17 @@ def __finalize_modes_prep(ModePrepPrepDb):
     mode_prep_db = dict(
         (name, mode_prep_prep.finalize(base_class_sequence_db[name],
                                        derived_class_db))
-        for name, mode_prep_prep in ModePrepPrepDb.iteritems()
+        for name, mode_prep_prep in ModePrepPrepDb.items()
     )
 
     # (*) Mode_Prep: pre finalize
     #     All patterns of all modes have been finalized
     #     => collect all patterns and loopers from base modes 
     #     => generate pattern list / terminal configuration
-    for mode_prep in mode_prep_db.itervalues():
+    for mode_prep in mode_prep_db.values():
         mode_prep.pre_finalize(mode_prep_db)
 
-    consistency_check.do_pre(mode_prep_db.values())
+    consistency_check.do_pre(list(mode_prep_db.values()))
 
     __determine_initial_mode(mode_prep_db)
 
@@ -111,7 +114,7 @@ def __finalize_modes_prep(ModePrepPrepDb):
     #     Pattern lists are determined for each mode
     #     => Each mode is determined whether mode is implemented or not.
     #     => Determine the concerned mode names for mode handlers
-    consistency_check.do(mode_prep_db.values())
+    consistency_check.do(list(mode_prep_db.values()))
 
     return mode_prep_db
 
@@ -124,7 +127,7 @@ def __determine_initial_mode(ModePrepDb):
 
     # Choose an applicable mode as start mode
     first_candidate = None
-    for name, mode in ModePrepDb.iteritems():
+    for name, mode in ModePrepDb.items():
         if not mode.implemented_f(): 
             continue
         elif first_candidate is not None:
@@ -144,9 +147,7 @@ def __parse_option_list(new_mode, fh):
     try:  
         # ':' => inherited modes/option_db follow
         skip_whitespace(fh)
-
         __parse_base_mode_list(fh, new_mode)
-        
         while mode_option.parse(fh, new_mode):
             pass
 
@@ -157,8 +158,9 @@ def __parse_base_mode_list(fh, new_mode):
     new_mode.direct_base_mode_name_list = []
     trailing_comma_f    = False
     while 1 + 1 == 2:
-        if   check(fh, "{"): fh.seek(-1, 1); break
-        elif check(fh, "<"): fh.seek(-1, 1); break
+        pos = fh.tell()
+        if   check(fh, "{"): fh.seek(pos); break
+        elif check(fh, "<"): fh.seek(pos); break
 
         skip_whitespace(fh)
         identifier = read_identifier(fh)
@@ -184,57 +186,24 @@ def __parse_base_mode_list(fh, new_mode):
                       "(The comma separator is mandatory since quex 0.53.1)", fh)
         fh.seek(pos)
 
-def __parse_element(new_mode, fh):
-    """Returns: False, if a closing '}' has been found.
-                True, else.
-    """
-    position = fh.tell()
-    try:
-        skip_whitespace(fh)
-        # NOTE: Do not use 'read_word' since we need to continue directly after
-        #       whitespace, if a regular expression is to be parsed.
-        position = fh.tell()
+def _parse_pattern_action_pair(new_mode, fh):
+    skip_whitespace(fh)
+    if   __parse_keyword_list_and_action(new_mode, fh): 
+        return
+    elif __parse_brief_and_action(new_mode, fh):        
+        return
+    elif __parse_event_and_action(new_mode, fh):              
+        return 
+    else: 
+       __parse_pattern_and_action(new_mode, fh)
 
-        identifier = read_identifier(fh)
-        if identifier == "keyword_list":
-            return __parse_keyword_list(new_mode, fh)
-        elif similarity.get(identifier, ["keyword_list", "key words"]) != -1:
-            error.warning("'%s' is similar to keyword 'keyword_list'.\n" 
-                          "For clarity, use quotes." % identifier, fh)
-        elif identifier == "brief":
-            return __parse_brief(new_mode, fh)
-        elif similarity.get(identifier, ["brief", "briefing", "briefly"]) != -1:
-            error.warning("'%s' is similar to keyword 'brief'.\n"
-                          "For clarity, use quotes." % identifier, fh)
+def __parse_pattern_and_action(new_mode, fh):
+    pattern_list = regular_expression.parse_multiple_result(fh)
+    for pattern in pattern_list:
+        sr = SourceRef.from_FileHandle(fh, new_mode.name)
+        pattern.set_source_reference(sr)
 
-        fh.seek(position)
-        word = read_until_whitespace(fh)
-        if word == "}":                         return False
-        # -- check for 'on_entry', 'on_exit', ...
-        elif __parse_event(new_mode, fh, word): return True
-
-    except EndOfStreamException:
-        error.error_eof("pattern or event handler", fh, position)
-
-
-    try:
-        fh.seek(position)
-        pattern_list     = regular_expression.parse_multiple_result(fh)
-        for pattern in pattern_list:
-            pattern.set_source_reference(SourceRef.from_FileHandle(fh, new_mode.name))
-
-    except EndOfStreamException:
-        error.error_eof("regular expression for pattern", fh, position)
-
-
-    position = fh.tell()
-    try:
-        __parse_action(new_mode, fh, pattern_list)
-
-    except EndOfStreamException:
-        error.error_eof("start of mode element: code fragment for '%s'" % pattern_list[0].pattern_string(), fh, position)
-
-    return True
+    __parse_action(new_mode, fh, pattern_list)
 
 def __parse_action(new_mode, fh, pattern_list):
     position = fh.tell()
@@ -250,7 +219,7 @@ def __parse_action(new_mode, fh, pattern_list):
             return
 
         fh.seek(position)
-        word = read_until_letter(fh, [";"])
+        word, dummy, position_before_marker = read_until_letter(fh, [";"], Verbose=True)
         if   word == "PRIORITY-MARK":
             error.log("PRIORITY-MARK is has been renamed to 'DEMOTION'.", fh)
         elif word == "DEMOTION":
@@ -259,14 +228,14 @@ def __parse_action(new_mode, fh, pattern_list):
             # The parser already constructed a state machine for the pattern that is to
             # be assigned a new priority. Since, this machine is not used, let us just
             # use its id.
-            fh.seek(-1, 1)
+            fh.seek(position_before_marker)
             check_or_die(fh, ";")
             for pattern in pattern_list:
                 new_mode.add_match_priority(pattern, fh)
 
         elif word == "DELETION":
             # This mark deletes any pattern that was inherited with the same 'name'
-            fh.seek(-1, 1)
+            fh.seek(position_before_marker)
             check_or_die(fh, ";", ". Since quex version 0.33.5 this is required.")
             for pattern in pattern_list:
                 new_mode.add_match_deletion(pattern, fh)
@@ -279,8 +248,9 @@ def __parse_action(new_mode, fh, pattern_list):
     except EndOfStreamException:
         error.error_eof("pattern action", fh, position)
 
-def __parse_event(new_mode, fh, word):
-    pos = fh.tell()
+def __parse_event_and_action(new_mode, fh):
+    pos  = fh.tell()
+    word = read_until_whitespace(fh)
 
     # Allow '<<EOF>>' and '<<FAIL>>' out of respect for classical tools like 'lex'
     if   word == "<<EOF>>":                  word = "on_end_of_stream"
@@ -288,14 +258,20 @@ def __parse_event(new_mode, fh, word):
     elif word in blackboard.all_section_title_list:
         error.log("Pattern '%s' is a quex section title. Has the closing '}' of mode %s \n" % (word, new_mode.name) \
                   + "been forgotten? Else use quotes, i.e. \"%s\"." % word, fh)
-    elif len(word) < 3 or word[:3] != "on_": return False
+    elif len(word) < 3 or word[:3] != "on_": fh.seek(pos); return False
+
+    if word == "on_indentation":
+        fh.seek(pos)
+        error.log("Definition of 'on_indentation' is no longer supported since version 0.51.1.\n"
+                  "Please, use 'on_indent' for the event of an opening indentation, 'on_dedent'\n"
+                  "for closing indentation, and 'on_nodent' for no change in indentation.\n"
+                  "If you want to match 'on_indentation' as a string, use quotes.", fh) 
 
     comment = "Unknown event handler '%s'. \n" % word + \
               "Note, that any pattern starting with 'on_' is considered an event handler.\n" + \
               "use double quotes to bracket patterns that start with 'on_'."
 
-    __general_validate(fh, new_mode, word, pos)
-    error.verify_word_in_list(word, standard_incidence_db.keys() + ["keyword_list"], comment, 
+    error.verify_word_in_list(word, list(standard_incidence_db.keys()) + ["keyword_list"], comment, 
                               fh)
 
     code         = code_fragment.parse(fh, "%s::%s event handler" % (new_mode.name, word))
@@ -305,19 +281,25 @@ def __parse_event(new_mode, fh, word):
                       + "This statement will trigger 'on_after_match' handler.\n" \
                       + "May be, use plain return instead.", code.sr)
 
-    if word == "on_n_dedent" and not token_db.support_repetition():
-        error.warning("Found 'on_n_dedent', but no single token has been specified\n" \
-                      "in a 'repeated_token' section.", code.sr)
     new_mode.incidence_db[word] = code
 
     return True
 
-def __parse_brief(new_mode, fh):
+def __parse_brief_and_action(new_mode, fh):
     """ADAPTS: new_mode.pattern_action_list where new pattern action pairs 
                                             are entered.
     RETURNS: True, in case of success.
     EXITS:   in case of syntax errors.
     """
+    position   = fh.tell()
+    identifier = read_identifier(fh)
+    if identifier != "brief":
+        if similarity.get(identifier, ["brief", "briefing", "briefly"]) != -1:
+            error.warning("'%s' is similar to keyword 'brief'.\n"
+                          "For clarity, use quotes." % identifier, fh)
+        fh.seek(position)
+        return False
+
     flags = optional_flags(fh, "brief pattern action pair list", "", 
                            {"N": "pass LexemeNull to token contructor.",
                             "L": "pass Lexeme to token constructor.",
@@ -358,12 +340,21 @@ def __parse_brief(new_mode, fh):
 
     return True
 
-def __parse_keyword_list(new_mode, fh):
+def __parse_keyword_list_and_action(new_mode, fh):
     """ADAPTS: new_mode.pattern_action_list where new pattern action pairs 
                                             are entered.
     RETURNS: True, in case of success.
     EXITS:   in case of syntax errors.
     """
+    position   = fh.tell()
+    identifier = read_identifier(fh)
+    if identifier != "keyword_list":
+        if similarity.get(identifier, ["keyword_list", "key words"]) != -1:
+            error.warning("'%s' is similar to keyword 'keyword_list'.\n"
+                          "For clarity, use quotes." % identifier, fh)
+        fh.seek(position)
+        return False
+
     def to_identifier(PatternCarryingIdentifier, fh):
         """RETURNS: Path in 'PatternCarryingIdentifier' given as string if 
                          there is single path on single characters that comply 
@@ -375,7 +366,7 @@ def __parse_keyword_list(new_mode, fh):
         code_point_sequence = sm.get_sequence()
         if not code_point_sequence: return None
 
-        candidate = "".join(eval("u'\U%08X'" % x) for x in code_point_sequence)
+        candidate = "".join(eval("u'\\U%08X'" % x) for x in code_point_sequence)
 
         if not is_identifier(candidate): return None
         else:                            return candidate
@@ -429,33 +420,6 @@ def __parse_keyword_list(new_mode, fh):
         new_mode.add_pattern_action_pair(pattern, code, fh)
     return True
 
-def __general_validate(fh, Mode, Name, pos):
-    if Name == "on_indentation":
-        fh.seek(pos)
-        error.log("Definition of 'on_indentation' is no longer supported since version 0.51.1.\n"
-                  "Please, use 'on_indent' for the event of an opening indentation, 'on_dedent'\n"
-                  "for closing indentation, and 'on_nodent' for no change in indentation.\n"
-                  "If you want to match 'on_indentation' as a string, use quotes.", fh) 
-
-
-    def error_dedent_and_ndedent(code, A, B):
-        error.log("Indentation event handler '%s' cannot be defined, because\n" % A,
-                  fh, DontExitF=True)
-        error.log("the alternative '%s' has already been defined." % B,
-                  code.sr)
-
-    if Name == "on_dedent" and Mode.incidence_db.has_key("on_n_dedent"):
-        fh.seek(pos)
-        code = Mode.incidence_db["on_n_dedent"]
-        if not code.is_whitespace():
-            error_dedent_and_ndedent(code, "on_dedent", "on_n_dedent")
-                      
-    if Name == "on_n_dedent" and Mode.incidence_db.has_key("on_dedent"):
-        fh.seek(pos)
-        code = Mode.incidence_db["on_dedent"]
-        if not code.is_whitespace():
-            error_dedent_and_ndedent(code, "on_n_dedent", "on_dedent")
-                      
 def _determine_derived_mode_name_db(ModePrepPrepDb):
     """RETURNS: 'derived_db'
 
@@ -467,7 +431,7 @@ def _determine_derived_mode_name_db(ModePrepPrepDb):
         for base_name in base_mode_list:
             derived_db[base_name].add(name)
 
-    for mode_name, derived_set in derived_db.iteritems():
+    for mode_name, derived_set in derived_db.items():
         worklist = set(derived_set)
         done_set = set([mode_name])
         while worklist:
@@ -500,11 +464,11 @@ def _add_entry_exit_permissions_to_all_if_none_is_set(ModePrepPrepDb):
     except for itself.
     """
     entry_exit_f = any(
-        mode.option_db.has("entry", "exit") for mode in ModePrepPrepDb.itervalues()
+        mode.option_db.has("entry", "exit") for mode in ModePrepPrepDb.values()
     )
     if entry_exit_f: return
 
-    for mode in ModePrepPrepDb.itervalues():
+    for mode in ModePrepPrepDb.values():
         all_but_this = [
             name for name in ModePrepPrepDb if name != mode.name 
         ]
@@ -548,7 +512,7 @@ def _determine_base_mode_db_core(ModeName, ModePrepPrepDb):
         mode = ModePrepPrepDb[node.mode_name]
         i    = result.index(node.mode_name)
         for name in reversed(mode.direct_base_mode_name_list):
-            error.verify_word_in_list(name, ModePrepPrepDb.keys(),
+            error.verify_word_in_list(name, list(ModePrepPrepDb.keys()),
                                       "Mode '%s' inherits mode '%s' which does not exist." \
                                       % (mode.name, name), mode.sr)
             if name in inheritance_path: 
@@ -561,8 +525,8 @@ def _determine_base_mode_db_core(ModeName, ModePrepPrepDb):
     return result
 
 def _check_inheritance_relationships(ModePrepPrepDb):
-    for mode in ModePrepPrepDb.itervalues():
-        mode_name_set = set(ModePrepPrepDb.iterkeys())
+    for mode in ModePrepPrepDb.values():
+        mode_name_set = set(ModePrepPrepDb.keys())
         for mode_name in mode.direct_base_mode_name_list:
             if mode_name not in mode_name_set:
                 error.verify_word_in_list(mode_name, mode_name_set,

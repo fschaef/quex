@@ -3,9 +3,10 @@ import os
 import sys
 sys.path.append(os.environ["QUEX_PATH"])
 
+from   quex.engine.misc.file_in         import skip_whitespace, check_end_of_file
+from   quex.engine.misc.file_operations import count_until_position_raw
+
 from   operator import attrgetter
-from   quex.input.code.base       import get_current_line_info_number
-from   quex.engine.misc.file_in   import skip_whitespace
 
 class info:
     def __init__(self, FileName, LineN, Name):
@@ -33,9 +34,10 @@ for root, dir_list, file_list in os.walk(os.environ["QUEX_PATH"] + "/quex"):
         elif file.lower() in ["makefile", "tags", "readme", "readme.txt"]: continue
         file_name = root + "/" + file
 
-        fh = open(file_name, "rb")
-        try:    skip_whitespace(fh)
-        except: continue 
+        fh = open(file_name, "r")
+        skip_whitespace(fh)
+        if check_end_of_file(fh): continue
+
         for line in fh.readlines():
             if line.find("INCLUDE_GUARD") == -1:  
                 continue
@@ -55,7 +57,7 @@ for root, dir_list, file_list in os.walk(os.environ["QUEX_PATH"] + "/quex"):
                 continue
 
             include_guard_list.append(info(file_name, 
-                                           get_current_line_info_number(fh), 
+                                           count_until_position_raw(fh, fh.tell(), '\n'), 
                                            include_guard))
             if len(fields[1]) > max_length: max_length = len(include_guard)
             break
@@ -85,19 +87,19 @@ def __AUX_helper_to_name_the_include_guards_according_to_quex_convention():
     stranger_list = [ x.file_name for x in include_guard_list if x.name != better_name(x.file_name) ]
     for x in include_guard_list:
         if x.file_name not in stranger_list: continue
-        print x.file_name + ":1:",
+        print(x.file_name + ":1:", end=' ')
         # Cut the QUEX_PATH from the file name
 
-        print " %s" % better_name(x.file_name)
+        print(" %s" % better_name(x.file_name))
 
 def check_include_guard_convention():
-    stranger_list = filter(lambda x: x.name != better_name(x.file_name), include_guard_list)
-    L = max(map(lambda x: len(x.name), stranger_list))
+    stranger_list = [x for x in include_guard_list if x.name != better_name(x.file_name)]
+    L = max([len(x.name) for x in stranger_list])
 
-    print "Following include guards do not follow convention:"
+    print("Following include guards do not follow convention:")
     for x in sorted(stranger_list, key=attrgetter("file_name")):
-        print "%s%s --> %s" % \
-              (x.name, " " * (L - len(x.name)), better_name(x.file_name))
+        print("%s%s --> %s" % \
+              (x.name, " " * (L - len(x.name)), better_name(x.file_name)))
 
 def check_include_guard_undefinition():
     global include_guard_list
@@ -113,36 +115,36 @@ def check_include_guard_undefinition():
         undef_unique[fields[1]] = True
 
     # Filter out empty include guards
-    include_guard_list = filter(lambda x: x.line_n != -1, include_guard_list)
+    include_guard_list = [x for x in include_guard_list if x.line_n != -1]
 
-    undef_list = undef_unique.keys()
-    stranger_list = filter(lambda x: x.name not in undef_list, include_guard_list)
-    L = max(map(lambda x: len(x.name), stranger_list))
+    undef_list = list(undef_unique.keys())
+    stranger_list = [x for x in include_guard_list if x.name not in undef_list]
+    L = max([len(x.name) for x in stranger_list])
 
-    print "Following include guards are not undefined in %s:" % undef_file_name.replace(os.environ["QUEX_PATH"], "<<QUEX_PATH>>")
-    stranger_list.sort(lambda a,b: cmp(a.name, b.name))
+    print("Following include guards are not undefined in %s:" % undef_file_name.replace(os.environ["QUEX_PATH"], "<<QUEX_PATH>>"))
+    stranger_list.sort(key=lambda x: x.name)
     for x in stranger_list:
         ext = os.path.splitext(x.file_name)[1]
         base_file_name = os.path.basename(x.file_name)
         if ext == ".txt" or (len(base_file_name) >=3 and base_file_name[:3] == "TXT"): continue
-        print "%s" % x.name
+        print("%s" % x.name)
 
-    include_guard_name_list = map(lambda x: x.name, include_guard_list)    
-    stranger_list = filter(lambda name: name not in include_guard_name_list, undef_list)
+    include_guard_name_list = [x.name for x in include_guard_list]    
+    stranger_list = [name for name in undef_list if name not in include_guard_name_list]
 
-    print "Following are undefined but nowhere defined:"
+    print("Following are undefined but nowhere defined:")
     stranger_list.sort()
     if len(stranger_list) != 0:
-        L = max(map(lambda name: len(name), stranger_list))
+        L = max([len(name) for name in stranger_list])
         for name in stranger_list:
-            print "%s%s" % \
-                  (name, " " * (L - len(name)))
+            print("%s%s" % \
+                  (name, " " * (L - len(name))))
     else:
-        print "<None>"
+        print("<None>")
 
 if "--hwut-info" in sys.argv:
-    print "Include Guards for C/C++"
-    print "CHOICES: convention;"
+    print("Include Guards for C/C++")
+    print("CHOICES: convention;")
     sys.exit()
 
 if "convention" in sys.argv:

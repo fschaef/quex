@@ -39,8 +39,8 @@ def parse(ForeignTokenIdFile):
         if file_name in done_list: continue
         done_list.append(file_name)
         
-        fh      = get_file_content_or_die(file_name, Mode     = "rb")
-        content = __delete_comments(fh, CommentDelimiterList)
+        content = get_file_content_or_die(file_name, Mode = "r")
+        content = __delete_comments(content, CommentDelimiterList)
         text    = __get_token_section(content)
 
         token_id_list = __extract_token_ids(text, file_name)
@@ -132,10 +132,10 @@ def __show_extern_token_id_definitions(found_db):
         return
 
     txt = [] 
-    for file_name, result in found_db.iteritems():
+    for file_name, result in sorted(found_db.items()):
         if not result: continue
         result = set(result)
-        L = max(map(len, result))
+        L = max(list(map(len, result)))
         txt.append("Token ids found in file '%s' {" % file_name)
         for name in sorted(result):
             shorty = cut_token_id_prefix(name)
@@ -150,18 +150,18 @@ def __error_detection(not_found_list, recursive_list):
     if ErrorN not in Setup.suppressed_notification_list:
         if not_found_list:
             not_found_list.sort()
-            sr = SourceRef(not_found_list[0][0], LineN=not_found_list[0][1]) 
+            sr = SourceRef.from_FileName(not_found_list[0][0], not_found_list[0][1]) 
             error.warning("Files not found:", sr)
             for file_name, line_n, included_file in not_found_list:
-                error.warning("%s" % included_file, SourceRef(file_name, line_n))
+                error.warning("%s" % included_file, SourceRef(True, file_name, LineNOffset=line_n))
 
         if recursive_list:
             recursive_list.sort()
-            sr = SourceRef(recursive_list[0][0], LineN=recursive_list[0][1]) 
+            sr = SourceRef.from_FileName(recursive_list[0][0], recursive_list[0][1]) 
             error.warning("Files recursively included (ignored second inclusion):", 
                           sr)
             for file_name, line_n, included_file in recursive_list:
-                error.warning("%s" % included_file, SourceRef(file_name, line_n))
+                error.warning("%s" % included_file, SourceRef.from_FileName(file_name, line_n))
 
         if not_found_list or recursive_list:
             # source reference is taken from last setting
@@ -186,16 +186,13 @@ def __sort_token_ids(token_id_list, file_name, token_id_db, found_db, token_id_f
 
     token_id_foreign_set.update(token_id_list)
     for token_name in token_id_list:
-        # NOTE: The line number might be wrong, because of the comment deletion
-        line_n = 0
         # NOTE: The actual token value is not important, since the token's numeric
         #       identifier is defined in the user's header. We do not care.
         prefix_less_token_name = cut_token_id_prefix(token_name)
-        token_id_db_enter(SourceRef(file_name, line_n), 
-                          prefix_less_token_name)
+        token_id_db_enter(SourceRef.from_FileName(file_name), prefix_less_token_name)
     
 def __get_line_n_of_include(FileName, IncludedFileName):
-    fh = open_file_or_die(FileName, Mode="rb")
+    fh = open_file_or_die(FileName, Mode="r")
     line_n = 0
     for line in fh.readlines():
         line_n += 1

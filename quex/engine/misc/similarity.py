@@ -72,9 +72,9 @@ if __name__ == "__main__":
     word_list = [ "eins", "schifffahrt", "drei", "sieben" ]
 
     for word in ["ains", "zwei", "trei", "sibeen", "vier", "acht", "schiffahrt"]:
-        print "%s:" % word
+        print("%s:" % word)
         for candidate in word_list:
-            print "    %s: %s" % (candidate, compute_motion_vector(word, candidate))
+            print("    %s: %s" % (candidate, compute_motion_vector(word, candidate)))
 
 
 

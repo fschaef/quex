@@ -1,21 +1,21 @@
-init-state = 0L
+init-state = 0
 00000 
-     == 'a' ==> 00001
-     == 'b' ==> 00005
+     == a ==> 00001
+     == b ==> 00005
     
-00001 A(1,pre=bol, pre=bos)
-     == 'b' ==> 00002
+00001 A(1,pre=bos, pre=bol)
+     == b ==> 00002
     
 00002 
-     == 'c' ==> 00003
+     == c ==> 00003
     
 00003 
-     == 'd' ==> 00004
+     == d ==> 00004
     
 00004 A(3)
     
-00005 A(2,pre=bol, pre=bos)
-     == 'c' ==> 00003
+00005 A(2,pre=bos, pre=bol)
+     == c ==> 00003
     
 
 State 0:
@@ -27,10 +27,10 @@ pos = lexeme_start_p + 1;  goto Failure;
 
 State 1:
   .entry:
-    .from 0: if BeginOfLineBeginOfStream:  last_acceptance = Pattern1
+    .from 0: if BeginOfStreamBeginOfLine:  last_acceptance = Pattern1
 
 .drop_out:
-if BEGIN_OF_LINE: if BEGIN_OF_STREAM: goto Pattern1;
+if BEGIN_OF_STREAM: if BEGIN_OF_LINE: goto Pattern1;
 pos = lexeme_start_p + 1;  goto Failure;
 
 State 2:
@@ -38,7 +38,7 @@ State 2:
     .from 1: 
 
 .drop_out:
-if BEGIN_OF_LINE: if BEGIN_OF_STREAM: pos -= 1;  goto Pattern1;
+if BEGIN_OF_STREAM: if BEGIN_OF_LINE: pos -= 1;  goto Pattern1;
 pos = lexeme_start_p + 1;  goto Failure;
 
 State 3:
@@ -62,37 +62,37 @@ goto Pattern3;
 
 State 5:
   .entry:
-    .from 0: if BeginOfLineBeginOfStream:  last_acceptance = Pattern2
+    .from 0: if BeginOfStreamBeginOfLine:  last_acceptance = Pattern2
 
 .drop_out:
-if BEGIN_OF_LINE: if BEGIN_OF_STREAM: goto Pattern2;
+if BEGIN_OF_STREAM: if BEGIN_OF_LINE: goto Pattern2;
 pos = lexeme_start_p + 1;  goto Failure;
 
 State 0:
-        [MATCH_FAILURE]: NONE/set([0L])
+        [MATCH_FAILURE]: NONE/{0}
 
 State 1:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      1]: BEGIN_OF_LINE/set([1L])
-[      1]: BEGIN_OF_STREAM/set([1L])
+        [      1]: BEGIN_OF_STREAM/{1}
+[      1]: BEGIN_OF_LINE/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 2:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      1]: BEGIN_OF_LINE/set([1L])
-[      1]: BEGIN_OF_STREAM/set([1L])
+        [      1]: BEGIN_OF_STREAM/{1}
+[      1]: BEGIN_OF_LINE/{1}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 3:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      1]: BEGIN_OF_LINE/set([1L])
-[      1]: BEGIN_OF_STREAM/set([1L])
-        [      2]: BEGIN_OF_LINE/set([5L])
-[      2]: BEGIN_OF_STREAM/set([5L])
+        [      1]: BEGIN_OF_STREAM/{1}
+[      1]: BEGIN_OF_LINE/{1}
+        [      2]: BEGIN_OF_STREAM/{5}
+[      2]: BEGIN_OF_LINE/{5}
+        [MATCH_FAILURE]: NONE/{0}
 
 State 4:
-        [      3]: NONE/set([4L])
+        [      3]: NONE/{4}
 
 State 5:
-        [MATCH_FAILURE]: NONE/set([0L])
-        [      2]: BEGIN_OF_LINE/set([5L])
-[      2]: BEGIN_OF_STREAM/set([5L])
+        [      2]: BEGIN_OF_STREAM/{5}
+[      2]: BEGIN_OF_LINE/{5}
+        [MATCH_FAILURE]: NONE/{0}
 

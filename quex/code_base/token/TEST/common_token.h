@@ -35,12 +35,12 @@ typedef struct TestAnalyzer_tag {
     TestAnalyzer_Counter  counter;
 } TestAnalyzer;
 
-#define QUEX_TYPE_LEXATOM    uint8_t
+#define QUEX_TYPE_LEXATOM       uint8_t
 #define TestAnalyzer_token_id_t uint32_t
-#define QUEX_TYPE_TOKEN      TestAnalyzer_Token
-#define QUEX_TYPE_ANALYZER   TestAnalyzer 
-#define TokenId_TERMINATION  0
-#define QUEX_TOKEN_ID(SHORT) TokenId_ ## SHORT
+#define QUEX_TYPE_TOKEN         TestAnalyzer_Token
+#define QUEX_TYPE_ANALYZER      TestAnalyzer 
+#define TokenId_TERMINATION     0
+#define QUEX_TOKEN_ID(SHORT)    TokenId_ ## SHORT
 
 QUEX_INLINE void TestAnalyzer_Token_construct(QUEX_TYPE_TOKEN* me);
 QUEX_INLINE void TestAnalyzer_Token_destruct(QUEX_TYPE_TOKEN* me); 

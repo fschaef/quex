@@ -49,51 +49,51 @@ def do(Title, func, PlotF=True):
          A6,B6)
 
     if not PlotF: return
-    print "# write output in temporary file: 'tmp'"    
-    print "# plot with gnuplot:"
-    print "# > plot \"tmp\" w l"
+    print("# write output in temporary file: 'tmp'")    
+    print("# plot with gnuplot:")
+    print("# > plot \"tmp\" w l")
 
-    print A6.gnuplot_string(4)
-    print B6.gnuplot_string(3)
+    print(A6.gnuplot_string(4))
+    print(B6.gnuplot_string(3))
     if Title == "UNION":
-        print A6.union(B6).gnuplot_string(1)
-        print B6.union(A6).gnuplot_string(0)
+        print(A6.union(B6).gnuplot_string(1))
+        print(B6.union(A6).gnuplot_string(0))
     elif Title == "INTERSECTION":
-        print A6.intersection(B6).gnuplot_string(1)
-        print B6.intersection(A6).gnuplot_string(0)
+        print(A6.intersection(B6).gnuplot_string(1))
+        print(B6.intersection(A6).gnuplot_string(0))
     elif Title == "DIFFERENCE":
-        print A6.difference(B6).gnuplot_string(1)
-        print B6.difference(A6).gnuplot_string(0)
+        print(A6.difference(B6).gnuplot_string(1))
+        print(B6.difference(A6).gnuplot_string(0))
     elif Title == "CUT_INTERVAL":
         X = deepcopy(A6)
         for interval in B6.get_intervals():
             X.cut_interval(interval)
-        print X.gnuplot_string(1)
+        print(X.gnuplot_string(1))
         Y = deepcopy(B6)
         for interval in A6.get_intervals():
             Y.cut_interval(interval)
-        print Y.gnuplot_string(0)
+        print(Y.gnuplot_string(0))
     elif Title == "ADD_INTERVAL":
         X = deepcopy(A6)
         for interval in B6.get_intervals():
             X.add_interval(interval)
-        print X.gnuplot_string(1)
+        print(X.gnuplot_string(1))
         Y = deepcopy(B6)
         for interval in A6.get_intervals():
             Y.add_interval(interval)
-        print Y.gnuplot_string(0)
+        print(Y.gnuplot_string(0))
     elif Title == "CLEAN":
         X = deepcopy(A6)
         for interval in B6.get_intervals():
             X.quick_append_interval(interval)
         X.clean()
-        print X.gnuplot_string(1)
+        print(X.gnuplot_string(1))
 
         X = deepcopy(B6)
         for interval in A6.get_intervals():
             X.quick_append_interval(interval)
         X.clean()
-        print X.gnuplot_string(0)
+        print(X.gnuplot_string(0))
 
         
 

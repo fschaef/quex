@@ -41,8 +41,8 @@ from   quex.blackboard import setup as Setup, \
                               E_IncidenceIDs
 
 if "--hwut-info" in sys.argv:
-    print "UTF8 Split: Repetition at Codec Boarders"
-    print "CHOICES:    error-detect, plain;"
+    print("UTF8 Split: Repetition at Codec Boarders")
+    print("CHOICES:    error-detect, plain;")
     sys.exit()
 
 if "error-detect" in sys.argv:
@@ -75,11 +75,11 @@ else:
     # Check on isolated sequence (debugging)
     sequence = [ 0x80, 0x80 ]
     si       = sm.init_state_index
-    print "#si:", si, sm.states[si]
+    print("#si:", si, sm.states[si])
     for lexatom in sequence:
-        print "#tm:", sm.states[si].target_map
+        print("#tm:", sm.states[si].target_map)
         si = sm.states[si].target_map.get_resulting_target_state_index(lexatom)
         if si is None: break
-        print "#si:", si, sm.states[si]
+        print("#si:", si, sm.states[si])
 
 #helper.show_graphviz(sm)

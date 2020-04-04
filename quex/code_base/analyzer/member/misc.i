@@ -50,22 +50,21 @@ QUEX_NAME(MF_send_n)(QUEX_TYPE_ANALYZER* me,
                      size_t              RepetitionN)
 { QUEX_NAME(TokenQueue_push_repeated)(&me->_token_queue, Id, RepetitionN); }
 
-QUEX_INLINE bool 
+QUEX_INLINE void 
 QUEX_NAME(MF_send_text)(QUEX_TYPE_ANALYZER* me, 
                         QUEX_TYPE_TOKEN_ID  Id,
                         QUEX_TYPE_LEXATOM*  BeginP, 
                         QUEX_TYPE_LEXATOM*  EndP)
-{ return QUEX_NAME(TokenQueue_push_text)(&me->_token_queue, Id, BeginP, EndP); }
+{ QUEX_NAME(TokenQueue_push_text)(&me->_token_queue, Id, BeginP, EndP); }
 
-QUEX_INLINE bool 
+QUEX_INLINE void 
 QUEX_NAME(MF_send_string)(QUEX_TYPE_ANALYZER* me,
                           QUEX_TYPE_TOKEN_ID  Id,
                           QUEX_TYPE_LEXATOM*  ZeroTerminatedString)
 { 
     const size_t Length = QUEX_NAME(lexeme_length)((const QUEX_TYPE_LEXATOM*)ZeroTerminatedString);
-
-    return QUEX_NAME(TokenQueue_push_text)(&me->_token_queue, Id, ZeroTerminatedString, 
-                                           ZeroTerminatedString + (ptrdiff_t)Length + 1); 
+    QUEX_NAME(TokenQueue_push_text)(&me->_token_queue, Id, ZeroTerminatedString, 
+                                    ZeroTerminatedString + (ptrdiff_t)Length + 1); 
 }
 
 QUEX_INLINE bool

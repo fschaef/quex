@@ -24,13 +24,13 @@ from   quex.engine.operations.TEST.helper  import *
 from   quex.engine.analyzer.door_id_address_label import DoorID
 
 from   collections import defaultdict
-from   itertools   import izip, permutations
+from   itertools   import permutations
 from   copy        import deepcopy
 
 if "--hwut-info" in sys.argv:
-    print "Op.shared_tail: find_last_common;"
-    print "CHOICES: EqualOp, no-common, 1-common, 2-common, 3-common, start-indices;"
-    print "HAPPY:   [0-9]+/[0-9]+;"
+    print("Op.shared_tail: find_last_common;")
+    print("CHOICES: EqualOp, no-common, 1-common, 2-common, 3-common, start-indices;")
+    print("HAPPY:   [0-9]+/[0-9]+;")
     sys.exit()
 
 shared_list     = []
@@ -59,11 +59,11 @@ def get(Flag):
 
 def print_cl(Name, Cl):
     if len(Cl) == 0:
-        print "    %s: <empty>" % Name
+        print("    %s: <empty>" % Name)
         return
-    print "    %s: [0] %s" % (Name, Cl[0])
+    print("    %s: [0] %s" % (Name, Cl[0]))
     for i, cmd in enumerate(Cl[1:]):
-        print "       [%i] %s" % (i+1, cmd)
+        print("       [%i] %s" % (i+1, cmd))
 
 def call(cl0, cl1, Done0, Done1):
     DoneSet0_r = set(len(cl0) - 1 - i for i in Done0)
@@ -74,16 +74,16 @@ def call(cl0, cl1, Done0, Done1):
 
 def test(OpN0, OpN1, CommonN=0):
     global shared_i
-    print
-    print "[L1=%i; L2=%i; Common=%i]" % (OpN0, OpN1, CommonN)
+    print()
+    print("[L1=%i; L2=%i; Common=%i]" % (OpN0, OpN1, CommonN))
     if CommonN == 0:
         setup()
-        cl0 = [ get(0) for i in xrange(OpN0) ]
-        cl1 = [ get(0) for i in xrange(OpN1) ]
+        cl0 = [ get(0) for i in range(OpN0) ]
+        cl1 = [ get(0) for i in range(OpN1) ]
         print_cl("A", cl0)
         print_cl("B", cl1)
-        print "    last common at: %s" % str(call(cl0, cl1, set(), set()))
-        print
+        print("    last common at: %s" % str(call(cl0, cl1, set(), set())))
+        print()
     else:
         info0 = [0] * (OpN0 - CommonN) + [1] * CommonN
         info1 = [0] * (OpN1 - CommonN) + [1] * CommonN
@@ -96,8 +96,8 @@ def test(OpN0, OpN1, CommonN=0):
                 cl1 = [ get(flag) for flag in selection1 ]
                 print_cl("A", cl0)
                 print_cl("B", cl1)
-                print "    last common at: %s" % str(call(cl0, cl1, set(), set()))
-                print
+                print("    last common at: %s" % str(call(cl0, cl1, set(), set())))
+                print()
 
 if "EqualOp" in sys.argv:
     # No two commands from the example db are the same. The equal operator
@@ -114,45 +114,45 @@ if "EqualOp" in sys.argv:
                 assert not (cmd_i == cmd_k) and     (cmd_i != cmd_k)
 
     L = len([x for x in generator()])
-    print "Equal number: %i/%i; not equal: %i/%i" % (eq_n, L, neq_n, (L*(L-1)))
-    print "Oll Korrekt:" # Otherwise the 'assert'-s would have kicked us out!
+    print("Equal number: %i/%i; not equal: %i/%i" % (eq_n, L, neq_n, (L*(L-1))))
+    print("Oll Korrekt:") # Otherwise the 'assert'-s would have kicked us out!
 
 elif "no-common" in sys.argv:
-    print "(1)   One empty __________________________________________________"
+    print("(1)   One empty __________________________________________________")
     test(0, 0)
     test(0, 1)
     test(0, 2)
     test(0, 3)
-    print "(2)   One with 1 element _________________________________________"
+    print("(2)   One with 1 element _________________________________________")
     test(1, 1)
     test(1, 2)
     test(1, 3)
-    print "(3)   One with 2 elements ________________________________________"
+    print("(3)   One with 2 elements ________________________________________")
     test(2, 2)
     test(2, 3)
-    print "(4)   One with 3 elements ________________________________________"
+    print("(4)   One with 3 elements ________________________________________")
     test(3, 3)
 
 elif "1-common" in sys.argv:
-    print "(1)   One with 1 element _________________________________________"
+    print("(1)   One with 1 element _________________________________________")
     test(1, 1, 1)
     test(1, 2, 1)
     test(1, 3, 1)
-    print "(2)   One with 2 elements ________________________________________"
+    print("(2)   One with 2 elements ________________________________________")
     test(2, 2, 1)
     test(2, 3, 1)
-    print "(3)   One with 3 elements ________________________________________"
+    print("(3)   One with 3 elements ________________________________________")
     test(2, 3, 1)
 
 elif "2-common" in sys.argv:
-    print "(1)   One with 2 elements ________________________________________"
+    print("(1)   One with 2 elements ________________________________________")
     test(2, 2, 2)
     test(2, 3, 2)
-    print "(2)   One with 3 elements ________________________________________"
+    print("(2)   One with 3 elements ________________________________________")
     test(3, 3, 2)
 
 elif "3-common" in sys.argv:
-    print "(1)   One with 3 elements ________________________________________"
+    print("(1)   One with 3 elements ________________________________________")
     test(3, 3, 3)
     test(3, 4, 3)
     test(3, 5, 3)
@@ -174,8 +174,8 @@ elif "start-indices":
     L1  = len(cl1)
 
     count_i = 0
-    for i in xrange(len(selection0)-1, -1, -1):
-        for k in xrange(len(selection1)-1, -1, -1):
+    for i in range(len(selection0)-1, -1, -1):
+        for k in range(len(selection1)-1, -1, -1):
             count_i += 1
             last_i, last_k = call(cl0, cl1, set(range(i+1,L0)), set(range(k+1,L1)))
             #print_cl("cl0", cl0)
@@ -189,5 +189,5 @@ elif "start-indices":
                 assert last_i == expected_last_i, "i: %i; last common: %i; expected: %i;" % (i, last_i, expected_last_i)
                 assert last_k == expected_last_k, "i: %i; last common: %i; expected: %i;" % (k, last_k, expected_last_k)
 
-    print "%i Oll Korrekt!" % count_i # Otherwise, asserts would have thrown us out!
+    print("%i Oll Korrekt!" % count_i) # Otherwise, asserts would have thrown us out!
 

@@ -45,16 +45,16 @@ from   quex.constants   import INTEGER_MAX, E_StateIndices
 
 
 if "--hwut-info" in sys.argv:
-    print "Transition Map Templates: Target Idx Combination Metric"
-    print "CHOICES: 1, 2, 2b, 3, 3b, 4, recursive;"
+    print("Transition Map Templates: Target Idx Combination Metric")
+    print("CHOICES: 1, 2, 2b, 3, 3b, 4, recursive;")
     sys.exit(0)
 
 def handle_tm(Name, Tm, ImplementedStateIndexList, SchemeN):
-    print "%s:" % Name
+    print("%s:" % Name)
     print_tm(Tm, ImplementedStateIndexList, OnlyStateIndexF=True)
     cost = __transition_map_cost(len(ImplementedStateIndexList),
                                 len(Tm), SchemeN)
-    print "cost(%s): %s" % (Name, cost)
+    print("cost(%s): %s" % (Name, cost))
     return cost
 
 def determine_scheme_n(TM):
@@ -88,9 +88,9 @@ def test_combine_maps(A, B):
     result_implemented_state_n =   A_implemented_state_n \
                                  + B_implemented_state_n
 
-    A_implemented_state_index_list = range(A_implemented_state_n)
-    B_implemented_state_index_list = range(A_implemented_state_n, 
-                                           result_implemented_state_n)
+    A_implemented_state_index_list = list(range(A_implemented_state_n))
+    B_implemented_state_index_list = list(range(A_implemented_state_n, 
+                                           result_implemented_state_n))
     result_implemented_state_index_list =   A_implemented_state_index_list \
                                           + B_implemented_state_index_list
 
@@ -106,100 +106,100 @@ def test_combine_maps(A, B):
     result, scheme_n = combine_maps(A, B)
 
     # (*) Real cost of combined maps.
-    print
+    print()
     cost_result     = handle_tm("result", result, result_implemented_state_index_list, 
                                 scheme_n)
-    print "cost(result, estimated):", cost_result_est
+    print("cost(result, estimated):", cost_result_est)
     assert cost_result == cost_result_est
-    print 
+    print() 
 
     # (*) Gain = Cost of individual maps - Cost of combined map
     gain     = (cost_A + cost_B - cost_result)
     gain_est = gain_transition_map.do(A, A_implemented_state_n, A_scheme_n,
                                       B, A_implemented_state_n, B_scheme_n)
-    print "=> gain:           ", gain
-    print "=> gain(estimated):", gain_est
+    print("=> gain:           ", gain)
+    print("=> gain(estimated):", gain_est)
     assert gain == gain_est
-    print "[OK]"
-    print
+    print("[OK]")
+    print()
     return cost_result, gain
 
 def test(TriggerMapA, TriggerMapB):
     tmA = get_TransitionMap_with_TargetByStateKeys(TriggerMapA)
     tmB = get_TransitionMap_with_TargetByStateKeys(TriggerMapB)
 
-    print
-    print "(Straight)---------------------------------------"
+    print()
+    print("(Straight)---------------------------------------")
     cost0, gain0 = test_combine_maps(tmA, tmB)
-    print "(Vice Versa)-------------------------------------"
+    print("(Vice Versa)-------------------------------------")
     cost1, gain1 = test_combine_maps(tmB, tmA)
 
     assert cost0 == cost1
     assert gain0 == gain1
 
 tm0 = [ 
-    (Interval(-INTEGER_MAX, 10), [10L, 11L]),
-    (Interval(10, INTEGER_MAX),  [20L, 21L]),
+    (Interval(-INTEGER_MAX, 10), [10, 11]),
+    (Interval(10, INTEGER_MAX),  [20, 21]),
 ]
 
 if "1" in sys.argv:
     tm1 = [ 
-        (Interval(-INTEGER_MAX, 30), [10L, 11L]),
-        (Interval(30, INTEGER_MAX),  [20L, 21L]),
+        (Interval(-INTEGER_MAX, 30), [10, 11]),
+        (Interval(30, INTEGER_MAX),  [20, 21]),
     ]
 
 elif "2" in sys.argv:
     tm1 = [ 
-        (Interval(-INTEGER_MAX, 10), [20L, 21L]),
-        (Interval(10, INTEGER_MAX),  [10L, 11L])
+        (Interval(-INTEGER_MAX, 10), [20, 21]),
+        (Interval(10, INTEGER_MAX),  [10, 11])
     ]
 
 elif "2b" in sys.argv:
     tm1 = [ 
-        (Interval(-INTEGER_MAX, 10), [10L, 11L]),
-        (Interval(10, INTEGER_MAX),  [20L, 21L]),
+        (Interval(-INTEGER_MAX, 10), [10, 11]),
+        (Interval(10, INTEGER_MAX),  [20, 21]),
     ]
 
 elif "3" in sys.argv:
     tm1 = [ 
-        (Interval(-INTEGER_MAX, 5),  [20L, 21L]),
-        (Interval(5, 20),           [30L, 31L]),
-        (Interval(20, 25),          [40L, 41L]),
-        (Interval(25, 35),          [50L, 51L]),
-        (Interval(35, INTEGER_MAX),  [10L, 20L]),
+        (Interval(-INTEGER_MAX, 5),  [20, 21]),
+        (Interval(5, 20),           [30, 31]),
+        (Interval(20, 25),          [40, 41]),
+        (Interval(25, 35),          [50, 51]),
+        (Interval(35, INTEGER_MAX),  [10, 20]),
     ]
 
 elif "3b" in sys.argv:
     tm0 = [ 
-        (Interval(-INTEGER_MAX, 5), [10L, 11L]),
-        (Interval(5, 20),           [20L, 21L]),
-        (Interval(20, INTEGER_MAX),  [10L, 11L]),
+        (Interval(-INTEGER_MAX, 5), [10, 11]),
+        (Interval(5, 20),           [20, 21]),
+        (Interval(20, INTEGER_MAX),  [10, 11]),
     ]
     tm1 = [ 
-        (Interval(-INTEGER_MAX, 5),  [20L, 21L]),
-        (Interval(5, 20),           [30L, 31L]),
-        (Interval(20, 25),          [20L, 21L]),
-        (Interval(25, INTEGER_MAX),  [20L, 21L]),
+        (Interval(-INTEGER_MAX, 5),  [20, 21]),
+        (Interval(5, 20),           [30, 31]),
+        (Interval(20, 25),          [20, 21]),
+        (Interval(25, INTEGER_MAX),  [20, 21]),
     ]
 
 
 elif "4" in sys.argv:
     tm0 = [ 
-        (Interval(-INTEGER_MAX, INTEGER_MAX), [20L, 21L]),
+        (Interval(-INTEGER_MAX, INTEGER_MAX), [20, 21]),
     ]
     tm1 = [ 
-        (Interval(-INTEGER_MAX, 20), [20L, 21L]), 
-        (Interval(20, INTEGER_MAX),  [10L, 11L]), 
+        (Interval(-INTEGER_MAX, 20), [20, 21]), 
+        (Interval(20, INTEGER_MAX),  [10, 11]), 
     ]
 
 elif "recursive" in sys.argv:
     tm0 = [ 
-        (Interval(-INTEGER_MAX, 10), [0L, 1L]),
-        (Interval(10, INTEGER_MAX),  [20L, 21L]),
+        (Interval(-INTEGER_MAX, 10), [0, 1]),
+        (Interval(10, INTEGER_MAX),  [20, 21]),
     ]
 
     tm1 = [ 
-        (Interval(-INTEGER_MAX, INTEGER_MAX), (2L, 3L)),
+        (Interval(-INTEGER_MAX, INTEGER_MAX), (2, 3)),
     ]
 test(tm0, tm1)
 

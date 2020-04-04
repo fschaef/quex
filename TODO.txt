@@ -1,4 +1,8 @@
 Next Release:
+(w) Migration to Python3
+() Logical Or in single patterns (multiple return pattern infrastructure is already in place)
+() TODO_ALTERNATIVE_get_intermediate_transition_map() 
+() check for new iteration in 'position_register_map.py' (see TODO)
 () introduce 'static_cast<>' to be replaced by (*) in C.
 ()  Avoid "goto ..; goto ..;"
 ()  There is a racing condition in the TERMINATION procedure of the OSAL example.
@@ -6,10 +10,7 @@ Next Release:
 ()  UTs for suppressors in skip-nested-range and skip-range
 ()  UT that '_on_indentation()' is only generated for Mode with indentation handling.
 ()  reconsider 'required_support_indentation_count()
-()  n-dedent => if not token repetition, token-queue size >= indentation stack size
-()  remove 'on_n_dedent' => shall be 'on_dedent'
 ()  Check uniqueness of tag definitions
-()  Or-able post-contexts: provide parser infrastructure.
 ()  Sepearate SeAccept --> SeAccept, SeStoreInputPosition, SeRestoreInputPosition
 ()  Make 'E_R.Accepter' --> list of if-else
 ()  Type definitions in C++: inside class, e.g. Lexer::lexatom_t
@@ -17,25 +18,6 @@ Next Release:
 ()  Template compression: Define number of desired states
 ()  Reflect on placement 'new' implemented in tiny-stdlib, or what?
 ()  Add UTs where the buffer limit code is actually a valid lexatom.
-(/)  UTs for tiny stdlib.
-(/) Remove absolute sentinels / check on buffer border pointer 
-(/) Move LexatomConverters to 'libQuex'
-(/) ByteLoader_stream based on 'std::basic_istream'
-(/) Enable 'imbue' on byte loader 'stream'
-(/) Parallelized Unit Tests run in about 6min now.
-(/) Or-able post-contexts: let client code cope with with it (parse_multi_results())
-(/) new commands 'First', 'NotFirst', 'Prolix', 'InnerProlix'
-(/) suppressed closer for range skipping
-(/) fuzzy search for errors outputs sorted list
-(/) indentation pattern consistency rules
-(/) indentation and skip_nested_range adapted to state machine approach
-(/) more sophisticated consistency checks on indentation counting setup
-(/) more UTs on indentation counting
-(/) UTs on inheritance behavior of entry/exit
-(/)  \plot command in define section
-(/)  Refinements in mode entry-exit handling.
-(/)  Refactored Entry/exit upon inheritance
-(/)  \run command + UTs
 ()  High level UTs for \EdTranspose, \EdInsert, ...
 ()  LevenshteinN, PseudoDamerauN, Build insert, delete, subst on those.
 ()  Pattern-Action Banks in Modes
@@ -63,7 +45,6 @@ Next Release:
     Each flag used can then be accessed via `group-name:flag`, e.g.
     `SOMETHING:Intersection` delivers the intersection of all pattern
     in the group.
-(w) 'target_map_ops': reconsider role of 'epsilon_closure_db'. 
 ()  Bash shell completion
 ()  Performance Review: nfa_to_dfa._combine_epsilon_closures()
 ()  Performance Review: CommandTree -- on massive command lists see "demo/C/15-FuzzyMatch/spelling.qx"
@@ -81,6 +62,24 @@ Next Release:
 ()  "validate {}" section for assert such as "IsNotEmpty RE", or "Match RE string list"
 ()  check on syntactic operator exception in character set specification: [+] possible?
     => may be issue warning!
+(/) Remove absolute sentinels / check on buffer border pointer 
+(/) Move LexatomConverters to 'libQuex'
+(/) ByteLoader_stream based on 'std::basic_istream'
+(/) Enable 'imbue' on byte loader 'stream'
+(/) Parallelized Unit Tests run in about 6min now.
+(/) Or-able post-contexts: let client code cope with with it (parse_multi_results())
+(/) new commands 'First', 'NotFirst', 'Prolix', 'InnerProlix'
+(/) suppressed closer for range skipping
+(/) fuzzy search for errors outputs sorted list
+(/) indentation pattern consistency rules
+(/) indentation and skip_nested_range adapted to state machine approach
+(/) more sophisticated consistency checks on indentation counting setup
+(/) more UTs on indentation counting
+(/) UTs on inheritance behavior of entry/exit
+(/)  \plot command in define section
+(/)  Refinements in mode entry-exit handling.
+(/)  Refactored Entry/exit upon inheritance
+(/)  \run command + UTs
 
 ===================================================================================
 

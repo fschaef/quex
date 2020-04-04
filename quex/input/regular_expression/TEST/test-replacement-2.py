@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import sys
 import os
-from StringIO import StringIO
+from io import StringIO
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 import quex.input.regular_expression.engine as core
@@ -14,18 +14,18 @@ Setup.buffer_limit_code = 0
 Setup.path_limit_code   = 0
 
 if "--hwut-info" in sys.argv:
-    print "Replacement: Character Sets"
+    print("Replacement: Character Sets")
     sys.exit(0)
 
 def test(TestString, PatternDict):
-    print "-------------------------------------------"
+    print("-------------------------------------------")
     TestString = "[:" + TestString + ":]"
     stream = StringIO(TestString)
-    print "expression    = " + TestString 
+    print("expression    = " + TestString) 
     try:
-        print "character set = " + snap_set_expression(stream, PatternDict).get_string(Option="hex")
-    except RegularExpressionException, x:
-        print "Expression Expansion:\n" + repr(x)
+        print("character set = " + snap_set_expression(stream, PatternDict).get_string(Option="hex"))
+    except RegularExpressionException as x:
+        print("Expression Expansion:\n" + repr(x))
 
 pattern_dict = { "DIGIT":      '[0-9]', 
                  "LETTER":     '[A-Z]', 
@@ -35,15 +35,15 @@ pattern_dict = { "DIGIT":      '[0-9]',
 
 try:
     adapted_dict = {}
-    for key, regular_expression in pattern_dict.items():
+    for key, regular_expression in list(pattern_dict.items()):
         string_stream = StringIO(regular_expression)
 
         state_machine = core.do(string_stream, adapted_dict).extract_sm()
 
         adapted_dict[key] = PatternShorthand(key, state_machine)
 
-except RegularExpressionException, x:
-    print "Dictionary Creation:\n" + repr(x)
+except RegularExpressionException as x:
+    print("Dictionary Creation:\n" + repr(x))
 
 
 test('intersection([\\X0-\\XFFFF], {DIGIT})', adapted_dict)

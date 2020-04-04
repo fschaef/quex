@@ -5,4 +5,5 @@
 
 ## Map: Trigger Intervals (sorted) --> Target Index
 
-    [-oo, oo] 	---> 1L
+   [-oo, oo] 1
+

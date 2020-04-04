@@ -118,7 +118,6 @@ token_type {
 
         /* This token copied the text from the chunk into the string, 
          * so we do not claim owneship over it.                       */
-        return false;
    }
 
    body {
@@ -126,13 +125,7 @@ token_type {
         */
    }
 
-   repetition_set {
-       self.number = N;
-   }
-
-   repetition_get {
-       return self.number;
-   }
+   repetition_n = number;
 
    footer {
         const char* 

@@ -40,8 +40,8 @@ from   quex.blackboard import setup as Setup
 Setup.bad_lexatom_detection_f = False
 
 if "--hwut-info" in sys.argv:
-    print "Interval Sequences: Iterate over bunches;"
-    print "CHOICES: 1, 2, 3, index, limit;"
+    print("Interval Sequences: Iterate over bunches;")
+    print("CHOICES: 1, 2, 3, index, limit;")
     sys.exit(0)
 
 test_i = -1
@@ -49,26 +49,26 @@ def test(Input, Index=0):
     global test_i
     test_i += 1
 
-    print "--( %i )-------------------------------------------------------" % test_i
-    print
+    print("--( %i )-------------------------------------------------------" % test_i)
+    print()
     interval_sequence_list = []
     for raw_sequence in Input:
-        print "  ", raw_sequence
+        print("  ", raw_sequence)
 
-    print
-    print "( Groups: index = %i)" % Index
-    print
+    print()
+    print("( Groups: index = %i)" % Index)
+    print()
     for raw_sequence in Input:
         interval_sequence_list.append(
             [ Interval(x, y+1) for x, y in raw_sequence ]
         )
 
     for interval, sub_group, last_f in bunch_iterable(interval_sequence_list, Index):
-        print
-        if last_f: print "   -- Same ", interval, "(terminal)"
-        else:      print "   -- Same ", interval
+        print()
+        if last_f: print("   -- Same ", interval, "(terminal)")
+        else:      print("   -- Same ", interval)
         for sequence in sub_group:
-            print "  ", sequence
+            print("  ", sequence)
 
 if "1" in sys.argv:
     isl = [

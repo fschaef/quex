@@ -14,8 +14,8 @@ from   quex.engine.analyzer.state.transition_map                import Transitio
 import quex.engine.analyzer.engine_supply_factory      as     engine
 
 if "--hwut-info" in sys.argv:
-    print "Paths: select;"
-    print "CHOICES: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11a, 11b, 12;"
+    print("Paths: select;")
+    print("CHOICES: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11a, 11b, 12;")
     sys.exit(0)
     
 class MiniPath:
@@ -36,83 +36,83 @@ class MiniPath:
         return len(self.step_list)
 
 def get_path_list(PlainLists):
-    return [ MiniPath([long(x) for x in sequence]) for sequence in PlainLists ]
+    return [ MiniPath([int(x) for x in sequence]) for sequence in PlainLists ]
 
 def test(*PlainLists):
     path_list = get_path_list(PlainLists)
-    print "_________________________________________________________"
+    print("_________________________________________________________")
     backup = deepcopy(path_list)
     __test(path_list)
-    print "REVERSE__________________________________________________"
+    print("REVERSE__________________________________________________")
     backup.reverse()
     __test(backup)
 
 def __test(path_list):
-    print
-    print "BEFORE:"
+    print()
+    print("BEFORE:")
     for i, path in enumerate(path_list):
-        print "  ", i, map(lambda x: x.state_index, path.step_list)
+        print("  ", i, [x.state_index for x in path.step_list])
 
     path_list = select(path_list)
 
-    print "AFTER:"
+    print("AFTER:")
     for i, path in enumerate(path_list):
-        print "  ", i, map(lambda x: x.state_index, path.step_list)
-    print
+        print("  ", i, [x.state_index for x in path.step_list])
+    print()
 
 
 if "0" in sys.argv:
-    test([1L, 2L, 3L],
-         [4L, 2L, 3L])
+    test([1, 2, 3],
+         [4, 2, 3])
 
 elif "1" in sys.argv:
-    test([1L, 2L, 3L],
-         [6L, 2L, 4L, 5L])
+    test([1, 2, 3],
+         [6, 2, 4, 5])
 
 elif "2" in sys.argv:
-    print "## End states may appear in other paths without contradiction."
-    test([1L, 2L, 4L],
-         [3L, 4L, 5L, 6L])
+    print("## End states may appear in other paths without contradiction.")
+    test([1, 2, 4],
+         [3, 4, 5, 6])
 
 elif "3" in sys.argv:
-    test([1L, 2L, 3L],
-         [1L, 2L],
-         [2L, 3L, 4L])
+    test([1, 2, 3],
+         [1, 2],
+         [2, 3, 4])
 
 elif "4" in sys.argv:
-    test([1L, 2L, 3L],
-         [1L, 2L, 4L, 5L],
-         [2L, 3L, 4L],
-         [1L, 2L])
+    test([1, 2, 3],
+         [1, 2, 4, 5],
+         [2, 3, 4],
+         [1, 2])
 
 elif "5" in sys.argv:
-    test([1L, 2L, 3L],
-         [1L, 4L])
+    test([1, 2, 3],
+         [1, 4])
 
 elif "6" in sys.argv:
-    test([1L, 2L, 3L],
-         [2L, 3L])
+    test([1, 2, 3],
+         [2, 3])
 elif "7" in sys.argv:
-    test([1L, 2L, 3L],
-         [1L, 2L])
+    test([1, 2, 3],
+         [1, 2])
 elif "8" in sys.argv:
-    test([1L, 2L, 3L],
-         [1L, 2L],
-         [2L, 3L])
+    test([1, 2, 3],
+         [1, 2],
+         [2, 3])
 elif "9" in sys.argv:
-    test([1L, 2L, 3L],
-         [1L, 2L, 3L])
+    test([1, 2, 3],
+         [1, 2, 3])
 elif "10" in sys.argv:
-    test([1L, 2L, 3L],
-         [2L, 3L, 4L])
+    test([1, 2, 3],
+         [2, 3, 4])
 elif "11a" in sys.argv:
-    test([1L, 2L, 3L],
-         [1L, 2L],
-         [2L, 3L, 4L])
+    test([1, 2, 3],
+         [1, 2],
+         [2, 3, 4])
 elif "11b" in sys.argv:
-    test([1L, 2L, 3L],
-         [2L, 3L, 4L],
-         [1L, 2L])
+    test([1, 2, 3],
+         [2, 3, 4],
+         [1, 2])
 elif "12" in sys.argv:
-    test([1L, 2L, 3L, 4L],
-         [2L, 3L])
+    test([1, 2, 3, 4],
+         [2, 3])

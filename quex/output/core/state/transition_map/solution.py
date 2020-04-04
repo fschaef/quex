@@ -1,11 +1,15 @@
 from   quex.output.core.state.transition_map.bisection           import Bisection
 from   quex.output.core.state.transition_map.branch_table        import BranchTable
 from   quex.output.core.state.transition_map.comparison_sequence import ComparisonSequence
-from   quex.engine.analyzer.state.transition_map                            import TransitionMap  
+from   quex.engine.analyzer.state.transition_map                 import TransitionMap  
 
-from   quex.engine.misc.enum import Enum
+from   quex.engine.misc.quex_enum import QuexEnum
+from   enum import auto
 
-E_Solution = Enum("COMPARISON_SEQUENCE", "BRANCH_TABLE", "BISECTIONING", "__DEBUG_Solution")
+class E_Solution(QuexEnum):
+    COMPARISON_SEQUENCE = auto()
+    BRANCH_TABLE        = auto()
+    BISECTIONING        = auto()
 
 def do(TM):
     return get_structure(TM)
@@ -63,7 +67,7 @@ def get_Bisection(TM):
 
     then, the bisectioning is better done at Q rather than N.
     """
-    L = len(TM) / 2
+    L = len(TM) >> 1 # /2, but safe that the result is an integeR
     assert L >= 1
 
     tm0 = TM[:L]

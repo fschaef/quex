@@ -2,73 +2,70 @@
    as described in Unicode Standard Annex #21 "CASE MAPPINGS", Section 1.3.
 
 """
-import quex.engine.codec_db.unicode.parser           as     ucs_db_parser
+import quex.engine.codec_db.unicode.parser as     ucs_db_parser
+from   quex.engine.misc.interval_handling  import Interval
+from   collections import defaultdict
 
-class DB:
+class CaseFoldDb:
     def __init__(self):
-        self.lower_to_upper = {}
-        self.upper_to_lower = {}
+        self.lower_to_upper = defaultdict(list)
+        self.upper_to_lower = defaultdict(list)
 
-    def get_upper_and_lower_partners(self, CharacterCode):
+    def get_fold(self, CharacterCode):
+        """Get lower and uppercase for a given character code.
+        """
         result = []
 
-        for letter in self.upper_to_lower.get(CharacterCode, []):
-            if letter not in result: result.append(letter)
+        for fold in self.upper_to_lower[CharacterCode]:
+            if fold not in result: result.append(fold)
 
-        for letter in self.lower_to_upper.get(CharacterCode, []):
-            if letter not in result: result.append(letter)
+        for fold in self.lower_to_upper[CharacterCode]:
+            if fold not in result: result.append(fold)
 
         return result
-
-db_CS = None
-db_F  = None
-db_T  = None
 
 # A number set shall allow us to judge quickly what characters
 # or intervals are subject to case folding.
 # covering_set = None
 
-def __init():
-    global db_CS
-    global db_F
-    global db_T
+class Db:
+    CS    = None
+    F     = None
+    T     = None
+    total = None
 
-    if db_CS is not None: return
+    @classmethod
+    def init(cls):
+        if cls.CS is not None: return
 
-    db_CS = DB()
-    db_F  = DB()
-    db_T  = DB()
+        cls.CS = CaseFoldDb() # common mappings (simple and full)
+        cls.F  = CaseFoldDb() # full case folding -> multiple characters sequence
+        cls.T  = CaseFoldDb() # turkish case folding to replace normal mapping
 
-    # covering_set = NumberSet()
+        table = ucs_db_parser.parse_table("CaseFolding.txt", 
+                                          NumberColumnList=[0], 
+                                          NumberListColumnList=[2])
 
-    table = ucs_db_parser.parse_table("CaseFolding.txt", 
-                                      NumberColumnList=[0], 
-                                      NumberListColumnList=[2])
+        dbDict = { "C": cls.CS, "S": cls.CS, "F": cls.F, "T": cls.T }
 
-    db_set = { 
-       "C": db_CS, 
-       "S": db_CS,
-       "F": db_F,
-       "T": db_T,
-    }
+        for row in table:
+            upper  = row[0]; assert isinstance(upper, int)
+            status = row[1]
+            lower  = row[2]; assert isinstance(lower, list)
+            sub    = dbDict[status]
 
-    for row in table:
-        upper  = row[0]
-        status = row[1]
-        lower  = row[2]
+            if len(lower) == 1:
+                sub.upper_to_lower[upper].append((lower[0],))  # one character
+                sub.lower_to_upper[lower[0]].append((upper,))
+            elif status == "F":
+                sub.upper_to_lower[upper].append(tuple(lower)) # multiple characters
+                # Only use scalar values as dictionary keys --> do
+                # dot fold multi-value characters to single characters.
 
-        if len(lower) == 1:
-            db_set[status].upper_to_lower.setdefault(upper, []).append(lower[0])
-        else:
-            db_set[status].upper_to_lower.setdefault(upper, []).append(lower)
+def get_fold_set(character_code, flags):
+    return get_fold_set_for_interval(Interval(character_code), flags)
 
-        if status == "F": continue
-
-        # Only use scalar values as dictionary keys --> do
-        # dot fold multi-value characters to single characters.
-        db_set[status].lower_to_upper.setdefault(lower[0], []).append(upper)
-
-def get_fold_set(CharacterCode, Flags):
+def get_fold_set_for_interval(interval, flags):
     """Returns all characters to which the specified CharacterCode
        folds. The flag list corresponds to the flags defined in the
        Unicode Database status field, i.e.
@@ -89,45 +86,31 @@ def get_fold_set(CharacterCode, Flags):
 
     RETURNS: List of character codes.
     """
-    s_flag = "s" in Flags   # simple case fold
-    m_flag = "m" in Flags   # multi character case fold
-    t_flag = "t" in Flags   # 'turkish' special case fold
-    __init()
+    s_flag = "s" in flags   # simple case fold
+    m_flag = "m" in flags   # multi character case fold
+    t_flag = "t" in flags   # 'turkish' special case fold
 
-    # The character itself shall always be part of the fold
-    worklist = [ CharacterCode ]
-    result   = []
+    Db.init()
 
-    if t_flag: 
-        # Turkish case folding is different
-        forbidden_fold_set = set(  db_T.upper_to_lower.keys() \
-                                 + db_T.lower_to_upper.keys())
-    else:
-        forbidden_fold_set = set()
+    forbidden_fold_set = set()
+    if t_flag: # Turkish case folding is different
+        forbidden_fold_set.update(list(Db.T.upper_to_lower.keys()) + list(Db.T.lower_to_upper.keys()))
 
+    worklist = list(range(interval.begin, interval.end))
+    result   = set((x,) for x in worklist)
     while worklist:
         character_code = worklist.pop()
 
-        if type(character_code) == list: continue
-
-        partner_list = []
+        folded_set = []
         if character_code not in forbidden_fold_set:
-            if s_flag:
-                # Collect the 'pairing' characters
-                partner_list += db_CS.get_upper_and_lower_partners(character_code)
-            if m_flag:
-                partner_list += db_F.get_upper_and_lower_partners(character_code)
-        if t_flag:
-            partner_list += db_T.get_upper_and_lower_partners(character_code)
+            if s_flag: folded_set.extend(Db.CS.get_fold(character_code))
+            if m_flag: folded_set.extend(Db.F.get_fold(character_code))
+        if t_flag:     folded_set.extend(Db.T.get_fold(character_code))
 
         # All 'partners' that are not yet treated need to be added
         # to the 'todo list'. All partners that are not yet in result
         # need to be added.
-        new_list = [ x for x in partner_list if x not in result ]
-        worklist.extend(new_list)
-        result.extend(new_list)
-
-        if character_code not in result:
-            result.append(character_code)
+        worklist.extend(x[0] for x in folded_set if len(x) == 1 and x not in result)
+        result.update(folded_set)
        
     return sorted(result)

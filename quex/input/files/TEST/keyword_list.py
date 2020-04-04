@@ -7,7 +7,7 @@ import quex.input.files.TEST.helper    as helper
 
 
 if "--hwut-info" in sys.argv:
-    print "Pattern-Action Pairs: keyword_list;"
+    print("Pattern-Action Pairs: keyword_list;")
     sys.exit()
 
 def test(Txt):

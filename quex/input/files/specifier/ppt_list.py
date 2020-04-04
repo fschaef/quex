@@ -26,6 +26,7 @@ import quex.engine.analyzer.door_id_address_label   as     dial
 import quex.engine.misc.error_check                 as     error_check
 from   quex.engine.misc.tools                       import typed
 import quex.engine.misc.error                       as     error
+from   quex.engine.misc.quex_enum                   import cmpQuexEnumWithOther
 import quex.engine.loop.skip_character_set          as     skip_character_set
 import quex.engine.loop.skip_nested_range           as     skip_nested_range
 import quex.engine.loop.indentation_counter         as     indentation_counter
@@ -56,6 +57,15 @@ class PatternPriority(object):
         elif self.pattern_index > Other.pattern_index:               return 1
         elif self.pattern_index < Other.pattern_index:               return -1
         else:                                                        return 0
+
+    def __lt__(self, Other):
+        return self.__cmp__(Other) == -1
+
+    def __gt__(self, Other):
+        return self.__cmp__(Other) == 1
+
+    def __eq__(self, Other):
+        return self.__cmp__(Other) == 0
 
     def __repr__(self):
         return "{ mhi: %s; pattern_i: %s; }" % (self.mode_hierarchy_index, self.pattern_index)
@@ -192,7 +202,7 @@ class PPT_List(list):
             # => They are not subject to repriorization!
             if priority.mode_hierarchy_index < 0: 
                 continue
-            elif pattern.incidence_id > prev_incidence_id:
+            elif cmpQuexEnumWithOther(pattern.incidence_id, prev_incidence_id) == 1:
                 prev_incidence_id = pattern.incidence_id
                 continue
 
@@ -285,8 +295,8 @@ class PPT_List(list):
         # Some incidences have their own terminal
         # THEIR INCIDENCE ID REMAINS FIXED!
         terminal_list.extend(
-            IncidenceDb.extract_terminal_db(self.terminal_factory, 
-                                            ReloadRequiredF=True).itervalues()
+            iter(IncidenceDb.extract_terminal_db(self.terminal_factory, 
+                                            ReloadRequiredF=True).values())
         )
 
         terminal_list.extend(self.__extra_terminal_list)
@@ -302,7 +312,7 @@ class PPT_List(list):
         """Basic constraints on incidence ids.
         """
         # (i) Incidence Ids are either integers or 'E_IncidenceIDs'
-        assert all((   isinstance(incidence_id, (int, long)) 
+        assert all((   isinstance(incidence_id, int) 
                     or incidence_id in E_IncidenceIDs)
                    for incidence_id in IncidenceIdList)
         # (ii) Every incidence id appears only once.

@@ -1,29 +1,50 @@
-from quex.engine.misc.enum  import Enum
-from quex.DEFINITIONS       import QUEX_PATH
+from   quex.engine.misc.quex_enum  import QuexEnum
+from   quex.DEFINITIONS            import QUEX_PATH
+from   quex.constants              import INTEGER_MAX
 
-from   itertools   import izip, islice, combinations
+from   itertools   import islice, combinations
 import functools
 from   operator    import iconcat
 from   collections import deque
 import sys
 import os
+from   enum import auto
+
+def cmp(A, B):
+    return (A>B)-(A<B)
+
+def quex_chr(x, SpaceIsSpaceF=False):
+    return     "-oo"              if x == - INTEGER_MAX   \
+           else "oo"              if x == INTEGER_MAX - 1 \
+           else "' '"             if x == ord(' ')  and not SpaceIsSpaceF \
+           else "\\t"             if x == ord('\t') \
+           else "\\n"             if x == ord('\n') \
+           else "\\b"             if x == ord('\b') \
+           else "\\f"             if x == ord('\f') \
+           else "\\r"             if x == ord('\r') \
+           else "\\a"             if x == ord('\a') \
+           else "\\v"             if x == ord('\v') \
+           else "<%04x>" % x      if x >= 0xD800 and x < 0xE000 \
+           else "%s"     % chr(x) if x >= 32 and x < 0x110000 \
+           else "\\%s"   % x      
+
 
 def r_enumerate(x):
     """Reverse enumeration."""
-    return izip(reversed(xrange(len(x))), reversed(x))
+    return zip(reversed(range(len(x))), reversed(x))
 
 def delete_if(the_list, condition):
     """Delete element from the list if and only if 'condition(element)' 
     returns True.
     """
-    for i in xrange(len(the_list)-1, -1, -1):
+    for i in range(len(the_list)-1, -1, -1):
         if condition(the_list[i]): del the_list[i]
 
 def do_and_delete_if(the_list, do, result):
     """'do()' operates on each element of the list and the 'result'. If
     it returns 'True' the element is deleted from 'the_list'.
     """
-    for i in xrange(len(the_list)-1, -1, -1):
+    for i in range(len(the_list)-1, -1, -1):
         if do(the_list[i], result): del the_list[i]
 
 def print_callstack(BaseNameF=False):
@@ -59,7 +80,7 @@ def print_callstack(BaseNameF=False):
                 name = " " * (len(file_name) - len(base_name)) + base_name
             prev_file_name = file_name
             
-        print "%s%s:%s:%s(...)" % (" " * (i*4), name, x[1], x[2]) 
+        print("%s%s:%s:%s(...)" % (" " * (i*4), name, x[1], x[2])) 
 
 def pair_combinations(iterable):
     other = tuple(iterable)
@@ -67,7 +88,13 @@ def pair_combinations(iterable):
         for y in islice(other, i+1, None):
             yield x, y
 
-E_Values = Enum("UNASSIGNED", "VOID", "DISABLED", "SIGMA", "RESTORE", "_DEBUG_E_Values")
+class E_Values(QuexEnum):
+    UNASSIGNED = auto()
+    VOID       = auto()
+    DISABLED   = auto()
+    SIGMA      = auto()
+    RESTORE    = auto()
+    
 # 'SIGMA' is something that is always different. It will cause always the 
 # content to become 'VOID', i.e. not uniform in UniformObject.
 
@@ -104,7 +131,7 @@ class UniformObject(object):
 
     @staticmethod
     def from_iterable(Iterable, EqualCmp=lambda x,y: x==y):
-        try:    initial = Iterable.next()
+        try:    initial = next(Iterable)
         except: return UniformObject(EqualCmp, Initial=E_Values.UNASSIGNED)
 
         result = UniformObject(EqualCmp, Initial=initial)
@@ -160,18 +187,18 @@ class UniformObject(object):
 def _report_failed_assertion(i, thing, last_things, iterable_next_things):
     L = len(last_things)
     for k, thing in enumerate(last_things):
-        print "[%i](before) \"%s\"" % (i - L + k, thing)
+        print("[%i](before) \"%s\"" % (i - L + k, thing))
 
-    print ">> [%i] Error: '%s'" % (i, thing.__class__.__name__)
-    print ">> [%i] Error: '%s'" % (i, thing)
+    print(">> [%i] Error: '%s'" % (i, thing.__class__.__name__))
+    print(">> [%i] Error: '%s'" % (i, thing))
 
-    for k in xrange(10):
-        try:   thing = iterable_next_things.next()
+    for k in range(10):
+        try:   thing = next(iterable_next_things)
         except StopIteration: break
-        print "[%i](after) \"%s\"" % (i + k + 1, thing)
+        print("[%i](after) \"%s\"" % (i + k + 1, thing))
 
 def _check_all(Iterable, Condition):
-    assert not isinstance(Iterable, (int, long, str, unicode))
+    assert not isinstance(Iterable, (int, str))
 
     last_things = deque()
     if isinstance(Iterable, (tuple, list)): iterable = iter(Iterable)
@@ -179,7 +206,7 @@ def _check_all(Iterable, Condition):
     i = -1
     while 1 + 1 == 2:
         i     += 1
-        try:   thing = iterable.next()
+        try:   thing = next(iterable)
         except StopIteration: break
 
         if len(last_things) > 10: last_things.popleft()
@@ -259,9 +286,9 @@ def typed(**_parameters_):
 
     def check_types(_func_, _parameters_ = _parameters_):
         def modified(*arg_values, **kw):
-            arg_names = _func_.func_code.co_varnames
-            kw.update(zip(arg_names, arg_values))
-            for name, type_d in _parameters_.iteritems():
+            arg_names = _func_.__code__.co_varnames
+            kw.update(list(zip(arg_names, arg_values)))
+            for name, type_d in _parameters_.items():
                 if name not in kw:  # Default arguments may possibly not appear
                     continue
                 value = kw[name]
@@ -288,10 +315,10 @@ def typed(**_parameters_):
                 elif type(type_d) == dict:
                     assert len(type_d) == 1
                     assert isinstance(value, dict), error(name, value, type_d)
-                    key_type, value_type = type_d.iteritems().next()
-                    assert all_isinstance(value.iterkeys(), key_type), \
+                    key_type, value_type = next(iter(type_d.items()))
+                    assert all_isinstance(iter(value.keys()), key_type), \
                            "Dictionary '%s' contains key not of of '%s'" % (name, name_type(key_type))
-                    assert all_isinstance(value.itervalues(), value_type), \
+                    assert all_isinstance(iter(value.values()), value_type), \
                            "Dictionary '%s' contains value not of of '%s'" % (name, name_type(value_type))
                 else:
                     assert isinstance(value, type_d), \
@@ -312,7 +339,7 @@ def iterator_N_on_M_slots(N,M):
     delivers the slot settings for a given combination.
     """
     assert M >= N
-    for cursor in combinations(range(M), N):
+    for cursor in combinations(list(range(M)), N):
         yield cursor
 
 def iterator_N_on_M_slots_multiple_occupancy(N,M):
@@ -327,7 +354,7 @@ def iterator_N_on_M_slots_multiple_occupancy(N,M):
     delivers the slot settings for a given combination.
     """
     assert M >= N
-    for cursor in combinations(range(M+(N-1)), N):
+    for cursor in combinations(list(range(M+(N-1))), N):
         yield tuple(cursor[i]-i for i in range(N))
 
 def iterator_N_slots_with_limit_indices(Limits):
@@ -407,7 +434,7 @@ class TypedDict(dict):
 
     def update(self, Iterable):
         # Need to iterate twice: 'list()' may be faster here then 'tee()'.
-        if isinstance(Iterable, dict): iterable2 = Iterable.iteritems()
+        if isinstance(Iterable, dict): iterable2 = iter(Iterable.items())
         else:                          Iterable = list(Iterable); iterable2 = iter(Iterable)
 
         for x in iterable2:

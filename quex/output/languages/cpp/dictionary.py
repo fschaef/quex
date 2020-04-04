@@ -32,7 +32,7 @@ from   quex.constants    import E_Files, \
                                 E_Count, \
                                 E_Op
 
-from   itertools import islice, izip
+from   itertools import islice
 from   math      import log
 import re
 import os
@@ -68,7 +68,8 @@ class Language(dict):
     Match_QUEX_INCLUDE_GUARD_TOKEN            = re.compile(r"\bQUEX_TOKEN_INCLUDE_GUARD__([a-zA-Z_0-9]+)\b")
     Match_QUEX_INCLUDE_GUARD_QUEX             = re.compile(r"\bQUEX_INCLUDE_GUARD__QUEX__([a-zA-Z_0-9]+)\b")
     Match_QUEX_INCLUDE_GUARD                  = re.compile(r"\bQUEX_INCLUDE_GUARD__([a-zA-Z_0-9]+)\b")
-
+    Match_QUEX_TOKEN_MEMBER_REPETITION_N = re.compile(r"\bQUEX_TOKEN_MEMBER_REPETITION_N\b") 
+    Match_QUEX_TOKEN_ID_IS_REPEATABLE         = re.compile(r"\bQUEX_TOKEN_ID_IS_REPETITION\b") 
     # Detectors that give a hint, whether line and column number are defined!
     # (This does not have to work 100%, since it only causes a note, if not found)
     Match_line_n_detector   = re.compile(r"\bline_n\b", re.UNICODE)
@@ -268,7 +269,7 @@ class Language(dict):
 
     def _get_log2_if_power_of_2(self, X):
         assert type(X) != tuple
-        if not isinstance(X, (int, long)):
+        if not isinstance(X, int):
             return None
 
         log2 = log(X, 2)
@@ -406,7 +407,7 @@ class Language(dict):
         if TrailingDelimiterF: return result + "::"
         else:                  return result
 
-    @typed(Name=(None, str,unicode), NameList=(None, list))
+    @typed(Name=(None, str,str), NameList=(None, list))
     def NAME_IN_NAMESPACE(self, Name, NameList):
         if NameList and NameList[0]: 
             return "%s%s" % (self.NAMESPACE_REFERENCE(NameList), Name)
@@ -453,7 +454,7 @@ class Language(dict):
         end_position_str = self.REGISTER_NAME(EndPosition)
         return "%s((QUEX_TYPE_ANALYZER*)me, LexemeBegin, %s);\n" % (self.DEFAULT_COUNTER_FUNCTION_NAME(ModeName), end_position_str)
 
-    @typed(TypeStr=(str,unicode), MaxTypeNameL=(int,long), VariableName=(str,unicode))
+    @typed(TypeStr=(str,str), MaxTypeNameL=(int,int), VariableName=(str,str))
     def CLASS_MEMBER_DEFINITION(self, TypeStr, MaxTypeNameL, VariableName):
         return "    %s%s %s;" % (TypeStr, " " * (MaxTypeNameL - len(TypeStr)), VariableName)
 
@@ -760,7 +761,7 @@ class Language(dict):
             templates._terminal_state_prolog
         ]
         terminal_door_id_list = []
-        for terminal in sorted(TerminalStateList, key=lambda x: x.incidence_id()):
+        for terminal in sorted(TerminalStateList, key=lambda x: str(x.incidence_id())):
             terminal_door_id_list.append(terminal.door_id)
 
             t_txt = ["%s\n    __quex_debug(\"* TERMINAL %s\\n\");\n" % \
@@ -921,7 +922,7 @@ class Language(dict):
         return result
 
     def MULTIPLY_WITH(self, FactorStr, NameOrValue):
-        if isinstance(NameOrValue, (str, unicode)):
+        if isinstance(NameOrValue, str):
             return "%s * %s" % (FactorStr, self.VALUE_STRING(NameOrValue))
 
         x = NameOrValue
@@ -945,7 +946,7 @@ class Language(dict):
                 return "%s * %s" % (FactorStr, self.VALUE_STRING(x))
 
     def VALUE_STRING(self, NameOrValue):
-        if isinstance(NameOrValue, (str, unicode)):
+        if isinstance(NameOrValue, str):
             return "%s" % NameOrValue # "self.%s" % NameOrValue
         elif hasattr(NameOrValue, "is_integer") and NameOrValue.is_integer():
             return "%i" % NameOrValue
@@ -1023,7 +1024,7 @@ class Language(dict):
             ]
 
     def IF(self, LValue, Operator, RValue, FirstF=True, SimpleF=False, SpaceF=False):
-        if isinstance(RValue, (str,unicode)): condition = "%s %s %s"   % (LValue, Operator, RValue)
+        if isinstance(RValue, str): condition = "%s %s %s"   % (LValue, Operator, RValue)
         else:                                 condition = "%s %s 0x%X" % (LValue, Operator, RValue)
         if not SimpleF:
             if FirstF: return "if( %s ) {\n"          % condition
@@ -1053,7 +1054,7 @@ class Language(dict):
                 code = "me->buffer._lexatom_before_lexeme_start == '\\n'"
             elif acc_condition_id == E_AcceptanceCondition.BEGIN_OF_STREAM:
                 code = "QUEX_NAME(Buffer_is_begin_of_stream)(&me->buffer)"
-            elif isinstance(acc_condition_id, (int, long)):
+            elif isinstance(acc_condition_id, int):
                 code = "pre_context_%i_fulfilled_f" % acc_condition_id
             else:
                 return False
@@ -1124,7 +1125,7 @@ class Language(dict):
                    % (name, TheState.index)
         elif TheState.index == E_StateIndices.DROP_OUT:
             return "    __quex_debug(\" Drop-Out Catcher\\n\");\n"
-        elif isinstance(TheState.index, (int, long)):
+        elif isinstance(TheState.index, int):
             return "    __quex_debug_state(%i);\n" % TheState.index
         else:
             return ""
@@ -1150,7 +1151,7 @@ class Language(dict):
         assert all(type(condition) == list for condition in ConditionList)
         txt = flatten(
             self.IF_PLAIN((i==0), cc[0], Consequence=cc[1])
-            for i, cc in enumerate(izip(ConditionList, ConsequenceList))
+            for i, cc in enumerate(zip(ConditionList, ConsequenceList))
         )
         if ElseConsequence:
             txt.extend([self.ELSE, ElseConsequence, self.END_IF])
@@ -1234,7 +1235,7 @@ class Language(dict):
         case_str = self.CASE_STR(CaseFormat)
 
         def case_list(From, To):
-            return "".join("%s" % (case_str % i) for i in xrange(From, To))
+            return "".join("%s" % (case_str % i) for i in range(From, To))
 
         def case_list_iterable(item):
             # Next number divisible by '8' and greater than first_border
@@ -1244,7 +1245,7 @@ class Language(dict):
 
             if first_border != item.begin:
                 yield "%s\n" % case_list(item.begin, first_border)
-            for begin in xrange(first_border, last_border-7, 8):
+            for begin in range(first_border, last_border-7, 8):
                 yield "%s\n" % case_list(begin, begin + 8)
             yield "%s" % case_list(last_border, item.end)
 
@@ -1360,7 +1361,7 @@ class Language(dict):
 
         if not VariableDB: return ""
 
-        variable_list = VariableDB.get().values()
+        variable_list = list(VariableDB.get().values())
 
         LN = max(len(v.name) for v in variable_list)
         LT = max(len(v.variable_type) for v in variable_list)
@@ -1555,17 +1556,21 @@ class Language(dict):
         else:                        replacements = self.type_replacements()
 
         # Namespaces
+        token_descr = token_db.token_type_definition
         _, stdlib_namespace = self.standard_lib_naming()
         replacements.extend([
             ("QUEX_NAMESPACE_MAIN_OPEN",   self.NAMESPACE_OPEN(Setup.analyzer_name_space)),
             ("QUEX_NAMESPACE_MAIN_CLOSE",  self.NAMESPACE_CLOSE(Setup.analyzer_name_space)),
-            ("QUEX_NAMESPACE_TOKEN_OPEN",  self.NAMESPACE_OPEN(Setup.token_class_name_space)),
-            ("QUEX_NAMESPACE_TOKEN_CLOSE", self.NAMESPACE_CLOSE(Setup.token_class_name_space)),
             ("QUEX_NAMESPACE_QUEX_OPEN",   self.NAMESPACE_OPEN(Setup._quex_lib_name_space)),
             ("QUEX_NAMESPACE_QUEX_CLOSE",  self.NAMESPACE_CLOSE(Setup._quex_lib_name_space)),
             ("QUEX_NAMESPACE_QUEX_STDLIB_OPEN",  self.NAMESPACE_OPEN(stdlib_namespace)),
             ("QUEX_NAMESPACE_QUEX_STDLIB_CLOSE", self.NAMESPACE_CLOSE(stdlib_namespace)),
         ])
+        if token_descr:
+            replacements.extend([
+                ("QUEX_NAMESPACE_TOKEN_OPEN",  self.NAMESPACE_OPEN(token_descr.class_name_space)),
+                ("QUEX_NAMESPACE_TOKEN_CLOSE", self.NAMESPACE_CLOSE(token_descr.class_name_space))
+            ])
 
         # Inline
         replacements.append(
@@ -1589,7 +1594,7 @@ class Language(dict):
             ("QUEX_LEXEME_TERMINATING_ZERO_UNDO", "QUEX_%s_LEXEME_TERMINATING_ZERO_UNDO" % Setup.analyzer_name_safe),
         ])
 
-        txt = blue_print(Txt, replacements, CommonStart="QUEX_")
+        txt = blue_print(Txt, replacements)
 
         txt = self.replace_class_definitions(txt)
 
@@ -1600,6 +1605,22 @@ class Language(dict):
         # QUEX_BASE 
         txt = self.replace_base_reference(txt)
 
+        # QUEX_TOKEN
+        token_descr = token_db.token_type_definition
+        if token_descr and token_db.support_repetition():
+            member_name = token_descr.token_repetition_n_member_name.get_pure_text()
+            if not hasattr(token_descr, "get_member_db") or member_name not in token_descr.get_member_db():
+                access = member_name
+            else:
+                access = token_descr.get_member_db()[member_name][1]
+            txt = self.Match_QUEX_TOKEN_MEMBER_REPETITION_N.sub(access, txt)
+            txt = self.Match_QUEX_TOKEN_ID_IS_REPEATABLE.sub(self.CHECK_TOKEN_ID_REPEATABLE(), txt)
+
+        if token_descr:
+            # Include guards of token files are named according to token class.
+            txt = self.Match_QUEX_INCLUDE_GUARD_TOKEN.sub(r"QUEX_INCLUDE_GUARD_%s__TOKEN__\1" 
+                                                          % token_descr.class_name_safe, txt)
+
         # QUEX_NAME
         txt = self.replace_naming(txt)
 
@@ -1607,9 +1628,6 @@ class Language(dict):
         txt = self.Match_QUEX_INCLUDE_GUARD_LEXEME_CONVERTER.sub(r"QUEX_INCLUDE_GUARD_%s__%s__\1"              
                                                                  % (Setup.analyzer_name_safe, Lng.SAFE_IDENTIFIER(Setup.buffer_encoding_name)),
                                                                  txt)
-        # Include guards of token files are named according to token class.
-        txt = self.Match_QUEX_INCLUDE_GUARD_TOKEN.sub(r"QUEX_INCLUDE_GUARD_%s__TOKEN__\1" 
-                                                      % Setup.token_class_name_safe, txt)
         # LIB_QUEX include guards are the same for all lexers
         txt = self.Match_QUEX_INCLUDE_GUARD_QUEX.sub(r"QUEX_INCLUDE_GUARD_LIB_QUEX__\1", txt)
         # Replace general include guard last.
@@ -1626,6 +1644,15 @@ class Language(dict):
     def replace_base_reference(self, txt):
         return self.Match_QUEX_BASE.sub("(*me)", txt) 
 
+    def CHECK_TOKEN_ID_REPEATABLE(self):
+        if token_db.token_repetition_token_id_list == ("<<ALL>>",):
+            return "(true)"
+        elif token_db.token_repetition_token_id_list:
+            return "(%s) " % " || ".join("(ID) == %s%s" % (Setup.token_id_prefix, token_id)
+                                         for token_id in token_db.token_repetition_token_id_list)
+        else:
+            return "NULL == \"repeated token sending, but no token ids specified as '\\\\repeatable'\""
+
     def replace_naming(self, txt):
         def _replace(txt, local_re, global_re, Prefix, NameSpace):
             txt = local_re.sub(r"%s\1" % self.name_spaced_prefix(Prefix), txt) 
@@ -1641,8 +1668,10 @@ class Language(dict):
                        Setup.analyzer_class_name, Setup.analyzer_name_space)
 
         # Token
-        txt = _replace(txt, self.Match_QUEX_NAME_TOKEN, self.Match_QUEX_GNAME_TOKEN,
-                       Setup.token_class_name, Setup.token_class_name_space)
+        token_descr = token_db.token_type_definition
+        if token_descr:
+            txt = _replace(txt, self.Match_QUEX_NAME_TOKEN, self.Match_QUEX_GNAME_TOKEN,
+                           token_descr.class_name, token_descr.class_name_space)
 
         # QuexLib
         txt = _replace(txt, self.Match_QUEX_NAME_LIB, self.Match_QUEX_GNAME_LIB,
@@ -1663,50 +1692,57 @@ class Language(dict):
         return self.NAME_IN_NAMESPACE(prefix, NameSpace)
 
     def type_replacements(self, DirectF=False):
+        token_descr = token_db.token_type_definition
         if DirectF:
-            token_descr = token_db.token_type_definition
             type_memento         = "(void*)"
             type0_memento        = "(void*)"
             type_lexatom         = Setup.lexatom.type
-            type_token_id        = token_descr.token_id_type
-            type_token_line_n    = token_descr.line_number_type.get_pure_text()
-            type_token_column_n  = token_descr.column_number_type.get_pure_text()
             type_acceptance_id   = "int"
             type_indentation     = "int"
             if Setup.computed_gotos_f: type_goto_label  = "void*"
             else:                      type_goto_label  = "int32_t"
+            if token_descr:
+                type_token_id        = token_descr.token_id_type.get_pure_text()
+                type_token_line_n    = token_descr.line_number_type.get_pure_text()
+                type_token_column_n  = token_descr.column_number_type.get_pure_text()
         else:
             def namespaced(Raw):
                 return self.NAME_IN_NAMESPACE("%s_%s" % (Setup.analyzer_class_name, Raw), Setup.analyzer_name_space)
             type_memento         = namespaced("Memento")
             type0_memento        = "%s_Memento" % Setup.analyzer_class_name
             type_lexatom         = namespaced("lexatom_t")
-            type_token_id        = namespaced("token_id_t")
-            type_token_line_n    = namespaced("token_line_n_t")
-            type_token_column_n  = namespaced("token_column_n_t")
             type_acceptance_id   = namespaced("acceptance_id_t")
             type_indentation     = namespaced("indentation_t")
             type_goto_label      = namespaced("goto_label_t")
+            if token_descr:
+                type_token_id        = namespaced("token_id_t")
+                type_token_line_n    = namespaced("token_line_n_t")
+                type_token_column_n  = namespaced("token_column_n_t")
 
-        return [
-             ("QUEX_TYPE_TOKEN",           self.NAME_IN_NAMESPACE(Setup.token_class_name, Setup.token_class_name_space)),
-             ("QUEX_TYPE0_TOKEN",          Setup.token_class_name),
+
+        result = [
              ("QUEX_TYPE_ANALYZER",        self.NAME_IN_NAMESPACE(Setup.analyzer_class_name, Setup.analyzer_name_space)),
              ("QUEX_TYPE0_ANALYZER",       Setup.analyzer_class_name),
              ("QUEX_TYPE_MEMENTO",         type_memento),
              ("QUEX_TYPE0_MEMENTO",        type0_memento),
              ("QUEX_TYPE_LEXATOM",         type_lexatom),
-             ("QUEX_TYPE_TOKEN_ID",        type_token_id),
-             ("QUEX_TYPE_TOKEN_LINE_N",    type_token_line_n),
-             ("QUEX_TYPE_TOKEN_COLUMN_N",  type_token_column_n),
              ("QUEX_TYPE_ACCEPTANCE_ID",   type_acceptance_id),
              ("QUEX_TYPE_INDENTATION",     type_indentation),
              ("QUEX_TYPE_GOTO_LABEL",      type_goto_label),
         ]
 
+        if token_descr:
+            result.extend([
+               ("QUEX_TYPE_TOKEN",          self.NAME_IN_NAMESPACE(token_descr.class_name, token_descr.class_name_space)),
+               ("QUEX_TYPE0_TOKEN",         token_descr.class_name),
+               ("QUEX_TYPE_TOKEN_ID",       type_token_id),
+               ("QUEX_TYPE_TOKEN_LINE_N",   type_token_line_n),
+               ("QUEX_TYPE_TOKEN_COLUMN_N", type_token_column_n),
+            ])
+        return result
+
 cpp_implementation_headers_txt = """
 $$HEADER$$
-$$INC: analyzer/C-adaptions.h$$
 $$INC: implementations.i$$
 
 $$FOOTER$$

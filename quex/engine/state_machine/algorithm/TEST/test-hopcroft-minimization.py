@@ -14,29 +14,29 @@ import quex.engine.state_machine.algorithm.hopcroft_minimization as hopcroft
 import quex.engine.state_machine.check.identity                  as identity_checker
 
 if "--hwut-info" in sys.argv:
-    print "DFA: Hopcroft optimization (minimize state set)"
-    print "CHOICES: NEW, ADAPT;"
-    print "SAME;"
+    print("DFA: Hopcroft optimization (minimize state set)")
+    print("CHOICES: NEW, ADAPT;")
+    print("SAME;")
     sys.exit(0)
 
 if "NEW" in sys.argv:     CreateNewStateMachineF=True
 elif "ADAPT" in sys.argv: CreateNewStateMachineF=False
 else:
-    print "Require command line arguments: '--hwut-info', 'NEW', or 'ADAPT'"
+    print("Require command line arguments: '--hwut-info', 'NEW', or 'ADAPT'")
     sys.exit(-1)
 
 def test(sm):
     backup_sm = deepcopy(sm)
     optimal_sm = hopcroft.do(sm, CreateNewStateMachineF=CreateNewStateMachineF)
-    print optimal_sm
+    print(optimal_sm)
     orphan_state_index_list = optimal_sm.get_orphaned_state_index_list()
     if len(orphan_state_index_list) != 0:
-        print "ERROR: orphan states found = ", orphan_state_index_list
+        print("ERROR: orphan states found = ", orphan_state_index_list)
     if identity_checker.do(backup_sm, optimal_sm) == False:
-        print "ERROR: state machines not equivalent"
+        print("ERROR: state machines not equivalent")
 
-print "_______________________________________________________________________________"
-print "Example A:"
+print("_______________________________________________________________________________")
+print("Example A:")
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=True)
@@ -44,8 +44,8 @@ sm = repeat.do(sm, 1)
 dfa = nfa_to_dfa.do(sm)
 test(dfa)
 
-print "_______________________________________________________________________________"
-print "Example B:"
+print("_______________________________________________________________________________")
+print("Example B:")
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=True)
@@ -53,8 +53,8 @@ sm = repeat.do(sm)
 dfa = nfa_to_dfa.do(sm)
 test(dfa)
 
-print "_______________________________________________________________________________"
-print "Example C:"
+print("_______________________________________________________________________________")
+print("Example C:")
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=True)
@@ -62,8 +62,8 @@ sm = repeat.do(sm, 0, 1)
 dfa = nfa_to_dfa.do(sm)
 test(dfa)
 
-print "_______________________________________________________________________________"
-print "Example D:"
+print("_______________________________________________________________________________")
+print("Example D:")
 sm = DFA()
 n0 = sm.init_state_index     
 n1 = sm.add_transition(n0, ord('a'), AcceptanceF=True)
@@ -71,8 +71,8 @@ sm = repeat.do(sm, 3, 5)
 dfa = nfa_to_dfa.do(sm)
 test(dfa)
 
-print "_______________________________________________________________________________"
-print "Example E:"
+print("_______________________________________________________________________________")
+print("Example E:")
 # (*) create a simple state machine:  
 #                                    ,-- 'b' --.
 #                                   /          |
@@ -99,6 +99,6 @@ sm.add_transition(n3, ord('b'), n2)
 # (*) minimize the number of states using hopcroft optimization
 test(sm)
 
-print "_______________________________________________________________________________"
-print "Example F:"
+print("_______________________________________________________________________________")
+print("Example F:")
 test(sm3)

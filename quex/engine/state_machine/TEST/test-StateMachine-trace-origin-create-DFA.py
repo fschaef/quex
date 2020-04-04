@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
 sys.path.insert(0, os.environ["QUEX_PATH"])
@@ -9,7 +9,7 @@ from   quex.engine.state_machine.TEST_help.some_dfas   import *
 import quex.engine.state_machine.algorithm.nfa_to_dfa as nfa_to_dfa
 
 if "--hwut-info" in sys.argv:
-    print "Tracing origin: NFA to DFA (subset construction)"
+    print("Tracing origin: NFA to DFA (subset construction)")
     sys.exit(0)
     
 # (*) create a simple state machine:  
@@ -56,5 +56,5 @@ sm.states[n6].mark_acceptance_id(88)
 # (*) create the DFA from the specified NFA
 # print sm.get_string(NormalizeF=False)
 dfa = nfa_to_dfa.do(sm)
-print dfa
+print(dfa)
 

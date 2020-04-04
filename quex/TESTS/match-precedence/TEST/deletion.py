@@ -7,10 +7,10 @@ sys.path.insert(0, os.getcwd())
 import match_precedence_test as test
 
 if "--hwut-info" in sys.argv:
-    print "Checking DELETE marks internally.;"
-    print "CHOICES: 3-begin, 3-mid, 3-end, 2-begin, 2-end, 1, Nonsense," \
+    print("Checking DELETE marks internally.;")
+    print("CHOICES: 3-begin, 3-mid, 3-end, 2-begin, 2-end, 1, Nonsense," \
                    "derived-3-begin, derived-3-mid, derived-3-end, derived-2-begin, derived-2-end, derived-1, derived-Nonsense," \
-                   "before, derived-before, derived-deeply, superset, subset;"
+                   "before, derived-before, derived-deeply, superset, subset;")
     sys.exit()
 
 derived = None

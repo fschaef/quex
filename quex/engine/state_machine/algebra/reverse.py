@@ -1,7 +1,7 @@
 """Algebraic relations:
 
        reverse(reverse(P)) == P
-       reverse(\Universal) == \Universal
+       reverse(\\Universal) == \\Universal
        reverse(\Empty)     == \Empty
 
        reverse(union(P, Q))        == union(reverse(P), reverse(Q))
@@ -29,11 +29,11 @@ def __do(SM):
 
     # Ensure that each target state index has a state inside the state machine
     result = DFA(InitStateIndex=SM.init_state_index)
-    for state_index in SM.states.keys():
+    for state_index in list(SM.states.keys()):
         result.create_new_state(StateIdx=state_index)
 
-    for state_index, state in SM.states.items():
-        for target_state_index, trigger_set in state.target_map.get_map().items():
+    for state_index, state in list(SM.states.items()):
+        for target_state_index, trigger_set in list(state.target_map.get_map().items()):
             result.states[target_state_index].add_transition(trigger_set.clone(), state_index)
 
         for target_state_index in state.target_map.get_epsilon_target_state_index_list():
@@ -42,7 +42,7 @@ def __do(SM):
     # -- copy all origins of the original state machine
     # -- We need to cancel any acceptance, because the reversed engine now starts
     #    from a combination of the acceptance states and ends at the initial state.
-    for state_index, state in SM.states.items():
+    for state_index, state in list(SM.states.items()):
         result.states[state_index].single_entry.set(
             cmd.clone() for cmd in state.single_entry
                 if cmd.__class__ != SeAccept

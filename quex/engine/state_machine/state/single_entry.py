@@ -1,11 +1,13 @@
 from quex.engine.misc.tools               import typed
+from quex.engine.misc.quex_enum           import keyQuexEnumWithPositiveInt
 from quex.engine.operations.se_operations import SeOp, \
                                                  SeAccept, \
                                                  SeStoreInputPosition
 from quex.constants  import E_AcceptanceCondition, \
                             E_IncidenceIDs
+from functools import reduce
 
-from itertools import izip
+
 
 class SingleEntry(object):
     __slots__ = ('__list')
@@ -84,7 +86,7 @@ class SingleEntry(object):
         
     def remove_Op(self, OpClass):
         L = len(self.__list)
-        for i in xrange(L-1, -1, -1):
+        for i in range(L-1, -1, -1):
             cmd = self.__list[i]
             if cmd.__class__ == OpClass: del self.__list[i]
 
@@ -167,8 +169,8 @@ class SingleEntry(object):
         # Before the track analysis, the acceptance in a state is simple
         # given by its precedence, i.e. its acceptance id. Thus, the sorted
         # sequence of acceptance ids identifies the acceptance behavior.
-        acceptance_info = tuple(sorted(x.acceptance_id() 
-                                       for x in self.get_iterable(SeAccept)))
+        acceptance_info = tuple(sorted((x.acceptance_id() for x in self.get_iterable(SeAccept)), 
+                                       key=keyQuexEnumWithPositiveInt))
 
         # The storing of input positions in registers is independent of its
         # position in the command list (as long as it all happens before the increment
@@ -207,5 +209,5 @@ class SingleEntry(object):
     def is_equal(self, Other):
         if len(self.__list) != len(Other.__list): return False
         return all(op_x == op_y 
-                   for op_x, op_y in izip(self.__list, Other.__list))
+                   for op_x, op_y in zip(self.__list, Other.__list))
 

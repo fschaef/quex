@@ -1,0 +1,123 @@
+..
+  Documentation for Quex; http://quex.sourceforge.net
+  Documentation License: Creative Commons BY-NC-ND
+  (C) 2005-2019 Frank-Rene Schaefer; 
+..
+
+.. _sec:algebra-of-dfas:
+
+Algebra of DFAs
+===============
+
+Quex provides a set of operations together with two DFAs that constitute a
+*mathematical field*, that is a 'Algebra of DFAs'. The operations directly
+correspond to set operations in the *set of lexemes* which are matched by the
+DFAs involved.  For example, the union of two DFAs is defined as an operation
+that produces a DFA which matches the union of the lexemes which are matched by
+the two operand DFAs.  Let the regular expressions P and Q be defined as
+below::
+
+       P    [0-9]
+       Q    fred
+
+That is, ``P`` matches the lexemes "0", "1", "2", ... "9" and ``Q`` matches
+"fred".  In the space of lexemes the union of the two sets is::
+
+    "0", "1", "2", ... "9", "fred"
+
+The union of the two DFAs ``P`` and ``Q`` is defined as the state machine that
+matches the union of the matching lexemes. This can already be expressed by the
+union operator ``|``. To provide a *mathematical field*, operations for
+*intersection* and *complement* need to be defined that also correspond to the
+resulting set operations on the set of matching lexemes. The result is a set of
+*fundamental operations* which are available via the commands:
+
+.. describe:: \\Union{X0 X1 ... Xn}
+
+   matches the *union* of the what is matched by the regular expressions ``X0``,
+   ``X1``, ... ``Xn``.
+
+.. describe:: \\Intersection{X0 X1 ... Xn}
+
+   matches the *intersection* of the what is matched by the regular expressions
+   ``X0``, ``X1``, ... ``Xn``.
+
+.. describe:: \\Not{X}
+
+   matches the *complementary* set of lexemes of what is matched by the regular
+   expressions ``X``.
+
+For the union operation the DFAs are setup in parallel. The result of an
+intersection is a state machine, that contains only those paths to acceptance
+which are present in all operands.  The complementary operation develops a DFA
+that matches precisely anything but what is given as its operand. 
+
+The set of all lexemes, the *universal set*, and the *empty set* of lexemes
+find the counterpart in the space of DFAs in the *universal DFA* and the *empty
+DFA* given by:
+
+.. describe:: \\Universal 
+   
+    matches any lexatom sequence.
+
+.. describe:: \\Empty
+
+    matches no lexeme at all, not even the zero-length lexeme. 
+
+The patterns ``\Empty`` and ``\Universal`` are symmetric with respect to the 
+complement operation, i.e. ``\Not{\Empty}`` is equivalent to ``\Universal``
+and vice versa. Both are important elements of the algebraic structure.
+Derived from the fundamental operators are the operators for *difference*
+and *symmetric difference*, i.e.
+
+.. describe:: \\Diff{A B}
+
+   matches all lexemes matched by 'A' except for those which are matched 
+   also by 'B'.
+
+.. describe:: \\SymDiff{A B}
+
+   matches all lexemes that are matched *either* by 'A' or by 'B' but 
+   not by both.
+
+The properties and operations constitute a structure that implements all laws
+from the algebra of sets, as there are the fundamental laws:
+
+.. describe:: Communativity
+    
+    .. code:: tex
+
+        \Union{A B}        = \Union{B A}
+        \Intersection{A B} = \Intersection{B A}
+
+.. describe:: Associativity
+
+    .. code:: tex
+
+        \Union{\Union{A B} C}               = \Union{A \Union{B C}}
+        \Intersection{\Intersection{A B} C} = \Intersection{A \Intersection{B C}}
+
+.. describe:: Distributivity
+
+    .. code:: tex
+
+       \Union{A \Intersection{B C}} = \Intersection{\Union{A B} \Union{A C}}
+       \Intersection{A \Union{B C}} = \Union{\Intersection{A B} \Intersection{A C}}
+
+Union and intersection of a given pattern ``A`` with ``\Empty`` and the
+``\Universal`` obey the *identity* and the *complement laws*.
+
+    .. code:: tex
+
+       \Union{A \Empty}            = A
+       \Intersection{A \Universal} = A
+       \Union{A \Not{A}}           = \Universal
+       \Intersection{A \Not{A}}    = \Empty
+
+The introduced fundamental DFA operations of union, intersection, and
+complement together with the universal DFA and the empty DFA obey the rules of
+an algebraic structure, namely *commutativity*, *commutativity*,
+*commutativity*, the *identity law* and *complement law*. The *symmetric
+dualities* of union and intersection as well as empty DFA and universal DFA are
+maintained.
+

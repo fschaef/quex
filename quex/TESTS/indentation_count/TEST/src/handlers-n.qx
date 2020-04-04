@@ -4,19 +4,22 @@ token {
     NEWLINE;
     INDENTATION_ERROR;
     INDENTATION_BAD;
-}
-
-repeated_token { 
-    DEDENT;
+    DEDENT \repeatable;
 }
 
 mode X :
 <indentation: >
 <skip: [ \t] >
 {
-    on_indent   { self.send_string(&self, QUEX_TKN_NEWLINE, LexemeNull); self.send_string(&self, QUEX_TKN_INDENT, LexemeNull); }
-    on_n_dedent { self.send_string(&self, QUEX_TKN_NEWLINE, LexemeNull); self.send_n(&self, QUEX_TKN_DEDENT, ClosedN); }
-    on_nodent   { self.send_string(&self, QUEX_TKN_NEWLINE, LexemeNull); }
+    on_indent { self.send_string(&self, QUEX_TKN_NEWLINE, LexemeNull); self.send_string(&self, QUEX_TKN_INDENT, LexemeNull); }
+    on_dedent { 
+        int i = 0;
+        self.send_string(&self, QUEX_TKN_NEWLINE, LexemeNull); 
+        for(i=0; i<N; ++i) {
+            self.send_string(&self, QUEX_TKN_DEDENT, LexemeNull); 
+        }
+    }
+    on_nodent { self.send_string(&self, QUEX_TKN_NEWLINE, LexemeNull); }
 
     on_indentation_misfit { self.send_string(&self, QUEX_TKN_INDENTATION_ERROR, LexemeNull); }
     on_indentation_bad   { self.send_string(&self, QUEX_TKN_INDENTATION_BAD, LexemeNull);   }

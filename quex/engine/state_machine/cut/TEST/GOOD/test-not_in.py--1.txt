@@ -2,9 +2,9 @@
 Original = [a-n]
 Cutter   = [m-z]
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == ['a', 'l'] ==> 00001
+     == [a, l] ==> 00001
     
 00001 A
     
@@ -13,9 +13,9 @@ result =  init-state = 0L
 Original = [m-z]
 Cutter   = [a-n]
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == ['o', 'z'] ==> 00001
+     == [o, z] ==> 00001
     
 00001 A
     
@@ -24,15 +24,15 @@ result =  init-state = 0L
 Original = "1234"|"ABC"
 Cutter   = "123"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'A' ==> 00001
+     == A ==> 00001
     
 00001 
-     == 'B' ==> 00002
+     == B ==> 00002
     
 00002 
-     == 'C' ==> 00003
+     == C ==> 00003
     
 00003 A
     
@@ -41,15 +41,15 @@ result =  init-state = 0L
 Original = "123"
 Cutter   = "1234"|"ABC"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 00001 
-     == '2' ==> 00002
+     == 2 ==> 00002
     
 00002 
-     == '3' ==> 00003
+     == 3 ==> 00003
     
 00003 A
     
@@ -58,9 +58,9 @@ result =  init-state = 0L
 Original = "12"|"A"
 Cutter   = "1"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'A' ==> 00001
+     == A ==> 00001
     
 00001 A
     
@@ -69,9 +69,9 @@ result =  init-state = 0L
 Original = "1"
 Cutter   = "12"|"A"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 00001 A
     
@@ -80,7 +80,7 @@ result =  init-state = 0L
 Original = 12
 Cutter   = 1
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
     
 
@@ -88,9 +88,9 @@ result =  init-state = 0L
 Original = 1
 Cutter   = 12
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 00001 A
     
@@ -99,18 +99,18 @@ result =  init-state = 0L
 Original = "1BAC"|"1BBC"
 Cutter   = "1ABC"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 00001 
-     == 'B' ==> 00002
+     == B ==> 00002
     
 00002 
-     == ['A', 'B'] ==> 00003
+     == [A, B] ==> 00003
     
 00003 
-     == 'C' ==> 00004
+     == C ==> 00004
     
 00004 A
     
@@ -119,18 +119,18 @@ result =  init-state = 0L
 Original = "1ABC"
 Cutter   = "1BAC"|"1BBC"
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == '1' ==> 00001
+     == 1 ==> 00001
     
 00001 
-     == 'A' ==> 00002
+     == A ==> 00002
     
 00002 
-     == 'B' ==> 00003
+     == B ==> 00003
     
 00003 
-     == 'C' ==> 00004
+     == C ==> 00004
     
 00004 A
     
@@ -139,15 +139,15 @@ result =  init-state = 0L
 Original = alb|albertikus
 Cutter   = bert
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'a' ==> 00001
+     == a ==> 00001
     
 00001 
-     == 'l' ==> 00002
+     == l ==> 00002
     
 00002 
-     == 'b' ==> 00003
+     == b ==> 00003
     
 00003 A
     
@@ -156,18 +156,18 @@ result =  init-state = 0L
 Original = bert
 Cutter   = alb|albertikus
 
-result =  init-state = 0L
+result =  init-state = 0
 00000 
-     == 'b' ==> 00001
+     == b ==> 00001
     
 00001 
-     == 'e' ==> 00002
+     == e ==> 00002
     
 00002 
-     == 'r' ==> 00003
+     == r ==> 00003
     
 00003 
-     == 't' ==> 00004
+     == t ==> 00004
     
 00004 A
     

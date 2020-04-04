@@ -98,7 +98,7 @@ from   quex.engine.analyzer.trace_analysis.merged_traces import MergedTraces
 from   quex.constants                                    import E_IncidenceIDs, \
                                                                 E_TransitionN
 
-from   itertools   import izip
+
 from   collections import namedtuple, defaultdict
 from   copy        import copy
 from   zlib        import crc32
@@ -164,7 +164,7 @@ class TA_StateInfoDb(dict):
     @classmethod
     def from_Traces(cls, trace_result, PredecessorDb, ToDb):
         MergedTraceDb = dict((key, MergedTraces(trace_list)) 
-                              for key, trace_list in trace_result.iteritems())
+                              for key, trace_list in trace_result.items())
 
         # map:  storing_si   --> map: acceptance_id --> target states in direction of restore
         _store_position_db = cls.__get_position_storing_db(MergedTraceDb, PredecessorDb, ToDb)
@@ -181,7 +181,7 @@ class TA_StateInfoDb(dict):
                                                si in _acceptance_storing_si_set,
                                                _restore_position_db[si],
                                                _store_position_db[si])) 
-            for si, paths_to_state in MergedTraceDb.iteritems())
+            for si, paths_to_state in MergedTraceDb.items())
 
         # map: acceptance_id --> acceptance_condition_set
         _acceptance_condition_db = cls.__get_acceptance_condition_db(MergedTraceDb)
@@ -200,7 +200,7 @@ class TA_StateInfoDb(dict):
             ]
 
         result = defaultdict(dict)
-        for si, path_to_state in sorted(MergedTraceDb.iteritems()):
+        for si, path_to_state in sorted(MergedTraceDb.items()):
             for x in path_to_state.positioning_info():
                 if x.transition_n_since_positioning != E_TransitionN.VOID: continue
                 # Request the storage of the position from related states.
@@ -216,7 +216,7 @@ class TA_StateInfoDb(dict):
     @staticmethod
     def __get_position_restoring_db(MergedTraceDb):
         result = {}
-        for si, pts in MergedTraceDb.iteritems():
+        for si, pts in MergedTraceDb.items():
             result[si] = dict((x.acceptance_id, T_RestorePosition(x.positioning_state_index_set, 
                                                                   x.transition_n_since_positioning))
                               for x in pts.positioning_info())
@@ -225,7 +225,7 @@ class TA_StateInfoDb(dict):
     @staticmethod
     def __get_acceptance_condition_db(MergedTraceDb):
         result = {}
-        for path_to_state in MergedTraceDb.itervalues():
+        for path_to_state in MergedTraceDb.values():
             for x in path_to_state.acceptance_sequence_prototype():
                 if x.acceptance_id in result:
                     assert result[x.acceptance_id] == x.acceptance_condition_set
@@ -237,7 +237,7 @@ class TA_StateInfoDb(dict):
     def __get_acceptance_storing_si_set(MergedTraceDb):
         # (*) Collect all states that need to store acceptance
         result = set()
-        for si, pts in sorted(MergedTraceDb.iteritems()):
+        for si, pts in sorted(MergedTraceDb.items()):
             if pts.uniform_acceptance_sequence() is None:
                 result.update(pts.accepting_state_index_list())
         return result
@@ -326,9 +326,9 @@ def __do_core(SM, ToDB):
     ___________________________________________________________________________
     """
     def print_path(x):
-        print x.state_index, " ",
+        print(x.state_index, " ", end=' ')
         if x.parent is not None: print_path(x.parent)
-        else:                    print
+        else:                    print()
 
     class TraceFinder(TreeWalker):
         """Determines _Trace objects for each state. The heart of this function is
@@ -343,7 +343,7 @@ def __do_core(SM, ToDB):
         def __init__(self, state_machine, ToDB):
             self.sm         = state_machine
             self.to_db      = ToDB
-            self.result     = dict((i, []) for i in self.sm.states.iterkeys())
+            self.result     = dict((i, []) for i in self.sm.states.keys())
             self.path       = []
 
             # Under some circumstances, the init state may accept!
@@ -517,7 +517,7 @@ class _Trace(object):
         result = _Trace(HashF=False) # We compute 'hash' later.
         result.__acceptance_trace = [ x.reproduce(StateIndex) for x in self.__acceptance_trace ]
         result.__storage_db       = dict(( (i, x.reproduce(StateIndex)) 
-                                         for i, x in self.__storage_db.iteritems()))
+                                         for i, x in self.__storage_db.items()))
         result.__state_index      = StateIndex
         result.__parent           = self
 
@@ -657,22 +657,22 @@ class _Trace(object):
         #            eq ^= hash(x.transition_n_since_positioning)
         data = []
         for x in self.__acceptance_trace:
-            if isinstance(x.acceptance_id, long):                  data.append(x.acceptance_id)
+            if isinstance(x.acceptance_id, int):                  data.append(x.acceptance_id)
             elif x.acceptance_id == E_IncidenceIDs.MATCH_FAILURE:  data.append(0x5A5A5A5A)
             else:                                                  data.append(0xA5A5A5A5)
-            if isinstance(x.accepting_state_index, long):          data.append(x.accepting_state_index)
+            if isinstance(x.accepting_state_index, int):          data.append(x.accepting_state_index)
             else:                                                  data.append(0x5B5B5B5B)
-            if isinstance(x.positioning_state_index, long):        data.append(x.positioning_state_index)
+            if isinstance(x.positioning_state_index, int):        data.append(x.positioning_state_index)
             else:                                                  data.append(0x5C5C5C5C)
-            if isinstance(x.transition_n_since_positioning, long): data.append(x.transition_n_since_positioning)
+            if isinstance(x.transition_n_since_positioning, int): data.append(x.transition_n_since_positioning)
             else:                                                  data.append(0x5D5D5D5D)
 
-        for acceptance_id, info in sorted(self.__storage_db.iteritems()):
+        for acceptance_id, info in sorted(self.__storage_db.items()):
             if info.loop_f:                                             data.append(0x48484848)
-            elif isinstance(info.transition_n_since_positioning, long): data.append(info.transition_n_since_positioning)
+            elif isinstance(info.transition_n_since_positioning, int): data.append(info.transition_n_since_positioning)
             else:                                                       data.append(0x4D4D4D4D)
 
-        self.__equivalence_hash = crc32(str(data))
+        self.__equivalence_hash = crc32(str(data).encode())
         # HINT: -- One single acceptance on current state.
         #       -- No restore of position from previous states.
         #       => Store the acceptance_id of the winning pattern.
@@ -707,7 +707,7 @@ class _Trace(object):
         if   self.__acceptance_trace_len != Other.__acceptance_trace_len: return False
         elif self.__storage_db_len       != Other.__storage_db_len:       return False
 
-        for x, y in izip(self.__acceptance_trace, Other.__acceptance_trace):
+        for x, y in zip(self.__acceptance_trace, Other.__acceptance_trace):
             if   x.acceptance_id                  != y.acceptance_id:                  return False
             elif x.accepting_state_index          != y.accepting_state_index:          return False
             elif x.positioning_state_index        != y.positioning_state_index:        return False
@@ -716,7 +716,7 @@ class _Trace(object):
         # When there are no further transitions to other states, then no restore
         # may happen. Then, considering '__storage_db' is not necessary.
         if not EndOfRoadF:
-            for x_pattern_id, x in self.__storage_db.iteritems():
+            for x_pattern_id, x in self.__storage_db.items():
                 y = Other.__storage_db.get(x_pattern_id)
                 if   y is None:                                              return False
                 elif x.loop_f                  != y.loop_f:                  return False
@@ -734,7 +734,7 @@ class _Trace(object):
         if self.__acceptance_trace != Other.__acceptance_trace: return False
         if len(self.__storage_db)  != len(Other.__storage_db):  return False
 
-        for acceptance_id, entry in self.__storage_db.iteritems():
+        for acceptance_id, entry in self.__storage_db.items():
             other_entry = Other.__storage_db.get(acceptance_id)
             if other_entry is None:                                return False
             if not entry.is_equal(Other.__storage_db[acceptance_id]): return False
@@ -745,7 +745,7 @@ class _Trace(object):
         return not (self == Other)
 
     def __repr__(self):
-        return "".join([repr(x) for x in self.__acceptance_trace]) + "".join([repr(x) for x in self.__storage_db.iteritems()])
+        return "".join([repr(x) for x in self.__acceptance_trace]) + "".join([repr(x) for x in self.__storage_db.items()])
 
 class _StoreInfo(object):
     """
@@ -815,7 +815,7 @@ class _StoreInfo(object):
             and self.__transition_n_since_positioning != E_TransitionN.LEXEME_START_PLUS_ONE:
             return E_TransitionN.VOID
 
-        elif isinstance(self.__transition_n_since_positioning, (int, long)):
+        elif isinstance(self.__transition_n_since_positioning, int):
             return self.__transition_n_since_positioning + 1
 
         else:

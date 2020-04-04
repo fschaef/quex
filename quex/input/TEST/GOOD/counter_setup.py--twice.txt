@@ -4,12 +4,12 @@
 [\t] => columns 10; \else => columns 66;>
 ::
 
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-     66 by [\0, \6], '\b', '\n', ['\f', 'ÿ']
-     10 by '\a', '\v'
-     10 by '\t'
+     66 by [\0, \6], \b, \n, [\f, ÿ]
+     10 by \a, \v
+     10 by \t
 
 
 (2)
@@ -18,13 +18,13 @@ columns:
 [\t] => grid 10; \else => columns 66;>
 ::
 
-test_string:1:warning: Setup does not define 'lines'.
-test_string:1:warning: ('--suppress 11' to avoid this message)
+<string>:1:warning: Setup does not define 'lines'.
+<string>:1:warning: ('--suppress 11' to avoid this message)
 columns:
-     66 by [\0, \6], '\b', '\n', ['\f', 'ÿ']
+     66 by [\0, \6], \b, \n, [\f, ÿ]
 grid:
-     10 by '\a', '\v'
-     10 by '\t'
+     10 by \a, \v
+     10 by \t
 
 
 (3)
@@ -34,9 +34,9 @@ grid:
 ::
 
 columns:
-     66 by [\0, \6], '\b', '\n', ['\f', 'ÿ']
+     66 by [\0, \6], \b, \n, [\f, ÿ]
 lines:
-      1 by '\a', '\v'
-      1 by '\t'
+      1 by \a, \v
+      1 by \t
 
 

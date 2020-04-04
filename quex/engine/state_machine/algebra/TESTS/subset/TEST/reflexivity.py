@@ -12,8 +12,8 @@ from quex.engine.state_machine.algebra.TESTS.helper import test1, \
 import sys
 
 if "--hwut-info" in sys.argv:
-    print "Reflexivity;"
-    print "HAPPY: [0-9]+;"
+    print("Reflexivity;")
+    print("HAPPY: [0-9]+;")
     sys.exit()
 
 count = 0
@@ -27,6 +27,6 @@ def reflexivity(A):
 add_more_DFAs()
 test1(reflexivity)
 
-print "<terminated: %i>" % count
+print("<terminated: %i>" % count)
 
 

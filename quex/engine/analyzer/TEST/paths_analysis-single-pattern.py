@@ -8,8 +8,8 @@ import quex.engine.state_machine.cut.stem_and_branches as     stem_and_branches
 import help
 
 if "--hwut-info" in sys.argv:
-    print "Paths Analysis: Single Pattern;"
-    print choice_str
+    print("Paths Analysis: Single Pattern;")
+    print(choice_str)
     sys.exit()
 
 stem_and_branches._unit_test_deactivate_branch_pruning_f = True

@@ -1,7 +1,7 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 import sys
 import os
-from StringIO import StringIO
+from io import StringIO
 sys.path.insert(0, os.environ["QUEX_PATH"])
 
 
@@ -11,7 +11,7 @@ import quex.input.regular_expression.engine              as regex
 import quex.engine.state_machine.construction.ambiguous_post_context as apc
 
 if "--hwut-info" in sys.argv:
-    print "Pseudo Ambigous Post Condition: Detection"
+    print("Pseudo Ambigous Post Condition: Detection")
     sys.exit(0)
 
 def __test(RE_Core, RE_PostCondition):
@@ -20,21 +20,21 @@ def __test(RE_Core, RE_PostCondition):
 
     try:
         core_sm           = regex.do(string_stream_Core, {}).extract_sm()
-    except RegularExpressionException, x:
-        print "Core Pattern:\n" + repr(x)
+    except RegularExpressionException as x:
+        print("Core Pattern:\n" + repr(x))
         return
 
     try:
         post_context_sm = regex.do(string_stream_PostCondition, {}).extract_sm()
-    except RegularExpressionException, x:
-        print "Post Condition Pattern:\n" + repr(x)
+    except RegularExpressionException as x:
+        print("Post Condition Pattern:\n" + repr(x))
         return
 
-    print "---------------------------------------------------------"
-    print "core pattern            =", RE_Core
-    print "post condition pattern  =", RE_PostCondition
-    print "ambiguity (fw), (bw)    =", apc.detect_forward(core_sm, post_context_sm), \
-                                   ", ", apc.detect_backward(core_sm, post_context_sm)
+    print("---------------------------------------------------------")
+    print("core pattern            =", RE_Core)
+    print("post condition pattern  =", RE_PostCondition)
+    print("ambiguity (fw), (bw)    =", apc.detect_forward(core_sm, post_context_sm), \
+                                   ", ", apc.detect_backward(core_sm, post_context_sm))
 
 def test(RE_Core, RE_PostCondition):
     __test(RE_Core, RE_PostCondition)

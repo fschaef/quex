@@ -13,27 +13,27 @@ from   quex.constants                  import E_Compression
 from   helper import find_core
 
 if "--hwut-info" in sys.argv:
-    print "Paths: Plugging Wild Cards;"
-    print "CHOICES: 1, 2, 3, 4;"
-    print "HAPPY:   DROP_OUT, d=[0-9]+;"
+    print("Paths: Plugging Wild Cards;")
+    print("CHOICES: 1, 2, 3, 4;")
+    print("HAPPY:   DROP_OUT, d=[0-9]+;")
     sys.exit(0)
 
 if len(sys.argv) < 2:
-    print "Call this with: --hwut-info"
+    print("Call this with: --hwut-info")
     sys.exit(0)
 
 def test(sm):
     for state_index in sm.get_orphaned_state_index_list():
         sm.states.pop(state_index)
 
-    sm.add_transition(7777L, ord('0'), sm.init_state_index)
-    sm.init_state_index = 7777L
+    sm.add_transition(7777, ord('0'), sm.init_state_index)
+    sm.init_state_index = 7777
 
     # print Skeleton
     result = find_core(sm)
 
     for path in result:
-        print "# " + repr(path).replace("\n", "\n# ")
+        print("# " + repr(path).replace("\n", "\n# "))
 
 # Hint: Use 'dot' (graphviz utility) to print the graphs.
 # EXAMPLE:
@@ -127,7 +127,7 @@ elif "4" in sys.argv:
 
     test(sm)
 
-print "#"
-print "# Some recursions are possible, if the skeleton contains them."
-print "# In this case, the path cannot contain but the 'iterative' char"
-print "# plus some exit character."
+print("#")
+print("# Some recursions are possible, if the skeleton contains them.")
+print("# In this case, the path cannot contain but the 'iterative' char")
+print("# plus some exit character.")

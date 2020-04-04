@@ -267,7 +267,7 @@ class ConverterWriter:
 
         # Sort transform info database according to target range
         result = []
-        trafo_info.sort(lambda a, b: cmp(a[2], b[2]))
+        trafo_info.sort(key=lambda a: a[2])
 
         # Unicode Transformation Info -- A list of the following:
         for source_interval_begin, source_interval_end, target_interval_begin in trafo_info:

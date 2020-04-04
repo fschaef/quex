@@ -1,2 +1,2 @@
-command line: Quex requires ASCII or UTF8 input character format.
-command line: File 'utf8-error.qx' is not ASCII or UTF8 encoded. Or, it contains encoding errors.
+utf8-error.qx:1:error: Quex requires ASCII or UTF8 input character format.
+utf8-error.qx:1:error: Found encoding error at position '127'.

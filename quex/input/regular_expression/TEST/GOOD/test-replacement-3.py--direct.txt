@@ -1,6 +1,6 @@
 -------------------------------------------
 expression    = [:{OR   a b}:]
-character set = init-state = 0L
+character set = init-state = 0
 00000 
      == [0061, 0062]  ==> 00001
     
@@ -9,7 +9,7 @@ character set = init-state = 0L
 
 -------------------------------------------
 expression    = [:{ADDZ a}:]
-character set = init-state = 0L
+character set = init-state = 0
 00000 
      == [0061]  ==> 00001
     
@@ -21,7 +21,7 @@ character set = init-state = 0L
 
 -------------------------------------------
 expression    = [:{NEST a b}:]
-character set = init-state = 0L
+character set = init-state = 0
 00000 
      == [0061, 0062]  ==> 00001
     

@@ -1,5 +1,5 @@
 DFA Transformations
 -----------------------------
-python *.py
+python3 *.py
 --not __init__.py helper.py
 -----------------------------

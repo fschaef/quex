@@ -6,7 +6,7 @@ LineNumberPragma
    count: 3
 LineNumberPragma-token
    <no output is good output/print only errors>
-   count: 11
+   count: 9
 LineNumberPragma.cpp
    <no output is good output/print only errors>
    count: 46

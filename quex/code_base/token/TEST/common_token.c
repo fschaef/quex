@@ -66,14 +66,3 @@ QUEX_INLINE bool TestAnalyzer_Token_take_text(QUEX_TYPE_TOKEN*              me,
     return false;
 }
 
-QUEX_INLINE void
-TestAnalyzer_Token_repetition_n_set(QUEX_TYPE_TOKEN* me, size_t RepetitionN)
-{
-    me->repetition_n = RepetitionN;
-}
-
-QUEX_INLINE size_t 
-TestAnalyzer_Token_repetition_n_get(QUEX_TYPE_TOKEN* me)
-{
-    return me->repetition_n;
-} 

@@ -9,13 +9,13 @@ Setup.buffer_limit_code = -1
 Setup.path_limit_code   = -1
 
 if "--hwut-info" in sys.argv:
-    print "Combination: Simple repeated expressions"
+    print("Combination: Simple repeated expressions")
     sys.exit(0)
 
 def test(TestString):
-    print "___________________________________________________________________________"
-    print "expression    = \"" + TestString.replace("\n", "\\n") + "\""
-    print "state machine\n", core.do(TestString, {}, AllowNothingIsNecessaryF=True)
+    print("___________________________________________________________________________")
+    print("expression    = \"" + TestString.replace("\n", "\\n") + "\"")
+    print("state machine\n", core.do(TestString, {}, AllowNothingIsNecessaryF=True))
 
 
 test("[a-z]")

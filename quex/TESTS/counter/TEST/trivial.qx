@@ -80,7 +80,7 @@ mode INDENTATION : COUNTER_DEFINITION
 <indentation: [01234tT]+ => whitespace; >
 {
     on_indent { printf("   %i INDENT;\n", (int)Indentation); } 
-    on_dedent { printf("   %i DEDENT;\n", (int)Indentation); } 
+    on_dedent { while(N--) printf("   %i DEDENT;\n", (int)Indentation); } 
     on_nodent { printf("   %i NODENT;\n", (int)Indentation); } 
     .+        => QUEX_TKN_X(Lexeme);
 }

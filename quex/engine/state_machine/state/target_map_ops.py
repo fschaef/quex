@@ -84,7 +84,7 @@ def get_elementary_trigger_sets(TM):
         #    NOTE: More than one state can trigger on the same range to the same target state.
         #          Thus, one needs to keep track of the 'opened' target states.
         if item.change == E_Border.BEGIN:
-            if current_target_indices.has_key(item.target_idx):
+            if item.target_idx in current_target_indices:
                 current_target_indices[item.target_idx] += 1
             else:
                 current_target_indices[item.target_idx] = 1
@@ -133,7 +133,7 @@ def get_intersection_line_up_2(TargetMapList):
     for begin, end, target_state_setup in _line_up_iterable(TargetMapList):
         _enter(result, begin, end, target_state_setup)
 
-    return result.iteritems()
+    return iter(result.items())
 
 def _get_plain_line_up(TargetMapList):
     return sorted(flatten(target_map.get_trigger_set_line_up(Key=i)
@@ -194,13 +194,13 @@ class MultiOccurrenceNumberList(object):
 
     def __eq__(self, Other):
         # Clean self and other.
-        for x, occurrence_n in self.db.keys():
+        for x, occurrence_n in list(self.db.keys()):
             if not occurrence_n: del self.db[x]
             other_occurrence = Other.db.get(x)
             # '0' or 'None'
             if not other_occurrence: return False
 
-        for x, occurrence_n in Other.db.iterkeys():
+        for x, occurrence_n in Other.db.keys():
             if not occurrence_n: continue
             if x not in self.db: return False
         return True

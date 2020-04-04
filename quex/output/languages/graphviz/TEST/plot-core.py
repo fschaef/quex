@@ -11,7 +11,7 @@ from   quex.blackboard import setup as Setup
 Setup.normalize_f = True
 
 if "--hwut-info" in sys.argv:
-    print "Plot: Core state machine."
+    print("Plot: Core state machine.")
     sys.exit(0)
 
 pattern_list = [
@@ -24,9 +24,9 @@ my_plotter = plotter.Generator(BasicMode("test-plot", pattern_list))
 my_plotter.do()
 for line in open("test-plot.dot").readlines(): # .replace("#", "##")
     if line.find("digraph") != -1:
-        print "digraph state_machine {"
+        print("digraph state_machine {")
     else:
-        print "%s" % line,
+        print("%s" % line, end=' ')
 os.remove("test-plot.dot")
 
 

@@ -2,20 +2,20 @@ from   quex.engine.state_machine.core import DFA
 import quex.engine.state_machine.index as index
 
 def line(sm, *StateIndexSequence):
-    prev_si = long(StateIndexSequence[0])
+    prev_si = int(StateIndexSequence[0])
     for info in StateIndexSequence[1:]:
         if type(info) != tuple:
-            si = long(info)
+            si = int(info)
             if unique_transition_f():
                 sm.add_transition(prev_si, unique(), si)
             else:
                 sm.add_transition(prev_si, 66, si)
         elif info[0] is None:
-            si = long(info[1])
+            si = int(info[1])
             sm.add_epsilon_transition(prev_si, si)
         else:
             trigger, si = info
-            si = long(si)
+            si = int(si)
             sm.add_transition(prev_si, trigger, si)
         prev_si = si
     return sm, len(StateIndexSequence)
@@ -54,14 +54,14 @@ def get_fork(sm):
     def v():
         if unique_transition_f(): return unique()
         else:                     return 66
-    sm.add_transition(0L, v(), 1L)
-    sm.add_transition(1L, v(), 2L)
-    sm.add_transition(1L, v(), 3L)
-    sm.add_transition(1L, v(), 4L)
-    sm.add_transition(2L, v(), 5L)
-    sm.add_transition(3L, v(), 5L)
-    sm.add_transition(4L, v(), 5L)
-    sm.add_transition(5L, v(), 6L)
+    sm.add_transition(0, v(), 1)
+    sm.add_transition(1, v(), 2)
+    sm.add_transition(1, v(), 3)
+    sm.add_transition(1, v(), 4)
+    sm.add_transition(2, v(), 5)
+    sm.add_transition(3, v(), 5)
+    sm.add_transition(4, v(), 5)
+    sm.add_transition(5, v(), 6)
     return sm, 7, pic
 
 def get_fork2(sm):
@@ -287,7 +287,7 @@ def get_sm_shape_by_name_with_acceptance(Name):
     return sm
 
 def get_sm_shape_by_name(Name):
-    sm = DFA(InitStateIndex=0L)
+    sm = DFA(InitStateIndex=0)
     if   Name == "linear":      sm, state_n, pic = get_linear(sm)
     elif Name == "butterfly":   sm, state_n, pic = get_butterfly(sm)
     elif Name == "long_loop":   sm, state_n, pic = get_long_loop(sm)
@@ -319,8 +319,8 @@ def get_sm_list(NoLoopsF=False):
         sm = get_sm_shape_by_name_with_acceptance(name)
         if not NoLoopsF or not sm.has_cycles(): 
             result.append(sm)
-            if max(sm.states.iterkeys()) > max_state_index:
-                max_state_index = max(sm.states.iterkeys())
+            if max(sm.states.keys()) > max_state_index:
+                max_state_index = max(sm.states.keys())
 
     # Make sure, that the largest state index used, is actually taken
     # by the globa state index counter.

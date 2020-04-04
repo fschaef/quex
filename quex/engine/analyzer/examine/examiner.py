@@ -43,7 +43,7 @@ class Examiner:
             else:      self.mouth_db[StateIndex]  = MouthStateInfo(FromStateSet)
 
         from_db         = self._sm.get_from_db()
-        state_index_set = set(self._sm.states.iterkeys())
+        state_index_set = set(self._sm.states.keys())
 
         # (*) Categorize all states, but the init state.
         init_state_index = self._sm.init_state_index
@@ -66,7 +66,7 @@ class Examiner:
                                                                 self.predecessor_db, 
                                                                 self.successor_db)
 
-        for si, required_variable_set in db.iteritems():
+        for si, required_variable_set in db.items():
             self.get_state_info(si).required_variable_set = required_variable_set
 
     def is_operation_history_dependent(self, TheSingleEntry, RequiredVariableSet):
@@ -163,7 +163,7 @@ class Examiner:
         setup_initial_state(self, self._sm.init_state_index, self._sm.get_init_state())
 
         # (3) Setup states with history-independent operations.
-        for si, state in self._sm.states.iteritems():
+        for si, state in self._sm.states.items():
             apply_history_indepdent_operations(self, si, state)
 
         # (4) Initial Springs = States where the recipe could be determined 
@@ -211,7 +211,7 @@ class Examiner:
             springs = mouths_ready_set.difference(done_set)
 
         # Return the set of still undetermined mouth states.
-        return set(si for si, mouth in self.mouth_db.iteritems()
+        return set(si for si, mouth in self.mouth_db.items()
                       if not mouth.is_determined())
 
     def prepare_springs_of_horizon(self, UnresolvedMouthStateSet):
@@ -279,7 +279,7 @@ class Examiner:
             """
             has_determined_f   = False
             has_undetermined_f = False
-            for entry_recipe in self.get_state_info(si).entry_recipe_db.itervalues():
+            for entry_recipe in self.get_state_info(si).entry_recipe_db.values():
                 if entry_recipe is None: has_undetermined_f = True
                 else:                    has_determined_f   = True
                 if has_determined_f and has_undetermined_f:
@@ -346,16 +346,16 @@ class Examiner:
                                                             single_entry)
 
         # Replace any undetermined entry recipe with the 'cautious recipe'.
-        for predecessor_si, entry in mouth.entry_recipe_db.items():
+        for predecessor_si, entry in list(mouth.entry_recipe_db.items()):
             if entry is not None: continue
             mouth.entry_recipe_db[predecessor_si] = cautious_recipe
 
     def assert_consistency(self):
         """After termination, every state must have a recipe assigned to it.
         """
-        assert all(chain(self.linear_db.itervalues(), 
-                              self.mouth_db.itervalues()), 
+        assert all(chain(iter(self.linear_db.values()), 
+                              iter(self.mouth_db.values())), 
                         lambda x: x.is_determined()), \
-               repr([x.recipe for x in chain(self.linear_db.itervalues(), self.mouth_db.itervalues()) \
+               repr([x.recipe for x in chain(iter(self.linear_db.values()), iter(self.mouth_db.values())) \
                      if not x.is_determined()])
 

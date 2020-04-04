@@ -8,8 +8,8 @@ sys.path.append(os.environ["QUEX_PATH"])
 from quex.engine.misc.interval_handling import Interval, NumberSet
 
 if "--hwut-info" in sys.argv:
-    print "NumberSet: Cut;"
-    print "CHOICES:   empty, 1, 1b, 2, 2b, 3, 3b;"
+    print("NumberSet: Cut;")
+    print("CHOICES:   empty, 1, 1b, 2, 2b, 3, 3b;")
     sys.exit(0)
 
 
@@ -17,15 +17,15 @@ def test(Border, List):
     x = NumberSet([Interval(a, b) for a, b in List])
     y = deepcopy(x)
     z = deepcopy(x)
-    print "Border:              %s" % Border
-    print "NumberSet:           %s" % x
+    print("Border:              %s" % Border)
+    print("NumberSet:           %s" % x)
     x.cut_lesser(Border)
     x.assert_consistency()
     y.cut_greater_or_equal(Border)
     x.assert_consistency()
-    print "cut_lesser           --> %s" % x
-    print "cut_greater_or_equal --> %s" % y
-    print "______________________________________"
+    print("cut_lesser           --> %s" % x)
+    print("cut_greater_or_equal --> %s" % y)
+    print("______________________________________")
 
     assert x.union(y).is_equal(z)
 
