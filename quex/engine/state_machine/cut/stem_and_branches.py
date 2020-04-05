@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """PURPOSE: Stem and Branches
 
 This module prunes DFAs with respect to the set of 'front acceptance states'.

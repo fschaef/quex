@@ -1,4 +1,6 @@
-#! /usr/bin/env python
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#
 # PURPOSE: creates a state machine that is the repeated version of the 
 #          given one. this means, that the success state is linked to the 
 #          start state.

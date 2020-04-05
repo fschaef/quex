@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from quex.input.regular_expression.exception import RegularExpressionException
 
 backslashed_character_db = { 

@@ -1,4 +1,5 @@
-#! /usr/bin/env python
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 #
 # PURPOSE: Test the production of a cautious recipe for acceptance considerations.
 #

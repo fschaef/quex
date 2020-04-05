@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.misc.tools                   import iterator_N_slots_with_setting_db
 import quex.engine.misc.error                   as     error
 from   quex.engine.misc.file_operations         import open_file_or_die

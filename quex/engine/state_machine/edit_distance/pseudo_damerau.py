@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.engine.state_machine.algebra.union               as     union
 import quex.engine.state_machine.edit_distance.levenshtein   as     levenshtein
 import quex.engine.state_machine.edit_distance.transposition as     transposition

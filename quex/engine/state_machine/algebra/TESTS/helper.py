@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.state_machine.algebra.union        import do as union 
 from   quex.engine.state_machine.algebra.intersection import do as intersection 
 from   quex.engine.state_machine.algebra.complement   import do as complement 

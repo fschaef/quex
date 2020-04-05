@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # PURPOSE: Skipper for range limitted regions in the input stream
 #
 # This module generates skippers which are determined by patterns that open

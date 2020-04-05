@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.engine.codec_db.core as codec_db
 from   quex.engine.state_machine.transformation.base import EncodingTrafo
 from   quex.engine.misc.interval_handling            import NumberSet_All, \

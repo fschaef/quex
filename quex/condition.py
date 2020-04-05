@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.token_db          as     token_db
 import quex.engine.misc.error as     error
 from   quex.constants         import E_IncidenceIDs

@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """PURPOSE: Reduction of run-time effort of the lexical analyzer. 
 
 Acceptance and input position storages may be spared depending on the paths of

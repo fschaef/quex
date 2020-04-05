@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 #! /usr/bin/env python
 #
 # See whether recursion produces correct transition maps. That is, recursion

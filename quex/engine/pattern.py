@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.input.code.base                        import SourceRef
 from   quex.engine.state_machine.core              import DFA
 from   quex.engine.state_machine.character_counter import SmLineColumnCountInfo

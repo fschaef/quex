@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.engine.misc.error     as     error
 from   quex.engine.misc.unistream import UniStream
 

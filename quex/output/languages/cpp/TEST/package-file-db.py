@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # PURPOSE: Files for Packaging vs. Files in Code Base
 #
 # This test compares the files which are considered by the source 

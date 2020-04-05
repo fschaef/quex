@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 #! /usr/bin/env python
 #
 # PURPOSE: Test functions that do 'up to' N operations instead of 

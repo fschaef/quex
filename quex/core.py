@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 #
 import quex.input.files.core                     as     quex_file_parser
 import quex.input.files.mode                     as     mode

@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.misc.tools                import typed
 from   quex.engine.analyzer.terminal.factory import TerminalFactory
 import quex.engine.misc.error                as     error

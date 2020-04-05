@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.engine.state_machine.algebra.reverse as reverse
 from   quex.engine.misc.file_operations import write_safely_and_close
 from   quex.blackboard                  import setup as Setup

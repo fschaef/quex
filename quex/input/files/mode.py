@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 
 import quex.input.regular_expression.core as     regular_expression
 import quex.input.files.mode_option       as     mode_option

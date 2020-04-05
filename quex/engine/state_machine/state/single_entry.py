@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from quex.engine.misc.tools               import typed
 from quex.engine.misc.quex_enum           import QuexEnum
 from quex.engine.operations.se_operations import SeOp, \

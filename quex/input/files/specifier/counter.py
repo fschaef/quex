@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.input.setup                               import NotificationDB
 from   quex.input.regular_expression.pattern          import Pattern_Prep
 import quex.input.regular_expression.core             as     regular_expression

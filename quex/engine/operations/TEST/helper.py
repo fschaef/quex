@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.operations.content_terminal_router import *
 from   quex.engine.operations.operation_list          import *
 from   quex.engine.operations.operation_list          import _cost_db

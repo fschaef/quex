@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from quex.engine.codec_db.unicode.parser     import ucs_property_db
 from quex.engine.misc.file_in                import skip_whitespace, \
                                                     snap_until

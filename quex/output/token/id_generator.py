@@ -1,4 +1,5 @@
-#! /usr/bin/env python
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 from   quex.input.setup                  import NotificationDB
 from   quex.input.code.base              import SourceRef_VOID
 from   quex.input.files.token_id_file    import space

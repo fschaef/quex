@@ -1,7 +1,6 @@
 #! /usr/bin/env python3
-"""SPDX license identifier: MIT; Project 'http://quex.sf.net';
-   (C) Frank-Rene Schaefer
-"""
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 
 import sys
 import os

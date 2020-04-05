@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 #! /usr/bin/env python3
 #
 # PURPOSE: The function 'get_predecessor_db' iterates over the states of the

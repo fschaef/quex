@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.analyzer.mega_state.path_walker.path import CharacterPath
 from   quex.engine.misc.tools                           import flatten
 from   quex.engine.misc.tree_walker                     import TreeWalker

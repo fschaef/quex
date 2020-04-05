@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.input.code.base   import SourceRef
 from   quex.engine.counter    import CountActionMap
 from   quex.engine.misc.tools import typed

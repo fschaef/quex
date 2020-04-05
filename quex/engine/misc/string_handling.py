@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 def blue_print(BluePrintStr, replacementsRaw):
     """Takes a string acting as blue print and replaces all
        replacements of the form r in replacements:

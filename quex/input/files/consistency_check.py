@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.input.files.specifier.mode import Mode_Prep
 from   quex.input.setup                import NotificationDB
 import quex.engine.misc.error          as     error

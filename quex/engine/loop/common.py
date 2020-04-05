@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.operations.operation_list          import Op, OpList
 from   quex.engine.analyzer.terminal.core             import TerminalCmdList
 from   quex.engine.misc.tools                         import typed

@@ -1,7 +1,5 @@
-#! /usr/bin/env python
-"""SPDX license identifier: MIT; Project 'http://getpot.sf.net';
-   (C) Frank-Rene Schaefer
-"""
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
 # IMPORTANT: This file shall be import-able by any 'normal' module of Quex.    #
 #            For this, it was a designated design goal to make sure that the   #

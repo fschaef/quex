@@ -1,4 +1,5 @@
-#! /usr/bin/env python
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 #
 # PURPOSE: Instantiate all or some of the code base directories/files.
 #

@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """A state can be entered from multiple states. The actions performed upon
 entry may differ, and partly be the same. A 'CommandTree' organizes command 
 lists efficiently considering similarities. This module codes a command tree 

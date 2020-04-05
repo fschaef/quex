@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from quex.DEFINITIONS                   import QUEX_CODEC_DB_PATH
 from quex.engine.misc.interval_handling import NumberSet, Interval
 from quex.engine.misc.file_operations   import open_file_or_die

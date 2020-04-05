@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 class RegularExpressionException(Exception):
     def _get_message(self): return self._message
     def _set_message(self, message): self._message

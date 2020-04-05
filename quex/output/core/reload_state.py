@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.output.core.state.entry as     entry
 from   quex.output.core.variable_db import variable_db
 from   quex.blackboard              import Lng

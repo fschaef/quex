@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # (C) Frank Rene Schaefer
 import quex.output.core.state_machine_coder       as     state_machine_coder
 import quex.output.core.state_router              as     state_router_generator

@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # (C) 2012 Frank-Rene Schaefer
 from   quex.engine.counter          import CountActionMap
 from   quex.engine.misc.tree_walker import TreeWalker

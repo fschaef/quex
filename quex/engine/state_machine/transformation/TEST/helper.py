@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.input.regular_expression.engine                       as     regex
 import quex.output.languages.core                                 as     languages
 from   quex.engine.misc.interval_handling                         import NumberSet, Interval

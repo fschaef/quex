@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 
 from   quex.engine.misc.string_handling import blue_print
 # import quex.output.analyzer.adapt       as     adapt

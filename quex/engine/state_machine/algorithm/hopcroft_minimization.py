@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # (C) 2005-2011 Frank-Rene Schaefer
 import quex.engine.state_machine.index as state_machine_index
 from   itertools   import islice, chain

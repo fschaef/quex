@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # (C) Frank-Rene Schaefer
 from   quex.input.code.base                                      import SourceRef_VOID, \
                                                                         SourceRef

@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.misc.interval_handling         import Interval
 from   quex.engine.misc.tools                     import r_enumerate
 from   quex.engine.analyzer.mega_state.target     import TargetByStateKey

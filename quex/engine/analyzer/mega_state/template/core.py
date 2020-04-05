@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # (C) 2010-2012 Frank-Rene Schaefer
 from   quex.engine.analyzer.mega_state.template.state     import TemplateState, \
                                                                  PseudoTemplateState

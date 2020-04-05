@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.output.core.state.core      as     state_coder
 import quex.output.core.state.entry     as     entry
 import quex.output.core.mega_state.core as     mega_state_coder

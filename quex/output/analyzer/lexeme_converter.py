@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """PURPOSE: Converters: Lexemes towards encodings UTF8/UTF16/UTF32.
 
 During exical analysis matches delivers lexemes in the encoding of the buffer.

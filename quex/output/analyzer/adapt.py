@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.output.syntax_elements import Symbol, Variable, Signature, ConditionalCode
 from   quex.blackboard             import Lng, setup as Setup
 import quex.condition              as     condition

@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # PURPOSE: Quex's strategy to handle post-conditions is the following:
 #          When a state is reached that is labeled with 'end of core'
 #          it stores the input position in a certain variable. This

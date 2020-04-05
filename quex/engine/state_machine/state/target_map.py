@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.misc.interval_handling             import NumberSet, \
                                                              Interval
 from   quex.engine.state_machine.state.target_map_ops import E_Border

@@ -5,39 +5,39 @@ that referes to the Lexeme macros.
 
 Following lines are suppossed to be accepted:
 
-./constants.py:210:    LexemeEnd = auto()
-./engine/state_machine/TEST_help/walk.py:14:def do(Dfa, Lexeme):
-./engine/state_machine/TEST_help/walk.py:15:    """'Lexeme' can be list of characters (string) or list of numbers.
-./engine/state_machine/TEST_help/walk.py:17:    __print(__get_step_list(Dfa, Lexeme))
-./engine/state_machine/TEST_help/walk.py:74:def __get_step_list(Dfa, Lexeme):
-./engine/state_machine/TEST_help/walk.py:77:    for input_position, lexatom in enumerate(Lexeme):
-./input/command_line/validation.py:83:            error.log("Lexeme-converter-only-mode requires explicit definition of encoding.\n"
-./input/command_line/validation.py:86:            error.log("Lexeme-converter-only-mode requires explicit definition of the code unit type.\n"
-./input/files/code_fragment.py:21:lexeme_re = re.compile(r"^Lexeme\b")
-./input/files/code_fragment.py:257:        argument_list = ["Lexeme"]
-./input/files/code_fragment.py:285:        error.log("Assignment of token member with 'Lexeme' directly being involved. The\n" + 
-./input/files/code_fragment.py:286:                  "'Lexeme' points into the text buffer and it is not owned by the token object.\n"
-./input/files/code_fragment.py:289:                  "   (1) Use '(Lexeme)', i.e. surround 'Lexeme' by brackets to indicate\n"
-./input/files/code_fragment.py:292:                  "       is not directly dependent anymore on 'Lexeme'. This is particularly\n"
-./input/files/code_fragment.py:296:                  "          \"%s(Lexeme+1, LexemeEnd-2)\"\n" % TokenName + 
-./input/files/code_fragment.py:297:                  "          \"%s(Lexeme)\"\n" % TokenName + 
-./input/files/code_fragment.py:325:                  "     one argument:   'Lexeme'   =>  token.take_text(..., LexemeBegin, LexemeEnd);\n"
-./input/files/code_fragment.py:333:        if argument_list[0] == "Lexeme":
-./input/files/code_fragment.py:338:            error.log("If one unnamed argument is specified it must be 'Lexeme'\n"          + \
-./input/files/code_fragment.py:341:                      "QUEX_TKN_MY_ID(Lexeme + 1, LexemeEnd - 2);\n"                             + \
-./input/files/mode.py:327:                            "L": "pass Lexeme to token constructor.",
-./input/files/mode.py:402:                            "L": "pass Lexeme to token constructor.",
-./output/analyzer/modes.py:100:    const QUEX_TYPE_LEXATOM* LexemeEnd   = self.buffer._read_p;
-./output/analyzer/modes.py:104:    (void)me; (void)LexemeBegin; (void)LexemeEnd; (void)BufferSize;
-./output/analyzer/modes.py:245:                                      ("QUEX_TYPE_LEXATOM*",    "Lexeme")]],
-./output/analyzer/modes.py:99:    const QUEX_TYPE_LEXATOM* LexemeBegin = self.buffer._lexeme_start_p;
-./output/counter/run_time.py:129:            "%s" % Lng.ML_COMMENT("Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)\n"
-./output/counter/run_time.py:132:            "    __quex_assert(LexemeBegin <= LexemeEnd);\n",
-./output/counter/run_time.py:133:            "    %s" % Lng.IF("LexemeBegin", "==", "LexemeEnd"), 
-./output/counter/run_time.py:136:            "    %s = LexemeBegin;\n" % IteratorName
-./output/counter/run_time.py:164:           + "     __quex_assert(%s == LexemeEnd);\n" % IteratorName \
-./output/counter/run_time.py:165:           + "    me->buffer._lexeme_start_p = LexemeBegin;\n" \
-./output/counter/run_time.py:57:                       [ "(void)me; (void)LexemeBegin; (void)LexemeEnd;\n",
-./output/counter/run_time.py:93:        + "%s(QUEX_TYPE_ANALYZER* me, QUEX_TYPE_LEXATOM* LexemeBegin, QUEX_TYPE_LEXATOM* LexemeEnd)\n" % FunctionName \
-./output/languages/cpp/dictionary.py:1817:    /* Lexeme setup: 
-./output/languages/cpp/dictionary.py:455:        return "%s((QUEX_TYPE_ANALYZER*)me, LexemeBegin, %s);\n" % (self.DEFAULT_COUNTER_FUNCTION_NAME(ModeName), end_position_str)
+./constants.py:205:    LexemeEnd = auto()
+./engine/state_machine/TEST_help/walk.py:17:def do(Dfa, Lexeme):
+./engine/state_machine/TEST_help/walk.py:18:    """'Lexeme' can be list of characters (string) or list of numbers.
+./engine/state_machine/TEST_help/walk.py:20:    __print(__get_step_list(Dfa, Lexeme))
+./engine/state_machine/TEST_help/walk.py:77:def __get_step_list(Dfa, Lexeme):
+./engine/state_machine/TEST_help/walk.py:80:    for input_position, lexatom in enumerate(Lexeme):
+./input/command_line/validation.py:86:            error.log("Lexeme-converter-only-mode requires explicit definition of encoding.\n"
+./input/command_line/validation.py:89:            error.log("Lexeme-converter-only-mode requires explicit definition of the code unit type.\n"
+./input/files/code_fragment.py:24:lexeme_re = re.compile(r"^Lexeme\b")
+./input/files/code_fragment.py:259:        argument_list = ["Lexeme"]
+./input/files/code_fragment.py:287:        error.log("Assignment of token member with 'Lexeme' directly being involved. The\n" + 
+./input/files/code_fragment.py:288:                  "'Lexeme' points into the text buffer and it is not owned by the token object.\n"
+./input/files/code_fragment.py:291:                  "   (1) Use '(Lexeme)', i.e. surround 'Lexeme' by brackets to indicate\n"
+./input/files/code_fragment.py:294:                  "       is not directly dependent anymore on 'Lexeme'. This is particularly\n"
+./input/files/code_fragment.py:298:                  "          \"%s(Lexeme+1, LexemeEnd-2)\"\n" % TokenName + 
+./input/files/code_fragment.py:299:                  "          \"%s(Lexeme)\"\n" % TokenName + 
+./input/files/code_fragment.py:327:                  "     one argument:   'Lexeme'   =>  token.take_text(..., LexemeBegin, LexemeEnd);\n"
+./input/files/code_fragment.py:335:        if argument_list[0] == "Lexeme":
+./input/files/code_fragment.py:340:            error.log("If one unnamed argument is specified it must be 'Lexeme'\n"          + \
+./input/files/code_fragment.py:343:                      "QUEX_TKN_MY_ID(Lexeme + 1, LexemeEnd - 2);\n"                             + \
+./input/files/mode.py:308:                            "L": "pass Lexeme to token constructor.",
+./input/files/mode.py:392:                            "L": "pass Lexeme to token constructor.",
+./output/analyzer/modes.py:102:    const QUEX_TYPE_LEXATOM* LexemeBegin = self.buffer._lexeme_start_p;
+./output/analyzer/modes.py:103:    const QUEX_TYPE_LEXATOM* LexemeEnd   = self.buffer._read_p;
+./output/analyzer/modes.py:107:    (void)me; (void)LexemeBegin; (void)LexemeEnd; (void)BufferSize;
+./output/analyzer/modes.py:248:                                      ("QUEX_TYPE_LEXATOM*",    "Lexeme")]],
+./output/counter/run_time.py:132:            "%s" % Lng.ML_COMMENT("Allow LexemeBegin == LexemeEnd (e.g. END_OF_STREAM)\n"
+./output/counter/run_time.py:135:            "    __quex_assert(LexemeBegin <= LexemeEnd);\n",
+./output/counter/run_time.py:136:            "    %s" % Lng.IF("LexemeBegin", "==", "LexemeEnd"), 
+./output/counter/run_time.py:139:            "    %s = LexemeBegin;\n" % IteratorName
+./output/counter/run_time.py:167:           + "     __quex_assert(%s == LexemeEnd);\n" % IteratorName \
+./output/counter/run_time.py:168:           + "    me->buffer._lexeme_start_p = LexemeBegin;\n" \
+./output/counter/run_time.py:60:                       [ "(void)me; (void)LexemeBegin; (void)LexemeEnd;\n",
+./output/counter/run_time.py:96:        + "%s(QUEX_TYPE_ANALYZER* me, QUEX_TYPE_LEXATOM* LexemeBegin, QUEX_TYPE_LEXATOM* LexemeEnd)\n" % FunctionName \
+./output/languages/cpp/dictionary.py:1819:    /* Lexeme setup: 
+./output/languages/cpp/dictionary.py:458:        return "%s((QUEX_TYPE_ANALYZER*)me, LexemeBegin, %s);\n" % (self.DEFAULT_COUNTER_FUNCTION_NAME(ModeName), end_position_str)

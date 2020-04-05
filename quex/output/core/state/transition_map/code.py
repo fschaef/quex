@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.analyzer.state.transition_map    import TransitionMap
 from   quex.engine.analyzer.mega_state.target       import TargetByStateKey
 from   quex.output.core.variable_db                 import variable_db

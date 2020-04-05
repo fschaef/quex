@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # (C) 2005-2017 Frank-Rene Schaefer
 # ABSOLUTELY NO WARANTY
 from   quex.input.files.token_type       import TokenTypeDescriptor

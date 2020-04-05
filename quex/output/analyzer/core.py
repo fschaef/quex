@@ -1,4 +1,5 @@
-#! /usr/bin/env python
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 from   quex.engine.misc.string_handling import blue_print
 import quex.output.analyzer.modes       as     mode_classes
 from   quex.output.analyzer.adapt       import declare_member_functions

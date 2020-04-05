@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from quex.constants  import E_AcceptanceCondition, \
                             E_AcceptanceConditionSet_corresponance
 from quex.engine.state_machine.core import DFA

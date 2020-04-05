@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.engine.state_machine.construction.parallelize        as parallelize
 import quex.engine.state_machine.algorithm.hopcroft_minimization as hopcroft_minimization
 

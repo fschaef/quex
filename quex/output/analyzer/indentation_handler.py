@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.misc.string_handling  import blue_print
 from   quex.blackboard                   import Lng, \
                                                 required_support_indentation_count, \

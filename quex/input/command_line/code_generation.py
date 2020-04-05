@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.input.command_line.validation  as     validation
 from   quex.input.setup                    import global_character_type_db,  \
                                                   command_line_args_defined, \

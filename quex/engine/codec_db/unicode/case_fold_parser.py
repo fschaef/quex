@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """This implements the basic algorithm for caseless matching
    as described in Unicode Standard Annex #21 "CASE MAPPINGS", Section 1.3.
 

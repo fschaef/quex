@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # PURPOSE: (quick overview, to keep the head of the file as a watch window)
 #
 # SM0:   (0)--- 'a' --->(1)--- 'b' --->(2)--- 'c' --->(3)--- 'e' ---> SUCCESS

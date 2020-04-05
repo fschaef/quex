@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.output.core.state.transition_map.bisection           import Bisection
 from   quex.output.core.state.transition_map.branch_table        import BranchTable
 from   quex.output.core.state.transition_map.comparison_sequence import ComparisonSequence

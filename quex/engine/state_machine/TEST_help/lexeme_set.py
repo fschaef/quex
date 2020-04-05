@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """PURPOSE: Determine sets of matching lexemes for a given DFA.
 
 This module analyzes paths through a DFA which reach an acceptance state

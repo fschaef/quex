@@ -1,4 +1,6 @@
-#! /usr/bin/env python
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # PURPOSE: Provides classes for handling of sets of numbers:
 #
 #     Interval: A continous set of numbers in a range from a
@@ -6,10 +8,6 @@
 # 
 #     NumberSet: A non-continous set of numbers consisting of
 #                described as a set of intervals.
-#
-# DATE: May 26, 2006
-#
-# (C) 2006-2016 Frank-Rene Schaefer
 #
 # ABSOLUTELY NO WARRANTY
 ################################################################################

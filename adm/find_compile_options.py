@@ -1,4 +1,5 @@
-#! /usr/bin/env python
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 import os
 import sys
 from quex.engine.misc.file_in import extract_identifiers_with_specific_prefix

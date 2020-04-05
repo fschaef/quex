@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.input.regular_expression.snap_backslashed_character as     snap_backslashed_character
 from   quex.engine.misc.interval_handling                       import Interval, \
                                                                        NumberSet

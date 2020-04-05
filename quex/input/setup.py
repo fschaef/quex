@@ -1,4 +1,5 @@
-#! /usr/bin/env python
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 import quex.engine.misc.error                        as     error
 import quex.engine.misc.file_in                      as     file_in
 from   quex.engine.misc.quex_enum                    import QuexEnum

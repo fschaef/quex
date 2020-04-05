@@ -1,7 +1,5 @@
-#! /usr/bin/env python
-"""SPDX license identifier: MIT; Project 'http://quex.sf.net';
-   (C) Frank-Rene Schaefer
-"""
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 import quex.engine.misc.error              as     error
 from   quex.engine.misc.unistream          import UniStream
 from   quex.engine.misc.interval_handling  import NumberSet

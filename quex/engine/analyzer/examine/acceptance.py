@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from quex.engine.analyzer.examine.recipe_base import Recipe
 from quex.engine.operations.se_operations     import SeAccept, \
                                                      SeStoreInputPosition

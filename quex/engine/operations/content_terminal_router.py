@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from  quex.engine.operations.content_accepter import repr_acceptance_id
 from  quex.engine.misc.quex_enum import QuexEnum
 from  quex.constants import E_TransitionN, \

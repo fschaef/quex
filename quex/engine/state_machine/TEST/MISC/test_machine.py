@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 def do(InpStr, state_machine):
     """Enters the given string letter by letter into the given state machine 
        and shows the traces and results.

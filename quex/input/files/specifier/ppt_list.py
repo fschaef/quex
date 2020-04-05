@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """PPT List: A list of tuples that associate:
 
      (i)   the PRIORITY of a pattern in the match process.

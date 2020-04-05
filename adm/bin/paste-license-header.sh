@@ -6,7 +6,7 @@ type=$1
 
 file_header=$(mktemp)
 
-function insert_header { file=$1; file_header=$2
+function insert_header { file=$1; header=$2
     tmpfile=$(mktemp)
     cat $header >  $tmpfile
     cat $file   >> $tmpfile
@@ -25,13 +25,11 @@ case $type in
 EOF
    ;;
    py|sh|make)
-        echo "Hello"
         cat > $file_header <<"EOF"
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
 EOF
-        echo "Done"
    ;;
    c)
         cat > $file_header <<"EOF"
@@ -44,19 +42,19 @@ esac
 
 case $type in 
     doc)
-       files_without_license=$(grep -m3 -oc "BY-NC-ND" . -r --include "*.rst" | grep ':0$' | cut -d: -f1)
+       files_without_license=$(grep -m4 -oc "BY-NC-ND" . -r --include "*.rst" | grep ':0$' | cut -d: -f1)
     ;;
     py)
-       files_without_license=$(grep -m3 -oc "License: MIT;" . -r --include "*.py" | grep ':0$' | cut -d: -f1)
+       files_without_license=$(grep -m4 -oc "License: MIT;" . -r --include "*.py" | grep ':0$' | cut -d: -f1)
     ;;
     sh)
-       files_without_license=$(grep -m3 -oc "License: MIT;" . -r --include "*.sh" | grep ':0$' | cut -d: -f1)
+       files_without_license=$(grep -m4 -oc "License: MIT;" . -r --include "*.sh" | grep ':0$' | cut -d: -f1)
     ;;
     make)
-       files_without_license=$(grep -m3 -oc "License: MIT;" . -r --include "Makefile" | grep ':0$' | cut -d: -f1)
+       files_without_license=$(grep -m4 -oc "License: MIT;" . -r --include "Makefile" | grep ':0$' | cut -d: -f1)
     ;;
     c)
-       files_without_license=$(grep -m3 -oc "License: MIT;" . -r --include "*.[ci]" | grep ':0$' | cut -d: -f1)
+       files_without_license=$(grep -m4 -oc "License: MIT;" . -r --include "*.[ci]" | grep ':0$' | cut -d: -f1)
     ;;
 esac
 

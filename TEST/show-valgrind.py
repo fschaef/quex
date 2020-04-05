@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import sys
 if len(sys.argv) > 1: file_name = sys.argv[1]
 else:                 file_name = "tmp.txt"

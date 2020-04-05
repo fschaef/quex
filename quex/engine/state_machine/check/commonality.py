@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from quex.engine.state_machine.core import DFA
 from quex.constants                 import E_Commonality
 from quex.engine.state_machine.state.target_map_ops import get_intersection_line_up

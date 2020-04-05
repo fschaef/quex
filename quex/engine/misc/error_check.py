@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.engine.misc.error as error
 
 def tail(OnlyCommonF, CommonF, Name0, Sr0, Name1, Sr1):

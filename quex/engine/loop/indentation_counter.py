@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.analyzer.door_id_address_label           import DoorID
 from   quex.engine.analyzer.terminal.factory                import CountCmdFactory
 from   quex.engine.loop.common                              import dfa_code_list_to_analyzer, \

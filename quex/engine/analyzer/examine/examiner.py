@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.analyzer.examine.recursive_recipe_accumulator  import RecursiveRecipeAccumulator
 from   quex.engine.analyzer.examine.state_info                    import LinearStateInfo, \
                                                                          MouthStateInfo

@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """PURPOSE: Edit Distance Functions
 
 NOTE: Those functions are supposed to operate on non-cyclic DFAs.

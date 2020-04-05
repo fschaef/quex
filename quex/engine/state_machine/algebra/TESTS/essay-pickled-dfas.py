@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 
 file_pickled_dfas = "helper-dfas.pickled"
 file_pickled_dfas = "helper-more-dfas.pickled"

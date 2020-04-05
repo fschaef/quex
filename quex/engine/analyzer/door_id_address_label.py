@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.engine.state_machine.index  as     sm_index
 from   quex.engine.misc.tools           import print_callstack, \
                                                TypedSet

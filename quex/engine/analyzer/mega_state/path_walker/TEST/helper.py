@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.engine.analyzer.mega_state.path_walker.core  as     paths 
 from   quex.engine.analyzer.door_id_address_label        import DialDB
 import quex.engine.analyzer.mega_state.path_walker.find  as     find

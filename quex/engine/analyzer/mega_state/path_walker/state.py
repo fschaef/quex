@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # (C) 2010-2014 Frank-Rene Schaefer
 from   quex.engine.operations.operation_list                         import Op
 from   quex.engine.analyzer.mega_state.core              import MegaState, \

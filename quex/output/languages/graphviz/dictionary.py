@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.output.languages.cpp.dictionary import Language as LanguageCpp
 from   quex.constants                       import E_Files
 

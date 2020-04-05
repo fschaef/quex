@@ -1,7 +1,5 @@
-#! /usr/bin/env python
-"""SPDX license identifier: MIT; Project 'http://quex.sf.net';
-   (C) Frank-Rene Schaefer
-"""
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 import quex.engine.misc.error                   as     error
 from   quex.engine.misc.file_operations         import open_file_or_die
 from   quex.engine.misc.file_in                 import EndOfStreamException, \

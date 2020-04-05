@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.analyzer.state.core            import FSM_State
 from   quex.engine.analyzer.door_id_address_label import DoorID
 from   quex.engine.analyzer.state.transition_map  import TransitionMap       

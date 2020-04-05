@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """PATH COMPRESSION: _______________________________________________________
 
 Path compression tries to find traces of single character transitions inside a

@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """
 PURPOSE: Implementation of the 'Recipe-Based-Optimization' as described in the
          file ./doc/main.tex.

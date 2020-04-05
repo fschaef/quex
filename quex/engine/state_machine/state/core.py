@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.state_machine.state.single_entry import SingleEntry, \
                                                            SeAccept, \
                                                            SeStoreInputPosition

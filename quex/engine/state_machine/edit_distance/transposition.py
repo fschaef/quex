@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.engine.misc.tools                          import flatten
 from   quex.engine.state_machine.core                  import DFA
 import quex.engine.state_machine.algorithm.beautifier  as     beautifier

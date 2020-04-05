@@ -1,7 +1,5 @@
-#! /usr/bin/env python
-#
-# (C) Frank-Rene Schaefer
-# ABSOLUTELY NO WARRANTY
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 from   quex.DEFINITIONS                   import QUEX_CODEC_DB_PATH
 import quex.engine.codec_db.parser        as     parser
 import quex.engine.misc.error             as     error

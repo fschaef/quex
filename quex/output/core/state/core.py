@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.output.core.state.transition_map.code  import relate_to_TransitionCode
 import quex.output.core.state.transition_map.core  as     transition_block
 import quex.output.core.state.entry                as     entry

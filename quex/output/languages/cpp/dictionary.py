@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.input.code.base                              import CodeFragment
 from   quex.engine.analyzer.state.core                   import Processor
 from   quex.engine.operations.content_terminal_router    import RouterContentElement

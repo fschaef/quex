@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # (C) Frank-Rene Schaefer
 #______________________________________________________________________________
 from   quex.engine.analyzer.door_id_address_label import get_plain_strings

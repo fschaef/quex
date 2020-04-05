@@ -1,4 +1,5 @@
-#! /usr/bin/env python
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
 import quex.engine.misc.error                           as     error
 from   quex.engine.state_machine.core                   import DFA
 from   quex.engine.state_machine.state.single_entry     import SeAccept

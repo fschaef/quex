@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """MEGA STATES _________________________________________________________________
 
 A 'MegaState' is a state which absorbs and implements multiple FSM_State-s

@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 import quex.output.core.state.transition_map.solution as     solution
 from   quex.blackboard                                import setup as Setup
 

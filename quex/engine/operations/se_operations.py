@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 """This file defines commands that appear in 'single entry state machines'. 
 They are NOT immutable. Thus, they are NOT subject to 'fly-weight-ing'.
 

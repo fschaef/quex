@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 # vim:set encoding=utf8:
 # (C) 2010-2012 Frank-Rene Schäfer
 import quex.engine.analyzer.mega_state.template.gain_entry          as     gain_entry         

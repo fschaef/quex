@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 r"""PURPOSE: Complement of pattern: '\Not{P}'
 
    => Matches every lexeme that P does not match.

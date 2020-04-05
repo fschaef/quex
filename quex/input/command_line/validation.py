@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from   quex.DEFINITIONS              import QUEX_PATH
 import quex.input.command_line.query as     query
 from   quex.input.setup              import SETUP_INFO, DEPRECATED, \

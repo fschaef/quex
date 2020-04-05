@@ -1,3 +1,6 @@
+# Project Quex (http://quex.sourceforge.net); License: MIT;
+# (C) 2005-2020 Frank-Rene Schaefer; 
+#_______________________________________________________________________________
 from  collections            import namedtuple
 from  quex.engine.misc.tools import typed
 from  quex.constants         import E_AcceptanceCondition, \
