@@ -16,6 +16,7 @@ in later chapters.
 
 .. toctree::
 
+   01-glossary.rst
    01-top-level.rst
    02-number-format.rst
    03-token-id-definition.rst

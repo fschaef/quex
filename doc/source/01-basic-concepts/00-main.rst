@@ -4,29 +4,38 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+.. _sec:basic-concepts-main:
+
+****************
 Coffee & Cookies
 ****************
 
 This chapter introduces concepts and terminology. It can be read in a relaxed
-manner with coffee and cookies. While it provides useful background information
-on all related topics, it does not deal with functional details.  The first
-section talks about lexical analysis and views it in a greater context of
-communication.  It elaborates on the applied approach, namely state machines.
-The second section defines the terms '*lexeme*' and '*lexatom*' as they are
-important for detailed discussions.  In the third section the presents the
-design of the *input* process, i.e. how data is received.  The third section
-discusses a lexer's *output*, i.e. tokens.  The last section explains how to
-model the behavior of how tokens are produced from data in so called *modes*.
+manner with coffee and cookies. The following questions will be dealt with:
 
-Throughout the text, the portmanteau '*lexer*' shall stand for 'lexical
-analyzer', that is the program that performs the analysis.  When this text
-talks about the *reader*, it actually addresses *you*.
+* :ref:`sec:basic-concepts-approach`: what is the meaning of lexical analysis
+  in a wider context and how can it be implemented by automated systems? 
+  
+* :ref:`sec:basic-concepts-data-stream`: what are basic terms of lexical analysis
+  and how does a data stream relate to a lexical analyzer engine? 
+
+* :ref:`sec:basic-concepts-the-process`: how does lexical analysis process data
+  and what is a 'token'?
+
+* :ref:`sec:basic-concepts-work-stages`: what needs to be done to implement 
+  a lexical analyser with Quex?
+
+While it provides useful background information on all related topics, it does
+not deal with functional details.  Throughout the text, the portmanteau
+'*lexer*' shall stand for 'lexical analyzer', that is the engine that performs
+the analysis.  
 
 .. toctree::
+   :hidden:
 
    01-approach.rst
    02-data-stream.rst
    03-the-process.rst
-   04-the-work.rst
-   06-glossary.rst
+   04-work-stages.rst
+   05-glossary.rst
    06-summary.rst

@@ -4,8 +4,11 @@
      (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+.. _sec:make-it-main:
+
+********
 Make It!
-########
+********
 
 .. epigraph::
 
@@ -71,8 +74,8 @@ that uses it.
          return 0;
      }
 
-This is a in C, where the constructor ``tiny_from_file_name()`` and the
-destructor ``tiny_destruct()`` are called explicitly. A ``while`` loop iterates
+This is a C example where the constructor ``tiny_from_file_name()`` and the
+destructor ``tiny_destruct()`` need to be called explicitly. A ``while`` loop iterates
 over the incoming tokens produced from the input file ``example.txt``. It ends
 when an error occurs or the terminating token arrives. Inside the loop,
 function ``tlex.receive()`` initiates an analysis step and receives a token
@@ -173,13 +176,13 @@ elaborates.
   Connecting a Quex lexical analyzer to a Bison generated parser.
 
 10-SocketsAndTerminal/:
-  Feeding through sockets and by the console.
+  Feeding lexical analysis from sockets and by the console.
 
 11-ManualBufferFilling/:
-  Feeding the buffer manually, rather than relying on input streams.
+  Feeding the lexical analysis' buffer manually, rather than relying on input streams.
 
 12-EngineEncoding/:
-  Encoding an engine, rather than using converted input.
+  Encoding a lexical analyzer engine, rather than using converted input.
 
 13-MultipleLexers/:
   Using multiple lexical analyzers in one application.

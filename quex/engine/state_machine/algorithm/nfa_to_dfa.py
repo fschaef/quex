@@ -1,17 +1,14 @@
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
-# TODO: Draw relation to Powerset Construction: 
-#       "https://en.wikipedia.org/wiki/Powerset_construction"
+# See also Power set construction: "https://en.wikipedia.org/wiki/Powerset_construction"
 #
-# (C) Frank-Rene Schaefer
-#from   quex.engine.state_machine.core                 import DFA
 from   quex.engine.state_machine.state.target_map     import TargetMap
 from   quex.engine.state_machine.state.target_map_ops import get_elementary_trigger_sets
 
 def do(SM, CloneF=True):
     """Creates a deterministic finite automaton (DFA) from a state machine 
-    - which may be a NFA (non-deterministic finite automaton). 
+    which may be a NFA (non-deterministic finite automaton). 
     
     This is a generalized version of the 'subset construction' algorithm. Where
     subsection construction focuses on letters of an alphabet for the
@@ -146,6 +143,5 @@ def _combine_all_epsilon_closures(sm):
     if sm.init_state_index in replacement_db:
         sm.init_state_index = replacement_db[sm.init_state_index]
 
-    # sm.delete_orphaned_states()
 
 

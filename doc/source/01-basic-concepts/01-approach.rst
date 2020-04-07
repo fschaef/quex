@@ -4,10 +4,11 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-.. sec_lexical_analysis
+.. _sec:basic-concepts-approach:
 
 Lexical Analysis
 ================
+
 
 Lexical analysis :cite:`Hanks2013lexical` is the process of making sense out of
 a stream of 'signalling elements'.  Scripts use letters as signaling elements.

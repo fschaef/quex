@@ -4,6 +4,8 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+.. _sec:basic-concepts-data-stream:
+
 Sequential Data Streams
 =======================
 

@@ -21,3 +21,7 @@ as the process of generating *tokens* from a sequential data stream.  The
 concept of a *mode* has been introduced as the basic means to describe a
 lexer's behavior. 
 
+talks about lexical analysis and views it in a wider context of communication.
+It elaborates on the concept of a *pattern* and *pattern matching*. It then
+explains how *state machines* can be applied to implement lexical analysis.
+

@@ -1,6 +1,5 @@
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
-#_______________________________________________________________________________
 from   quex.engine.misc.tools                import typed
 from   quex.engine.analyzer.terminal.factory import TerminalFactory
 import quex.engine.misc.error                as     error
@@ -13,7 +12,6 @@ from   quex.blackboard import standard_incidence_db, \
                               standard_incidence_db_get_terminal_type, \
                               E_IncidenceIDs, \
                               Lng
-
 
 class IncidenceDB(dict):
     """Database of CodeFragments related to 'incidences'.

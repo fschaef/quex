@@ -1,8 +1,5 @@
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
-#_______________________________________________________________________________
-# (C) 2005-2017 Frank-Rene Schaefer
-# ABSOLUTELY NO WARANTY
 from   quex.input.files.token_type       import TokenTypeDescriptor
 from   quex.engine.misc.string_handling  import blue_print
 import quex.token_db                     as     token_db
@@ -12,27 +9,19 @@ import quex.condition                    as     condition
 from   collections import OrderedDict
 
 def do():
-    """RETURNS: [0] Header content for token id definition, or None.
-                [1] Global declaration of the 'lexeme null', or ""
-                [2] Header text of the token class definition.
-                [3] Implementation of the token class.
+    """RETURNS: [0] Header text of the token class definition.
+                [1] Implementation of the token class.
     """
     assert not Setup.converter_only_f
-
     assert token_db.token_type_definition is not None
 
     if token_db.token_type_definition.manually_written():
         # User has specified a manually written token class
         # (LexemeNull must be declared in global header)
-        header_txt         = ""
-        implementation_txt = ""
+        return "", ""
     else:
         # (LexemeNull is declared in token class header)
-        header_txt,        \
-        implementation_txt = _do(token_db.token_type_definition)
-
-    return header_txt, \
-           implementation_txt
+        return _do(token_db.token_type_definition)
 
 def _do(Descr):
     txt, txt_i = _do_core(token_db.token_type_definition)

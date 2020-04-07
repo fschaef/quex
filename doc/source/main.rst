@@ -6,10 +6,13 @@
 
 .. Quex documentation master file
 
+###############
 The Quex Manual
 ###############
 
+*********
 Contents:
+*********
 
 .. toctree::
    :maxdepth: 4
@@ -36,8 +39,9 @@ Contents:
 
 .. bibliography:: citations.bib
 
+******************
 Indices and tables
-==================
+******************
 
 * :ref:`genindex`
 * :ref:`modindex`
