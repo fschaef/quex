@@ -10,13 +10,36 @@ Lexical Analysis
 ================
 
 
-Lexical analysis :cite:`Hanks2013lexical` is the process of making sense out of
-a stream of 'signalling elements'.  Scripts use letters as signaling elements.
-The signalling elements of computers are bits and bytes. Signalling elements of
-DNA are the nucleotide basis Adenin, Guanin, Cytosin, Thymin, and Uracil.
-Lexical analysis relates to *information*, *information storage*, *knowledge*,
-*communication*, and it requires some type of *encoding*. This sections
-explores the concept and its environment in more detail.
+Lexical analysis :cite:`Hanks2013lexical` is the first step in the process of
+relating structure to meaning. The structure as input to lexical analysis is
+given in the form of a stream of 'signalling elements'.  The signalling
+elements of computers are bits and bytes. Scripts use letters as signaling
+elements.  Signalling elements of DNA are the nucleotide basis Adenin, Guanin,
+Cytosin, Thymin, and Uracil.  Meaning is expressed in terms of particular
+configurations of such signalling elements. Lexical analysis relates to
+*information*, *information storage*, *knowledge*, *communication*, and it
+requires some type of *encoding*. This sections explores the concept and
+its environment in more detail.
+
+.. list-table:: 
+
+    * - a)
+      - b) 
+      - c)
+
+    * - .. figure:: ../figures/hello-word-binary.png
+
+      - .. figure:: ../figures/Plimpton_322.jpg
+
+      - .. figure:: ../figures/DNA_double_helix_45.PNG
+
+
+.. figure:: ../figures/empty-placeholder.png
+
+   Examples of lexical structures with signalling elements: a) Binary representation of 
+   'hello world'. b) Plimpton 322, Babylonian script listing pythagorean triples. 
+   c) DNA double helix.
+
 
 Information is what informs :cite:`wiki:Information`. It contains
 knowledge, to be observed by a conscious observer, or data to be processed.
@@ -27,91 +50,115 @@ transfer over space and time. Effective information transfer is the basis for
 any kind of cooperation. This is true for a beehive, an ant colony, human
 civilization, or autonomous robots.
 
-Non-ephemeral information transfer either relies on 'pictures' or 'scriptures'.
-Pictures convey information very efficiently relying on the recipient's
-intuition [#f3]_ .  This implies, however, that source and drain must share a
-cultural context [#f4]_ .  However, the space of describable things is
-restricted by the set of objects which are known to source and drain. Early
-writing systems, so called 'proto-writings', evolved around the 7th millennium
-BCE from mnemonic graphs :cite:`Robinson2009writing`.
+Non-ephemeral information transfer either relies on some type of media such as
+graphs and scriptures.  Graphs convey information very efficiently
+relying on the recipient's intuition [#f3]_ .  This implies, however, that
+author and reader must share a cultural context [#f4]_ .  However, the space of
+describable things is restricted by the set of objects which are known to
+source and drain. 
 
-A writing system in general :cite:`Fischer2003` requires knowledge of the
-language being used.  However, the range of describable things extends beyond
-the set of known objects. New concepts may be associated with new words relying
-on known objects and their relations in a formal and distinct manner.  The
-range of possible statements  even exceeds what is imaginable.  With its
-distinct and precise nature, a formal sequential language becomes the prime
-candidate for information transfer over space and time. Its applications range
-from conservation of early human thought and history to the programming
-languages of our days.
+Early scriptures, so called 'proto-writings', evolved around the 7th millennium
+BCE from mnemonic graphs :cite:`Robinson2009writing`.  A writing system in
+general :cite:`Fischer2003` requires knowledge of the language being used.
+However, the range of describable things extends beyond the set of known
+objects. New concepts may be associated with new words relying on known objects
+and their relations in a formal and distinct manner.  The range of possible
+statements  even exceeds what is imaginable.  With its distinct and precise
+nature, a formal sequential language becomes the prime candidate for
+information transfer over space and time. Its applications range from
+conservation of early human thought and history to the programming languages of
+our days.
 
-Information transfer based on sequential data streams not only exist in man
-made constructs. With the discovery of *nuclein* in the 1860's by Friedrich
-Miescher :cite:`Dahm2005FriedrichMA`, and the discovery of the double helical
-structure of DNA molecules by Rosalind Franklin, James Watson, and Francis
-Crick in the 1950's :cite:`ridley2006francis`, it has become evident that the
-genetic code with all the instructions for protein construction in living
-organisms, is indeed encoded in a sequential data stream.  Understanding the
-genetic code has become a field of its own, namely *bioinformatics*.
+Human writing :cite:`CoulmanFlorian1989` systems evolved from pictures, over
+proto-writing systems (where symbols convey specific information) into
+logographs (symbols represent a grammatical word) such as Chinese or
+Hieroglyphs. Phonetic scripts use the naturally evolved lexical structure
+present in human language and map its lexical elements to glyphs. Syllabic
+scripts, such as Sumero-Akkadian Ceneiform (approx. 3200 BC) use graphical
+representations of syllables. Consonantal alphabetic writing systems were u
+used by Semitic tribes around 2000 BC. Such systems reduces the number of
+symbols to strong phonetic marks. Diacritics in Arabic and Hebrew added vowels
+to the script for disambiguation. Latin and Greek script included vowels as
+letters in their alphabet.
+      
+During the development of writing systems, the number of symbols to be known by
+author and reader has decreased more and more. A reduced set of symbols
+facilitates the learning of a script as well as the distinctness of its
+expression.  Lexical structures are also found in nature. With the discovery of
+*nuclein* in the 1860's by Friedrich Miescher :cite:`Dahm2005FriedrichMA`, and
+the discovery of the double helical structure of DNA molecules by Rosalind
+Franklin, James Watson, and Francis Crick in the 1950's
+:cite:`ridley2006francis`, it has become evident that the genetic code 
+for protein constructions in living organisms, is
+indeed encoded in a sequential data stream.  The code uses an alphabet of
+only four nucleotide basis, namely A (adenine), C (cytosine), G (guanine),
+and T (thymine) :cite:`pevsner2015bioinformatics`
+:cite:`searls1992linguistics`.  Understanding the genetic code has
+become a field of its own, namely *bioinformatics*
+:cite:`Baxevanis2020bioinformatics`.
 
-Human writing systems developed out of ideographs, over proto-writing systems,
-towards phonetic oriented writings systems such as Hebrew, Arabic and
-Latin :cite:`CoulmanFlorian1989`.  At the beginning was the concept of a
-limited set of symbols as something that could be comprised by a learner.
-The symbols were rather large in number and developed
-more and more into smaller sets, so called alphabets. In nature, the genetic code
-uses an alphabet of for nucleotide basis, namely A (adenine), C (cytosine), G
-(guanine), and T (thymine) :cite:`pevsner2015bioinformatics`
-:cite:`searls1992linguistics`.  Computers of these days apply a minimal 
-alphabet of two letters: 0 and 1. 
-                            
-Flexibility and efficiency of writing systems increased as alphabets became
-smaller. Accordingly, new writing systems enacted dramatic turning points in 
-cultural development.  Phonetic writing systems and resulted in achievements 
-such as medicine, philosophy, a legal code, and early mathematics. 
-With the reduction of an alphabet to 0 and 1 an unprecedented volume of 
-knowledge is exchanged world-wide resulting in technologies that were
-unthinkable in the early 20th century.
+In human civilization, flexibility and efficiency of writing systems increased
+as alphabets became smaller. Accordingly, new more efficient writing systems
+enacted dramatic turning points in cultural development
+:cite:`Logan1986alphabet`.  First pictographic systems may have been used for
+bookkeeping in agriculture to compensate human forgetfulness. Hieroglyphs were
+used to record customs and living conditions.  Quickly writing became the
+pillar of efficient economics and administration.  When humans started to
+record history, this actually marked the line between prehistoric and historic
+times.  Phonetic writing, and later alphabetic systems resulted in achievements
+such as medicine, philosophy, a legal code, and mathematics. First wide access
+to education only occurred in cultures that adopted such small alphabets, which
+can be learned in a reasonable amount of time. The application of digital
+circuits in the last half of the 20\ :sup:`th` century sparked an unprecedented
+propagation of science and technology. The very basis of operations in digital
+circuits is an alphabet consisting only of '0' and '1'. These reflections
+illustrate the compelling necessity of efficient lexical structures for any 
+type of evolution.
 
-Sending of information requires to imprint letters into physical substance, for
-example, by engraving letters in a stone, by magnetizing ferromagnetic material
-on a hard-drive, or by shaping electromagnetic waves.  Letters exist then as
-physical patterns which need to be recognized where information is
-to be received. The process of deriving atomic chunks of meaning, such as words
-and numbers, from a stream of letters is *lexical analysis*. It is the very
-first step where information emerges from physical substance.
+Recording of information requires to imprint structures into substance. This
+happen, for example, by engraving letters into stone, by magnetizing
+ferromagnetic material on a hard-drive, or by shaping electromagnetic waves.
+At the other end, patterns need to be recognized and presented as information.
+The process of deriving atomic chunks of meaning, such as words and numbers,
+from structures is *lexical analysis*. It is the very first step where
+information emerges from physical substance.
 
-Patterns together with the location of their match may convey higher levels of
-meaning. The sequence ``30 apples: $5`` implements pattern for *number*,
-*category name*, *an associating colon*, *currency symbol*. The number
-``30`` indicates the amount of a particular category, namely ``apples``.
-The colon associates the amount with what follows, namely the price
-specified as the number ``5`` of the currency ``$``.  That is: "30 apples
-cost five dollars".  This meaning is only conveyed, if the patterns occur
-in that order. If the order is changed, the meaning may either completely
-diverge (e.g. ``5 apples: $30``), or it may loose its interpretability
-(e.g. ``30:5 $apples``). For a token to serve as an atomic chunk of
-meaning, it needs to carry its *location*, *the pattern* it matches, and
-optionally *the content* that matches the pattern.
+Meaning is carried by patterns and the *location* where they occur.
+Consider the sequence ``30 apples: $5``.  The number ``30`` instantiates the
+pattern *number* and indicates the amount of something given by a category
+pattern specified as ``apples``.  The colon associates the amount with what
+follows. Here 30 apples are related to the price in terms of a number ``5`` of the currency symbol
+``$``.  That is, it conveys the message: "30 apples cost five dollars".  This
+meaning is only conveyed, if the patterns occur in that order. If the order is
+changed, the meaning may either completely diverge (e.g. ``5 apples: $30``), or
+it may loose its interpretability (e.g. ``30:5 $apples``). The meaning of a
+lexical element is carried by *pattern* it matches and its relative *location*. 
 
 Location can only exists in an ordered structure. A set is sortable, if for
-each element there exists a procedure to determine its distinct location. From
-all possible ways to order elements, the linear line-up is the most elementary.
-It solely requires the notion of a starting element and a successor for each
-element except for the last. In a physical lineup, the procedure to find a
-successor is to consider the next geometric position in a row. In computer
-memory a successor has the memory address of the current element plus some
-constant offset.  This parallels the natural numbers in mathematics. As a
-consequence, a location in a linear lineup can be distinctly mapped to a
-natural number: the 'position'.
+each element there exists a procedure to determine its distinct location
+:cite:`Heller1962john`. From all possible ways to order elements, the linear
+line-up is the most elementary.  It solely requires the notion of a starting
+element and a successor for each element except for the last. In a physical
+lineup, the procedure to find a successor is to consider the next geometric
+position in a row. In computer memory a successor has the memory address of the
+current element plus some constant offset.  This parallels the natural numbers
+in mathematics. As a consequence, a location in a linear lineup can be
+distinctly mapped to a natural number: the 'position'.
 
-Lexical analysis can now be defined as a sequence of lexical analysis steps.  A
-lexical analysis step determines for a given position in the input stream a
-token that results from a matching pattern and the position where the
-subsequent lexical analysis step begins. Lexical analysis ends when after an
-analysis step, no subsequent input position can be determined. The result of
-iterative lexical analysis steps on a finite input sequence is a finite
-sequence of tokens.
+With this approach, lexical analysis can be defined as a sequence of 
+analysis steps.  A lexical analysis step determines:
+
+  * for a given position in the input stream an atomic interpretation, a 'token',  
+    that results from a matching pattern and 
+
+  * the position where the subsequent lexical analysis step is to be 
+    performed.
+  
+Lexical analysis ends when after an analysis step, no subsequent input position
+can be determined. The result of such iterative steps on a finite
+input sequence is a finite sequence of tokens.
+
+.. _sec:basic-concepts-approach-state-machines:
 
 State Machines
 --------------
@@ -148,11 +195,11 @@ Transition Map:
    A transition map of an active state determines what event causes what
    subsequent states to become active in favor of the active state.
    
-A special state machine is the *finite* state machine :cite:`Roche1997`, i.e.
-the FSM.  In an FSM there is only one state active at a time called the
-*current state*. This implies that there is no transition on the 'no event'
-(the so called ε-transition :cite:`Cooper2011`) and transition maps associate
-an event with a distinct successor state.  Quex generates FSMs [#f1]_. 
+A *finite* state machine :cite:`Roche1997`, there is only one state active at a
+time called the *current state*. This implies that there is no transition on
+the 'no event' (the so called ε-transition :cite:`Cooper2011`) and transition
+maps associate an event with a distinct successor state.  Quex generates FSMs
+[#f1]_. 
 
 Finite state machines handle events at discrete times, i.e. sequentially.
 Consequently, the *current state* is the deterministic result of the initial
@@ -161,12 +208,33 @@ a state coincides with the detection of a specific pattern in a sequential
 stream of letters.  Since the set of possibly occurring letters is a closed
 set, namely the *alphabet*,  letters may play the role of events in the FSM.
 In the graphical display of a state machine, letter sequences correspond to
-paths along the states which they activate.  For the sake of precise
-discussions let the terms 'lexatom' and 'lexeme' be defined as below.
+paths along the states which they activate.  
+Deterministic finite automatons (DFAs) :cite:`Hopcroft2006automata` are special 
+state machines for pattern detection. They mark states that signal a *pattern match* 
+in the input stream  by labelling them as *acceptance states*.  
+
+.. _fig:basic-concepts-approach-state-machine-lexer:
+
+.. figure:: ../figures/state-machine-lexer.png
+   :width: 70%
+   :align: center
+   
+   Pattern matching deterministic finite automaton.
+
+Figure :numref:`fig:basic-concepts-approach-state-machine-lexer` displays a DFA detecting 
+the words ``nice`` and ``new``.  A double circle indicates an acceptance state.
+If the letters ``n``, ``e``, ``w`` occur when the state machine is in the
+initial state *0*, the state sequence 1, 5, and 6 is passed.  State 6 is an
+acceptance state indicating that the pattern matched. Similarly, the 
+``n``, ``i``, ``c``, ``e`` guides through 1, 2, 3, 4, where the last state
+indicates a match. However, a deviating sequence such as ``n``, ``i``, ``p``
+drops out in state 2, because there is no transition on ``p``.  The sequence is
+a mismatch.  For the sake of precise discussions let the terms 'lexatom' and 
+'lexeme' be defined as below.
 
 Lexatom:
-   A lexatom is one instance of the finite set of elements in a sequence 
-   of data. 
+   A lexatom is one instance from a finite set of elements (the 'alphabet') 
+   in data sequence. 
 
 Quex introduces the term *lexatom* to distinguish the concept from closely
 related terms such as *letter*, *character*, *event*, or *code unit*. It is
@@ -175,34 +243,13 @@ discussed in detail in later sections.
 Lexeme:
    A lexeme [#f2]_ is a finite sequence of lexatoms.
 
-Pattern-detecting state machines are called DFAs, so called *deterministic
-finite automatons* :cite:`Hopcroft2006automata`. They distinguish states that
-signal a *pattern match* in the input stream  by labelling them as *acceptance
-states*.  The term *pattern* can be given a precise definition. 
+The term *pattern* can be given a precise definition. 
 
 Pattern:
    A pattern circumscribes a set of lexemes. It is represented as a 
    configuration of a DFA where only those lexatom sequences reach 
    an acceptance state which belong to the pattern's set of lexemes.
 
-
-.. _fig:state-machine-lexer:
-
-.. figure:: ../figures/state-machine-lexer.png
-   :width: 70%
-   :align: center
-   
-   Pattern matching deterministic finite automaton.
-
-Figure :numref:`fig:state-machine-lexer` displays a DFA detecting the set of
-lexemes (``nice``, ``new``).  A double circle indicates an acceptance state.
-If the lexatoms ``n``, ``e``, ``w`` occur when the state machine is in the
-initial state *0*, the state sequence 1, 5, and 6 is passed.  State 6 is an
-acceptance state indicating that the pattern matched. Similarly, the lexatoms
-``n``, ``i``, ``c``, ``e`` guides through 1, 2, 3, 4, where the last state
-indicates a match. However, a deviating sequence such as ``n``, ``i``, ``p``
-drops out in state 2, because there is no transition on ``p``.  The sequence is
-a mismatch.
 
 There are two approaches for pattern matching:  *longest match* and *shortest
 match* :cite:`Frisch2004greedy`. With the shortest match approach, a lexer

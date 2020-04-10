@@ -37,5 +37,4 @@ the analysis.
    02-data-stream.rst
    03-the-process.rst
    04-work-stages.rst
-   05-glossary.rst
    06-summary.rst
