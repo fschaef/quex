@@ -1,0 +1,31 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% Compile with
+%%    > latex   students-live-source.tex
+%%    > dvisvgm students-live-source.dvi -o students-live.svg --no-fonts
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{automata, positioning, arrows}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=5cm,
+                    every state/.style={thick, fill=gray!10},initial text=$ $,
+                    semithick]
+
+  \node[state] (A)              {$study$};
+  \node[state] (B) [right of=A] {$eat$};
+  \node[state] (C) [right of=B] {$sleep$};
+
+  \draw (A) edge [bend left, below] node{hunger} (B);
+  \draw (A) edge [bend left, above] node{fatigue} (C);
+  \draw (B) edge [bend left, above] node{satiety} (A);
+  \draw (C) edge [bend left, below] node{buzz}    (A);
+  \draw (C) edge [above] node{hunger} (B);
+            
+\end{tikzpicture}
+
+\end{document}

@@ -115,6 +115,26 @@ circuits is an alphabet consisting only of '0' and '1'. These reflections
 illustrate the compelling necessity of efficient lexical structures for any 
 type of evolution.
 
+.. _tab:basic-concepts-approach-lexical-structure-number-of-characters
+
+.. table:: Lexical structures, their type, time of occurrence and number of characters.
+
+    ===================  ====================  ==================  ====================
+    System               Type                  Year                Char. Number
+    ===================  ====================  ==================  ====================
+    DNA                  nucletoid             4 10\ :sup:`9` BCE     4
+    Cave paintings       proto-writing         40000 BCE             unknown
+    Cuneiform            pictographic          3200 BCE              approx. 1500
+    Egypt. Hieroglyphs   logographic\ [#f6]_   2800 BCE              approx. 1000                
+    Paleo-Hebrew         phonetic              1000 BCE              22
+    Latin                alphabetic            700 BCE               26
+    Nabatean-Arabic      phonetic              600 BCE               22
+    Maya Hieroglyphs     logographic           300 BCE               approx. 700              
+    Devanagari           syllabic              100-400 CE            47 
+    Binary Code          digital               approx. 1900           2                          
+    Klingon\ [#f5]_      alphabetic            1979                  26
+    ===================  ====================  ==================  ====================
+
 Recording of information requires to imprint structures into substance. This
 happen, for example, by engraving letters into stone, by magnetizing
 ferromagnetic material on a hard-drive, or by shaping electromagnetic waves.
@@ -271,6 +291,12 @@ patterns.  Longest match, however, does not impose restrictions. For the sake of
 generality, Quex implements the longest match approach.
 
 .. rubric:: Footnotes
+
+.. [#f6] Egyptian hieroglyphs also contain syllabic and alphabetic symbols.
+
+.. [#f5] Fictive language from the Star Trek™ television show. It has been 
+         been defined in several norms such as ISO 639-2 (Library of Congress) 
+         and 639-3 (SIL international). Here it is metioned out of humorous intent.
 
 .. [#f1] Indeed, Quex first produces a so called NFA that combines all
          concurrent pattern matches in one single state machine. Then, 
