@@ -9,19 +9,34 @@
 The Process
 ===========
 
-Lexical analysis steps through a sequential data stream as its input and
-delivers atomic chunks of meaning as output. This process is deterministic. It
-consists of the detection of patterns in letter sequences.  The pattern
-detection is implemented in terms of a DFA where a match corresponds to the
-arrival at an acceptance state and triggers the delivery of a token. 
+The input to lexical analysis is a lexatom sequence and its output are atomic
+chunks of meaning. This process is deterministic. It consists of the detection
+of patterns in letter sequences.  A DFA is used to find patterns.  Given a
+start position in the stream, a lexeme extends from the first lexatom until,
+including, the last lexatom that caused a transition to an acceptance
+state. A token can be instantiated for that range in the lexatom sequence
+depending on the pattern that matched.
 
-For example, the nucleotide sequence ``GGATCC`` may trigger a DFA with the
-events ``G``, ``G``, ``A``, ``T``, ``C``, until it enters an acceptance state
-by the trigger of the last ``C``. An according terminal handles the preparation
-of a token that notifies about the detection of a *DNA restriction fragment*. A
-DFA designed to detect numbers might reach an acceptance state when triggered
-by the sequence ``1``, ``2``, ``3`` and enter a terminal that notifies about
-the detection of an integer.
+.. _fig:basic-the-concept-dna-ggatcc:
+
+.. figure:: ../figures/human-genome-section-with-ggatcc.svg
+   :scale: 60%
+   :align: center
+   
+   DFA detecting the DNA restriction endonuclease BamH I, namely ``GGATCC``.
+
+:numref:`fig:basic-the-concept-dna-ggatcc` shows how the DNA restriction
+sequence ``GGATCC`` is detected by means of a DFA.  The analysis step begins at
+position *start* in state 0. The nucleotide ``G`` at the first position
+triggers a transition to state 1. The input for the next transition comes from
+the subsequent position. This process continues until the second ``C`` which
+causes a transition from state 5 to the acceptance state 6. The following ``T``
+does not trigger any state transition, because state 6 has none. The *end*
+position is set right before the ``T``.  The stretch from *start* to *end*
+constitutes the matching *lexeme*. The analysis step with the analyzer
+notifying, by the means of a *token object*, that a DNA restriction sequence has
+been detected at the current position. The current *end* position
+becomes the *start* position of the next step.
 
 Input may be provided from different sources and in different encodings. When
 it is read from a file, it must be received via the operating system's

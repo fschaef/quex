@@ -1,7 +1,7 @@
 ..
   Documentation for Quex; http://quex.sourceforge.net
   Documentation License: Creative Commons BY-NC-ND
-  (C) 2005-2019 Frank-Rene Schaefer; 
+  (C) 2005-2020 Frank-Rene Schaefer; 
 ..
 
 .. _sec:basic-concepts-data-stream:
@@ -81,27 +81,28 @@ over bytes*' or '*the state machine triggers on the letter A*', made sense,
 indeed.  However, in a general context of arbitrary writing systems and
 encodings, such statements become cloudy. 
 
-.. _fig:lexatom-explanation:
+.. _fig:basic-concepts-data-stream-lexatom-explanation:
 
-.. figure:: ../figures/lexatom-explanation.png
+.. figure:: ../figures/lexatom-explanation.svg
    :width: 70 %
    :align: center
    
-   Egyptian Hieroglyph P002 and lexers running on different encodings UTF32, 
-   UTF16, and UTF8.
+   Egyptian Hieroglyph P002 and DFAs to detect it implement for different
+   encodings: UTF32 (top), UTF16 (middle), and UTF8 (bottom).
 
 
-:numref:`fig:lexatom-explanation` shows the example of the Egyptian Hieroglyph
-P002. The character consists of a single code unit, i.e. the glyph represents
-the according grapheme. Depending on the used encoding three different state
-machines are depicted. When a lexer runs on Unicode (UTF32) the hieroglyph is
-matched by a single lexatom given as 0x1329D which is identical to the code
-point. The cells that carry lexatoms should be at least 3 byte wide.  When the
-dynamic length encoding UTF16 is used, the character is represented by two
-lexatoms 0xD80C followed by 0xDE9E. The code unit is two byte wide. In UTF8,
-the same character is represented by a sequences of lexatoms namely 0xF0,
-0x93, 0x8A, and 0x9D. A code unit fits into a single byte. In this case four
-instances of a code unit, for lexatoms, represent the given code point.
+:numref:`fig:basic-concepts-data-stream-lexatom-explanation` shows the
+example of the Egyptian Hieroglyph P002. The character consists of a single
+code unit, i.e. the glyph represents the according grapheme. Depending on the
+used encoding three different state machines are depicted. When a lexer runs on
+Unicode (UTF32) the hieroglyph is matched by a single lexatom given as 0x1329D
+which is identical to the code point. The cells that carry lexatoms should be
+at least 3 byte wide.  When the dynamic length encoding UTF16 is used, the
+character is represented by two lexatoms 0xD80C followed by 0xDE9E. The code
+unit is two byte wide. In UTF8, the same character is represented by a
+sequences of lexatoms namely 0xF0, 0x93, 0x8A, and 0x9D. A code unit fits into
+a single byte. In this case four instances of a code unit, for lexatoms,
+represent the given code point.
 
 The concepts of a code unit and a lexatom seems subtle. A lexatom is the entity
 which acts as event in a state machine. If a state machine runs on code points,
@@ -109,8 +110,6 @@ a lexatom is a code point. Additionally, the term code unit is rather uncommon
 outside the field of Unicode and character encoding. To express generality
 beyond the treatment of human-readable text, the author of this text chose the
 term lexatom in the context of lexical analysis.
-
-TODO: show engine runs on converted utf8 to unicode <-> engine runs on utf8.
 
 .. rubric:: Footnotes
 

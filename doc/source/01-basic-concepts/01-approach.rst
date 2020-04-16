@@ -9,17 +9,19 @@
 Lexical Analysis
 ================
 
+.. General concept of lexical analysis.
 
-Lexical analysis :cite:`Hanks2013lexical` is the first step in the process of
-relating structure to meaning. The structure as input to lexical analysis is
-given in the form of a stream of 'signalling elements'.  The signalling
-elements of computers are bits and bytes. Scripts use letters as signaling
-elements.  Signalling elements of DNA are the nucleotide basis Adenin, Guanin,
-Cytosin, Thymin, and Uracil.  Meaning is expressed in terms of particular
-configurations of such signalling elements. Lexical analysis relates to
-*information*, *information storage*, *knowledge*, *communication*, and it
-requires some type of *encoding*. This sections explores the concept and
-its environment in more detail.
+Lexical analysis :cite:`Hanks2013lexical` relates structure to meaning.
+Structures as input to lexical analysis consist of distinguishable signalling
+elements. Cave paintings used pictures of creatures and tools as signalling
+elements. In Scripts letters play the role as signalling elements. The
+signalling elements of DNA are the nucleotide basis Adenin, Guanin, Cytosin,
+Thymin, and Uracil (A, G, C, T, and U).  Structures are modelled by an *author* to carry
+information. Meaning is the information which emerges from
+structures when it is observed by a concious observer, the *reader*.
+Lexical analysis is the first step in the process of interpretation.
+It detects signalling elements in structures and associates them
+with atomic meanings.
 
 .. list-table:: 
 
@@ -27,95 +29,76 @@ its environment in more detail.
       - b) 
       - c)
 
-    * - .. figure:: ../figures/hello-word-binary.png
+    * - .. figure:: ../figures/hello-world-binary.png
 
       - .. figure:: ../figures/Plimpton_322.jpg
 
       - .. figure:: ../figures/DNA_double_helix_45.PNG
 
-
 .. figure:: ../figures/empty-placeholder.png
 
    Examples of lexical structures with signalling elements: a) Binary representation of 
-   'hello world'. b) Plimpton 322, Babylonian script listing pythagorean triples. 
-   c) DNA double helix.
+   'hello world'. b) Plimpton 322, Babylonian script listing pythagorean triples [#f7]_. 
+   c) DNA double helix [#f8]_.
 
+.. Information, Knowledge.
 
-Information is what informs :cite:`wiki:Information`. It contains
-knowledge, to be observed by a conscious observer, or data to be processed.
-The information content, i.e. the entropy :cite:`Shannon1951`, is only
-different from zero, if it is present in its source and lacks at its
-destination.  Thus, information only exists in the context of information
-transfer over space and time. Effective information transfer is the basis for
-any kind of cooperation. This is true for a beehive, an ant colony, human
-civilization, or autonomous robots.
+*Information* is what informs :cite:`wiki:Information`. It contains knowledge,
+to be observed by a conscious observer, or data to be processed.  The
+information content, i.e. the entropy :cite:`Shannon1951`, is only
+different from zero, if it is present at its author and lacks at its
+reader. *Knowledge*, in contrast to information, is not zero if it is
+present in both, author and reader.  Information is the difference between
+the knowledge divulged by an author and the knowledge already known by a
+reader. 
 
-Non-ephemeral information transfer either relies on some type of media such as
-graphs and scriptures.  Graphs convey information very efficiently
-relying on the recipient's intuition [#f3]_ .  This implies, however, that
-author and reader must share a cultural context [#f4]_ .  However, the space of
-describable things is restricted by the set of objects which are known to
-source and drain. 
+.. Information transfer = communication; Important for advancement => Lex is crucial
 
-Early scriptures, so called 'proto-writings', evolved around the 7th millennium
-BCE from mnemonic graphs :cite:`Robinson2009writing`.  A writing system in
-general :cite:`Fischer2003` requires knowledge of the language being used.
-However, the range of describable things extends beyond the set of known
-objects. New concepts may be associated with new words relying on known objects
-and their relations in a formal and distinct manner.  The range of possible
-statements  even exceeds what is imaginable.  With its distinct and precise
-nature, a formal sequential language becomes the prime candidate for
-information transfer over space and time. Its applications range from
-conservation of early human thought and history to the programming languages of
-our days.
+Information transfer over space and time is called *communication*. To
+communicate a physical substance is modelled by an author and passed to its
+reader(s). Examples of physical substance are electromagentic waves, sounds of
+speech, gestures, pictures, letters on paper, or files on a hard drive
+Communication is the basis for *cooperation* of groups of organisms or
+components, such as bees in a beehive, an ant colony, human society, or
+autonomous robots.  Consequently, the design of effective lexical structures
+and the implementation of lexical analysis is crucial for any kind of
+advancement to be achieved by coorporating entities.
 
-Human writing :cite:`CoulmanFlorian1989` systems evolved from pictures, over
-proto-writing systems (where symbols convey specific information) into
-logographs (symbols represent a grammatical word) such as Chinese or
-Hieroglyphs. Phonetic scripts use the naturally evolved lexical structure
-present in human language and map its lexical elements to glyphs. Syllabic
-scripts, such as Sumero-Akkadian Ceneiform (approx. 3200 BC) use graphical
-representations of syllables. Consonantal alphabetic writing systems were u
-used by Semitic tribes around 2000 BC. Such systems reduces the number of
-symbols to strong phonetic marks. Diacritics in Arabic and Hebrew added vowels
-to the script for disambiguation. Latin and Greek script included vowels as
-letters in their alphabet.
-      
-During the development of writing systems, the number of symbols to be known by
-author and reader has decreased more and more. A reduced set of symbols
-facilitates the learning of a script as well as the distinctness of its
-expression.  Lexical structures are also found in nature. With the discovery of
-*nuclein* in the 1860's by Friedrich Miescher :cite:`Dahm2005FriedrichMA`, and
-the discovery of the double helical structure of DNA molecules by Rosalind
-Franklin, James Watson, and Francis Crick in the 1950's
-:cite:`ridley2006francis`, it has become evident that the genetic code 
-for protein constructions in living organisms, is
-indeed encoded in a sequential data stream.  The code uses an alphabet of
-only four nucleotide basis, namely A (adenine), C (cytosine), G (guanine),
-and T (thymine) :cite:`pevsner2015bioinformatics`
-:cite:`searls1992linguistics`.  Understanding the genetic code has
-become a field of its own, namely *bioinformatics*
-:cite:`Baxevanis2020bioinformatics`.
+In the history of human civilization the introduction of new more efficient
+writing systems enacted dramatic turning points in cultural development
+:cite:`Logan1986alphabet`.  A crucial role in the efficiency of a writing
+system is the size of the alphabet.  A reduced set of symbols facilitates
+learning and supports distinctness.  First writing systems
+:cite:`CoulmanFlorian1989` were pictographic. They may have been used for
+bookkeeping in agriculture to compensate human forgetfulness. Quickly writing
+became the pillar of efficient economics and administration. Pictures convey
+information relying on the reader's intuition [#f3]_\ .
+However, for communication to happen, author and reader must share a cultural
+context [#f4]_\ .  Further, the space of describable things is restricted by
+the set of used pictures. Later proto-writing systems
+:cite:`Robinson2009writing` used symbols to convey specific information. 
 
-In human civilization, flexibility and efficiency of writing systems increased
-as alphabets became smaller. Accordingly, new more efficient writing systems
-enacted dramatic turning points in cultural development
-:cite:`Logan1986alphabet`.  First pictographic systems may have been used for
-bookkeeping in agriculture to compensate human forgetfulness. Hieroglyphs were
-used to record customs and living conditions.  Quickly writing became the
-pillar of efficient economics and administration.  When humans started to
-record history, this actually marked the line between prehistoric and historic
-times.  Phonetic writing, and later alphabetic systems resulted in achievements
-such as medicine, philosophy, a legal code, and mathematics. First wide access
-to education only occurred in cultures that adopted such small alphabets, which
-can be learned in a reasonable amount of time. The application of digital
-circuits in the last half of the 20\ :sup:`th` century sparked an unprecedented
-propagation of science and technology. The very basis of operations in digital
-circuits is an alphabet consisting only of '0' and '1'. These reflections
-illustrate the compelling necessity of efficient lexical structures for any 
-type of evolution.
+Logographic systems, such as Hieroglyphs associate symbols with a grammatical
+word. They were used to record customs and living conditions.  When humans
+started to record history, this actually marked the line between prehistoric
+and historic times.  From now on, writing systems :cite:`Fischer2003` require
+knowledge of the language being used.  However, the range of describable things
+extends beyond the set of known objects. Newly invented concepts may be associated with
+new words relying on known objects and their relations in a formal and distinct
+manner.  The range of possible statements  even exceeds what is imaginable.
 
-.. _tab:basic-concepts-approach-lexical-structure-number-of-characters
+Phonetic writing and alphabetic systems, further reduced the set of applied
+symbols. They resulted in achievements such as medicine, philosophy, legal
+code, and mathematics. First wide access to education only occurred in cultures
+that adopted small enough alphabets to be learned in a reasonable amount of
+time.  The application of digital circuits in the last half of the 20\
+:sup:`th` century sparked an unprecedented propagation of science and
+technology. The very basis of operations in digital circuits is an
+alphabet consisting only of '0' and '1'. An overview over some writing
+systems in history is shown in
+:numref:`tab:basic-concepts-approach-lexical-structure-number-of-characters`.
+
+.. _tab:basic-concepts-approach-lexical-structure-number-of-characters:
 
 .. table:: Lexical structures, their type, time of occurrence and number of characters.
 
@@ -135,15 +118,20 @@ type of evolution.
     Klingon\ [#f5]_      alphabetic            1979                  26
     ===================  ====================  ==================  ====================
 
-Recording of information requires to imprint structures into substance. This
-happen, for example, by engraving letters into stone, by magnetizing
-ferromagnetic material on a hard-drive, or by shaping electromagnetic waves.
-At the other end, patterns need to be recognized and presented as information.
-The process of deriving atomic chunks of meaning, such as words and numbers,
-from structures is *lexical analysis*. It is the very first step where
-information emerges from physical substance.
+Lexical structures are also found in nature. With the discovery of
+*nuclein* in the 1860's by Friedrich Miescher :cite:`Dahm2005FriedrichMA`, and
+the discovery of the double helical structure of DNA molecules by Rosalind
+Franklin, James Watson, and Francis Crick in the 1950's
+:cite:`ridley2006francis`, it has become evident that the genetic code 
+for protein constructions in living organisms, is
+indeed encoded in a sequential data stream.  The code uses an alphabet of
+only four nucleotide basis, namely A (adenine), C (cytosine), G (guanine),
+and T (thymine) :cite:`pevsner2015bioinformatics`
+:cite:`searls1992linguistics`.  Understanding the genetic code has
+become a field of its own, namely *bioinformatics*
+:cite:`Baxevanis2020bioinformatics`.
 
-Meaning is carried by patterns and the *location* where they occur.
+In lexical structures, meaning is carried by patterns and the *location* where they occur.
 Consider the sequence ``30 apples: $5``.  The number ``30`` instantiates the
 pattern *number* and indicates the amount of something given by a category
 pattern specified as ``apples``.  The colon associates the amount with what
@@ -158,32 +146,19 @@ Location can only exists in an ordered structure. A set is sortable, if for
 each element there exists a procedure to determine its distinct location
 :cite:`Heller1962john`. From all possible ways to order elements, the linear
 line-up is the most elementary.  It solely requires the notion of a starting
-element and a successor for each element except for the last. In a physical
-lineup, the procedure to find a successor is to consider the next geometric
-position in a row. In computer memory a successor has the memory address of the
-current element plus some constant offset.  This parallels the natural numbers
-in mathematics. As a consequence, a location in a linear lineup can be
-distinctly mapped to a natural number: the 'position'.
-
-With this approach, lexical analysis can be defined as a sequence of 
-analysis steps.  A lexical analysis step determines:
-
-  * for a given position in the input stream an atomic interpretation, a 'token',  
-    that results from a matching pattern and 
-
-  * the position where the subsequent lexical analysis step is to be 
-    performed.
-  
-Lexical analysis ends when after an analysis step, no subsequent input position
-can be determined. The result of such iterative steps on a finite
-input sequence is a finite sequence of tokens.
+element and a successor for each element except for the last. This parallels
+the natural numbers in mathematics. Consequently, it comes natural to
+associated a natural number with a position in a linear line-up. The ability
+to express position distinctly with a single number and the minimalistic 
+description of its sorting order make linear data sequences the prime candidate
+for modelling of lexical structures.
 
 .. _sec:basic-concepts-approach-state-machines:
 
 State Machines
 --------------
 
-Figure :numref:`fig:state-machine-students-life` shows a state machine
+:numref:`fig:state-machine-students-life` shows a state machine
 representing the slightly idealized daily life of a student. His states are
 'study', 'eat', and 'sleep' as they are shown as names framed by *circles*.
 *Arrows* between the states signify transitions between those states which are
@@ -197,7 +172,7 @@ state *study*. He continues until *hunger* emerges, or he experiences
 
 .. _fig:state-machine-students-life:
 
-.. figure:: ../figures/state-machine-students-life.png
+.. figure:: ../figures/state-machine-students-life.svg
    :scale: 60%
    :align: center
    
@@ -233,15 +208,15 @@ Deterministic finite automatons (DFAs) :cite:`Hopcroft2006automata` are special
 state machines for pattern detection. They mark states that signal a *pattern match* 
 in the input stream  by labelling them as *acceptance states*.  
 
-.. _fig:basic-concepts-approach-state-machine-lexer:
+.. _fig:basic-concepts-approach-state-machine-nice-new:
 
-.. figure:: ../figures/state-machine-lexer.png
+.. figure:: ../figures/state-machine-nice-new.svg
    :width: 70%
    :align: center
    
    Pattern matching deterministic finite automaton.
 
-Figure :numref:`fig:basic-concepts-approach-state-machine-lexer` displays a DFA detecting 
+Figure :numref:`fig:basic-concepts-approach-state-machine-nice-new` displays a DFA detecting 
 the words ``nice`` and ``new``.  A double circle indicates an acceptance state.
 If the letters ``n``, ``e``, ``w`` occur when the state machine is in the
 initial state *0*, the state sequence 1, 5, and 6 is passed.  State 6 is an
@@ -291,6 +266,10 @@ patterns.  Longest match, however, does not impose restrictions. For the sake of
 generality, Quex implements the longest match approach.
 
 .. rubric:: Footnotes
+
+.. [#f7] Source: https://en.wikipedia.org/wiki/Plimpton_322#/media/File:Plimpton_322.jpg
+
+.. [#f8] Source: https://commons.wikimedia.org/wiki/File:DNA_double_helix_45.PNG
 
 .. [#f6] Egyptian hieroglyphs also contain syllabic and alphabetic symbols.
 
