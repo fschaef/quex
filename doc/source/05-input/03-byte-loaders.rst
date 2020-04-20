@@ -1,3 +1,5 @@
+.. _sec:input-byte-loaders:
+
 Byte Loaders
 ============
 

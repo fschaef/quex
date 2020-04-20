@@ -22,8 +22,7 @@ manner with coffee and cookies. The following questions will be dealt with:
 * :ref:`sec:basic-concepts-the-process`: how does lexical analysis process data
   and what is a 'token'?
 
-* :ref:`sec:basic-concepts-work-stages`: what needs to be done to implement 
-  a lexical analyser with Quex?
+* :ref:`sec:basic-concepts-work-stages`: how can one build a lexical analyzer?
 
 While it provides useful background information on all related topics, it does
 not deal with functional details.  Throughout the text, the portmanteau

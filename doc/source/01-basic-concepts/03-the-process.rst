@@ -10,12 +10,33 @@ The Process
 ===========
 
 The input to lexical analysis is a lexatom sequence and its output are atomic
-chunks of meaning. This process is deterministic. It consists of the detection
-of patterns in letter sequences.  A DFA is used to find patterns.  Given a
-start position in the stream, a lexeme extends from the first lexatom until,
-including, the last lexatom that caused a transition to an acceptance
-state. A token can be instantiated for that range in the lexatom sequence
-depending on the pattern that matched.
+chunks of meaning, so called tokens :numref:`fig:basic-concetps-the-process-lexer`. 
+
+.. _fig:basic-concetps-the-process-lexer:
+
+.. figure:: ../figures/lexer.svg
+   :align: center
+
+   A lexer and its input and output.
+
+Token
+   A token is an object that informs about the pattern which matched a 
+   subsequence of lexatoms in the input stream. Optionally, it carries 
+   along information about the actual lexeme.
+
+Practically, a token contains a *token identifier*, a scalar value which
+identifies its category of meaning. A token is the result of an analysis step
+as shown in :numref:`fig:basic-the-concept-dna-ggatcc`.  It shows how the DNA
+restriction sequence ``GGATCC`` is detected by means of a DFA.  The analysis
+step begins at position *start* in state 0. The nucleotide ``G`` at the first
+position triggers a transition to state 1. The input for the next transition
+comes from the subsequent position. This process continues until the second
+``C`` which causes a transition from state 5 to the acceptance state 6. The
+following ``T`` does not trigger any state transition, because state 6 has
+none. It is *refused*. The *end* position is set right before the ``T``.  The
+stretch from *start* to *end* constitutes the matching *lexeme*. The lexer, in
+this case prepares a token ``TKN_RESTRICTION_SEQ`` with the matching lexem
+``GGATCC``.  
 
 .. _fig:basic-the-concept-dna-ggatcc:
 
@@ -25,39 +46,82 @@ depending on the pattern that matched.
    
    DFA detecting the DNA restriction endonuclease BamH I, namely ``GGATCC``.
 
-:numref:`fig:basic-the-concept-dna-ggatcc` shows how the DNA restriction
-sequence ``GGATCC`` is detected by means of a DFA.  The analysis step begins at
-position *start* in state 0. The nucleotide ``G`` at the first position
-triggers a transition to state 1. The input for the next transition comes from
-the subsequent position. This process continues until the second ``C`` which
-causes a transition from state 5 to the acceptance state 6. The following ``T``
-does not trigger any state transition, because state 6 has none. The *end*
-position is set right before the ``T``.  The stretch from *start* to *end*
-constitutes the matching *lexeme*. The analysis step with the analyzer
-notifying, by the means of a *token object*, that a DNA restriction sequence has
-been detected at the current position. The current *end* position
-becomes the *start* position of the next step.
+There are two approaches for pattern matching:  *longest match* and *shortest
+match* :cite:`Frisch2004greedy`. With the shortest match approach, a lexer
+stops at the first acceptance state that it reaches. With the *longest match*
+approach a lexer only stops upon drop-out, i.e. when there is no further
+transition for the given lexatom. 
 
-Input may be provided from different sources and in different encodings. When
-it is read from a file, it must be received via the operating system's
-file-access API. A different API is required when its received over sockets or
-via an interactive command line, or directly from memory. To achieve a maximum
-of flexibility, Quex generated lexers receive their raw data through a *byte
-loader* interface which may be adapted to many environments.  A second issue
-with input is related to its encoding. Plain ASCII data might be passed 
+.. _fig:state-machine-for-forest:
+
+.. figure:: ../figures/state-machine-for-forest.svg
+   :scale: 60%
+   :align: center
+
+   Two merged DFAs matching 'for' and 'forest'.
+
+Shortest match implies restrictions as can be seen in the example of two merged
+DFAs to detect the sequences ``for`` and ``forest``
+(:numref:`fig:state-machine-for-forest`).  The sequence ``f``, ``o``, ``r``,
+``e``, ``s``, ``t`` triggers acceptance after the third letter.  With
+shortest match, the lexer signalizes a match of pattern ``for`` and stops.
+It can never recognize a ``forest``. With longest match, it would try to
+walk as long as possible along the paths until it finally reaches
+``forest``. It would only accept ``for`` if it was *not* followed by ``e``,
+``s``, and ``t``.  Clearly, shortest match restricts the set of treatable
+pattern configurations.  Longest match does not. For the sake of
+generality, this text treats the approach of longest match.
+
+Lexical analysis consists of a sequence repeated analysis steps as displayed in
+:numref:`fig:basic-concetps-the-process-flow-chart:`.  First, the current
+*position* is set to *p_begin*, i.e. the start position of the current step.
+From there the first lexatom is read. Starting from the initial state it is now
+determined to what state the DFA transits based on that lexatom.  If there is
+no possible successor state, the lexatom is refused and the analysis step ends.
+Else, the position is set to the next position, a new lexatom is read fed into
+the DFA. The iteration of the analysis step ends with the first lexatom being
+refused. The according position *p_end* marks the end of the current lexatom.
+At this point, it is clear what pattern has matched, and what the lexeme is
+that matched the pattern. Now, a token can be delivered with that information. 
+As long as the input stream is not exhausted, the next analysis step is
+initiated by setting *p_begin* to *p_end* of the current step, i.e. by starting
+where the last step ended.
+
+.. _fig:basic-concetps-the-process-flow-chart:
+
+.. figure:: ../figures/lexer-flow-diagram.svg
+   :align: center
+
+   Flow diagram of lexical analysis with a DFA.
+
+The lexical analysis process is *deterministic*. Given an input stream and a
+start position, a DFA triggers on the same lexatoms along its states.  It
+refuses the same lexatom when a state is reached that does not trigger a
+further transition. The position of the refused lexatom is always the end
+position of the analysis step. This end position becomes the start position of
+the next step until the input is exhausted. There is no element of uncertainty
+in this process. A given stream of lexatoms always produces
+the same stream of tokens.  This causal relationship is a solid bases for
+distinct interpretation.
+
+Input may be provided from different sources, through different APIs and in
+different encodings. When it is read from a file, it must be received via the
+operating system's file-access API. A different API is required when its
+received over sockets or via an interactive command line, or directly from
+memory. To achieve a maximum of flexibility, a lexers best receives the raw
+data through an abstraction layer for the lowest level of data acquisition
+[#f10]_ . In this text, these instances are called *byte loaders*.  A second
+issue with input is related to its encoding. Plain ASCII data might be passed
 directly to a lexer, however, when other encodings are applied some type of
-conversion might be necessary. To seamlessly cope with conversions and decryption,
-data is loaded through customizable *lexatom loaders*. Lexatom loaders
-fill the buffer of a lexer on which it runs its analysis.
+conversion might be necessary. To seamlessly cope with conversions and
+decryption, data is loaded through customizable converters, here call *lexatom
+loaders*.  Lexatom loaders fill the buffer of a lexer on which it runs its
+analysis. In Quex, byte loaders and lexatom loaders interact closely. This
+makes it possible to navigate on lexatom level in the input stream. The
+navigation commands *tell position* and *seek position* are translated internally
+into operations on translation buffers and low-level interfaces.
 
-The practical implementation of lexical analysis consists of the transformation
-of a stream of lexatoms into a stream of tokens.
-
-Token
-   A token is an entity that carries the information about a pattern having 
-   matched a subsequence of lexatoms in the input stream. It contains a distinct 
-   *token identifier* identifies its category of meaning. Optionally, it informs 
-   about the lexeme that matched the pattern.
+TODO: Picture
 
 For example, a token may carry the meaning 'plus operator' with no further
 information, it may carry the meaning 'function' together with the name of the
@@ -68,3 +132,9 @@ communication device for the instance that draws conclusions from the sequence
 of atomic chunks of meaning: *syntax analysis*. This subject, however, is
 beyond the scope of this text.
 
+.. rubrik:: footnotes
+
+.. [#f10] A similar abstraction layer is provided in OpenSSL :cite:`Viega2002network`, 
+          namely 'BIO'. Quex's relies on byte loaders which are explained in 
+          :ref:`sec:input-byte-loaders`.
+          

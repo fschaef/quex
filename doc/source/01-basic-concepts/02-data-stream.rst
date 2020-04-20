@@ -9,14 +9,40 @@
 Sequential Data Streams
 =======================
 
-This section delivers precise definitions for the terms grapheme, glyph,
-character, letter, code point, code unit, and buffer element type. This
-shall serve as a solid basis of discussion, since those terms often have
-slightly different meanings in different fields of science.
+At a time, when ASCII :cite:`Standard2018cs50` was the only encoding used on
+computers, letters where synonyms for code points, for code values and for their
+graphical representation. The letter 'A', for example, was sent as its ASCII
+code *65* from the keyboard to the computer. String computations related
+to 'A' as *65*. It was stored as 65 on a storage device, and when it had to be
+displayed a *65* was written into a memory cell of the display chip. Naturally,
+lexical analyzers were described as running on 'letters'.
+
+When data streams are encoded, then its elements are no longer letters. The term
+lexatom is used to distinguish was triggers state transitions from other
+closely related concepts. This section provides definitions for surrounding 
+concepts-starting with characters and letters.
+
+Character [#f1]_\ :
+   A symbol, such as a letter or number, that represents information.
+
+Letter [#f2]_\ :
+   A symbol usually written or printed representing a speech sound and 
+   constituting a unit of an alphabet.
+
+Both concepts are very close to each other. In this text each term, 'letter'
+and 'character', shall carry the union of both meanings.  In Unicode, some
+graphical representations can be constructed out of more than one element, such
+as consonants and diacritics. On the other hand, ligatures combine some
+diacritics with letters, e.g. שּ (0xFB2D) for Hebrew 'sheen' with dagesh. Some
+code points even represent multiple letters as in ﬃ (0xFB03) for a compressed
+display of 'ffi' or ﷴ  (0xFDF4) for 'م', 'ح', 'م', 'د' (i.e.  'Muhammad') in
+Arabic. With such a broader scope, it cannot be assumed that lexatoms are
+letters or characters. More precise definitions are required to distinguish
+graphical representations and encodings.
 
 Grapheme:
     A minimally distinctive unit of writing in the context of a particular 
-    writing system :cite:`Unicode2015`. The arabic letter ل  (lam) and 
+    writing system :cite:`Unicode2015`. The Arabic letter ل  (lam) and 
     the vocalization mark |damma| |nbsp| (damma) are graphemes. The 
     vocalized ُل is not.
 
@@ -25,61 +51,32 @@ Grapheme:
 
 Glyph:
     An graphical representation of a grapheme. This may include a 
-    specification of font, slant, and style.
+    specification of font, slant, and style. Input to lexical
+    analysis should be void of elements of style, or it requires
+    some special markers.
 
 Code Point:
     A numeric value representing a grapheme. Unicode :cite:`Unicode2015` 
     defines distinct mappings from graphemes to code points for many 
     writing systems.
 
-The concepts of a character and a letter are very close. In this text
-each one represents the union of both meanings, namely:
+The definitions of 'encoding' and 'code unit' depend on each other.
 
-Character/Letter:
-   A symbol, such as a letter or number, that represents information (Definition 
-   4.b of 'character', Webster Online Dictionary). 
-
-   A symbol usually written or printed representing a speech sound and 
-   constituting a unit of an alphabet (Definition of 'letter', Webster
-   Online Dictionary).  In particular, the letters A, C, G, and T 
-   may represent the alphabet of nucleotide basis of a DNA strand.
-
-   Notably, a 'human-perceived' character may be represented by more than 
-   one graphemes, and therefore by more than one code point.
-
-Text can be stored in a variety of encodings. An encoding must provide a
-mapping from a code point to a sequence of code units.
+Encoding:
+    Mapping from a code point to a sequence of code units.
 
 Code Unit:
-    A code unit is a bit sequence used to encode code points according
-    to a given encoding [#f4]_. 
+    A code unit is the size of an element of an encoded representation 
+    of a code point depending on a given encoding [#f4]_. 
 
-A lexer identifies something which is recognized as some type of *word*, that
-is a sequence of adjacent characters that carry a meaning. For a lexer that
-runs on Unicode, the lexatoms consist of the code points required to describe
-the character sequence. The same is true, if the lexer is fed with input that
-has been converted to Unicode. If the lexer runs directly on an encoding, 
-then the lexatoms are the instance of the related code units that constitute
-the code points. Dependent on what a lexatom is, a lexeme is either given 
-as sequence of code points or a sequence of code units.
-
-A Quex generated lexer runs on buffered content. A buffer is an array of memory
-where each element is large enough to carry a lexatom. The buffer element type
-is a computer language specific expression. It defines the size and
-interpretation of an array element in memory. If the buffer element type is
-chosen as ``uint16_t`` from C99, then a buffer is a list of unsigned 2-byte
-wide numbers. Then, a lexatom can at maximum have the value 65535. This text
-also use the term 'lexatom size' indicating how many bytes a lexatom requires
-to occupy.
-
-At a time, when there was only ASCII :cite:`Standard2018cs50` encoded text, the
-letter 'A', i.e.  the code point 65, was represented by a single code unit,
-namely 65, and it was stored in a single byte. A graphics chip might have
-directly displayed a pixel-ized glyph of 'A' when 65 was stored in a byte of its
-memory region.  In this context, phrases such as '*a lexical analyzer iterates
-over bytes*' or '*the state machine triggers on the letter A*', made sense,
-indeed.  However, in a general context of arbitrary writing systems and
-encodings, such statements become cloudy. 
+For a lexer that runs on Unicode, the lexatoms consist of a sequence of code
+points.  If the lexer runs directly on an encoding, then the lexatoms are the
+instance of the related code units that constitute the code points. This is
+shown in :numref:`basic-concetps-data-stream-lexatom-explanation` showing three
+different DFAs to detect the Hieroglyph P002. The top DFA runs on Unicode code
+points. The second one runs on the UTF16 with code units of 16bit size. The
+trigger lexatoms are 0xD80C, 0xDE9E. The last DFA runs on UTF8 with a code unit
+of 8bit. It triggers on the lexatoms are 0xF0, 0x93, 0x8A, and 0x9D.
 
 .. _fig:basic-concepts-data-stream-lexatom-explanation:
 
@@ -90,28 +87,46 @@ encodings, such statements become cloudy.
    Egyptian Hieroglyph P002 and DFAs to detect it implement for different
    encodings: UTF32 (top), UTF16 (middle), and UTF8 (bottom).
 
+A lexical analyzer runs on a computer. There, lexatoms are carried in memory
+cells.  For effective iteration over a lexatom sequence, memory cells
+are best aligned adjacently. This alignment is called a 'buffer'.
 
-:numref:`fig:basic-concepts-data-stream-lexatom-explanation` shows the
-example of the Egyptian Hieroglyph P002. The character consists of a single
-code unit, i.e. the glyph represents the according grapheme. Depending on the
-used encoding three different state machines are depicted. When a lexer runs on
-Unicode (UTF32) the hieroglyph is matched by a single lexatom given as 0x1329D
-which is identical to the code point. The cells that carry lexatoms should be
-at least 3 byte wide.  When the dynamic length encoding UTF16 is used, the
-character is represented by two lexatoms 0xD80C followed by 0xDE9E. The code
-unit is two byte wide. In UTF8, the same character is represented by a
-sequences of lexatoms namely 0xF0, 0x93, 0x8A, and 0x9D. A code unit fits into
-a single byte. In this case four instances of a code unit, for lexatoms,
-represent the given code point.
+Buffer:
+    A buffer is a region in computer memory that consists of a sequence of
+    adjacent same-sized memory cells. Each memory cells carries a numeric
+    representation of a lexatom.
 
-The concepts of a code unit and a lexatom seems subtle. A lexatom is the entity
-which acts as event in a state machine. If a state machine runs on code points,
-a lexatom is a code point. Additionally, the term code unit is rather uncommon
-outside the field of Unicode and character encoding. To express generality
-beyond the treatment of human-readable text, the author of this text chose the
-term lexatom in the context of lexical analysis.
+Buffer element type:
+   The buffer element type defines how to interpret the content of a memory
+   cell and defines its extend. The element type must allow to carry the numeric
+   value of any possibly occurring lexatom. 
+
+If in C/C++ the buffer element type is chosen as unsigned 8bit integer
+(``uint8_t``), then a buffer is an array of 1byte wide numbers. A memory cell
+with the content *0xb01011010* is interpreted as *0x5A* and may mean 'Z' in
+ASCII.  
+
+Summarizing a code point point is a numeric value that stands for a slot in the
+Unicode table. A code unit is the size of an element in the encoded
+representation of a code point, e.g. 8bit in UTF8. The buffer element type
+determines the numeric range of lexatoms. Its size is best chosen to be the
+same as the code unit. A lexatom is an instance of a code unit or a code point
+if no encoding is used. That is, if a code unit is 16bit, then a lexatom may be
+*0x2661*. 
+
+Previous paragraphs defined the term lexatom in the context of Unicode.  For
+raw DNA analysis a lexatom is simply the representation of a nucleotide basis
+such as *0x41* (A), *0x47* (G), *0x43* (C), *0x54* (T), and *0x55* (U).
+Genetic code translates DNA or mRNA into proteins derived from triplets of three
+nucleotides. On this level, a lexatom is equal to a possible combination of
+three nucleotides, the so called *codon*. In general, lexatoms are
+what trigger state transitions. 
 
 .. rubric:: Footnotes
+
+.. [#f1] Source: Definition 4.b of 'character', Webster Online Dictionary. 
+
+.. [#f2] Source: Definition of 'letter', Webster Online Dictionary.  
 
 .. [#f4] The definition here deviates from the one given in :cite:`Unicode2015`: 
    *"The minimal bit combination that can represent a unit of encoded text 

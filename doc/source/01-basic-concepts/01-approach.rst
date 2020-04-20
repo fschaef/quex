@@ -139,19 +139,19 @@ follows. Here 30 apples are related to the price in terms of a number ``5`` of t
 ``$``.  That is, it conveys the message: "30 apples cost five dollars".  This
 meaning is only conveyed, if the patterns occur in that order. If the order is
 changed, the meaning may either completely diverge (e.g. ``5 apples: $30``), or
-it may loose its interpretability (e.g. ``30:5 $apples``). The meaning of a
-lexical element is carried by *pattern* it matches and its relative *location*. 
+it may loose its interpretability (e.g. ``30:5 $apples``). 
 
-Location can only exists in an ordered structure. A set is sortable, if for
-each element there exists a procedure to determine its distinct location
-:cite:`Heller1962john`. From all possible ways to order elements, the linear
-line-up is the most elementary.  It solely requires the notion of a starting
-element and a successor for each element except for the last. This parallels
-the natural numbers in mathematics. Consequently, it comes natural to
-associated a natural number with a position in a linear line-up. The ability
-to express position distinctly with a single number and the minimalistic 
-description of its sorting order make linear data sequences the prime candidate
-for modelling of lexical structures.
+Location can only exists in an sortable structure. Vice versa, a set is
+sortable, if for each element there exists a procedure to determine its
+distinct location :cite:`Heller1962john`. From all possible ways to order
+elements, the linear line-up is the most elementary.  It solely requires the
+notion of a starting element and a procedure to determine successor for a given
+element.  This parallels the natural numbers in mathematics (*start=0*,
+*successor=current+1*).  Consequently, it comes natural to associated a natural 
+number with a position in a linear line-up. The ability to express position 
+distinctly with a single number and the minimalistic description of its 
+sorting order make *linear data sequences* the prime candidate for the design 
+of lexical structures.
 
 .. _sec:basic-concepts-approach-state-machines:
 
@@ -190,14 +190,14 @@ Transition Map:
    A transition map of an active state determines what event causes what
    subsequent states to become active in favor of the active state.
    
-A *finite* state machine :cite:`Roche1997`, there is only one state active at a
-time called the *current state*. This implies that there is no transition on
+A *finite* state machine (FSM) :cite:`Roche1997`, there is only one state active at a
+time. It is called the *current state*. This implies that there is no transition on
 the 'no event' (the so called ε-transition :cite:`Cooper2011`) and transition
 maps associate an event with a distinct successor state.  Quex generates FSMs
 [#f1]_. 
 
 Finite state machines handle events at discrete times, i.e. sequentially.
-Consequently, the *current state* is the deterministic result of the initial
+The *current state* is the deterministic result of the initial
 state and a specific event sequence which preceded. As such, the activation of
 a state coincides with the detection of a specific pattern in a sequential
 stream of letters.  Since the set of possibly occurring letters is a closed
@@ -216,7 +216,7 @@ in the input stream  by labelling them as *acceptance states*.
    
    Pattern matching deterministic finite automaton.
 
-Figure :numref:`fig:basic-concepts-approach-state-machine-nice-new` displays a DFA detecting 
+:numref:`fig:basic-concepts-approach-state-machine-nice-new` displays a DFA detecting 
 the words ``nice`` and ``new``.  A double circle indicates an acceptance state.
 If the letters ``n``, ``e``, ``w`` occur when the state machine is in the
 initial state *0*, the state sequence 1, 5, and 6 is passed.  State 6 is an
@@ -229,7 +229,8 @@ a mismatch.  For the sake of precise discussions let the terms 'lexatom' and
 
 Lexatom:
    A lexatom is one instance from a finite set of elements (the 'alphabet') 
-   in data sequence. 
+   in data sequence. A lexatom triggers exactly one state transition, or
+   failure.
 
 Quex introduces the term *lexatom* to distinguish the concept from closely
 related terms such as *letter*, *character*, *event*, or *code unit*. It is
@@ -238,32 +239,24 @@ discussed in detail in later sections.
 Lexeme:
    A lexeme [#f2]_ is a finite sequence of lexatoms.
 
-The term *pattern* can be given a precise definition. 
+The term *pattern* and *match* can be given a precise definition. 
 
 Pattern:
    A pattern circumscribes a set of lexemes. It is represented as a 
    configuration of a DFA where only those lexatom sequences reach 
    an acceptance state which belong to the pattern's set of lexemes.
 
-
-There are two approaches for pattern matching:  *longest match* and *shortest
-match* :cite:`Frisch2004greedy`. With the shortest match approach, a lexer
-stops at the first acceptance state that it reaches. With the *longest match*
-approach a lexer only stops upon drop-out, i.e. when there is no further
-transition for the given lexatom. 
-
 Match:
-   A match is the event of a DFA reaching an acceptance state starting
-   from a specific position in the input stream while preceding as much
-   as possible.
+   A match is the incidence of a DFA reaching an acceptance state. 
+   The sequence of lexatoms that triggered the transitions from initial 
+   state to acceptance state constitute the matching lexeme.
 
-Shortest match implies restrictions. For example, consider the set of lexemes
-(``for``, ``forester``). The lexatom sequence ``f``, ``o``, ``r``, ``e``,
-``s``, ``t`` reaches an acceptance state after the third letter. The
-lexer, then, signalizes a match of pattern ``for`` and stops.  It can never
-recognize a ``forest``. This, however, restricts the set of treatable
-patterns.  Longest match, however, does not impose restrictions. For the sake of
-generality, Quex implements the longest match approach.
+This section was paying homage to lexical structures and their importance for
+civilization and cooperating organisms. It provided a rationale for the
+application of sequential data streams and the use of state machines for their
+interpretation. The intend of these briefings is to provide some intellectual
+comfort to the reader and, hopefully, to spark some interest in the subject of
+lexical analysis.
 
 .. rubric:: Footnotes
 
@@ -275,7 +268,8 @@ generality, Quex implements the longest match approach.
 
 .. [#f5] Fictive language from the Star Trek™ television show. It has been 
          been defined in several norms such as ISO 639-2 (Library of Congress) 
-         and 639-3 (SIL international). Here it is metioned out of humorous intent.
+         and 639-3 (SIL international). In the present text, it is metioned out 
+         of humorous intent.
 
 .. [#f1] Indeed, Quex first produces a so called NFA that combines all
          concurrent pattern matches in one single state machine. Then, 
