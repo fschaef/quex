@@ -114,32 +114,38 @@ data through an abstraction layer for the lowest level of data acquisition
 issue with input is related to its encoding. Plain ASCII data might be passed
 directly to a lexer, however, when other encodings are applied some type of
 conversion might be necessary. To seamlessly cope with conversions and
-decryption, data is loaded through customizable converters, here call *lexatom
+decryption, data is loaded through customizable converters, called *lexatom
 loaders*.  Lexatom loaders fill the buffer of a lexer on which it runs its
-analysis. The setup to load data as lexatoms into a buffer is depicted in 
-:numref:`fig:basic-concepts-the-process-input`.
+analysis. The loading chain from raw data over bytes to lexatoms and the
+related entities are depicted in :numref:`fig:basic-concepts-the-process-input`.
 
 .. _fig:basic-concepts-the-process-input:
 
-.. figure:: ../figures/input-stream-chain.pdf
+.. figure:: ../figures/input-stream-chain.svg
    :align: center
 
    Input provision from API abstraction to lexatoms.
 
-In Quex, byte loaders and lexatom loaders interact closely. This
-makes it possible to navigate on lexatom level in the input stream. The
-navigation commands *tell position* and *seek position* are translated internally
-into operations on translation buffers and low-level interfaces.
+The lexer, the buffer, the lexatom loader, and the byte loader interact
+closely. This makes it possible to navigate on lexatom level in the input
+stream. The lexer interacts with the buffer via commands the set the
+lexatom-based position for input. The buffer interacts with the lexatom loader
+via a traditional API similar to 'tell(), seek(), and read()'. Internally, it
+manages translation buffers so that it can fulfill the positioning request of
+the lexer. The byte loader also provides an API similar to 'tell(), seek(), and
+read()' on byte level. How the particular byte loader interacts with the low-level
+which it abstracts is, of course, API specific.
 
-
-For example, a token may carry the meaning 'plus operator' with no further
-information, it may carry the meaning 'function' together with the name of the
-function to which it relates, or it may carry the meaning 'number' with some
-numeric value related to it. Reactions to pattern matches do not have to result
-necessarily in tokens. However, tokens serve as a well defined, clear cut
-communication device for the instance that draws conclusions from the sequence
-of atomic chunks of meaning: *syntax analysis*. This subject, however, is
-beyond the scope of this text.
+This section discussed how data gets into the lexer's buffer from arbitrary
+sources with arbitrary encodings. With this setup, it is possible to implement
+lexers on embedded system which do not even provide the C-Standard library and
+receive data over a serial connection, as well as lexers which adapt
+dynamically to a large variety of encodings. The lexer can then operate
+efficiently on the buffer's lexatom sequence and provide a stream of tokens to
+its client. A client receives these atomic chunks of meaning and derives
+*semantics* from the token's configuration. Such an entity is called a *syntax
+analyzer* or a *parser* :cite:`Sammuelsson2000parsing`\ . This subject, though,
+is beyond of what is treated in this text.
 
 .. rubrik:: footnotes
 

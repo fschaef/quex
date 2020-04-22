@@ -37,9 +37,10 @@ it: html latex
 	mv build/latex/quex-doc-$(DATE).pdf .
 
 somePictures:
-    cd source/figures; bash tikz2svg.sh
+	cd source/figures; bash tikz2svg.sh
 
 clean:
+	cd source/figures; bash tikz2svg.sh clean
 	-rm -rf build/*
 
 html: somePictures

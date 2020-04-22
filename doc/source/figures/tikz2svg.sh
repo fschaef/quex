@@ -2,6 +2,20 @@
 # Documentation License: Creative Commons BY-NC-ND
 # (C) 2020 Frank-Rene Schaefer; 
 #_____________________________________________________________________________
+if [ "$1" = "clean" ]; then
+    rm -f *.aux *.dvi *.log 
+    for file in *-source.tex; do
+        fileStem=${file%%-source.tex}
+        rm -f $fileStem.svg
+    done
+    for file in *-source-via-pdf.tex; do
+        fileStem=${file%%-source-via-pdf.tex}
+        rm -f $fileStem.svg
+    done
+    echo "clean"
+    exit
+fi
+
 for file in *-source.tex; do
     fileStem=${file%%-source.tex}
     latex    $file                                      >& /dev/null
@@ -18,4 +32,4 @@ for file in *-source-via-pdf.tex; do
     echo "$(ls $file) -> ${file%.*} -> $(ls $fileStem.svg)"
 done
 
-rm *.aux *.dvi *.log
+rm -f *.aux *.dvi *.log

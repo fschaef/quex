@@ -42,7 +42,7 @@ the form on space, tabulator any newline is ignored, it is associated with an
 empty action ``{}``.  ``QUEX_TKN_NUMBER`` is sent, when a number occurs
 ``QUEX_TKN_IDENTIFIER`` signalizes a bunch of letters.  The tokens for both
 will carry the matching ``Lexeme`` along. Let the aforementioned content be
-stored in a file ``tiny.qx``. With the command line Quex generates a lexical
+stored in a file ``tiny.qx``. The command line below generates a lexical
 analyzer.::
 
   > quex -i tiny.qx -o tiny --language C
@@ -100,8 +100,7 @@ delivers the output::
     IDENTIFIER: balloons
     <TERMINATION>
 
-Done. Using C++ instead of C, one needs to omit the ``--language C`` option 
-in the Quex call, i.e.::
+Done. Using C++ instead of C, one needs to omit the ``--language C`` option, i.e.::
 
   > quex -i tiny.qx -o tiny 
 
@@ -173,7 +172,7 @@ elaborates.
   Reordering pattern-action pairs in the mode inheritance hierarchy.
 
 09-WithBisonParser/:
-  Connecting a Quex lexical analyzer to a Bison generated parser.
+  Connecting a lexical analyzer to a Bison generated parser.
 
 10-SocketsAndTerminal/:
   Feeding lexical analysis from sockets and by the console.
@@ -213,11 +212,11 @@ generates a build environment for Visual Studio™ for ARM™ devices.
 Summary
 =======
 
-The goal of this tiny chapter was to make it possible to quickly benefit from
-Quex.  However, recalling the quote from "Faust", it was the devil who brings
-up the temptations of functional ignorance. For the sake of virtue and to avoid
-the dangers of deficient expertise, the following chapters shall provide
-insights to safely contain lexical analyzer generation.
+The goal of this tiny chapter was to make it possible to quickly implement a
+lexical analyzer.  However, recalling the quote from "Faust", it was the devil
+who brings up the temptations of functional ignorance. For the sake of virtue
+and to avoid the dangers of deficient expertise, the following chapters shall
+provide insights to safely contain lexical analyzer generation.
  
 .. epigraph::
 
