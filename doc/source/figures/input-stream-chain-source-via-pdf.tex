@@ -1,0 +1,47 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{positioning, arrows, patterns, shapes.multipart}
+
+\tikzset{
+    unit/.style={rectangle, fill=blue!10,draw=blue,
+                 draw, thick, minimum width=2cm, rounded corners},
+    lexer/.style={rectangle, fill=magenta!10, draw=magenta,
+                 draw, thick, minimum width=2cm, rounded corners}
+}
+\begin{document}
+\begin{tikzpicture}[>=stealth',shorten >=1pt,auto, semithick, node distance=4cm]
+
+    \fill[fill=green!10] (0,-1) rectangle ++(-0.5,3); 
+    \fill[pattern=north west lines] (0,-1) rectangle ++(-0.5,3); 
+    \draw[thick] (0,-1) -- (0,2);
+    \draw (-0.1,1) node(A) {};
+    \draw node(B) [unit, right of=A] {byte loader};
+    \draw node(C) [unit, right of=B] {lexatom loader};
+    \draw node(D) [unit, right of=C] {buffer};
+    \draw node(E) [lexer, right of=D] {\bf lexer};
+    \draw node(F) [right of=E]       {};
+    \draw node(G) [below of=F, node distance=8]       {};
+    \draw node(H) [below of=A, node distance=8]       {};
+
+    \path[->] (A) edge node{data}     (B) 
+              (B) edge node{bytes}    (C)
+              (C) edge node{lexatoms} (D)
+              (D) edge node{lexatoms} (E)
+              (E) edge node{tokens}   (F);
+
+    \path[->, dotted] (G) edge[bend left]  node{tell/seek}   (E);
+    \path[->, dotted] (E) edge[bend left]  node{set/get position} (D);
+    \path[->, dotted] (D) edge[bend left]  node{tell/seek/read}(C);
+    \path[->, dotted] (C) edge[bend left]  node{tell/seek/read}(B);
+    \path[->, dotted] (B) edge[bend left]  node{API specifics}(H);
+
+\end{tikzpicture}
+
+\end{document}

@@ -4,9 +4,18 @@
 #_____________________________________________________________________________
 for file in *-source.tex; do
     fileStem=${file%%-source.tex}
-    latex    $file                                            >& /dev/null
-    dvisvgm  $fileStem-source.dvi -o $fileStem.svg --no-fonts >& /dev/null
+    latex    $file                                      >& /dev/null
+    dvisvgm  ${file%.*}.dvi -o $fileStem.svg --no-fonts >& /dev/null
     echo "$(ls $file) -> $(ls $fileStem.svg)"
+done
+
+# For some files, 'dvisvgm' does not work properly, so: -> pdf -> svg
+for file in *-source-via-pdf.tex; do
+    fileStem=${file%%-source-via-pdf.tex}
+    latex    $file                           >& /dev/null
+    dvipdf   ${file%.*}.dvi                  >& /dev/null
+    pdf2svg  ${file%.*}.pdf $fileStem.svg    >& /dev/null
+    echo "$(ls $file) -> ${file%.*} -> $(ls $fileStem.svg)"
 done
 
 rm *.aux *.dvi *.log

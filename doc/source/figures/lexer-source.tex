@@ -1,0 +1,25 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{positioning, arrows}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,
+                    semithick, node distance=3cm]
+
+    \draw node(A) []             {lexatoms};
+    \draw node(B) [draw, thick, right of=A, minimum width=2cm, rounded corners] {\bf lexer};
+    \draw node(C) [right of=B] {tokens};
+
+    \path (A) edge (B);
+    \path (B) edge (C);
+            
+\end{tikzpicture}
+
+\end{document}

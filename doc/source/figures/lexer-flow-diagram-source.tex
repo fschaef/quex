@@ -1,0 +1,67 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{positioning, arrows, shapes.geometric, shapes.multipart}
+
+\tikzset{
+    io/.style={trapezium,
+               fill=magenta!10,
+               trapezium right angle=110,
+               trapezium left angle=70,
+               draw=magenta},
+    term/.style={rectangle,
+               rounded corners,
+               fill=blue!10,
+               draw=blue},
+    op/.style={rectangle,
+               fill=orange!10,
+               draw=orange},
+    cond/.style={diamond,
+                 aspect=2,
+                 inner sep=2pt,
+                 fill=green!10,
+                 draw=green}
+}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=1.5cm,
+                    semithick]
+
+    \node[op]                                              (A) {position $\leftarrow$ p\_begin};
+    \node[io, below of=A]                                  (B) {lexatom $\leftarrow$ input(position) };
+    \node[op, below of=B,thick, align=center]              (C) {\bf DFA state transition \\ on lexatom};
+    \node[cond, below of=C, node distance=2cm, align=center] (D) {lexatom\\refused?};
+    \node[op, right of=B, node distance=6cm]               (E) {position $\leftarrow$ next(position)};
+    \node[op, below of=D, node distance=2cm, align=left]   (F) {p\_end $\leftarrow$position\\
+                                                               lexeme $\leftarrow$ from p\_begin to p\_end};
+    \node[io, below of=F]                                  (G) {output(matching pattern, lexeme)};
+    \node[op, left of=A, node distance=6cm]                (H) {p\_begin $\leftarrow$ p\_end};
+    \node[cond, below of=G, node distance=2cm, align=center] (I) {end of\\stream?};
+    \node[term, above of=A]                                (start) {START};
+    \node[term, below of=I, node distance=2cm]             (end)   {END};
+    
+
+    \path[->] (A) edge (B) 
+              (B) edge (C)
+              (C) edge (D)
+              (D) edge node{end of step} (F)
+              (F) edge (G)
+              (H) edge (A)
+              (G) edge (I)
+              (start) edge (A)
+              (I) edge node{end of analysis} (end);
+
+    \draw[->] (D) -- node[above]{no} ++(6cm,0) -- (E);
+    \draw[->] (I) -- node[above]{no} ++(-6cm,0) -- (H);
+    \draw[->] (E) -- (B);
+             
+            
+\end{tikzpicture}
+
+\end{document}

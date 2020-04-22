@@ -1,0 +1,30 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{automata, positioning, arrows}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    every state/.style={thick, fill=gray!10},initial text=$ $,
+                    semithick]
+
+  \node[initial, state]   (F)              {$0$};
+  \node[state]            (G) [right of=F] {$1$};
+  \node[state]            (H) [right of=G] {$2$};
+  \node[state]            (I) [right of=H] {$3$};
+  \node[state, accepting] (J) [right of=I] {$4$};
+                                           
+  \path (F) edge [above] node{0xF0} (G);
+  \path (G) edge [above] node{0x93} (H);
+  \path (H) edge [above] node{0x8A} (I);
+  \path (I) edge [above] node{0x9D} (J);
+            
+\end{tikzpicture}
+
+\end{document}

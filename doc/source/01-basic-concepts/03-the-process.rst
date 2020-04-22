@@ -116,12 +116,21 @@ directly to a lexer, however, when other encodings are applied some type of
 conversion might be necessary. To seamlessly cope with conversions and
 decryption, data is loaded through customizable converters, here call *lexatom
 loaders*.  Lexatom loaders fill the buffer of a lexer on which it runs its
-analysis. In Quex, byte loaders and lexatom loaders interact closely. This
+analysis. The setup to load data as lexatoms into a buffer is depicted in 
+:numref:`fig:basic-concepts-the-process-input`.
+
+.. _fig:basic-concepts-the-process-input:
+
+.. figure:: ../figures/input-stream-chain.pdf
+   :align: center
+
+   Input provision from API abstraction to lexatoms.
+
+In Quex, byte loaders and lexatom loaders interact closely. This
 makes it possible to navigate on lexatom level in the input stream. The
 navigation commands *tell position* and *seek position* are translated internally
 into operations on translation buffers and low-level interfaces.
 
-TODO: Picture
 
 For example, a token may carry the meaning 'plus operator' with no further
 information, it may carry the meaning 'function' together with the name of the

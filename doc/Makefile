@@ -36,10 +36,13 @@ it: html latex
 	mv build/quex-doc-html-$(DATE).tbz .
 	mv build/latex/quex-doc-$(DATE).pdf .
 
+somePictures:
+    cd source/figures; bash tikz2svg.sh
+
 clean:
 	-rm -rf build/*
 
-html:
+html: somePictures
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) build/html
 	@echo
 	@echo "Build finished. The HTML pages are in build/html."
@@ -74,7 +77,7 @@ qthelp:
 	@echo "To view the help file:"
 	@echo "# assistant -collectionFile build/qthelp/Quex.qhc"
 
-latex:
+latex: somePictures
 	$(SPHINXBUILD) -b latex $(ALLSPHINXOPTS) build/latex
 	@echo
 	@echo "Build finished; the LaTeX files are in build/latex."
