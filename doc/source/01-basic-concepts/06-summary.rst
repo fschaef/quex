@@ -7,21 +7,19 @@
 Summary
 =======
 
-This section showed a *state machine* based approach for lexical
-analysis of sequential data streams. A lexer signalizes when conditions are met
-in a sequential data stream that identify a pattern. The triggering events in
-the state machine that guided to the signalizing state are called *lexatoms*.
-The sequence of lexatoms that is called *lexeme*.
+Here, the chapter of coffee and cookies comes to an end.  It was paying homage to
+lexical structures and their importance for civilization and cooperating
+organisms. It provided a rationale for the application of sequential data
+streams and the use of state machines for interpretation.  This chapter
+should provide intellectual comfort to the reader and,
+hopefully, spark some interest in the subject of lexical analysis. To
+properly understand this subject, presenting the concept of a DFA
+(deterministic finite automaton) was indispensable.  The term 'lexatom' has
+been introduced to reflect the multitude of events that may trigger DFA
+state transitions. After a definition of a set of basic terms, the procedure how lexatom
+streams are translated into token streams has been explained. Finally, the
+action steps were discussed, which are necessary to accomplish a
+functioning lexical analyzer.
 
-For the sake of computational efficiency lexatoms are stored in a buffer.  The
-buffer loading process in two steps, namely *byte loading* and *lexatom
-loading*, has been shown to provide maximum flexibility with respect to the
-choice of input source and encoding. Lexical analysis has been described
-as the process of generating *tokens* from a sequential data stream.  The
-concept of a *mode* has been introduced as the basic means to describe a
-lexer's behavior. 
 
-talks about lexical analysis and views it in a wider context of communication.
-It elaborates on the concept of a *pattern* and *pattern matching*. It then
-explains how *state machines* can be applied to implement lexical analysis.
 

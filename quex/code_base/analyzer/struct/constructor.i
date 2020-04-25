@@ -44,9 +44,9 @@ QUEX_INLINE void   QUEX_NAME(Asserts_construct)();
 
 $$<std-lib>--------------------------------------------------------------------
 QUEX_INLINE void
-QUEX_NAME(from_file_name)(QUEX_TYPE_ANALYZER*     me,
-                          const char*             FileName, 
-                          QUEX_GNAME_LIB(Converter)*   converter /* = 0 */)
+QUEX_NAME(from_file_name)(QUEX_TYPE_ANALYZER*         me,
+                          const char*                 FileName, 
+                          QUEX_GNAME_LIB(Converter)*  converter /* = 0 */)
 {
     QUEX_GNAME_LIB(ByteLoader)*   new_byte_loader;
 

@@ -89,13 +89,13 @@ int Calc_yylex(YYSTYPE *yylval, struct Calc_lexer_tag *qlex)
 
 	qlex->receive(qlex, &token);
 
-    if( ! token ) {
+    if( ! token || qlex->error_code != E_Error_None ) {
         return TKN_TERMINATION;
     }
 	else if( token->id == TKN_NUM )
 	{
-		yylval->str = (char*)malloc((size_t)(strlen((char*)token->text)+1));
-        memcpy((void*)yylval->str, (void*)token->text, (size_t)(strlen((char*)token->text) + 1));
+        yylval->str = (const char*)(token->text);  // Take over token's text
+        token->text = &Calc_lexer_LexemeNull;      // Destructor won't free 'LexemeNull'
 	}
 	return (int)token->id;
 }

@@ -9,60 +9,105 @@
 Work Stages
 ===========
 
-The implementation of a lexical analyzer requires two major steps. First, the
-interpretation behavior must be designed. The design description is coded in
-``.qx`` files.  Second, after Quex has generated the engine, some code in the
-target programming language must be written to run the lexical analyzer.
+The implementation of a lexical analyzer requires two major steps.  First, the
+lexical analysis needs to be specified. Second, the particular environment for
+its application must be prepared. Section :ref:`sec:make-it-main` showed the
+simplicity of the process. This section pinpoints the required actions in general.
 
-The core design of a lexical analyzer happens in modes that define its
-overall behavior. In modes, patterns and events are related to the
-actions which they trigger. The starting mode defines the initial language
-which the lexer understands. The following enumeration lists further design
-elements for more sophisticated customizations.
+.. describe:: Specification of lexical analysis
 
-* A ``define`` section can be used to build patterns from smaller patterns
-  and to abstract complicated patterns by names. 
+   Lexical analysis requires a mapping from patterns to tokens.
+   One might also specify what regions in the input stream to
+   skip, e.g. because they are 'white space' or comments.  Also, a
+   customized the token class and the according token ids can be provided.  In
+   the example of section :ref:`sec:make-it-main`, a lexer was specified with the file
+   ``tiny.qx`` and the content as shown below.
+   
+   .. code-block:: cpp 
+      :caption: Example lexer specification in file ``tiny.qx``.
+   
+       token { OP_EQUAL; NUMBER; IDENTIFIER; }
+   
+       mode ONE_AND_ONLY
+       {   
+           <<EOF>>     => QUEX_TKN_TERMINATION;
+   
+           [ \t\r\n]+  {}  
+           [0-9]+      => QUEX_TKN_NUMBER(Lexeme);
+           [_a-zA-Z]+  => QUEX_TKN_IDENTIFIER(Lexeme);
+       }   
 
-* Several commands in the ``define`` section may be used to verify and 
-  investigate intermediate results of regular expressions.
 
-* Configuration of optional line and column number counting behavior.
+.. describe:: Preparation of the application environment
 
-* Optional indentation based block detection (off-side rule).
+   1. Build system setup: The procedure to compile the lexer specification 
+      and link it with application code must be defined. In a Makefile, this
+      may look like the following.
+   
+      .. code-block:: Makefile
+      
+        engine.o:  tiny.qx
+            quex -i tiny.qx -o tiny    # output => subdirectory './tiny'
+            g++ -c tiny/tiny.cpp -I. -o engine.o
+   
+        application: engine.o
+            g++ application.o engine.o -o application
+   
+      The first target ``engine.o`` generates new lexer code as soon as ``tiny.qx``
+      changes. It also compiles it into the according object file. Assumed, that
+      the application's object file is also generated somewhere, the ``application``
+      can be built by linking it with the engine's object file.
+     
+   2. Byte loaders and lexatom loaders *(optional)*: If the Standard IO-library 
+      is not avaible and/or the input is encoded, then customized byte loaders
+      and lexatom loaders need to be constructed. Practically in C/C++, this
+      means, that pointers to those classes need to be passed to the lexer's
+      constructor. 
+   
+      .. code-block:: cpp
+   
+         quex_ByteLoader* byte_loader     = quex_ByteLoader_POSIX_new(socket_fd);
+         size_t           bit_per_lexatom = sizeof(CLexer_lexatom_t)<<3;
+         quex_Converter*  lexatom_loader  = quex_Converter_IConv_new(bit_per_lexatom, 
+                                                                     "UTF8", NULL);
+   
+         CLexer lexer = CLexer::from_ByteLoader(byte_loader, lexatom_loader);
+   
+   3. Token reception: A framework to receive tokens and abort upon termination
+      must be implemented. If, for example, in a Bison generated parser the 
+      according function to receive tokens, ``CMyParser_yylex()``, might look 
+      like the following.
+   
+      .. code-block:: cpp
+   
+         int CMyParser_yylex(YYSTYPE* yylval, CLexer* qlex)
+         {
+             Token* token = NULL;
+   
+             qlex->receive(qlex, &token);
+   
+             if( ! token || qlex->error_code != E_ErrorNone ) {
+                 return QUEX_TKN_TERMINATION;
+             }
+             else {
+                 // Take over ownership over the token's content (not copy)
+                 yylval->str = (const char*)token->text; 
+                 // Token destructor won't free 'LexemeNull'
+                 token->text = &CLexer_LexemeNull;       
+                 return token->id;
+             }
+         }
 
-* Explicit definition of token identifiers.
+      Taking-over ownership over a token's content instead of copying it is
+      crucial for performance. As in the above example, a token's member need
+      to be assigned with a signal value (here ``CLexer_LexemeNull``) which
+      prevents the token's destructor from de-allocating what is pointed to by
+      its member, because it is owned by someone else.
 
-* Optional customized token class/struct definition.
-
-* Code fragments to be pasted into the lexer class/struct, or its 
-  memento class/struct, the general header, or along with the implementation.
-
-With a given lexer design in ``.qx`` files, Quex can generate an engine for a
-given target programming language. This engine can then be applied and code
-must be written to initiate and run it. The code to run a lexical analyzer
-must implement the following steps.
-
-* Include headers must be specified to announce the lexer's name and its
-  related data structures.
-
-* The input procedure must be designed in terms of a *byte loader* and a
-  *lexatom loader*. Alternatively, one might rely on the standard file input
-  procedure that comes along with the programming language.
-
-* The lexer's constructor is called.
-
-* The repeated call to the lexer's ``.receive()`` function delivers a 
-  stream of tokens to be treated.
-
-* When a *termination token* arrives or the *error flag* is raised, the
-  analysis stops and no further calls to ``.receive()`` take place.
-
-* The lexer is destructed.
-
-All that remains is to call a compiler and a linker to translate this code into
-a lexer application or a library. The demo directories, that come along with
-Quex, contain a set of complete examples encompassing the design, the
-implementation, the Makefiles, and input to check out the development
-process and play with functional lexer applications.  They are practical
-realizations of the abstract work stages mentioned above.
+With these work stages in mind, it is possible to estimate the effort of
+implementing a lexical analyzer.  For many applications, implementing a lexical
+analyzer, practically, means to adapt one of the examples which come along with
+the distribution of Quex. They already provide functional solutions and solve
+issues related to particular subjects. Detailed knowledge on lexical analyzer
+construction is provided in the chapters to come.
 

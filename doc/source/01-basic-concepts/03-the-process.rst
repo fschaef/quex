@@ -28,19 +28,19 @@ Practically, a token contains a *token identifier*, a scalar value which
 identifies its category of meaning. A token is the result of an analysis step
 as shown in :numref:`fig:basic-the-concept-dna-ggatcc`.  It shows how the DNA
 restriction sequence ``GGATCC`` is detected by means of a DFA.  The analysis
-step begins at position *start* in state 0. The nucleotide ``G`` at the first
-position triggers a transition to state 1. The input for the next transition
-comes from the subsequent position. This process continues until the second
-``C`` which causes a transition from state 5 to the acceptance state 6. The
-following ``T`` does not trigger any state transition, because state 6 has
-none. It is *refused*. The *end* position is set right before the ``T``.  The
-stretch from *start* to *end* constitutes the matching *lexeme*. The lexer, in
-this case prepares a token ``TKN_RESTRICTION_SEQ`` with the matching lexem
-``GGATCC``.  
+step begins at position *start* with the DFA in the initial state named 0. The
+nucleotide ``G`` at the first position triggers a transition to state 1. The
+input for the next transition comes from the subsequent position. This process
+continues until the second ``C`` which causes a transition from state 5 to the
+acceptance state 6. The following ``G`` does not trigger any state transition,
+because state 6 has none. It is *refused*. The *end* position is set
+right before the ``T``.  The stretch from *start* to *end*
+constitutes the matching *lexeme*. The lexer, in this case prepares
+a token ``TKN_RESTRICTION_SEQ`` with the matching lexem ``GGATCC``.  
 
 .. _fig:basic-the-concept-dna-ggatcc:
 
-.. figure:: ../figures/human-genome-section-with-ggatcc.svg
+.. figure:: ../figures/state-machine-dna-ggatcc.svg
    :scale: 60%
    :align: center
    

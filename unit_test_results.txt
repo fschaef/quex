@@ -525,7 +525,7 @@ demo/TEST                                                            <no date>
                               06-Include .............................[OK]
                               07-TrailingPostContext .................[OK]
                               08-DeletionAndPriorityMark .............[OK]
-                              09-WithBisonParser .....................[OK]
+                              09-WithBisonParser ...................[FAIL]
                               10-SocketsAndTerminal ..................[OK]
                               11-ManualBufferFilling .................[OK]
                               12-EngineEncoding ......................[OK]
@@ -533,10 +533,12 @@ demo/TEST                                                            <no date>
                               14-MultipleLexersSameToken .............[OK]
                               15-FuzzyMatch ..........................[OK]
                               16-OSAL-Embedded .......................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh _ 09-WithBisonParser
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -616,8 +618,8 @@ demo/C/TEST                                                          <no date>
  * 09-WithBisonParser:
 
     Linking Lexical Analysis to Bison Parser
-        09-WithBisonParser.sh asserts ................................[OK]
-                              no-asserts .............................[OK]
+        09-WithBisonParser.sh asserts ..............................[FAIL]
+                              no-asserts ...........................[FAIL]
 
  * 10-SocketsAndTerminal:
 
@@ -681,10 +683,13 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 09-WithBisonParser.sh _ asserts
+                               \__ no-asserts
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -1048,14 +1053,13 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py .............................[FAIL]
+        test-token_id_file-find_ids.py ...............................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
-    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -3685,11 +3689,11 @@ SUMMARY:
     Fails: N:  Verdict: Directory:                                                    
 
            241     [OK] TEST                                                          
-           60      [OK] demo/C/TEST                                                   
+        2  60    [FAIL] demo/C/TEST                                                   
         1  60    [FAIL] ..../Cpp/TEST                                                 
-           20      [OK] ..../TEST                                                     
+        1  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        2  11    [FAIL] ........../code/TEST                                          
+        1  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3749,11 +3753,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _       _____     _          
-    |  ___|_ _(_) |___  |_   _| __(_) ___ ___ 
-    | |_ / _` | | / __|   | || '__| |/ __/ _ \
-    |  _| (_| | | \__ \   | || |  | | (_|  __/
-    |_|  \__,_|_|_|___/   |_||_|  |_|\___\___|
+     _____     _ _          ____             
+    |  ___|_ _(_) |___     | ___|      __  __
+    | |_ / _` | | / __|    |___ \      \ \/ /
+    |  _| (_| | | \__ \     ___) |      >  < 
+    |_|  \__,_|_|_|___/    |____/      /_/\_\
                                                                    (1890 tests)
 
 ===============================================================================

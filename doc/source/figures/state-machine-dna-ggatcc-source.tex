@@ -9,12 +9,51 @@
 \usepackage{pgf}
 \usetikzlibrary{automata, positioning, arrows}
 
+\tikzset{
+    cell/.style={rectangle, draw, fill=blue!10,draw=blue, rounded corners, minimum width=0.6cm, minimum height=0.6cm, node distance=0.6cm},
+    none/.style={rectangle, node distance=0.6cm},
+    main/.style={rectangle, draw, fill=green!10,draw=green, rounded corners, minimum width=0.6cm, minimum height=0.6cm, node distance=0.6cm}
+}
+
 \begin{document}
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
                     every state/.style={thick, fill=gray!10},initial text=$ $,
                     semithick]
 
-  \node[initial, state]   (A)              {$0$};
+  \node[none]               (01) {.};
+  \node[none, right of=01]  (02) {.};
+  \node[cell, right of=02]  (03) {T};
+  \node[cell, right of=03]  (04) {T};
+  \node[cell, right of=04]  (05) {G};
+  \node[cell, right of=05]  (06) {T};
+  \node[cell, right of=06]  (07) {C};
+  \node[cell, right of=07]  (08) {A};
+  \node[cell, right of=08]  (09) {T};
+  \node[cell, right of=09]  (10) {G};
+
+  \node[main, right of=09]  (11) {\bf G};
+  \node[main, right of=10]  (12) {\bf G};
+  \node[main, right of=12]  (13) {\bf A};
+  \node[main, right of=13]  (14) {\bf T};
+  \node[main, right of=14]  (15) {\bf C};
+  \node[main, right of=15]  (16) {\bf C};
+
+  \node[cell, right of=16]  (17) {G};
+  \node[cell, right of=17]  (18) {G};
+  \node[cell, right of=18]  (19) {A};
+  \node[cell, right of=19]  (20) {T};
+  \node[cell, right of=20]  (21) {G};
+  \node[cell, right of=21]  (22) {T};
+  \node[cell, right of=22]  (23) {T};
+  \node[none, right of=23]  (24) {.};
+  \node[none, right of=24]  (25) {.};
+
+  \node[none, above of=11, node distance=1cm] (START) {start};
+  \draw[->,thick]          (START) -- (11);
+  \node[none, above of=17, node distance=1cm] (END)   {end};
+  \draw[->,thick]          (END)   -- (17);
+
+  \node[initial, state, below of=01, node distance=4cm]   (A)              {$0$};
   \node[state]            (B) [right of=A] {$1$};
   \node[state]            (C) [right of=B] {$2$};
   \node[state]            (D) [right of=C] {$3$};
@@ -22,12 +61,30 @@
   \node[state]            (F) [right of=E] {$5$};
   \node[state, accepting] (G) [right of=F] {$6$};
 
-  \path (A) edge [above] node{G} (B);
-  \path (B) edge [above] node{G} (C);
-  \path (C) edge [above] node{A} (D);
-  \path (D) edge [above] node{T} (E);
-  \path (E) edge [above] node{C} (F);
-  \path (F) edge [above] node{C} (G);
+  \path (A) edge [above] node(x1){G} (B);
+  \path (B) edge [above] node(x2){G} (C);
+  \path (C) edge [above] node(x3){A} (D);
+  \path (D) edge [above] node(x4){T} (E);
+  \path (E) edge [above] node(x5){C} (F);
+  \path (F) edge [above] node(x6){C} (G);
+
+  \node[none, below of=11, node distance=0.2cm]  (b11) {};
+  \node[none, below of=12, node distance=0.2cm]  (b12) {};
+  \node[none, below of=13, node distance=0.2cm]  (b13) {};
+  \node[none, below of=14, node distance=0.2cm]  (b14) {};
+  \node[none, below of=15, node distance=0.2cm]  (b15) {};
+  \node[none, below of=16, node distance=0.2cm]  (b16) {};
+  \node[none, below of=17, node distance=0.2cm]  (b17) {};
+
+  \node[none, above of=G, node distance=1.5cm]   (b18) {};
+
+  \draw[->, dotted] (b11) -- (x1);
+  \draw[->, dotted] (b12) -- (x2);
+  \draw[->, dotted] (b13) -- (x3);
+  \draw[->, dotted] (b14) -- (x4);
+  \draw[->, dotted] (b15) -- (x5);
+  \draw[->, dotted] (b16) -- (x6);
+  \draw[->, dotted] (b17) -- node{drop-out} (b18);
             
 \end{tikzpicture}
 

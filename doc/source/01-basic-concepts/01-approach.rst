@@ -11,17 +11,14 @@ Lexical Analysis
 
 .. General concept of lexical analysis.
 
-Lexical analysis :cite:`Hanks2013lexical` relates structure to meaning.
+Lexical analysis :cite:`Hanks2013lexical` relates *structure* to *meaning*.
 Structures as input to lexical analysis consist of distinguishable signalling
 elements. Cave paintings used pictures of creatures and tools as signalling
 elements. In Scripts letters play the role as signalling elements. The
 signalling elements of DNA are the nucleotide basis Adenin, Guanin, Cytosin,
-Thymin, and Uracil (A, G, C, T, and U).  Structures are modelled by an *author* to carry
-information. Meaning is the information which emerges from
-structures when it is observed by a concious observer, the *reader*.
-Lexical analysis is the first step in the process of interpretation.
-It detects signalling elements in structures and associates them
-with atomic meanings.
+Thymin, and Uracil (A, G, C, T, and U).  Lexical analysis is the
+first step in the process of interpretation.  It detects signalling
+elements in structures and associates them with atomic chunks of meaning.
 
 .. list-table:: 
 
@@ -55,8 +52,8 @@ reader.
 .. Information transfer = communication; Important for advancement => Lex is crucial
 
 Information transfer over space and time is called *communication*. To
-communicate a physical substance is modelled by an author and passed to its
-reader(s). Examples of physical substance are electromagentic waves, sounds of
+communicate a physical substance is modelled by an *author* and transported to its
+*reader*. Examples of physical substance are electromagentic waves, sounds of
 speech, gestures, pictures, letters on paper, or files on a hard drive
 Communication is the basis for *cooperation* of groups of organisms or
 components, such as bees in a beehive, an ant colony, human society, or

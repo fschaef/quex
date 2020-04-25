@@ -24,11 +24,6 @@ valgrind --log-file=$raw_log_file \
          --show-leak-kinds=all \
          "$@" 
 
-# echo "APP: $@"
-# echo "BEGIN: raw log file! _________________________________________"
-# cat $raw_log_file
-# echo "END: _________________________________________________________"
-
 # -- filter experiment results
 python3 $QUEX_PATH/TEST/show-valgrind.py $raw_log_file > $output_file
 rm $raw_log_file

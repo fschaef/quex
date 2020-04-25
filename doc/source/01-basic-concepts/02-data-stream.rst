@@ -15,27 +15,27 @@ graphical representation. The letter 'A', for example, was sent as its ASCII
 code *65* from the keyboard to the computer. String computations related
 to 'A' as *65*. It was stored as 65 on a storage device, and when it had to be
 displayed a *65* was written into a memory cell of the display chip. Naturally,
-lexical analyzers were described as running on 'letters'.
+lexical analyzers were described as running on letters.
 
 When data streams are encoded, then its elements are no longer letters. The term
-lexatom is used to distinguish was triggers state transitions from other
+lexatom is used to distinguish what triggers state transitions from other
 closely related concepts. This section provides definitions for surrounding 
 concepts-starting with characters and letters.
 
-Character [#f1]_\ :
-   A symbol, such as a letter or number, that represents information.
+Character:
+   A symbol, such as a letter or number, that represents information  [#f1]_\ .
 
-Letter [#f2]_\ :
+Letter:
    A symbol usually written or printed representing a speech sound and 
-   constituting a unit of an alphabet.
+   constituting a unit of an alphabet [#f2]_\ .
 
 Both concepts are very close to each other. In this text each term, 'letter'
 and 'character', shall carry the union of both meanings.  In Unicode, some
 graphical representations can be constructed out of more than one element, such
 as consonants and diacritics. On the other hand, ligatures combine some
-diacritics with letters, e.g. שּ (0xFB2D) for Hebrew 'sheen' with dagesh. Some
-code points even represent multiple letters as in ﬃ (0xFB03) for a compressed
-display of 'ffi' or ﷴ  (0xFDF4) for 'م', 'ح', 'م', 'د' (i.e.  'Muhammad') in
+diacritics with letters, e.g. שּ (*0xFB2D*) for Hebrew 'sheen' with dagesh. Some
+code points even represent multiple letters such as in ﬃ (*0xFB03*) for a compressed
+display of 'f', 'f', 'i' or ﷴ  (*0xFDF4*) for 'م', 'ح', 'م', 'د' (i.e.  'Muhammad') in
 Arabic. With such a broader scope, it cannot be assumed that lexatoms are
 letters or characters. More precise definitions are required to distinguish
 graphical representations and encodings.

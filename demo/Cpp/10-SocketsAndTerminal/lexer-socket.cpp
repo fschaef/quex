@@ -87,14 +87,12 @@ accept_and_lex(int listen_fd)
  * RETURNS: True, lexing successful.
  *          False, if an error occured or the 'BYE' token requests to stop.  */
 {
-
-
     int               connected_fd = accept(listen_fd, (struct sockaddr*)NULL ,NULL); 
     Lexer_Token*      token;
     Lexer*            qlex;
     bool              continue_f;
 #if defined(WITH_UTF8)
-    quex::Converter*  converter = new quex::Converter_IConv(sizeof(Lexer_lexatom_t)<<3, "UTF8", NULL);
+    quex::Converter*  converter = quex::Converter_IConv_new(sizeof(Lexer_lexatom_t)<<3, "UTF8", NULL);
 #   else
 #   define            converter NULL
 #endif
@@ -176,8 +174,6 @@ self_on_nothing(quex::ByteLoader*  me, size_t TryN, size_t RequiredToLoad)
  * RETURNS: 'false' in any case to mark the end of transmission.
  *                                                                           */
 { 
-
-
     int       error  = 0;
     socklen_t len    = sizeof (error);
     int       retval = getsockopt(((quex::ByteLoader_POSIX*)me)->fd, SOL_SOCKET, SO_ERROR, &error, &len);

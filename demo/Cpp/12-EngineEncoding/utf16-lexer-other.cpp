@@ -8,8 +8,6 @@ using namespace std;
 int 
 main(int argc, char** argv) 
 {        
-
-
     if( argc == 1 ) {
        printf("Required at least one argument: 'LE' or 'BE'.\n");
        return -1;
@@ -17,7 +15,7 @@ main(int argc, char** argv)
 
     bool                BigEndianF  = (strcmp(argv[1], "BE") == 0); 
     const char*         file_name   = BigEndianF ? "example-other-utf16be.txt" : "example-other-utf16le.txt";
-    quex::ByteLoader*   byte_loader = new quex::ByteLoader_FILE(file_name);
+    quex::ByteLoader*   byte_loader = quex::ByteLoader_FILE_new_from_file_name(file_name);
     UTF16Lex*           qlex;
     UTF16Lex_Token*     token;
 

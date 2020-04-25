@@ -1,69 +1,13 @@
-Setup:
-   mode:  file;
-   spec:  "example-feed-utf8.txt";
-   chunk: 5 [byte];
-   freq:  1 [chunks/millisec];
-
-flush: 5: [–°–æ–]
-flush: 5: [æ–±—â]
-flush: 5: [–µ–Ω–]
-flush: 5: [∏–µ –]
-flush: 5: [æ –∫–]
-flush: 5: [∏–ª–æ]
-flush: 5: [–±–∞–]
-flush: 5: [π—Ç –]
-flush: 5: [Ω–∞—á]
-flush: 5: [–∏–Ω–]
-flush: 5: [∞–µ—Ç]
-flush: 5: [—Å—è ]
-flush: 5: [—Å –æ]
-flush: 5: [–¥–Ω–]
-flush: 5: [æ–≥–æ]
-flush: 5: [ –±–∏]
-flush: 5: [—Ç–∞.]
-flush: 5: [
-
-ŒàŒ]
-flush: 5: [ΩŒ± Œ]
-flush: 5: [ºŒÆŒΩ]
-flush: 5: [œÖŒºŒ]
-flush: 5: [± ŒµŒ]
-flush: 5: [ΩœåœÇ]
-flush: 5: [ kilo]
-flush: 5: [byte ]
-flush: 5: [ŒæŒµŒ]
-flush: 5: [∫ŒπŒΩ]
-flush: 5: [Œ¨ Œº]
-flush: 5: [Œµ Œ≠]
-flush: 5: [ŒΩŒ± ]
-flush: 5: [ŒºœåŒ]
-flush: 5: [ΩŒø b]
-flush: 5: [it.
-
-]
-flush: 0: []
-<done>
-Setup:
-   mode:  string;
-   spec:  "bye";
-   chunk: 1 [byte];
-   freq:  10 [chunks/millisec];
-
-flush: 1: [b]
-flush: 1: [y]
-flush: 1: [e]
-flush: 1: []
-<done>
 ## Disable this message by compile option
 ##        '-DQUEX_OPTION_ASSERTS_WARNING_MESSAGE_DISABLED_EXT'
 ##
 ## Asserts activated! Lexical analyzer is 'paranoid'!
 ## => Even smallest misbehavior causes program exit.
-##    This helps to find subtile errors.
+##    This helps to find subtle errors.
 ##
 ## Note however: the paranoia is a heavy load on performance!
 ##
-## Disable asserts by '-DQUEX_OPTION_ASSERTS_EXT_DISABLED'
+## Disable asserts by '-DQUEX_OPTION_ASSERTS_DISABLED_EXT'
 ##
 ## Report any bug at
 ##        http://sourceforge.net/tracker/?group_id=168259&atid=846112
@@ -100,21 +44,74 @@ flush: 1: []
    Token: SOMETHING '.'
    Token: WHITESPACE '\n'
    Token: WHITESPACE '\n'
+   Token: <TERMINATION> ''
+<terminated>
+   Token: BYE 'bye'
+<terminated>
+Setup:
+   mode:  file;
+   spec:  "example-feed-utf8.txt";
+   chunk: 5 [byte];
+   freq:  1 [chunks/millisec];
+flush: 5: [–°–æ–]
+flush: 5: [æ–±—â]
+flush: 5: [–µ–Ω–]
+flush: 5: [∏–µ –]
+flush: 5: [æ –∫–]
+flush: 5: [∏–ª–æ]
+flush: 5: [–±–∞–]
+flush: 5: [π—Ç –]
+flush: 5: [Ω–∞—á]
+flush: 5: [–∏–Ω–]
+flush: 5: [∞–µ—Ç]
+flush: 5: [—Å—è ]
+flush: 5: [—Å –æ]
+flush: 5: [–¥–Ω–]
+flush: 5: [æ–≥–æ]
+flush: 5: [ –±–∏]
+flush: 5: [—Ç–∞.]
+flush: 5: [
+ŒàŒ]
+flush: 5: [ΩŒ± Œ]
+flush: 5: [ºŒÆŒΩ]
+flush: 5: [œÖŒºŒ]
+flush: 5: [± ŒµŒ]
+flush: 5: [ΩœåœÇ]
+flush: 5: [ kilo]
+flush: 5: [byte ]
+flush: 5: [ŒæŒµŒ]
+flush: 5: [∫ŒπŒΩ]
+flush: 5: [Œ¨ Œº]
+flush: 5: [Œµ Œ≠]
 ## Disable this message by compile option
 ##        '-DQUEX_OPTION_ASSERTS_WARNING_MESSAGE_DISABLED_EXT'
 ##
 ## Asserts activated! Lexical analyzer is 'paranoid'!
 ## => Even smallest misbehavior causes program exit.
-##    This helps to find subtile errors.
+##    This helps to find subtle errors.
 ##
 ## Note however: the paranoia is a heavy load on performance!
 ##
-## Disable asserts by '-DQUEX_OPTION_ASSERTS_EXT_DISABLED'
+## Disable asserts by '-DQUEX_OPTION_ASSERTS_DISABLED_EXT'
 ##
 ## Report any bug at
 ##        http://sourceforge.net/tracker/?group_id=168259&atid=846112
-   Token: <TERMINATION> ''
-<terminated>
-   Token: BYE 'bye'
-<terminated>
+flush: 5: [ŒΩŒ± ]
+flush: 5: [ŒºœåŒ]
+flush: 5: [ΩŒø b]
+flush: 5: [it.
+]
+flush: 0: []
+<done>
+
+Setup:
+   mode:  string;
+   spec:  "bye";
+   chunk: 1 [byte];
+   freq:  10 [chunks/millisec];
+flush: 1: [b]
+flush: 1: [y]
+flush: 1: [e]
+flush: 1: []
+<done>
 VALGRIND:   All heap blocks were freed -- no leaks are possible

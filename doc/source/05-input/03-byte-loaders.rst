@@ -105,6 +105,53 @@ with the current byte index. In other words, a byte loader is responsible
 for *data-loading* from an arbitrary input source and the according *input
 stream navigation*.
 
+By default, an attempt to read data is aborted when the input stream does not
+deliver data. However, class ``ByteLoader`` provides the member function
+pointer to handle repeated attempts, namely:
+
+.. code-block:: cpp
+
+   bool  (*on_nothing)(ByteLoader*, size_t TryN, size_t RequestedByteN);
+
+If this function pointer is set, a new attempt to read data is only done, if
+function returns ``true``. This is important, for example, when socket 
+connections are used for input, and errors need to be treated, as in the follwing
+example.
+
+.. code-block:: cpp
+
+    static bool  
+    self_on_nothing(ByteLoader*  me, size_t TryN, size_t RequestedByteN)
+    { 
+        int       error  = 0;
+        socklen_t len    = sizeof (error);
+        int       retval = getsockopt(((quex::ByteLoader_POSIX*)me)->fd, SOL_SOCKET, SO_ERROR, &error, &len);
+        (void)TryN; (void)RequiredToLoad;
+
+        if( retval ) {
+            // there was a problem getting the error code 
+            fprintf(stderr, "error getting socket error code: %s\n", strerror(retval));
+            return  false; // No new attempt to read data
+        }
+        else if( error ) {
+            // socket has a non zero error status 
+            fprintf(stderr, "socket error: %s\n", strerror(error));
+            return  false; // No new attempt to read data
+        }
+        else {
+            return false;
+        }
+    }
+
+This assumes, that the byte loader is a ``ByteLoader_POSIX``. After creation, the 
+byte loader the function pointer must be assigned, as follows.
+
+.. code-block:: cpp
+
+    if( socket_fd == -1 ) return; // Error accept() failed
+    quex::ByteLoader* byte_loader = quex::ByteLoader_POSIX_new(socket_fd);
+    byte_loader->on_nothing = self_on_nothing;
+
 ``ByteLoader_Monitor``
 ====================
 
