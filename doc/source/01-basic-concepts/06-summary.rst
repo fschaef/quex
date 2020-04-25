@@ -7,19 +7,19 @@
 Summary
 =======
 
-Here, the chapter of coffee and cookies comes to an end.  It was paying homage to
-lexical structures and their importance for civilization and cooperating
+Here, the chapter of coffee and cookies comes to an end.  It was paying homage
+to lexical structures and their importance for civilization and cooperating
 organisms. It provided a rationale for the application of sequential data
-streams and the use of state machines for interpretation.  This chapter
-should provide intellectual comfort to the reader and,
-hopefully, spark some interest in the subject of lexical analysis. To
-properly understand this subject, presenting the concept of a DFA
-(deterministic finite automaton) was indispensable.  The term 'lexatom' has
-been introduced to reflect the multitude of events that may trigger DFA
-state transitions. After a definition of a set of basic terms, the procedure how lexatom
-streams are translated into token streams has been explained. Finally, the
-action steps were discussed, which are necessary to accomplish a
-functioning lexical analyzer.
+streams and the use of state machines for interpretation.  This chapter should
+provide intellectual comfort to the reader and, hopefully, spark some interest
+in the subject of lexical analysis. To properly understand this subject,
+presenting the concept of a DFA (deterministic finite automaton) was
+indispensable.  The term 'lexatom' has been introduced to reflect the
+multitude of events that may trigger DFA state transitions. After a
+definition of a set of basic terms, the procedure how lexatom streams are
+translated into token streams has been explained. Finally, the action steps
+were discussed, which are necessary to accomplish a functioning lexical
+analyzer.
 
 
 

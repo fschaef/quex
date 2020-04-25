@@ -53,13 +53,13 @@ reader.
 
 Information transfer over space and time is called *communication*. To
 communicate a physical substance is modelled by an *author* and transported to its
-*reader*. Examples of physical substance are electromagentic waves, sounds of
+*reader*. Examples of physical substance are electromagnetic waves, sounds of
 speech, gestures, pictures, letters on paper, or files on a hard drive
 Communication is the basis for *cooperation* of groups of organisms or
 components, such as bees in a beehive, an ant colony, human society, or
 autonomous robots.  Consequently, the design of effective lexical structures
 and the implementation of lexical analysis is crucial for any kind of
-advancement to be achieved by coorporating entities.
+advancement to be achieved by cooperating entities.
 
 In the history of human civilization the introduction of new more efficient
 writing systems enacted dramatic turning points in cultural development
@@ -248,12 +248,9 @@ Match:
    The sequence of lexatoms that triggered the transitions from initial 
    state to acceptance state constitute the matching lexeme.
 
-This section was paying homage to lexical structures and their importance for
-civilization and cooperating organisms. It provided a rationale for the
-application of sequential data streams and the use of state machines for their
-interpretation. The intend of these briefings is to provide some intellectual
-comfort to the reader and, hopefully, to spark some interest in the subject of
-lexical analysis.
+With this basic understanding of lexical structures and their role in history
+and nature, the reader is now provided with a detailed view on the actual
+process of lexical analysis.
 
 .. rubric:: Footnotes
 

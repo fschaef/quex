@@ -4,6 +4,8 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+-- Discuss: Isolation of 'token content', i.e. copy reference, set signal not to delete member.
+
 -- QUEX_TYPE_TOKEN*  token_p()
 .. [#f1] Section :ref:`sec-token-stamping` discusses when line and column numbers 
    are required inside the token object.
