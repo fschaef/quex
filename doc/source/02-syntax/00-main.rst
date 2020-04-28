@@ -8,11 +8,20 @@
 Syntax
 ******
 
-Quex generates lexers based on a formal input language.  In the first section,
-those keywords are introduced which separate the input into main sections. Two
-small sections discuss the number format and token-identifier definitions. Two
-particular entities, namely *modes* and *tokens*, are presented in great detail
-in later chapters.  
+Quex generates lexers based on specifications expressed in formal input
+language. This chapter discusses the subjects below.
+
+* :ref:`sec:basic-concepts-approach`: what are lexical structures
+  what is the approach to interpret them? 
+  
+* :ref:`sec:basic-concepts-data-stream`: what is a 'lexatom' and what are
+  the surrounding concepts and terms? 
+
+* :ref:`sec:basic-concepts-the-process`: how does lexical analysis process data
+  and what is a 'token'?
+
+* :ref:`sec:basic-concepts-work-stages`: how can one build a lexical analyzer?
+
 
 .. toctree::
 

@@ -94,34 +94,10 @@ def _parse_section(fh, position, section_name, mode_prep_prep_db, CustomizedToke
          -- 'token { ... }'       => define token ids
          -- 'token_type { ... }'  => define a customized token type
     """ 
-    # End of File is supposed to be reached when trying to read a new section. 
-    # => end-of-file catcher does not encompass the beginning.
-
-    error.verify_word_in_list(section_name, blackboard.all_section_title_list, 
-                              "Unknown quex section '%s'" % section_name, fh)
-
-    if section_name in list(blackboard.fragment_db.keys()):
-        element_name = blackboard.fragment_db[section_name]
-        fragment     = code_fragment.parse(fh, section_name, AllowBriefTokenSenderF=False)        
-        blackboard.__dict__[element_name] = fragment
+    if not _check_section_name(section_name, fh):
         return
 
-    elif section_name == "init":
-        error.log("Section 'init' is no longer supported.\n"
-                  "Keyword 'constructor' is provided instead.\n"
-                  "Use 'destructor' to define destructor code.\n", fh)
-
-    elif section_name == "repeated_token":
-        error.log("Section 'repeated_token' is no longer supported.\n"
-                  "specify '\\repeatable' after a token definition in section 'token' to\n"
-                  "to allow implicit repetitions of its kind.\n"
-                  "\n"
-                  "EXAMPLE: token {\n"
-                  "            TOKEN_A = 4711 \\repeatable;\n"
-                  "            TOKEN_B        \\repeatable;\n"
-                  "         }\n", fh)
-
-    elif section_name == "start":
+    if section_name == "start":
         mode_name = parse_identifier_assignment(fh)
         if mode_name == "":
             error.log("Missing mode_name after 'start ='", fh)
@@ -265,6 +241,33 @@ def _token_consistency_check():
         hint = " (possibly specify '--token-repetition-n-member-name')"
     error.log("Token with option '\\repeatable' defined, but current token class does not\n"
               "support implicit token repetition%s." % hint, token_db.token_repetition_source_reference_example)
+
+def _check_section_name(section_name, fh):
+    error.verify_word_in_list(section_name, blackboard.all_section_title_list, 
+                              "Unknown quex section '%s'" % section_name, fh)
+
+    if section_name in list(blackboard.fragment_db.keys()):
+        element_name = blackboard.fragment_db[section_name]
+        fragment     = code_fragment.parse(fh, section_name, AllowBriefTokenSenderF=False)        
+        blackboard.__dict__[element_name] = fragment
+        return False
+
+    elif section_name == "init":
+        error.log("Section 'init' is no longer supported.\n"
+                  "Keyword 'constructor' is provided instead.\n"
+                  "Use 'destructor' to define destructor code.\n", fh)
+
+    elif section_name == "repeated_token":
+        error.log("Section 'repeated_token' is no longer supported.\n"
+                  "specify '\\repeatable' after a token definition in section 'token' to\n"
+                  "to allow implicit repetitions of its kind.\n"
+                  "\n"
+                  "EXAMPLE: token {\n"
+                  "            TOKEN_A = 4711 \\repeatable;\n"
+                  "            TOKEN_B        \\repeatable;\n"
+                  "         }\n", fh)
+
+    return True
 
 def _check_stream_issues(fh):
     position = fh.tell()

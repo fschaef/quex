@@ -249,8 +249,8 @@ Match:
    state to acceptance state constitute the matching lexeme.
 
 With this basic understanding of lexical structures and their role in history
-and nature, the reader is now provided with a detailed view on the actual
-process of lexical analysis.
+and nature, the following sections provide with a detailed view on the actual
+process of lexical analysis.  
 
 .. rubric:: Footnotes
 

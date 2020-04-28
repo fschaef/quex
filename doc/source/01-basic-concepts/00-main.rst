@@ -10,24 +10,23 @@
 Coffee & Cookies
 ****************
 
-This chapter introduces concepts and terminology. It can be read in a relaxed
-manner with coffee and cookies. The following questions will be dealt with:
+This chapter provides background information on lexical structures, introduces
+basic concepts and sheds some light on the process of lexical analysis and how
+it is implemented. The following questions will be dealt with:
 
-* :ref:`sec:basic-concepts-approach`: what is the meaning of lexical analysis
-  in a wider context and how can it be implemented by automated systems? 
+* :ref:`sec:basic-concepts-approach`: what are lexical structures
+  what is the approach to interpret them? 
   
-* :ref:`sec:basic-concepts-data-stream`: what are basic terms of lexical analysis
-  and how does a data stream relate to a lexical analyzer engine? 
+* :ref:`sec:basic-concepts-data-stream`: what is a 'lexatom' and what are
+  the surrounding concepts and terms? 
 
 * :ref:`sec:basic-concepts-the-process`: how does lexical analysis process data
   and what is a 'token'?
 
 * :ref:`sec:basic-concepts-work-stages`: how can one build a lexical analyzer?
 
-While it provides useful background information on all related topics, it does
-not deal with functional details.  Throughout the text, the portmanteau
-'*lexer*' shall stand for 'lexical analyzer', that is the engine that performs
-the analysis.  
+These sections do not focus on essential functional details.  They can be read
+in a relaxed manner with coffee and cookies.  
 
 .. toctree::
    :hidden:

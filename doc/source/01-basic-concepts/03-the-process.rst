@@ -10,7 +10,10 @@ The Process
 ===========
 
 The input to lexical analysis is a lexatom sequence and its output are atomic
-chunks of meaning, so called tokens :numref:`fig:basic-concetps-the-process-lexer`. 
+chunks of meaning, so called tokens
+:numref:`fig:basic-concetps-the-process-lexer`.  In the following, the
+portmanteau '*lexer*' shall stand for 'lexical analyzer', that is the engine
+that performs the analysis.  
 
 .. _fig:basic-concetps-the-process-lexer:
 

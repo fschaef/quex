@@ -69,8 +69,8 @@ Code Unit:
     A code unit is the size of an element of an encoded representation 
     of a code point depending on a given encoding [#f4]_. 
 
-For a lexer that runs on Unicode, the lexatoms consist of a sequence of code
-points.  If the lexer runs directly on an encoding, then the lexatoms are the
+For a lexical analyzer that runs on Unicode, the lexatoms consist of a sequence of code
+points.  If the lexical analyzer runs directly on an encoding, then the lexatoms are the
 instance of the related code units that constitute the code points. This is
 shown in :numref:`basic-concetps-data-stream-lexatom-explanation` showing three
 different DFAs to detect the Hieroglyph P002. The top DFA runs on Unicode code

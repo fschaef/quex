@@ -4,73 +4,139 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-.. _sec:top-level:
+.. _sec:syntax-top-level:
 
 Main Sections
 =============
 
-The main sections of a lexer specification are the following:
+There are three categories of sections which define a lexical analyzer:
 
-    * The behavior of the lexical analyzer in terms of modes.
+    * Sections that define *behavior* of the lexical analyzer.
 
-    * The token class and token identifiers.
+    * Optional sections that define a *token class* and *token identifiers*.
 
-    * The lexical analyzer class and its memento. 
+    * Optional sections that adapt the *lexical analyzer class* and its *memento*. 
 
-A particular type of sections are those that consist of solely of user
-code to be pasted into the generated code. Such sections are marked in the
-following by::
+These categories circumscribe the top-level sections in a Quex source file. Every
+top-level section is identified by its ``section_name`` followed by content 
+in curly braces, as shown below. 
 
-       section-name {
-           (user code)
-       }
+.. code-block:: cpp
 
-Where ``section-name`` represent the describe section name. 
+    section-name {
+        ...
+    }
 
-.. _sec:top-level-configuration:
+.. _sec:syntax-top-level-behavior:
 
 Behavior
-########
+--------
 
-The key sections to describe a lexer's behavior are ``start``,  ``mode``, and
-``define``. These elements are described below.
+A lexer's behavior is controlled by its *mode*.  In that sense, it is similar
+to a human's mood [#f1]_, it only differs in that a lexer's mode is *distinct*
+for a given point in time.  A mode determines the interpreted language in terms
+of a mappings from patterns to actions. Changes in interpreting language are
+reflected by changes of modes.  Syntactically, the behavior of a lexer is
+defined by means of the sections ``mode`` and ``define``. The initial mode
+is specified by the assignment 
 
-.. data:: start = mode_name;
+.. code-block:: cpp
 
-   This command determines the mode with name ``mode_name`` to be the initial
-   mode.  Whenever the lexer starts the first time, includes another file, or
-   resets, then it is setup into this mode.
+     start = NAME;
 
-.. data:: mode
+where ``start`` is a top-level keyword and ``NAME`` is the name of the intended
+initial mode with which the interpretation shall start.  If there is only one
+mode, this statement is unnecessary.
 
-   This keyword opens a section to define a lexer mode.  The precise syntax of
-   a mode is defined in a dedicated chapter (namely :ref:`sec:modes`). The
-   following fragment provides a rough impression. 
-   
-The following fragment shows the scheme of a mode definition.
+Mode
+^^^^
 
-   .. code-block:: cpp
+The top-level keyword ``mode`` signalizes the beginning of a mode definition.
+The following exemplary shows the scheme for a such a definition.
 
-      mode mode-name : 
-           base-mode-1 base-mode-2 ...
-           <tag-1> <tag-2> ...
-      {
-           pattern-1    action-1
-           incidence-1  incidence-handler-1
-           incidence-2  incidence-handler-2
-           ...
-           pattern-2    action-2
-           pattern-3    action-3
-           ...
-      }
+.. code-block:: cpp
 
-The identifier following keyword ``mode`` names the mode.  Optional base modes
-and additional options, or 'tags', can be specified after a colon. A base mode
-list consists of a list of one or more white space separated names. Optional
-tags are bracketed in ``<`` and ``>`` brackets. The section in curly brackets
-which follows is mandatory. It defines pattern-action pairs and incidence
-handlers. Patterns need to be described as regular expressions following the
-POSIX Standard [#f1] (section :reg:`sec:regular-expressions`). 
+  mode NAME {
+       PATTERN_1    ACTION_1
+       PATTERN_2    ACTION_2
+       ...
+       on_EVENT_1   EVENT_HANDLER_1
+       on_EVENT_2   EVENT_HANDLER_2
+  }
+
+The identifier ``NAME`` specifies the name by which it is referred. The content
+of a mode definition consists of a list of pairs of patterns and the related
+action to be performed upon match. Also events such as 'end-of-file' may be
+associated with event handlers. The behavior of a mode, however, can be 
+customized with some more detail, if the mode's ``NAME`` is followed by
+a colon, as shown below.
+
+.. code-block:: cpp
+
+    mode NAME : BASE_A, BASE_B, BASE_C
+                <tag-1> <tag-2> {
+          ...
+    }
+
+The names following the ``:`` are names of base mode. A mode inherits all
+pattern action pairs and event handlers from its base modes. Mode inheritance,
+is a means of behavioral composition. For example, a mode may be
+defined to handle the events of 'failure' and 'end-of-stream'.  For all
+other modes to behave uniformly with this respect, is is sufficient to
+inherit this particular mode.  Tags are bracketed in ``<`` and ``>`` brackets. 
+Tags are used to control line and column numbering behavior
+and other things.  The code fragment below provides
+an impression of a full-fledged lexer mode named ``STRING``.
+
+.. code-block:: cpp
+
+    mode STRING : END_OF_FILE <entry: PROGRAM> <exit: PROGRAM>
+    {
+        on_entry   { string_clear(); }
+        on_exit    { self.send_string(QUEX_TKN_STRING, string_get()); }
+
+        "\\\\""    { string_add(Lexeme); }
+        "\\\\"     { string_add(Lexeme); } 
+        "\""       { self.enter_mode(&self, PROGRAM); RETURN; }
+
+        on_failure {
+            string_add(Lexeme);
+            self.error_code_clear_this(&self, E_Error_OnFailure);
+        }
+    }
+
+Mode ``STRING`` is derived from mode ``END_OF_FILE`` which, supposedly, has the
+task to handle the end-of-file event. ``STRING`` shall 'eat' the content of
+sections in double quotes. The tags ``entry`` and ``exit`` restrict the
+transitions from and to this mode. Mode ``STRING``, as defined here, is only
+accessible from mode ``PROGRAM``.  Supposedly, ``STRING`` is entered when
+``PROGRAM`` detects an opening quote and it is left, when it detects a closing
+double quote. The remaining pattern-action pairs and event handlers implement a
+string accumulation and deal with escaped double quotes and backslashes.
+
+The definition of large patterns can add a significant amount of visual noise.
+A mode proliferated with visual noise can hardly make its behavior transparent.
+Consider, for example, the following definition for Latin, Thai, Arabic, and
+Devanagari numbers.
+
+.. code-block:: cpp
+
+    ([0-9]+".")?[0-9]+|([:intersection(\P{Block=Arabic},[X660-X6D0]):]+".")?[:intersection(\P{Block=Arabic},[X660-X6D0]):]+|([:intersection(\P{Script=Thai},\G{Nd}):]+".")?[:intersection(\P{Script=Thai},\G{Nd}):]+|([:intersection(\P{Script=Devanagari},\G{Nd}):]+".")?[:intersection(\P{Script=Devanagari},\G{Nd}):]+ => QUEX_TKN_NUMBER(Lexeme);
+
+It is clearly impossible for an unaltered human being to comprise the meaning of
+this expression [#f3b]_. Moreover, errors can hardly be detected. The next section
+explains how to build those expressions hierarchically and finally come
+up with a shorthand ``NUMBER``, so that the above rule can be expressed as
+
+.. code-block:: cpp
+
+   {NUMBER} => QUEX_TKN_NUMBER(Lexeme);
+
+A detailed discussion of modes and their syntax is presented in chapter
+:ref:`sec:modes`.
+
+Definitions
+^^^^^^^^^^^
 
 .. data:: define
 
@@ -82,62 +148,102 @@ POSIX Standard [#f1] (section :reg:`sec:regular-expressions`).
           ...
       }
 
-The ``define`` keyword is followed by a section in curly brackets.  In this
-section *plain replacement shorthands* and *macros* may be defined.  A 
-shorthand in a define section has the following syntax.
+The ``define`` keyword is followed by a section in curly brackets. The purpose
+of this section is to define handy shorthands for patterns to be used in mode
+definitions. To achieve this, the instructions below are provided.
 
-.. code-block:: cpp
+* ``NAME``: shorthand definition.
 
-  PATTERN_NAME  regular-expression
+* ``\macro``: macro definition.
 
-Once defined, the shorthand can be expanded in any ``define`` section or
-any ``mode`` by surrounding the name with curly brackets, i.e.::
+* ``\run``: running sample data on a DFA.
+          
+* ``\plot``: Plotting a DFA.
 
-  {MY_PATTERN}
+The following paragraphs discuss their use. The most essential part of a define
+section are shorthand definitions. Those are the output to be used later. An
+``NAME`` can be anything starting with letters and continuing with
+letters or numbers plus or the underscore. Formally, a shorthand
+is defined by::
 
-expands to a regular expression that has been associated with ``MY_PATTERN``.
-A macro is defined similarly, relying on the keyword ``\macro`` as shown 
-below.::
+    NAME    RE 
 
-   \macro MACRO_NAME(type_0 arg_0 [, type_n arg_n]+):
-          regular-expression
+where ``RE`` is a regular expression.  Whenever the ``NAME`` appears in
+curly brackets, it is replaced by the regular expression ``RE``. This can be
+used to define hierarchies of shorthands, for example::
 
-The argument list may be a comma-separated list of argument definitions
-where type and name of an argument is separated by whitespace. Possible
-types are ``dfa`` for a deterministic finite automaton, i.e. a state
-machine, ``set`` for a character set, and ``integer`` for an integer [#f2]_.
-Multiple arguments can be listed separated by comma [#f3]_.  Macro arguments
-are expanded in the same way as shorthands are expanded, i.e. by surrounding
-their names in curly brackets.  For example, the macro::
+   DIGIT  [0-9]
+   FLOAT  {DIGIT}+(.{DIGIT}*)
 
-  \macro PRUNE(set CHARSET, set RANGE):
-         \Intersection{{CHARSET} {RANGE}}
+defines first the shorthand ``DIGIT`` and based on that the shorthand for a
+floating point number ``FLOAT``. It consists of some digits possibly followed
+by a dot and more digits.  A macro is similar to a shorthand, only that it
+receives arguments. It can be defined by the ``\macro`` instruction:\ ::
 
-helps to prune any character set ``CHARSET`` to a given range ``RANGE``.
-``\Intersection`` is a Quex command that computes, well, the intersection of
-two DFAs (section :ref:`sec-dfa-algebra`).  Again, a macro expansion is like a
-shorthand expansion, only that the arguments to be passed are placed as
-white-space-separated list before the closing curly bracket, i.e.::
+   \macro NAME(TYPE0 ARG0[, TYPEn ARGn]+): RE
 
-  {PRUNE \P{Script=Latin} [\X0-\XFF]}
+where ``NAME`` specifies the macro's name. A comma-separated list
+of arguments is passed in brackets [#f3]_. Each argument is specified with
+its ``TYPE`` and its name.  Possible types are 
 
-delivers a character set that contains all latin letters below 255. The
-expression ``\P{Script=Latin}`` aquires from the internal Unicode database
-the set of all characters with the Unicode property ``Script=Latin``
-(section :ref:`sec-unicode-properties`).
+ * ``dfa`` for a deterministic finite automaton, i.e. a state machine, 
+           or a regular expression,
+ * ``set`` for a character set, and 
+ * ``integer`` for an integer [#f2]_.
+
+The ``RE`` is the regular expression in which the arguments may
+be expanded.  Arguments act like a shorthand inside the macro's ``RE``. 
+For example, the macro::
+
+    \macro FLOAT(set DIGIT): {DIGIT}+(.{DIGIT}*)
+
+expands what is passed as first argument named ``DIGIT`` inside the regular
+expression ``{DIGIT}+(.{DIGIT}*)``.  Macros are expanded the similarly to
+shorthands, only that arguments are passed inside the curly brackets and are
+separated by whitespace, i.e. formally::
+
+        {NAME ARG0 [ARGn]+}
+
+If, for example, a floating point number must be expressed in more than
+one number system. then the following macro helps.::
+
+       \macro FLOAT(set DIGIT): {DIGIT}+(.{DIGIT}*)
+
+It can be used conveniently to define Latin, Arabic and Thai floating point
+numbers.::
+
+       LATIN_FLOAT   {FLOAT [0-9]}
+       ARABIC_FLOAT  {FLOAT [۰-۹]}
+       THAI_FLOAT    {FLOAT [\X0E50-\X0E59]}
+
+
+A tool to prune the lexatom range of regular expressions may be the
+following macro::
+
+  \macro PRUNE(dfa DFA, set RANGE):
+         \Intersection{{DFA} {RANGE}+}
+
+For example, the regular expression of a function name, relying on unicode
+properties ``ID_Start`` and ``ID_Continue``, may be specified as::
+
+  FUNCTION   \P{ID_Start}\P{ID_Continue}*
+
+where ``\P`` acquires a Unicode property. In order to restrict function 
+names to code points below *0xFFFF*, the ``PRUNE`` macro can give a hand.
+
+  FUNCTION   {PRUNE  \P{ID_Start}\P{ID_Continue}*  [\X0000-\XFFFF]}
+
+Using macros and shorthands in mode definitions makes pattern-action pairs more
+transparent. Moreover, the hierarchical construction of patterns based on
+understandable sub-patterns is essential for a robust design--divide and
+conquer [#f4]_!  The remaining commands ``\plot`` and ``\run`` support the
+development and verification of regular expressions.
 
 .. note::
 
    Pattern names, themselves, do not enter any name space of the generated
    source code.  They are only known inside the sections ``mode`` and
    ``define``.
-
-Regular expressions tend to get lengthy, complex, and hard to read.  The
-limited ability of humans to reflect on complex issues
-:cite:`Marois2005capacity` implies that error error-proneness increases with
-complexity.  Thus, the reduction of patterns into meaningful sub-patterns is
-essential for a robust design. Use macros and shorthands to divide and
-conquer [#f4]_! 
 
 .. data:: \plot ['(' flags ')'] shorthand-name or file-name expression
 
@@ -244,8 +350,10 @@ idea.
 Following this strict approach supports the separation of *pattern
 definition* and *pattern matching behavior*. 
 
+.. _sec:syntax-top-level-token:
+
 Token
-#####
+-----
 
 The token is the essential output of lexical analysis. As shown below, 
 the sections ``token``, ``token_type``, and ``repeated_token`` are used
@@ -304,10 +412,10 @@ command line using the option ``--external-token-id-file``. An external
 token class can be specified by ``--external-token-class``.
 
 
-.. _sec:top-level-paste:
+.. _sec:syntax-top-level-class-and-memento:
 
 Lexer Class
-###########
+-----------
 
 A lexical analyzer is generated as a ``class`` in C++ or a ``struct`` in C. 
 While C has no classes, the implementation mimics object oriented behavior.
@@ -404,6 +512,7 @@ The sections used to configure customized memento handling upon inclusion and
 return from inclusion are the following. Lexer's which are not user-extended do
 not require any customized memento handling.
 
+
 .. data:: memento { (user code) }
 
    Content of this section is pasted into the definition of the generated
@@ -449,11 +558,45 @@ not require any customized memento handling.
 
    ``self``: Reference to the lexical analyzer object.
 
+Summary
+-------
+
+This is a table
+
+.. _tab:syntax-top-level-summary:
+
+.. table:: Top-level commands and what the define.
+
+   ====================== =================================================
+   Name                   Role
+   ====================== =================================================
+   ``start = ...;``       Defines the initial mode for analysis.
+   ``mode { }``           Mode definition.
+   ``define { }``         Pattern definition.
+                      
+   ``header { }``         Code to be pasted at lexer's file head.
+   ``footer { }``         Code to be pasted at lexer's file end.
+   ``body { }``           Additional content to the lexer's class.
+   ``constructor { }``    Additional code to the lexer's constructor.
+   ``reset { }``          Additional code to the lexer's reset function.
+   ``destructor { }``     Additional code to the lexer's destructor.
+   ``print { }``          A print function to print a lexer's content.
+                      
+   ``memento { }``        Additional content for a lexer's memento.
+   ``memento_pack { }``   Code to be executed when a memento is packed.
+   ``memento_unpack { }`` Code to be executed when a memento is unpacked.
+                      
+   ``token { }``          Definition of token identifiers.
+   ``token_type { }``     Definition of a token class.
+   ====================== =================================================
+
+The end.
+
 .. rubric:: Footnotes
 
-.. [#f1] Quex's regular expressions extend the POSIX regular expressions by queries 
-         for unicode properties :ref:`sec:re-unicode-properties` and regular expression 
-         algebra :ref:`sec:pattern`.
+.. [#f1] The funny analogy between people's moods and modes is 
+         adapted from Donald Knuth's TexBook :cite:`Knuth1986texbook`,
+         in his introduction to chapter 13.
 
 .. [#f2] Argument types let Quex verify constraints at the time of the macro call, 
          rather when arguments are actually used somewhere down the call tree. The 
@@ -461,12 +604,15 @@ not require any customized memento handling.
 
 .. [#f3] A macro with no arguments is functionally equivalent to a shorthand.
 
-.. [#f4] The latin paradigm of 'divide et impera', indeed, shows very useful in
-         engineering, namely the reduction of systems into well-defined smaller 
-         subsystems of low complexity. Once the containment of all small-complexity 
-         subsystems is maintained, the larger system can be controlled. Nevertheless,
-         the author wishes to express his extreme disdain towards its political 
-         implementation. The strategy of breaking up existing powers into smaller
-         groups causing rivalries and dispute has caused a tremendous amount of
-         bloudshed around the world :cite:`Xypolia2016`.        
+.. [#f3b] The limited ability of humans to reflect on complex issues
+         :cite:`Marois2005capacity` implies that error error-proneness increases with
+         complexity.  
+
+.. [#f4] In engineering, the latin proverb 'divide et impera' shows very useful.
+         It implies that controlability is based on the reduction of a system into 
+         smaller subsystems of containable complexity. However, the author 
+         of the present text whishes to express his aversion to its political 
+         application.  Throughout human history, the breaking apart of historically 
+         grown systems of power has may times caused tremendous bloudshed 
+         :cite:`Xypolia2016`.        
          
