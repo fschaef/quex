@@ -1,0 +1,7 @@
+-- Running Quex
+-- View Result
+./Lexer
+-- Compile with C++17 rules
+-- View Result
+Lexer.o
+-- Cleaning

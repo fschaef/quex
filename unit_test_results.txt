@@ -155,6 +155,8 @@ TEST                                                                 <no date>
         feature-3038088.sh ...........................................[OK]
     3039173 On Mismatch: abort()
         feature-3039173.sh ...........................................[OK]
+    305 run command fails in special case
+        bug-305.sh ...................................................[OK]
     3082041 0.52.4 Buffer Memory Size not Accepted
         bug-3082041.sh ...............................................[OK]
     3102035 0.55.1 Weird Setup causes Duplicate State Label
@@ -182,6 +184,8 @@ TEST                                                                 <no date>
 
     303 Quex generates header that includes itself without guard
         bug-303.sh ...................................................[OK]
+    304 ISO C++17 does not allow 'register' storage class spec
+        bug-304.sh ...................................................[OK]
 
  * jmarsik:
 
@@ -3679,7 +3683,7 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           241     [OK] TEST                                                          
+           243     [OK] TEST                                                          
            60      [OK] demo/C/TEST                                                   
            60      [OK] ..../Cpp/TEST                                                 
            20      [OK] ..../TEST                                                     
@@ -3749,6 +3753,6 @@ SUMMARY:
    | | | | | | | ' // _ \| '__| '__/ _ \/ __| __|  | |
    | |_| | | | | . \ (_) | |  | | |  __/ (__| |_   |_|
     \___/|_|_| |_|\_\___/|_|  |_|  \___|\___|\__|  (_)
-                                                                   (1890 tests)
+                                                                   (1892 tests)
 
 ===============================================================================

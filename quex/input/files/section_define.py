@@ -188,37 +188,7 @@ def _parse_run(fh):
                     "This would result in an infinite number of test sequences.",
                     fh)
 
-    def _plug(PlugPositions, PlugSettings, Sequence):
-        result = [x for x in Sequence] # Clone 'Sequence'
-        for i in PlugPositions:
-            result[i] = PlugSettings[i]
-        return result
-
-    def _expand(RawTestSequence):
-        fine_raw_sequence = []
-        for step in RawTestSequence:
-            if step.has_size_one(): value = step.get_the_only_element()
-            else:                   value = None
-            fine_raw_sequence.append(value)
-
-        plug_positions = [
-            i for i, step in enumerate(fine_raw_sequence) if step is None
-        ]
-        if not plug_positions:
-            yield fine_raw_sequence
-            return
-
-        plug_setting_db = [
-            RawTestSequence[i].get_number_list() for i in plug_positions
-        ]
-        for plug_settings in iterator_N_slots_with_setting_db(plug_setting_db):
-            yield _plug(plug_positions, plug_settings, fine_raw_sequence)
-
-    test_sequence_list = []
-    for raw_sequence in [p for p in tsql_dfa.iterable_paths(1)]:
-        test_sequence_with_NumberSet = [step[1] for step in raw_sequence[1:]]
-        for test_sequence in _expand(test_sequence_with_NumberSet):
-            test_sequence_list.append(test_sequence)
+    test_sequence_list = _get_run_test_sequence_list(tsql_dfa)
 
     error.note("run on '%s'" % dfa_string, sr)
     error.note(" ", sr)
@@ -227,6 +197,48 @@ def _parse_run(fh):
     error.note(" ", sr)
     error.note("run <terminated>", sr)
     return None, None
+
+def _get_run_test_sequence_list(tsql_dfa):
+    def _plug(PlugPositions, PlugSettings, LexatomSequence):
+        result = list(LexatomSequence) # Clone 'LexatomSequence'
+        for i, value in zip(PlugPositions, PlugSettings):
+            result[i] = value
+        return result
+
+    def _expand(NumberSetSequence):
+        """Expand a sequence of number sets to sequences of single lexatoms."""
+        def _one_or_None(step):
+            if step.has_size_one(): return step.get_the_only_element()
+            else:                   return None
+
+        lexatom_sequence = [ _one_or_None(step) for step in NumberSetSequence ]
+        if None not in lexatom_sequence:
+            # If all elements of the sequence are of 'size = one number', then
+            # then nothing has to be expanded.
+            yield lexatom_sequence
+            return
+
+        # Positions where there is more than one alternative, because
+        # the NumberSet's size is greater than 1.
+        plug_positions = [
+            i for i, step in enumerate(lexatom_sequence) if step is None
+        ]
+        plug_setting_db = [
+            NumberSetSequence[i].get_number_list() for i in plug_positions
+        ]
+        for plug_settings in iterator_N_slots_with_setting_db(plug_setting_db):
+            # Plug the number settings into the 'open' positions of the 
+            # lexatom sequence
+            yield _plug(plug_positions, plug_settings, lexatom_sequence)
+
+    result = []
+    for path in [p for p in tsql_dfa.iterable_paths(1)]:
+        number_set_sequence = [step[1] for step in path[1:]]
+        result.extend([
+            lexatom_sequence 
+            for lexatom_sequence in _expand(number_set_sequence)
+        ])
+    return result
 
 def _perform_run(dfa, TestSeq, sr):
     """Print test sequence, step along and show where acceptance
