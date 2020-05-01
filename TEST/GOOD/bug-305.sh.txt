@@ -1,0 +1,11 @@
+mini.qx:3:: run on '{NAMESPACE}'
+mini.qx:3::  
+mini.qx:3::   |s|t|d| |:|:|
+mini.qx:3::               A
+mini.qx:3::   |s|t|d|:|1|
+mini.qx:3::         A   ^
+mini.qx:3::   |s|t|d|:|:|
+mini.qx:3::             A
+mini.qx:3::  
+mini.qx:3:: run <terminated>
+command line: Missing mode definition in input files.

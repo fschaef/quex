@@ -1,0 +1,4 @@
+define {
+   NAMESPACE ([a-z]+|"::"|[ \t\n]+)+
+   \run {NAMESPACE} "std::"|"std ::"|"std:1"
+}
