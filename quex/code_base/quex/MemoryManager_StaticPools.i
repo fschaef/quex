@@ -242,9 +242,9 @@ quex_strlcpy(char* dst, const char* src, size_t siz)
      * copyright notice and this permission notice appear in all copies.      *
      *________________________________________________________________________*/
 
-    register char *d = dst;
-    register const char *s = src;
-    register size_t n = siz;
+    char *d = dst;
+    const char *s = src;
+    size_t n = siz;
 
     /* Copy as many bytes as will fit */
     if (n != 0 && --n != 0) {
