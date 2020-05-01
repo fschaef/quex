@@ -120,7 +120,7 @@ def _parse_plot(fh):
 
     txt = dfa.get_graphviz_string(NormalizeF=True, Option=Option)
 
-    fh = open_file_or_die(file_name, "wb")
+    fh = open_file_or_die(file_name, "w", Encoding="utf-8")
     fh.write(txt)
     fh.close()
 

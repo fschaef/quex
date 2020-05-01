@@ -172,8 +172,10 @@ where ``RE`` is a regular expression.  Whenever the ``NAME`` appears in
 curly brackets, it is replaced by the regular expression ``RE``. This can be
 used to define hierarchies of shorthands, for example::
 
-   DIGIT  [0-9]
-   FLOAT  {DIGIT}+(.{DIGIT}*)
+   define {
+      DIGIT  [0-9]
+      FLOAT  {DIGIT}+(.{DIGIT}*)
+   }
 
 defines first the shorthand ``DIGIT`` and based on that the shorthand for a
 floating point number ``FLOAT``. It consists of some digits possibly followed
@@ -186,8 +188,7 @@ where ``NAME`` specifies the macro's name. A comma-separated list
 of arguments is passed in brackets [#f3]_. Each argument is specified with
 its ``TYPE`` and its name.  Possible types are 
 
- * ``dfa`` for a deterministic finite automaton, i.e. a state machine, 
-           or a regular expression,
+ * ``dfa`` for a deterministic finite automaton, i.e. a state machine, or a regular expression, This may also be used to pass a string.
  * ``set`` for a character set, and 
  * ``integer`` for an integer [#f2]_.
 
@@ -195,71 +196,70 @@ The ``RE`` is the regular expression in which the arguments may
 be expanded.  Arguments act like a shorthand inside the macro's ``RE``. 
 For example, the macro::
 
-    \macro FLOAT(set DIGIT): {DIGIT}+(.{DIGIT}*)
+    \macro FLOAT(set DIGIT): {DIGIT}+("."{DIGIT}*)
 
 expands what is passed as first argument named ``DIGIT`` inside the regular
-expression ``{DIGIT}+(.{DIGIT}*)``.  Macros are expanded the similarly to
-shorthands, only that arguments are passed inside the curly brackets and are
-separated by whitespace, i.e. formally::
+expression ``{DIGIT}+("."{DIGIT}*)``.  Macros are expanded the like shorthands,
+namely by surrounding curly brackets. When arguments are passed,
+they are separated by whitespace, i.e.  formally::
 
         {NAME ARG0 [ARGn]+}
 
-If, for example, a floating point number must be expressed in more than
-one number system. then the following macro helps.::
+A macros call implements construction rule for regular expression very
+concisely. Instead of defining a float number regular expression explicitly for
+different scripts, the aforementioned macro ``FLOAT`` may be used.  For
+convinience, let the ``SEPERATOR`` argument customize the separator between the
+whole number part and the fractional part.  The ``FLOAT`` macro can then be used
+conveniently to define English, German, Arabic and Thai floating point numbers,
+as shown below. 
 
-       \macro FLOAT(set DIGIT): {DIGIT}+(.{DIGIT}*)
+.. code-block:: cpp
 
-It can be used conveniently to define Latin, Arabic and Thai floating point
-numbers.::
+    define {
+       \macro FLOAT(set DIGIT, dfa SEPERATOR): {DIGIT}+({SEPERATOR}{DIGIT}*)
 
-       LATIN_FLOAT   {FLOAT [0-9]}
-       ARABIC_FLOAT  {FLOAT [۰-۹]}
-       THAI_FLOAT    {FLOAT [\X0E50-\X0E59]}
-
-
-A tool to prune the lexatom range of regular expressions may be the
-following macro::
-
-  \macro PRUNE(dfa DFA, set RANGE):
-         \Intersection{{DFA} {RANGE}+}
-
-For example, the regular expression of a function name, relying on unicode
-properties ``ID_Start`` and ``ID_Continue``, may be specified as::
-
-  FUNCTION   \P{ID_Start}\P{ID_Continue}*
-
-where ``\P`` acquires a Unicode property. In order to restrict function 
-names to code points below *0xFFFF*, the ``PRUNE`` macro can give a hand.
-
-  FUNCTION   {PRUNE  \P{ID_Start}\P{ID_Continue}*  [\X0000-\XFFFF]}
-
-Using macros and shorthands in mode definitions makes pattern-action pairs more
-transparent. Moreover, the hierarchical construction of patterns based on
-understandable sub-patterns is essential for a robust design--divide and
-conquer [#f4]_!  The remaining commands ``\plot`` and ``\run`` support the
-development and verification of regular expressions.
+       //                   DIGIT:          SEPARATOR:
+       ENGLISH_FLOAT {FLOAT [0-9]           "."  /* Decimal dot   */}
+       GERMAN_FLOAT  {FLOAT [0-9]           ","  /* German comma  */}
+       ARABIC_FLOAT  {FLOAT [۰-۹]           "،"  /* Arabic comma  */}
+       THAI_FLOAT    {FLOAT [\X0E50-\X0E59] "."  /* Decimal dot   */}
+    }
 
 .. note::
 
-   Pattern names, themselves, do not enter any name space of the generated
-   source code.  They are only known inside the sections ``mode`` and
-   ``define``.
+   Names of shorthands and macros do not enter any name space in the 
+   generated source code.  They are only available inside the sections 
+   top-level sections ``mode`` and ``define``.
 
-.. data:: \plot ['(' flags ')'] shorthand-name or file-name expression
+Using macros and shorthands in mode definitions makes pattern-action pairs more
+transparent. Moreover, the hierarchical construction of patterns based on
+understandable sub-patterns is essential for a robust design--following the
+paradigm of 'divide and conquer' [#f4]_!  The remaining commands ``\plot`` and
+``\run`` support the development and verification of regular expressions.
 
-   Writes a state machine graph to a file in Graphviz format
-   :cite:`Ellson2001graphviz`.
+The command ``\plot`` may be used to visualize results of regular expressions.
+It comes in two flavors: 
 
-The ``\plot`` may be used to visualize results of regular expressions. It
-comes in two flavors. When no flag is set, or if the ``e`` flag is set,
-then it takes the name of a shorthand, and writes the according graph 
-into a file with its name suffixed by ``.dot``. For example,
+.. data:: \plot ['(' [e] [FLAGS]* ')'] SHORTHAND
+
+   When no flag or the ``e`` flag is specified, the ``\plot`` command expands 
+   the ``SHORTHAND`` and writes the according state machine graph
+   into a file named ``SHORTHAND.dot``.
+
+.. data:: \plot '(' f [FLAGS]* ')' FILE-NAME RE
+
+   If the ``f`` flag is specified, the ``\plot`` command writes a state machine 
+   graph of the regular expression ``RE`` to a file ``FILE-NAME`` in Graphviz 
+   format :cite:`Ellson2001graphviz`.
+
+This allows to see quickly the state machine graph of a regular expression's DFA.
+For example the definition of the pattern ``FRUIT`` can be plotted as shown below.
 
 .. code-block:: cpp
 
    define {
-      MINE   abc
-      \plot  MINE
+      FRUIT  apple|pineapple|guapple|pitaya
+      \plot  FRUIT
    }
 
 plots the state machine implemting the match of ``abc`` into the file
@@ -269,12 +269,27 @@ expects a *file name* followed by an *expression* to plot. For example,
 .. code-block:: cpp
 
    define {
-      MINE     abc
-      \plot(f) MINE.dot {MINE}
+      FRUIT    apple|pineapple|guapple|pitaya
+      \plot(f) FRUIT.dot {FRUIT}
    }
 
-does the exact same thing as the aforementioned example. The flags of the
-``\plot`` given in table :ref:`tab_flags_of_plot_command`.
+does the exact same thing as the aforementioned example. The resulting
+graph can be produces with the ``dot`` tool of the Graphviz package. That is,
+given the content above in a file ``test.qx``, the following commands
+produce what is shown in figure :ref:`fig:syntax-top-level-section-define-FRUIT`\ ::
+
+    > quex -i test.qx 
+    > dot FRUIT.dot -Tsvg
+
+.. _fig:syntax-top-level-section-define-FRUIT:
+
+.. figure:: ../figures/section-define-FRUIT.svg
+   :scale: 60%
+   :align: center
+   
+   Example plot of a regular expression's DFA.
+
+The flags of the ``\plot`` given in table :ref:`tab_flags_of_plot_command`.
 
 .. _tab_flags_of_plot_command:
 
@@ -293,31 +308,32 @@ does the exact same thing as the aforementioned example. The flags of the
 For investigation of a patterns matching behavior, the ``\run`` command
 may be used.
 
-.. data:: \run dfa test-seq-re
+.. data:: \run RE TEST-RE
     
-       Runs all test sequences derived from ``test-seq-re`` on the given
-       ``dfa`` and prints the termination state to the standard output.  An
-       ``A`` represents the position where acceptance occurred, the ``^``
-       denotes the furthest position that the analyzer went.
+This commands considers all lexemes that match the regular expression ``TEST-RE`` 
+as input sequences to a DFA derived from the regular expression ``RE``. For
+example,::
 
-Multiple test sequences can be specified conveniently in regular expression for
-as the second argument to the ``\run`` command. The set of test sequences
-consists of all paths that may be taken through the specified regular
-rexpresion's DFA. The following code fragment investigates a pattern that
-can carry an arbitrary repetition of letters and double-colons.
+       \run [a-z]+   h[ae]llo
 
-.. code-block::cpp
+The expression ``h[ae]llo`` matches ``hello`` and ``hallo``. So the ``\run``
+command feeds the string ``"hello"`` in one run to the DFA derived from
+``[a-z]+``.  For the second run it feeds the string ``"hallo"``.  The output
+of the run command is printed to the standard output. Below, is the example
+of a regular expression for a namespace defition.
+
+.. code-block:: cpp
 
     define {
-       X        ([a-z]|::)+
-       \run {X} "foo:12"|"bar!"
+       NAMESPACE ([a-z]+|"::"|[ \t\n]+)+
+       \run {NAMESPACE} "std"[ ]?"::"
     }
 
-The ``\run`` command takes an expansion of ``X`` as first argument. This is
-the DFA on which the test sequences will be applied. The second argument is
-a regular expression of a DFA that contains two sequences, namely ``foo:12``
-and ``bar!``. Those are the sequences to be run on ``{X}``. The result to be
-seen on the screen is the following.
+The ``\run`` command takes an expansion of ``NAMESPACE`` as the
+the DFA on which the test sequences will be applied. The second argument
+defines the two test sequence ``std::`` and ``std ::``. That is, the 
+second contains an additional whitespace.  The result to be
+seen on the screen is the following.::
 
     example.qx:4:: run on '{X}'
     example.qx:4::
@@ -328,6 +344,12 @@ seen on the screen is the following.
     example.qx:4::         A   ^
     example.qx:4::
     example.qx:4:: run <terminated>
+
+    It then runs all input sequences the DFA and 
+    and prints the termination state to the standard output.  An
+    ``A`` represents the position where acceptance occurred, the ``^``
+    denotes the furthest position that the analyzer went.
+
 
 The matching of ``bar!`` ended right after the ``r`` since the ``!`` is not a
 repeatable element. However, with ``foo:12``, the lexer need to step until the
@@ -612,7 +634,7 @@ The end.
          It implies that controlability is based on the reduction of a system into 
          smaller subsystems of containable complexity. However, the author 
          of the present text whishes to express his aversion to its political 
-         application.  Throughout human history, the breaking apart of historically 
-         grown systems of power has may times caused tremendous bloudshed 
-         :cite:`Xypolia2016`.        
+         application :cite:`Machiavelli2008prince`.  Throughout human history, 
+         the breaking apart of historically grown systems of power has caused 
+         tremendous bloudshed :cite:`Xypolia2016`.        
          

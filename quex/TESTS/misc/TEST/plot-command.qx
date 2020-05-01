@@ -4,13 +4,13 @@ define {
     Xd a
     Xc a
     \plot (f)  tmp-f.dot  {X}
-    \plot(fh) tmp-fh.dot {X}
-    \plot (fc)tmp-fc.dot {X}
+    \plot(fh)  tmp-fh.dot {X}
+    \plot (fc) tmp-fc.dot {X}
     \plot (fd) tmp-fd.dot {X}
 
     \plot      X
-    \plot (sh)Xh
-    \plot(sd) Xd
-    \plot(sc)Xc
+    \plot (sh) Xh
+    \plot(sd)  Xd
+    \plot(sc)  Xc
 }
 mode X { keyword_list (i) { X } }
