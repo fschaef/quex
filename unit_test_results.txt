@@ -182,6 +182,8 @@ TEST                                                                 <no date>
 
     303 Quex generates header that includes itself without guard
         bug-303.sh ...................................................[OK]
+    304 ISO C++17 does not allow 'register' storage class spec
+        bug-304.sh ...................................................[OK]
 
  * jmarsik:
 
@@ -3679,7 +3681,7 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           241     [OK] TEST                                                          
+           242     [OK] TEST                                                          
            60      [OK] demo/C/TEST                                                   
            60      [OK] ..../Cpp/TEST                                                 
            20      [OK] ..../TEST                                                     
@@ -3749,6 +3751,6 @@ SUMMARY:
    | | | | | | | ' // _ \| '__| '__/ _ \/ __| __|  | |
    | |_| | | | | . \ (_) | |  | | |  __/ (__| |_   |_|
     \___/|_|_| |_|\_\___/|_|  |_|  \___|\___|\__|  (_)
-                                                                   (1890 tests)
+                                                                   (1891 tests)
 
 ===============================================================================
