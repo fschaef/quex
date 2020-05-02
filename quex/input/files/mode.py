@@ -60,7 +60,8 @@ def parse(fh, mode_prep_prep_db):
         error.log("missing ':' or '{' after mode '%s'" % mode_name, fh)
 
     if dummy == ":":
-        _parse_option_list(new_mode, fh)
+        new_mode.direct_base_mode_name_list = _parse_base_mode_list(fh)
+        _parse_option_list(fh, new_mode)
 
     # (*) read in pattern-action pairs and events
     while not check(fh, "}"): 
@@ -145,26 +146,15 @@ def __determine_initial_mode(ModePrepDb):
     else:
         blackboard.initial_mode = CodeUser(first_candidate.name, SourceReference=first_candidate.sr)
 
-def _parse_option_list(new_mode, fh):
-    position = fh.tell()
-    try:  
-        # ':' => inherited modes/option_db follow
-        skip_whitespace(fh)
-        _parse_base_mode_list(fh, new_mode)
-        while mode_option.parse(fh, new_mode):
-            pass
-
-    except EndOfStreamException:
-        error.error_eof("mode '%s'." % new_mode.name, fh, position)
-
-def _parse_base_mode_list(fh, new_mode):
+def _parse_base_mode_list(fh):
     """RETURNS: List of names of direct base modes.
 
     Deeper base modes need to be determined from reflecting a mode
     hierarchie.
     """
-    result_list = []
-    trailing_comma_f    = False
+    skip_whitespace(fh)
+    result_list      = []
+    trailing_comma_f = False
     while 1 + 1 == 2:
         pos = fh.tell()
         if   check(fh, "{"): fh.seek(pos); break
@@ -179,12 +169,18 @@ def _parse_base_mode_list(fh, new_mode):
         if not check(fh, ","): break
         trailing_comma_f = True
 
-
     if trailing_comma_f:
         error.warning("Trailing ',' after base mode '%s'." % result_list[-1], fh) 
         
     _check_against_old_syntax_of_base_mode_definitions(fh, result_list)
-    new_mode.direct_base_mode_name_list = result_list
+    return result_list
+
+def _parse_option_list(fh, new_mode):
+    while 1 + 1 == 2:
+        sr = SourceRef.from_FileHandle(fh)
+        identifier, setting = mode_option.parse(fh, new_mode)
+        if identifier is None: break
+        new_mode.option_db.enter(identifier, setting, sr, new_mode.name)
 
 def _parse_pattern_action_pair(new_mode, fh):
     skip_whitespace(fh)

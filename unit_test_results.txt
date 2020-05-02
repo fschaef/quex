@@ -156,7 +156,7 @@ TEST                                                                 <no date>
     3039173 On Mismatch: abort()
         feature-3039173.sh ...........................................[OK]
     305 run command fails in special case
-        bug-305.sh ...................................................[OK]
+        bug-305.sh .................................................[FAIL]
     3082041 0.52.4 Buffer Memory Size not Accepted
         bug-3082041.sh ...............................................[OK]
     3102035 0.55.1 Weird Setup causes Duplicate State Label
@@ -341,7 +341,7 @@ TEST                                                                 <no date>
  * sbellon:
 
     265 Modification time change on input file.
-        bug-265.sh ...................................................[OK]
+        bug-265.sh .................................................[FAIL]
     3524729 0.62.4 token_type distinct members cause overloading error
         bug-3524729.sh ...............................................[OK]
     3538026 Handling of spurious transition in PathWalkerState
@@ -409,7 +409,7 @@ TEST                                                                 <no date>
     1905768 0.22.9 doesn't create analyzer function for event only modes
         bug-1905768.sh ...............................................[OK]
     1908092 0.23.5 uses --token-class without --token-class-file
-        bug-1908092.sh ...............................................[OK]
+        bug-1908092.sh .............................................[FAIL]
     1908436 0.23.6 rule precedence reversed for identical patterns
         bug-1908436.sh ...............................................[OK]
     1935701 0.24.7 buffer handling size mismatch
@@ -500,10 +500,14 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-305.sh
+    [FAIL] bug-265.sh
+    [FAIL] bug-1908092.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -801,8 +805,8 @@ demo/Cpp/TEST                                                        <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
-                             no-asserts ............................[FAIL]
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ..............................[OK]
 
  * 14-MultipleLexersSameToken:
 
@@ -820,7 +824,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ...................................[NO OUTPUT]
+        16-OSAL-Embedded.sh ..........................................[OK]
 
  * demo/006:
 
@@ -838,8 +842,7 @@ demo/Cpp/TEST                                                        <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] 13-MultipleLexers.sh _ no-asserts
-    [FAIL] 16-OSAL-Embedded.sh
+    [FAIL] 13-MultipleLexers.sh _ asserts
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1042,7 +1045,7 @@ quex/TESTS/code/TEST                                                 <no date>
         function-check.sh example ....................................[OK]
                           real .......................................[OK]
  * Code Check with pyflakes
-        pyflakes-check.sh ..........................................[FAIL]
+        pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
         test-exceptions-in-place.sh ..................................[OK]
  * Include Guards for C/C++
@@ -1053,14 +1056,14 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py ...............................[OK]
+        test-token_id_file-find_ids.py .............................[FAIL]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
-    [FAIL] pyflakes-check.sh
+    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1446,7 +1449,7 @@ quex/TESTS/misc/TEST                                                 <no date>
  * Command '\plot' in section 'define'
         plot-command.sh ..............................................[OK]
  * Command '\run' in section 'define'
-        run-command.sh ...............................................[OK]
+        run-command.sh .............................................[FAIL]
  * Customized codec files (option --encoding-file)
         customized_codec.sh ..........................................[OK]
  * FSM DFA_State Tracer
@@ -1487,10 +1490,12 @@ quex/TESTS/misc/TEST                                                 <no date>
                                                      PRE_X ...........[OK]
                                                      PRE_X_DTC .......[OK]
                                                      PRE_X_PC ........[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] run-command.sh
 ===============================================================================
                                                                                
                                      Reset                                     
@@ -3689,9 +3694,9 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           243     [OK] TEST                                                          
+        3  243   [FAIL] TEST                                                          
            60      [OK] demo/C/TEST                                                   
-        2  60    [FAIL] ..../Cpp/TEST                                                 
+        1  60    [FAIL] ..../Cpp/TEST                                                 
            20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         2  11    [FAIL] ........../code/TEST                                          
@@ -3707,7 +3712,7 @@ SUMMARY:
            32      [OK] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
-           35      [OK] ........../misc/TEST                                          
+        1  35    [FAIL] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            9       [OK] ........../token-class/TEST                                   
@@ -3754,11 +3759,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _            
-    |  ___|_ _(_) |___     | || |     __  __
-    | |_ / _` | | / __|    | || |_    \ \/ /
-    |  _| (_| | | \__ \    |__   _     >  < 
-    |_|  \__,_|_|_|___/       |_|     /_/\_\
+     _____     _ _          _____           
+    |  ___|_ _(_) |___     |___  |    __  __
+    | |_ / _` | | / __|       / /     \ \/ /
+    |  _| (_| | | \__ \      / /       >  < 
+    |_|  \__,_|_|_|___/     /_/       /_/\_\
                                                                    (1892 tests)
 
 ===============================================================================

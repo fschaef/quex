@@ -333,10 +333,14 @@ class OptionDB(dict):
         error.log(txt, OptionBefore.sr.file_name, OptionBefore.sr.line_n)
 
 def parse(fh, new_mode):
-    source_reference = SourceRef.from_FileHandle(fh)
+    """Parses a single mode option.
+
+    RETURNS: [0] name of the option
+             [1] setting of the option
+    """
 
     identifier = read_option_start(fh)
-    if identifier is None: return False
+    if identifier is None: return None, None
 
     error.verify_word_in_list(identifier, list(mode_option_info_db.keys()),
                               "mode option", fh)
@@ -359,9 +363,7 @@ def parse(fh, new_mode):
     else:
         value = read_option_value(fh)             # A single string
 
-    # Finally, set the option
-    new_mode.option_db.enter(identifier, value, source_reference, new_mode.name)
-    return True
+    return identifier, value
 
 def __parse_skip_option(fh, new_mode, identifier):
     """A skipper 'eats' characters at the beginning of a pattern that belong to

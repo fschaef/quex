@@ -196,7 +196,7 @@ The ``RE`` is the regular expression in which the arguments may
 be expanded.  Arguments act like a shorthand inside the macro's ``RE``. 
 For example, the macro::
 
-    \macro FLOAT(set DIGIT): {DIGIT}+("."{DIGIT}*)
+    \macro FLOAT(set DIGIT): {DIGIT}+("."{DIGIT}*)?
 
 expands what is passed as first argument named ``DIGIT`` inside the regular
 expression ``{DIGIT}+("."{DIGIT}*)``.  Macros are expanded the like shorthands,
@@ -216,7 +216,7 @@ as shown below.
 .. code-block:: cpp
 
     define {
-       \macro FLOAT(set DIGIT, dfa SEPERATOR): {DIGIT}+({SEPERATOR}{DIGIT}*)
+       \macro FLOAT(set DIGIT, dfa SEPERATOR): {DIGIT}+({SEPERATOR}{DIGIT}*)?
 
        //                   DIGIT:          SEPARATOR:
        ENGLISH_FLOAT {FLOAT [0-9]           "."  /* Decimal dot   */}
@@ -227,9 +227,9 @@ as shown below.
 
 .. note::
 
-   Names of shorthands and macros do not enter any name space in the 
-   generated source code.  They are only available inside the sections 
-   top-level sections ``mode`` and ``define``.
+   Shorthands and macros do not enter the name space in generated code.  They
+   are only available inside the top-level sections ``mode`` and
+   ``define``.
 
 Using macros and shorthands in mode definitions makes pattern-action pairs more
 transparent. Moreover, the hierarchical construction of patterns based on
@@ -298,9 +298,9 @@ The flags of the ``\plot`` given in table :ref:`tab_flags_of_plot_command`.
    ===============  ==============================================
    Flag             Meaning
    ===============  ==============================================
-   ``h`` (default)  Annotate with ``h``\ exadecimal numbers.
-   ``d``            Annotate with ``d``\ ecimal numbers.
-   ``c``            Annotate with unicode ``c``\ haracters.
+   ``h`` (default)  annotate edges with ``h``\ exadecimal numbers.
+   ``d``            annotate edges with ``d``\ ecimal numbers.
+   ``c``            annotate edges with unicode ``c``\ haracters.
    ``s`` (default)  plot ``s``\ horthand.
    ``f``            plot to ``f``\ ile.
    ===============  ==============================================
@@ -320,57 +320,60 @@ The expression ``h[ae]llo`` matches ``hello`` and ``hallo``. So the ``\run``
 command feeds the string ``"hello"`` in one run to the DFA derived from
 ``[a-z]+``.  For the second run it feeds the string ``"hallo"``.  The output
 of the run command is printed to the standard output. Below, is the example
-of a regular expression for a namespace defition.
+to check the parsing of float numbers as defined above.
 
 .. code-block:: cpp
 
     define {
-       NAMESPACE ([a-z]+|"::"|[ \t\n]+)+
-       \run {NAMESPACE} "std"[ ]?"::"
+        // NOTE: wrong definition where fractional part is not optional
+       \macro FLOAT(set DIGIT): {DIGIT}+("."{DIGIT}*)
+
+       NUMBER {FLOAT [0-9]}
+
+       \run {NUMBER} "123 "|"123.456;"
     }
 
-The ``\run`` command takes an expansion of ``NAMESPACE`` as the
-the DFA on which the test sequences will be applied. The second argument
-defines the two test sequence ``std::`` and ``std ::``. That is, the 
-second contains an additional whitespace.  The result to be
-seen on the screen is the following.::
+The ``\run`` command takes an expansion of ``NAMESPACE`` as the the DFA on
+which the test sequences will be applied. The test sequences are ``123 `` and
+``123.456;``. Storing the above fragment in a file ``test.qx`` and applying::
 
-    example.qx:4:: run on '{X}'
-    example.qx:4::
-    example.qx:4::   |b|a|r|!|
-    example.qx:4::         A   
-    example.qx:4::
-    example.qx:4::   |f|o|o|:|1|2|
-    example.qx:4::         A   ^
-    example.qx:4::
-    example.qx:4:: run <terminated>
+    > quex -i test.qx 
 
-    It then runs all input sequences the DFA and 
-    and prints the termination state to the standard output.  An
-    ``A`` represents the position where acceptance occurred, the ``^``
-    denotes the furthest position that the analyzer went.
+the result of the three test sequences is printed to the standard output 
+as shown below.::
 
+    test.qx:7: run on '{NUMBER}'
+    test.qx:7:  
+    test.qx:7:   |1|2|3| |
+    test.qx:7:           ^
+    test.qx:7:   |1|2|3|.|4|5|6|;|
+    test.qx:7:                 A ^
+    test.qx:7:  
+    test.qx:7: run <terminated>
 
-The matching of ``bar!`` ended right after the ``r`` since the ``!`` is not a
-repeatable element. However, with ``foo:12``, the lexer need to step until the
-``1`` to see that ``:`` is not followed by a second ``:``--which would be a
-repeatable element in ``([a-z]|::)+``.
+An ``A`` represents the position where acceptance occurred. The ``^`` denotes
+the furthest position that the analyzer went. The second sequences ``123.456``
+accepts the floating point number. After the lexer has found the ``;`` it goes
+back to the last digit and notifies a match. However, the first sequences 
+``123 `` is not accepted, even though it is a valid number. The reason is that 
+the definition of ``FLOAT`` is wrong. There, the fractional part was not made
+optional, i.e. the ``?`` was missing. With the correct definition::
 
-The ``define`` section can be used to an extend that modes describe
-patterns in terms of single shorthands or single macros.  As a consequence,
-the pattern-action pairs become very readable.  Below, a boxed definition
-of two example patterns ``WHITESPACE`` and ``IDENTIFIER`` displays the
-idea.
-     
-.. code-block:: cpp
+    \macro FLOAT(set DIGIT): {DIGIT}+("."{DIGIT}*)?
 
-    mode MINE {
-        {WHITESPACE}                   { } // do nothing
-        {IDENTIFIER \P{Script=Latin}}  => QUEX_TKN_IDENTIFIER(Lexeme);
-    }
+the output becomes::
 
-Following this strict approach supports the separation of *pattern
-definition* and *pattern matching behavior*. 
+    test.qx:7: run on '{NUMBER}'
+    test.qx:7:  
+    test.qx:7:   |1|2|3| |
+    test.qx:7:         A ^
+    test.qx:7:   |1|2|3|.|4|5|6|;|
+    test.qx:7:                 A ^
+    test.qx:7:  
+    test.qx:7: run <terminated>
+
+which meets the expectations. As shown in this example, the ``\run`` command is a
+convinient tool to find errors in regular expression definitions quickly.
 
 .. _sec:syntax-top-level-token:
 

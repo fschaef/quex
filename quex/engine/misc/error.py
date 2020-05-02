@@ -75,7 +75,7 @@ def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=F
 def note(Text, Sr, MorePrefix=""):
     prefix = __SourceRef_to_string(Sr)
     for line in Text.splitlines():
-        print(prefix + ":%s %s" % (MorePrefix, line))
+        print(prefix + "%s %s" % (MorePrefix, line))
 
 def __SourceRef_to_string(Sr, Prefix=None):
     if Sr == -1:
