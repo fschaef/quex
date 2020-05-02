@@ -60,7 +60,7 @@ def parse(fh, mode_prep_prep_db):
         error.log("missing ':' or '{' after mode '%s'" % mode_name, fh)
 
     if dummy == ":":
-        __parse_option_list(new_mode, fh)
+        _parse_option_list(new_mode, fh)
 
     # (*) read in pattern-action pairs and events
     while not check(fh, "}"): 
@@ -145,20 +145,25 @@ def __determine_initial_mode(ModePrepDb):
     else:
         blackboard.initial_mode = CodeUser(first_candidate.name, SourceReference=first_candidate.sr)
 
-def __parse_option_list(new_mode, fh):
+def _parse_option_list(new_mode, fh):
     position = fh.tell()
     try:  
         # ':' => inherited modes/option_db follow
         skip_whitespace(fh)
-        __parse_base_mode_list(fh, new_mode)
+        _parse_base_mode_list(fh, new_mode)
         while mode_option.parse(fh, new_mode):
             pass
 
     except EndOfStreamException:
         error.error_eof("mode '%s'." % new_mode.name, fh, position)
 
-def __parse_base_mode_list(fh, new_mode):
-    new_mode.direct_base_mode_name_list = []
+def _parse_base_mode_list(fh, new_mode):
+    """RETURNS: List of names of direct base modes.
+
+    Deeper base modes need to be determined from reflecting a mode
+    hierarchie.
+    """
+    result_list = []
     trailing_comma_f    = False
     while 1 + 1 == 2:
         pos = fh.tell()
@@ -169,25 +174,17 @@ def __parse_base_mode_list(fh, new_mode):
         identifier = read_identifier(fh)
         if not identifier: break
 
-        new_mode.direct_base_mode_name_list.append(identifier)
+        result_list.append(identifier)
         trailing_comma_f = False
         if not check(fh, ","): break
         trailing_comma_f = True
 
 
     if trailing_comma_f:
-        error.warning("Trailing ',' after base mode '%s'." % new_mode.direct_base_mode_name_list[-1], fh) 
+        error.warning("Trailing ',' after base mode '%s'." % result_list[-1], fh) 
         
-    elif len(new_mode.direct_base_mode_name_list) != 0:
-        # This check is a 'service' -- for those who follow the old convention
-        pos = fh.tell()
-        skip_whitespace(fh)
-        dummy_identifier = read_identifier(fh)
-        if dummy_identifier:
-            error.log("Missing separating ',' between base modes '%s' and '%s'.\n" \
-                      % (new_mode.direct_base_mode_name_list[-1], dummy_identifier) + \
-                      "(The comma separator is mandatory since quex 0.53.1)", fh)
-        fh.seek(pos)
+    _check_against_old_syntax_of_base_mode_definitions(fh, result_list)
+    new_mode.direct_base_mode_name_list = result_list
 
 def _parse_pattern_action_pair(new_mode, fh):
     skip_whitespace(fh)
@@ -538,6 +535,18 @@ def _check_inheritance_relationships(ModePrepPrepDb):
             if ModePrepPrepDb[mode_name].option_db.value("inheritable") == "no":
                 error.log("mode '%s' inherits mode '%s' which is not inheritable." % \
                           (mode.name, mode_name), mode.sr)
+
+def _check_against_old_syntax_of_base_mode_definitions(fh, direct_base_mode_name_list):
+    if not direct_base_mode_name_list: return
+
+    pos = fh.tell()
+    skip_whitespace(fh)
+    dummy_identifier = read_identifier(fh)
+    if dummy_identifier:
+        error.log("Missing separating ',' between base modes '%s' and '%s'.\n" \
+                  % (direct_base_mode_name_list[-1], dummy_identifier) + \
+                  "(The comma separator is mandatory since quex 0.53.1)", fh)
+    fh.seek(pos)
 
 def _error_circular_inheritance(InheritancePath, ModePrepPrepDb):
     def sr(ModeName): return ModePrepPrepDb[ModeName].sr
