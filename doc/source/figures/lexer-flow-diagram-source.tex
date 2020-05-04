@@ -9,25 +9,7 @@
 \usepackage{pgf}
 \usetikzlibrary{positioning, arrows, shapes.geometric, shapes.multipart}
 
-\tikzset{
-    io/.style={trapezium,
-               fill=magenta!10,
-               trapezium right angle=110,
-               trapezium left angle=70,
-               draw=magenta},
-    term/.style={rectangle,
-               rounded corners,
-               fill=blue!10,
-               draw=blue},
-    op/.style={rectangle,
-               fill=orange!10,
-               draw=orange},
-    cond/.style={diamond,
-                 aspect=2,
-                 inner sep=2pt,
-                 fill=green!10,
-                 draw=green}
-}
+\input{tikz-flowchart.tex}
 
 \begin{document}
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=1.5cm,
@@ -35,14 +17,14 @@
 
     \node[op]                                              (A) {position $\leftarrow$ p\_begin};
     \node[io, below of=A]                                  (B) {lexatom $\leftarrow$ input(position) };
-    \node[op, below of=B,thick, align=center]              (C) {\bf DFA state transition \\ on lexatom};
+    \node[op, below of=B,thick]                            (C) {\bf DFA state transition \\ on lexatom};
     \node[cond, below of=C, node distance=2cm, align=center] (D) {lexatom\\refused?};
     \node[op, right of=B, node distance=6cm]               (E) {position $\leftarrow$ next(position)};
     \node[op, below of=D, node distance=2cm, align=left]   (F) {p\_end $\leftarrow$position\\
                                                                lexeme $\leftarrow$ from p\_begin to p\_end};
     \node[io, below of=F]                                  (G) {output(matching pattern, lexeme)};
     \node[op, left of=A, node distance=6cm]                (H) {p\_begin $\leftarrow$ p\_end};
-    \node[cond, below of=G, node distance=2cm, align=center] (I) {end of\\stream?};
+    \node[cond, below of=G, node distance=2cm]             (I) {end of\\stream?};
     \node[term, above of=A]                                (start) {START};
     \node[term, below of=I, node distance=2cm]             (end)   {END};
     

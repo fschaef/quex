@@ -13,7 +13,7 @@ There are three categories of sections which define a lexical analyzer:
 
     * Sections that define *behavior* of the lexical analyzer.
 
-    * Optional sections that define a *token class* and *token identifiers*.
+    * Optional sections that define *token identifiers* and a *token class*.
 
     * Optional sections that adapt the *lexical analyzer class* and its *memento*. 
 
@@ -276,7 +276,7 @@ expects a *file name* followed by an *expression* to plot. For example,
 does the exact same thing as the aforementioned example. The resulting
 graph can be produces with the ``dot`` tool of the Graphviz package. That is,
 given the content above in a file ``test.qx``, the following commands
-produce what is shown in figure :ref:`fig:syntax-top-level-section-define-FRUIT`\ ::
+produce what is shown in figure :numref:`fig:syntax-top-level-section-define-FRUIT`\ ::
 
     > quex -i test.qx 
     > dot FRUIT.dot -Tsvg
@@ -376,40 +376,44 @@ which meets the expectations. As shown in this example, the ``\run`` command is 
 convinient tool to find errors in regular expression definitions quickly.
 
 .. _sec:syntax-top-level-token:
+ 
+Token Identifiers and the Token Class
+-------------------------------------
 
-Token
------
+There are two sections two customize the tokens to be used as output for
+lexical analysis. The section ``token`` defines token identifier names and
+optionally associates them with numeric values. If the default token class is
+not sufficient, a customized token class can be defined in the section
+``token_type``. 
 
-The token is the essential output of lexical analysis. As shown below, 
-the sections ``token``, ``token_type``, and ``repeated_token`` are used
-to specify is structure and behavior.
+Token Identifier
+^^^^^^^^^^^^^^^^
 
-.. data:: token
+The keyword ``token`` opens a token identifier definition section. It is
+*optional*.  Nevertheless, Quex warns if token-ids are sent that have not
+been defined in the ``token`` section.  This helps  to avoid dubious effects
+of typos where the analyzer sends token-ids that are unexpected and,
+therefore, uncaught. The syntax of this section follows the scheme below. 
 
-   The keyword ``token`` opens a token identifier definition section. It is
-   *optional*.  Nevertheless, Quex warns if token-ids are sent that have not
-   been defined in the ``token`` section.  This helps  to avoid dubious effects
-   of typos where the analyzer sends token-ids that are unexpected and,
-   therefore, uncaught. The syntax of this section is 
+.. code-block:: cpp
 
-       .. code-block:: cpp
-
-              token {
-                  ...
-                  TOKEN_NAME_0;
-                  TOKEN_NAME_1 = 0x4711;
-                  TOKEN_NAME_2 \repeatable;
-                  TOKEN_NAME_3 = 0x4712 \repeatable;
-                  ...
-              }
+   token {
+       FUNCTION;
+       OP_MINUS        = 0x4711;
+       OP_PLUS         = 0x4712;
+       OPENING_BRACKET \repeatable;
+       CLOSING_BRACKET \repeatable;
+   }
       
-   The token identifiers need to be separated by semi-colons. Adding a ``=``
-   and a numeric value (:ref:`sec:basics-number-format:`) to the token
-   definition sets a specific value as token identifier. Then ``\\repeatable``
-   at the end of a definition repecifies, that the token may be subject to
-   token repetition. That is, for those token-ids Quex might use a specific
-   member to count token repetition instead of generated multiple token
-   objects.
+The definitions in this section are separated by ``;``. The minimum required
+for a definition is an identifier. Here they are ``FUNCTION``, ``OP_MINUS``,
+``OP_PLUS``, ``OPENING_BRACKET``, and ``CLOSING_BRACKET``.  By default
+numeric identifiers are assigned distinctly and automatically.  A spefic
+numeric value can be assigned by adding a ``=`` after the identifier
+followed by a number (:ref:`sec:basics-number-format:`).  Adding a
+``\repeatable`` mark at the end enables implicit token repetition. 
+A single token object can then contain multiple repetitions of the same token
+identifier-relying on an internal counter. 
 
    .. note:: 
 
@@ -417,88 +421,103 @@ to specify is structure and behavior.
       By default the prefix is ``QUEX_TKN_``. It can be adapted with the
       command line option ``--token-id-prefix``.
 
-   Implicit token repetition is, for example, useful in indentation based
-   lexical analysis :ref:`sec-indentation` (off-side rule).  There, a single
-   less indented line may cause multiple closing scopes. Each closed scope is
-   notified by a ``DEDENT`` token. Instead of putting `n` ``DEDENT`` tokens
-   into the queue, a single token can now be prepared with the repetition count
-   of `n`. The content of the ``repeated_token`` section are the names of token
-   identifiers which are subject to repetition.
+For patterns that occur frequently in groups, this reduces the amount of token
+contructions.  In the context of indentation based lexical scopes 
+(also called 'off-side rule') :ref:`sec-indentation`, a single lesser indentation
+may close multiple scopes with the ``DEDENT`` token.  Instead of pushing `n` 
+``DEDENT`` tokens into the token queue, a single token can be prepared with 
+the repetition count of `n`. This is shown in :numref:`fig:syntax-top-level-sequence-diagram-repeated-token-source`.
 
-.. data:: token_type
+.. _fig:syntax-top-level-sequence-diagram-repeated-token-source:
 
-   Quex generates a default token class or struct for the lexical analyzer
-   containing a 'text' and a 'number' member. If this is not sufficient,
-   customized token classes or structs may be defined in the ``token_type``
-   section (chapter :ref:`sec:token`).
+.. figure:: ../figures/sequence-diagram-repeated-token.svg
+   :scale: 60%
+   :align: center
+   
+   Receiving a reference to a same repeated token trice without
+   further interaction with the analyzer's engine.
 
-Additionally, an external token identifier file can be specified on the 
-command line using the option ``--external-token-id-file``. An external
-token class can be specified by ``--external-token-class``.
+The Token Class
+^^^^^^^^^^^^^^^
 
+The keyword ``token_type`` opens a section to design a token class.  Quex
+generates a default token class/struct containing the members ``id``, ``text``
+and ``number``. For the case that this is not sufficient, section
+:ref:`sec:token_class` explains in detail how to customize a token class (C++)
+or struct (C).
+
+Alternatively, an external token identifier file can be specified on the
+command line using the option ``--external-token-id-file``. A freely
+implemented external token class can be specified by
+``--external-token-class``.
 
 .. _sec:syntax-top-level-class-and-memento:
 
-Lexer Class
------------
+The Lexical Analyzer Class and its Memento
+------------------------------------------
 
-A lexical analyzer is generated as a ``class`` in C++ or a ``struct`` in C. 
-While C has no classes, the implementation mimics object oriented behavior.
-In the following, the term 'class' shall refer in C++ to ``class`` and in C
-to the according ``struct`` plus additional functions that implement the
-member functions. The following sections allow to specify the lexer class'
-behavior and structure.
+The implementation of a lexical analyzer produces source code which can be
+adapted by a set of top-level sections. In the following it is explained how to
+adapt the generated main header file, the lexical analyzer class definition and
+its memento. Many sections receive *implicit arguments* such as a reference to
+the lexer class. Implicit arguments are listed directly underneath the section
+name.
 
-.. data:: header { (user code) }
-
-   Content of this section is pasted into the header of the generated files. Here, 
-   additional include files or constants may be specified. 
-
-.. data:: footer { (user code) }
-
-   The content of this section is pasted in the header file after all definitions.
+The Lexical Analyzer Class
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. data:: body { (user code) }
 
-   Extensions to the class' definition. This is useful for adding new class
-   members to the analyzers or declaring ``friend``-ship relationships to other
-   classes. For example:
+   This section pastes content to the body of the lexer's class definition.  It
+   is useful for adding new members or declaring ``friend``-ship relationships
+   to other classes. For example:
 
    .. code-block:: cpp
 
         body {
-                int         my_counter;
-                friend void some_function(MyLexer&);
+        private:
+           int         my_counter;
+           FILE*       my_database;
+           friend void some_function(MyLexer&);
         }
 
    defines an additional variable ``my_counter`` and a friend function inside
-   the lexer class' body.
+   the lexer class' body. The content of this section is by default ``public``.
+   Private members are accessible to the pattern actions but not to mode 
+   transition events.
 
 .. data:: constructor { (user code) }
 
-   Extensions to the lexer's  constructor. This is the place to initialize the
-   additional members mentioned in the ``body`` section. Note, The lexer is
-   referred to via the ``self`` variable.  For example
+   .. describe:: ``LEXER& self``
+
+   .. describe:: returns ``bool``
+
+   Extensions to the lexer's  constructor which is executed *after* all default
+   construction is done. This is the place to initialize the additional members
+   mentioned in the ``body`` section. The following example adds the
+   initialization of ``my_counter`` and ``my_database``.
 
    .. code-block:: cpp
 
         constructor {
-                self.my_counter = 4711;
+            self.my_counter = 4711;
+            self.my_database = fopen("lexer.db", "r");
+            return true;
         }
 
-   Initializes a self declared member of the analyzer ``my_counter`` to 4711.
-
-   The constructor may return a ``bool`` value indicating the success
-   (``true``) or failure (``false``) of the construction. By default, it
-   returns ``true``.
+   The constructor must return a ``bool`` value indicating the success
+   (``true``) or failure (``false``) of the construction. 
 
 .. data:: destructor { (user code) }
 
-   Extensions to the lexer's destructor. This is the place to free or
-   de-initialize customized resources.  Also, it is good practice to *mark the
-   absence* of resources. This makes it more stable against unintended double-
-   destruction. It is also necessary to safely handle ``reset`` and
-   ``include_push`` requests.
+   .. describe:: ``LEXER& self``
+
+   Extensions to the lexer's destructor which is executed *after* all default
+   destruction is done. This is the place to free or de-initialize additional
+   resources.  Also, it is good practice to *mark the absence* of resources.
+   This safeguards agains accidental double-destruction. The following 
+   example frees the resource ``my_database`` if it has been successfully
+   allocated before.
 
    .. code-block:: cpp
 
@@ -509,13 +528,48 @@ behavior and structure.
            }
        }
 
+   Unlike the constructor extension, this section does not return a value.
+
 .. data:: reset { (user code) }
 
-   Section that defines customized behavior upon reset. This fragment is
-   executed *after* the reset of the remaining parts of the lexical analyser.
-   The analyzer is referred to by ``self``.
+   .. describe:: ``LEXER& self``
+
+   .. describe:: returns ``bool``
+
+   Extensions to the lexer's reset. It is pasted after every default member
+   except for the buffer and its input chain has been destructed and before all
+   default members are re-constructed. The customized ``constructor`` and
+   ``destructor`` code is not executed in this process. The reset procedure
+   is shown in :numref:`fig:syntax-top-level-reset`. Resetting the byte loaders
+   and lexatom loaders may fail, the initialization of the buffer and the
+   default destruction may not. After that, the content of the ``reset`` 
+   section is executed. If this or the subsequent default construction fails,
+   the reset function as a whole returns failure.
+
+    .. _fig:syntax-top-level-reset:
+
+    .. figure:: ../figures/reset-flow-chart.svg
+           :scale: 60%
+           :align: center
+           
+           Flow chart of the reset operation.
+   
+   If the reset fails, this section must return ``false``. In this case an
+   internal error is set and the reset operation aborts. This can actually
+   be used as assertion, if the lexer has been modified, but reset shall
+   not be accomplished.
+
+   .. code-block:: cpp
+       reset {
+           return false;
+       }
+
+   This ensures, that the client application may abort upon the next check
+   of the lexer's ``error_code``.
 
 .. data:: print { (user code) }
+
+   .. describe:: ``LEXER& self``
 
    Content of this section is added to the automatically generated print
    function for the lexer.  ``QUEX_SETTING_DEBUG_OUTPUT_CHANNEL`` which
@@ -523,97 +577,156 @@ behavior and structure.
    pruposes where insight into the lexer is required. The lexer is referred to
    by ``self``.  
 
-Memento Class
-#############
+The Memento
+^^^^^^^^^^^
 
-Some pattern may trigger a 'stream inclusion', such as the C-Preprocess command
-``#include``. Inclusion means that the lexer interrupts the analysis of the
-current stream and continues with an 'included' stream.  Once the analysis of
-the included stream terminates it continues at the position where it was
-interrupted in the including file. The storing and restoring of a lexer's state
-follows the 'memento pattern' :cite:`Gamma1994design`.  Upon inclusion a
-memento is pushed on the inclusion stack  and upon return a memento is popped.
-The sections used to configure customized memento handling upon inclusion and
-return from inclusion are the following. Lexer's which are not user-extended do
-not require any customized memento handling.
+Some tokens in the input stream might trigger an inclusion of another stream
+before the lexical analysis continues at the current position. For example, the
+C-Preprocessor command ``#include`` redirects the parser to consider an
+included file before parsing what follows it. Inclusions may be nested, i.e.
+an included file may also include further files. This process is controlled
+internally by a lexer's include stack. The include stack receives a memento of
+the lexer's state upon inclusion and revives it, once the included file's
+analysis is terminated. The storing and restoring of a lexer's state follows
+the 'memento pattern' :cite:`Gamma1994design`. That is, the important part of a
+lexer's state is condensed in a memento when it is stored on the stack.
+Customizing the memento handling is only necessary, if a lexer contains 
+user extensions.
 
 
 .. data:: memento { (user code) }
 
-   Content of this section is pasted into the definition of the generated
-   memento class. The user may have defined customized extra data in the lexer
-   class (in the ``body`` section). If this data shall survive stream inclusion
-   and return from stream inclusion, it should be specified accordingly in this
-   section.
+   Pastes code into the body definition of the memento class. It needs to 
+   contain members for anything member added in the ``body`` section which 
+   is subject to store and restore upon inclusion. By default the content
+   is pasted into the ``public`` section.
 
 .. data:: memento_pack { (user code) }
 
+   .. describe:: ``LEXER& self``:      Reference to the lexical analyzer object.
+
+   .. describe:: ``MEMENTO memento``:   Pointer to the memento object.
+
+   .. describe:: ``STRING InputName``: Name of the new data source to be included. 
+
+   .. describe:: returns ``bool``
+   
    This section contains code to be executed when the state of a lexical
    analyzer is *stored* in a memento upon inclusion. The code is executed
    *after* the default inclusion handling is performed, right before the
    memento is pushed on the stack.
 
-   Implicit Variables:
-
-   ``memento``:   Pointer to the memento object.
-
-   ``self``:      Reference to the lexical analyzer object.
-
-   ``InputName``: Name of the new data source to be included. 
-   
    The ``InputName`` may be a file name or any artificial identifier passed to one of 
    the include-push functions (:ref:`sec:include-stack`).
-
-   Return value:
 
    The section may return ``true`` if the constructed memento is functional and
    ``false`` if not.  A ``false`` causes an immediate deletion of the memento.
    Then, nothing will be pushed on the stack and the inclusion is aborted.
 
+    .. _fig:syntax-top-level-include-push:
+
+    .. figure:: ../figures/include-push-flow-chart.svg
+           :scale: 60%
+           :align: center
+           
+           Flow chart of the include-push operation.
+
+   The include push operation is shown in :numref:`fig:syntax-top-level-include-push`.
+   After the allocation of a new byte loader and a new lexatom loader, a new memento
+   is created. It is then filled with the lexer's inclusion relevant attributes. Then, 
+   the ``memento_pack`` section is executed. Finally, the buffer is setup with all the
+   new objects so that it can start the analyis of the included file. In contrast
+   to the reset operation, here every step may fail and abort the inclusion.
+
 .. data:: memento_unpack { (user code) }
+
+   .. describe:: ``memento``: Pointer to the memento object.
+
+   .. describe:: ``self``: Reference to the lexical analyzer object.
 
    Code from this section is executed when the state of a lexical analyzer is
    *restored* from a memento. The code is executed *after* the default return
    from inclusion handling is performed, right before the deletion of the
    memento.
 
-   Implicit Variables:
+    .. _fig:syntax-top-level-include-pop:
 
-   ``memento``: Pointer to the memento object.
+    .. figure:: ../figures/include-pop-flow-chart.svg
+           :scale: 60%
+           :align: center
+           
+           Flow chart of the include-pop operation.
 
-   ``self``: Reference to the lexical analyzer object.
+   :numref:`fig:syntax-top-level-include-pop` shows the include-pop operation.
+   It reverts what happens during the push. However, the only case where it may
+   fail is when it checks whether there is actually a memento on the stack. If
+   the memento stack is empty, this indicates that the highest level of inclusion
+   is active. Since, include-pop is called upon the detection of and end-of-stream,
+   the failure of the include-pop indicates the termination of lexical analysis.
+
+
+The Main Header File
+^^^^^^^^^^^^^^^^^^^^
+
+In order to ensure, that all variable, class, and function names in the lexer's
+customization are declared when they are used in customizations, code can be
+pasted on top of the generated lexer file.  Also, code can be pasted at the
+bottom of the generated lexer file. This helps to include definitions in the
+header which are dependent on the definition of the lexer and/or memento class.
+Pasting such additional code is accomplished by the following two sections.
+
+.. data:: header { (user code) }
+
+   Pastes code at at the bottom of the generated main header file. This is 
+   the place, where additional includes or ``#define`` statements are placed.
+
+.. data:: footer { (user code) }
+
+   Pastes code at at the bottom of the generated main header file. 
 
 Summary
 -------
 
-This is a table
+Table :numref:`tab:syntax-top-level-summary` summarizes all top-level sections 
+of a source file as input to the lexical analyzer generator.
 
 .. _tab:syntax-top-level-summary:
 
-.. table:: Top-level commands and what the define.
+.. table:: Main sections and their functionality.
 
-   ====================== =================================================
-   Name                   Role
-   ====================== =================================================
-   ``start = ...;``       Defines the initial mode for analysis.
-   ``mode { }``           Mode definition.
-   ``define { }``         Pattern definition.
-                      
-   ``header { }``         Code to be pasted at lexer's file head.
-   ``footer { }``         Code to be pasted at lexer's file end.
-   ``body { }``           Additional content to the lexer's class.
-   ``constructor { }``    Additional code to the lexer's constructor.
-   ``reset { }``          Additional code to the lexer's reset function.
-   ``destructor { }``     Additional code to the lexer's destructor.
-   ``print { }``          A print function to print a lexer's content.
-                      
-   ``memento { }``        Additional content for a lexer's memento.
-   ``memento_pack { }``   Code to be executed when a memento is packed.
-   ``memento_unpack { }`` Code to be executed when a memento is unpacked.
-                      
-   ``token { }``          Definition of token identifiers.
-   ``token_type { }``     Definition of a token class.
-   ====================== =================================================
+  +----------+------------------------+--------------------------------------------------+
+  | Subject  | Name                   | Functionality                                    |
+  +==========+========================+==================================================+
+  |          | ``start = ...;``       | Defines the initial mode for analysis.           |
+  |          +------------------------+--------------------------------------------------+
+  | Behavior | ``mode { }``           | Mode definition.                                 |
+  |          +------------------------+--------------------------------------------------+
+  |          | ``define { }``         | Pattern definition.                              |
+  +----------+------------------------+--------------------------------------------------+
+  | Token    | ``token { }``          | Definition of token identifiers.                 |
+  |          +------------------------+--------------------------------------------------+
+  |          | ``token_type { }``     | Definition of a token class.                     |
+  +----------+------------------------+--------------------------------------------------+
+  | Lexer    | ``body { }``           | Additional content to the lexer's class.         |
+  | Class    +------------------------+--------------------------------------------------+
+  |          | ``constructor { }``    | Additional code to the lexer's constructor.      |
+  |          +------------------------+--------------------------------------------------+
+  |          | ``reset { }``          | Additional code to the lexer's reset function.   |
+  |          +------------------------+--------------------------------------------------+
+  |          | ``destructor { }``     | Additional code to the lexer's destructor.       |
+  |          +------------------------+--------------------------------------------------+
+  |          | ``print { }``          | A print function to print a lexer's content.     |
+  +----------+------------------------+--------------------------------------------------+
+  | Memento  | ``memento { }``        | Additional content for a lexer's memento.        |
+  | Class    +------------------------+--------------------------------------------------+
+  |          | ``memento_pack { }``   | Code to be executed when a memento is packed.    |
+  |          +------------------------+--------------------------------------------------+
+  |          | ``memento_unpack { }`` | Code to be executed when a memento is unpacked.  |
+  +----------+------------------------+--------------------------------------------------+
+  | Code     | ``header { }``         | Code to be pasted at lexer's file head.          |
+  |          +------------------------+--------------------------------------------------+
+  |          | ``footer { }``         | Code to be pasted at lexer's file end.           |
+  +----------+------------------------+--------------------------------------------------+
 
 The end.
 

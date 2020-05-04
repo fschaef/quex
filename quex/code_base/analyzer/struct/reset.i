@@ -97,8 +97,7 @@ QUEX_NAME(MF_reset_file_name)(QUEX_TYPE_ANALYZER*   me,
         QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_File_OpenFailed);
         goto ERROR_0;
     }
-
-    if( ! QUEX_NAME(MF_reset_ByteLoader)(me, new_byte_loader, new_converter) ) {
+    else if( ! QUEX_NAME(MF_reset_ByteLoader)(me, new_byte_loader, new_converter) ) {
         goto ERROR_1;
     }
     else if( ! QUEX_NAME(MF_input_name_set)(me, FileName) ) {

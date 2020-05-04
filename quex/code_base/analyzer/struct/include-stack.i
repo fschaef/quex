@@ -181,7 +181,7 @@ QUEX_NAME(MF_include_push_core)(QUEX_TYPE_ANALYZER*       me,
                                 QUEX_NAME(Buffer)*        new_buffer,
                                 QUEX_NAME(LexatomLoader)* new_filler)
 {
-    char*               new_input_name;
+    char*              new_input_name;
     QUEX_TYPE_MEMENTO* memento;
     
     new_input_name = QUEX_GNAME_LIB(MemoryManager_clone_string)(InputNameP);

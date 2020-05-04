@@ -1,0 +1,40 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\input{tikz-flowchart.tex}
+\usetikzlibrary{positioning, arrows, shapes.geometric, shapes.multipart}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=1.0cm,
+                    semithick]
+
+    \node[term]                                  (start) {START};
+    \node[op, below=0.5cm of start, align=left]  (A)     {reset byte loader\\
+                                                          reset lexatom loader};
+    \node[op, below=0.5cm of A]                  (C)     {initialize buffer};
+    \node[op, below=0.5cm of C]                  (D)     {destruct members};
+    \node[op, below=0.5cm of D]                  (E)     {\tt reset};
+    \node[op, below=0.5cm of E]                  (F)     {construct members};
+    \node[term, below=0.5cm of F]                (end)   {SUCCESS};
+    \node[term, left  of=end, node distance=4cm] (fail)  {FAILURE};
+
+    \path[->] (start) edge  (A)
+              (A)     edge  (C) 
+              (C)     edge  (D)
+              (D)     edge  (E)
+              (E)     edge  (F)
+              (F)     edge  (end);
+
+    \draw[->] (A) -- node[above]{fail} ++(-4cm,0) -- (fail);
+    \draw[->] (E) -- node[above]{fail} ++(-4cm,0);
+    \draw[->] (F) -- node[above]{fail} ++(-4cm,0);
+            
+\end{tikzpicture}
+
+\end{document}

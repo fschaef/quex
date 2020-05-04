@@ -22,6 +22,9 @@ language. This chapter discusses the subjects below.
 
 * :ref:`sec:basic-concepts-work-stages`: how can one build a lexical analyzer?
 
+For the following discussion the term 'class' represents a class in C++ and a
+struct in C. In C, new operators, constructors and destructors are actual
+functions which must be called explicitly.
 
 .. toctree::
 

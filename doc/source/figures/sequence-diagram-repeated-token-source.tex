@@ -1,0 +1,18 @@
+\documentclass{standalone}
+\usepackage{pgf-umlsd}
+
+\begin{document}
+  \begin{sequencediagram}
+    \newthread   {USER} {User}   {}
+    \newinst[4]  {LEX}  {Lexer Object}  {}
+    \newinst[4]  {ENG}  {Engine} {}
+    \begin{call}{USER}{receive}{LEX}{\tt DEDENT} 
+        \begin{call}{LEX}{step}{ENG}{\tt DEDENT, count=3} \end{call}
+    \end{call}
+    \begin{call}{USER}{receive}{LEX}{\tt DEDENT} \end{call}
+    \begin{call}{USER}{receive}{LEX}{\tt DEDENT} \end{call}
+    \begin{call}{USER}{receive}{LEX}{$\ldots$} 
+        \begin{call}{LEX}{step}{ENG}{$\ldots$} \end{call}
+    \end{call}
+  \end{sequencediagram}
+\end{document}

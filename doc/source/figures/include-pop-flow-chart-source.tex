@@ -1,0 +1,41 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\input{tikz-flowchart.tex}
+\usetikzlibrary{positioning, arrows, shapes.geometric, shapes.multipart}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=1.0cm,
+                    semithick]
+
+    \node[term]                                  (start) {START};
+    \node[cond, below=0.5cm of start]              (A)     {stack empty?};
+    \node[op, below=0.5cm of A]                  (B)     {memento $\leftarrow$ stack};
+    \node[op, below=0.5cm of B, align=left]            (Bb)    {delete current byte loader\\
+                                                          delete current lexatom loader};
+    \node[op, below=0.5cm of Bb, align=left]            (D)     {buffer $\leftarrow$ memento\\
+                                                          members $\leftarrow$ memento};
+    \node[op, below=0.5cm of D]                        (F)     {\tt memento\_pop};
+    \node[op, below=0.5cm of F]                        (G)     {delete memento};
+    \node[term, below=0.5cm of G]                  (end)   {SUCCESS};
+    \node[term, left  of=end, node distance=4cm] (fail)  {FAILURE};
+
+    \path[->] (start) edge  (A)
+              (A)     edge  (B) 
+              (B)     edge  (Bb)
+              (Bb)    edge  (D)
+              (D)     edge  (F)
+              (F)     edge  (G)
+              (G)     edge  (end);
+
+    \draw[->] (A) -- node[above]{yes} ++(-4cm,0) -- (fail);
+            
+\end{tikzpicture}
+
+\end{document}
