@@ -389,11 +389,14 @@ not sufficient, a customized token class can be defined in the section
 Token Identifier
 ^^^^^^^^^^^^^^^^
 
-The keyword ``token`` opens a token identifier definition section. It is
-*optional*.  Nevertheless, Quex warns if token-ids are sent that have not
-been defined in the ``token`` section.  This helps  to avoid dubious effects
-of typos where the analyzer sends token-ids that are unexpected and,
-therefore, uncaught. The syntax of this section follows the scheme below. 
+The keyword ``token`` opens a token identifier definition section.  A token
+identifier is an integer value representing a type of lexeme. In a program they
+are, usually, referred to by named constants. The ``token`` section associates
+names of token identifiers with numerical values.  In the following, the term
+'token-id' shall comprise the terms token identifier and token identifier name.  
+
+The ``token`` section is *optional* [#fx]_. It contains a list of definitions
+separated by ``;``. 
 
 .. code-block:: cpp
 
@@ -405,28 +408,39 @@ therefore, uncaught. The syntax of this section follows the scheme below.
        CLOSING_BRACKET \repeatable;
    }
       
-The definitions in this section are separated by ``;``. The minimum required
-for a definition is an identifier. Here they are ``FUNCTION``, ``OP_MINUS``,
-``OP_PLUS``, ``OPENING_BRACKET``, and ``CLOSING_BRACKET``.  By default
-numeric identifiers are assigned distinctly and automatically.  A spefic
-numeric value can be assigned by adding a ``=`` after the identifier
-followed by a number (:ref:`sec:basics-number-format:`).  Adding a
-``\repeatable`` mark at the end enables implicit token repetition. 
-A single token object can then contain multiple repetitions of the same token
-identifier-relying on an internal counter. 
+A definition starts with a token identifier name. Here they are ``FUNCTION``,
+``OP_MINUS``, ``OP_PLUS``, ``OPENING_BRACKET``, and ``CLOSING_BRACKET``.  A
+spefic numeric value is assigned by adding a ``=`` followed by a number
+(:ref:`sec:basics-number-format:`).  By default, numeric values are assigned
+distinctly. Adding a ``\repeatable`` mark at the end enables implicit token
+repetition.  This lets a token object carry information about repeated
+sequential occurrences of the same token-id.
 
-   .. note:: 
+.. note:: 
 
-      Token identifiers in the ``token`` section are specified without prefix.
-      By default the prefix is ``QUEX_TKN_``. It can be adapted with the
-      command line option ``--token-id-prefix``.
+   Token identifiers in the ``token`` section are specified without prefix.  By
+   default the prefix is ``QUEX_TKN_``. It can be adapted with the command line
+   option ``--token-id-prefix``.  This option also provides a means to place
+   token ids in a specific C++ name space.  For example::
 
-For patterns that occur frequently in groups, this reduces the amount of token
-contructions.  In the context of indentation based lexical scopes 
-(also called 'off-side rule') :ref:`sec-indentation`, a single lesser indentation
-may close multiple scopes with the ``DEDENT`` token.  Instead of pushing `n` 
-``DEDENT`` tokens into the token queue, a single token can be prepared with 
-the repetition count of `n`. This is shown in :numref:`fig:syntax-top-level-sequence-diagram-repeated-token-source`.
+      > quex ... --token-id-prefix example::bison::token::
+
+   defines a prefix which consist of a name space reference. The setup 
+
+      > quex ... --token-id-prefix example::bison::token::TK_
+
+   specifies further that only tokens in the given name space are considered 
+   which start with ``TK_``. 
+
+
+For patterns that occur frequently in a sequence, implicit token repetition
+reduces the amount of token contructions.  This helps, for example, in languages where scopes are opened
+and closed by higher or lesser indentation :ref:`sec-indentation`. There, a single
+lesser indentation may close multiple scopes with the ``DEDENT`` token.  
+Instead of pushing `n` ``DEDENT`` tokens into the token queue, a single token 
+can be prepared with the repetition count of `n`. The interaction of
+user, lexer and engine in that case is shown in
+:numref:`fig:syntax-top-level-sequence-diagram-repeated-token-source`.
 
 .. _fig:syntax-top-level-sequence-diagram-repeated-token-source:
 
@@ -437,18 +451,19 @@ the repetition count of `n`. This is shown in :numref:`fig:syntax-top-level-sequ
    Receiving a reference to a same repeated token trice without
    further interaction with the analyzer's engine.
 
+Alternatively, an external token identifier file can be specified on the
+command line using the option ``--external-token-id-file``. 
+A further, more detailed, discussion of token identifier specification
+follows in section :ref:`sec:syntax-token-identifiers`.
+
 The Token Class
 ^^^^^^^^^^^^^^^
 
 The keyword ``token_type`` opens a section to design a token class.  Quex
 generates a default token class/struct containing the members ``id``, ``text``
 and ``number``. For the case that this is not sufficient, section
-:ref:`sec:token_class` explains in detail how to customize a token class (C++)
-or struct (C).
-
-Alternatively, an external token identifier file can be specified on the
-command line using the option ``--external-token-id-file``. A freely
-implemented external token class can be specified by
+:ref:`sec:token_class` explains in detail how to customize a token class.
+A freely implemented external token class can be specified by
 ``--external-token-class``.
 
 .. _sec:syntax-top-level-class-and-memento:
@@ -754,3 +769,10 @@ The end.
          the breaking apart of historically grown systems of power has caused 
          tremendous bloudshed :cite:`Xypolia2016`.        
          
+.. [#fx] Quex warns if token identifers are sent that have not been defined in the 
+         ``token`` section.  This helps  to avoid dubious effects of typos where the 
+         analyzer sends unexpected token-ids. A parser might exprect a ``QUEX_TKN_KEY``,
+         for example, but the lexer sends an auto-generated ``QUEX_TKN_KEV`` instead. The 
+         tiny typo ``Y`` vs. ``V`` is overseen easily and the effects may be subtle.
+         
+

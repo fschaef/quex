@@ -4,15 +4,14 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-.. _sec:basics-number-format:
+.. _sec:syntax-number-format:
 
 Number Format
 =============
 
 Numbers are specified in a way similar to what is common practice in many
-programming languages such as C, Python, Java, etc. -- with some convenient
-extensions. The number formats are presented in table
-:ref:`table:number-formats`.
+programming languages such as C, Python, Java, etc.  The number formats are
+presented in table :ref:`table:number-formats`.
 
  .. _table:number-formats:
 
@@ -34,12 +33,10 @@ extensions. The number formats are presented in table
        | Napier       | 0n       | ``0nnaabdea``, ``0nABHJ`` |
        +--------------+----------+---------------------------+
 
-
-Decimal integers do not start with '0' and have no prefixes.  Hexadecimal
-numbers need to be preceded by '0x'. The dots inside the hexadecimal numbers
-are meaningless for the parser, but may facilitate the reading.  Octal numbers
-are preceded by '0o'.  Binary numbers are preceded by '0b'. Again, redundant
-dots may facilitate the human interpretation of the specified number.  Roman
+Decimal integers do not start with 0 (zero not Oh) and have no prefixes.
+Hexadecimal numbers need to be preceded by '0x'. Octal numbers are preceded by
+'0o'.  Binary numbers are preceded by '0b'.  The dots inside the hexadecimal
+numbers and binary numbers are ignored, but may facilitate reading.  Roman
 numbers must be preceded by a '0r' prefix.  Napier numbers, as used in location
 arithmetic :cite:`Napier1990R`, must be preceded by a '0n' prefix. 
 

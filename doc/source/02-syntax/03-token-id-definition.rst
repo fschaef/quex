@@ -4,15 +4,12 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-.. _sec:token-id-definition:
+.. _sec:syntax-token-identifiers:
 
 Token Identifiers
 =================
 
-A token identifier is an integer value representing a type of lexeme. Token
-identifiers may be referred to by named constants. In the following, the term
-token identifier, or 'token-ids', stands for both the integer representing the
-token type and the token identifier name. Which one is meant shall be clear
+ Which one is meant shall be clear
 from the context.  Named constants to be used as token identifiers are
 specified in a ``token`` section such as the following. 
 
@@ -21,45 +18,6 @@ specified in a ``token`` section such as the following.
     token {
         OP_PLUS; OP_MINUS; OP_DIVISION; OP_MULTIPLICATION;
     }
-
-The above fragment defines the token identifiers `QUEX_TKN_OP_PLUS`,
-`QUEX_TKN_OP_MINUS`, `QUEX_TKN_OP_DIVISION`, and `QUEX_TKN_MULTIPLICATION`.
-Token ids mentioned in the ``token`` section receive the token prefix
-automatically. This ensures consistency in the prefix for all tokens. The
-default prefix is ``QUEX_TKN_``. A customized token id can be specified via the
-command line option ``--token-id-prefix`` followed by the desired prefix. This
-option also provides a means to place token ids in a specific (C++-) name
-space.  For example::
-
-   > quex ... --token-id-prefix example::bison::token::
-
-defines a prefix which consist of a name space reference. A call such as::
-
-   > quex ... --token-id-prefix example::bison::token::TK_
-
-specifies further that only tokens in the given name space are considered which
-start with ``TK_``. 
-
-Token identifiers do not need to be specified explicitly. Whenever an
-identifier appears in a place  where a token identifier is expected, it is
-added to the list of token identifiers (provided it starts with the correct
-prefix).  This facilitates the quick definition of a lexers.  Nevertheless, a
-warning is issued if an undefined token identifier is used.  This is because
-such a reliance on implicit definitions is error prone.  Assume a users drops a
-typo in a pattern-action pair such as the `V` instead of the `Y` in the
-following fragment.
-
-.. code-block:: cpp
-
-    ...
-    "key"  => QUEX_TKN_KEV;   // typo: KEV instead of KEY
-    ...
-
-Assume it was intended to send ``QUEX_TKN_KEY`` and this token id is caught
-somewhere in the user's code. Since, the generated lexer sends only
-``QUEX_TKN_KEV`` (with a `V` instead of `Y`) that expectation is always failed.
-Quex's warning in such situations is intended to prevent users from long
-exhausting debugging sessions on pattern matching behavior.
 
 By default each token identifier name is associated automatically with a unique
 integer. It is possible, though, to define numeric constants explicitly.  A
