@@ -402,20 +402,10 @@ separated by ``;``.
 
    token {
        FUNCTION;
-       OP_MINUS        = 0x4711;
-       OP_PLUS         = 0x4712;
-       OPENING_BRACKET \repeatable;
-       CLOSING_BRACKET \repeatable;
+       OP_MINUS = 0x4711;
+       OP_PLUS  = 0x4712;
    }
       
-A definition starts with a token identifier name. Here they are ``FUNCTION``,
-``OP_MINUS``, ``OP_PLUS``, ``OPENING_BRACKET``, and ``CLOSING_BRACKET``.  A
-spefic numeric value is assigned by adding a ``=`` followed by a number
-(:ref:`sec:basics-number-format:`).  By default, numeric values are assigned
-distinctly. Adding a ``\repeatable`` mark at the end enables implicit token
-repetition.  This lets a token object carry information about repeated
-sequential occurrences of the same token-id.
-
 .. note:: 
 
    Token identifiers in the ``token`` section are specified without prefix.  By
@@ -432,14 +422,51 @@ sequential occurrences of the same token-id.
    specifies further that only tokens in the given name space are considered 
    which start with ``TK_``. 
 
+A definition starts with a token identifier name. Here they are ``FUNCTION``,
+``OP_MINUS``, ``OP_PLUS``.  A spefic numeric value is assigned by adding a
+``=`` followed by a number (:ref:`sec:basics-number-format:`).  By default,
+numeric values are assigned distinctly. Specifying binary numbers can
+facilitate the identification of token-id categories. In the following
+example, only math operators have the last bit set.
 
-For patterns that occur frequently in a sequence, implicit token repetition
-reduces the amount of token contructions.  This helps, for example, in languages where scopes are opened
-and closed by higher or lesser indentation :ref:`sec-indentation`. There, a single
-lesser indentation may close multiple scopes with the ``DEDENT`` token.  
-Instead of pushing `n` ``DEDENT`` tokens into the token queue, a single token 
-can be prepared with the repetition count of `n`. The interaction of
-user, lexer and engine in that case is shown in
+.. code-block:: cpp
+
+   token { 
+        DIV  = 0b0000.0001; MULT  = 0b0001.0001;
+        PLUS = 0b0011.0001; MINUS = 0b0100.0001;
+        // ... all other values must have the last bit set to zero.
+   }
+
+Based on this setup, it is possible to identify whether there is an operator by
+checking only the last bit of the token-id, such as in the following C-code
+fragment.
+
+.. code-block:: cpp
+
+   if( token->id & 0x1 ) { // bit 0 set?
+       // 'token->id' is either PLUS, MINUS, MULTIPLY, OR DIV
+       ...
+   }
+
+Adding a ``\repeatable`` mark at the end enables implicit token repetition.
+This lets a token object carry information about repeated sequential
+occurrences of the same token-id.
+
+.. code-block:: cpp
+
+   token {
+       OPENING_BRACKET = 815 \repeatable;
+       CLOSING_BRACKET \repeatable;
+   }
+
+
+For patterns that occur frequently in a sequence implicit token repetition
+reduces the amount of token contructions.  This helps, for example, in
+languages where scopes are opened and closed by higher or lesser indentation
+:ref:`sec-indentation`. There, a single lesser indentation may close multiple
+scopes with the ``DEDENT`` token.  Instead of pushing `n` ``DEDENT`` tokens
+into the token queue, a single token can be prepared with the repetition count
+of `n`. The interaction of user, lexer and engine in that case is shown in
 :numref:`fig:syntax-top-level-sequence-diagram-repeated-token-source`.
 
 .. _fig:syntax-top-level-sequence-diagram-repeated-token-source:
@@ -454,7 +481,7 @@ user, lexer and engine in that case is shown in
 Alternatively, an external token identifier file can be specified on the
 command line using the option ``--external-token-id-file``. 
 A further, more detailed, discussion of token identifier specification
-follows in section :ref:`sec:syntax-token-identifiers`.
+follows in section :ref:`sec:syntax-external-token-identifiers`.
 
 The Token Class
 ^^^^^^^^^^^^^^^
@@ -471,12 +498,10 @@ A freely implemented external token class can be specified by
 The Lexical Analyzer Class and its Memento
 ------------------------------------------
 
-The implementation of a lexical analyzer produces source code which can be
-adapted by a set of top-level sections. In the following it is explained how to
-adapt the generated main header file, the lexical analyzer class definition and
-its memento. Many sections receive *implicit arguments* such as a reference to
-the lexer class. Implicit arguments are listed directly underneath the section
-name.
+The lexical analyzer class and some of its member functions as well as its
+*memento* can be adapted by a set of dedicated top-level sections.  Some of
+these sections receive *implicit arguments* such as a reference to the lexer
+class. Implicit arguments are listed directly underneath the section name.
 
 The Lexical Analyzer Class
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -484,7 +509,7 @@ The Lexical Analyzer Class
 .. data:: body { (user code) }
 
    This section pastes content to the body of the lexer's class definition.  It
-   is useful for adding new members or declaring ``friend``-ship relationships
+   can be used to add new members or declaring ``friend``-ship relationships
    to other classes. For example:
 
    .. code-block:: cpp
