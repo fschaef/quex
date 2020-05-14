@@ -6,21 +6,10 @@
 
 _sec:re-context-free:
 
-Basic Regular Expressions
-=========================
-
-The following paragraphs introduce the essential building blocks of regular
-expressions.  They solely describe the set of matched lexemes. Basic regular
-expressions are not concerned with the *historic context* of what comes before
-or after.  Quex's regular expression syntax is in many aspects identical to
-that of the popular tools 'lex' and 'flex' :cite:`Lesk1975lex`. The input file
-encoding of all Quex files is UTF8.  Explanations are kept partly formal and
-partly exemplary where it facilitates comprehension. 
-
 Elementary Regular Expressions
-##############################
+------------------------------
 
-The syntax elements to specify a single character are the following.
+The syntax elements to specify a single character are the following. 
 
 .. describe:: x (a character in its UTF8 encoding)
 
@@ -28,38 +17,71 @@ The syntax elements to specify a single character are the following.
    Exceptions are characters which are used as syntactic operators--such as
     ``.``, ``[``, and  ``]``. 
 
+   The input encoding of lexical analyzer description files is UTF8. Something
+   referred here as a character must appear in the raw file as the according
+   UTF8 byte sequence.
+
+.. note::
+
+   The space character (code point 32) can only be specified in quotes or
+   in range boundaries. Outside any syntactic boundary, it is supposed to
+   terminate the regular expression. 
+   
+   Notably, the backslash does not suppress newline. A pattern must be
+   completely specified in a single line. Large expression can be avoided
+   by a hierarchic composition of macros defined in the ``define`` section.
+
 .. describe:: \\a \\b \\f \\n \\r \\t \\v \\\\ \\"
 
-   the ANSI-C escape characters.
+   ANSI-C escape characters as show in table :ref:`syntax-re-ansi-escape-characters`.
+
+.. _tab:syntax-re-ansi-escape-characters:
+
+.. table:: ANSI-C Escape Characters
+
+    ===================  ====================  ======================================
+     Escape Sequence      Value (hex)           Meaning
+    ===================  ====================  ======================================
+     ``\a``               0x07                  Bell
+     ``\b``               0x08                  Backspace
+     ``\f``               0x0C                  Formfeed Page Break
+     ``\n``               0x0A                  Line Feed
+     ``\r``               0x0D                  Carriage Return
+     ``\t``               0x09                  Horizontal Tab
+     ``\v``               0x0B                  Vertical Tab
+    ===================  ====================  ======================================
 
 .. describe:: \\+ \\* \\? \\/ \\: \\| \\$ \\^ \\- \\. \\[ \\] \\( \\) \\{ \\} 
 
-   that is, backslashed syntactic operators represent the syntactic operator's
-   character itself. For example `\\+` represents a '+' and does not trigger a
+   The characters ``+``, ``*``, ``?``, ``/``, ``:``, ``|``, ``$``, ``^``,
+   ``-``, ``.``, ``[``, ``]``, ``(``, ``)``, ``{``, and ``}`` act as syntactic
+   operators. To represent their original meaning, they must be preceeded by a
+   backslash.  For example ``\\+`` represents a ``+`` and does not trigger a
    syntax operation.
 
 .. describe:: \\U11A0FF 
 
-   the character with hexadecimal value 11A0FF. A maximum of *six*
-   hexadecimal digits can be specified.  Hexadecimal numbers with less than
-   six digits must either be followed by a non-hex-digit, a delimiter such as
-   ``"``, ``[``, or ``(``, or specified with leading zeroes (i.e. use
-   \\U00071F, for hexadecimal 71F). Hexadecimal numbers may can contain be
-   uppercase or lowercase letters from A to F.
+   A ``\U`` followed by *six* or less hexadecimal digits specifies the
+   according numeric value. The expression above specifies the 0x11A0FF. A
+   maximum of *six* hexadecimal digits can be specified.  Hexadecimal numbers
+   with less than six digits must either be followed by a non-hex-digit or
+   specified with leading zeroes (i.e. use \\U00071F, for hexadecimal 71F).
+   Hexadecimal numbers may can contain be uppercase or lowercase letters from A
+   to F.
 
 .. describe:: \\X7A27 
 
-   the character with hexadecimal value 7A27. A maximum of *four* hexadecimal
-   digits can be specified. The number format is analogous to `\U`. 
+   A ``\X`` followed by *four* or less hexadecimal digits specifies the
+   according numeric value.  The number format is analogous to `\U`. 
 
 .. describe:: \\x27 
 
-   the character with hexadecimal value 27. A maximum of *two* hexadecimal
-   digits can be specified. The number format is analogous to `\U`.
+   A ``\x`` followed by *two* or less hexadecimal digits specifies the
+   according numeric value.  The number format is analogous to `\U`. 
 
 .. describe:: \\123 
 
-    the character with octal value 123, a maximum of three digits less than 8
+    the character with octal value 123, a maximum of three digits (from 0 to 7)
     can follow the backslash. The delimiting rules are analogous to those of `\U`.
 
 .. describe:: \\0 
@@ -73,164 +95,22 @@ The syntax elements to specify a single character are the following.
 
    the code point of the character with the given Unicode character name. For
    possible settings of this character see :cite:`Unicode2015` on the ``Name``
-   property.
+   property. For example,::
 
-Two special expressions are exist for historic reasons, due to the tradition of
-lex/flex, namely the signals for *failure* and *end of input stream*.
+                        \N{MUSICAL SYMBOL G CLEF}
 
-.. describe:: <<EOF>> 
+   represents the value 0x1D11E representing the musical symbol 𝄞.
 
-   the event of an end-of-file (end of data-stream) it is a synonym for
-   the event handler ``on_end_of_stream``. 
 
-.. describe:: <<FAIL>> 
-
-   the incidence of failure, i.e. no single pattern matched. It is a synonym
-   for ``on_failure``.
-
-In Quex's terminology they are actually event handlers.  The corresponding
-event handlers ``on_end_of_stream`` and ``on_failure`` are explained in section
-:ref:`sec:incidence-handlers`.
-
-.. note::
-
-   The space character (UCS code point 32) can only be specified in quotes or
-   in range boundaries. Outside any syntactic boundary, it is supposed to
-   terminate the regular expression. 
-   
-   Notably, the backslash does not suppress newline. A pattern must be
-   completely specified in a single line. The ``define`` section may be used to
-   break down patterns into smaller ones and combine them by expansion.
-
-At this point, the subtle difference between characters, code points, code
-units and lexatoms may be reflected. The configurations can be expressed by the
-roles of the ``ByteLoader`` and the ``LexatomLoader``. The three characteristic
-scenarios are called below *raw*, *engine encoding*, and *conversion*.
-
-.. describe:: raw
-
-    The lexer runs on raw data. No conversion and no engine encoding is
-    setup. If the ``ByteLoader`` loads an ``a`` from the input source, then it
-    delivers the ``a``  to the ``LexatomLoader``. The ``LexatomLoader``
-    delivers the ``a`` as an ``a`` to the buffer and the lexer triggers on the
-    according code point from one state to another.
-
-    A character is directly related to its code point which is a lexatom. 
-    Every character is represented by a single code unit.
-
-           ``ByteLoader``         ``LexatomLoader``    DFA
-Raw        0x42               0x42             (0)-- 0x42 ->(( 1 ))
-
-.. describe:: engine encoding
-
-   ``ByteLoader`` and ``LexatomLoader`` simply pass through their data. But,
-   the engine runs on an encoding that can interpret the data. If the input
-   source delivers UTF8 data, the buffer is then filled with UTF8 data.  In
-   order to detect the given character ``€`` the lexer triggers along the UTF8
-   byte sequence 0xE2, 0x82, and 0xAC.
-
-   An character is represented by a sequence of UTF8 code units.  The lexatoms
-   on which the state machine triggers are the code units of UTF8.  Different
-   characters may be represented by a different number of code units.  Each
-   code unit carries a lexatom.
-
-Engine     0x42, 0xC0, 0xD3   0x42, 0xC0, 0xD3 (0)-- 0x42 ->(1)-- 0xC0 -->(2)-- 0xD3 -->((1)
-
-.. describe:: conversion
-
-   When the ``LexatomLoader`` acts as a encoding converter, the lexer still
-   runs on Unicode. The ``ByteLoader`` might, for example, receive a UTF16
-   sequence 0x, 0x and delivers that to the ``LexatomLoader``.  If the
-   ``LexatomLoader`` is setup to convert UTF16 to Unicode, it delivers the
-   value 0x.... to the buffer. The lexer than triggers on a single value,
-   namely 0x... from one state to the other.
-
-   An incoming character is represented first by a sequence of UTF16
-   code units. The lexatoms on which the state machine triggers are the
-   single value Unicode code points that correspond to the characters.
-
-Converter  0x42, 0xC0, 0xD3   0x42             (0)-- 0x42 ->(( 1 ))
-
-For the raw scenario, no additional command line arguments need to be set. For 
-engine encoding the option ``--encoding`` must be specified followed by the 
-encoding name. For conversion, one of the converters need to be included and
-passed to the lexer's constructor. At this point, it is essential to keep in
-mind that regular expressions are expressed in terms of characters.
-
-*Character Sets*
-
-The alternative triggering on multiple characters may be expressed by
-*character set* expressions. The following list describe the according
-syntactic elements.
-
-.. describe:: . 
-
-   matches all characters except newline (code point 0x0A). 
-
-.. describe:: [xyz]
-
-   a set of characters. In this example, the pattern matches either an ``x``, a
-   ``y``, or a ``z``.  Character sets specify an *alternative* expression for a
-   single character.  To specify syntactic operators in their original meaning
-   backslashes have to be prefixed, e.g. ``[\+\-]`` matches plus and minus.
-
-.. describe:: [j-o]
-
-   matches a character set given by a range between the code points of two
-   characters left and right to the ``-`` sign.  The character set is
-   equivalent to the list of (integer) code points between the Unicode code
-   points of the first and the last character--both borders included.  Sorting
-   orders are therefore irrelevant.  ``j-o`` is equivalent to ``jklmno``. 
-
-The two aforementioned expression types may occur multiple times and mixed in
-between one bracket pair. The expression ``[A-Za-z0-9_]`` matches all lower and
-uppercase letters, all numbers and the underscore ``_``.
-
-.. describe:: [^ ...]
-
-   matches a negated character set, i.e. any character but those specified.
-   The ``^`` signalizes *negation* in this context.  For example ``[^ \t\n]``
-   matches anything but space, tabulator, and newline.  
-
-.. describe:: [:expression:]
-
-   matches a set of characters that result from a character set expression
-   `expression`. Section :ref:`sec:re-character-sets` discusses this feature
-   in detail.  In particular ``[:alnum:]``, ``[:alpha:]`` and the like are
-   the character sets as defined as POSIX bracket expressions.
-
-.. describe:: \\P{ Unicode Property Expression }
-
-   the set of characters for which the `Unicode Property Expression` holds.
-   The ``Name`` property can be accessed more briefly with the ``\N`` command,
-   as mentioned before. 
-
-.. describe:: \\G{ X }
-
-   the code of the character with the given *General Category*. This is 
-   a shortcut for ``\P{General_Category=X}``. Note, that these expressions 
-   cannot be used inside quoted strings. For possible settings of the 
-   ``General_Category`` property, see section :ref:`sec-formal-unicode-properties`.
-
-.. describe:: \\E{ Encoding Name }
-
-  the subset of Unicode characters which is covered by the given encoding.
-  Using this is particularly helpful to cut out uncovered characters when a
-  encoding engine is used (see :ref:`sec:engine-encoding`).
-
-For details about Unicode code tables consider the standard :ref:`Unicode50`.
-Appendix :ref:`sec:ucs-properties` gives an overview over the Unicode property
-system. An elementary regular expression denotes a regular expression that
-is described by a character or a character set. It corresponds to the
-transition condition from one source state to one target state in a DFA [#f2]_. 
-
-Any character specified as character code, i.e. using `\`, `\x`, `\X`, or `\U`
-is considered to be a Unicode code point. For ranges below 0x7F, this is
-identical to the ASCII encoding. 
-
+By default, the lexatoms of a generated DFA consist of unicode numeric values
+corresponding to the given characters. This is appropriate as long as the data
+source is provided in Unicode (or ASCII), or if a converting lexatom loader is
+applied to convert towards unicode. On the other hand, the command line option
+``--encoding`` followed by an encoding name instructs Quex to generate a DFA
+that runs on character codes of a specific encoding.
 
 Composition
-###########
+^^^^^^^^^^^
 
 The following paragraphs describe the composition of regular expressions.
 Composition generates new regular expressions from existing ones. Any regular
@@ -337,7 +217,7 @@ the 0x0A arrives.  However, it fails where newline is encoded as 'line feed',
     expressions.
 
 Modifiers
-##########
+^^^^^^^^^
 
 Regular expressions can be modified by the following operations.
       
@@ -470,7 +350,7 @@ the result will exceed the numerical boundaries.
    Matches the *tersest deviation* of ``R``.  This expression accepts when the
    first character appears that lets wards off ``R`` from matching. 
 
-For example, `\TNot{abc}`` matches on an incoming ``z`` immediately, because a
+For example, ``\TNot{abc}`` matches on an incoming ``z`` immediately, because a
 lexeme starting with ``z`` may never match ``abc``. When a sequence starts with
 ``ab``, then ``\TNot{abc}`` matches only, if ``ab`` is followed by something
 different from ``c``. So, ``abz`` is a lexeme matched by ``\TNot{abc}``. The
@@ -488,7 +368,7 @@ from its initial state without deviating from its graph.
 
 
 Shorthand and Macro Expansion
-#############################
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Shorthands and macros can be expanded as follows.
 

@@ -25,8 +25,11 @@ it is implemented. The following questions will be dealt with:
 
 * :ref:`sec:basic-concepts-work-stages`: how can one build a lexical analyzer?
 
-These sections do not focus on essential functional details.  They can be read
-in a relaxed manner with coffee and cookies.  
+The chapter starts with general reflections on lexical structures with few
+relevance for practical applications. The practical relevance of topics 
+treated in the sections of this chapter increase gradually. The last
+section, finally, puts the reader in a position to understand the basic
+structure of a lexical analyzer description file. 
 
 .. toctree::
    :hidden:
@@ -35,4 +38,6 @@ in a relaxed manner with coffee and cookies.
    02-data-stream.rst
    03-the-process.rst
    04-work-stages.rst
-   06-summary.rst
+   05-number-format.rst
+   06-top-level.rst
+   07-summary.rst

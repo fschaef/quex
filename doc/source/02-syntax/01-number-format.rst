@@ -4,7 +4,7 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-.. _sec:syntax-number-format:
+.. _sec:basic-number-format:
 
 Number Format
 =============

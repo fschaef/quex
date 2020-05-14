@@ -8,29 +8,20 @@
 Syntax
 ******
 
-Quex generates lexers based on specifications expressed in formal input
-language. This chapter discusses the subjects below.
+This chapter introduces the basic syntax used to specify a lexical analyzer. 
 
-* :ref:`sec:basic-concepts-approach`: what are lexical structures
-  what is the approach to interpret them? 
+* :ref:`sec:syntax-number-format` shows the different way to specify a number.
+
+* :ref:`ref:syntax-top-level` talks about the top-level sections in an input file.
   
-* :ref:`sec:basic-concepts-data-stream`: what is a 'lexatom' and what are
-  the surrounding concepts and terms? 
-
-* :ref:`sec:basic-concepts-the-process`: how does lexical analysis process data
-  and what is a 'token'?
-
-* :ref:`sec:basic-concepts-work-stages`: how can one build a lexical analyzer?
-
-For the following discussion the term 'class' represents a class in C++ and a
-struct in C. In C, new operators, constructors and destructors are actual
-functions which must be called explicitly.
+* :ref:`sec:syntax-regular-expressions` explains how patterns are described in terms
+  of regular expressions.
 
 .. toctree::
 
    01-glossary.rst
-   01-top-level.rst
-   02-number-format.rst
-   03-token-id-definition.rst
+   01-number-format.rst
+   02-top-level.rst
+   03-regular-expressions/00-main.rst
    04-summary.rst
 

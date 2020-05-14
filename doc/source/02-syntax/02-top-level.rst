@@ -4,7 +4,7 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-.. _sec:syntax-top-level:
+.. _sec:basic-concepts-top-level:
 
 Main Sections
 =============
@@ -27,7 +27,7 @@ in curly braces, as shown below.
         ...
     }
 
-.. _sec:syntax-top-level-behavior:
+.. _sec:basic-concepts-top-level-behavior:
 
 Behavior
 --------
@@ -276,12 +276,12 @@ expects a *file name* followed by an *expression* to plot. For example,
 does the exact same thing as the aforementioned example. The resulting
 graph can be produces with the ``dot`` tool of the Graphviz package. That is,
 given the content above in a file ``test.qx``, the following commands
-produce what is shown in figure :numref:`fig:syntax-top-level-section-define-FRUIT`\ ::
+produce what is shown in figure :numref:`fig:basic-concepts-top-level-section-define-FRUIT`\ ::
 
     > quex -i test.qx 
     > dot FRUIT.dot -Tsvg
 
-.. _fig:syntax-top-level-section-define-FRUIT:
+.. _fig:basic-concepts-top-level-section-define-FRUIT:
 
 .. figure:: ../figures/section-define-FRUIT.svg
    :scale: 60%
@@ -375,7 +375,7 @@ the output becomes::
 which meets the expectations. As shown in this example, the ``\run`` command is a
 convinient tool to find errors in regular expression definitions quickly.
 
-.. _sec:syntax-top-level-token:
+.. _sec:basic-concepts-top-level-token:
  
 Token Identifiers and the Token Class
 -------------------------------------
@@ -425,63 +425,8 @@ separated by ``;``.
 A definition starts with a token identifier name. Here they are ``FUNCTION``,
 ``OP_MINUS``, ``OP_PLUS``.  A spefic numeric value is assigned by adding a
 ``=`` followed by a number (:ref:`sec:basics-number-format:`).  By default,
-numeric values are assigned distinctly. Specifying binary numbers can
-facilitate the identification of token-id categories. In the following
-example, only math operators have the last bit set.
-
-.. code-block:: cpp
-
-   token { 
-        DIV  = 0b0000.0001; MULT  = 0b0001.0001;
-        PLUS = 0b0011.0001; MINUS = 0b0100.0001;
-        // ... all other values must have the last bit set to zero.
-   }
-
-Based on this setup, it is possible to identify whether there is an operator by
-checking only the last bit of the token-id, such as in the following C-code
-fragment.
-
-.. code-block:: cpp
-
-   if( token->id & 0x1 ) { // bit 0 set?
-       // 'token->id' is either PLUS, MINUS, MULTIPLY, OR DIV
-       ...
-   }
-
-Adding a ``\repeatable`` mark at the end enables implicit token repetition.
-This lets a token object carry information about repeated sequential
-occurrences of the same token-id.
-
-.. code-block:: cpp
-
-   token {
-       OPENING_BRACKET = 815 \repeatable;
-       CLOSING_BRACKET \repeatable;
-   }
-
-
-For patterns that occur frequently in a sequence implicit token repetition
-reduces the amount of token contructions.  This helps, for example, in
-languages where scopes are opened and closed by higher or lesser indentation
-:ref:`sec-indentation`. There, a single lesser indentation may close multiple
-scopes with the ``DEDENT`` token.  Instead of pushing `n` ``DEDENT`` tokens
-into the token queue, a single token can be prepared with the repetition count
-of `n`. The interaction of user, lexer and engine in that case is shown in
-:numref:`fig:syntax-top-level-sequence-diagram-repeated-token-source`.
-
-.. _fig:syntax-top-level-sequence-diagram-repeated-token-source:
-
-.. figure:: ../figures/sequence-diagram-repeated-token.svg
-   :scale: 60%
-   :align: center
-   
-   Receiving a reference to a same repeated token trice without
-   further interaction with the analyzer's engine.
-
-Alternatively, an external token identifier file can be specified on the
-command line using the option ``--external-token-id-file``. 
-A further, more detailed, discussion of token identifier specification
-follows in section :ref:`sec:syntax-external-token-identifiers`.
+numeric values are assigned distinctly. More on token identifier definitions
+is provided in :ref:`sec:token-token-id-definition`.
 
 The Token Class
 ^^^^^^^^^^^^^^^
@@ -493,7 +438,7 @@ and ``number``. For the case that this is not sufficient, section
 A freely implemented external token class can be specified by
 ``--external-token-class``.
 
-.. _sec:syntax-top-level-class-and-memento:
+.. _sec:basic-concepts-top-level-class-and-memento:
 
 The Lexical Analyzer Class and its Memento
 ------------------------------------------
@@ -580,13 +525,13 @@ The Lexical Analyzer Class
    except for the buffer and its input chain has been destructed and before all
    default members are re-constructed. The customized ``constructor`` and
    ``destructor`` code is not executed in this process. The reset procedure
-   is shown in :numref:`fig:syntax-top-level-reset`. Resetting the byte loaders
+   is shown in :numref:`fig:basic-concepts-top-level-reset`. Resetting the byte loaders
    and lexatom loaders may fail, the initialization of the buffer and the
    default destruction may not. After that, the content of the ``reset`` 
    section is executed. If this or the subsequent default construction fails,
    the reset function as a whole returns failure.
 
-    .. _fig:syntax-top-level-reset:
+    .. _fig:basic-concepts-top-level-reset:
 
     .. figure:: ../figures/reset-flow-chart.svg
            :scale: 60%
@@ -663,7 +608,7 @@ user extensions.
    ``false`` if not.  A ``false`` causes an immediate deletion of the memento.
    Then, nothing will be pushed on the stack and the inclusion is aborted.
 
-    .. _fig:syntax-top-level-include-push:
+    .. _fig:basic-concepts-top-level-include-push:
 
     .. figure:: ../figures/include-push-flow-chart.svg
            :scale: 60%
@@ -671,7 +616,7 @@ user extensions.
            
            Flow chart of the include-push operation.
 
-   The include push operation is shown in :numref:`fig:syntax-top-level-include-push`.
+   The include push operation is shown in :numref:`fig:basic-concepts-top-level-include-push`.
    After the allocation of a new byte loader and a new lexatom loader, a new memento
    is created. It is then filled with the lexer's inclusion relevant attributes. Then, 
    the ``memento_pack`` section is executed. Finally, the buffer is setup with all the
@@ -689,7 +634,7 @@ user extensions.
    from inclusion handling is performed, right before the deletion of the
    memento.
 
-    .. _fig:syntax-top-level-include-pop:
+    .. _fig:basic-concepts-top-level-include-pop:
 
     .. figure:: ../figures/include-pop-flow-chart.svg
            :scale: 60%
@@ -697,7 +642,7 @@ user extensions.
            
            Flow chart of the include-pop operation.
 
-   :numref:`fig:syntax-top-level-include-pop` shows the include-pop operation.
+   :numref:`fig:basic-concepts-top-level-include-pop` shows the include-pop operation.
    It reverts what happens during the push. However, the only case where it may
    fail is when it checks whether there is actually a memento on the stack. If
    the memento stack is empty, this indicates that the highest level of inclusion
@@ -727,10 +672,10 @@ Pasting such additional code is accomplished by the following two sections.
 Summary
 -------
 
-Table :numref:`tab:syntax-top-level-summary` summarizes all top-level sections 
+Table :numref:`tab:basic-concepts-top-level-summary` summarizes all top-level sections 
 of a source file as input to the lexical analyzer generator.
 
-.. _tab:syntax-top-level-summary:
+.. _tab:basic-concepts-top-level-summary:
 
 .. table:: Main sections and their functionality.
 

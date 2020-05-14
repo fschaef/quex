@@ -248,7 +248,7 @@ Whenever it is impossible to match at a given position, whenever a lexatom
 appears that is unknown to the current encoding, and whenever the input stream
 terminates, then the lexer is in a state where it cannot proceed. To handle
 these cases, the following incidence handlers may be provided.
-
+        
 .. function:: on_end_of_stream
 
    Incidence handler for the case that the end of file, or end of stream is reached.
@@ -256,15 +256,20 @@ these cases, the following incidence handlers may be provided.
    to an including file can be handled. This is equivalent to the ``<<EOF>>`` 
    pattern.
 
-.. function:: on_failure i
+   To provide compatibility with lex/flex, the marker ``<<EOF>>`` may be used
+   alternatively.
+
+.. function:: on_failure 
 
    *raises:* ``E_Error_OnFailure``
 
    This handler is executed when for the given starting position in the stream
-   none of the specified patterns in a mode matches.  This is equivalent to the
-   ``<<FAIL>>`` pattern in the 'lex' family of lexical analyzer generators.
-   ``on_failure``, though, eats one character. The lexical analyzer may retry
-   matching from what follows.
+   none of the specified patterns in a mode matches.  ``on_failure`` consumes one
+   character. The lexical analyzer may retry matching from what follows.
+
+   To provide compatibility with lex/flex, the marker ``<<FAIL>>`` may be used
+   alternatively.
+
 
 ``on_failure`` catches unexpected lexemes where there is no foresought pattern.
 This may be due to a syntax error in the data stream, or due to an incomplete

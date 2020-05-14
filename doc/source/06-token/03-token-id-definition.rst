@@ -9,6 +9,58 @@
 Token Identifiers
 =================
 
+Specifying binary numbers can
+facilitate the identification of token-id categories. In the following
+example, only math operators have the last bit set.
+
+.. code-block:: cpp
+
+   token { 
+        DIV  = 0b0000.0001; MULT  = 0b0001.0001;
+        PLUS = 0b0011.0001; MINUS = 0b0100.0001;
+        // ... all other values must have the last bit set to zero.
+   }
+
+Based on this setup, it is possible to identify whether there is an operator by
+checking only the last bit of the token-id, such as in the following C-code
+fragment.
+
+.. code-block:: cpp
+
+   if( token->id & 0x1 ) { // bit 0 set?
+       // 'token->id' is either PLUS, MINUS, MULTIPLY, OR DIV
+       ...
+   }
+
+Adding a ``\repeatable`` mark at the end enables implicit token repetition.
+This lets a token object carry information about repeated sequential
+occurrences of the same token-id.
+
+.. code-block:: cpp
+
+   token {
+       OPENING_BRACKET = 815 \repeatable;
+       CLOSING_BRACKET \repeatable;
+   }
+
+
+For patterns that occur frequently in a sequence implicit token repetition
+reduces the amount of token contructions.  This helps, for example, in
+languages where scopes are opened and closed by higher or lesser indentation
+:ref:`sec-indentation`. There, a single lesser indentation may close multiple
+scopes with the ``DEDENT`` token.  Instead of pushing `n` ``DEDENT`` tokens
+into the token queue, a single token can be prepared with the repetition count
+of `n`. The interaction of user, lexer and engine in that case is shown in
+:numref:`fig:basic-concepts-top-level-sequence-diagram-repeated-token-source`.
+
+.. _fig:basic-concepts-top-level-sequence-diagram-repeated-token-source:
+
+.. figure:: ../figures/sequence-diagram-repeated-token.svg
+   :scale: 60%
+   :align: center
+   
+   Receiving a reference to a same repeated token trice without
+   further interaction with the analyzer's engine.
  Which one is meant shall be clear
 from the context.  Named constants to be used as token identifiers are
 specified in a ``token`` section such as the following. 
@@ -58,7 +110,7 @@ Assuming that the files are provided in the target language (C or C++), Quex
 may scan those files for token identifier names. This is done with the goal to
 *supervise the consistency* of provided token identifiers and their usage. An
 external token-id definition file may be passed on the command line 
-following the option ``--foreign-token-id-file``.
+following the option ``--external-token-id-file``.
 
 The parsing of external files is very rudimental and far from a semantic
 interpretation. Quex does *not understand* the values which are associated with

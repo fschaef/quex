@@ -6,8 +6,78 @@
 
 .. _sec:re-character-sets:
 
-Character Set Expressions
-==========================
+Character Sets
+--------------
+
+The alternative triggering on multiple characters may be expressed by
+*character set* expressions. The following list describe the according
+syntactic elements.
+
+.. describe:: . 
+
+   matches all characters except newline (code point 0x0A). 
+
+.. describe:: [xyz]
+
+   a set of characters. In this example, the pattern matches either an ``x``, a
+   ``y``, or a ``z``.  Character sets specify an *alternative* expression for a
+   single character.  To specify syntactic operators in their original meaning
+   backslashes have to be prefixed, e.g. ``[\+\-]`` matches plus and minus.
+
+.. describe:: [j-o]
+
+   matches a character set given by a range between the code points of two
+   characters left and right to the ``-`` sign.  The character set is
+   equivalent to the list of (integer) code points between the Unicode code
+   points of the first and the last character--both borders included.  Sorting
+   orders are therefore irrelevant.  ``j-o`` is equivalent to ``jklmno``. 
+
+The two aforementioned expression types may occur multiple times and mixed in
+between one bracket pair. The expression ``[A-Za-z0-9_]`` matches all lower and
+uppercase letters, all numbers and the underscore ``_``.
+
+.. describe:: [^ ...]
+
+   matches a negated character set, i.e. any character but those specified.
+   The ``^`` signalizes *negation* in this context.  For example ``[^ \t\n]``
+   matches anything but space, tabulator, and newline.  
+
+.. describe:: [:expression:]
+
+   matches a set of characters that result from a character set expression
+   `expression`. Section :ref:`sec:re-character-sets` discusses this feature
+   in detail.  In particular ``[:alnum:]``, ``[:alpha:]`` and the like are
+   the character sets as defined as POSIX bracket expressions.
+
+.. describe:: \\P{ Unicode Property Expression }
+
+   the set of characters for which the `Unicode Property Expression` holds.
+   The ``Name`` property can be accessed more briefly with the ``\N`` command,
+   as mentioned before. 
+
+.. describe:: \\G{ X }
+
+   the code of the character with the given *General Category*. This is 
+   a shortcut for ``\P{General_Category=X}``. Note, that these expressions 
+   cannot be used inside quoted strings. For possible settings of the 
+   ``General_Category`` property, see section :ref:`sec-formal-unicode-properties`.
+
+.. describe:: \\E{ Encoding Name }
+
+  the subset of Unicode characters which is covered by the given encoding.
+  Using this is particularly helpful to cut out uncovered characters when a
+  encoding engine is used (see :ref:`sec:engine-encoding`).
+
+For details about Unicode code tables consider the standard :ref:`Unicode50`.
+Appendix :ref:`sec:ucs-properties` gives an overview over the Unicode property
+system. An elementary regular expression denotes a regular expression that
+is described by a character or a character set. It corresponds to the
+transition condition from one source state to one target state in a DFA [#f2]_. 
+
+Any character specified as character code, i.e. using `\`, `\x`, `\X`, or `\U`
+is considered to be a Unicode code point. For ranges below 0x7F, this is
+identical to the ASCII encoding. 
+
 
 Character set expressions select, filter and or combine character ranges
 conveniently. The character set expression ``[:alpha:]``, for example, matches
