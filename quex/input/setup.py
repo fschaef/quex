@@ -237,6 +237,7 @@ SETUP_INFO = {
     "bad_lexatom_detection_f":        [["--no-bad-lexatom-detection", "--nbld"], SetupParTypes.NEGATED_FLAG],
     "buffer_encoding_file":           [["--encoding-file"],                    ""],
     "buffer_encoding_name":           [["--encoding"],                         "unicode"],
+    "query_encoding_list":            [["--encoding-list"],                    SetupParTypes.FLAG],
     "buffer_limit_code":              [["--buffer-limit"],                     0x0],
     "character_display":              [["--character-display"],                "utf8"],
     "comment_mode_patterns_f":        [["--comment-mode-patterns"],            SetupParTypes.FLAG],

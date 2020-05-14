@@ -32,8 +32,9 @@ OPTION_DB = {
 
 def run(cl, Argv):
 
-    if   Setup.query_version_f: print_version(); return
-    elif Setup.query_help_f:    print_help(); return
+    if   Setup.query_version_f:     print_version(); return
+    elif Setup.query_help_f:        print_help(); return
+    elif Setup.query_encoding_list: print_encoding_list(); return
 
     # Regular Expressions extract the BufferLimitCode and the PathTerminatorCode
     # from the sets. So let us define them outside the normal range.
@@ -426,3 +427,16 @@ Please, report bugs at http://quex.sourceforge.net.
 """
 def print_help():
     print(help_txt)
+
+def print_encoding_list():
+    line_length = 0
+    txt         = ""
+    for name in codec_db.get_complete_supported_codec_list():
+        new_line_length = line_length + len(name)
+        if new_line_length > 80: txt.append("\n")
+        txt.append(name)
+    print(", ".join(txt).replace("\n,", ""))
+
+
+
+
