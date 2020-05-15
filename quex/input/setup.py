@@ -8,7 +8,7 @@ from   quex.constants                                import INTEGER_MAX, E_Files
 
 import os  
 import sys
-from   enum import auto
+from   enum import auto, EnumMeta
 
 class Lexatom:
     def __init__(self, Lng, encoding, TypeName, SizeInByte):
@@ -128,7 +128,7 @@ class QuexSetup:
         for key, entry in list(SetupInfo.items()):
             if type(entry) != list:                         
                 default_value = entry
-            elif entry[1] in SetupParTypes:
+            elif isinstance(entry[1], EnumMeta) and  entry[1] in SetupParTypes:
                 # The following is supposed to break, in case a paramater type
                 # appears that is not handled. => detect missing default value setup
                 default_value = {

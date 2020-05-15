@@ -18,7 +18,7 @@ def do(setup, command_line, argv):
     """
     if setup.extern_token_id_file_show_f and not setup.extern_token_id_file:
         error.log("Option '%s' cannot be used without\n" % _example_flag("extern_token_id_file_show_f")
-                  + "option '%s'." % _example_flag("extern_token_id_file"))
+                  + "option '%s'." % _example_flag("extern_token_id_specification"))
 
     # if the mode is '--language dot' => check character display options. 
     if setup.character_display not in ["hex", "utf8"]:

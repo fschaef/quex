@@ -10,14 +10,14 @@ TEST                                                                 <no date>
     293 0.66.5: Encoding running on wchar_t
         bug-293.sh bad ...............................................[OK]
                    good ..............................................[OK]
-                   invokation ........................................[OK]
+                   invokation ......................................[FAIL]
 
  * alexeevm:
 
     3022603 0.49.2 Using external buffer with Quex lexer
         bug-3022603.sh ...............................................[OK]
     3025173 0.49.2 Custom Token struct for quex
-        bug-3025173.sh ...............................................[OK]
+        bug-3025173.sh .............................................[FAIL]
     3032877 -b, --buffer-element-size enhancement
         feature-3032877.sh codec .....................................[OK]
                            normal ....................................[OK]
@@ -27,24 +27,24 @@ TEST                                                                 <no date>
     2001602 RE matching UTF8 l quote uno
         bug-2001602.sh codec .........................................[OK]
                        iconv .........................................[OK]
-                       icu ...........................................[OK]
+                       icu ....................................[NO OUTPUT]
     2001787 RE Problem with inverted whitespace
         bug-2001787.sh iconv .........................................[OK]
-                       icu ...........................................[OK]
+                       icu .........................................[FAIL]
     2002070 Output buffer overflow
         bug-2002070.sh iconv .........................................[OK]
-                       icu ...........................................[OK]
+                       icu ....................................[NO OUTPUT]
     2002474 Segmentation Fault while UTF-8 Decoding
         bug-2002474.sh codec .........................................[OK]
                        codec_c .......................................[OK]
                        iconv .........................................[OK]
                        iconv_c .......................................[OK]
-                       icu ...........................................[OK]
-                       icu_c .........................................[OK]
+                       icu .........................................[FAIL]
+                       icu_c .......................................[FAIL]
     2004927 UTF-8 RE Extra Comma Matched
         bug-2004927.sh codec .........................................[OK]
                        iconv .........................................[OK]
-                       icu ...........................................[OK]
+                       icu ....................................[NO OUTPUT]
     2619679 QUEX_BUFFER_ASSERT_CONTENT_CONSISTENCY redefined
         bug-2619679.sh ...............................................[OK]
     286 Maintaining character index during manual buffer filling.
@@ -71,7 +71,7 @@ TEST                                                                 <no date>
     3486388 0.61.2 Need better errmsg when incorrectly using 2 Lexers at once
         bug-3486388.sh ...............................................[OK]
     3495127 Event Handler on_after_match
-        feature-3495127.sh queue .....................................[OK]
+        feature-3495127.sh queue ...................................[FAIL]
     3503831 0.61.2 Missleading error message in anti-pattern A{foo$}
         bug-3503831.sh ...............................................[OK]
     3504730 0.61.2 Post condition with OR causes crash
@@ -83,10 +83,10 @@ TEST                                                                 <no date>
     3354250 Issue in Hopcroft-Minimization
         bug-3354250.sh ...............................................[OK]
     3357694 Matches too long when using certain post condition
-        bug-3357694.sh Normal ........................................[OK]
-                       PathCompression ...............................[OK]
-                       PathTemplateCompression .......................[OK]
-                       TemplateCompression ...........................[OK]
+        bug-3357694.sh Normal ......................................[FAIL]
+                       PathCompression .............................[FAIL]
+                       PathTemplateCompression .....................[FAIL]
+                       TemplateCompression .........................[FAIL]
     3392478 UTF-8 Backward Input Position Detection Error
         bug-3392478.sh ...............................................[OK]
 
@@ -161,14 +161,14 @@ TEST                                                                 <no date>
         bug-3082041.sh ...............................................[OK]
     3102035 0.55.1 Weird Setup causes Duplicate State Label
         bug-3102035.sh 1 .............................................[OK]
-                       2 .............................................[OK]
+                       2 ...........................................[FAIL]
                        3 .............................................[OK]
                        4 .............................................[OK]
                        5 .............................................[OK]
     3157923 Memory Leak by Components
         bug-3157923.sh ...............................................[OK]
     3513568 0.62.2 Memory Leak when using ICU
-        bug-3513568.sh ...............................................[OK]
+        bug-3513568.sh .............................................[FAIL]
 
  * inhenriksen:
 
@@ -195,16 +195,16 @@ TEST                                                                 <no date>
         bug-3115741.sh general .......................................[OK]
                        undo-line-colum-count .........................[OK]
     3307919 Support for more general Unicode categories
-        feature-3307919.sh C .........................................[OK]
-                           L .........................................[OK]
-                           LC ........................................[OK]
-                           M .........................................[OK]
-                           N .........................................[OK]
-                           Number ....................................[OK]
-                           Other .....................................[OK]
-                           P .........................................[OK]
-                           S .........................................[OK]
-                           Z .........................................[OK]
+        feature-3307919.sh C .......................................[FAIL]
+                           L .......................................[FAIL]
+                           LC ......................................[FAIL]
+                           M .......................................[FAIL]
+                           N .......................................[FAIL]
+                           Number ..................................[FAIL]
+                           Other ...................................[FAIL]
+                           P .......................................[FAIL]
+                           S .......................................[FAIL]
+                           Z .......................................[FAIL]
 
  * kromaks:
 
@@ -222,8 +222,8 @@ TEST                                                                 <no date>
  * mabraham:
 
     3109479 0.55.2 Error Transition to Forward Init State
-        bug-3109479.sh 1 .............................................[OK]
-                       2 .............................................[OK]
+        bug-3109479.sh 1 ...........................................[FAIL]
+                       2 ...........................................[FAIL]
                        3 .............................................[OK]
                        4 .............................................[OK]
 
@@ -403,13 +403,13 @@ TEST                                                                 <no date>
     1898125 invalid argument for --token-id-offset can crash 0.21.4
         bug-1898125.sh ...............................................[OK]
     1900391 malformed --set-by-expression can crash 0.21.8
-        bug-1900391.sh ...............................................[OK]
+        bug-1900391.sh .............................................[FAIL]
     1902175 invalid escape in character set expression crashes 0.21.12
         bug-1902175.sh ...............................................[OK]
     1905768 0.22.9 doesn't create analyzer function for event only modes
         bug-1905768.sh ...............................................[OK]
     1908092 0.23.5 uses --token-class without --token-class-file
-        bug-1908092.sh ...............................................[OK]
+        bug-1908092.sh .............................................[FAIL]
     1908436 0.23.6 rule precedence reversed for identical patterns
         bug-1908436.sh ...............................................[OK]
     1935701 0.24.7 buffer handling size mismatch
@@ -420,7 +420,7 @@ TEST                                                                 <no date>
     1969629 0.25.4 token list with just TERMINATION treated empty
         bug-1969629.sh ...............................................[OK]
     2087087 0.31.1 --set-by switches suppress command error diagnostics
-        bug-2087087.sh ...............................................[OK]
+        bug-2087087.sh .............................................[FAIL]
     2095970 0.31.3 Mode change without immediate return
         bug-2095970.sh CONTINUE ......................................[OK]
                        CONTINUE_w_Asserts ............................[OK]
@@ -439,7 +439,7 @@ TEST                                                                 <no date>
     2799244 0.39.5 attempts to call unimplemented token set() function
         bug-2799244.sh error .........................................[OK]
                        good-1 ........................................[OK]
-                       good-2 ........................................[OK]
+                       good-2 ......................................[FAIL]
 
  * the-user-k:
 
@@ -449,7 +449,7 @@ TEST                                                                 <no date>
  * timdawborn:
 
     3106424 0.55.2 --set-by-expression with inverse fails
-        bug-3106424.sh ...............................................[OK]
+        bug-3106424.sh .............................................[FAIL]
 
  * wryun:
 
@@ -475,7 +475,7 @@ TEST                                                                 <no date>
                            Normal ....................................[OK]
                            NotExist ..................................[OK]
     2163753 0.32.1 Incorrect on_failure behavior
-        bug-2163753.sh ...............................................[OK]
+        bug-2163753.sh .............................................[FAIL]
 
  * yaroslavkrv:
 
@@ -500,10 +500,44 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-293.sh _ invokation
+    [FAIL] bug-3025173.sh
+    [FAIL] bug-2001602.sh _ icu
+    [FAIL] bug-2001787.sh _ icu
+    [FAIL] bug-2002070.sh _ icu
+    [FAIL] bug-2002474.sh _ icu
+                        \__ icu_c
+    [FAIL] bug-2004927.sh _ icu
+    [FAIL] feature-3495127.sh _ queue
+    [FAIL] bug-3357694.sh _ Normal
+                        \__ PathCompression
+                        \__ PathTemplateCompression
+                        \__ TemplateCompression
+    [FAIL] bug-3102035.sh _ 2
+    [FAIL] bug-3513568.sh
+    [FAIL] feature-3307919.sh _ C
+                            \__ L
+                            \__ LC
+                            \__ M
+                            \__ N
+                            \__ Number
+                            \__ Other
+                            \__ P
+                            \__ S
+                            \__ Z
+    [FAIL] bug-3109479.sh _ 1
+                        \__ 2
+    [FAIL] bug-1900391.sh
+    [FAIL] bug-1908092.sh
+    [FAIL] bug-2087087.sh
+    [FAIL] bug-2799244.sh _ good-2
+    [FAIL] bug-3106424.sh
+    [FAIL] bug-2163753.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -524,7 +558,7 @@ demo/TEST                                                            <no date>
                               01-Trivial .............................[OK]
                               02-ModesAndStuff .......................[OK]
                               03-Indentation .........................[OK]
-                              04-ConvertersAndBOM ....................[OK]
+                              04-ConvertersAndBOM ..................[FAIL]
                               05-LexerForC ...........................[OK]
                               06-Include .............................[OK]
                               07-TrailingPostContext .................[OK]
@@ -534,13 +568,17 @@ demo/TEST                                                            <no date>
                               11-ManualBufferFilling .................[OK]
                               12-EngineEncoding ......................[OK]
                               13-MultipleLexers ......................[OK]
-                              14-MultipleLexersSameToken .............[OK]
+                              14-MultipleLexersSameToken ...........[FAIL]
                               15-FuzzyMatch ..........................[OK]
-                              16-OSAL-Embedded .......................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                              16-OSAL-Embedded .....................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh _ 04-ConvertersAndBOM
+                               \__ 14-MultipleLexersSameToken
+                               \__ 16-OSAL-Embedded
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -584,9 +622,9 @@ demo/C/TEST                                                          <no date>
                                           BPC=4 ......................[OK]
                                           BPC=wchar_t ................[OK]
     Analysis with IBM's ICU Converter (asserts)
-        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
-                                   BPC=4 .............................[OK]
-                                   BPC=wchar_t .......................[OK]
+        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
+                                   BPC=4 ...........................[FAIL]
+                                   BPC=wchar_t .....................[FAIL]
 
  * 04-ConvertersAndBOM-bom:
 
@@ -659,8 +697,8 @@ demo/C/TEST                                                          <no date>
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -672,7 +710,7 @@ demo/C/TEST                                                          <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ..........................................[OK]
+        16-OSAL-Embedded.sh ........................................[FAIL]
 
  * demo/006:
 
@@ -685,10 +723,17 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
+                                    \__ BPC=4
+                                    \__ BPC=wchar_t
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
+    [FAIL] 16-OSAL-Embedded.sh
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -732,9 +777,9 @@ demo/Cpp/TEST                                                        <no date>
                                           BPC=4 ......................[OK]
                                           BPC=wchar_t ................[OK]
     Analysis with IBM's ICU Converter (asserts)
-        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
-                                   BPC=4 .............................[OK]
-                                   BPC=wchar_t .......................[OK]
+        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
+                                   BPC=4 ...........................[FAIL]
+                                   BPC=wchar_t .....................[FAIL]
 
  * 04-ConvertersAndBOM-bom:
 
@@ -768,14 +813,14 @@ demo/Cpp/TEST                                                        <no date>
  * 09-WithBisonParser:
 
     Linking Lexical Analysis to Bison Parser
-        09-WithBisonParser.sh asserts ................................[OK]
-                              no-asserts .............................[OK]
+        09-WithBisonParser.sh asserts ..............................[FAIL]
+                              no-asserts ...........................[FAIL]
 
  * 10-SocketsAndTerminal:
 
     Lexers on pipes, sockets, and the command line.
-        10-SocketsAndTerminal.sh command-line ........................[OK]
-                                 command-line-utf8 ...................[OK]
+        10-SocketsAndTerminal.sh command-line ......................[FAIL]
+                                 command-line-utf8 .................[FAIL]
                                  socket ..............................[OK]
                                  socket-utf8 .........................[OK]
                                  stdin ...............................[OK]
@@ -807,8 +852,8 @@ demo/Cpp/TEST                                                        <no date>
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -820,7 +865,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ..........................................[OK]
+        16-OSAL-Embedded.sh ........................................[FAIL]
 
  * demo/006:
 
@@ -833,10 +878,21 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
+                                    \__ BPC=4
+                                    \__ BPC=wchar_t
+    [FAIL] 09-WithBisonParser.sh _ asserts
+                               \__ no-asserts
+    [FAIL] 10-SocketsAndTerminal.sh _ command-line
+                                  \__ command-line-utf8
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
+    [FAIL] 16-OSAL-Embedded.sh
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -944,16 +1000,16 @@ quex/input/TEST                                                      <no date>
  * Quex Queries:
 
     Character Sets for Property Settings
-        test-query-character-set.py ..................................[OK]
+        test-query-character-set.py ............................[TIME_OUT]
     Character Sets for Property Settings II
-        test-query-character-set-by-expression.py ....................[OK]
+        test-query-character-set-by-expression.py ..................[FAIL]
     Information about Properties
         test-query.py CodecInfo ......................................[OK]
                       CodecList ......................................[OK]
                       PropertyInfo ...................................[OK]
                       PropertyList ...................................[OK]
     Wildcard Property Values
-        test-query-property-wildcard-values.py .......................[OK]
+        test-query-property-wildcard-values.py .....................[FAIL]
 
  * token_type:
 
@@ -997,10 +1053,14 @@ quex/input/TEST                                                      <no date>
                         Some-2 .......................................[OK]
                         Twice ........................................[OK]
                         Twice-2 ......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-query-character-set.py
+    [FAIL] test-query-character-set-by-expression.py
+    [FAIL] test-query-property-wildcard-values.py
 ===============================================================================
                                                                                
                   Acceptance Conditions: Begin/End of Stream                   
@@ -1034,10 +1094,10 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ................................................[OK]
+        git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .......................................[OK]
+                          real .....................................[FAIL]
  * Code Check with pyflakes
         pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
@@ -1051,10 +1111,13 @@ quex/TESTS/code/TEST                                                 <no date>
 
     __parse_token_id_file
         test-token_id_file-find_ids.py ...............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] git-status.sh
+    [FAIL] function-check.sh _ real
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1225,8 +1288,8 @@ quex/TESTS/event-handling/TEST                                       <no date>
                                     utf8-skip-range-end-2nd ..........[OK]
                                     utf8-skip-range-end-3rd ..........[OK]
     on_bad_lexatom (With Converter ICU/IConv)
-        on_bad_lexatom-converter.qx iconv-bad-utf8-2nd ...............[OK]
-                                    icu-bad-utf8-2nd .................[OK]
+        on_bad_lexatom-converter.qx iconv-bad-utf8-2nd .............[FAIL]
+                                    icu-bad-utf8-2nd ...............[FAIL]
 
  * Indentation:
 
@@ -1255,10 +1318,13 @@ quex/TESTS/event-handling/TEST                                       <no date>
                       2 ..............................................[OK]
                       3 ..............................................[OK]
                       error ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] on_bad_lexatom-converter.qx _ iconv-bad-utf8-2nd
+                                     \__ icu-bad-utf8-2nd
 ===============================================================================
                                                                                
                                  Include Stack                                 
@@ -1367,45 +1433,45 @@ quex/TESTS/loop/TEST                                                 <no date>
 quex/TESTS/match-precedence/TEST                                     <no date>
 -------------------------------------------------------------------------------
  * Checking DELETE marks internally.
-        deletion.py 1 ................................................[OK]
-                    2-begin ..........................................[OK]
-                    2-end ............................................[OK]
-                    3-begin ..........................................[OK]
-                    3-end ............................................[OK]
-                    3-mid ............................................[OK]
-                    Nonsense .........................................[OK]
-                    before ...........................................[OK]
-                    derived-1 ........................................[OK]
-                    derived-2-begin ..................................[OK]
-                    derived-2-end ....................................[OK]
-                    derived-3-begin ..................................[OK]
-                    derived-3-end ....................................[OK]
-                    derived-3-mid ....................................[OK]
-                    derived-Nonsense .................................[OK]
-                    derived-before ...................................[OK]
-                    derived-deeply ...................................[OK]
-                    subset ...........................................[OK]
-                    superset .........................................[OK]
+        deletion.py 1 .........................................[NO OUTPUT]
+                    2-begin ...................................[NO OUTPUT]
+                    2-end .....................................[NO OUTPUT]
+                    3-begin ...................................[NO OUTPUT]
+                    3-end .....................................[NO OUTPUT]
+                    3-mid .....................................[NO OUTPUT]
+                    Nonsense ..................................[NO OUTPUT]
+                    before ....................................[NO OUTPUT]
+                    derived-1 .................................[NO OUTPUT]
+                    derived-2-begin ...........................[NO OUTPUT]
+                    derived-2-end .............................[NO OUTPUT]
+                    derived-3-begin ...........................[NO OUTPUT]
+                    derived-3-end .............................[NO OUTPUT]
+                    derived-3-mid .............................[NO OUTPUT]
+                    derived-Nonsense ..........................[NO OUTPUT]
+                    derived-before ............................[NO OUTPUT]
+                    derived-deeply ............................[NO OUTPUT]
+                    subset ....................................[NO OUTPUT]
+                    superset ..................................[NO OUTPUT]
  * Checking DEMOTION internally.
-        priority.py 1 ................................................[OK]
-                    2-begin ..........................................[OK]
-                    2-end ............................................[OK]
-                    3-begin ..........................................[OK]
-                    3-end ............................................[OK]
-                    3-mid ............................................[OK]
-                    Nonsense .........................................[OK]
-                    before ...........................................[OK]
-                    derived-1 ........................................[OK]
-                    derived-2-begin ..................................[OK]
-                    derived-2-end ....................................[OK]
-                    derived-3-begin ..................................[OK]
-                    derived-3-end ....................................[OK]
-                    derived-3-mid ....................................[OK]
-                    derived-Nonsense .................................[OK]
-                    derived-before ...................................[OK]
-                    derived-deeply ...................................[OK]
-                    subset ...........................................[OK]
-                    superset .........................................[OK]
+        priority.py 1 ..............................................[FAIL]
+                    2-begin ........................................[FAIL]
+                    2-end ..........................................[FAIL]
+                    3-begin ........................................[FAIL]
+                    3-end ..........................................[FAIL]
+                    3-mid ..........................................[FAIL]
+                    Nonsense .......................................[FAIL]
+                    before .........................................[FAIL]
+                    derived-1 ......................................[FAIL]
+                    derived-2-begin ................................[FAIL]
+                    derived-2-end ..................................[FAIL]
+                    derived-3-begin ................................[FAIL]
+                    derived-3-end ..................................[FAIL]
+                    derived-3-mid ..................................[FAIL]
+                    derived-Nonsense ...............................[FAIL]
+                    derived-before .................................[FAIL]
+                    derived-deeply .................................[FAIL]
+                    subset .........................................[FAIL]
+                    superset .......................................[FAIL]
  * DEMOTION or DELETION on not existing pattern.
         unvalid-marks.sh DELETION-fail ...............................[OK]
                          DELETION-good ...............................[OK]
@@ -1420,10 +1486,49 @@ quex/TESTS/match-precedence/TEST                                     <no date>
         derived-before-base.sh .......................................[OK]
     Larger Inheritance Tree
         large-tree.sh ................................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] deletion.py _ 1
+                     \__ 2-begin
+                     \__ 2-end
+                     \__ 3-begin
+                     \__ 3-end
+                     \__ 3-mid
+                     \__ Nonsense
+                     \__ before
+                     \__ derived-1
+                     \__ derived-2-begin
+                     \__ derived-2-end
+                     \__ derived-3-begin
+                     \__ derived-3-end
+                     \__ derived-3-mid
+                     \__ derived-Nonsense
+                     \__ derived-before
+                     \__ derived-deeply
+                     \__ subset
+                     \__ superset
+    [FAIL] priority.py _ 1
+                     \__ 2-begin
+                     \__ 2-end
+                     \__ 3-begin
+                     \__ 3-end
+                     \__ 3-mid
+                     \__ Nonsense
+                     \__ before
+                     \__ derived-1
+                     \__ derived-2-begin
+                     \__ derived-2-end
+                     \__ derived-3-begin
+                     \__ derived-3-end
+                     \__ derived-3-mid
+                     \__ derived-Nonsense
+                     \__ derived-before
+                     \__ derived-deeply
+                     \__ subset
+                     \__ superset
 ===============================================================================
                                                                                
                                      Misc                                      
@@ -1596,7 +1701,7 @@ quex/TESTS/token-class/TEST                                          <no date>
  * Miscellaneous Sample Runs
         misc.sh double-colon .........................................[OK]
                 empty ................................................[OK]
-                errors ...............................................[OK]
+                errors .............................................[FAIL]
                 no-namespace .........................................[OK]
                 no-take-text .........................................[OK]
                 token ................................................[OK]
@@ -1609,10 +1714,12 @@ quex/TESTS/token-class/TEST                                          <no date>
         repetition_n-distinct.exe ....................................[OK]
     repetition_n = union.
         repetition_n-union.exe .......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] misc.sh _ errors
 ===============================================================================
                                                                                
                    Token Passing Policies (Queue vs. Single)                   
@@ -1717,14 +1824,18 @@ quex/code_base/token/TEST                                            <no date>
  * TokenQueue:
 
     Push and Pop
-        push-pop.exe plain ...........................................[OK]
-                     text ............................................[OK]
+        push-pop.exe plain ..................................[MAKE FAILED]
+                     text ...................................[MAKE FAILED]
     Push and Pop with Repetition
-        push-pop-repetition.exe ......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        push-pop-repetition.exe .............................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] push-pop.exe _ plain
+                      \__ text
+    [FAIL] push-pop-repetition.exe
 ===============================================================================
                                                                                
                                 Track Analysis                                 
@@ -1888,46 +1999,70 @@ quex/engine/loop/TEST                                                <no date>
  * Indentation Counting:
 
     Without Tabulators
-        indentation.py CloseMultiple .................................[OK]
-                       EmptyLines ....................................[OK]
-                       InAndOut ......................................[OK]
-                       NoDents .......................................[OK]
+        indentation.py CloseMultiple ...............................[FAIL]
+                       EmptyLines .............................[NO OUTPUT]
+                       InAndOut ...............................[NO OUTPUT]
+                       NoDents ................................[NO OUTPUT]
 
  * Skip-Characters:
 
     UTF8 Engine -- Varrying Buffer Size
-        skip-utf8.py 5 ...............................................[OK]
-                     6 ...............................................[OK]
-                     7 ...............................................[OK]
-                     8 ...............................................[OK]
+        skip-utf8.py 5 .............................................[FAIL]
+                     6 .............................................[FAIL]
+                     7 .............................................[FAIL]
+                     8 .............................................[FAIL]
     Varrying Buffer Size
-        skip.py 3 ....................................................[OK]
-                4 ....................................................[OK]
-                5 ....................................................[OK]
-                6 ....................................................[OK]
-                7 ....................................................[OK]
-                8 ....................................................[OK]
+        skip.py 3 ..................................................[FAIL]
+                4 .............................................[NO OUTPUT]
+                5 .............................................[NO OUTPUT]
+                6 .............................................[NO OUTPUT]
+                7 .............................................[NO OUTPUT]
+                8 .............................................[NO OUTPUT]
 
  * Skip-NestedRange:
 
     Delimiters of different sizes
-        skip-nested_range.py one .....................................[OK]
-                             same-head ...............................[OK]
-                             same-head-diff-length ...................[OK]
-                             three ...................................[OK]
-                             two .....................................[OK]
+        skip-nested_range.py one ...................................[FAIL]
+                             same-head .............................[FAIL]
+                             same-head-diff-length .................[FAIL]
+                             three .................................[FAIL]
+                             two ...................................[FAIL]
 
  * Skip-Range:
 
     Varrying DelimiterLength (Buffer=length+3)
-        skip-range.py 1 ..............................................[OK]
-                      2 ..............................................[OK]
-                      3 ..............................................[OK]
-                      4 ..............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        skip-range.py 1 ............................................[FAIL]
+                      2 ............................................[FAIL]
+                      3 ............................................[FAIL]
+                      4 ............................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] indentation.py _ CloseMultiple
+                        \__ EmptyLines
+                        \__ InAndOut
+                        \__ NoDents
+    [FAIL] skip-utf8.py _ 5
+                      \__ 6
+                      \__ 7
+                      \__ 8
+    [FAIL] skip.py _ 3
+                 \__ 4
+                 \__ 5
+                 \__ 6
+                 \__ 7
+                 \__ 8
+    [FAIL] skip-nested_range.py _ one
+                              \__ same-head
+                              \__ same-head-diff-length
+                              \__ three
+                              \__ two
+    [FAIL] skip-range.py _ 1
+                       \__ 2
+                       \__ 3
+                       \__ 4
 ===============================================================================
                                                                                
                     Miscellaneous Support Functions/Modules                    
@@ -1935,7 +2070,7 @@ quex/engine/loop/TEST                                                <no date>
 quex/engine/misc/TEST                                                <no date>
 -------------------------------------------------------------------------------
  * Enums -- Functionality Test
-        test-enum.py .................................................[OK]
+        test-enum.py ...............................................[FAIL]
  * Tree Walker
         test-TreeWalker.py iterator ..................................[OK]
                            walker ....................................[OK]
@@ -1965,10 +2100,12 @@ quex/engine/misc/TEST                                                <no date>
     blue_print
         test-blue_print.py basic .....................................[OK]
                            file ......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-enum.py
 ===============================================================================
                                                                                
                               Operations on DFAs                               
@@ -1984,7 +2121,7 @@ quex/engine/operations/TEST                                          <no date>
  * Command:
 
     Basic
-        basic.py .....................................................[OK]
+        basic.py ...................................................[FAIL]
 
  * Op:
 
@@ -1997,9 +2134,9 @@ quex/engine/operations/TEST                                          <no date>
         can_be_moved_to_tail.py no-exceptions ........................[OK]
                                 with-exceptions ......................[OK]
     find_last_common
-        find_last_common.py 1-common .................................[OK]
-                            2-common .................................[OK]
-                            3-common .................................[OK]
+        find_last_common.py 1-common ...............................[FAIL]
+                            2-common ...............................[FAIL]
+                            3-common ...............................[FAIL]
                             EqualOp ..................................[OK]
                             no-common ................................[OK]
                             start-indices ............................[OK]
@@ -2008,10 +2145,15 @@ quex/engine/operations/TEST                                          <no date>
                             one-or-none ..............................[OK]
                             two ......................................[OK]
                             two-bad ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] basic.py
+    [FAIL] find_last_common.py _ 1-common
+                             \__ 2-common
+                             \__ 3-common
 ===============================================================================
                                                                                
                                    DFA Tests                                   
@@ -2086,19 +2228,19 @@ quex/engine/state_machine/TEST                                       <no date>
  * Predetermined Character Count:
 
     Characters
-        test-count_character_n.py BeginOfLine ........................[OK]
-                                  Normal .............................[OK]
+        test-count_character_n.py BeginOfLine .................[NO OUTPUT]
+                                  Normal ......................[NO OUTPUT]
     Characters of different horizontal sizes.
-        test-count_character_n-2.py Different ........................[OK]
-                                    Grid .............................[OK]
-                                    Grid-BOL .........................[OK]
-                                    Same .............................[OK]
-                                    TwoSet ...........................[OK]
+        test-count_character_n-2.py Different .................[NO OUTPUT]
+                                    Grid ......................[NO OUTPUT]
+                                    Grid-BOL ..................[NO OUTPUT]
+                                    Same ......................[NO OUTPUT]
+                                    TwoSet ....................[NO OUTPUT]
     Codec Engine
-        test-count_character_n-codec.py UTF16 ........................[OK]
-                                        UTF8 .........................[OK]
+        test-count_character_n-codec.py UTF16 .................[NO OUTPUT]
+                                        UTF8 ..................[NO OUTPUT]
     Newlines
-        test-count_newline_n.py ......................................[OK]
+        test-count_newline_n.py ...............................[NO OUTPUT]
 
  * Pseudo Ambigous Post Condition:
 
@@ -2124,27 +2266,38 @@ quex/engine/state_machine/TEST                                       <no date>
 
     Has Trigger
         test-StateInfo-has_trigger.py ................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-count_character_n.py _ BeginOfLine
+                                   \__ Normal
+    [FAIL] test-count_character_n-2.py _ Different
+                                     \__ Grid
+                                     \__ Grid-BOL
+                                     \__ Same
+                                     \__ TwoSet
+    [FAIL] test-count_character_n-codec.py _ UTF16
+                                         \__ UTF8
+    [FAIL] test-count_newline_n.py
 ===============================================================================
                                                                                
                              Testing Mode Parsing                              
                                                                                
 quex/input/files/TEST                                                <no date>
 -------------------------------------------------------------------------------
-
- * Pattern-Action Pairs:
-
-    abridgement
-        abridgement.py ...............................................[OK]
-    keyword_list
-        keyword_list.py ..............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+ * 
+        abridgement.py ........................................[NO OUTPUT]
+ * 
+        keyword_list.py .......................................[NO OUTPUT]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] abridgement.py
+    [FAIL] keyword_list.py
 ===============================================================================
                                                                                
                           Regular Expression Parsing                           
@@ -2154,23 +2307,23 @@ quex/input/regular_expression/TEST                                   <no date>
  * Anti-Patterns
         anti-pattern.py ..............................................[OK]
  * Case Folding
-        test-case_fold.py pattern ....................................[OK]
-                          set ........................................[OK]
+        test-case_fold.py pattern ..................................[FAIL]
+                          set ......................................[FAIL]
  * DFA Pattern Matching
         test-pattern-matching.py .....................................[OK]
  * DNA/RNA Nomenclature for incompletely specified bases
-        test-DNA-RNA.py DNA ..........................................[OK]
-                        RNA ..........................................[OK]
+        test-DNA-RNA.py DNA ........................................[FAIL]
+                        RNA ........................................[FAIL]
  * Operations
-        test-operations.py 0 .........................................[OK]
-                           1 .........................................[OK]
-                           2 .........................................[OK]
-                           3 .........................................[OK]
-                           special ...................................[OK]
+        test-operations.py 0 .......................................[FAIL]
+                           1 .......................................[FAIL]
+                           2 .......................................[FAIL]
+                           3 .......................................[FAIL]
+                           special .................................[FAIL]
  * Transformations
         test-transformation.py .......................................[OK]
  * Very basic examples for all commands in CommandDB
-        test-CommandDB.py ............................................[OK]
+        test-CommandDB.py ..........................................[FAIL]
 
  * Backslashed Characters:
 
@@ -2213,31 +2366,49 @@ quex/input/regular_expression/TEST                                   <no date>
  * Replacement:
 
     Character Sets
-        test-replacement-2.py ........................................[OK]
+        test-replacement-2.py .................................[NO OUTPUT]
     Macro Calls
-        test-replacement-3.py direct .................................[OK]
-                              shadowed ...............................[OK]
+        test-replacement-3.py direct ...............................[FAIL]
+                              shadowed .............................[FAIL]
     Regular Expression DFAs
-        test-replacement.py ..........................................[OK]
+        test-replacement.py ...................................[NO OUTPUT]
 
  * Section 'define':
 
     parse macro argument setting.
         test-define-parse_argument_setting.py dfa-good ...............[OK]
                                               integer-good ...........[OK]
-                                              miss-typed .............[OK]
+                                              miss-typed ...........[FAIL]
                                               set-good ...............[OK]
 
  * Unicode properties:
 
     Set Operations
-        test-properties-2.py .........................................[OK]
+        test-properties-2.py .......................................[FAIL]
     Simple
-        test-properties.py ...........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-properties.py .........................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-case_fold.py _ pattern
+                           \__ set
+    [FAIL] test-DNA-RNA.py _ DNA
+                         \__ RNA
+    [FAIL] test-operations.py _ 0
+                            \__ 1
+                            \__ 2
+                            \__ 3
+                            \__ special
+    [FAIL] test-CommandDB.py
+    [FAIL] test-replacement-2.py
+    [FAIL] test-replacement-3.py _ direct
+                               \__ shadowed
+    [FAIL] test-replacement.py
+    [FAIL] test-define-parse_argument_setting.py _ miss-typed
+    [FAIL] test-properties-2.py
+    [FAIL] test-properties.py
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -2246,7 +2417,7 @@ quex/output/core/TEST                                                <no date>
 -------------------------------------------------------------------------------
  * Mode Changes
         test-mode-changes.py ANSI-C ..................................[OK]
-                             ANSI-C-CG ...............................[OK]
+                             ANSI-C-CG .............................[FAIL]
                              Cpp .....................................[OK]
  * Special Cases
         challenge-with-tiny-buffer-sizes.py dtc-l2 ...................[OK]
@@ -2264,235 +2435,235 @@ quex/output/core/TEST                                                <no date>
     Backwards
         test-backward_loading.py ANSI-C ..............................[OK]
                                  ANSI-C-ASSERTS ......................[OK]
-                                 ANSI-C-CG ...........................[OK]
+                                 ANSI-C-CG .........................[FAIL]
                                  ANSI-C-PathTemplate .................[OK]
                                  ANSI-C-PlainMemory ..................[OK]
                                  Cpp .................................[OK]
                                  Cpp-ASSERTS .........................[OK]
                                  Cpp-Path ............................[OK]
-                                 Cpp-Path-CG .........................[OK]
+                                 Cpp-Path-CG .......................[FAIL]
                                  Cpp-PathUniform .....................[OK]
-                                 Cpp-PathUniform-CG ..................[OK]
-                                 Cpp-Template ........................[OK]
-                                 Cpp-Template-CG .....................[OK]
+                                 Cpp-PathUniform-CG ................[FAIL]
+                                 Cpp-Template ......................[FAIL]
+                                 Cpp-Template-CG ...................[FAIL]
     Forward Position Adaption
         test-position_adaption.py ANSI-C .............................[OK]
                                   ANSI-C-ASSERTS .....................[OK]
-                                  ANSI-C-CG ..........................[OK]
+                                  ANSI-C-CG ........................[FAIL]
                                   ANSI-C-PathTemplate ................[OK]
                                   ANSI-C-PlainMemory .................[OK]
                                   Cpp ................................[OK]
                                   Cpp-ASSERTS ........................[OK]
                                   Cpp-Path ...........................[OK]
-                                  Cpp-Path-CG ........................[OK]
+                                  Cpp-Path-CG ......................[FAIL]
                                   Cpp-PathUniform ....................[OK]
-                                  Cpp-PathUniform-CG .................[OK]
-                                  Cpp-Template .......................[OK]
-                                  Cpp-Template-CG ....................[OK]
+                                  Cpp-PathUniform-CG ...............[FAIL]
+                                  Cpp-Template .....................[FAIL]
+                                  Cpp-Template-CG ..................[FAIL]
                                   Cpp_StrangeStream ..................[OK]
     No Backward Reload -- Precondition at Border
         test-no-backward-reloading.py ANSI-C .........................[OK]
                                       ANSI-C-ASSERTS .................[OK]
-                                      ANSI-C-CG ......................[OK]
+                                      ANSI-C-CG ....................[FAIL]
                                       ANSI-C-PathTemplate ............[OK]
                                       ANSI-C-PlainMemory .............[OK]
                                       Cpp ............................[OK]
                                       Cpp-ASSERTS ....................[OK]
                                       Cpp-Path .......................[OK]
-                                      Cpp-Path-CG ....................[OK]
+                                      Cpp-Path-CG ..................[FAIL]
                                       Cpp-PathUniform ................[OK]
-                                      Cpp-PathUniform-CG .............[OK]
-                                      Cpp-Template ...................[OK]
-                                      Cpp-Template-CG ................[OK]
+                                      Cpp-PathUniform-CG ...........[FAIL]
+                                      Cpp-Template .................[FAIL]
+                                      Cpp-Template-CG ..............[FAIL]
                                       Cpp_StrangeStream ..............[OK]
 
  * CONTINUE:
 
     Reentry analysis without return from function
         test-continue-without-return.py ANSI-C .......................[OK]
-                                        ANSI-C-CG ....................[OK]
+                                        ANSI-C-CG ..................[FAIL]
                                         ANSI-C-PathTemplate ..........[OK]
                                         ANSI-C-PlainMemory ...........[OK]
                                         Cpp ..........................[OK]
                                         Cpp-Path .....................[OK]
-                                        Cpp-Path-CG ..................[OK]
+                                        Cpp-Path-CG ................[FAIL]
                                         Cpp-PathUniform ..............[OK]
-                                        Cpp-PathUniform-CG ...........[OK]
-                                        Cpp-Template .................[OK]
-                                        Cpp-Template-CG ..............[OK]
+                                        Cpp-PathUniform-CG .........[FAIL]
+                                        Cpp-Template ...............[FAIL]
+                                        Cpp-Template-CG ............[FAIL]
                                         Cpp_StrangeStream ............[OK]
 
  * Post Conditions:
 
     Part 2
         test-post-conditions-2.py ANSI-C .............................[OK]
-                                  ANSI-C-CG ..........................[OK]
+                                  ANSI-C-CG ........................[FAIL]
                                   ANSI-C-PathTemplate ................[OK]
                                   ANSI-C-PlainMemory .................[OK]
                                   Cpp ................................[OK]
                                   Cpp-Path ...........................[OK]
-                                  Cpp-Path-CG ........................[OK]
+                                  Cpp-Path-CG ......................[FAIL]
                                   Cpp-PathUniform ....................[OK]
-                                  Cpp-PathUniform-CG .................[OK]
-                                  Cpp-Template .......................[OK]
-                                  Cpp-Template-CG ....................[OK]
+                                  Cpp-PathUniform-CG ...............[FAIL]
+                                  Cpp-Template .....................[FAIL]
+                                  Cpp-Template-CG ..................[FAIL]
                                   Cpp_StrangeStream ..................[OK]
     Part I
         test-post-conditions.py ANSI-C ...............................[OK]
-                                ANSI-C-CG ............................[OK]
+                                ANSI-C-CG ..........................[FAIL]
                                 Cpp ..................................[OK]
     Part III
         test-post-conditions-3.py ANSI-C .............................[OK]
-                                  ANSI-C-CG ..........................[OK]
+                                  ANSI-C-CG ........................[FAIL]
                                   Cpp ................................[OK]
 
  * Pre Conditions:
 
     Multiple Identical Pre-Conditions
-        test-pre-conditions-3.py ANSI-C ..............................[OK]
-                                 ANSI-C-CG ...........................[OK]
-                                 ANSI-C-PathTemplate .................[OK]
-                                 ANSI-C-PlainMemory ..................[OK]
-                                 Cpp .................................[OK]
-                                 Cpp-Path ............................[OK]
-                                 Cpp-Path-CG .........................[OK]
-                                 Cpp-PathUniform .....................[OK]
-                                 Cpp-PathUniform-CG ..................[OK]
-                                 Cpp-Template ........................[OK]
-                                 Cpp-Template-CG .....................[OK]
-                                 Cpp_StrangeStream ...................[OK]
+        test-pre-conditions-3.py ANSI-C ............................[FAIL]
+                                 ANSI-C-CG .........................[FAIL]
+                                 ANSI-C-PathTemplate ...............[FAIL]
+                                 ANSI-C-PlainMemory ................[FAIL]
+                                 Cpp ...............................[FAIL]
+                                 Cpp-Path ..........................[FAIL]
+                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-PathUniform ...................[FAIL]
+                                 Cpp-PathUniform-CG ................[FAIL]
+                                 Cpp-Template ......................[FAIL]
+                                 Cpp-Template-CG ...................[FAIL]
+                                 Cpp_StrangeStream .................[FAIL]
     Part 2
         test-pre-conditions-2.py ANSI-C ..............................[OK]
-                                 ANSI-C-CG ...........................[OK]
+                                 ANSI-C-CG .........................[FAIL]
                                  ANSI-C-PathTemplate .................[OK]
                                  ANSI-C-PlainMemory ..................[OK]
                                  Cpp .................................[OK]
                                  Cpp-Path ............................[OK]
-                                 Cpp-Path-CG .........................[OK]
+                                 Cpp-Path-CG .......................[FAIL]
                                  Cpp-PathUniform .....................[OK]
-                                 Cpp-PathUniform-CG ..................[OK]
-                                 Cpp-Template ........................[OK]
-                                 Cpp-Template-CG .....................[OK]
+                                 Cpp-PathUniform-CG ................[FAIL]
+                                 Cpp-Template ......................[FAIL]
+                                 Cpp-Template-CG ...................[FAIL]
                                  Cpp_StrangeStream ...................[OK]
 
  * Pre- and Post- Conditions:
 
     Simple
         test-pre-post-condition.py ANSI-C ............................[OK]
-                                   ANSI-C-CG .........................[OK]
+                                   ANSI-C-CG .......................[FAIL]
                                    ANSI-C-PathTemplate ...............[OK]
                                    ANSI-C-PlainMemory ................[OK]
                                    Cpp ...............................[OK]
                                    Cpp-Path ..........................[OK]
-                                   Cpp-Path-CG .......................[OK]
+                                   Cpp-Path-CG .....................[FAIL]
                                    Cpp-PathUniform ...................[OK]
-                                   Cpp-PathUniform-CG ................[OK]
-                                   Cpp-Template ......................[OK]
-                                   Cpp-Template-CG ...................[OK]
+                                   Cpp-PathUniform-CG ..............[FAIL]
+                                   Cpp-Template ....................[FAIL]
+                                   Cpp-Template-CG .................[FAIL]
                                    Cpp_StrangeStream .................[OK]
 
  * Pre-conditions:
 
     Test with UTF8
         test-pre-conditions-5.py ANSI-C ..............................[OK]
-                                 Cpp-Path-CG .........................[OK]
-                                 Cpp-Template ........................[OK]
+                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-Template ......................[FAIL]
     The forth test
         test-pre-conditions-4.py ANSI-C ..............................[OK]
-                                 Cpp-Path-CG .........................[OK]
-                                 Cpp-Template ........................[OK]
+                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-Template ......................[FAIL]
 
  * Pseudo Ambgiguous Post Condition:
 
     Part I
         test-pseudo_ambiguous_post_conditions.py ANSI-C ..............[OK]
-                                                 ANSI-C-CG ...........[OK]
+                                                 ANSI-C-CG .........[FAIL]
                                                  ANSI-C-PathTemplate .[OK]
                                                  ANSI-C-PlainMemory ..[OK]
                                                  Cpp .................[OK]
                                                  Cpp-Path ............[OK]
-                                                 Cpp-Path-CG .........[OK]
-                                                 Cpp-Template ........[OK]
-                                                 Cpp-Template-CG .....[OK]
+                                                 Cpp-Path-CG .......[FAIL]
+                                                 Cpp-Template ......[FAIL]
+                                                 Cpp-Template-CG ...[FAIL]
                                                  Cpp_StrangeStream ...[OK]
     Part II
         test-pseudo_ambiguous_post_conditions-2.py ANSI-C ............[OK]
-                                                   ANSI-C-CG .........[OK]
+                                                   ANSI-C-CG .......[FAIL]
                                                    ANSI-C-PathTemplate [OK]
                                                    ANSI-C-PlainMemory [OK]
                                                    Cpp ...............[OK]
                                                    Cpp-Path ..........[OK]
-                                                   Cpp-Path-CG .......[OK]
-                                                   Cpp-Template ......[OK]
-                                                   Cpp-Template-CG ...[OK]
+                                                   Cpp-Path-CG .....[FAIL]
+                                                   Cpp-Template ....[FAIL]
+                                                   Cpp-Template-CG .[FAIL]
                                                    Cpp_StrangeStream .[OK]
 
  * Simple:
 
     Begin of Line (BOL), End of Line (EOL)
         test-bol-eol.py ANSI-C .......................................[OK]
-                        ANSI-C-CG ....................................[OK]
+                        ANSI-C-CG ..................................[FAIL]
                         ANSI-C-PathTemplate ..........................[OK]
                         ANSI-C-PlainMemory ...........................[OK]
                         Cpp ..........................................[OK]
-                        Cpp-Path .....................................[OK]
-                        Cpp-Path-CG ..................................[OK]
+                        Cpp-Path ...................................[FAIL]
+                        Cpp-Path-CG ................................[FAIL]
                         Cpp-PathUniform ..............................[OK]
-                        Cpp-PathUniform-CG ...........................[OK]
-                        Cpp-Template .................................[OK]
-                        Cpp-Template-CG ..............................[OK]
+                        Cpp-PathUniform-CG .........................[FAIL]
+                        Cpp-Template ...............................[FAIL]
+                        Cpp-Template-CG ............................[FAIL]
                         Cpp_StrangeStream ............................[OK]
     Keywords 'for', 'forest', 'forester', and 'formidable'
         test-simple-5.py ANSI-C ......................................[OK]
-                         ANSI-C-CG ...................................[OK]
+                         ANSI-C-CG .................................[FAIL]
                          ANSI-C-PathTemplate .........................[OK]
                          ANSI-C-PlainMemory ..........................[OK]
                          Cpp .........................................[OK]
                          Cpp-Path ....................................[OK]
-                         Cpp-Path-CG .................................[OK]
-                         Cpp-Template ................................[OK]
-                         Cpp-Template-CG .............................[OK]
+                         Cpp-Path-CG ...............................[FAIL]
+                         Cpp-Template ..............................[FAIL]
+                         Cpp-Template-CG ...........................[FAIL]
                          Cpp_StrangeStream ...........................[OK]
     Maximum Length Match
-        test-simple-2.py ANSI-C ......................................[OK]
-                         ANSI-C-CG ...................................[OK]
-                         ANSI-C-PathTemplate .........................[OK]
-                         ANSI-C-PlainMemory ..........................[OK]
-                         Cpp .........................................[OK]
-                         Cpp-Path ....................................[OK]
-                         Cpp-Path-CG .................................[OK]
-                         Cpp-PathUniform .............................[OK]
-                         Cpp-PathUniform-CG ..........................[OK]
-                         Cpp-Template ................................[OK]
-                         Cpp-Template-CG .............................[OK]
-                         Cpp_StrangeStream ...........................[OK]
+        test-simple-2.py ANSI-C ....................................[FAIL]
+                         ANSI-C-CG .................................[FAIL]
+                         ANSI-C-PathTemplate .......................[FAIL]
+                         ANSI-C-PlainMemory ........................[FAIL]
+                         Cpp .......................................[FAIL]
+                         Cpp-Path ..................................[FAIL]
+                         Cpp-Path-CG ...............................[FAIL]
+                         Cpp-PathUniform ...........................[FAIL]
+                         Cpp-PathUniform-CG ........................[FAIL]
+                         Cpp-Template ..............................[FAIL]
+                         Cpp-Template-CG ...........................[FAIL]
+                         Cpp_StrangeStream .........................[FAIL]
     Reload Init State
         test-continue-without-return-2.py ANSI-C .....................[OK]
-                                          ANSI-C-CG ..................[OK]
+                                          ANSI-C-CG ................[FAIL]
                                           Cpp ........................[OK]
     Reload Init State
         test-pre-conditions.py ANSI-C ................................[OK]
-                               ANSI-C-CG .............................[OK]
+                               ANSI-C-CG ...........................[FAIL]
                                Cpp ...................................[OK]
     Reload Init State
         test-simple-3.py ANSI-C ......................................[OK]
-                         ANSI-C-CG ...................................[OK]
+                         ANSI-C-CG .................................[FAIL]
                          Cpp .........................................[OK]
     Reload Init State
         test-simple-6.py ANSI-C ......................................[OK]
-                         Cpp-Template ................................[OK]
+                         Cpp-Template ..............................[FAIL]
     Tiny Expressions
         test-simple.py ANSI-C ........................................[OK]
-                       ANSI-C-CG .....................................[OK]
+                       ANSI-C-CG ...................................[FAIL]
                        ANSI-C-PathTemplate ...........................[OK]
                        ANSI-C-PlainMemory ............................[OK]
                        Cpp ...........................................[OK]
                        Cpp-Path ......................................[OK]
-                       Cpp-Path-CG ...................................[OK]
+                       Cpp-Path-CG .................................[FAIL]
                        Cpp-PathUniform ...............................[OK]
-                       Cpp-PathUniform-CG ............................[OK]
-                       Cpp-Template ..................................[OK]
-                       Cpp-Template-CG ...............................[OK]
+                       Cpp-PathUniform-CG ..........................[FAIL]
+                       Cpp-Template ................................[FAIL]
+                       Cpp-Template-CG .............................[FAIL]
                        Cpp_StrangeStream .............................[OK]
 
  * Single DFA_State:
@@ -2504,10 +2675,104 @@ quex/output/core/TEST                                                <no date>
                                          B-UTF8 ......................[OK]
                                          C ...........................[OK]
                                          C-UTF8 ......................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-mode-changes.py _ ANSI-C-CG
+    [FAIL] test-backward_loading.py _ ANSI-C-CG
+                                  \__ Cpp-Path-CG
+                                  \__ Cpp-PathUniform-CG
+                                  \__ Cpp-Template
+                                  \__ Cpp-Template-CG
+    [FAIL] test-position_adaption.py _ ANSI-C-CG
+                                   \__ Cpp-Path-CG
+                                   \__ Cpp-PathUniform-CG
+                                   \__ Cpp-Template
+                                   \__ Cpp-Template-CG
+    [FAIL] test-no-backward-reloading.py _ ANSI-C-CG
+                                       \__ Cpp-Path-CG
+                                       \__ Cpp-PathUniform-CG
+                                       \__ Cpp-Template
+                                       \__ Cpp-Template-CG
+    [FAIL] test-continue-without-return.py _ ANSI-C-CG
+                                         \__ Cpp-Path-CG
+                                         \__ Cpp-PathUniform-CG
+                                         \__ Cpp-Template
+                                         \__ Cpp-Template-CG
+    [FAIL] test-post-conditions-2.py _ ANSI-C-CG
+                                   \__ Cpp-Path-CG
+                                   \__ Cpp-PathUniform-CG
+                                   \__ Cpp-Template
+                                   \__ Cpp-Template-CG
+    [FAIL] test-post-conditions.py _ ANSI-C-CG
+    [FAIL] test-post-conditions-3.py _ ANSI-C-CG
+    [FAIL] test-pre-conditions-3.py _ ANSI-C
+                                  \__ ANSI-C-CG
+                                  \__ ANSI-C-PathTemplate
+                                  \__ ANSI-C-PlainMemory
+                                  \__ Cpp
+                                  \__ Cpp-Path
+                                  \__ Cpp-Path-CG
+                                  \__ Cpp-PathUniform
+                                  \__ Cpp-PathUniform-CG
+                                  \__ Cpp-Template
+                                  \__ Cpp-Template-CG
+                                  \__ Cpp_StrangeStream
+    [FAIL] test-pre-conditions-2.py _ ANSI-C-CG
+                                  \__ Cpp-Path-CG
+                                  \__ Cpp-PathUniform-CG
+                                  \__ Cpp-Template
+                                  \__ Cpp-Template-CG
+    [FAIL] test-pre-post-condition.py _ ANSI-C-CG
+                                    \__ Cpp-Path-CG
+                                    \__ Cpp-PathUniform-CG
+                                    \__ Cpp-Template
+                                    \__ Cpp-Template-CG
+    [FAIL] test-pre-conditions-5.py _ Cpp-Path-CG
+                                  \__ Cpp-Template
+    [FAIL] test-pre-conditions-4.py _ Cpp-Path-CG
+                                  \__ Cpp-Template
+    [FAIL] test-pseudo_ambiguous_post_conditions.py _ ANSI-C-CG
+                                                  \__ Cpp-Path-CG
+                                                  \__ Cpp-Template
+                                                  \__ Cpp-Template-CG
+    [FAIL] test-pseudo_ambiguous_post_conditions-2.py _ ANSI-C-CG
+                                                    \__ Cpp-Path-CG
+                                                    \__ Cpp-Template
+                                                    \__ Cpp-Template-CG
+    [FAIL] test-bol-eol.py _ ANSI-C-CG
+                         \__ Cpp-Path
+                         \__ Cpp-Path-CG
+                         \__ Cpp-PathUniform-CG
+                         \__ Cpp-Template
+                         \__ Cpp-Template-CG
+    [FAIL] test-simple-5.py _ ANSI-C-CG
+                          \__ Cpp-Path-CG
+                          \__ Cpp-Template
+                          \__ Cpp-Template-CG
+    [FAIL] test-simple-2.py _ ANSI-C
+                          \__ ANSI-C-CG
+                          \__ ANSI-C-PathTemplate
+                          \__ ANSI-C-PlainMemory
+                          \__ Cpp
+                          \__ Cpp-Path
+                          \__ Cpp-Path-CG
+                          \__ Cpp-PathUniform
+                          \__ Cpp-PathUniform-CG
+                          \__ Cpp-Template
+                          \__ Cpp-Template-CG
+                          \__ Cpp_StrangeStream
+    [FAIL] test-continue-without-return-2.py _ ANSI-C-CG
+    [FAIL] test-pre-conditions.py _ ANSI-C-CG
+    [FAIL] test-simple-3.py _ ANSI-C-CG
+    [FAIL] test-simple-6.py _ Cpp-Template
+    [FAIL] test-simple.py _ ANSI-C-CG
+                        \__ Cpp-Path-CG
+                        \__ Cpp-PathUniform-CG
+                        \__ Cpp-Template
+                        \__ Cpp-Template-CG
 ===============================================================================
                                                                                
                                    Code Base                                   
@@ -2545,24 +2810,36 @@ quex/code_base/TESTS/general/TEST                                    <no date>
 quex/code_base/analyzer/struct/TEST                                  <no date>
 -------------------------------------------------------------------------------
  * Constructor
-        test-constructor.exe byte-loader .............................[OK]
-                             file-name ...............................[OK]
-                             memory ..................................[OK]
+        test-constructor.exe byte-loader ....................[MAKE FAILED]
+                             file-name ......................[MAKE FAILED]
+                             memory .........................[MAKE FAILED]
  * Include Push/Pop
-        test-include_push.exe byte-loader ............................[OK]
-                              file-name ..............................[OK]
-                              memory .................................[OK]
+        test-include_push.exe byte-loader ...................[MAKE FAILED]
+                              file-name .....................[MAKE FAILED]
+                              memory ........................[MAKE FAILED]
  * Include Push/Pop Deep
-        test-include-deep.exe ........................................[OK]
+        test-include-deep.exe ...............................[MAKE FAILED]
  * Reset
-        test-reset.exe byte-loader ...................................[OK]
-                       file-name .....................................[OK]
-                       memory ........................................[OK]
-                       plain .........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-reset.exe byte-loader ..........................[MAKE FAILED]
+                       file-name ............................[MAKE FAILED]
+                       memory ...............................[MAKE FAILED]
+                       plain ................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-constructor.exe _ byte-loader
+                              \__ file-name
+                              \__ memory
+    [FAIL] test-include_push.exe _ byte-loader
+                               \__ file-name
+                               \__ memory
+    [FAIL] test-include-deep.exe
+    [FAIL] test-reset.exe _ byte-loader
+                        \__ file-name
+                        \__ memory
+                        \__ plain
 ===============================================================================
                                                                                
                       <no file 'hwut-info.dat', no title>                      
@@ -2670,14 +2947,14 @@ quex/code_base/quex/byte_loader/TEST                                 <no date>
  * ByteLoader_OSAL:
 
     Memory ownership (in C)
-        test-OSAL-ownership.exe file-descriptor ......................[OK]
-                                file-name ............................[OK]
+        test-OSAL-ownership.exe file-descriptor .............[MAKE FAILED]
+                                file-name ...................[MAKE FAILED]
     Memory ownership (in C++)
-        test-OSAL-ownership-cpp.exe file-descriptor ..................[OK]
-                                    file-name ........................[OK]
+        test-OSAL-ownership-cpp.exe file-descriptor .........[MAKE FAILED]
+                                    file-name ...............[MAKE FAILED]
     Seek, tell, and load
-        test-OSAL.exe basic ..........................................[OK]
-                      init-pos .......................................[OK]
+        test-OSAL.exe basic .................................[MAKE FAILED]
+                      init-pos ..............................[MAKE FAILED]
 
  * ByteLoader_POSIX:
 
@@ -2706,10 +2983,17 @@ quex/code_base/quex/byte_loader/TEST                                 <no date>
                         stringstream-init-pos ........................[OK]
                         wifstream-basic ..............................[OK]
                         wifstream-init-pos ...........................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-OSAL-ownership.exe _ file-descriptor
+                                 \__ file-name
+    [FAIL] test-OSAL-ownership-cpp.exe _ file-descriptor
+                                     \__ file-name
+    [FAIL] test-OSAL.exe _ basic
+                       \__ init-pos
 ===============================================================================
                                                                                
                             DFA related Algorithms                             
@@ -3004,7 +3288,7 @@ quex/engine/state_machine/transformation/TEST                        <no date>
                                      4 ...............................[OK]
                                      5 ...............................[OK]
     Unicode Language-Scripts as Examplary Ranges
-        test-utf16-on-unicode-script-ranges.py .......................[OK]
+        test-utf16-on-unicode-script-ranges.py ................[NO OUTPUT]
 
  * UTF8 Split:
 
@@ -3027,11 +3311,14 @@ quex/engine/state_machine/transformation/TEST                        <no date>
         test-utf8-boarders.py error-detect ...........................[OK]
                               plain ..................................[OK]
     Unicode Language-Scripts as Examplary Ranges
-        test-utf8-on-unicode-script-ranges.py ........................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-utf8-on-unicode-script-ranges.py .................[NO OUTPUT]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-utf16-on-unicode-script-ranges.py
+    [FAIL] test-utf8-on-unicode-script-ranges.py
 ===============================================================================
                                                                                
                                   Output Cpp                                   
@@ -3039,34 +3326,34 @@ quex/engine/state_machine/transformation/TEST                        <no date>
 quex/output/languages/cpp/TEST                                       <no date>
 -------------------------------------------------------------------------------
  * Files for Packaging vs. Files in Code Base
-        package-file-db.py ...........................................[OK]
+        package-file-db.py .........................................[FAIL]
  * Name and Namespace Replacement
         name_replacement.py C ........................................[OK]
                             C++ ......................................[OK]
  * Token Class Template
-        test-token_class.py ..........................................[OK]
+        test-token_class.py ...................................[NO OUTPUT]
 
  * Character Counter:
 
     Default Implementation
-        test-counter.py ascii-1 ......................................[OK]
-                        ascii-1-wo-ReferenceP ........................[OK]
-                        cp737-1 ......................................[OK]
-                        cp737-1-wo-ReferenceP ........................[OK]
-                        utf_16_le-1 ..................................[OK]
-                        utf_16_le-1-wo-ReferenceP ....................[OK]
-                        utf_16_le-2 ..................................[OK]
-                        utf_16_le-2-wo-ReferenceP ....................[OK]
-                        utf_32_le-1 ..................................[OK]
-                        utf_32_le-1-wo-ReferenceP ....................[OK]
-                        utf_8-1 ......................................[OK]
-                        utf_8-1-wo-ReferenceP ........................[OK]
-                        utf_8-2 ......................................[OK]
-                        utf_8-2-wo-ReferenceP ........................[OK]
-                        utf_8-3 ......................................[OK]
-                        utf_8-3-wo-ReferenceP ........................[OK]
-                        utf_8-4 ......................................[OK]
-                        utf_8-4-wo-ReferenceP ........................[OK]
+        test-counter.py ascii-1 ...............................[NO OUTPUT]
+                        ascii-1-wo-ReferenceP .................[NO OUTPUT]
+                        cp737-1 ...............................[NO OUTPUT]
+                        cp737-1-wo-ReferenceP .................[NO OUTPUT]
+                        utf_16_le-1 ...........................[NO OUTPUT]
+                        utf_16_le-1-wo-ReferenceP .............[NO OUTPUT]
+                        utf_16_le-2 ...........................[NO OUTPUT]
+                        utf_16_le-2-wo-ReferenceP .............[NO OUTPUT]
+                        utf_32_le-1 ...........................[NO OUTPUT]
+                        utf_32_le-1-wo-ReferenceP .............[NO OUTPUT]
+                        utf_8-1 ...............................[NO OUTPUT]
+                        utf_8-1-wo-ReferenceP .................[NO OUTPUT]
+                        utf_8-2 ...............................[NO OUTPUT]
+                        utf_8-2-wo-ReferenceP .................[NO OUTPUT]
+                        utf_8-3 ...............................[NO OUTPUT]
+                        utf_8-3-wo-ReferenceP .................[NO OUTPUT]
+                        utf_8-4 ...............................[NO OUTPUT]
+                        utf_8-4-wo-ReferenceP .................[NO OUTPUT]
 
  * Converter:
 
@@ -3077,17 +3364,40 @@ quex/output/languages/cpp/TEST                                       <no date>
                             cp866 ....................................[OK]
     Determine UTF-8 Range Map for Codec
         test-converter-x.py 1 ........................................[OK]
-                            2 ........................................[OK]
-                            3 ........................................[OK]
+                            2 ......................................[FAIL]
+                            3 ......................................[FAIL]
     Determine UTF-8 Range Map for Codec
         test-converter.py 1 ..........................................[OK]
                           2 ..........................................[OK]
                           3 ..........................................[OK]
                           4 ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] package-file-db.py
+    [FAIL] test-token_class.py
+    [FAIL] test-counter.py _ ascii-1
+                         \__ ascii-1-wo-ReferenceP
+                         \__ cp737-1
+                         \__ cp737-1-wo-ReferenceP
+                         \__ utf_16_le-1
+                         \__ utf_16_le-1-wo-ReferenceP
+                         \__ utf_16_le-2
+                         \__ utf_16_le-2-wo-ReferenceP
+                         \__ utf_32_le-1
+                         \__ utf_32_le-1-wo-ReferenceP
+                         \__ utf_8-1
+                         \__ utf_8-1-wo-ReferenceP
+                         \__ utf_8-2
+                         \__ utf_8-2-wo-ReferenceP
+                         \__ utf_8-3
+                         \__ utf_8-3-wo-ReferenceP
+                         \__ utf_8-4
+                         \__ utf_8-4-wo-ReferenceP
+    [FAIL] test-converter-x.py _ 2
+                             \__ 3
 ===============================================================================
                                                                                
                        Code Generation for Graphviz/Dot                        
@@ -3117,10 +3427,10 @@ quex/code_base/buffer/TESTS/load/TEST                                <no date>
  * API:
 
     load_forward
-        forward-api.exe BAD_LEXATOM ..................................[OK]
-                        DONE .........................................[OK]
-                        NO_MORE_DATA .................................[OK]
-                        NO_SPACE_FOR_LOAD ............................[OK]
+        forward-api.exe BAD_LEXATOM .........................[MAKE FAILED]
+                        DONE ................................[MAKE FAILED]
+                        NO_MORE_DATA ........................[MAKE FAILED]
+                        NO_SPACE_FOR_LOAD ...................[MAKE FAILED]
 
  * Buffer_load_backward:
 
@@ -3149,10 +3459,15 @@ quex/code_base/buffer/TESTS/load/TEST                                <no date>
         forward-fb2.exe BufferSize-5 .................................[OK]
     (BPC=4, FB=2)
         forward-fb2-32.exe BufferSize-5 ..............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] forward-api.exe _ BAD_LEXATOM
+                         \__ DONE
+                         \__ NO_MORE_DATA
+                         \__ NO_SPACE_FOR_LOAD
 ===============================================================================
                                                                                
                      Include and buffer nesting scenarios                      
@@ -3240,83 +3555,83 @@ quex/code_base/buffer/TESTS/navigation/TEST                          <no date>
  * Buffer Tell&Seek:
 
     LexatomLoader_Converter (BPC=1)
-        test-Converter-1.exe ICU-linear:0 ............................[OK]
-                             ICU-linear:1 ............................[OK]
-                             ICU-linear:2 ............................[OK]
-                             ICU-stepping-cls:0 ......................[OK]
-                             ICU-stepping-cls:1 ......................[OK]
-                             ICU-stepping-cls:2 ......................[OK]
-                             ICU-stepping:0 ..........................[OK]
-                             ICU-stepping:1 ..........................[OK]
-                             ICU-stepping:2 ..........................[OK]
-                             IConv-linear:0 ..........................[OK]
-                             IConv-linear:1 ..........................[OK]
-                             IConv-linear:2 ..........................[OK]
-                             IConv-stepping-cls:0 ....................[OK]
-                             IConv-stepping-cls:1 ....................[OK]
-                             IConv-stepping-cls:2 ....................[OK]
-                             IConv-stepping:0 ........................[OK]
-                             IConv-stepping:1 ........................[OK]
-                             IConv-stepping:2 ........................[OK]
+        test-Converter-1.exe ICU-linear:0 ...................[MAKE FAILED]
+                             ICU-linear:1 ...................[MAKE FAILED]
+                             ICU-linear:2 ...................[MAKE FAILED]
+                             ICU-stepping-cls:0 .............[MAKE FAILED]
+                             ICU-stepping-cls:1 .............[MAKE FAILED]
+                             ICU-stepping-cls:2 .............[MAKE FAILED]
+                             ICU-stepping:0 .................[MAKE FAILED]
+                             ICU-stepping:1 .................[MAKE FAILED]
+                             ICU-stepping:2 .................[MAKE FAILED]
+                             IConv-linear:0 .................[MAKE FAILED]
+                             IConv-linear:1 .................[MAKE FAILED]
+                             IConv-linear:2 .................[MAKE FAILED]
+                             IConv-stepping-cls:0 ...........[MAKE FAILED]
+                             IConv-stepping-cls:1 ...........[MAKE FAILED]
+                             IConv-stepping-cls:2 ...........[MAKE FAILED]
+                             IConv-stepping:0 ...............[MAKE FAILED]
+                             IConv-stepping:1 ...............[MAKE FAILED]
+                             IConv-stepping:2 ...............[MAKE FAILED]
     LexatomLoader_Converter (BPC=2)
-        test-Converter-2.exe ICU-linear:0 ............................[OK]
-                             ICU-linear:1 ............................[OK]
-                             ICU-linear:2 ............................[OK]
-                             ICU-stepping-cls:0 ......................[OK]
-                             ICU-stepping-cls:1 ......................[OK]
-                             ICU-stepping-cls:2 ......................[OK]
-                             ICU-stepping:0 ..........................[OK]
-                             ICU-stepping:1 ..........................[OK]
-                             ICU-stepping:2 ..........................[OK]
-                             IConv-linear:0 ..........................[OK]
-                             IConv-linear:1 ..........................[OK]
-                             IConv-linear:2 ..........................[OK]
-                             IConv-stepping-cls:0 ....................[OK]
-                             IConv-stepping-cls:1 ....................[OK]
-                             IConv-stepping-cls:2 ....................[OK]
-                             IConv-stepping:0 ........................[OK]
-                             IConv-stepping:1 ........................[OK]
-                             IConv-stepping:2 ........................[OK]
+        test-Converter-2.exe ICU-linear:0 ...................[MAKE FAILED]
+                             ICU-linear:1 ...................[MAKE FAILED]
+                             ICU-linear:2 ...................[MAKE FAILED]
+                             ICU-stepping-cls:0 .............[MAKE FAILED]
+                             ICU-stepping-cls:1 .............[MAKE FAILED]
+                             ICU-stepping-cls:2 .............[MAKE FAILED]
+                             ICU-stepping:0 .................[MAKE FAILED]
+                             ICU-stepping:1 .................[MAKE FAILED]
+                             ICU-stepping:2 .................[MAKE FAILED]
+                             IConv-linear:0 .................[MAKE FAILED]
+                             IConv-linear:1 .................[MAKE FAILED]
+                             IConv-linear:2 .................[MAKE FAILED]
+                             IConv-stepping-cls:0 ...........[MAKE FAILED]
+                             IConv-stepping-cls:1 ...........[MAKE FAILED]
+                             IConv-stepping-cls:2 ...........[MAKE FAILED]
+                             IConv-stepping:0 ...............[MAKE FAILED]
+                             IConv-stepping:1 ...............[MAKE FAILED]
+                             IConv-stepping:2 ...............[MAKE FAILED]
     LexatomLoader_Converter (BPC=4)
-        test-Converter-4.exe ICU-linear:0 ............................[OK]
-                             ICU-linear:1 ............................[OK]
-                             ICU-linear:2 ............................[OK]
-                             ICU-stepping-cls:0 ......................[OK]
-                             ICU-stepping-cls:1 ......................[OK]
-                             ICU-stepping-cls:2 ......................[OK]
-                             ICU-stepping:0 ..........................[OK]
-                             ICU-stepping:1 ..........................[OK]
-                             ICU-stepping:2 ..........................[OK]
-                             IConv-linear:0 ..........................[OK]
-                             IConv-linear:1 ..........................[OK]
-                             IConv-linear:2 ..........................[OK]
-                             IConv-stepping-cls:0 ....................[OK]
-                             IConv-stepping-cls:1 ....................[OK]
-                             IConv-stepping-cls:2 ....................[OK]
-                             IConv-stepping:0 ........................[OK]
-                             IConv-stepping:1 ........................[OK]
-                             IConv-stepping:2 ........................[OK]
+        test-Converter-4.exe ICU-linear:0 ...................[MAKE FAILED]
+                             ICU-linear:1 ...................[MAKE FAILED]
+                             ICU-linear:2 ...................[MAKE FAILED]
+                             ICU-stepping-cls:0 .............[MAKE FAILED]
+                             ICU-stepping-cls:1 .............[MAKE FAILED]
+                             ICU-stepping-cls:2 .............[MAKE FAILED]
+                             ICU-stepping:0 .................[MAKE FAILED]
+                             ICU-stepping:1 .................[MAKE FAILED]
+                             ICU-stepping:2 .................[MAKE FAILED]
+                             IConv-linear:0 .................[MAKE FAILED]
+                             IConv-linear:1 .................[MAKE FAILED]
+                             IConv-linear:2 .................[MAKE FAILED]
+                             IConv-stepping-cls:0 ...........[MAKE FAILED]
+                             IConv-stepping-cls:1 ...........[MAKE FAILED]
+                             IConv-stepping-cls:2 ...........[MAKE FAILED]
+                             IConv-stepping:0 ...............[MAKE FAILED]
+                             IConv-stepping:1 ...............[MAKE FAILED]
+                             IConv-stepping:2 ...............[MAKE FAILED]
     LexatomLoader_Converter StrangeStream (BPC=1)
-        test-Converter-StrangeStream-1.exe ICU-stepping-cls:0 ........[OK]
-                                           ICU-stepping-cls:2 ........[OK]
-                                           ICU-stepping:0 ............[OK]
-                                           ICU-stepping:2 ............[OK]
-                                           IConv-linear:0 ............[OK]
-                                           IConv-linear:2 ............[OK]
+        test-Converter-StrangeStream-1.exe ICU-stepping-cls:0 [MAKE FAILED]
+                                           ICU-stepping-cls:2 [MAKE FAILED]
+                                           ICU-stepping:0 ...[MAKE FAILED]
+                                           ICU-stepping:2 ...[MAKE FAILED]
+                                           IConv-linear:0 ...[MAKE FAILED]
+                                           IConv-linear:2 ...[MAKE FAILED]
     LexatomLoader_Converter StrangeStream (BPC=2)
-        test-Converter-StrangeStream-2.exe ICU-stepping-cls:0 ........[OK]
-                                           ICU-stepping-cls:2 ........[OK]
-                                           ICU-stepping:0 ............[OK]
-                                           ICU-stepping:2 ............[OK]
-                                           IConv-linear:0 ............[OK]
-                                           IConv-linear:2 ............[OK]
+        test-Converter-StrangeStream-2.exe ICU-stepping-cls:0 [MAKE FAILED]
+                                           ICU-stepping-cls:2 [MAKE FAILED]
+                                           ICU-stepping:0 ...[MAKE FAILED]
+                                           ICU-stepping:2 ...[MAKE FAILED]
+                                           IConv-linear:0 ...[MAKE FAILED]
+                                           IConv-linear:2 ...[MAKE FAILED]
     LexatomLoader_Converter StrangeStream (BPC=4)
-        test-Converter-StrangeStream-4.exe ICU-stepping-cls:0 ........[OK]
-                                           ICU-stepping-cls:2 ........[OK]
-                                           ICU-stepping:0 ............[OK]
-                                           ICU-stepping:2 ............[OK]
-                                           IConv-linear:0 ............[OK]
-                                           IConv-linear:2 ............[OK]
+        test-Converter-StrangeStream-4.exe ICU-stepping-cls:0 [MAKE FAILED]
+                                           ICU-stepping-cls:2 [MAKE FAILED]
+                                           ICU-stepping:0 ...[MAKE FAILED]
+                                           ICU-stepping:2 ...[MAKE FAILED]
+                                           IConv-linear:0 ...[MAKE FAILED]
+                                           IConv-linear:2 ...[MAKE FAILED]
     LexatomLoader_Plain (BPC=1)
         test-Plain-1.exe linear:0 ....................................[OK]
                          linear:1 ....................................[OK]
@@ -3345,10 +3660,83 @@ quex/code_base/buffer/TESTS/navigation/TEST                          <no date>
                                          stepping:0 ..................[OK]
                                          stepping:1 ..................[OK]
                                          stepping:2 ..................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-Converter-1.exe _ ICU-linear:0
+                              \__ ICU-linear:1
+                              \__ ICU-linear:2
+                              \__ ICU-stepping-cls:0
+                              \__ ICU-stepping-cls:1
+                              \__ ICU-stepping-cls:2
+                              \__ ICU-stepping:0
+                              \__ ICU-stepping:1
+                              \__ ICU-stepping:2
+                              \__ IConv-linear:0
+                              \__ IConv-linear:1
+                              \__ IConv-linear:2
+                              \__ IConv-stepping-cls:0
+                              \__ IConv-stepping-cls:1
+                              \__ IConv-stepping-cls:2
+                              \__ IConv-stepping:0
+                              \__ IConv-stepping:1
+                              \__ IConv-stepping:2
+    [FAIL] test-Converter-2.exe _ ICU-linear:0
+                              \__ ICU-linear:1
+                              \__ ICU-linear:2
+                              \__ ICU-stepping-cls:0
+                              \__ ICU-stepping-cls:1
+                              \__ ICU-stepping-cls:2
+                              \__ ICU-stepping:0
+                              \__ ICU-stepping:1
+                              \__ ICU-stepping:2
+                              \__ IConv-linear:0
+                              \__ IConv-linear:1
+                              \__ IConv-linear:2
+                              \__ IConv-stepping-cls:0
+                              \__ IConv-stepping-cls:1
+                              \__ IConv-stepping-cls:2
+                              \__ IConv-stepping:0
+                              \__ IConv-stepping:1
+                              \__ IConv-stepping:2
+    [FAIL] test-Converter-4.exe _ ICU-linear:0
+                              \__ ICU-linear:1
+                              \__ ICU-linear:2
+                              \__ ICU-stepping-cls:0
+                              \__ ICU-stepping-cls:1
+                              \__ ICU-stepping-cls:2
+                              \__ ICU-stepping:0
+                              \__ ICU-stepping:1
+                              \__ ICU-stepping:2
+                              \__ IConv-linear:0
+                              \__ IConv-linear:1
+                              \__ IConv-linear:2
+                              \__ IConv-stepping-cls:0
+                              \__ IConv-stepping-cls:1
+                              \__ IConv-stepping-cls:2
+                              \__ IConv-stepping:0
+                              \__ IConv-stepping:1
+                              \__ IConv-stepping:2
+    [FAIL] test-Converter-StrangeStream-1.exe _ ICU-stepping-cls:0
+                                            \__ ICU-stepping-cls:2
+                                            \__ ICU-stepping:0
+                                            \__ ICU-stepping:2
+                                            \__ IConv-linear:0
+                                            \__ IConv-linear:2
+    [FAIL] test-Converter-StrangeStream-2.exe _ ICU-stepping-cls:0
+                                            \__ ICU-stepping-cls:2
+                                            \__ ICU-stepping:0
+                                            \__ ICU-stepping:2
+                                            \__ IConv-linear:0
+                                            \__ IConv-linear:2
+    [FAIL] test-Converter-StrangeStream-4.exe _ ICU-stepping-cls:0
+                                            \__ ICU-stepping-cls:2
+                                            \__ ICU-stepping:0
+                                            \__ ICU-stepping:2
+                                            \__ IConv-linear:0
+                                            \__ IConv-linear:2
 ===============================================================================
                                                                                
                            IConv Converter Interface                           
@@ -3402,39 +3790,52 @@ quex/code_base/quex/converter/icu/TEST                               <no date>
  * Convert all in one beat:
 
     uint16_t
-        one-beat-2.exe ...............................................[OK]
+        one-beat-2.exe ......................................[MAKE FAILED]
     uint32_t
-        one-beat-4.exe ...............................................[OK]
+        one-beat-4.exe ......................................[MAKE FAILED]
     uint8_t
-        one-beat-1.exe ...............................................[OK]
+        one-beat-1.exe ......................................[MAKE FAILED]
     wchar_t
-        one-beat-WC.exe ..............................................[OK]
+        one-beat-WC.exe .....................................[MAKE FAILED]
 
  * Convert drain character by drain character:
 
     uint16_t
-        stepwise-drain-2.exe .........................................[OK]
+        stepwise-drain-2.exe ................................[MAKE FAILED]
     uint32_t
-        stepwise-drain-4.exe .........................................[OK]
+        stepwise-drain-4.exe ................................[MAKE FAILED]
     uint8_t
-        stepwise-drain-1.exe .........................................[OK]
+        stepwise-drain-1.exe ................................[MAKE FAILED]
     wchar_t
-        stepwise-drain-WC.exe ........................................[OK]
+        stepwise-drain-WC.exe ...............................[MAKE FAILED]
 
  * Convert source byte by source byte:
 
     uint16_t
-        stepwise-source-2.exe ........................................[OK]
+        stepwise-source-2.exe ...............................[MAKE FAILED]
     uint32_t
-        stepwise-source-4.exe ........................................[OK]
+        stepwise-source-4.exe ...............................[MAKE FAILED]
     uint8_t
-        stepwise-source-1.exe ........................................[OK]
+        stepwise-source-1.exe ...............................[MAKE FAILED]
     wchar_t
-        stepwise-source-WC.exe .......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        stepwise-source-WC.exe ..............................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] one-beat-2.exe
+    [FAIL] one-beat-4.exe
+    [FAIL] one-beat-1.exe
+    [FAIL] one-beat-WC.exe
+    [FAIL] stepwise-drain-2.exe
+    [FAIL] stepwise-drain-4.exe
+    [FAIL] stepwise-drain-1.exe
+    [FAIL] stepwise-drain-WC.exe
+    [FAIL] stepwise-source-2.exe
+    [FAIL] stepwise-source-4.exe
+    [FAIL] stepwise-source-1.exe
+    [FAIL] stepwise-source-WC.exe
 ===============================================================================
                                                                                
                        Pathwalker DFA_State Construction                       
@@ -3537,35 +3938,58 @@ quex/output/core/state/transition_map/TEST                           <no date>
  * Code generation:
 
     Bisection
-        test-bisection.py ............................................[OK]
+        test-bisection.py ..........................................[FAIL]
     Branch Table (switch-case)
-        test-branch_table.py C-2 .....................................[OK]
-                             C-3 .....................................[OK]
-                             C-4 .....................................[OK]
-                             C-5 .....................................[OK]
+        test-branch_table.py C-2 ...................................[FAIL]
+                             C-3 ...................................[FAIL]
+                             C-4 ...................................[FAIL]
+                             C-5 ...................................[FAIL]
     Branch Table (switch-case) II
-        test-branch_table-2.py C-15 ..................................[OK]
-                               C-16 ..................................[OK]
-                               C-17 ..................................[OK]
-                               C-31 ..................................[OK]
-                               C-32 ..................................[OK]
-                               C-33 ..................................[OK]
-                               C-7 ...................................[OK]
-                               C-8 ...................................[OK]
-                               C-9 ...................................[OK]
+        test-branch_table-2.py C-15 ................................[FAIL]
+                               C-16 ................................[FAIL]
+                               C-17 ................................[FAIL]
+                               C-31 ................................[FAIL]
+                               C-32 ................................[FAIL]
+                               C-33 ................................[FAIL]
+                               C-7 .................................[FAIL]
+                               C-8 .................................[FAIL]
+                               C-9 .................................[FAIL]
     Comparison Sequence
-        test-comparison_sequence.py C-2-bw ...........................[OK]
-                                    C-2-fw ...........................[OK]
-                                    C-3-bw ...........................[OK]
-                                    C-3-fw ...........................[OK]
-                                    C-4-bw ...........................[OK]
-                                    C-4-fw ...........................[OK]
-                                    C-5-bw ...........................[OK]
-                                    C-5-fw ...........................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-comparison_sequence.py C-2-bw .........................[FAIL]
+                                    C-2-fw .........................[FAIL]
+                                    C-3-bw .........................[FAIL]
+                                    C-3-fw .........................[FAIL]
+                                    C-4-bw .........................[FAIL]
+                                    C-4-fw .........................[FAIL]
+                                    C-5-bw .........................[FAIL]
+                                    C-5-fw .........................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-bisection.py
+    [FAIL] test-branch_table.py _ C-2
+                              \__ C-3
+                              \__ C-4
+                              \__ C-5
+    [FAIL] test-branch_table-2.py _ C-15
+                                \__ C-16
+                                \__ C-17
+                                \__ C-31
+                                \__ C-32
+                                \__ C-33
+                                \__ C-7
+                                \__ C-8
+                                \__ C-9
+    [FAIL] test-comparison_sequence.py _ C-2-bw
+                                     \__ C-2-fw
+                                     \__ C-3-bw
+                                     \__ C-3-fw
+                                     \__ C-4-bw
+                                     \__ C-4-fw
+                                     \__ C-5-bw
+                                     \__ C-5-fw
 ===============================================================================
                                                                                
                                   DFA Algebra                                  
@@ -3683,12 +4107,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           243     [OK] TEST                                                          
-           60      [OK] demo/C/TEST                                                   
-           60      [OK] ..../Cpp/TEST                                                 
-           20      [OK] ..../TEST                                                     
+       33  243   [FAIL] TEST                                                          
+        6  60    [FAIL] demo/C/TEST                                                   
+       10  60    [FAIL] ..../Cpp/TEST                                                 
+        3  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-           11      [OK] ........../code/TEST                                          
+        2  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3696,39 +4120,39 @@ SUMMARY:
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-           48      [OK] ........../event-handling/TEST                                
+        2  48    [FAIL] ........../event-handling/TEST                                
            7       [OK] ........../include-stack/TEST                                 
            32      [OK] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
-           45      [OK] ........../match-precedence/TEST                              
+       38  45    [FAIL] ........../match-precedence/TEST                              
            35      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
-           9       [OK] ........../token-class/TEST                                   
+        1  9     [FAIL] ........../token-class/TEST                                   
            2       [OK] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
-           11      [OK] ......................./struct/TEST                           
-           18      [OK] ............../buffer/TESTS/load/TEST                         
+       11  11    [FAIL] ......................./struct/TEST                           
+        4  18    [FAIL] ............../buffer/TESTS/load/TEST                         
            11      [OK] .........................../misc/TEST                         
            26      [OK] .........................../move/TEST                         
-           96      [OK] .........................../navigation/TEST                   
+       72  96    [FAIL] .........................../navigation/TEST                   
            5       [OK] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
            10      [OK] ............../lexeme_converter/TEST                          
            24      [OK] ............../quex/TEST                                      
-           37      [OK] .................../byte_loader/TEST                          
+        6  37    [FAIL] .................../byte_loader/TEST                          
            12      [OK] .................../converter/iconv/TEST                      
-           12      [OK] ............................./icu/TEST                        
-           3       [OK] ............../token/TEST                                     
+       12  12    [FAIL] ............................./icu/TEST                        
+        3  3     [FAIL] ............../token/TEST                                     
            42      [OK] ..../engine/TEST                                              
            112     [OK] .........../analyzer/TEST                                     
            29      [OK] ..................../mega_state/path_walker/TEST              
            27      [OK] .............................../template/TEST                 
-           23      [OK] .........../loop/TEST                                         
-           15      [OK] .........../misc/TEST                                         
-           17      [OK] .........../operations/TEST                                   
-           58      [OK] .........../state_machine/TEST                                
+       23  23    [FAIL] .........../loop/TEST                                         
+        1  15    [FAIL] .........../misc/TEST                                         
+        4  17    [FAIL] .........../operations/TEST                                   
+       10  58    [FAIL] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
            5       [OK] ......................................./fundamental_laws/TEST 
@@ -3738,21 +4162,21 @@ SUMMARY:
            9       [OK] ........................./construction/TEST                   
            39      [OK] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
-           62      [OK] ........................./transformation/TEST                 
-           58      [OK] ..../input/TEST                                               
-           2       [OK] ........../files/TEST                                         
-           36      [OK] ........../regular_expression/TEST                            
-           208     [OK] ..../output/core/TEST                                         
-           22      [OK] ................/state/transition_map/TEST                    
-           33      [OK] .........../languages/cpp/TEST                                
+        2  62    [FAIL] ........................./transformation/TEST                 
+        3  58    [FAIL] ..../input/TEST                                               
+        2  2     [FAIL] ........../files/TEST                                         
+       17  36    [FAIL] ........../regular_expression/TEST                            
+       93  208   [FAIL] ..../output/core/TEST                                         
+       22  22    [FAIL] ................/state/transition_map/TEST                    
+       22  33    [FAIL] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     ___  _ _   _  __                        _      _ 
-    / _ \| | | | |/ /___  _ __ _ __ ___  ___| |_   | |
-   | | | | | | | ' // _ \| '__| '__/ _ \/ __| __|  | |
-   | |_| | | | | . \ (_) | |  | | |  __/ (__| |_   |_|
-    \___/|_|_| |_|\_\___/|_|  |_|  \___|\___|\__|  (_)
+     _____     _ _          _  _    ___   ____            
+    |  ___|_ _(_) |___     | || |  / _ \ |___ \     __  __
+    | |_ / _` | | / __|    | || |_| | | |  __) |    \ \/ /
+    |  _| (_| | | \__ \    |__   _| |_| | / __/      >  < 
+    |_|  \__,_|_|_|___/       |_|  \___/ |_____|    /_/\_\
                                                                    (1892 tests)
 
 ===============================================================================

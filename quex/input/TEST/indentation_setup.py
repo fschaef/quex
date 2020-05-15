@@ -11,6 +11,8 @@ from io import StringIO
 import quex.input.files.specifier.counter as     counter
 import quex.engine.misc.error             as     error
 from   quex.engine.misc.file_in           import EndOfStreamException
+from   quex.blackboard                    import setup as Setup
+Setup.suppressed_notification_list = []
 
 if "--hwut-info" in sys.argv:
     print("Parse Indentation Setup;")
