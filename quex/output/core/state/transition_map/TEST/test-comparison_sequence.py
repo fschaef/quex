@@ -23,6 +23,8 @@ import random
 sys.path.insert(0, os.environ["QUEX_PATH"])
 from   copy import copy
                                                    
+import quex.input.command_line.core                   as command_line
+command_line.init_clean()
 from   quex.engine.analyzer.door_id_address_label import DialDB
 from   quex.output.core.state.transition_map.comparison_sequence import ComparisonSequence   
 from   quex.output.languages.core import db

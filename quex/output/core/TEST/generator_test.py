@@ -38,6 +38,8 @@ from io import StringIO
 from tempfile import mkstemp
 sys.path.insert(0, os.environ["QUEX_PATH"])
 #
+import quex.input.command_line.core                   as command_line
+command_line.init_clean()
 from   quex.input.code.base                        import SourceRef_VOID
 from   quex.input.setup                            import Lexatom
 from   quex.input.files.specifier.mode             import ModeDocumentation
@@ -382,6 +384,9 @@ def create_common_declarations(Language, QuexBufferSize,
 
     txt  = ""
     txt += "#    define QUEX_SETTING_BUFFER_SIZE_EXT  %s\n" % QuexBufferSize
+
+    if ComputedGotoF:
+        txt += "#define QUEX_TYPE_goto_label_t_EXT void*\n"
 
     # Parameterize the common declarations
     txt += "#define QUEX_OPTION_SUPPORT_BEGIN_OF_LINE_PRE_CONDITION_EXT\n" 

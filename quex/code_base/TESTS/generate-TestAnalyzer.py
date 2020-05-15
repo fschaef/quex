@@ -24,6 +24,7 @@ from   quex.input.code.base             import CodeFragment
 # re_include_guard = re.compile(r"__QUEX_INCLUDE_[A-Z_a-z0-9]*")
 output_dir = None
 
+command_line.init_clean()
 Setup._debug_QUEX_TYPE_LEXATOM_EXT =True
 
 blackboard.header = CodeFragment(

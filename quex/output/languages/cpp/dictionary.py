@@ -1337,8 +1337,6 @@ class Language(dict):
         if variable.element_n is not None: 
             if variable.element_n != 0:
                 variable_name += "[%s]" % repr(variable.element_n)
-                if variable_type.find("QUEX_TYPE_GOTO_LABEL") != -1: 
-                    variable_name = "(" + variable_name + ")"
             else:
                 variable_type += "*"
                 variable_init  = ["0x0"]

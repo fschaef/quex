@@ -813,8 +813,8 @@ demo/Cpp/TEST                                                        <no date>
  * 09-WithBisonParser:
 
     Linking Lexical Analysis to Bison Parser
-        09-WithBisonParser.sh asserts ..............................[FAIL]
-                              no-asserts ...........................[FAIL]
+        09-WithBisonParser.sh asserts ................................[OK]
+                              no-asserts .............................[OK]
 
  * 10-SocketsAndTerminal:
 
@@ -886,8 +886,6 @@ demo/Cpp/TEST                                                        <no date>
     [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
                                     \__ BPC=4
                                     \__ BPC=wchar_t
-    [FAIL] 09-WithBisonParser.sh _ asserts
-                               \__ no-asserts
     [FAIL] 10-SocketsAndTerminal.sh _ command-line
                                   \__ command-line-utf8
     [FAIL] 14-MultipleLexersSameToken.sh _ asserts
@@ -1002,12 +1000,12 @@ quex/input/TEST                                                      <no date>
     Character Sets for Property Settings
         test-query-character-set.py ............................[TIME_OUT]
     Character Sets for Property Settings II
-        test-query-character-set-by-expression.py ..................[FAIL]
+        test-query-character-set-by-expression.py ..............[TIME_OUT]
     Information about Properties
         test-query.py CodecInfo ......................................[OK]
-                      CodecList ......................................[OK]
-                      PropertyInfo ...................................[OK]
-                      PropertyList ...................................[OK]
+                      CodecList ...............................[NO OUTPUT]
+                      PropertyInfo .................................[FAIL]
+                      PropertyList .................................[FAIL]
     Wildcard Property Values
         test-query-property-wildcard-values.py .....................[FAIL]
 
@@ -1060,6 +1058,9 @@ quex/input/TEST                                                      <no date>
 -------------------------------------------------------------------------------
     [FAIL] test-query-character-set.py
     [FAIL] test-query-character-set-by-expression.py
+    [FAIL] test-query.py _ CodecList
+                       \__ PropertyInfo
+                       \__ PropertyList
     [FAIL] test-query-property-wildcard-values.py
 ===============================================================================
                                                                                
@@ -2417,7 +2418,7 @@ quex/output/core/TEST                                                <no date>
 -------------------------------------------------------------------------------
  * Mode Changes
         test-mode-changes.py ANSI-C ..................................[OK]
-                             ANSI-C-CG .............................[FAIL]
+                             ANSI-C-CG ...............................[OK]
                              Cpp .....................................[OK]
  * Special Cases
         challenge-with-tiny-buffer-sizes.py dtc-l2 ...................[OK]
@@ -2435,235 +2436,235 @@ quex/output/core/TEST                                                <no date>
     Backwards
         test-backward_loading.py ANSI-C ..............................[OK]
                                  ANSI-C-ASSERTS ......................[OK]
-                                 ANSI-C-CG .........................[FAIL]
+                                 ANSI-C-CG ...........................[OK]
                                  ANSI-C-PathTemplate .................[OK]
                                  ANSI-C-PlainMemory ..................[OK]
                                  Cpp .................................[OK]
                                  Cpp-ASSERTS .........................[OK]
                                  Cpp-Path ............................[OK]
-                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-Path-CG .........................[OK]
                                  Cpp-PathUniform .....................[OK]
-                                 Cpp-PathUniform-CG ................[FAIL]
-                                 Cpp-Template ......................[FAIL]
-                                 Cpp-Template-CG ...................[FAIL]
+                                 Cpp-PathUniform-CG ..................[OK]
+                                 Cpp-Template ........................[OK]
+                                 Cpp-Template-CG .....................[OK]
     Forward Position Adaption
         test-position_adaption.py ANSI-C .............................[OK]
                                   ANSI-C-ASSERTS .....................[OK]
-                                  ANSI-C-CG ........................[FAIL]
+                                  ANSI-C-CG ..........................[OK]
                                   ANSI-C-PathTemplate ................[OK]
                                   ANSI-C-PlainMemory .................[OK]
                                   Cpp ................................[OK]
                                   Cpp-ASSERTS ........................[OK]
                                   Cpp-Path ...........................[OK]
-                                  Cpp-Path-CG ......................[FAIL]
+                                  Cpp-Path-CG ........................[OK]
                                   Cpp-PathUniform ....................[OK]
-                                  Cpp-PathUniform-CG ...............[FAIL]
-                                  Cpp-Template .....................[FAIL]
-                                  Cpp-Template-CG ..................[FAIL]
+                                  Cpp-PathUniform-CG .................[OK]
+                                  Cpp-Template .......................[OK]
+                                  Cpp-Template-CG ....................[OK]
                                   Cpp_StrangeStream ..................[OK]
     No Backward Reload -- Precondition at Border
         test-no-backward-reloading.py ANSI-C .........................[OK]
                                       ANSI-C-ASSERTS .................[OK]
-                                      ANSI-C-CG ....................[FAIL]
+                                      ANSI-C-CG ......................[OK]
                                       ANSI-C-PathTemplate ............[OK]
                                       ANSI-C-PlainMemory .............[OK]
                                       Cpp ............................[OK]
                                       Cpp-ASSERTS ....................[OK]
                                       Cpp-Path .......................[OK]
-                                      Cpp-Path-CG ..................[FAIL]
+                                      Cpp-Path-CG ....................[OK]
                                       Cpp-PathUniform ................[OK]
-                                      Cpp-PathUniform-CG ...........[FAIL]
-                                      Cpp-Template .................[FAIL]
-                                      Cpp-Template-CG ..............[FAIL]
+                                      Cpp-PathUniform-CG .............[OK]
+                                      Cpp-Template ...................[OK]
+                                      Cpp-Template-CG ................[OK]
                                       Cpp_StrangeStream ..............[OK]
 
  * CONTINUE:
 
     Reentry analysis without return from function
         test-continue-without-return.py ANSI-C .......................[OK]
-                                        ANSI-C-CG ..................[FAIL]
+                                        ANSI-C-CG ....................[OK]
                                         ANSI-C-PathTemplate ..........[OK]
                                         ANSI-C-PlainMemory ...........[OK]
                                         Cpp ..........................[OK]
                                         Cpp-Path .....................[OK]
-                                        Cpp-Path-CG ................[FAIL]
+                                        Cpp-Path-CG ..................[OK]
                                         Cpp-PathUniform ..............[OK]
-                                        Cpp-PathUniform-CG .........[FAIL]
-                                        Cpp-Template ...............[FAIL]
-                                        Cpp-Template-CG ............[FAIL]
+                                        Cpp-PathUniform-CG ...........[OK]
+                                        Cpp-Template .................[OK]
+                                        Cpp-Template-CG ..............[OK]
                                         Cpp_StrangeStream ............[OK]
 
  * Post Conditions:
 
     Part 2
         test-post-conditions-2.py ANSI-C .............................[OK]
-                                  ANSI-C-CG ........................[FAIL]
+                                  ANSI-C-CG ..........................[OK]
                                   ANSI-C-PathTemplate ................[OK]
                                   ANSI-C-PlainMemory .................[OK]
                                   Cpp ................................[OK]
                                   Cpp-Path ...........................[OK]
-                                  Cpp-Path-CG ......................[FAIL]
+                                  Cpp-Path-CG ........................[OK]
                                   Cpp-PathUniform ....................[OK]
-                                  Cpp-PathUniform-CG ...............[FAIL]
-                                  Cpp-Template .....................[FAIL]
-                                  Cpp-Template-CG ..................[FAIL]
+                                  Cpp-PathUniform-CG .................[OK]
+                                  Cpp-Template .......................[OK]
+                                  Cpp-Template-CG ....................[OK]
                                   Cpp_StrangeStream ..................[OK]
     Part I
         test-post-conditions.py ANSI-C ...............................[OK]
-                                ANSI-C-CG ..........................[FAIL]
+                                ANSI-C-CG ............................[OK]
                                 Cpp ..................................[OK]
     Part III
         test-post-conditions-3.py ANSI-C .............................[OK]
-                                  ANSI-C-CG ........................[FAIL]
+                                  ANSI-C-CG ..........................[OK]
                                   Cpp ................................[OK]
 
  * Pre Conditions:
 
     Multiple Identical Pre-Conditions
-        test-pre-conditions-3.py ANSI-C ............................[FAIL]
-                                 ANSI-C-CG .........................[FAIL]
-                                 ANSI-C-PathTemplate ...............[FAIL]
-                                 ANSI-C-PlainMemory ................[FAIL]
-                                 Cpp ...............................[FAIL]
-                                 Cpp-Path ..........................[FAIL]
-                                 Cpp-Path-CG .......................[FAIL]
-                                 Cpp-PathUniform ...................[FAIL]
-                                 Cpp-PathUniform-CG ................[FAIL]
-                                 Cpp-Template ......................[FAIL]
-                                 Cpp-Template-CG ...................[FAIL]
-                                 Cpp_StrangeStream .................[FAIL]
-    Part 2
-        test-pre-conditions-2.py ANSI-C ..............................[OK]
-                                 ANSI-C-CG .........................[FAIL]
+        test-pre-conditions-3.py ANSI-C ..............................[OK]
+                                 ANSI-C-CG ...........................[OK]
                                  ANSI-C-PathTemplate .................[OK]
                                  ANSI-C-PlainMemory ..................[OK]
                                  Cpp .................................[OK]
                                  Cpp-Path ............................[OK]
-                                 Cpp-Path-CG .......................[FAIL]
+                                 Cpp-Path-CG .........................[OK]
                                  Cpp-PathUniform .....................[OK]
-                                 Cpp-PathUniform-CG ................[FAIL]
-                                 Cpp-Template ......................[FAIL]
-                                 Cpp-Template-CG ...................[FAIL]
+                                 Cpp-PathUniform-CG ..................[OK]
+                                 Cpp-Template ........................[OK]
+                                 Cpp-Template-CG .....................[OK]
+                                 Cpp_StrangeStream ...................[OK]
+    Part 2
+        test-pre-conditions-2.py ANSI-C ..............................[OK]
+                                 ANSI-C-CG ...........................[OK]
+                                 ANSI-C-PathTemplate .................[OK]
+                                 ANSI-C-PlainMemory ..................[OK]
+                                 Cpp .................................[OK]
+                                 Cpp-Path ............................[OK]
+                                 Cpp-Path-CG .........................[OK]
+                                 Cpp-PathUniform .....................[OK]
+                                 Cpp-PathUniform-CG ..................[OK]
+                                 Cpp-Template ........................[OK]
+                                 Cpp-Template-CG .....................[OK]
                                  Cpp_StrangeStream ...................[OK]
 
  * Pre- and Post- Conditions:
 
     Simple
         test-pre-post-condition.py ANSI-C ............................[OK]
-                                   ANSI-C-CG .......................[FAIL]
+                                   ANSI-C-CG .........................[OK]
                                    ANSI-C-PathTemplate ...............[OK]
                                    ANSI-C-PlainMemory ................[OK]
                                    Cpp ...............................[OK]
                                    Cpp-Path ..........................[OK]
-                                   Cpp-Path-CG .....................[FAIL]
+                                   Cpp-Path-CG .......................[OK]
                                    Cpp-PathUniform ...................[OK]
-                                   Cpp-PathUniform-CG ..............[FAIL]
-                                   Cpp-Template ....................[FAIL]
-                                   Cpp-Template-CG .................[FAIL]
+                                   Cpp-PathUniform-CG ................[OK]
+                                   Cpp-Template ......................[OK]
+                                   Cpp-Template-CG ...................[OK]
                                    Cpp_StrangeStream .................[OK]
 
  * Pre-conditions:
 
     Test with UTF8
         test-pre-conditions-5.py ANSI-C ..............................[OK]
-                                 Cpp-Path-CG .......................[FAIL]
-                                 Cpp-Template ......................[FAIL]
+                                 Cpp-Path-CG .........................[OK]
+                                 Cpp-Template ........................[OK]
     The forth test
         test-pre-conditions-4.py ANSI-C ..............................[OK]
-                                 Cpp-Path-CG .......................[FAIL]
-                                 Cpp-Template ......................[FAIL]
+                                 Cpp-Path-CG .........................[OK]
+                                 Cpp-Template ........................[OK]
 
  * Pseudo Ambgiguous Post Condition:
 
     Part I
         test-pseudo_ambiguous_post_conditions.py ANSI-C ..............[OK]
-                                                 ANSI-C-CG .........[FAIL]
+                                                 ANSI-C-CG ...........[OK]
                                                  ANSI-C-PathTemplate .[OK]
                                                  ANSI-C-PlainMemory ..[OK]
                                                  Cpp .................[OK]
                                                  Cpp-Path ............[OK]
-                                                 Cpp-Path-CG .......[FAIL]
-                                                 Cpp-Template ......[FAIL]
-                                                 Cpp-Template-CG ...[FAIL]
+                                                 Cpp-Path-CG .........[OK]
+                                                 Cpp-Template ........[OK]
+                                                 Cpp-Template-CG .....[OK]
                                                  Cpp_StrangeStream ...[OK]
     Part II
         test-pseudo_ambiguous_post_conditions-2.py ANSI-C ............[OK]
-                                                   ANSI-C-CG .......[FAIL]
+                                                   ANSI-C-CG .........[OK]
                                                    ANSI-C-PathTemplate [OK]
                                                    ANSI-C-PlainMemory [OK]
                                                    Cpp ...............[OK]
                                                    Cpp-Path ..........[OK]
-                                                   Cpp-Path-CG .....[FAIL]
-                                                   Cpp-Template ....[FAIL]
-                                                   Cpp-Template-CG .[FAIL]
+                                                   Cpp-Path-CG .......[OK]
+                                                   Cpp-Template ......[OK]
+                                                   Cpp-Template-CG ...[OK]
                                                    Cpp_StrangeStream .[OK]
 
  * Simple:
 
     Begin of Line (BOL), End of Line (EOL)
         test-bol-eol.py ANSI-C .......................................[OK]
-                        ANSI-C-CG ..................................[FAIL]
+                        ANSI-C-CG ....................................[OK]
                         ANSI-C-PathTemplate ..........................[OK]
                         ANSI-C-PlainMemory ...........................[OK]
                         Cpp ..........................................[OK]
-                        Cpp-Path ...................................[FAIL]
-                        Cpp-Path-CG ................................[FAIL]
+                        Cpp-Path .....................................[OK]
+                        Cpp-Path-CG ..................................[OK]
                         Cpp-PathUniform ..............................[OK]
-                        Cpp-PathUniform-CG .........................[FAIL]
-                        Cpp-Template ...............................[FAIL]
-                        Cpp-Template-CG ............................[FAIL]
+                        Cpp-PathUniform-CG ...........................[OK]
+                        Cpp-Template .................................[OK]
+                        Cpp-Template-CG ..............................[OK]
                         Cpp_StrangeStream ............................[OK]
     Keywords 'for', 'forest', 'forester', and 'formidable'
         test-simple-5.py ANSI-C ......................................[OK]
-                         ANSI-C-CG .................................[FAIL]
+                         ANSI-C-CG ...................................[OK]
                          ANSI-C-PathTemplate .........................[OK]
                          ANSI-C-PlainMemory ..........................[OK]
                          Cpp .........................................[OK]
                          Cpp-Path ....................................[OK]
-                         Cpp-Path-CG ...............................[FAIL]
-                         Cpp-Template ..............................[FAIL]
-                         Cpp-Template-CG ...........................[FAIL]
+                         Cpp-Path-CG .................................[OK]
+                         Cpp-Template ................................[OK]
+                         Cpp-Template-CG .............................[OK]
                          Cpp_StrangeStream ...........................[OK]
     Maximum Length Match
-        test-simple-2.py ANSI-C ....................................[FAIL]
-                         ANSI-C-CG .................................[FAIL]
-                         ANSI-C-PathTemplate .......................[FAIL]
-                         ANSI-C-PlainMemory ........................[FAIL]
-                         Cpp .......................................[FAIL]
-                         Cpp-Path ..................................[FAIL]
-                         Cpp-Path-CG ...............................[FAIL]
-                         Cpp-PathUniform ...........................[FAIL]
-                         Cpp-PathUniform-CG ........................[FAIL]
-                         Cpp-Template ..............................[FAIL]
-                         Cpp-Template-CG ...........................[FAIL]
-                         Cpp_StrangeStream .........................[FAIL]
+        test-simple-2.py ANSI-C ......................................[OK]
+                         ANSI-C-CG ...................................[OK]
+                         ANSI-C-PathTemplate .........................[OK]
+                         ANSI-C-PlainMemory ..........................[OK]
+                         Cpp .........................................[OK]
+                         Cpp-Path ....................................[OK]
+                         Cpp-Path-CG .................................[OK]
+                         Cpp-PathUniform .............................[OK]
+                         Cpp-PathUniform-CG ..........................[OK]
+                         Cpp-Template ................................[OK]
+                         Cpp-Template-CG .............................[OK]
+                         Cpp_StrangeStream ...........................[OK]
     Reload Init State
         test-continue-without-return-2.py ANSI-C .....................[OK]
-                                          ANSI-C-CG ................[FAIL]
+                                          ANSI-C-CG ..................[OK]
                                           Cpp ........................[OK]
     Reload Init State
         test-pre-conditions.py ANSI-C ................................[OK]
-                               ANSI-C-CG ...........................[FAIL]
+                               ANSI-C-CG .............................[OK]
                                Cpp ...................................[OK]
     Reload Init State
         test-simple-3.py ANSI-C ......................................[OK]
-                         ANSI-C-CG .................................[FAIL]
+                         ANSI-C-CG ...................................[OK]
                          Cpp .........................................[OK]
     Reload Init State
         test-simple-6.py ANSI-C ......................................[OK]
-                         Cpp-Template ..............................[FAIL]
+                         Cpp-Template ................................[OK]
     Tiny Expressions
         test-simple.py ANSI-C ........................................[OK]
-                       ANSI-C-CG ...................................[FAIL]
+                       ANSI-C-CG .....................................[OK]
                        ANSI-C-PathTemplate ...........................[OK]
                        ANSI-C-PlainMemory ............................[OK]
                        Cpp ...........................................[OK]
                        Cpp-Path ......................................[OK]
-                       Cpp-Path-CG .................................[FAIL]
+                       Cpp-Path-CG ...................................[OK]
                        Cpp-PathUniform ...............................[OK]
-                       Cpp-PathUniform-CG ..........................[FAIL]
-                       Cpp-Template ................................[FAIL]
-                       Cpp-Template-CG .............................[FAIL]
+                       Cpp-PathUniform-CG ............................[OK]
+                       Cpp-Template ..................................[OK]
+                       Cpp-Template-CG ...............................[OK]
                        Cpp_StrangeStream .............................[OK]
 
  * Single DFA_State:
@@ -2675,104 +2676,10 @@ quex/output/core/TEST                                                <no date>
                                          B-UTF8 ......................[OK]
                                          C ...........................[OK]
                                          C-UTF8 ......................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-mode-changes.py _ ANSI-C-CG
-    [FAIL] test-backward_loading.py _ ANSI-C-CG
-                                  \__ Cpp-Path-CG
-                                  \__ Cpp-PathUniform-CG
-                                  \__ Cpp-Template
-                                  \__ Cpp-Template-CG
-    [FAIL] test-position_adaption.py _ ANSI-C-CG
-                                   \__ Cpp-Path-CG
-                                   \__ Cpp-PathUniform-CG
-                                   \__ Cpp-Template
-                                   \__ Cpp-Template-CG
-    [FAIL] test-no-backward-reloading.py _ ANSI-C-CG
-                                       \__ Cpp-Path-CG
-                                       \__ Cpp-PathUniform-CG
-                                       \__ Cpp-Template
-                                       \__ Cpp-Template-CG
-    [FAIL] test-continue-without-return.py _ ANSI-C-CG
-                                         \__ Cpp-Path-CG
-                                         \__ Cpp-PathUniform-CG
-                                         \__ Cpp-Template
-                                         \__ Cpp-Template-CG
-    [FAIL] test-post-conditions-2.py _ ANSI-C-CG
-                                   \__ Cpp-Path-CG
-                                   \__ Cpp-PathUniform-CG
-                                   \__ Cpp-Template
-                                   \__ Cpp-Template-CG
-    [FAIL] test-post-conditions.py _ ANSI-C-CG
-    [FAIL] test-post-conditions-3.py _ ANSI-C-CG
-    [FAIL] test-pre-conditions-3.py _ ANSI-C
-                                  \__ ANSI-C-CG
-                                  \__ ANSI-C-PathTemplate
-                                  \__ ANSI-C-PlainMemory
-                                  \__ Cpp
-                                  \__ Cpp-Path
-                                  \__ Cpp-Path-CG
-                                  \__ Cpp-PathUniform
-                                  \__ Cpp-PathUniform-CG
-                                  \__ Cpp-Template
-                                  \__ Cpp-Template-CG
-                                  \__ Cpp_StrangeStream
-    [FAIL] test-pre-conditions-2.py _ ANSI-C-CG
-                                  \__ Cpp-Path-CG
-                                  \__ Cpp-PathUniform-CG
-                                  \__ Cpp-Template
-                                  \__ Cpp-Template-CG
-    [FAIL] test-pre-post-condition.py _ ANSI-C-CG
-                                    \__ Cpp-Path-CG
-                                    \__ Cpp-PathUniform-CG
-                                    \__ Cpp-Template
-                                    \__ Cpp-Template-CG
-    [FAIL] test-pre-conditions-5.py _ Cpp-Path-CG
-                                  \__ Cpp-Template
-    [FAIL] test-pre-conditions-4.py _ Cpp-Path-CG
-                                  \__ Cpp-Template
-    [FAIL] test-pseudo_ambiguous_post_conditions.py _ ANSI-C-CG
-                                                  \__ Cpp-Path-CG
-                                                  \__ Cpp-Template
-                                                  \__ Cpp-Template-CG
-    [FAIL] test-pseudo_ambiguous_post_conditions-2.py _ ANSI-C-CG
-                                                    \__ Cpp-Path-CG
-                                                    \__ Cpp-Template
-                                                    \__ Cpp-Template-CG
-    [FAIL] test-bol-eol.py _ ANSI-C-CG
-                         \__ Cpp-Path
-                         \__ Cpp-Path-CG
-                         \__ Cpp-PathUniform-CG
-                         \__ Cpp-Template
-                         \__ Cpp-Template-CG
-    [FAIL] test-simple-5.py _ ANSI-C-CG
-                          \__ Cpp-Path-CG
-                          \__ Cpp-Template
-                          \__ Cpp-Template-CG
-    [FAIL] test-simple-2.py _ ANSI-C
-                          \__ ANSI-C-CG
-                          \__ ANSI-C-PathTemplate
-                          \__ ANSI-C-PlainMemory
-                          \__ Cpp
-                          \__ Cpp-Path
-                          \__ Cpp-Path-CG
-                          \__ Cpp-PathUniform
-                          \__ Cpp-PathUniform-CG
-                          \__ Cpp-Template
-                          \__ Cpp-Template-CG
-                          \__ Cpp_StrangeStream
-    [FAIL] test-continue-without-return-2.py _ ANSI-C-CG
-    [FAIL] test-pre-conditions.py _ ANSI-C-CG
-    [FAIL] test-simple-3.py _ ANSI-C-CG
-    [FAIL] test-simple-6.py _ Cpp-Template
-    [FAIL] test-simple.py _ ANSI-C-CG
-                        \__ Cpp-Path-CG
-                        \__ Cpp-PathUniform-CG
-                        \__ Cpp-Template
-                        \__ Cpp-Template-CG
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                    Code Base                                   
@@ -3938,58 +3845,35 @@ quex/output/core/state/transition_map/TEST                           <no date>
  * Code generation:
 
     Bisection
-        test-bisection.py ..........................................[FAIL]
+        test-bisection.py ............................................[OK]
     Branch Table (switch-case)
-        test-branch_table.py C-2 ...................................[FAIL]
-                             C-3 ...................................[FAIL]
-                             C-4 ...................................[FAIL]
-                             C-5 ...................................[FAIL]
+        test-branch_table.py C-2 .....................................[OK]
+                             C-3 .....................................[OK]
+                             C-4 .....................................[OK]
+                             C-5 .....................................[OK]
     Branch Table (switch-case) II
-        test-branch_table-2.py C-15 ................................[FAIL]
-                               C-16 ................................[FAIL]
-                               C-17 ................................[FAIL]
-                               C-31 ................................[FAIL]
-                               C-32 ................................[FAIL]
-                               C-33 ................................[FAIL]
-                               C-7 .................................[FAIL]
-                               C-8 .................................[FAIL]
-                               C-9 .................................[FAIL]
+        test-branch_table-2.py C-15 ..................................[OK]
+                               C-16 ..................................[OK]
+                               C-17 ..................................[OK]
+                               C-31 ..................................[OK]
+                               C-32 ..................................[OK]
+                               C-33 ..................................[OK]
+                               C-7 ...................................[OK]
+                               C-8 ...................................[OK]
+                               C-9 ...................................[OK]
     Comparison Sequence
-        test-comparison_sequence.py C-2-bw .........................[FAIL]
-                                    C-2-fw .........................[FAIL]
-                                    C-3-bw .........................[FAIL]
-                                    C-3-fw .........................[FAIL]
-                                    C-4-bw .........................[FAIL]
-                                    C-4-fw .........................[FAIL]
-                                    C-5-bw .........................[FAIL]
-                                    C-5-fw .........................[FAIL]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-bisection.py
-    [FAIL] test-branch_table.py _ C-2
-                              \__ C-3
-                              \__ C-4
-                              \__ C-5
-    [FAIL] test-branch_table-2.py _ C-15
-                                \__ C-16
-                                \__ C-17
-                                \__ C-31
-                                \__ C-32
-                                \__ C-33
-                                \__ C-7
-                                \__ C-8
-                                \__ C-9
-    [FAIL] test-comparison_sequence.py _ C-2-bw
-                                     \__ C-2-fw
-                                     \__ C-3-bw
-                                     \__ C-3-fw
-                                     \__ C-4-bw
-                                     \__ C-4-fw
-                                     \__ C-5-bw
-                                     \__ C-5-fw
+        test-comparison_sequence.py C-2-bw ...........................[OK]
+                                    C-2-fw ...........................[OK]
+                                    C-3-bw ...........................[OK]
+                                    C-3-fw ...........................[OK]
+                                    C-4-bw ...........................[OK]
+                                    C-4-fw ...........................[OK]
+                                    C-5-bw ...........................[OK]
+                                    C-5-fw ...........................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   DFA Algebra                                  
@@ -4109,7 +3993,7 @@ SUMMARY:
 
        33  243   [FAIL] TEST                                                          
         6  60    [FAIL] demo/C/TEST                                                   
-       10  60    [FAIL] ..../Cpp/TEST                                                 
+        8  60    [FAIL] ..../Cpp/TEST                                                 
         3  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         2  11    [FAIL] ........../code/TEST                                          
@@ -4163,20 +4047,20 @@ SUMMARY:
            39      [OK] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
         2  62    [FAIL] ........................./transformation/TEST                 
-        3  58    [FAIL] ..../input/TEST                                               
+        6  58    [FAIL] ..../input/TEST                                               
         2  2     [FAIL] ........../files/TEST                                         
        17  36    [FAIL] ........../regular_expression/TEST                            
-       93  208   [FAIL] ..../output/core/TEST                                         
-       22  22    [FAIL] ................/state/transition_map/TEST                    
+           208     [OK] ..../output/core/TEST                                         
+           22      [OK] ................/state/transition_map/TEST                    
        22  33    [FAIL] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _    ___   ____            
-    |  ___|_ _(_) |___     | || |  / _ \ |___ \     __  __
-    | |_ / _` | | / __|    | || |_| | | |  __) |    \ \/ /
-    |  _| (_| | | \__ \    |__   _| |_| | / __/      >  < 
-    |_|  \__,_|_|_|___/       |_|  \___/ |_____|    /_/\_\
+     _____     _ _          ____    ___    ___            
+    |  ___|_ _(_) |___     |___ \  ( _ )  ( _ )     __  __
+    | |_ / _` | | / __|      __) | / _ \  / _ \     \ \/ /
+    |  _| (_| | | \__ \     / __/ | (_) || (_) |     >  < 
+    |_|  \__,_|_|_|___/    |_____| \___/  \___/     /_/\_\
                                                                    (1892 tests)
 
 ===============================================================================

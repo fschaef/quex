@@ -139,6 +139,9 @@ def __extra_option_message(ExtraLocationList):
         error.log("%s" % option_str, sr, NoteF=True)
     error.log("", sr, NoteF=True, SuppressCode=NotificationDB.message_on_extra_options)
 
+def init_clean():
+    argv_interpret([sys.argv[0]])
+
 def argv_interpret(argv):
     """RETURNS:
          QueryF -- True, if quex is run in query mode.
