@@ -43,10 +43,10 @@ def run(cl, Argv):
     Setup.path_limit_code   = -1
 
     try: 
-        if   Setup.query_encoding:                __handle_codec(cl)
-        elif Setup.query_encoding_list:           __handle_codec_list(cl)
-        elif Setup.query_encoding_file:           __handle_codec_file(cl)
-        elif Setup.query_encoding_language:       __handle_codec_for_language(cl)
+        if   Setup.query_encoding:             __handle_codec(cl)
+        elif Setup.query_encoding_list:        __handle_codec_list(cl)
+        elif Setup.query_encoding_file:        __handle_codec_file(cl)
+        elif Setup.query_encoding_language:    __handle_codec_for_language(cl)
         elif Setup.query_property is not None: __handle_property(cl)
         elif Setup.query_set_by_property:      __handle_set_by_property(cl)
         elif Setup.query_set_by_expression:    __handle_set_by_expression(cl)
@@ -125,7 +125,7 @@ def __handle_codec_for_language(cl):
     print("Possible Codecs: " + repr(codec_db.get_codecs_for_language(language_name))[1:-1])
 
 def __handle_property(cl):
-    if Setup.query_property == "":
+    if not Setup.query_property:
         # no specific property => display all properties in the database
         sys.stderr.write("(please, wait for database parsing to complete)\n")
         ucs_property_db.init_db()
@@ -134,8 +134,9 @@ def __handle_property(cl):
     else:
         # specific property => display information about it
         sys.stderr.write("(please, wait for database parsing to complete)\n")
+        print("#query_property:", Setup.query_property)
         property = __get_property(Setup.query_property)
-        if property is None: return True
+        if property is None: return 
         print(property)
 
 def __handle_property_match(cl):
