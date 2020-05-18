@@ -139,7 +139,7 @@ class QuexSetup:
                     SetupParTypes.OPTIONAL_STRING: None,  # "" indicates no follower string
                 }[entry[1]]
             else:                                           
-                default_value = entry[1]
+                default_value = self.get_default_value(entry[1])
 
             self.__dict__[key] = default_value
 
@@ -150,6 +150,20 @@ class QuexSetup:
         self.__lexatom             = None
 
         file_in.specify_setup_object(self)
+
+    def get_default_value(self, arg_type):
+        if arg_type == SetupParTypes.FLAG:
+            return False
+        elif arg_type == SetupParTypes.NEGATED_FLAG:
+            return True
+        elif arg_type == SetupParTypes.OPTIONAL_STRING:
+            return ""
+        elif arg_type == SetupParTypes.INT_LIST:
+            return []
+        elif arg_type == SetupParTypes.LIST:
+            return []
+        else:
+            return arg_type
 
     def set(self, Name, Type, Value):
         if Type in (SetupParTypes.LIST, SetupParTypes.INT_LIST):

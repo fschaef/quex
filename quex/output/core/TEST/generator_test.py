@@ -38,8 +38,6 @@ from io import StringIO
 from tempfile import mkstemp
 sys.path.insert(0, os.environ["QUEX_PATH"])
 #
-import quex.input.command_line.core                   as command_line
-command_line.init_clean()
 from   quex.input.code.base                        import SourceRef_VOID
 from   quex.input.setup                            import Lexatom
 from   quex.input.files.specifier.mode             import ModeDocumentation

@@ -19,7 +19,8 @@ CPP      := g++ -Wall $(INCLUDES) $(DEFINES) -ggdb -DQUEX_INLINE=inline -fstack-
 
 TESTENV  := ../../../TESTS
 
-LIB_ICU  := `icu-config --ldflags --cppflags`
+LIB_ICU  := `pkg-config --libs --cflags icu-uc icu-io`
+# LIB_ICU := `icu-config --ldflags --cppflags`
 	
 all:     $(FILES)
 

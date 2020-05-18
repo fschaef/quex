@@ -139,9 +139,6 @@ def __extra_option_message(ExtraLocationList):
         error.log("%s" % option_str, sr, NoteF=True)
     error.log("", sr, NoteF=True, SuppressCode=NotificationDB.message_on_extra_options)
 
-def init_clean():
-    argv_interpret([sys.argv[0]])
-
 def argv_interpret(argv):
     """RETURNS:
          QueryF -- True, if quex is run in query mode.
@@ -161,11 +158,10 @@ def argv_interpret(argv):
     for variable_name, flag_list, arg_type in parameters():
         command_line.reset_cursor()
 
-        if not command_line.search(flag_list):
-            value = get_default_value(arg_type)
-        else:
-            query_f = argv_is_query_option(command_line, flag_list, variable_name, query_f)
-            value   = get_set_value(command_line, flag_list, arg_type)
+        if not command_line.search(flag_list): continue
+
+        query_f = argv_is_query_option(command_line, flag_list, variable_name, query_f)
+        value   = get_argument_value(command_line, flag_list, arg_type)
 
         setup.set(variable_name, arg_type, value)
 
@@ -174,21 +170,7 @@ def argv_interpret(argv):
 
     return query_f, command_line
 
-def get_default_value(arg_type):
-    if arg_type == SetupParTypes.FLAG:
-        return False
-    elif arg_type == SetupParTypes.NEGATED_FLAG:
-        return True
-    elif arg_type == SetupParTypes.OPTIONAL_STRING:
-        return ""
-    elif arg_type == SetupParTypes.INT_LIST:
-        return []
-    elif arg_type == SetupParTypes.LIST:
-        return []
-    else:
-        return arg_type
-
-def get_set_value(command_line, flag_list, arg_type):
+def get_argument_value(command_line, flag_list, arg_type):
     if   arg_type == SetupParTypes.FLAG:
         return True
     elif arg_type == SetupParTypes.NEGATED_FLAG:
@@ -196,9 +178,9 @@ def get_set_value(command_line, flag_list, arg_type):
     elif arg_type == SetupParTypes.OPTIONAL_STRING:
         return argv_catch_string(command_line, flag_list, "")
     elif arg_type == SetupParTypes.INT_LIST:
-        return argv_catch_int_list(command_line, flag_list, [])
+        return argv_catch_int_list(command_line, flag_list)
     elif arg_type == SetupParTypes.LIST:
-        return argv_catch_list(command_line, flag_list, [])
+        return argv_catch_list(command_line, flag_list)
     elif isinstance(arg_type, int):
         return argv_catch_int(command_line, flag_list, arg_type)
     else:
@@ -257,16 +239,16 @@ def argv_catch_int(Cl, Option, Default):
     else: 
         return get_integer_parameter_value(str(Option)[1:-1], setting)
 
-def argv_catch_int_list(Cl, Option, Default):
+def argv_catch_int_list(Cl, Option):
     """RETURNS: list of integers built from the list of no-minus followers of 
     the given option.
     """
     return [
         get_integer_parameter_value(str(Option)[1:-1], x)
-        for x in argv_catch_list(Cl, Option, Default)
+        for x in argv_catch_list(Cl, Option)
     ]
 
-def argv_catch_list(Cl, Option, Default):
+def argv_catch_list(Cl, Option):
     """Catch the list of no-minus followers of the given option. Multiple
     occurrencies of Option are considered.
 
@@ -278,7 +260,7 @@ def argv_catch_list(Cl, Option, Default):
             break
 
         the_list = Cl.nominus_followers(Option)
-        if len(the_list) == 0:
+        if not the_list:
             error.log("Option %s\nnot followed by anything." % str(Option)[1:-1])
 
         for x in the_list:

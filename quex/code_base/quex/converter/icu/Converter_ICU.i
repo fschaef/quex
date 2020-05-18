@@ -394,8 +394,6 @@ QUEX_NAME_LIB(Converter_ICU_destruct)(QUEX_GNAME_LIB(Converter)* alter_ego)
     if( me->from_handle ) ucnv_close(me->from_handle);
     if( me->to_handle )   ucnv_close(me->to_handle);
 
-    QUEX_GNAME_LIB(MemoryManager_free)((void*)&QUEX_BASE, E_MemoryObjectType_CONVERTER);
-
     /* There should be a way to call 'ucnv_flushCache()' as soon as all converters
      * are freed automatically.                                                       */
     u_cleanup();

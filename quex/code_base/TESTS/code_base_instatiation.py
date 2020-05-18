@@ -21,7 +21,6 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(sys.argv[0]), ".
 from   quex.input.code.core                     import CodeUser
 from   quex.input.code.base                     import SourceRef
 
-import quex.input.command_line.core             as command_line
 import quex.output.languages.cpp.source_package as     source_package
 import quex.input.files.token_type              as     token_type
 import quex.output.analyzer.adapt               as     adapt
@@ -31,7 +30,6 @@ from   quex.blackboard                          import setup as Setup, \
                                                        Lng
 from   tempfile import NamedTemporaryFile
 
-command_line.init_clean()
 
 if "--lang-C" in sys.argv: 
     sys.argv.remove("--lang-C")
