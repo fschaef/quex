@@ -540,45 +540,27 @@ demo/TEST                                                            <no date>
     C and C++ Makefiles
         makefile-diff.sh .............................................[OK]
     Same build results Makefile vs. CMakeLists.txt
-        same-build-results.sh 00-Minimalist ........................[FAIL]
-                              01-Trivial ...........................[FAIL]
-                              02-ModesAndStuff .....................[FAIL]
-                              03-Indentation .......................[FAIL]
-                              04-ConvertersAndBOM ..................[FAIL]
-                              05-LexerForC .........................[FAIL]
-                              06-Include ...........................[FAIL]
-                              07-TrailingPostContext ...............[FAIL]
-                              08-DeletionAndPriorityMark ...........[FAIL]
-                              09-WithBisonParser ...................[FAIL]
-                              10-SocketsAndTerminal ................[FAIL]
-                              11-ManualBufferFilling ...........[TIME_OUT]
-                              12-EngineEncoding ....................[FAIL]
-                              13-MultipleLexers ....................[FAIL]
-                              14-MultipleLexersSameToken ...........[FAIL]
-                              15-FuzzyMatch ........................[FAIL]
-                              16-OSAL-Embedded .....................[FAIL]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] same-build-results.sh _ 00-Minimalist
-                               \__ 01-Trivial
-                               \__ 02-ModesAndStuff
-                               \__ 03-Indentation
-                               \__ 04-ConvertersAndBOM
-                               \__ 05-LexerForC
-                               \__ 06-Include
-                               \__ 07-TrailingPostContext
-                               \__ 08-DeletionAndPriorityMark
-                               \__ 09-WithBisonParser
-                               \__ 10-SocketsAndTerminal
-                               \__ 11-ManualBufferFilling
-                               \__ 12-EngineEncoding
-                               \__ 13-MultipleLexers
-                               \__ 14-MultipleLexersSameToken
-                               \__ 15-FuzzyMatch
-                               \__ 16-OSAL-Embedded
+        same-build-results.sh 00-Minimalist ..........................[OK]
+                              01-Trivial .............................[OK]
+                              02-ModesAndStuff .......................[OK]
+                              03-Indentation .........................[OK]
+                              04-ConvertersAndBOM ....................[OK]
+                              05-LexerForC ...........................[OK]
+                              06-Include .............................[OK]
+                              07-TrailingPostContext .................[OK]
+                              08-DeletionAndPriorityMark .............[OK]
+                              09-WithBisonParser .....................[OK]
+                              10-SocketsAndTerminal ..................[OK]
+                              11-ManualBufferFilling .................[OK]
+                              12-EngineEncoding ......................[OK]
+                              13-MultipleLexers ......................[OK]
+                              14-MultipleLexersSameToken .............[OK]
+                              15-FuzzyMatch ..........................[OK]
+                              16-OSAL-Embedded .......................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -839,7 +821,7 @@ demo/Cpp/TEST                                                        <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts ...............................[FAIL]
+        13-MultipleLexers.sh asserts .................................[OK]
                              no-asserts ..............................[OK]
 
  * 14-MultipleLexersSameToken:
@@ -858,7 +840,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ...................................[NO OUTPUT]
+        16-OSAL-Embedded.sh ..........................................[OK]
 
  * demo/006:
 
@@ -878,8 +860,6 @@ demo/Cpp/TEST                                                        <no date>
 -------------------------------------------------------------------------------
     [FAIL] 10-SocketsAndTerminal.sh _ command-line
                                   \__ command-line-utf8
-    [FAIL] 13-MultipleLexers.sh _ asserts
-    [FAIL] 16-OSAL-Embedded.sh
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -3746,8 +3726,8 @@ SUMMARY:
 
        19  243   [FAIL] TEST                                                          
            60      [OK] demo/C/TEST                                                   
-        4  60    [FAIL] ..../Cpp/TEST                                                 
-       17  20    [FAIL] ..../TEST                                                     
+        2  60    [FAIL] ..../Cpp/TEST                                                 
+           20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         3  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
@@ -3809,11 +3789,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          ____    _____           
-    |  ___|_ _(_) |___     | ___|  |___ /     __  __
-    | |_ / _` | | / __|    |___ \    |_ \     \ \/ /
-    |  _| (_| | | \__ \     ___) |  ___) |     >  < 
-    |_|  \__,_|_|_|___/    |____/  |____/     /_/\_\
+     _____     _ _          _____  _  _            
+    |  ___|_ _(_) |___     |___ / | || |     __  __
+    | |_ / _` | | / __|      |_ \ | || |_    \ \/ /
+    |  _| (_| | | \__ \     ___) ||__   _     >  < 
+    |_|  \__,_|_|_|___/    |____/    |_|     /_/\_\
                                                                    (1892 tests)
 
 ===============================================================================
