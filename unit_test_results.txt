@@ -27,24 +27,24 @@ TEST                                                                 <no date>
     2001602 RE matching UTF8 l quote uno
         bug-2001602.sh codec .........................................[OK]
                        iconv .........................................[OK]
-                       icu ....................................[NO OUTPUT]
+                       icu ...........................................[OK]
     2001787 RE Problem with inverted whitespace
         bug-2001787.sh iconv .........................................[OK]
-                       icu .........................................[FAIL]
+                       icu ...........................................[OK]
     2002070 Output buffer overflow
         bug-2002070.sh iconv .........................................[OK]
-                       icu ....................................[NO OUTPUT]
+                       icu ...........................................[OK]
     2002474 Segmentation Fault while UTF-8 Decoding
         bug-2002474.sh codec .........................................[OK]
                        codec_c .......................................[OK]
                        iconv .........................................[OK]
                        iconv_c .......................................[OK]
-                       icu .........................................[FAIL]
-                       icu_c .......................................[FAIL]
+                       icu ...........................................[OK]
+                       icu_c .........................................[OK]
     2004927 UTF-8 RE Extra Comma Matched
         bug-2004927.sh codec .........................................[OK]
                        iconv .........................................[OK]
-                       icu ....................................[NO OUTPUT]
+                       icu ...........................................[OK]
     2619679 QUEX_BUFFER_ASSERT_CONTENT_CONSISTENCY redefined
         bug-2619679.sh ...............................................[OK]
     286 Maintaining character index during manual buffer filling.
@@ -168,7 +168,7 @@ TEST                                                                 <no date>
     3157923 Memory Leak by Components
         bug-3157923.sh ...............................................[OK]
     3513568 0.62.2 Memory Leak when using ICU
-        bug-3513568.sh .............................................[FAIL]
+        bug-3513568.sh ...............................................[OK]
 
  * inhenriksen:
 
@@ -475,7 +475,7 @@ TEST                                                                 <no date>
                            Normal ....................................[OK]
                            NotExist ..................................[OK]
     2163753 0.32.1 Incorrect on_failure behavior
-        bug-2163753.sh .............................................[FAIL]
+        bug-2163753.sh ...............................................[OK]
 
  * yaroslavkrv:
 
@@ -507,18 +507,11 @@ TEST                                                                 <no date>
 -------------------------------------------------------------------------------
     [FAIL] bug-293.sh _ invokation
     [FAIL] bug-3025173.sh
-    [FAIL] bug-2001602.sh _ icu
-    [FAIL] bug-2001787.sh _ icu
-    [FAIL] bug-2002070.sh _ icu
-    [FAIL] bug-2002474.sh _ icu
-                        \__ icu_c
-    [FAIL] bug-2004927.sh _ icu
     [FAIL] bug-3357694.sh _ Normal
                         \__ PathCompression
                         \__ PathTemplateCompression
                         \__ TemplateCompression
     [FAIL] bug-3102035.sh _ 2
-    [FAIL] bug-3513568.sh
     [FAIL] feature-3307919.sh _ C
                             \__ L
                             \__ LC
@@ -535,7 +528,6 @@ TEST                                                                 <no date>
     [FAIL] bug-2087087.sh
     [FAIL] bug-2799244.sh _ good-2
     [FAIL] bug-3106424.sh
-    [FAIL] bug-2163753.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -563,7 +555,7 @@ demo/TEST                                                            <no date>
                               08-DeletionAndPriorityMark ...........[FAIL]
                               09-WithBisonParser ...................[FAIL]
                               10-SocketsAndTerminal ................[FAIL]
-                              11-ManualBufferFilling ...............[FAIL]
+                              11-ManualBufferFilling ...........[TIME_OUT]
                               12-EngineEncoding ....................[FAIL]
                               13-MultipleLexers ....................[FAIL]
                               14-MultipleLexersSameToken ...........[FAIL]
@@ -634,9 +626,9 @@ demo/C/TEST                                                          <no date>
                                           BPC=4 ......................[OK]
                                           BPC=wchar_t ................[OK]
     Analysis with IBM's ICU Converter (asserts)
-        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
-                                   BPC=4 ...........................[FAIL]
-                                   BPC=wchar_t .....................[FAIL]
+        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
+                                   BPC=4 .............................[OK]
+                                   BPC=wchar_t .......................[OK]
 
  * 04-ConvertersAndBOM-bom:
 
@@ -670,8 +662,8 @@ demo/C/TEST                                                          <no date>
  * 09-WithBisonParser:
 
     Linking Lexical Analysis to Bison Parser
-        09-WithBisonParser.sh asserts ..............................[FAIL]
-                              no-asserts ...........................[FAIL]
+        09-WithBisonParser.sh asserts ................................[OK]
+                              no-asserts .............................[OK]
 
  * 10-SocketsAndTerminal:
 
@@ -709,8 +701,8 @@ demo/C/TEST                                                          <no date>
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
-                                      no-asserts ...................[FAIL]
+        14-MultipleLexersSameToken.sh asserts ........................[OK]
+                                      no-asserts .....................[OK]
 
  * 15-FuzzyMatch:
 
@@ -722,7 +714,7 @@ demo/C/TEST                                                          <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ........................................[FAIL]
+        16-OSAL-Embedded.sh ..........................................[OK]
 
  * demo/006:
 
@@ -735,19 +727,10 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
-                                    \__ BPC=4
-                                    \__ BPC=wchar_t
-    [FAIL] 09-WithBisonParser.sh _ asserts
-                               \__ no-asserts
-    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
-                                       \__ no-asserts
-    [FAIL] 16-OSAL-Embedded.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -791,9 +774,9 @@ demo/Cpp/TEST                                                        <no date>
                                           BPC=4 ......................[OK]
                                           BPC=wchar_t ................[OK]
     Analysis with IBM's ICU Converter (asserts)
-        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
-                                   BPC=4 ...........................[FAIL]
-                                   BPC=wchar_t .....................[FAIL]
+        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
+                                   BPC=4 .............................[OK]
+                                   BPC=wchar_t .......................[OK]
 
  * 04-ConvertersAndBOM-bom:
 
@@ -827,8 +810,8 @@ demo/Cpp/TEST                                                        <no date>
  * 09-WithBisonParser:
 
     Linking Lexical Analysis to Bison Parser
-        09-WithBisonParser.sh asserts ..............................[FAIL]
-                              no-asserts ...........................[FAIL]
+        09-WithBisonParser.sh asserts ................................[OK]
+                              no-asserts .............................[OK]
 
  * 10-SocketsAndTerminal:
 
@@ -860,14 +843,14 @@ demo/Cpp/TEST                                                        <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
+        13-MultipleLexers.sh asserts ...............................[FAIL]
                              no-asserts ..............................[OK]
 
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
-                                      no-asserts ...................[FAIL]
+        14-MultipleLexersSameToken.sh asserts ........................[OK]
+                                      no-asserts .....................[OK]
 
  * 15-FuzzyMatch:
 
@@ -879,7 +862,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ........................................[FAIL]
+        16-OSAL-Embedded.sh ....................................[TIME_OUT]
 
  * demo/006:
 
@@ -897,15 +880,9 @@ demo/Cpp/TEST                                                        <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
-                                    \__ BPC=4
-                                    \__ BPC=wchar_t
-    [FAIL] 09-WithBisonParser.sh _ asserts
-                               \__ no-asserts
     [FAIL] 10-SocketsAndTerminal.sh _ command-line
                                   \__ command-line-utf8
-    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
-                                       \__ no-asserts
+    [FAIL] 13-MultipleLexers.sh _ asserts
     [FAIL] 16-OSAL-Embedded.sh
 ===============================================================================
                                                                                
@@ -1127,7 +1104,7 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py .............................[FAIL]
+        test-token_id_file-find_ids.py ...............................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
@@ -1135,7 +1112,6 @@ quex/TESTS/code/TEST                                                 <no date>
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
     [FAIL] function-check.sh _ real
-    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1353,25 +1329,17 @@ quex/TESTS/include-stack/TEST                                        <no date>
  * Include Stack:
 
     Misc Scenarios
-        queue.exe 1 .........................................[MAKE FAILED]
-                  2 .........................................[MAKE FAILED]
-                  20 ........................................[MAKE FAILED]
-                  3 .........................................[MAKE FAILED]
-                  4 .........................................[MAKE FAILED]
-                  5 .........................................[MAKE FAILED]
-                  empty .....................................[MAKE FAILED]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] queue.exe _ 1
-                   \__ 2
-                   \__ 20
-                   \__ 3
-                   \__ 4
-                   \__ 5
-                   \__ empty
+        queue.exe 1 ..................................................[OK]
+                  2 ..................................................[OK]
+                  20 .................................................[OK]
+                  3 ..................................................[OK]
+                  4 ..................................................[OK]
+                  5 ..................................................[OK]
+                  empty ..............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                        Indentation Counter / Birds View                        
@@ -1717,16 +1685,13 @@ quex/TESTS/token-policies/TEST                                       <no date>
  * Token Policy 'queue':
 
     Pseudo Analysis
-        queue.exe ...........................................[MAKE FAILED]
+        queue.exe ....................................................[OK]
     Real Analysis
-        queue-real.exe ......................................[MAKE FAILED]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] queue.exe
-    [FAIL] queue-real.exe
+        queue-real.exe ...............................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                  FSM Code Base                                 
@@ -2773,14 +2738,14 @@ quex/code_base/quex/byte_loader/TEST                                 <no date>
  * ByteLoader_OSAL:
 
     Memory ownership (in C)
-        test-OSAL-ownership.exe file-descriptor .............[MAKE FAILED]
-                                file-name ...................[MAKE FAILED]
+        test-OSAL-ownership.exe file-descriptor ......................[OK]
+                                file-name ............................[OK]
     Memory ownership (in C++)
-        test-OSAL-ownership-cpp.exe file-descriptor .........[MAKE FAILED]
-                                    file-name ...............[MAKE FAILED]
+        test-OSAL-ownership-cpp.exe file-descriptor ..................[OK]
+                                    file-name ........................[OK]
     Seek, tell, and load
-        test-OSAL.exe basic .................................[MAKE FAILED]
-                      init-pos ..............................[MAKE FAILED]
+        test-OSAL.exe basic ..........................................[OK]
+                      init-pos .......................................[OK]
 
  * ByteLoader_POSIX:
 
@@ -2809,17 +2774,10 @@ quex/code_base/quex/byte_loader/TEST                                 <no date>
                         stringstream-init-pos ........................[OK]
                         wifstream-basic ..............................[OK]
                         wifstream-init-pos ...........................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-OSAL-ownership.exe _ file-descriptor
-                                 \__ file-name
-    [FAIL] test-OSAL-ownership-cpp.exe _ file-descriptor
-                                     \__ file-name
-    [FAIL] test-OSAL.exe _ basic
-                       \__ init-pos
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                             DFA related Algorithms                             
@@ -3517,52 +3475,39 @@ quex/code_base/quex/converter/icu/TEST                               <no date>
  * Convert all in one beat:
 
     uint16_t
-        one-beat-2.exe ......................................[MAKE FAILED]
+        one-beat-2.exe ...............................................[OK]
     uint32_t
-        one-beat-4.exe ......................................[MAKE FAILED]
+        one-beat-4.exe ...............................................[OK]
     uint8_t
-        one-beat-1.exe ......................................[MAKE FAILED]
+        one-beat-1.exe ...............................................[OK]
     wchar_t
-        one-beat-WC.exe .....................................[MAKE FAILED]
+        one-beat-WC.exe ..............................................[OK]
 
  * Convert drain character by drain character:
 
     uint16_t
-        stepwise-drain-2.exe ................................[MAKE FAILED]
+        stepwise-drain-2.exe .........................................[OK]
     uint32_t
-        stepwise-drain-4.exe ................................[MAKE FAILED]
+        stepwise-drain-4.exe .........................................[OK]
     uint8_t
-        stepwise-drain-1.exe ................................[MAKE FAILED]
+        stepwise-drain-1.exe .........................................[OK]
     wchar_t
-        stepwise-drain-WC.exe ...............................[MAKE FAILED]
+        stepwise-drain-WC.exe ........................................[OK]
 
  * Convert source byte by source byte:
 
     uint16_t
-        stepwise-source-2.exe ...............................[MAKE FAILED]
+        stepwise-source-2.exe ........................................[OK]
     uint32_t
-        stepwise-source-4.exe ...............................[MAKE FAILED]
+        stepwise-source-4.exe ........................................[OK]
     uint8_t
-        stepwise-source-1.exe ...............................[MAKE FAILED]
+        stepwise-source-1.exe ........................................[OK]
     wchar_t
-        stepwise-source-WC.exe ..............................[MAKE FAILED]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] one-beat-2.exe
-    [FAIL] one-beat-4.exe
-    [FAIL] one-beat-1.exe
-    [FAIL] one-beat-WC.exe
-    [FAIL] stepwise-drain-2.exe
-    [FAIL] stepwise-drain-4.exe
-    [FAIL] stepwise-drain-1.exe
-    [FAIL] stepwise-drain-WC.exe
-    [FAIL] stepwise-source-2.exe
-    [FAIL] stepwise-source-4.exe
-    [FAIL] stepwise-source-1.exe
-    [FAIL] stepwise-source-WC.exe
+        stepwise-source-WC.exe .......................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                        Pathwalker DFA_State Construction                       
@@ -3811,12 +3756,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-       31  243   [FAIL] TEST                                                          
-        8  60    [FAIL] demo/C/TEST                                                   
-       10  60    [FAIL] ..../Cpp/TEST                                                 
+       23  243   [FAIL] TEST                                                          
+           60      [OK] demo/C/TEST                                                   
+        4  60    [FAIL] ..../Cpp/TEST                                                 
        17  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        3  11    [FAIL] ........../code/TEST                                          
+        2  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3825,7 +3770,7 @@ SUMMARY:
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
         2  48    [FAIL] ........../event-handling/TEST                                
-        7  7     [FAIL] ........../include-stack/TEST                                 
+           7       [OK] ........../include-stack/TEST                                 
            32      [OK] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
@@ -3833,7 +3778,7 @@ SUMMARY:
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
         1  9     [FAIL] ........../token-class/TEST                                   
-        2  2     [FAIL] ........../token-policies/TEST                                
+           2       [OK] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
            11      [OK] ......................./struct/TEST                           
@@ -3845,9 +3790,9 @@ SUMMARY:
            36      [OK] ..................../post_categorizer/TEST                    
            10      [OK] ............../lexeme_converter/TEST                          
            24      [OK] ............../quex/TEST                                      
-        6  37    [FAIL] .................../byte_loader/TEST                          
+           37      [OK] .................../byte_loader/TEST                          
            12      [OK] .................../converter/iconv/TEST                      
-       12  12    [FAIL] ............................./icu/TEST                        
+           12      [OK] ............................./icu/TEST                        
            3       [OK] ............../token/TEST                                     
            42      [OK] ..../engine/TEST                                              
            112     [OK] .........../analyzer/TEST                                     
@@ -3876,11 +3821,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _  _____           
-    |  ___|_ _(_) |___     / |/ ||___ /     __  __
-    | |_ / _` | | / __|    | || |  |_ \     \ \/ /
-    |  _| (_| | | \__ \    | || | ___) |     >  < 
-    |_|  \__,_|_|_|___/    |_||_||____/     /_/\_\
+     _____     _ _           __    _____           
+    |  ___|_ _(_) |___      / /_  |___ /     __  __
+    | |_ / _` | | / __|    | '_ \   |_ \     \ \/ /
+    |  _| (_| | | \__ \    | (_) | ___) |     >  < 
+    |_|  \__,_|_|_|___/     \___/ |____/     /_/\_\
                                                                    (1892 tests)
 
 ===============================================================================

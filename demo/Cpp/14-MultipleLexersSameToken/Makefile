@@ -15,7 +15,7 @@ LD       := $(COMPILER) -I./ -IA_B_C $(ADD_FLAGS)
 all: lexer
 
 lexer: max/Lexer.cpp moritz/Lexer.cpp boeck/Lexer.cpp lexer.cpp A_B_C/Global-token.cpp
-	$(LD) $^ -o  $@ `icu-config --ldflags` 
+	$(LD) $^ -o  $@ `pkg-config --libs --cflags icu-uc icu-io` 
 	 
 COMMON_TOKEN_OPTIONS = --token-class-file A_B_C/Global-token \
 	                   --suppress         0 1 6
