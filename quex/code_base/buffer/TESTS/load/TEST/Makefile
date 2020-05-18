@@ -9,7 +9,7 @@ FALLBACK_0 := -DQUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT=0
 FALLBACK_1 := -DQUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT=1 
 FALLBACK_2 := -DQUEX_UT_SETTING_BUFFER_FALLBACK_N_EXT=2
 
-ICU_LIBS   := $(shell icu-config --ldflags) 
+ICU_LIBS   := $(shell pkg-config --libs --cflags icu-uc icu-io) 
 
 DEFS = \
 	   -DQUEX_OPTION_PLAIN_C_EXT \

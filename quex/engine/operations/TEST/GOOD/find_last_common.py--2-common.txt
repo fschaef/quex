@@ -19,16 +19,16 @@
     A: [0] AssignConstant: { register=Column, value=2,  }
        [1] if PreContext_55:  last_acceptance = Pattern66
     B: [0] AssignConstant: { register=Column, value=2,  }
-       [1] if PreContext_55:  last_acceptance = Pattern66
-       [2] ColumnCountAdd: { factor=1, value=1,  }
-    last common at: (1, 1)
+       [1] ColumnCountAdd: { factor=1, value=1,  }
+       [2] if PreContext_55:  last_acceptance = Pattern66
+    last common at: (1, 2)
 
     A: [0] AssignConstant: { register=Column, value=2,  }
        [1] if PreContext_55:  last_acceptance = Pattern66
     B: [0] AssignConstant: { register=Column, value=2,  }
-       [1] ColumnCountAdd: { factor=1, value=1,  }
-       [2] if PreContext_55:  last_acceptance = Pattern66
-    last common at: (1, 2)
+       [1] if PreContext_55:  last_acceptance = Pattern66
+       [2] ColumnCountAdd: { factor=1, value=1,  }
+    last common at: (1, 1)
 
 (2)   One with 3 elements ________________________________________
 
@@ -45,12 +45,28 @@
        [1] AssignConstant: { register=Column, value=2,  }
        [2] if PreContext_55:  last_acceptance = Pattern66
     B: [0] AssignConstant: { register=Column, value=2,  }
+       [1] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
+       [2] if PreContext_55:  last_acceptance = Pattern66
+    last common at: (2, 2)
+
+    A: [0] ColumnCountAdd: { factor=1, value=1,  }
+       [1] AssignConstant: { register=Column, value=2,  }
+       [2] if PreContext_55:  last_acceptance = Pattern66
+    B: [0] AssignConstant: { register=Column, value=2,  }
        [1] if PreContext_55:  last_acceptance = Pattern66
        [2] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
     last common at: (2, 1)
 
-    A: [0] ColumnCountAdd: { factor=1, value=1,  }
+    A: [0] AssignConstant: { register=Column, value=2,  }
+       [1] ColumnCountAdd: { factor=1, value=1,  }
+       [2] if PreContext_55:  last_acceptance = Pattern66
+    B: [0] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
        [1] AssignConstant: { register=Column, value=2,  }
+       [2] if PreContext_55:  last_acceptance = Pattern66
+    last common at: (2, 2)
+
+    A: [0] AssignConstant: { register=Column, value=2,  }
+       [1] ColumnCountAdd: { factor=1, value=1,  }
        [2] if PreContext_55:  last_acceptance = Pattern66
     B: [0] AssignConstant: { register=Column, value=2,  }
        [1] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
@@ -58,10 +74,26 @@
     last common at: (2, 2)
 
     A: [0] AssignConstant: { register=Column, value=2,  }
+       [1] ColumnCountAdd: { factor=1, value=1,  }
+       [2] if PreContext_55:  last_acceptance = Pattern66
+    B: [0] AssignConstant: { register=Column, value=2,  }
+       [1] if PreContext_55:  last_acceptance = Pattern66
+       [2] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
+    last common at: (2, 1)
+
+    A: [0] AssignConstant: { register=Column, value=2,  }
        [1] if PreContext_55:  last_acceptance = Pattern66
        [2] ColumnCountAdd: { factor=1, value=1,  }
     B: [0] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
        [1] AssignConstant: { register=Column, value=2,  }
+       [2] if PreContext_55:  last_acceptance = Pattern66
+    last common at: (1, 2)
+
+    A: [0] AssignConstant: { register=Column, value=2,  }
+       [1] if PreContext_55:  last_acceptance = Pattern66
+       [2] ColumnCountAdd: { factor=1, value=1,  }
+    B: [0] AssignConstant: { register=Column, value=2,  }
+       [1] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
        [2] if PreContext_55:  last_acceptance = Pattern66
     last common at: (1, 2)
 
@@ -72,36 +104,4 @@
        [1] if PreContext_55:  last_acceptance = Pattern66
        [2] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
     last common at: (1, 1)
-
-    A: [0] AssignConstant: { register=Column, value=2,  }
-       [1] if PreContext_55:  last_acceptance = Pattern66
-       [2] ColumnCountAdd: { factor=1, value=1,  }
-    B: [0] AssignConstant: { register=Column, value=2,  }
-       [1] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
-       [2] if PreContext_55:  last_acceptance = Pattern66
-    last common at: (1, 2)
-
-    A: [0] AssignConstant: { register=Column, value=2,  }
-       [1] ColumnCountAdd: { factor=1, value=1,  }
-       [2] if PreContext_55:  last_acceptance = Pattern66
-    B: [0] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
-       [1] AssignConstant: { register=Column, value=2,  }
-       [2] if PreContext_55:  last_acceptance = Pattern66
-    last common at: (2, 2)
-
-    A: [0] AssignConstant: { register=Column, value=2,  }
-       [1] ColumnCountAdd: { factor=1, value=1,  }
-       [2] if PreContext_55:  last_acceptance = Pattern66
-    B: [0] AssignConstant: { register=Column, value=2,  }
-       [1] if PreContext_55:  last_acceptance = Pattern66
-       [2] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
-    last common at: (2, 1)
-
-    A: [0] AssignConstant: { register=Column, value=2,  }
-       [1] ColumnCountAdd: { factor=1, value=1,  }
-       [2] if PreContext_55:  last_acceptance = Pattern66
-    B: [0] AssignConstant: { register=Column, value=2,  }
-       [1] ColumnCountGridAdd: { grid_size=1, step_n=1,  }
-       [2] if PreContext_55:  last_acceptance = Pattern66
-    last common at: (2, 2)
 

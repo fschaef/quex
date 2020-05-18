@@ -83,10 +83,10 @@ TEST                                                                 <no date>
     3354250 Issue in Hopcroft-Minimization
         bug-3354250.sh ...............................................[OK]
     3357694 Matches too long when using certain post condition
-        bug-3357694.sh Normal ......................................[FAIL]
-                       PathCompression .............................[FAIL]
-                       PathTemplateCompression .....................[FAIL]
-                       TemplateCompression .........................[FAIL]
+        bug-3357694.sh Normal ........................................[OK]
+                       PathCompression ...............................[OK]
+                       PathTemplateCompression .......................[OK]
+                       TemplateCompression ...........................[OK]
     3392478 UTF-8 Backward Input Position Detection Error
         bug-3392478.sh ...............................................[OK]
 
@@ -507,10 +507,6 @@ TEST                                                                 <no date>
 -------------------------------------------------------------------------------
     [FAIL] bug-293.sh _ invokation
     [FAIL] bug-3025173.sh
-    [FAIL] bug-3357694.sh _ Normal
-                        \__ PathCompression
-                        \__ PathTemplateCompression
-                        \__ TemplateCompression
     [FAIL] bug-3102035.sh _ 2
     [FAIL] feature-3307919.sh _ C
                             \__ L
@@ -862,7 +858,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ....................................[TIME_OUT]
+        16-OSAL-Embedded.sh ...................................[NO OUTPUT]
 
  * demo/006:
 
@@ -1104,7 +1100,7 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py ...............................[OK]
+        test-token_id_file-find_ids.py .............................[FAIL]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
@@ -1112,6 +1108,7 @@ quex/TESTS/code/TEST                                                 <no date>
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
     [FAIL] function-check.sh _ real
+    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -2061,9 +2058,9 @@ quex/engine/operations/TEST                                          <no date>
         can_be_moved_to_tail.py no-exceptions ........................[OK]
                                 with-exceptions ......................[OK]
     find_last_common
-        find_last_common.py 1-common ...............................[FAIL]
-                            2-common ...............................[FAIL]
-                            3-common ...............................[FAIL]
+        find_last_common.py 1-common .................................[OK]
+                            2-common .................................[OK]
+                            3-common .................................[OK]
                             EqualOp ..................................[OK]
                             no-common ................................[OK]
                             start-indices ............................[OK]
@@ -2072,14 +2069,10 @@ quex/engine/operations/TEST                                          <no date>
                             one-or-none ..............................[OK]
                             two ......................................[OK]
                             two-bad ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] find_last_common.py _ 1-common
-                             \__ 2-common
-                             \__ 3-common
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                    DFA Tests                                   
@@ -3185,10 +3178,10 @@ quex/code_base/buffer/TESTS/load/TEST                                <no date>
  * API:
 
     load_forward
-        forward-api.exe BAD_LEXATOM .........................[MAKE FAILED]
-                        DONE ................................[MAKE FAILED]
-                        NO_MORE_DATA ........................[MAKE FAILED]
-                        NO_SPACE_FOR_LOAD ...................[MAKE FAILED]
+        forward-api.exe BAD_LEXATOM ..................................[OK]
+                        DONE .........................................[OK]
+                        NO_MORE_DATA .................................[OK]
+                        NO_SPACE_FOR_LOAD ............................[OK]
 
  * Buffer_load_backward:
 
@@ -3217,15 +3210,10 @@ quex/code_base/buffer/TESTS/load/TEST                                <no date>
         forward-fb2.exe BufferSize-5 .................................[OK]
     (BPC=4, FB=2)
         forward-fb2-32.exe BufferSize-5 ..............................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] forward-api.exe _ BAD_LEXATOM
-                         \__ DONE
-                         \__ NO_MORE_DATA
-                         \__ NO_SPACE_FOR_LOAD
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                      Include and buffer nesting scenarios                      
@@ -3756,12 +3744,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-       23  243   [FAIL] TEST                                                          
+       19  243   [FAIL] TEST                                                          
            60      [OK] demo/C/TEST                                                   
         4  60    [FAIL] ..../Cpp/TEST                                                 
        17  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        2  11    [FAIL] ........../code/TEST                                          
+        3  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3782,7 +3770,7 @@ SUMMARY:
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
            11      [OK] ......................./struct/TEST                           
-        4  18    [FAIL] ............../buffer/TESTS/load/TEST                         
+           18      [OK] ............../buffer/TESTS/load/TEST                         
            11      [OK] .........................../misc/TEST                         
            26      [OK] .........................../move/TEST                         
            96      [OK] .........................../navigation/TEST                   
@@ -3800,7 +3788,7 @@ SUMMARY:
            27      [OK] .............................../template/TEST                 
            23      [OK] .........../loop/TEST                                         
         1  15    [FAIL] .........../misc/TEST                                         
-        3  17    [FAIL] .........../operations/TEST                                   
+           17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
@@ -3821,11 +3809,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _           __    _____           
-    |  ___|_ _(_) |___      / /_  |___ /     __  __
-    | |_ / _` | | / __|    | '_ \   |_ \     \ \/ /
-    |  _| (_| | | \__ \    | (_) | ___) |     >  < 
-    |_|  \__,_|_|_|___/     \___/ |____/     /_/\_\
+     _____     _ _          ____    _____           
+    |  ___|_ _(_) |___     | ___|  |___ /     __  __
+    | |_ / _` | | / __|    |___ \    |_ \     \ \/ /
+    |  _| (_| | | \__ \     ___) |  ___) |     >  < 
+    |_|  \__,_|_|_|___/    |____/  |____/     /_/\_\
                                                                    (1892 tests)
 
 ===============================================================================
