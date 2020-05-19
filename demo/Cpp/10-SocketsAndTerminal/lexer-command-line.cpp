@@ -53,7 +53,7 @@ main(int argc, char** argv)
 {        
 
     using namespace std;
-    Lexer_Token*  token;
+    Lexer_Token*  token = nullptr;
     Lexer*        qlex;   
     char          buffer[4096];
     ssize_t       received_n;

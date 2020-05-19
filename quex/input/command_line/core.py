@@ -145,24 +145,28 @@ def argv_interpret(argv):
                    False, if it is run in code generation mode.
          Setup  -- information about the command line.
     """
-    def parameters():
-        for variable_name, info in list(SETUP_INFO.items()):
-            if type(info) != list:  # Parameter not set on command line?
-                continue            # => skip.
-            flag_list, arg_type = info
-            yield variable_name, flag_list, arg_type
+    # Filter: Parameters which are not to be set on command line.
+    parameter_list = [ 
+        # variable_name, flag_list, argument type
+        (variable_name, info[0], info[1])
+        for variable_name, info in SETUP_INFO.items() 
+        if type(info) == list  
+    ]
 
+    # Filter: Parameters which are not found on given command line.
     command_line = GetPot(argv, SectionsEnabledF=False)
-    query_f      = None
+    command_line.enable_loop()
+    parameter_list = [
+        (variable_name, flag_list, arg_type)
+        for variable_name, flag_list, arg_type in parameter_list
+        if any(flag in argv for flag in flag_list) 
+    ]
+
+    query_f = __is_query(command_line, parameter_list)
     command_line.disable_loop()
-    for variable_name, flag_list, arg_type in parameters():
+    for variable_name, flag_list, arg_type in parameter_list:
         command_line.reset_cursor()
-
-        if not command_line.search(flag_list): continue
-
-        query_f = argv_is_query_option(command_line, flag_list, variable_name, query_f)
-        value   = get_argument_value(command_line, flag_list, arg_type)
-
+        value = get_argument_value(command_line, flag_list, arg_type)
         setup.set(variable_name, arg_type, value)
 
     # Handle unidentified command line options.
@@ -203,31 +207,18 @@ def configure_output_directory(setup):
     else:
         return
 
-def argv_is_query_option(Cl, Option, Name, PrevQueryF):
-    """Determines whether the setup parameter is a parameter related to 
-    queries (or to code generation). If a mixed usage is detected an 
-    error is issued.
+def __is_query(command_line, parameter_list):
+    query_f = any(variable_name.startswith("query_") 
+                  for variable_name, flag_list, arg_type in parameter_list)
+    not_query_f = any(not variable_name.startswith("query_") 
+                      for variable_name, flag_list, arg_type in parameter_list)
+    if query_f and not query_f:
+        if command_line.search(SETUP_INFO["_debug_exception_f"][0]): return query_f
 
-    RETURN: query flag
-
-    The query flag is the same as QueryF, except for one case: when QueryF
-    was None (unset) and the option appeared on the command line. Then, the 
-    return value tells whether the option was a query flag or not.
-
-    ERROR: If there are mixed options, i.e. query flags and code generation
-    flags appear at the same time.
-    """
-    query_f = Name.startswith("query_")
-
-    if   PrevQueryF is None:    return query_f
-    elif PrevQueryF == query_f: return query_f
-
-    # If debug exception is enabled, do not trigger errror
-    if Cl.search(SETUP_INFO["_debug_exception_f"][0]): return query_f
-
-    error.log("Mixed options: query and code generation mode.\n"
-              "The option(s) '%s' cannot be combined with preceeding options." \
-              % str(SETUP_INFO[Name][0])[1:-1].replace("'",""))
+        error.log("Mixed options: query and code generation mode.\n"
+                  "The option(s) '%s' cannot be combined with preceeding options." \
+                  % str(SETUP_INFO[Name][0])[1:-1].replace("'",""))
+    return query_f
 
 def argv_catch_int(Cl, Option, Default):
     """RETURNS: Integer for the given variable name.
