@@ -20,10 +20,10 @@ case $1 in
         ./lexer bad 2> /dev/null
         ;;
     invokation)
-        make Message0;
-        make Message1;
-        make Message2;
-        make Message3;
+        make Message0 2>&1;
+        make Message1 2>&1;
+        make Message2 2>&1;
+        make Message3 2>&1;
         ;;
 esac
 

@@ -134,7 +134,6 @@ def __handle_property(cl):
     else:
         # specific property => display information about it
         sys.stderr.write("(please, wait for database parsing to complete)\n")
-        print("#query_property:", Setup.query_property)
         property = __get_property(Setup.query_property)
         if property is None: return 
         print(property)

@@ -5,11 +5,11 @@
 # License MIT
 from enum import Enum, EnumMeta
 
-class MetaQuexEnum(EnumMeta):
+class QuexMetaEnum(EnumMeta):
     def __contains__(cls, other):
         return other in cls.__members__.values()
 
-class QuexEnum(Enum, metaclass=MetaQuexEnum):
+class QuexEnum(Enum, metaclass=QuexMetaEnum):
     def _generate_next_value_(name, start, count, last_values):
         return count
         

@@ -19,15 +19,15 @@ make check | bash ../quex_pathify.sh
 make clean >& /dev/null
 
 echo "(2) Mix member assignments with manually written token class."
-make mixMemberAssignWithManualTokenClass
+make mixMemberAssignWithManualTokenClass 2>&1
 make clean >& /dev/null
 
 echo "(3) Provide a 'token_type' definition together with a manually written class."
-make tokenTypeAlongWithManualTokenClass
+make tokenTypeAlongWithManualTokenClass 2>&1
 make clean >& /dev/null
 
 echo "(4) Manually written token class without '--token-class' definition"
-make tokenTypeWithoutTokenClassSpecification
+make tokenTypeWithoutTokenClassSpecification 2>&1
 make clean >& /dev/null
 
 cd $tmp
