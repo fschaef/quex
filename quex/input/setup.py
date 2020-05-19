@@ -125,21 +125,24 @@ class QuexSetup:
             self.__buffer_encoding.adapt_ranges_to_lexatom_type_range(self.lexatom.type_range)
 
     def init(self, SetupInfo):
+        default_db = {
+            SetupParTypes.LIST:            [],
+            SetupParTypes.INT_LIST:        [],
+            SetupParTypes.FLAG:            False,
+            SetupParTypes.NEGATED_FLAG:    True,
+            SetupParTypes.OPTIONAL_STRING: None,  # "" indicates no follower string
+        }
         for key, entry in list(SetupInfo.items()):
             if type(entry) != list:                         
                 default_value = entry
-            elif isinstance(entry[1], EnumMeta) and  entry[1] in SetupParTypes:
-                # The following is supposed to break, in case a paramater type
-                # appears that is not handled. => detect missing default value setup
-                default_value = {
-                    SetupParTypes.LIST:            [],
-                    SetupParTypes.INT_LIST:        [],
-                    SetupParTypes.FLAG:            False,
-                    SetupParTypes.NEGATED_FLAG:    True,
-                    SetupParTypes.OPTIONAL_STRING: None,  # "" indicates no follower string
-                }[entry[1]]
-            else:                                           
-                default_value = self.get_default_value(entry[1])
+            else:
+                flag_list, arg_type = entry
+                if isinstance(entry[1], QuexEnum) and  entry[1] in SetupParTypes:
+                    # The following is supposed to break, in case a paramater type
+                    # appears that is not handled. => detect missing default value setup
+                    default_value = default_db[entry[1]]
+                else:                                           
+                    default_value = entry[1]
 
             self.__dict__[key] = default_value
 
@@ -150,20 +153,6 @@ class QuexSetup:
         self.__lexatom             = None
 
         file_in.specify_setup_object(self)
-
-    def get_default_value(self, arg_type):
-        if arg_type == SetupParTypes.FLAG:
-            return False
-        elif arg_type == SetupParTypes.NEGATED_FLAG:
-            return True
-        elif arg_type == SetupParTypes.OPTIONAL_STRING:
-            return ""
-        elif arg_type == SetupParTypes.INT_LIST:
-            return []
-        elif arg_type == SetupParTypes.LIST:
-            return []
-        else:
-            return arg_type
 
     def set(self, Name, Type, Value):
         if Type in (SetupParTypes.LIST, SetupParTypes.INT_LIST):

@@ -125,7 +125,7 @@ def __handle_codec_for_language(cl):
     print("Possible Codecs: " + repr(codec_db.get_codecs_for_language(language_name))[1:-1])
 
 def __handle_property(cl):
-    if not Setup.query_property:
+    if Setup.query_property == "": # NOT 'is None'
         # no specific property => display all properties in the database
         sys.stderr.write("(please, wait for database parsing to complete)\n")
         ucs_property_db.init_db()
