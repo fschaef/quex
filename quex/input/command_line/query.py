@@ -32,9 +32,8 @@ OPTION_DB = {
 
 def run(cl, Argv):
 
-    if   Setup.query_version_f:     print_version(); return
-    elif Setup.query_help_f:        print_help(); return
-    elif Setup.query_encoding_list: print_encoding_list(); return
+    if   Setup.query_version_f:       print_version(); return
+    elif Setup.query_help_f:          print_help(); return
 
     # Regular Expressions extract the BufferLimitCode and the PathTerminatorCode
     # from the sets. So let us define them outside the normal range.
@@ -48,7 +47,7 @@ def run(cl, Argv):
         elif Setup.query_encoding_list:        __handle_codec_list(cl)
         elif Setup.query_encoding_file:        __handle_codec_file(cl)
         elif Setup.query_encoding_language:    __handle_codec_for_language(cl)
-        elif Setup.query_property is not None: __handle_property(cl)
+        elif Setup.query_property:             __handle_property(cl)
         elif Setup.query_set_by_property:      __handle_set_by_property(cl)
         elif Setup.query_set_by_expression:    __handle_set_by_expression(cl)
         elif Setup.query_property_match:       __handle_property_match(cl)
@@ -429,14 +428,6 @@ Please, report bugs at http://quex.sourceforge.net.
 def print_help():
     print(help_txt)
 
-def print_encoding_list():
-    line_length = 0
-    txt         = ""
-    for name in codec_db.get_complete_supported_codec_list():
-        new_line_length = line_length + len(name)
-        if new_line_length > 80: txt.append("\n")
-        txt.append(name)
-    print(", ".join(txt).replace("\n,", ""))
 
 
 
