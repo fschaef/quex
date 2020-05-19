@@ -126,8 +126,8 @@ class QuexSetup:
 
     def init(self, SetupInfo):
         default_db = {
-            SetupParTypes.LIST:            [],
-            SetupParTypes.INT_LIST:        [],
+            SetupParTypes.LIST:            list,
+            SetupParTypes.INT_LIST:        list,
             SetupParTypes.FLAG:            False,
             SetupParTypes.NEGATED_FLAG:    True,
             SetupParTypes.OPTIONAL_STRING: None,  # "" indicates no follower string
@@ -137,12 +137,9 @@ class QuexSetup:
                 default_value = entry
             else:
                 flag_list, arg_type = entry
-                if isinstance(entry[1], QuexEnum) and  entry[1] in SetupParTypes:
-                    # The following is supposed to break, in case a paramater type
-                    # appears that is not handled. => detect missing default value setup
-                    default_value = default_db[entry[1]]
-                else:                                           
-                    default_value = entry[1]
+                default_value       = default_db.get(arg_type, arg_type)
+                # Ensure, that for each value a different list is created.
+                if default_value == list: default_value = []
 
             self.__dict__[key] = default_value
 
