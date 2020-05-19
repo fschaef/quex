@@ -17,3 +17,9 @@ echo "--help"
 echo
 quex --help
 
+echo "-----------------------------------------------------------------------"
+echo
+echo "--encoding-list"
+echo
+quex --encoding-list
+

@@ -80,8 +80,8 @@ Mo in Days: True
 Ramadan in Days: False
 
 (*) Class Names and Identities
-Days: EnumMeta
+Days: QuexMetaEnum
       [Mo, Tu, We, Th, Fr, Sa, Su]
-Months: EnumMeta
+Months: QuexMetaEnum
       [Ramadan, Shawwal, Dhu_alHidja, Muharram]
 Classes of two enums are: not identical (GOOD)

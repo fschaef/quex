@@ -126,7 +126,7 @@ class CodeFragment(object):
     def set_source_reference(self, SourceReference): 
         self.__source_reference = SourceReference
 
-    @typed(Re=re._pattern_type)
+    @typed(Re=re.Pattern)
     def contains_string(self, Re):  return self.__check_code(lambda x: Re.search(x) is not None)
     def is_empty(self):             return not self.__check_code(lambda x: len(x) != 0)
     def is_whitespace(self):        return not self.__check_code(lambda x: len(x.strip()) != 0)

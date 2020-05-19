@@ -383,6 +383,9 @@ def create_common_declarations(Language, QuexBufferSize,
     txt  = ""
     txt += "#    define QUEX_SETTING_BUFFER_SIZE_EXT  %s\n" % QuexBufferSize
 
+    if ComputedGotoF:
+        txt += "#define QUEX_TYPE_goto_label_t_EXT void*\n"
+
     # Parameterize the common declarations
     txt += "#define QUEX_OPTION_SUPPORT_BEGIN_OF_LINE_PRE_CONDITION_EXT\n" 
     txt += "#define QUEX_OPTION_UNIT_TEST_EXT\n" 
@@ -591,7 +594,7 @@ void QUEX_NAME(M2_on_buffer_overflow)(void* me)              { return; }
 $$MODE_DEF_M2$$
 #endif
 
-const QUEX_NAME(Mode) *(QUEX_NAME(mode_db)[256]) = {
+const QUEX_NAME(Mode) *QUEX_NAME(mode_db)[256] = {
    &QUEX_NAME(M)
 #  ifdef QUEX_UNIT_TEST_SECOND_MODE
    , 

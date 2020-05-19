@@ -38,6 +38,9 @@ def get_supported_codec_list(IncludeAliasesF=False):
     if IncludeAliasesF: return _supported_codec_list_plus_aliases
     else:               return _supported_codec_list
 
+def get_complete_supported_codec_list():
+    return get_supported_codec_list() + ["utf8", "utf16", "utf32"]
+
 def get_supported_language_list(CodecName=None):
     if CodecName is None:
         result = []

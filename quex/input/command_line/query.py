@@ -32,8 +32,8 @@ OPTION_DB = {
 
 def run(cl, Argv):
 
-    if   Setup.query_version_f: print_version(); return
-    elif Setup.query_help_f:    print_help(); return
+    if   Setup.query_version_f:       print_version(); return
+    elif Setup.query_help_f:          print_help(); return
 
     # Regular Expressions extract the BufferLimitCode and the PathTerminatorCode
     # from the sets. So let us define them outside the normal range.
@@ -43,10 +43,10 @@ def run(cl, Argv):
     Setup.path_limit_code   = -1
 
     try: 
-        if   Setup.query_encoding:                __handle_codec(cl)
-        elif Setup.query_encoding_list:           __handle_codec_list(cl)
-        elif Setup.query_encoding_file:           __handle_codec_file(cl)
-        elif Setup.query_encoding_language:       __handle_codec_for_language(cl)
+        if   Setup.query_encoding:             __handle_codec(cl)
+        elif Setup.query_encoding_list:        __handle_codec_list(cl)
+        elif Setup.query_encoding_file:        __handle_codec_file(cl)
+        elif Setup.query_encoding_language:    __handle_codec_for_language(cl)
         elif Setup.query_property is not None: __handle_property(cl)
         elif Setup.query_set_by_property:      __handle_set_by_property(cl)
         elif Setup.query_set_by_expression:    __handle_set_by_expression(cl)
@@ -125,7 +125,7 @@ def __handle_codec_for_language(cl):
     print("Possible Codecs: " + repr(codec_db.get_codecs_for_language(language_name))[1:-1])
 
 def __handle_property(cl):
-    if Setup.query_property == "":
+    if Setup.query_property == "": # NOT 'is None'
         # no specific property => display all properties in the database
         sys.stderr.write("(please, wait for database parsing to complete)\n")
         ucs_property_db.init_db()
@@ -135,7 +135,7 @@ def __handle_property(cl):
         # specific property => display information about it
         sys.stderr.write("(please, wait for database parsing to complete)\n")
         property = __get_property(Setup.query_property)
-        if property is None: return True
+        if property is None: return 
         print(property)
 
 def __handle_property_match(cl):
@@ -426,3 +426,8 @@ Please, report bugs at http://quex.sourceforge.net.
 """
 def print_help():
     print(help_txt)
+
+
+
+
+

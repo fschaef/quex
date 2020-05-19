@@ -47,7 +47,7 @@ CFLAGS := -ggdb -Wall -Werror $(INCLUDES) $(DEFS) basic_functionality.c
 CC     := gcc $(CFLAGS) -DQUEX_OPTION_PLAIN_C_EXT # -pg -fprofile-arcs
 CCP    := g++ $(CFLAGS) 
 
-XLIBS := $(shell icu-config --ldflags) 
+XLIBS := $(shell pkg-config --libs --cflags icu-uc icu-io) 
 
 all: $(TESTS)
 

@@ -799,13 +799,13 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding (Example ISO8859-7)
         12-EngineEncoding.sh iso8859-7 ...............................[OK]
                              utf16-be ................................[OK]
-                             utf16-le ................................[OK]
+                             utf16-le ..............................[FAIL]
                              utf8 ....................................[OK]
 
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts ...............................[FAIL]
+        13-MultipleLexers.sh asserts .................................[OK]
                              no-asserts ..............................[OK]
 
  * 14-MultipleLexersSameToken:
@@ -842,7 +842,7 @@ demo/Cpp/TEST                                                        <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] 13-MultipleLexers.sh _ asserts
+    [FAIL] 12-EngineEncoding.sh _ utf16-le
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1056,14 +1056,13 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py .............................[FAIL]
+        test-token_id_file-find_ids.py ...............................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
-    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -3699,7 +3698,7 @@ SUMMARY:
         1  60    [FAIL] ..../Cpp/TEST                                                 
            20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        2  11    [FAIL] ........../code/TEST                                          
+        1  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3759,11 +3758,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _____           
-    |  ___|_ _(_) |___     |___  |    __  __
-    | |_ / _` | | / __|       / /     \ \/ /
-    |  _| (_| | | \__ \      / /       >  < 
-    |_|  \__,_|_|_|___/     /_/       /_/\_\
+     _____     _ _           __             
+    |  ___|_ _(_) |___      / /_      __  __
+    | |_ / _` | | / __|    | '_ \     \ \/ /
+    |  _| (_| | | \__ \    | (_) |     >  < 
+    |_|  \__,_|_|_|___/     \___/     /_/\_\
                                                                    (1892 tests)
 
 ===============================================================================

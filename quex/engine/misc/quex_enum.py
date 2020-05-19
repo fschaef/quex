@@ -3,9 +3,13 @@
 #_______________________________________________________________________________
 # (C) Frank-Rene Schaefer
 # License MIT
-from enum import Enum
+from enum import Enum, EnumMeta
 
-class QuexEnum(Enum):
+class QuexMetaEnum(EnumMeta):
+    def __contains__(cls, other):
+        return other in cls.__members__.values()
+
+class QuexEnum(Enum, metaclass=QuexMetaEnum):
     def _generate_next_value_(name, start, count, last_values):
         return count
         

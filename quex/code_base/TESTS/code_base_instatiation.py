@@ -30,6 +30,7 @@ from   quex.blackboard                          import setup as Setup, \
                                                        Lng
 from   tempfile import NamedTemporaryFile
 
+
 if "--lang-C" in sys.argv: 
     sys.argv.remove("--lang-C")
     Setup.language             = "C"

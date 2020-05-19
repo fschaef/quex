@@ -71,7 +71,7 @@ on_bad_lexatom-table-cp1006.exe: on_bad_lexatom-table-cp1006.qx
 
 on_bad_lexatom-converter.exe: on_bad_lexatom-converter.qx 
 	$(QUEX) -i $< -o EHLexer --no-count --bet uint32_t
-	$(LD65536) ./lexer-with-converter.c EHLexer/EHLexer.c -o $@ `icu-config --ldflags` # -DQUEX_OPTION_DEBUG_SHOW_EXT
+	$(LD65536) ./lexer-with-converter.c EHLexer/EHLexer.c -o $@ `pkg-config --libs --cflags icu-uc icu-io` # -DQUEX_OPTION_DEBUG_SHOW_EXT
 
 on_buffer_overflow.exe: on_buffer_overflow.qx lexer-with-converter.c
 	$(QUEX) -i $< -o EHLexer --emm
@@ -84,19 +84,19 @@ on_buffer_before_change.exe: on_buffer_before_change.qx
 
 on_skip_range_open.exe: on_skip_range_open.qx 
 	$(QUEX) -i $< -o EHLexer 
-	$(LD4) ./lexer.c EHLexer/EHLexer.c -o $@ `icu-config --ldflags`   
+	$(LD4) ./lexer.c EHLexer/EHLexer.c -o $@ `pkg-config --libs --cflags icu-uc icu-io`   
 
 on_skip_range_open-customized.exe: on_skip_range_open-customized.qx 
 	$(QUEX) -i $< -o EHLexer
-	$(LD4) ./lexer.c EHLexer/EHLexer.c -o $@ `icu-config --ldflags`  
+	$(LD4) ./lexer.c EHLexer/EHLexer.c -o $@ `pkg-config --libs --cflags icu-uc icu-io`  
 
 %.exe: %.qx 
 	$(QUEX) -i $< -o EHLexer
-	$(LD4) ./lexer.c EHLexer/EHLexer.c -o $@ `icu-config --ldflags`  
+	$(LD4) ./lexer.c EHLexer/EHLexer.c -o $@ `pkg-config --libs --cflags icu-uc icu-io`  
 
 transit%.exe: transit%.qx lexer.c 
 	$(QUEX) -i $< -o EHLexer 
-	$(LD) ./lexer.c EHLexer/EHLexer.c -o $@ `icu-config --ldflags`      
+	$(LD) ./lexer.c EHLexer/EHLexer.c -o $@ `pkg-config --libs --cflags icu-uc icu-io`      
 
 
 # (*) HELPERS __________________________________________________________________

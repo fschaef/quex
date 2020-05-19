@@ -145,42 +145,49 @@ def argv_interpret(argv):
                    False, if it is run in code generation mode.
          Setup  -- information about the command line.
     """
+    # Filter: Parameters which are not to be set on command line.
+    parameter_list = [ 
+        # variable_name, flag_list, argument type
+        (variable_name, info[0], info[1])
+        for variable_name, info in SETUP_INFO.items() 
+        if type(info) == list  
+    ]
+
+    # Filter: Parameters which are not found on given command line.
+    parameter_list = [
+        (variable_name, flag_list, arg_type)
+        for variable_name, flag_list, arg_type in parameter_list
+        if any(flag in argv for flag in flag_list) 
+    ]
+
     command_line = GetPot(argv, SectionsEnabledF=False)
-    query_f      = None
+    query_f = __is_query(command_line, parameter_list)
     command_line.disable_loop()
-    for variable_name, info in list(SETUP_INFO.items()):
-
-        if type(info) != list:  # Parameter not set on command line?
-            continue            # => skip.
-
+    for variable_name, flag_list, arg_type in parameter_list:
         command_line.reset_cursor()
-        if not command_line.search(info[0]): continue
-
-        query_f = argv_is_query_option(command_line, info[0], variable_name, query_f)
-
-        if   info[1] == SetupParTypes.FLAG:
-            value = argv_catch_flag(command_line, info[0], None)
-
-        elif info[1] == SetupParTypes.NEGATED_FLAG:
-            value = argv_catch_negated_flag(command_line, info[0], None)
-
-        elif info[1] == SetupParTypes.INT_LIST:
-            value = argv_catch_int_list(command_line, variable_name, info[0], [])
-
-        elif info[1] == SetupParTypes.LIST:
-            value = argv_catch_list(command_line, info[0], [])
-
-        elif isinstance(info[1], int):
-            value = argv_catch_int(command_line, info[0], info[1])
-        else:
-            value = argv_catch_string(command_line, info[0], info[1])
-
-        setup.set(variable_name, info[1], value)
+        value = get_argument_value(command_line, flag_list, arg_type)
+        setup.set(variable_name, arg_type, value)
 
     # Handle unidentified command line options.
     argv_ufo_detections(command_line)
 
     return query_f, command_line
+
+def get_argument_value(command_line, flag_list, arg_type):
+    if   arg_type == SetupParTypes.FLAG:
+        return True
+    elif arg_type == SetupParTypes.NEGATED_FLAG:
+        return False
+    elif arg_type == SetupParTypes.OPTIONAL_STRING:
+        return argv_catch_string(command_line, flag_list, arg_type)
+    elif arg_type == SetupParTypes.INT_LIST:
+        return argv_catch_int_list(command_line, flag_list)
+    elif arg_type == SetupParTypes.LIST:
+        return argv_catch_list(command_line, flag_list)
+    elif isinstance(arg_type, int):
+        return argv_catch_int(command_line, flag_list, arg_type)
+    else:
+        return argv_catch_string(command_line, flag_list, arg_type)
 
 def configure_output_directory(setup):
     # Ensure existence of output directory
@@ -199,59 +206,39 @@ def configure_output_directory(setup):
     else:
         return
 
-def argv_is_query_option(Cl, Option, Name, PrevQueryF):
-    """Determines whether the setup parameter is a parameter related to 
-    queries (or to code generation). If a mixed usage is detected an 
-    error is issued.
+def __is_query(command_line, parameter_list):
+    query_f = any(variable_name.startswith("query_") 
+                  for variable_name, flag_list, arg_type in parameter_list)
+    not_query_f = any(not variable_name.startswith("query_") 
+                      for variable_name, flag_list, arg_type in parameter_list)
+    if query_f and not query_f:
+        if command_line.search(SETUP_INFO["_debug_exception_f"][0]): return query_f
 
-    RETURN: query flag
-
-    The query flag is the same as QueryF, except for one case: when QueryF
-    was None (unset) and the option appeared on the command line. Then, the 
-    return value tells whether the option was a query flag or not.
-
-    ERROR: If there are mixed options, i.e. query flags and code generation
-    flags appear at the same time.
-    """
-    query_f = (Name.find("query_") == 0)
-
-    if   PrevQueryF is None:    return query_f
-    elif PrevQueryF == query_f: return query_f
-
-    # If debug exception is enabled, do not trigger errror
-    if Cl.search(SETUP_INFO["_debug_exception_f"][0]): return query_f
-
-    error.log("Mixed options: query and code generation mode.\n"
-              "The option(s) '%s' cannot be combined with preceeding options." \
-              % str(SETUP_INFO[Name][0])[1:-1].replace("'",""))
-
-def argv_catch_flag(Cl, Option, Default):
-    """RETURNS: True -- if option is found on command line.
-                False -- else.
-    """
-    return Cl.search(Option)
-
-def argv_catch_negated_flag(Cl, Option, Default):
-    """RETURNS: True -- if option is NOT found on command line.
-                False -- else.
-    """
-    return not Cl.search(Option)
+        error.log("Mixed options: query and code generation mode.\n"
+                  "The option(s) '%s' cannot be combined with preceeding options." \
+                  % str(SETUP_INFO[Name][0])[1:-1].replace("'",""))
+    return query_f
 
 def argv_catch_int(Cl, Option, Default):
     """RETURNS: Integer for the given variable name.
     """
-    return get_integer_parameter_value(str(Option)[1:-1], Cl.follow("%i" % Default, Option))
+    miss = "<\0>"
+    setting = Cl.follow(miss, Option)
+    if setting == miss:
+        setting = Default
+    else: 
+        return get_integer_parameter_value(str(Option)[1:-1], setting)
 
-def argv_catch_int_list(Cl, VariableName, Option, Default):
+def argv_catch_int_list(Cl, Option):
     """RETURNS: list of integers built from the list of no-minus followers of 
     the given option.
     """
     return [
         get_integer_parameter_value(str(Option)[1:-1], x)
-        for x in argv_catch_list(Cl, Option, Default)
+        for x in argv_catch_list(Cl, Option)
     ]
 
-def argv_catch_list(Cl, Option, Default):
+def argv_catch_list(Cl, Option):
     """Catch the list of no-minus followers of the given option. Multiple
     occurrencies of Option are considered.
 
@@ -263,7 +250,7 @@ def argv_catch_list(Cl, Option, Default):
             break
 
         the_list = Cl.nominus_followers(Option)
-        if len(the_list) == 0:
+        if not the_list:
             error.log("Option %s\nnot followed by anything." % str(Option)[1:-1])
 
         for x in the_list:

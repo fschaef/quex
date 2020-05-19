@@ -15,23 +15,23 @@ Otto-token:1:warning: Global configuration enables token stamping with line numb
 Otto-token:1:warning: But token type definition does not provide 'line_n'.
 Otto-token:1:warning: Global configuration enables token stamping with column numbers.
 Otto-token:1:warning: But token type definition does not provide 'column_n'.
-Otto-token:1:: Variables for line and colum numbers in manually written token classes must be named 'line_n'
-Otto-token:1:: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
-Otto-token:1:: or, consider using '--no-token-stamp'.
+Otto-token:1: Variables for line and colum numbers in manually written token classes must be named 'line_n'
+Otto-token:1: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
+Otto-token:1: or, consider using '--no-token-stamp'.
 command line: Missing mode definition in input files.
 (6) --token-class-file with line_n
 Otto-token:1:warning: Global configuration enables token stamping with column numbers.
 Otto-token:1:warning: But token type definition does not provide 'column_n'.
-Otto-token:1:: Variables for line and colum numbers in manually written token classes must be named 'line_n'
-Otto-token:1:: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
-Otto-token:1:: or, consider using '--no-token-stamp'.
+Otto-token:1: Variables for line and colum numbers in manually written token classes must be named 'line_n'
+Otto-token:1: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
+Otto-token:1: or, consider using '--no-token-stamp'.
 command line: Missing mode definition in input files.
 (7) --token-class-file with column_n
 Otto-token:1:warning: Global configuration enables token stamping with line numbers.
 Otto-token:1:warning: But token type definition does not provide 'line_n'.
 Otto-token:1:warning: Global configuration enables token stamping with column numbers.
 Otto-token:1:warning: But token type definition does not provide 'column_n'.
-Otto-token:1:: Variables for line and colum numbers in manually written token classes must be named 'line_n'
-Otto-token:1:: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
-Otto-token:1:: or, consider using '--no-token-stamp'.
+Otto-token:1: Variables for line and colum numbers in manually written token classes must be named 'line_n'
+Otto-token:1: and 'column_n'. Alternatively, specify '--token-line-n-type' and '--token-column-n-type',
+Otto-token:1: or, consider using '--no-token-stamp'.
 command line: Missing mode definition in input files.

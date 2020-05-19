@@ -90,8 +90,8 @@ def test(OpN0, OpN1, CommonN=0):
     else:
         info0 = [0] * (OpN0 - CommonN) + [1] * CommonN
         info1 = [0] * (OpN1 - CommonN) + [1] * CommonN
-        for selection0 in set(permutations(info0)):
-            for selection1 in set(permutations(info1)):
+        for selection0 in sorted(set(permutations(info0))):
+            for selection1 in sorted(set(permutations(info1))):
                 setup()
                 shared_i = 0
                 cl0 = [ get(flag) for flag in selection0 ]

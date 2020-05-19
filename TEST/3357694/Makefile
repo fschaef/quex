@@ -1,7 +1,7 @@
 include ../Makefile.lexer
 .PHONY: SOURCES
 
-ICU_LFLAGS=$(shell icu-config --ldflags)
+ICU_LFLAGS=$(shell pkg-config --libs --cflags icu-uc icu-io)
 
 test: lexer.o Simple.o
 	$(LDC_ICU) -o $@ $^ $(ICU_LFLAGS)

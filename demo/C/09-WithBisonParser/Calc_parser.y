@@ -1,7 +1,7 @@
 %defines
 %debug
-%pure-parser
-%error-verbose
+%define api.pure
+%define parse.error verbose
 %lex-param {struct Calc_lexer_tag  *qlex}
 %parse-param {struct Calc_lexer_tag  *qlex}
 %define api.prefix {Calc_yy}

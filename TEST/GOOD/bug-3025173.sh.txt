@@ -17,15 +17,15 @@ token.id: 1; token.number: 0;
 quex --cbm -i scan-error.qx -o br_scan --token-class-file token.h --token-id-prefix BR_TKN_ --foreign-token-id-file gramma.h --token-class blackray::Token --token-id-type uint32_t
 scan-error.qx:5:error: Member assignments in brief token senders are inadmissible
 scan-error.qx:5:error: with manually written token classes. User provided file 'token.h'.
-Makefile:15: recipe for target 'mixMemberAssignWithManualTokenClass' failed
+make: *** [Makefile:15: mixMemberAssignWithManualTokenClass] Error 255
 (3) Provide a 'token_type' definition together with a manually written class.
 quex --cbm -i CppDefault.qx scan.qx -o br_scan --token-class-file token.h --token-id-prefix BR_TKN_ --foreign-token-id-file gramma.h --token-class blackray::Token --token-id-type uint32_t
 CppDefault.qx:1:error: Section 'token_type' is intended to generate a token class.
 CppDefault.qx:1:error: However, the manually written token class file ''token.h''has been specified on the command line.
-Makefile:18: recipe for target 'tokenTypeAlongWithManualTokenClass' failed
+make: *** [Makefile:18: tokenTypeAlongWithManualTokenClass] Error 255
 (4) Manually written token class without '--token-class' definition
 quex --cbm -i scan.qx -o br_scan --token-class-file token.h --token-id-prefix BR_TKN_ --foreign-token-id-file gramma.h --token-id-type uint32_t
 command line: When an external token class file is defined, the class name and name space
 command line: must be defined on the command line.
 command line: Use option '--token-class'.
-Makefile:21: recipe for target 'tokenTypeWithoutTokenClassSpecification' failed
+make: *** [Makefile:21: tokenTypeWithoutTokenClassSpecification] Error 255

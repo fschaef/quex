@@ -1,10 +1,10 @@
-run-command.qx:4:: run on '{X}'
-run-command.qx:4::  
-run-command.qx:4::   |b|a|r|!|
-run-command.qx:4::         A ^
-run-command.qx:4::   |f|o|o|:|1|2|
-run-command.qx:4::         A   ^  
-run-command.qx:4::   |g|o|
-run-command.qx:4::       A
-run-command.qx:4::  
-run-command.qx:4:: run <terminated>
+run-command.qx:4: run on '{X}'
+run-command.qx:4:  
+run-command.qx:4:   |b|a|r|!|
+run-command.qx:4:         A ^
+run-command.qx:4:   |f|o|o|:|1|2|
+run-command.qx:4:         A   ^  
+run-command.qx:4:   |g|o|
+run-command.qx:4:       A
+run-command.qx:4:  
+run-command.qx:4: run <terminated>

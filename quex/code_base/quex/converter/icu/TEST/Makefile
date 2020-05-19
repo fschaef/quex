@@ -35,7 +35,7 @@ DEFS := -DQUEX_OPTION_ASSERTS \
 
 INCLUDES := -I. -I$(HWUT_PATH)/support/C -I$(TEST_SUPPORT_DIR) -I../../../../TESTS -I../../../../../
 
-ICU_LIBS := $(shell icu-config --ldflags) 
+ICU_LIBS := $(shell pkg-config --libs --cflags icu-uc icu-io) 
 
 CC := g++ $(INCLUDES) $(DEFS) \
 		-ggdb  \

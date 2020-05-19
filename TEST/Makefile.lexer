@@ -20,7 +20,7 @@ LDC_ICONV   := $(LDC) $(FLAGS_ICONV) $(LIB_ICONV)
 LDCPP_ICONV := $(LDCPP) $(FLAGS_ICONV) $(LIB_ICONV)
 
 # ICU _________________________________________________________________________
-LIB_ICU     := `icu-config --ldflags --cppflags`
+LIB_ICU     := `pkg-config --libs --cflags icu-uc icu-io`
 FLAGS_ICU   := -DQUEX_OPTION_CONVERTER_ICU
 
 CC_ICU      := $(CC) $(FLAGS_ICU)

@@ -29,7 +29,7 @@ lexer-with-bom: lexer-with-bom.o Easy.o
 	$(LD) -o $@ lexer-with-bom.o Easy.o $(LIB_CONV) 
 
 lexer-icu:      lexer-icu.o Easy.o
-	$(LD) -o $@ lexer-icu.o Easy.o $(LIB_CONV) `icu-config --ldflags`
+	$(LD) -o $@ lexer-icu.o Easy.o $(LIB_CONV) `pkg-config --libs --cflags icu-uc icu-io`
           
 Easy.o: Easy/Easy.c 
 	$(CC) $< -o $@ 

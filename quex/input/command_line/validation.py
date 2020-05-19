@@ -18,7 +18,7 @@ def do(setup, command_line, argv):
     """
     if setup.extern_token_id_file_show_f and not setup.extern_token_id_file:
         error.log("Option '%s' cannot be used without\n" % _example_flag("extern_token_id_file_show_f")
-                  + "option '%s'." % _example_flag("extern_token_id_file"))
+                  + "option '%s'." % _example_flag("extern_token_id_specification"))
 
     # if the mode is '--language dot' => check character display options. 
     if setup.character_display not in ["hex", "utf8"]:
@@ -107,7 +107,7 @@ def do(setup, command_line, argv):
     if setup.buffer_encoding.name not in ("utf32", "unicode"):
         if not setup.buffer_encoding_file:
             error.verify_word_in_list(setup.buffer_encoding_name,
-                                      codec_db.get_supported_codec_list() + ["utf8", "utf16", "utf32"],
+                                      codec_db.get_complete_supported_codec_list(),
                                       "Codec '%s' is not supported." % setup.buffer_encoding.name)
         # NOT: __check_codec_vs_buffer_lexatom_size_in_byte("utf8", 1)
         # BECAUSE: Code unit size is one. No type has a size of less than one byte!

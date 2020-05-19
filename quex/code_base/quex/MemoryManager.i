@@ -23,7 +23,7 @@ QUEX_NAME_LIB(MemoryManager_allocate)(const size_t       ByteN,
 
 $$<Cpp && not-tiny-std-lib>----------------------------------------------------
     try                   { me = new uint8_t[ByteN]; } 
-    catch(std::bad_alloc) { return (uint8_t*)0; }
+    catch(std::bad_alloc&) { return (uint8_t*)0; }
 $$-----------------------------------------------------------------------------
 $$<C || tiny-std-lib>----------------------------------------------------------
     me = (uint8_t*)QUEX_GSTD(malloc)(ByteN);

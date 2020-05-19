@@ -8,11 +8,11 @@ fi
 if [[ "$1" == "errors" ]]; then
     echo "Missing repetition_n configuration -------------------------"
     echo
-    make error-none
+    make error-none 2>&1
     echo
     echo "A bad repetition_n configuration -------------------------"
     echo
-    make error-bad
+    make error-bad 2>&1
     exit
 fi
 
