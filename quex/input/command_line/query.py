@@ -47,7 +47,7 @@ def run(cl, Argv):
         elif Setup.query_encoding_list:        __handle_codec_list(cl)
         elif Setup.query_encoding_file:        __handle_codec_file(cl)
         elif Setup.query_encoding_language:    __handle_codec_for_language(cl)
-        elif Setup.query_property:             __handle_property(cl)
+        elif Setup.query_property is not None: __handle_property(cl)
         elif Setup.query_set_by_property:      __handle_set_by_property(cl)
         elif Setup.query_set_by_expression:    __handle_set_by_expression(cl)
         elif Setup.query_property_match:       __handle_property_match(cl)

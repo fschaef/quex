@@ -26,7 +26,7 @@ def do(simulated_argv):
     command_line.do(simulated_argv)
 
 if sys.argv[1] == "PropertyList":
-    simulated_argv = [ "", "--property-list" ]
+    simulated_argv = [ "", "--property" ]
 
     do(simulated_argv)
 

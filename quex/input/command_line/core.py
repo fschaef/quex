@@ -154,14 +154,13 @@ def argv_interpret(argv):
     ]
 
     # Filter: Parameters which are not found on given command line.
-    command_line = GetPot(argv, SectionsEnabledF=False)
-    command_line.enable_loop()
     parameter_list = [
         (variable_name, flag_list, arg_type)
         for variable_name, flag_list, arg_type in parameter_list
         if any(flag in argv for flag in flag_list) 
     ]
 
+    command_line = GetPot(argv, SectionsEnabledF=False)
     query_f = __is_query(command_line, parameter_list)
     command_line.disable_loop()
     for variable_name, flag_list, arg_type in parameter_list:
@@ -180,7 +179,7 @@ def get_argument_value(command_line, flag_list, arg_type):
     elif arg_type == SetupParTypes.NEGATED_FLAG:
         return False
     elif arg_type == SetupParTypes.OPTIONAL_STRING:
-        return argv_catch_string(command_line, flag_list, "")
+        return argv_catch_string(command_line, flag_list, arg_type)
     elif arg_type == SetupParTypes.INT_LIST:
         return argv_catch_int_list(command_line, flag_list)
     elif arg_type == SetupParTypes.LIST:
