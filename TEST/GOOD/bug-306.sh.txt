@@ -1,0 +1,14 @@
+error-1.qx:2:error: Expression does not result in regular expression.
+
+--- Check that nothing else is created.
+
+error-1.qx
+error-2.qx
+
+error-2.qx:2:error: Expression does not result in regular expression.
+
+--- Check that nothing else is created.
+
+error-1.qx
+error-2.qx
+

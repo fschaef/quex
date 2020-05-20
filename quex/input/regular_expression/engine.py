@@ -68,7 +68,7 @@ import quex.engine.state_machine.edit_distance.pseudo_damerau  as pseudo_damerau
 import quex.engine.codec_db.unicode.case_fold_parser           as ucs_case_fold
 
 from   quex.engine.misc.interval_handling  import Interval, NumberSet, NumberSet_All
-from   quex.engine.misc.tools              import quex_chr
+from   quex.engine.misc.tools              import quex_chr, typed
 import quex.engine.misc.error              as     error
 from   quex.engine.misc.unistream          import UniStream
 from   quex.engine.misc.file_operations    import read_between_positions
@@ -359,8 +359,9 @@ def snap_primary(stream, PatternDict):
         return __debug_exit(None, stream)
 
     # -- optional repetition command? 
-    result_repeated = __snap_repetition_range(result, stream) 
-    if result_repeated is not None: result = result_repeated
+    if result is not None:
+        result_repeated = __snap_repetition_range(result, stream) 
+        if result_repeated is not None: result = result_repeated
 
     return __debug_exit(result, stream)
 
@@ -472,6 +473,7 @@ def snap_non_control_character(stream, PatternDict):
     result = DFA.from_character_set(char_code)
     return __debug_exit(result, stream)
     
+@typed(the_state_machine=DFA)
 def __snap_repetition_range(the_state_machine, stream):    
     """Snaps a string that represents a repetition range. The following 
        syntaxes are supported:
@@ -482,10 +484,6 @@ def __snap_repetition_range(the_state_machine, stream):
            '{m,n}'  from 'm' to 'n' repetitions
            '{n,}'   arbitrary, but at least 'n' repetitions
     """       
-    assert the_state_machine.__class__.__name__ == "DFA", \
-           "received object of type '%s'" % the_state_machine.__class__.__name__ + "\n" + \
-           repr(the_state_machine)
-
     position_0 = stream.tell()
     x = stream.read(1)
     if   x == "+": result = repeat.do(the_state_machine, 1)

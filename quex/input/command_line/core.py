@@ -36,7 +36,6 @@ def do(argv):
         return False
     elif not query_f:        
         code_generation.prepare(command_line, argv)
-        configure_output_directory(setup)
     else:                    
         query.run(command_line, argv)
 
@@ -188,23 +187,6 @@ def get_argument_value(command_line, flag_list, arg_type):
         return argv_catch_int(command_line, flag_list, arg_type)
     else:
         return argv_catch_string(command_line, flag_list, arg_type)
-
-def configure_output_directory(setup):
-    # Ensure existence of output directory
-    if os.path.isfile(setup.output_directory):
-        error.log("The name '%s' is already a file and may not be used as output directory." 
-                  % setup.output_directory)
-    elif os.path.isdir(setup.output_directory):
-        if os.access(setup.output_directory, os.W_OK) == False:
-            error.log("The directory '%s' is not writeable." 
-                      % setup.output_directory)
-    elif setup.output_directory:
-        try:
-            os.mkdir(setup.output_directory)
-        except:
-            error.warning("Cannot create directory '%s'." % setup.output_directory)
-    else:
-        return
 
 def __is_query(command_line, parameter_list):
     query_f = any(variable_name.startswith("query_") 
