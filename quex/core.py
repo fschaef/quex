@@ -25,6 +25,8 @@ from   quex.blackboard import setup as Setup, \
                               Lng
 import quex.blackboard as     blackboard
 
+import os
+
 def do():
     """Generates state machines for all modes. Each mode results into 
        a separate state machine that is stuck into a virtual function
@@ -45,6 +47,8 @@ def do():
         mode_db = _parse_modes_and_more(Setup.input_mode_files)
 
     blackboard.mode_db = mode_db # Announce!
+
+    _configure_output_directory()
     _generate(mode_db)
     _show_name_spaces()
 
@@ -56,6 +60,22 @@ def _parse_modes_and_more(InputFileList):
     # Finalization of Mode_PrepPrep --> Mode
     # requires consideration of inheritance and transition rules.
     return mode.finalize_modes(mode_prep_prep_db)
+
+def _configure_output_directory():
+    if os.path.isfile(Setup.output_directory):
+        error.log("The name '%s' is already a file and may not be used as output directory." 
+                  % Setup.output_directory)
+    elif os.path.isdir(Setup.output_directory):
+        if os.access(Setup.output_directory, os.W_OK) == False:
+            error.log("The directory '%s' is not writeable." 
+                      % Setup.output_directory)
+    elif Setup.output_directory:
+        try:
+            os.mkdir(Setup.output_directory)
+        except:
+            error.warning("Cannot create directory '%s'." % Setup.output_directory)
+    else:
+        return
 
 def _generate(mode_db):
     if Setup.converter_only_f:
