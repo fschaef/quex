@@ -4,18 +4,18 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-.. _sec:basic-concepts-top-level:
+.. _sec:syntax-top-level:
 
 Main Sections
 =============
 
-There are three categories of sections which define a lexical analyzer:
+There are three major subjects sections which define a lexical analyzer:
 
-    * Sections that define *behavior* of the lexical analyzer.
+* Mandatory definition of its *behavior*.
 
-    * Optional sections that define *token identifiers* and a *token class*.
+* Optional definitions of *token identifiers* and a *token class*.
 
-    * Optional sections that adapt the *lexical analyzer class* and its *memento*. 
+* Optional adaptions of the *lexical analyzer class* and its *memento*. 
 
 These categories circumscribe the top-level sections in a Quex source file. Every
 top-level section is identified by its ``section_name`` followed by content 
@@ -36,23 +36,33 @@ A lexer's behavior is controlled by its *mode*.  In that sense, it is similar
 to a human's mood [#f1]_, it only differs in that a lexer's mode is *distinct*
 for a given point in time.  A mode determines the interpreted language in terms
 of a mappings from patterns to actions. Changes in interpreting language are
-reflected by changes of modes.  Syntactically, the behavior of a lexer is
-defined by means of the sections ``mode`` and ``define``. The initial mode
-is specified by the assignment 
+reflected by changes of modes.  For example, in the TeX typesetting system
+the *math mode* is entered and exited from text mode by ``$`` operators. In a
+fragment like::
+
+    Einstein stated that $E = m c^2$ describes the mass energy equivalence.
+
+the floating text is interrupted by ``$`` delimiters. A ``$``  triggers the
+math mode instruction parsing until the closing ``$`` appears. The parser,
+then, returns into text parsing mode.  
+
+In a Quex source file, the behavior of a lexer is defined by means of the
+sections ``mode`` and ``define``. The initial mode is specified by the
+assignment 
 
 .. code-block:: cpp
 
      start = NAME;
 
 where ``start`` is a top-level keyword and ``NAME`` is the name of the intended
-initial mode with which the interpretation shall start.  If there is only one
-mode, this statement is unnecessary.
+initial mode with which the interpretation shall start.  This statement is only
+required, if there is more than one mode. 
 
 Mode
 ^^^^
 
 The top-level keyword ``mode`` signalizes the beginning of a mode definition.
-The following exemplary shows the scheme for a such a definition.
+The following scheme pinpoints a basic mode definition.
 
 .. code-block:: cpp
 
@@ -64,9 +74,9 @@ The following exemplary shows the scheme for a such a definition.
        on_EVENT_2   EVENT_HANDLER_2
   }
 
-The identifier ``NAME`` specifies the name by which it is referred. The content
-of a mode definition consists of a list of pairs of patterns and the related
-action to be performed upon match. Also events such as 'end-of-file' may be
+The identifier ``NAME`` specifies the mode's name. The content
+of a mode definition consists of a list of pairs of patterns and their related
+actions to be performed upon match. Also events such as 'end-of-file' may be
 associated with event handlers. The behavior of a mode, however, can be 
 customized with some more detail, if the mode's ``NAME`` is followed by
 a colon, as shown below.
@@ -78,15 +88,16 @@ a colon, as shown below.
           ...
     }
 
-The names following the ``:`` are names of base mode. A mode inherits all
-pattern action pairs and event handlers from its base modes. Mode inheritance,
-is a means of behavioral composition. For example, a mode may be
-defined to handle the events of 'failure' and 'end-of-stream'.  For all
-other modes to behave uniformly with this respect, is is sufficient to
-inherit this particular mode.  Tags are bracketed in ``<`` and ``>`` brackets. 
-Tags are used to control line and column numbering behavior
-and other things.  The code fragment below provides
-an impression of a full-fledged lexer mode named ``STRING``.
+The names following the ``:`` express inheritance relationships by means of the
+mode's base modes. Mode inheritance provides a means of behavioral composition. For
+example, a mode ``COMMON`` may be defined to handle the events of 'failure' and
+'end-of-stream'.  For all other modes to behave uniformly with this respect, is
+is sufficient to mention ``COMMON`` as base mode. 
+
+Tags are bracketed in ``<`` and ``>`` brackets.  Tags are used to control mode
+transitions and line and column numbering behavior among other things.  The
+code fragment below provides an impression of a full-fledged lexer mode named
+``STRING``.
 
 .. code-block:: cpp
 

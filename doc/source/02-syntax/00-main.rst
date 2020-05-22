@@ -17,9 +17,15 @@ This chapter introduces the basic syntax used to specify a lexical analyzer.
 * :ref:`sec:syntax-regular-expressions` explains how patterns are described in terms
   of regular expressions.
 
-.. toctree::
+In the following, abbreviations are used for generated classes and types.
+``LEXATOM`` shall represent the type which carries a lexatom.  ``LEXER`` shall
+represent the generated lexical analyzer class.  ``MODE`` is the base class of
+all generated modes.  ``SIZE`` is the type used to represent sizes (e.g.
+``size_t`` in C99).
 
-   01-glossary.rst
+.. toctree::
+   :hidden:
+
    01-number-format.rst
    02-top-level.rst
    03-regular-expressions/00-main.rst

@@ -21,16 +21,6 @@ The syntax elements to specify a single character are the following.
    referred here as a character must appear in the raw file as the according
    UTF8 byte sequence.
 
-.. note::
-
-   The space character (code point 32) can only be specified in quotes or
-   in range boundaries. Outside any syntactic boundary, it is supposed to
-   terminate the regular expression. 
-   
-   Notably, the backslash does not suppress newline. A pattern must be
-   completely specified in a single line. Large expression can be avoided
-   by a hierarchic composition of macros defined in the ``define`` section.
-
 .. describe:: \\a \\b \\f \\n \\r \\t \\v \\\\ \\"
 
    ANSI-C escape characters as show in table :ref:`syntax-re-ansi-escape-characters`.
@@ -59,10 +49,21 @@ The syntax elements to specify a single character are the following.
    backslash.  For example ``\\+`` represents a ``+`` and does not trigger a
    syntax operation.
 
+.. note::
+
+   A space character (code point 32) can only be specified in quote or range
+   boundaries (e.g. as ``" "`` or ``[ ]``).  Outside these boundaries it
+   is the delimiter to terminates the regular expression. 
+
+   The backslash does not suppress newline. A pattern must be completely
+   specified in a single line. Large expression can be avoided by a hierarchic
+   composition of macros defined in the ``define`` section
+   :ref:`sec:syntax-behavior-define`.
+
 .. describe:: \\U11A0FF 
 
-   A ``\U`` followed by *six* or less hexadecimal digits specifies the
-   according numeric value. The expression above specifies the 0x11A0FF. A
+   A ``\U`` followed by *six* or less hexadecimal digits specify the
+   according numeric value. The expression above specifies 0x11A0FF. A
    maximum of *six* hexadecimal digits can be specified.  Hexadecimal numbers
    with less than six digits must either be followed by a non-hex-digit or
    specified with leading zeroes (i.e. use \\U00071F, for hexadecimal 71F).
@@ -81,8 +82,8 @@ The syntax elements to specify a single character are the following.
 
 .. describe:: \\123 
 
-    the character with octal value 123, a maximum of three digits (from 0 to 7)
-    can follow the backslash. The delimiting rules are analogous to those of `\U`.
+   the character with octal value 123, a maximum of three digits (from 0 to 7)
+   can follow the backslash. The delimiting rules are analogous to those of `\U`.
 
 .. describe:: \\0 
 
@@ -107,7 +108,8 @@ corresponding to the given characters. This is appropriate as long as the data
 source is provided in Unicode (or ASCII), or if a converting lexatom loader is
 applied to convert towards unicode. On the other hand, the command line option
 ``--encoding`` followed by an encoding name instructs Quex to generate a DFA
-that runs on character codes of a specific encoding.
+that runs on character codes of a specific encoding. The list of possible 
+encodings is listed with the command line option ``--encoding-list``.
 
 Composition
 ^^^^^^^^^^^

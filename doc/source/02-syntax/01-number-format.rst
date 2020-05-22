@@ -4,7 +4,7 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-.. _sec:basic-number-format:
+.. _sec:syntax-number-format:
 
 Number Format
 =============
@@ -33,22 +33,22 @@ presented in table :ref:`table:number-formats`.
        | Napier       | 0n       | ``0nnaabdea``, ``0nABHJ`` |
        +--------------+----------+---------------------------+
 
-Decimal integers do not start with 0 (zero not Oh) and have no prefixes.
-Hexadecimal numbers need to be preceded by '0x'. Octal numbers are preceded by
-'0o'.  Binary numbers are preceded by '0b'.  The dots inside the hexadecimal
+Decimal integers do not start with zero and have no prefixes.
+Hexadecimal numbers are preceded by ``0x``. Octal numbers are preceded by
+``0o``.  Binary numbers are preceded by ``0b``.  The dots inside the hexadecimal
 numbers and binary numbers are ignored, but may facilitate reading.  Roman
-numbers must be preceded by a '0r' prefix.  Napier numbers, as used in location
-arithmetic :cite:`Napier1990R`, must be preceded by a '0n' prefix. 
-
-The aforementioned number format is used in *token identifier* definitions
+numbers must be preceded by a ``0r`` prefix.  Napier numbers, as used in location
+arithmetic :cite:`Napier1990R`, must be preceded by a ``0n`` prefix. 
+This number  format is used in *token identifier* definitions
 (section :ref:`sec-token-id-definitions`), *line and column number increment*
 definitions (section :ref:`sec-line-column-counting`),  *encoding* files
 (section :ref:`sec-engine-encoding-tables`), and for integer *macro arguments*
 (section :ref:`sec-section-define`).
 
-The number format in *regular expressions* differs, since it follows the POSIX
-conventions. Only decimal numbers can be used as repetition numbers.  That is,
-``a{11,12}`` matches eleven or twelve ``a`` s.  For character definitions, the
-escape-backslash ``\`` may be used to specify octal numbers, ``\x``, ``\X``,
-and ``\U`` for hexadecimal numbers.  The exact syntax of number specifications
-is explained in section :ref:`sec-context-free-regular-expressions`.
+Inside *regular expressions* a the number format follows the POSIX conventions.
+Only decimal numbers can be used as repetition numbers.  That is, ``a{11,12}``
+matches eleven or twelve ``a`` s.  For character definitions, the
+escape-backslash ``\`` is the prefix for octal numbers, ``\x``, ``\X``, and
+``\U`` are the possible prefixes for hexadecimal numbers.  The exact syntax of
+number specifications is explained in section
+:ref:`sec-context-free-regular-expressions`.

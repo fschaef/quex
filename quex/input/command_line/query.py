@@ -82,7 +82,7 @@ def __handle_codec(cl):
     print(repr(codec_db.get_supported_language_list(codec_name))[1:-1])
 
 def __handle_codec_list(cl):
-    codec_list = codec_db.get_supported_codec_list(IncludeAliasesF=True)
+    codec_list = codec_db.get_complete_supported_codec_list()
     txt = ["  "]
     length = 2
     Last = len(codec_list) - 1
