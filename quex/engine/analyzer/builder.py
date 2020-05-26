@@ -28,6 +28,8 @@ import quex.engine.state_machine.algebra.reverse    as     reverse
 import quex.engine.misc.error                       as     error
 
 from   quex.engine.misc.tools                       import typed
+import quex.output.transform_to_encoding            as     transform_to_encoding
+
 from   quex.blackboard  import setup as Setup, \
                                signal_lexatoms
 from   quex.constants   import E_StateIndices, \
@@ -409,27 +411,6 @@ def _prepare(SmOrSmList, StateMachineId, ReverseF, AlllowInitStateAcceptF, CutF)
         sm.set_id(backup_id)
         return sm
 
-    def _transform(sm, OriginalSmList=None):
-        backup_id = sm.get_id()
-        ok_f, sm = Setup.buffer_encoding.do_state_machine(sm) 
-        if not ok_f:
-            _warn_transformation_incomplete(sm.sr, OriginalSmList)
-        sm.set_id(backup_id)
-        return sm
-
-    def _warn_transformation_incomplete(Sr, OriginalSmList):
-        if not OriginalSmList: 
-            error.warning("Pattern contains elements not found in engine codec '%s'.\n" % Setup.buffer_encoding.name \
-                          + "(Buffer element size is %s [byte])" % Setup.lexatom.size_in_byte,
-                          Sr)
-            return
-
-        # Find out which pattern violated the encoding
-        for sm_orig in OriginalSmList:
-            ok_f, dummy = Setup.buffer_encoding.do_state_machine(sm_orig)
-            if ok_f: continue
-            _warn_transformation_incomplete(sm_orig.sr, None)
-
     def _combine(sm_list):
         sr = sm_list[0].sr
         result = combination.do(sm_list, FilterDominatedOriginsF=False, 
@@ -447,9 +428,9 @@ def _prepare(SmOrSmList, StateMachineId, ReverseF, AlllowInitStateAcceptF, CutF)
 
     if ReverseF:
         if type(SmOrSmList) != list:
-            SM = _reverse(_transform(SmOrSmList))
+            SM = _reverse(transform_to_encoding.do(SmOrSmList))
         else:
-            SM = _combine([ _reverse(_transform(sm)) for sm in SmOrSmList ])
+            SM = _combine([ _reverse(transform_to_encoding.do(sm)) for sm in SmOrSmList ])
 
         # Since transformation must happen before reversion, it is impossible to
         # determine state indices of the untransformed sm.
@@ -458,11 +439,11 @@ def _prepare(SmOrSmList, StateMachineId, ReverseF, AlllowInitStateAcceptF, CutF)
     else:
         if type(SmOrSmList) != list:
             state_indices_of_untransformed_sm = set(SmOrSmList.states.keys())
-            SM                                = _transform(SmOrSmList)
+            SM                                = transform_to_encoding.do(SmOrSmList)
         else:
             combined_sm                       = _combine(SmOrSmList)
             state_indices_of_untransformed_sm = set(combined_sm.states.keys())
-            SM                                = _transform(combined_sm, OriginalSmList=SmOrSmList)
+            SM                                = transform_to_encoding.do(combined_sm, OriginalSmList=SmOrSmList)
         
     if StateMachineId is not None: SM.set_id(StateMachineId)
 

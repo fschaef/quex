@@ -3,6 +3,7 @@
 from   quex.DEFINITIONS                   import QUEX_CODEC_DB_PATH
 import quex.engine.codec_db.parser        as     parser
 import quex.engine.misc.error             as     error
+from   quex.engine.misc.tools             import flatten
 from   quex.engine.misc.file_operations   import get_file_content_or_die, \
                                                  open_file_or_die
 
@@ -18,23 +19,20 @@ def get_supported_codec_list(IncludeAliasesF=False):
     global _supported_codec_list_plus_aliases
     assert type(IncludeAliasesF) == bool
 
-    if len(_supported_codec_list) != 0: 
-        if IncludeAliasesF: return _supported_codec_list_plus_aliases
-        else:               return _supported_codec_list
+    if not _supported_codec_list: 
+        # Determine: _supported_codec_list
+        content = get_file_content_or_die("%s/00-SUPPORTED.txt" % QUEX_CODEC_DB_PATH)
+        _supported_codec_list = sorted(content.split())
 
-    file_name = "%s/00-SUPPORTED.txt" % QUEX_CODEC_DB_PATH
-    content   = get_file_content_or_die(file_name)
+        # Determine: _supported_codec_list_plus_aliases
+        codec_db_list = parser.get_codec_list_db()
+        aliases = flatten(
+            aliases_list for codec_name, aliases_list, dummy in codec_db_list
+            if codec_name in _supported_codec_list
+        )
+        aliases = [alias for alias in aliases if alias]
+        _supported_codec_list_plus_aliases = sorted(_supported_codec_list + aliases)
 
-    _supported_codec_list = content.split()
-    _supported_codec_list_plus_aliases = copy(_supported_codec_list)
-
-    _supported_codec_list.sort()
-    codec_db_list = parser.get_codec_list_db()
-    for codec_name, aliases_list, dummy in codec_db_list:
-        if codec_name in _supported_codec_list: 
-            _supported_codec_list_plus_aliases.extend([x for x in aliases_list if x != ""])
-        
-    _supported_codec_list_plus_aliases.sort()
     if IncludeAliasesF: return _supported_codec_list_plus_aliases
     else:               return _supported_codec_list
 

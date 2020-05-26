@@ -2,7 +2,7 @@
 --version
 
 Quex - Fast Universal Lexical FSM Generator
-Version 0.65.10
+Version 0.71.0
 (C) Frank-Rene Schaefer
 ABSOLUTELY NO WARRANTY
 -----------------------------------------------------------------------
@@ -101,5 +101,6 @@ List of supported engine encodings:
   mac_greek, mac_iceland, mac_latin2, mac_roman, mac_turkish, maccentraleurope, 
   maccyrillic, macgreek, maciceland, maclatin2, macroman, macturkish, pt154, 
   ptcp154, us-ascii, windows-1250, windows-1251, windows-1252, windows-1253, 
-  windows-1254, windows-1255, windows-1257, windows-1258, windows1256.
+  windows-1254, windows-1255, windows-1257, windows-1258, windows1256, utf8, 
+  utf16, utf32.
 

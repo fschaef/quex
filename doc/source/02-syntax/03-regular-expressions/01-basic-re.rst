@@ -4,12 +4,38 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-_sec:re-context-free:
+_sec:syntax-re-elementary-regular-expressions:
 
 Elementary Regular Expressions
 ------------------------------
 
-The syntax elements to specify a single character are the following. 
+Regular expressions are expressed in terms of characters not lexatoms. That is,
+they are defined independently of how they are coded.  An elementary
+regular expression describes a DFA, consisting of an initial state and
+an acceptance state, which is stepped through by a single character.
+When such an elementary DFA is translated into a specific encoding, the
+result might actually be a DFA with more than two states.
+:numref:`fig:syntax-re-pure-and-encoded` shows a DFA for matching an
+Arabic number on character level (left) and encoded in UTF8, on lexatom
+level (right).
+
+
+By default, lexatoms consist of unicode numeric values corresponding to the
+given characters. This is appropriate as long as the data source is provided in
+Unicode (or ASCII), or if a converting lexatom loader is applied to convert
+towards unicode. On the other hand, the command line option ``--encoding``
+followed by an encoding name instructs Quex to generate a DFA that runs on
+numeric codes of a specific encoding. The list of possible encodings is
+listed with the command line option ``--encoding-list``.
+
+
+
+
+
+
+
+The syntax elements to specify a DFA consisting of a single transition
+triggered by a single character are the following. 
 
 .. describe:: x (a character in its UTF8 encoding)
 
@@ -103,22 +129,208 @@ The syntax elements to specify a single character are the following.
    represents the value 0x1D11E representing the musical symbol 𝄞.
 
 
-By default, the lexatoms of a generated DFA consist of unicode numeric values
-corresponding to the given characters. This is appropriate as long as the data
-source is provided in Unicode (or ASCII), or if a converting lexatom loader is
-applied to convert towards unicode. On the other hand, the command line option
-``--encoding`` followed by an encoding name instructs Quex to generate a DFA
-that runs on character codes of a specific encoding. The list of possible 
-encodings is listed with the command line option ``--encoding-list``.
+.. _fig:syntax-re-single-transition:
+
+.. figure:: ../../figures/state-machine-two-states.svg
+   :scale: 60%
+   :align: center
+   
+   Elementary DFAs consisting of an initial state and an acceptance states. 
+
+Until this point, only DFAs where described that triggered on a single lexatom from
+initial state to acceptance state. This corresponds to the right DFA in
+:numref:`fig:syntax-re-single-transition`. This corresponds to a trigger
+condition of the form *lexatom equals value*. A broader definition of a trigger
+condition has the form *lexatom is element of set*. With this definition the
+right DFA in :numref:`fig:syntax-re-single-transition` could be drawn with with a
+single transition, too, instead of three transitions on each lexatom [#f1b].
+Accordingly, transitions on lexatom sets are the subject of the second part of
+this section.
+
+In the tradition of lex/flex, Quex provides the ``.`` character set definition.
+
+.. describe:: . 
+
+   matches all characters except newline (code point 0x0A). 
+
+Then, there are character set descriptions bracketed in single ``[`` and ``]``
+brackets.
+
+.. describe:: [xyz]
+
+   a set of characters consisting of the listed characters. In this example,
+   the pattern matches either an ``x``, a ``y``, or a ``z``. Any elementary
+   single character expression may be used inside the brackets.
+
+.. describe:: [j-o]
+
+   matches a character set given by a range between the code points of two
+   characters left and right to the ``-`` sign.  The character set is
+   equivalent to the list of (integer) code points between the Unicode code
+   points of the first and the last character--both borders included.  Sorting
+   orders are therefore irrelevant.  ``j-o`` is equivalent to ``jklmno``. 
+
+The two aforementioned expression types may occur multiple times and mixed in
+between one bracket pair. For example, the expression ``[A-Za-z0-9_]`` matches all lower and
+uppercase letters, all numbers and the underscore ``_``.
+
+.. describe:: [^ ...]
+
+   matches a negated character set, i.e. any character but those specified.
+   The ``^`` signalizes *negation* in this context.  For example ``[^ \t\n]``
+   matches anything but space, tabulator, and newline.  
+
+.. describe:: \\P{ Unicode Property Expression }
+
+   the set of characters for which the `Unicode Property Expression` holds.
+   The ``Name`` property can be accessed more briefly with the ``\N`` command,
+   as mentioned before. 
+
+.. describe:: \\G{ X }
+
+   the code of the character with the given *General Category*. This is 
+   a shortcut for ``\P{General_Category=X}``. Note, that these expressions 
+   cannot be used inside quoted strings. For possible settings of the 
+   ``General_Category`` property, see section :ref:`sec-formal-unicode-properties`.
+
+.. describe:: \\E{ Encoding Name }
+
+  the subset of Unicode characters which is covered by the given encoding.
+  Using this is particularly helpful to cut out uncovered characters when a
+  encoding engine is used (see :ref:`sec:engine-encoding`).
+
+For details about Unicode code tables consider the standard :ref:`Unicode50`.
+Appendix :ref:`sec:ucs-properties` gives an overview over the Unicode property
+system. [#f2]_. 
+
+Character Set Operations
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. describe:: [: OP :]
+
+   matches a set of characters that result from a character set operation
+   ``OP``. In particular ``[:alnum:]``, ``[:alpha:]`` and the like provide
+   character sets as defined as POSIX bracket expressions.
+
+Character set operations query, select, filter and or combine character ranges
+conveniently. The character set expression ``[:alpha:]``, for example, matches
+all Latin letters, i.e.  all Unicode code points from from `a` (0x61) to `z`
+(0x7a) and `A` (0x41) to `Z` (0x5A). It is part of the set of POSIX bracket
+expressions :ref:`Burns2001real` which are listed in
+:numref:`tab:syntax-re-bracket-expressions`.  
+
+.. _tab:syntax-re-bracket-expressions:
+
+.. table::
+
+    ==============  =================================  =====================================
+    Expression      Meaning                            Related Regular Expression
+    ==============  =================================  =====================================
+    ``[:alnum:]``    Alphanumeric characters           ``[A-Za-z0-9]``                          
+    ``[:alpha:]``    Alphabetic characters             ``[A-Za-z]``                             
+    ``[:blank:]``    Space and tab                     ``[ \t]``                                
+    ``[:cntrl:]``    Control characters                ``[\x00-\x1F\x7F]``                      
+    ``[:digit:]``    Digits                            ``[0-9]``                                
+    ``[:graph:]``    Visible characters                ``[\x21-\x7E]``                          
+    ``[:lower:]``    Lowercase letters                 ``[a-z]``                                
+    ``[:print:]``    Visible characters and spaces     ``[\x20-\x7E]``                          
+    ``[:punct:]``    Punctuation characters            ``[!"#$%&'()*+,-./:;?@[\\\]_`{|}~]`` 
+    ``[:space:]``    White space characters            ``[ \t\r\n\v\f]``                        
+    ``[:upper:]``    Uppercase letters                 ``[A-Z]``                                
+    ``[:xdigit:]``   Hexadecimal digits                ``[A-Fa-f0-9]``                          
+    ==============  =================================  =====================================
+
+POSIX bracket expressions are only concerned with the ASCII subset of Unicode
+code points. This makes them impractical for a usage beyond the context of
+English.  More sophisticated property processing can be achieved by Unicode
+property expressions as explained in section :ref:`sec:ucs-properties` [#f1]_. 
+
+Bracket operations can also contain set algebraic expressions
+:cite:`Quine1969set` in terms of the operations ``union``, ``intersection``,
+and ``complement``, as well as the derived operation ``difference``.  Together
+with ``\Empty`` as the empty set and ``\Any`` as the universe set they constitute
+a set agebraic structure maintaining all fundamental laws of algebra: Commutativity,
+Associativity, Distributivity. For intersections and unions with the empty set and
+the universe set the rules of Identity and Complement apply.
+The set algebraic syntax is shown table :ref:`tab:syntax-re-character-set-operations`. 
+
+.. _tab:syntax-re-character-set-operations:
+
+.. table::
+
+    ===============================  =====================================================
+    Syntax                           Example
+    ===============================  =====================================================
+    ``union(A0, A1, ...)``            ``union([a-z], [A-Z]) = [a-zA-Z]``
+    ``intersection(A0, A1, ...)``     ``intersection([0-9], [4-5]) = [4-5]`` 
+    ``complement(A0, A1, ...)``       ``complement([\x40-\5A]) = [\x00-\x3F\x5B-\U12FFFF]`` 
+    ``difference(A, B0, B1, ...)``    ``difference([0-9], [4-5]) = [0-36-9]``
+    ===============================  =====================================================
+
+A ``union`` expression generates the union of all sets mentioned inside the
+brackets.  An ``intersection`` expression results in the intersection of all
+sets mentioned. The ``complement`` builds the complementary set of the union of
+all mentioned sets. That is, the result is a set of characters which do not
+occur in any the given set.  The difference between one set and another can be
+computed via the ``difference`` function. Contrary to the ``union`` and
+``intersection`` expressions, the arguments to ``difference`` may not be listed
+arbitrarily-- ``difference(A, B)`` is not equal to ``difference(B, A)``.  The
+``difference`` determines the difference between the first mentioned set and
+all following arguments. 
+
+At first glance, it seems unnatural to allow argument lists of arbitrary length
+as arguments to ``complement`` and ``difference``. This choice, though, has
+been made for the sake of convenience, to spare the user a ``union``
+expression, in case that multiple sets are concerned.
+
+A similar functionality to the character set algebra is provided by algebraic
+functions on DFAs, as shown later in :ref:`sec_dfa_algebra` [#f2]_. The latter
+are much more powerful than the character set related functions. However, they
+relate to operations on sets of lexemes which are much more difficult to 
+reflect on than the simple functions related algebra on numerical sets.
+
+.. note::
+
+    The ``difference`` and ``intersection`` operation can be used conveniently
+    for filtering. For example
+
+    .. code-block:: cpp
+
+      [: difference(\P{Script=Greek}, \G{Nd}, \G{Lowercase_Letter}) :]
+
+    results in the set of Greek characters except the digits and except the
+    lowercase letters. To allow only the numbers from the Arabic code block
+    ``intersection`` can be used as follows:
+
+    .. code-block:: cpp
+
+      [: intersection(\P{Block=Arabic}, \G{Nd}) :]
+
+The result of character set expressions is not always easy to foresee. Using
+Quex's command line functionality to display the results of regular expressions
+may provide more insight into the result of an operation. For example, the
+following command line displays what characters remain if the numbers and
+lowercase letters are taken out of the set of Greek letters.
+
+.. code-block:: bash
+
+   > quex --set-by-expression 'difference(\P{Script=Greek}, \G{Nd}, \G{Lowercase_Letter})'
+
+The command line query feature is discussed in chapter
+:ref:`sec:command-line-queries`.  
 
 Composition
 ^^^^^^^^^^^
 
-The following paragraphs describe the composition of regular expressions.
-Composition generates new regular expressions from existing ones. Any regular
-expression can be reduced to elementary regular expressions and their
-composition. Before showing the operations, a shorthand for character
-concatenation is presented, namely the *quoted string*.
+Composition generates new regular expressions from elementary regular
+expressions and other compositions. The predominant way of composing regular
+expressions is concatenation. Consequently, concatenations are expressed in the
+most intuitive way, namely as a sequence.
+
+.. describe:: Concatenation
+
+   Two regular expressions appearing in sequence represent their concatenation.
+   Concatenation preceeds any other composition operation.
 
 .. describe:: " ... " (a sequence of characters in double quotes)
 
@@ -478,6 +690,29 @@ sections will further introduce sophisticated operations on DFAs as they are
 
 .. rubric:: Footnotes
 
+   [#f1] In particular, the following expressions are preferable over the POSIX
+         expressions in practical applications of a broader range: 
+         ``\P{ID_Start}`` for the character set with which identifiers start, 
+         ``\P{ID_Continue}`` for the character set on that identifiers continue, 
+         ``\P{Hex_Digit}`` for hexadecimal digits, ``\P{White_Space}`` for all 
+         kinds of whitespace, and ``\G{Nd}`` for numbers.
+
+   [#f1b] The form *lexatom is element of set* can be interpreted as the
+          results of an *alternative* (logical or) composition of multiple *lexatom
+          equals value* conditions. This seems to be more complex, at first sight. 
+          However, *lexatom equals value* consists of one comparison operation of a 
+          *lexatom* with a *value*. In the the same way, *lexatom is element of set* 
+          requires one is-element operation of a *lexatom* with a *lexatom set*.
+          On an operational level, the complexity is the same. The latter, though,
+          has expressive advantages.
+
+   [#f2] The algebra on character sets can be considered as a projection of
+         the algebra on DFAs, which is discussed in section :ref:`sec_dfa_algebra`.
+         That is, assume the subset of DFAs that consist solely of an initial state 
+         and an acceptance state reached by a character set. Applying DFA operations 
+         of union, intersection, difference, and complementation delivers a DFA 
+         with a state transition on a character set that is equal to the character 
+         set produced algebraic operations.
 .. [#f1] In such cases, the ``\Not`` operator, as explained in
          :ref:`sec_dfa_algebra`, comes handy to define ``\Not{(\r\n)|(\n\r)|\n}``.
 

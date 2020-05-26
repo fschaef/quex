@@ -27,6 +27,7 @@ define patterns in DNA and RNA.
     05-edit-distance.rst
     06-summary.rst
 
+
 .. rubric:: Footnotes
 
 .. [#f1] The syntax used follows *Unicode Regular Expressions* (Unicode UTR #18) 

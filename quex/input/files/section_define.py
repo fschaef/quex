@@ -18,6 +18,7 @@ from   quex.input.code.base                     import SourceRef
 import quex.blackboard                          as     blackboard
 from   quex.constants                           import DEFINE_SECTION_COMMAND_SET
 from   quex.output.syntax_elements              import Signature
+import quex.output.transform_to_encoding        as     transform_to_encoding
 
 def parse(fh):
     """Parses pattern definitions of the form:
@@ -118,6 +119,7 @@ def _parse_plot(fh):
     else:
         Option = "utf8"
 
+    dfa = transform_to_encoding.do(dfa)
     txt = dfa.get_graphviz_string(NormalizeF=True, Option=Option)
 
     fh = open_file_or_die(file_name, "w", Encoding="utf-8")

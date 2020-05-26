@@ -14,6 +14,9 @@ This chapter introduces the basic syntax used to specify a lexical analyzer.
 
 * :ref:`ref:syntax-top-level` talks about the top-level sections in an input file.
   
+* :ref:`sec:syntax-regular-expressions-basic` introduces elementary regular 
+  expressions to specify single lexatom and lexatom sets matches.
+
 * :ref:`sec:syntax-regular-expressions` explains how patterns are described in terms
   of regular expressions.
 
