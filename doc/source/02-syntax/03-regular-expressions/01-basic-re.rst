@@ -9,30 +9,31 @@ _sec:syntax-re-elementary-regular-expressions:
 Elementary Regular Expressions
 ------------------------------
 
-Regular expressions are expressed in terms of characters not lexatoms. That is,
-they are defined independently of how they are coded.  An elementary
-regular expression describes a DFA, consisting of an initial state and
-an acceptance state, which is stepped through by a single character.
-When such an elementary DFA is translated into a specific encoding, the
-result might actually be a DFA with more than two states.
-:numref:`fig:syntax-re-pure-and-encoded` shows a DFA for matching an
-Arabic number on character level (left) and encoded in UTF8, on lexatom
-level (right).
+An elementary regular expression describes a DFA, consisting of an initial
+state, an acceptance state and a condition for which the state transits from
+the former to the latter. Defining a transition condition as *lexatom equals
+value* results in a DFA such as on the left side of figure :numref:`fig:syntax-re-single-transition`.  
+A condition of the form *lexatom is element of set* permits one to combine
+the transitions of the right DFA of :numref:`fig:syntax-re-single-transition` 
+into a single transition [#f1b].  The first subsection introduces
+syntactic means to express conditions of *lexatom equals value*. The second
+part shows how to express conditions of *lexatoms is element of set*.
+
+.. _fig:syntax-re-single-transition:
+
+.. figure:: ../../figures/state-machine-two-states.svg
+   :scale: 60%
+   :align: center
+   
+   Elementary DFAs consisting of an initial state and an acceptance states. 
+
+Regular expressions describe DFAs in terms of characters and not in terms of
+lexatoms. The last subsection discusses cases where there is no direct correspondance
+between characters and lexatoms. 
 
 
-By default, lexatoms consist of unicode numeric values corresponding to the
-given characters. This is appropriate as long as the data source is provided in
-Unicode (or ASCII), or if a converting lexatom loader is applied to convert
-towards unicode. On the other hand, the command line option ``--encoding``
-followed by an encoding name instructs Quex to generate a DFA that runs on
-numeric codes of a specific encoding. The list of possible encodings is
-listed with the command line option ``--encoding-list``.
-
-
-
-
-
-
+Single Character Transition DFAs
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The syntax elements to specify a DFA consisting of a single transition
 triggered by a single character are the following. 
@@ -129,16 +130,7 @@ triggered by a single character are the following.
    represents the value 0x1D11E representing the musical symbol 𝄞.
 
 
-.. _fig:syntax-re-single-transition:
-
-.. figure:: ../../figures/state-machine-two-states.svg
-   :scale: 60%
-   :align: center
-   
-   Elementary DFAs consisting of an initial state and an acceptance states. 
-
-Until this point, only DFAs where described that triggered on a single lexatom from
-initial state to acceptance state. This corresponds to the right DFA in
+This corresponds to the right DFA in
 :numref:`fig:syntax-re-single-transition`. This corresponds to a trigger
 condition of the form *lexatom equals value*. A broader definition of a trigger
 condition has the form *lexatom is element of set*. With this definition the
@@ -319,365 +311,29 @@ lowercase letters are taken out of the set of Greek letters.
 The command line query feature is discussed in chapter
 :ref:`sec:command-line-queries`.  
 
-Composition
-^^^^^^^^^^^
-
-Composition generates new regular expressions from elementary regular
-expressions and other compositions. The predominant way of composing regular
-expressions is concatenation. Consequently, concatenations are expressed in the
-most intuitive way, namely as a sequence.
-
-.. describe:: Concatenation
-
-   Two regular expressions appearing in sequence represent their concatenation.
-   Concatenation preceeds any other composition operation.
-
-.. describe:: " ... " (a sequence of characters in double quotes)
-
-   Double quotes are used to encode a linear sequence of single characters
-   as-they-are. Any character, in particular the syntax operators, are coded
-   with their code point. For example, a ``[`` stands for code point 91 (hex.
-   5B), matches against a ``[`` and does not mean 'open character set'. 
-     
-   There are some exceptional characters which are not represented as they are.
-   Any of those starts with a backslash. The ANSI-C escape characters are
-   available via ``\a``, ``\b``, ``\f``, ``\n``, ``\r``, ``\t``, ``\v``.
-   Further, there is ``\\`` which represents a 'real' backslash and ``\"``
-   which represents a double quote. 
-     
-   The Unicode property ``\N{...}`` is also available since it results in a
-   *single character*. However, other operators such as ``\P{....}`` result
-   in *character sets*. They cannot be used inside strings.
-
-
-Let ``R`` and ``S`` be regular expressions, either elementary regular
-expressions or results from any kind of composition. The following syntax
-describes their composition syntax--much of which is directly based on POSIX
-extended regular expressions.
-     
-.. describe:: RS 
-
-   concatenates two regular expression ``R`` followed by the regular expression
-   ``S``. 
-   
-The result of ``RS`` matches any lexeme that can be built from the
-concatenation of a lexeme that matches ``R`` followed by a lexeme that matches
-``S``.  Concatenation on DFAs together with the *empty DFA* form a *monoid*
-:cite:`Hazewinkel1997`. Section :ref:`sec-cut-concatenate` discusses this
-subject in detail.
-
-.. describe:: R* 
-
-    *zero* or any number of occurrences of the regular expression ``R``. This
-    is called the *Kleene operator*.
-
-
-The ``*`` applied to the set of a language's characters is called the *Kleene
-closure* :cite:`Hopcroft2006automata` or in the *free monoid construction*
-:cite:`Lothaire1997combinatorics`. It represents the set of anything that may
-be said in that language, including the empty word. Applied on the set of Latin
-characters ``[a-z]+``, it comprises all possible English words including those
-that are not yet invented and those that do not make sense.  Applied on the
-nucleotide basis ``[GATC]``, it includes any DNA possible, those of all
-possibly living things and those beyond.  Indeed, such expressions are
-instances of Ian Stewart's 'hyperwebster' :cite:`Wapner2005pea` [#f3]_. It has
-commonalities with the concept of infinity in real numbers. Infinity plus or
-minus any real number is still infinity. When the lexemes of a hyperwebster are
-all pruned at the front or the end by any string of letters, the remaining set
-is still the original hyperwebster.
-
-.. describe:: R+ 
-
-    *one* or any number of occurrences of the regular expression ``R``. 
-    
-    
-The ``+`` also called the *Kleene plus operation*. The correspondent set of
-lexemes is equal to the Kleene closure without the empty word.  The common
-usage of the ``.`` (all characters but newline) together with the ``+``
-repetition operator in a regular expression ``.+`` matches everything until
-newline.  This also works on systems where newline is coded as the sequence
-'carriage return', 'line feed' (0x0D, 0x0A), because the 0x0D is eaten before
-the 0x0A arrives.  However, it fails where newline is encoded as 'line feed',
-'carriage return' (0x0A, 0x0D) [#f1]_. 
-
-.. describe:: R? 
-
-    *zero* or *one* ``R``, i.e. ``R`` is optional. 
-
-.. describe:: R{2,5} 
-
-    anywhere from two to five repetitions of the regular expressions ``R``.
-
-.. describe:: R{2,} 
-
-    two or more repetitions of the regular expression ``R``.
-
-.. describe:: R{4} 
-
-    exactly four repetitions of the regular expression ``R``.
-
-.. describe:: R|S 
-
-    either an ``R`` or an ``S``, i.e. ``R`` and ``S`` both match. This is
-    usually called an *alternative* or *union*. The operation itself
-    is discussed in greater detail along with DFA Algebra in section 
-    :ref:`sec-dfa-algebra`.
-
-.. describe:: (R) 
-
-    matchs an ``R``; parentheses are used to *group* operations. That is,
-    precedence is outruled, in the same way as the brackets in ``(a + b) *
-    c`` outrule the precedence of multiplication over addition in algebraic
-    expressions.
-
-Modifiers
-^^^^^^^^^
-
-Regular expressions can be modified by the following operations.
-      
-.. describe:: \\R{ ... }
-
-    Reverses the pattern specified in brackets. If for example, it is
-    specified::
-
-           \R{dlroW} => QUEX_TKN_WORD(Lexeme)
-
-    then the token ``WORLD`` is sent upon the appearance of 'World' in the
-    input stream.  This feature is useful for definitions of patterns of
-    right-to-left writing systems such as Arabic, Binti and Hebrew. Chinese,
-    Japanese, as well as ancient Greek, ancient Latin, Egyptian, and Etruscan
-    can be written in both directions. Twofold reversion is equivalent to
-    identity, i.e.::
-
-           \R{\R{P}} = P
-
-    for any pattern ``P``. Reversion plays an important role in the discussion
-    of DFA algebra and Cut/Concatenate Arithmetic.
-
-.. describe:: \\DNA{ ... }
-
-   Checks the regular expression specified in brackets for that it contains only
-   the ``GATC`` nucleotide symbols plus the shorthands ``R``, ``Y``, ``M``,
-   ``K``, ``S``, ``W``, ``H``, ``B``, ``V``, ``D``, ``N`` following the
-   nomenclature for incompletely specified bases
-   :cite:`Cornish1985nomenclature`. The shorthands are expanded to alternative
-   nucleotides as shown in table :ref:`tab_expanded_letter_code`.
-
-.. describe:: \\RNA{ ... }
-
-   Works respectively to ``\DNA`` only that thymin (``T``) is replaced by uracil 
-   (``U``). The nomenclature is described in table :ref:`tab_expanded_letter_code`.
-
-.. _tab_expanded_letter_code:
-
-.. table:: Symbols for incompletely specified sequences of DNA/RNA.
-
-   ======   =======================================  =================================
-   Symbol   Represented Set                          Mnemonic
-   ======   =======================================  =================================
-    ``R``   ``G``, ``A``                             pu\ ``R``\ ine
-    ``Y``   ``T``\ (≙\ ``U``), ``C``                 p\ ``Y``\ rimidine
-    ``W``   ``A``, ``T``                             ``W``\ eak hydrogene bond
-    ``S``   ``G``, ``C``                             ``S``\ trong hydrogene bond
-    ``M``   ``A``, ``C``                             a\ ``M``\ ino group (|NH2| group)
-    ``K``   ``G``, ``T``\  (≙\ ``U``)                ``K``\ etone
-    ``H``   ``A``, ``C``, ``T``\  (≙ \``U``)         All but ``G`` (``G`` precedes ``H``)
-    ``B``   ``G``, ``T``\  (≙\ ``U``), ``C``         All but ``A`` (``A`` precedes ``B``)
-    ``V``   ``G``, ``C``, ``A``                      All but ``U``\ (≙\ ``T``) (``U`` precedes ``V``)
-    ``D``   ``G``, ``T``\  (≙\ ``U``), ``A``         All but ``C`` (``C`` precedes ``D``)
-    ``N``   ``G``, ``T``\  (≙\ ``U``), ``A``, ``U``  a\ ``N``\ y
-   ======   =======================================  =================================
-
-.. describe:: \\C{ R } or \\C(flags){ R }
-
-    Applies case folding for the given regular expression or character set 'R'.
-
-
-This supports the definition of regular expressions that need to map upper
-and lower case patterns, i.e.::
-
-       \C{select} 
-
-matches for example:: 
-
-       "SELECT", "select", "sElEcT", ...
-
-The expression ``R`` passed to the case folding operation needs to fit 
-the environment in which it was called. If the case folding is applied
-in a character set expression, then its content must be a character
-set expression, i.e.::
-
-           [:\C{[a-z]]}:]   // is correct!
-
-but::
-
-           [:\C{[a-z]+)}:]  // is wrong!
-
-This is so, since ``[a-z]`` is a character set and ``\C``, therefore,
-produces a character set. ``[a-z]+`` is a state machine and, therefore
-``\C`` delivers a state machine which cannot be used in ``[:`` ... ``:]``
-set expressions.  The algorithm for case folding follows Unicode Standard
-Annex #21 "CASE MAPPINGS", Section 1.3 :cite:`Unicode2015`. For
-example, the character 'k' is not only folded to 'k' (0x6B) and 'K' (0x4B)
-but also to 'K' (0x212A).  Additionally, Unicode defines case foldings to
-multi character sequences, such as::
-
-        ΐ   (0390) --> ι(03B9)̈(0308)́(0301)
-        ŉ   (0149) --> ʼ(02BC)n(006E)
-        I   (0049) --> i(0069), İ(0130), ı(0131), i(0069)̇(0307)
-        ﬀ   (FB00) --> f(0066)f(0066)
-        ﬃ   (FB03) --> f(0066)f(0066)i(0069)
-        ﬗ   (FB17) --> մ(0574)խ(056D)
-
-As a speciality of the Turkish language, the 'i' with and without the dot are
-not the same. That is, a dot-less lowercase 'i' is folded to a dot-less
-uppercase 'I' and a dotted 'i' is mapped to a dotted uppercase 'İ'. This
-mapping, though, is mutually exclusive with the 'normal' case folding and is
-not active by default. Table :ref:`_tab_flags_for_case_folding` describes the
-flags to control the detailed case folding behavior:
-
-.. _tab_flags_for_case_folding:
-
-.. table:: Flags passed to ``\C`` case folding.
-
-   ======  =================================================
-   Flag    Enables
-   ======  =================================================
-   ``s``   ``s``\ imple case folding (no multi-characters).
-   ``m``   ``m``\ ulti-character sequence generation.
-   ``t``   ``t`` urkish case folding. 
-   ======  =================================================
-
-By default the flags *s* and *m* are set (i.e. ``\C{R}`` ≡ ``\C(sm){R}``)
-for patterns and *s* (i.e. ``\C{R}`` ≡ ``\C(s){R}``) for character sets.
-Characters that are beyond the scope of the current encoding or input
-character byte width are cut out. 
-
-Some case mappings may be supprising and trigger unexpected notifications.  For
-example the case mapping for '\C{s}' consists not only of the letters 's'
-(0x53) and 'S' (0x73) but also of 'ſ' (0x17F for Unicode 'LATIN SMALL LETTER
-LONG S').  So if '\C{s}' is used while the lexatom size is setup to one byte,
-the result will exceed the numerical boundaries.
-
-.. describe:: \\TNot{R}
-
-   Matches the *tersest deviation* of ``R``.  This expression accepts when the
-   first character appears that lets wards off ``R`` from matching. 
-
-For example, ``\TNot{abc}`` matches on an incoming ``z`` immediately, because a
-lexeme starting with ``z`` may never match ``abc``. When a sequence starts with
-``ab``, then ``\TNot{abc}`` matches only, if ``ab`` is followed by something
-different from ``c``. So, ``abz`` is a lexeme matched by ``\TNot{abc}``. The
-symmetric equivalent to the tersest deviation operator is the *prolix*
-operator.
-
-.. describe:: \\Prolix{R}
-
-   Matches the set of all paths that can be walked inside ``R`` starting
-   from its initial state.
-
-For example, if ``R`` is ``"abc"``, then ``\\Prolix{R}`` matches ``a``, ``ab``,
-and ``abc``, because they are all paths that can be walked inside ``R``
-from its initial state without deviating from its graph.
-
-
-Shorthand and Macro Expansion
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Shorthands and macros can be expanded as follows.
-
-.. describe:: {NAME} 
-
-   the expansion of the shorthand "NAME" as defined in the ``define`` section
-   (see section :ref:`sec:top-level-configuration`).
-
-.. describe:: {MACRO ARG0 ARG1}
-
-   expands the macro ``MACRO`` and passes ``ARG0`` and ``ARG1`` as argments.
-
-.. note:: 
-
-   The brackets for pattern substituion and the brackets required for framing
-   a command are not the same--both need to be specified. E.g.  to reverse
-   what has been defined as ``PATTERN`` it needs to to be written::
-
-                      \R{{PATTERN}} 
-
-   which reads from inside to outside: expand the pattern definition,
-   then reverse expanded pattern. 
-
-*Special DFAs*
-
-There are four DFAs which exist primarily as arithmetic or algebraic
-constructs. They are not necessarily considered to be useful for direct
-application.  They are the following:
-
-.. describe:: \\Nothing
-
-   matches solely the lexeme of zero-length. A lexer containing this pattern
-   will inavitably *stall* as it accepts without proceeding in the input stream.
-
-.. describe:: \\Empty
-
-   matches no lexeme at all. It does not accept any lexatom. A lexer containing
-   only this pattern will inavitably trigger a *match failure*.
-
-.. describe:: \\Universal
-
-   matches all possible lexemes, even the lexeme of zero length. A lexer with
-   this pattern will *consume the complete input stream* at once and ignore any
-   other pattern.
-
-.. describe:: \\Any
-
-   matches any possible lexatoms.
-
-Figure :ref:`fig-special-dfas` displays the state machines according to the 
-four DFAs.
-
-
-*Sanity*
-
-The previous paragraphs elaborated on the basic construction of DFAs. The
-result may be *admissible* and *inadmissible* for lexical analysis.  An
-*inadmissible* pattern has one ore more of the following properties.
-
-    * It matches the zero-length lexeme. This would make the lexer accept
-      without consuming any further lexatom from  the input stream, if no
-      other pattern matches. The lexer would *stall in the loop of 
-      accepting nothing*.
-
-    * There exists a state from where it matches on arbitrary repetitions of 
-      any lexatom. If this state is reached the complete input stream would
-      be consumed. Since the matching pattern is longer than any other,
-      *all other patterns were outrun and dominated*.
-
-Both issues would result in a unacceptable misbehavior. The former issue stops
-the consummation of the input stream and the program hangs. The latter results
-in the consummation of the complete input stream without producing anything
-meaningful.
-
-Any pattern which is not *inadmissible* in the above sense is *admissible* and
-vice versa.  Whenever an inadmissible pattern is detected, an error is
-reported.  To transform a pattern into a *sane* pattern the following command
-may be used.
-
-.. describe:: \\Sanitize{P}
-
-   Sanitizes a pattern with regards to two issues. First, it removes
-   acceptance of the zero-length lexeme. Second, it removes acceptance of
-   tails of infinite length and arbirtrary lexatoms. 
-     
-The command line option ``--language dot`` allows to print state machine
-graphs. It is advisable to print graphs for the sanitized state machine in
-order to see whether it conforms the expectations.
-
-Notably, the ``\Sanitize`` command cannot sanitize the two extremes of
-``\Nothing`` and ``\Universal``.  The former remains ``\Nothing`` and
-the later becomes ``\Nothing`` when the described removal of acceptances is
-performed. ``\Nothing`` is by definition inadmissible.
-
-*Summary on Basic Regular Expressions*
+Encoding
+^^^^^^^^
+
+That is,
+they are defined independently of how they are coded.  
+When
+such an elementary DFA is translated into a specific encoding, the result might
+actually be a DFA with more than two states.
+:numref:`fig:syntax-re-pure-and-encoded` shows a DFA for matching an Arabic
+number on character level (left) and encoded in UTF8, on lexatom level (right).
+
+
+By default, lexatoms consist of unicode numeric values corresponding to the
+given characters. This is appropriate as long as the data source is provided in
+Unicode (or ASCII), or if a converting lexatom loader is applied to convert
+towards unicode. On the other hand, the command line option ``--encoding``
+followed by an encoding name instructs Quex to generate a DFA that runs on
+numeric codes of a specific encoding. The list of possible encodings is
+listed with the command line option ``--encoding-list``.
+
+
+Summary
+^^^^^^^
 
 An elementary regular expression related to a state transition in a pattern
 matching DFA. It is the basic building block of any regular expression.
@@ -690,13 +346,6 @@ sections will further introduce sophisticated operations on DFAs as they are
 
 .. rubric:: Footnotes
 
-   [#f1] In particular, the following expressions are preferable over the POSIX
-         expressions in practical applications of a broader range: 
-         ``\P{ID_Start}`` for the character set with which identifiers start, 
-         ``\P{ID_Continue}`` for the character set on that identifiers continue, 
-         ``\P{Hex_Digit}`` for hexadecimal digits, ``\P{White_Space}`` for all 
-         kinds of whitespace, and ``\G{Nd}`` for numbers.
-
    [#f1b] The form *lexatom is element of set* can be interpreted as the
           results of an *alternative* (logical or) composition of multiple *lexatom
           equals value* conditions. This seems to be more complex, at first sight. 
@@ -705,6 +354,13 @@ sections will further introduce sophisticated operations on DFAs as they are
           requires one is-element operation of a *lexatom* with a *lexatom set*.
           On an operational level, the complexity is the same. The latter, though,
           has expressive advantages.
+
+   [#f1] In particular, the following expressions are preferable over the POSIX
+         expressions in practical applications of a broader range: 
+         ``\P{ID_Start}`` for the character set with which identifiers start, 
+         ``\P{ID_Continue}`` for the character set on that identifiers continue, 
+         ``\P{Hex_Digit}`` for hexadecimal digits, ``\P{White_Space}`` for all 
+         kinds of whitespace, and ``\G{Nd}`` for numbers.
 
    [#f2] The algebra on character sets can be considered as a projection of
          the algebra on DFAs, which is discussed in section :ref:`sec_dfa_algebra`.

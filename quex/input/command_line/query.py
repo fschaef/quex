@@ -3,7 +3,7 @@
 #_______________________________________________________________________________
 import sys
 
-import quex.engine.misc.error                   as error
+import quex.engine.misc.error                   as     error
 from   quex.engine.misc.unistream               import UniStream
 from   quex.engine.misc.tools                   import quex_chr
 from   quex.engine.misc.interval_handling       import NumberSet, Interval
@@ -11,9 +11,9 @@ from   quex.engine.codec_db.unicode.parser      import ucs_property_db
 
 from   quex.input.regular_expression.exception  import RegularExpressionException
 
-import quex.input.regular_expression.core       as regular_expression
+import quex.input.regular_expression.core       as     regular_expression
 from   quex.DEFINITIONS                         import QUEX_VERSION 
-import quex.engine.codec_db.core                as codec_db
+import quex.engine.codec_db.core                as     codec_db
 
 from   quex.blackboard import setup as Setup
 
