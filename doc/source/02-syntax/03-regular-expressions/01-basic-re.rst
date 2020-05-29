@@ -9,15 +9,16 @@ _sec:syntax-re-elementary-regular-expressions:
 Elementary Regular Expressions
 ------------------------------
 
-An elementary regular expression describes a DFA, consisting of an initial
-state, an acceptance state and a condition for which the state transits from
-the former to the latter. Defining a transition condition as *lexatom equals
-value* results in a DFA such as on the left side of figure :numref:`fig:syntax-re-single-transition`.  
-A condition of the form *lexatom is element of set* permits one to combine
-the transitions of the right DFA of :numref:`fig:syntax-re-single-transition` 
-into a single transition [#f1b].  The first subsection introduces
-syntactic means to express conditions of *lexatom equals value*. The second
-part shows how to express conditions of *lexatoms is element of set*.
+An elementary regular expression describes an elementary DFA. An elementary DFA
+consisting of an initial state, an acceptance state and a condition for which
+the state transits from the former to the latter. Defining a transition
+condition as *lexatom equals value* results in a DFA such as on the left side
+of figure :numref:`fig:syntax-re-single-transition`.  A condition of the form
+*lexatom is element of set* permits one to combine the transitions of the right
+DFA of :numref:`fig:syntax-re-single-transition` into a single transition
+[#f1b].  The first subsection introduces syntactic means to express conditions
+of *lexatom equals value*. The second part shows how to express conditions of
+*lexatoms is element of set*.
 
 .. _fig:syntax-re-single-transition:
 
@@ -28,9 +29,9 @@ part shows how to express conditions of *lexatoms is element of set*.
    Elementary DFAs consisting of an initial state and an acceptance states. 
 
 Regular expressions describe DFAs in terms of characters and not in terms of
-lexatoms. The last subsection discusses cases where there is no direct correspondance
-between characters and lexatoms. 
-
+lexatoms. The last subsection discusses how elemetary regular expressions may
+result in non-trivial DFAs when a character cannot be mapped one-to-one into
+a lexatom. 
 
 Single Character Transition DFAs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -41,8 +42,8 @@ triggered by a single character are the following.
 .. describe:: x (a character in its UTF8 encoding)
 
    matches the character 'x', i.e. the code point that it represents.
-   Exceptions are characters which are used as syntactic operators--such as
-    ``.``, ``[``, and  ``]``. 
+   Characters which are syntactic operators--such as ``.``, ``[``, and  ``]`` 
+   cannot be specified that way. 
 
    The input encoding of lexical analyzer description files is UTF8. Something
    referred here as a character must appear in the raw file as the according
@@ -129,24 +130,31 @@ triggered by a single character are the following.
 
    represents the value 0x1D11E representing the musical symbol 𝄞.
 
+Character Set Transition DFAs
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This corresponds to the right DFA in
-:numref:`fig:syntax-re-single-transition`. This corresponds to a trigger
-condition of the form *lexatom equals value*. A broader definition of a trigger
-condition has the form *lexatom is element of set*. With this definition the
-right DFA in :numref:`fig:syntax-re-single-transition` could be drawn with with a
-single transition, too, instead of three transitions on each lexatom [#f1b].
-Accordingly, transitions on lexatom sets are the subject of the second part of
-this section.
+To this point, only those elementary DFAs have been describe with a transition
+condition of the form *lexatom equals value*. This section describes regular
+expressions matching any lexatom of a set. That is, the according elementary
+DFA has transition conditions of the form *lexatom is element of set*. Character
+sets can be specified in the following ways.
 
-In the tradition of lex/flex, Quex provides the ``.`` character set definition.
+    * Syntactic operator, namely ``.``\ .
 
-.. describe:: . 
+    * Definitions bracketed in ``[`` and ``]``.
 
-   matches all characters except newline (code point 0x0A). 
+    * Queries such as in ``\G{...}``.
 
-Then, there are character set descriptions bracketed in single ``[`` and ``]``
-brackets.
+    * Operations bracketed in ``[:`` and ``:]``.
+
+
+The ``.`` defines a character set consisting of all characters except newline 
+(code point 0x0A). This operator is rooted in tradition of lex/flex. Since its
+appearance does not suggest what it actually does, it is probably better avoided
+in favor of explicit definitions.
+
+Sets can be described in terms of a list of their elements inside a 
+range in square brackets.
 
 .. describe:: [xyz]
 
@@ -162,8 +170,8 @@ brackets.
    points of the first and the last character--both borders included.  Sorting
    orders are therefore irrelevant.  ``j-o`` is equivalent to ``jklmno``. 
 
-The two aforementioned expression types may occur multiple times and mixed in
-between one bracket pair. For example, the expression ``[A-Za-z0-9_]`` matches all lower and
+Lists of characters and ranges may occur together and multiple times inside
+one square bracket pair. For example, the expression ``[A-Za-z0-9_]`` matches all lower and
 uppercase letters, all numbers and the underscore ``_``.
 
 .. describe:: [^ ...]
@@ -172,40 +180,51 @@ uppercase letters, all numbers and the underscore ``_``.
    The ``^`` signalizes *negation* in this context.  For example ``[^ \t\n]``
    matches anything but space, tabulator, and newline.  
 
+Character sets can also be defined as the result of queries. During the
+discussion of single character DFAs, the ``\N{...}`` has been introduced
+which provided the single character of a given name from the Unicode
+database. Further, properties and encodings may be queried by the following
+means.
+
 .. describe:: \\P{ Unicode Property Expression }
 
    the set of characters for which the `Unicode Property Expression` holds.
-   The ``Name`` property can be accessed more briefly with the ``\N`` command,
-   as mentioned before. 
+
+Property expressions have the form ``property-name=value``. For example,::
+
+   \P{Name=MUSICAL SYMBOL G CLEF}
+
+delivers a set of characters containing the single element 𝄞. The operation
+``\N{}``, as mentioned before, is actually a shorthand for quering the property
+``Name``,
 
 .. describe:: \\G{ X }
 
-   the code of the character with the given *General Category*. This is 
-   a shortcut for ``\P{General_Category=X}``. Note, that these expressions 
-   cannot be used inside quoted strings. For possible settings of the 
-   ``General_Category`` property, see section :ref:`sec-formal-unicode-properties`.
+   the set of characters withing a specific Unicode *General Category*. This is 
+   a shortcut for ``\P{General_Category=X}``. 
+
+Possible settings for ``\P{}`` and ``\G{}`` are provided in section
+:ref:`sec-formal-unicode-properties`. 
 
 .. describe:: \\E{ Encoding Name }
 
   the subset of Unicode characters which is covered by the given encoding.
-  Using this is particularly helpful to cut out uncovered characters when a
-  encoding engine is used (see :ref:`sec:engine-encoding`).
 
-For details about Unicode code tables consider the standard :ref:`Unicode50`.
-Appendix :ref:`sec:ucs-properties` gives an overview over the Unicode property
-system. [#f2]_. 
+Using this is particularly helpful to filter characters from a specific
+encoding. ``\E{iso8859_9}``, for example consists of all characters provided
+by ISO8859-9 (8bit encoding for Turkish). None of the query expressions
+can be used in quotes, since they result in character sets and not in characters.
 
-Character Set Operations
-^^^^^^^^^^^^^^^^^^^^^^^^
+Queries are a special type of operation. In general, character set operations
+are bracketted by ``[:`` and ``:]``.
 
 .. describe:: [: OP :]
 
    matches a set of characters that result from a character set operation
-   ``OP``. In particular ``[:alnum:]``, ``[:alpha:]`` and the like provide
-   character sets as defined as POSIX bracket expressions.
-
-Character set operations query, select, filter and or combine character ranges
-conveniently. The character set expression ``[:alpha:]``, for example, matches
+   ``OP``. 
+   
+Character set operations query, select, filter or combine character sets.
+The character set expression ``[:alpha:]``, for example, matches
 all Latin letters, i.e.  all Unicode code points from from `a` (0x61) to `z`
 (0x7a) and `A` (0x41) to `Z` (0x5A). It is part of the set of POSIX bracket
 expressions :ref:`Burns2001real` which are listed in
@@ -234,17 +253,18 @@ expressions :ref:`Burns2001real` which are listed in
 
 POSIX bracket expressions are only concerned with the ASCII subset of Unicode
 code points. This makes them impractical for a usage beyond the context of
-English.  More sophisticated property processing can be achieved by Unicode
-property expressions as explained in section :ref:`sec:ucs-properties` [#f1]_. 
+English. The query expressions ``\P{}`` and ``\G{}``, in contrast, provide 
+general solutions [#f1]_. 
 
 Bracket operations can also contain set algebraic expressions
 :cite:`Quine1969set` in terms of the operations ``union``, ``intersection``,
-and ``complement``, as well as the derived operation ``difference``.  Together
-with ``\Empty`` as the empty set and ``\Any`` as the universe set they constitute
-a set agebraic structure maintaining all fundamental laws of algebra: Commutativity,
-Associativity, Distributivity. For intersections and unions with the empty set and
-the universe set the rules of Identity and Complement apply.
-The set algebraic syntax is shown table :ref:`tab:syntax-re-character-set-operations`. 
+and ``complement``, as well as the derived operation ``difference``.
+Together with ``\Empty`` as the empty set and ``\Any`` as the universe set
+they constitute a set agebraic structure maintaining all fundamental laws
+of algebra: Commutativity, Associativity, Distributivity. For intersections
+and unions with the empty set and the universe set the rules of Identity
+and Complement apply.  The set algebraic syntax is shown table
+:ref:`tab:syntax-re-character-set-operations`. 
 
 .. _tab:syntax-re-character-set-operations:
 
