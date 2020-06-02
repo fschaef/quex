@@ -5,6 +5,7 @@ warning: no database file for property `NFD_Quick_Check'.
 warning: no database file for property `NFKC_Quick_Check'.
 warning: no database file for property `NFKD_Quick_Check'.
 warning: no database file for property `Bidi_Paired_Bracket_Type'.
+warning: no database file for property `Vertical_Orientation'.
 # Abbreviation, Name, Type
 AHex,                    ASCII_Hex_Digit,                    Binary
 Alpha,                   Alphabetic,                         Binary
@@ -24,7 +25,14 @@ DI,                      Default_Ignorable_Code_Point,       Binary
 Dash,                    Dash,                               Binary
 Dep,                     Deprecated,                         Binary
 Dia,                     Diacritic,                          Binary
+EBase,                   Emoji_Modifier_Base,                Binary,        <unsupported>
+EComp,                   Emoji_Component,                    Binary,        <unsupported>
+EMod,                    Emoji_Modifier,                     Binary,        <unsupported>
+EPres,                   Emoji_Presentation,                 Binary,        <unsupported>
+Emoji,                   Emoji,                              Binary,        <unsupported>
+EqUIdeo,                 Equivalent_Unified_Ideograph,       Miscellaneous, <unsupported>
 Ext,                     Extender,                           Binary
+ExtPict,                 Extended_Pictographic,              Binary,        <unsupported>
 FC_NFKC,                 FC_NFKC_Closure,                    String,        <unsupported>
 GCB,                     Grapheme_Cluster_Break,             Enumerated
 Gr_Base,                 Grapheme_Base,                      Binary
@@ -59,13 +67,15 @@ OIDS,                    Other_ID_Start,                     Binary
 OLower,                  Other_Lowercase,                    Binary
 OMath,                   Other_Math,                         Binary
 OUpper,                  Other_Uppercase,                    Binary
+PCM,                     Prepended_Concatenation_Mark,       Binary
 Pat_Syn,                 Pattern_Syntax,                     Binary
 Pat_WS,                  Pattern_White_Space,                Binary
 QMark,                   Quotation_Mark,                     Binary
+RI,                      Regional_Indicator,                 Binary
 Radical,                 Radical,                            Binary
 SB,                      Sentence_Break,                     Enumerated
 SD,                      Soft_Dotted,                        Binary
-STerm,                   STerm,                              Binary
+STerm,                   Sentence_Terminal,                  Binary
 Term,                    Terminal_Punctuation,               Binary
 UIdeo,                   Unified_Ideograph,                  Binary
 Upper,                   Uppercase,                          Binary
@@ -95,7 +105,9 @@ cjkIRG_JSource,          kIRG_JSource,                       Miscellaneous, <uns
 cjkIRG_KPSource,         kIRG_KPSource,                      Miscellaneous, <unsupported>
 cjkIRG_KSource,          kIRG_KSource,                       Miscellaneous, <unsupported>
 cjkIRG_MSource,          kIRG_MSource,                       Miscellaneous, <unsupported>
+cjkIRG_SSource,          kIRG_SSource,                       Miscellaneous, <unsupported>
 cjkIRG_TSource,          kIRG_TSource,                       Miscellaneous, <unsupported>
+cjkIRG_UKSource,         kIRG_UKSource,                      Miscellaneous, <unsupported>
 cjkIRG_USource,          kIRG_USource,                       Miscellaneous, <unsupported>
 cjkIRG_VSource,          kIRG_VSource,                       Miscellaneous, <unsupported>
 cjkOtherNumeric,         kOtherNumeric,                      Numeric,       <unsupported>
@@ -123,4 +135,5 @@ stc,                     Simple_Titlecase_Mapping,           String,        <uns
 suc,                     Simple_Uppercase_Mapping,           String,        <unsupported>
 tc,                      Titlecase_Mapping,                  String,        <unsupported>
 uc,                      Uppercase_Mapping,                  String,        <unsupported>
+vo,                      Vertical_Orientation,               Enumerated,    <unsupported>
 

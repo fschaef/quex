@@ -1,16 +1,16 @@
 ----------------------------------------------------------------------
 ARGS:  ['', '--set-by-property', 'Age']
 command line: Property 'Age' requires a value setting.
-command line: Possible Values: 1.1, 2.0, 2.1, 3.0, 3.1, 3.2, 4.0, 4.1, 5.0, 5.1, 5.2, 6.0, 6.1, 6.2, 6.3, 7.0, 8.0.
+command line: Possible Values: 1.1, 10.0, 11.0, 12.0, 12.1, 13.0, 2.0, 2.1, 3.0, 3.1, 3.2, 4.0, 4.1, 5.0, 5.1, 5.2, 6.0, 6.1, 6.2, 6.3, ... (3 more)
 
 command line: Property 'Age' requires a value setting.
-command line: Possible Values: 1.1, 2.0, 2.1, 3.0, 3.1, 3.2, 4.0, 4.1, 5.0, 5.1, 5.2, 6.0, 6.1, 6.2, 6.3, 7.0, 8.0.
+command line: Possible Values: 1.1, 10.0, 11.0, 12.0, 12.1, 13.0, 2.0, 2.1, 3.0, 3.1, 3.2, 4.0, 4.1, 5.0, 5.1, 5.2, 6.0, 6.1, 6.2, 6.3, ... (3 more)
 
 command line: Property 'Age' requires a value setting.
-command line: Possible Values: 1.1, 2.0, 2.1, 3.0, 3.1, 3.2, 4.0, 4.1, 5.0, 5.1, 5.2, 6.0, 6.1, 6.2, 6.3, 7.0, 8.0.
+command line: Possible Values: 1.1, 10.0, 11.0, 12.0, 12.1, 13.0, 2.0, 2.1, 3.0, 3.1, 3.2, 4.0, 4.1, 5.0, 5.1, 5.2, 6.0, 6.1, 6.2, 6.3, ... (3 more)
 
 command line: Property 'Age' requires a value setting.
-command line: Possible Values: 1.1, 2.0, 2.1, 3.0, 3.1, 3.2, 4.0, 4.1, 5.0, 5.1, 5.2, 6.0, 6.1, 6.2, 6.3, 7.0, 8.0.
+command line: Possible Values: 1.1, 10.0, 11.0, 12.0, 12.1, 13.0, 2.0, 2.1, 3.0, 3.1, 3.2, 4.0, 4.1, 5.0, 5.1, 5.2, 6.0, 6.1, 6.2, 6.3, ... (3 more)
 ----------------------------------------------------------------------
 ARGS:  ['', '--set-by-property', 'Script=Runic']
 Characters:
@@ -157,6 +157,8 @@ Characters:
 1D7E0: 𝟠 𝟡 𝟢 𝟣 𝟤 𝟥 𝟦 𝟧 𝟨 𝟩 𝟪 𝟫 𝟬 𝟭 𝟮 𝟯 𝟰 𝟱 𝟲 𝟳 𝟴 𝟵 𝟶 𝟷 𝟸 𝟹 𝟺 𝟻 𝟼 𝟽 𝟾 𝟿 
 ...
 1F100: 🄀 🄁 🄂 🄃 🄄 🄅 🄆 🄇 🄈 🄉 🄊 
+...
+1FBE0:                               🯰 🯱 🯲 🯳 🯴 🯵 🯶 🯷 🯸 🯹 
 
 Characters:
 
@@ -198,11 +200,15 @@ Characters:
 ...
 1F100: 1F100 1F101 1F102 1F103 1F104 1F105 1F106 1F107 
 1F108: 1F108 1F109 1F10A 
+...
+1FBF0: 1FBF0 1FBF1 1FBF2 1FBF3 1FBF4 1FBF5 1FBF6 1FBF7 
+1FBF8: 1FBF8 1FBF9 
 
 Characters:
 
 [0030-0039], [00B2-00B3], [00B9], [06F0-06F9], [2070], [2074-2079], 
 [2080-2089], [2488-249B], [FF10-FF19], [102E1-102FB], [1D7CE-1D7FF], [1F100-1F10A], 
+[1FBF0-1FBF9], 
 
 
 Characters:
@@ -365,6 +371,16 @@ Characters:
 01F108: DIGIT_SEVEN_COMMA
 01F109: DIGIT_EIGHT_COMMA
 01F10A: DIGIT_NINE_COMMA
+01FBF0: SEGMENTED_DIGIT_ZERO
+01FBF1: SEGMENTED_DIGIT_ONE
+01FBF2: SEGMENTED_DIGIT_TWO
+01FBF3: SEGMENTED_DIGIT_THREE
+01FBF4: SEGMENTED_DIGIT_FOUR
+01FBF5: SEGMENTED_DIGIT_FIVE
+01FBF6: SEGMENTED_DIGIT_SIX
+01FBF7: SEGMENTED_DIGIT_SEVEN
+01FBF8: SEGMENTED_DIGIT_EIGHT
+01FBF9: SEGMENTED_DIGIT_NINE
 
 ----------------------------------------------------------------------
 ARGS:  ['', '--set-by-property', 'ASCII_Hex_Digit']
