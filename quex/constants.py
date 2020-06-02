@@ -6,7 +6,7 @@ from enum import auto
 
 INTEGER_MAX = 0x7fffffff
 
-DEFINE_SECTION_COMMAND_SET = set(["\\macro", "\\plot", "\\run"])
+DEFINE_SECTION_COMMAND_SET = set(["\\macro", "\\plot", "\\run", "\\lexemes"])
 
 # E_Border's speed is critical for performance of NFA to DFA conversion.
 # => implement as a class different from 'QuexEnum'

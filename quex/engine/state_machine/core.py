@@ -11,7 +11,8 @@ from   quex.engine.state_machine.state.single_entry import SeAccept
 from   quex.input.code.base                         import SourceRef_VOID
 
 from   quex.engine.misc.tree_walker  import TreeWalker, TreeIterator
-from   quex.engine.misc.tools  import typed, flatten
+from   quex.engine.misc.tools  import typed, flatten, \
+                                      iterator_N_slots_with_setting_db
 from   quex.constants          import E_IncidenceIDs, \
                                       E_AcceptanceCondition, \
                                       E_StateIndices, \
@@ -602,6 +603,48 @@ class DFA(object):
         if state.is_acceptance(): return sequence
         else:                     return None
 
+    def iterable_NumberSetSequences(self, max_loop_n=1):
+        for path in [p for p in self.iterable_paths(max_loop_n)]:
+            yield [step[1] for step in path[1:]]
+
+    def iterable_lexemes(self, max_loop_n=1):
+        for number_set_sequence in self.iterable_NumberSetSequences(max_loop_n):
+            for number_sequence in NumberSetSequence_to_NumberSequences(number_set_sequence):
+                yield number_sequence
+
+    def iterable_paths(self, MaxLoopN):
+        class PathsFinder(TreeIterator):
+            def __init__(self, Dfa, MaxLoopN):
+                self.dfa             = Dfa
+                self.path            = []
+                self.done_on_path_db = defaultdict(int)
+                self.max_loop_n      = MaxLoopN
+                TreeIterator.__init__(self)
+
+            def on_enter(self, Node):
+                from_si, character_set = Node
+                self.path.append((from_si, character_set))
+                self.done_on_path_db[from_si] += 1
+
+                harvest       = []
+                if self.dfa.states[from_si].is_acceptance():
+                    harvest.append(copy(self.path))
+
+                sub_node_list = []
+                for target_si, character_set in self.dfa.states[from_si].target_map:
+                    if self.done_on_path_db[target_si] <= self.max_loop_n:
+                        sub_node_list.append((target_si, character_set))
+
+                return sub_node_list, harvest
+
+            def on_finished(self, Node):
+                si, cs = self.path.pop()
+                self.done_on_path_db[si] -= 1
+
+        path_finder = PathsFinder(self, MaxLoopN)
+        for path in path_finder.do((self.init_state_index, None)):
+            yield path
+
     def get_number_set(self):
         """Returns a number set that represents the state machine.
         If the state machine cannot be represented by a plain NumberSet,
@@ -1065,39 +1108,6 @@ class DFA(object):
         for state in list(self.states.values()): 
             state.single_entry.delete_dominated()
 
-    def iterable_paths(self, MaxLoopN):
-        class PathsFinder(TreeIterator):
-            def __init__(self, Dfa, MaxLoopN):
-                self.dfa             = Dfa
-                self.path            = []
-                self.done_on_path_db = defaultdict(int)
-                self.max_loop_n      = MaxLoopN
-                TreeIterator.__init__(self)
-
-            def on_enter(self, Node):
-                from_si, character_set = Node
-                self.path.append((from_si, character_set))
-                self.done_on_path_db[from_si] += 1
-
-                harvest       = []
-                if self.dfa.states[from_si].is_acceptance():
-                    harvest.append(copy(self.path))
-
-                sub_node_list = []
-                for target_si, character_set in self.dfa.states[from_si].target_map:
-                    if self.done_on_path_db[target_si] <= self.max_loop_n:
-                        sub_node_list.append((target_si, character_set))
-
-                return sub_node_list, harvest
-
-            def on_finished(self, Node):
-                si, cs = self.path.pop()
-                self.done_on_path_db[si] -= 1
-
-        path_finder = PathsFinder(self, MaxLoopN)
-        for path in path_finder.do((self.init_state_index, None)):
-            yield path
-
     @typed(Sequence=list)
     def apply_sequence(self, Sequence, StopAtBadLexatomF=True):
         """RETURNS: Resulting target state if 'Sequence' is applied on 
@@ -1186,4 +1196,51 @@ class DFA(object):
         searcher.do(self.init_state_index)
         return searcher.found_cycle_f
 
+def NumberSetSequence_to_NumberSequences(NumberSetSequence):
+    """Takes a sequence of NumberSet objects. Each NumberSet corresponds
+    to possible numbers at the position where it occurs. Alls possible
+    combination of numbers are, then, expanded. Finally the result is
+    a list of number sequences which are possible for the given NumberSet
+    sequence.
 
+    YIELD:   number sequence
+
+    EXAMPLE: [0,1], [5,6,7], [10]
+
+             yield 0, 5, 10
+             yield 0, 6, 10
+             yield 0, 7, 10
+             yield 1, 5, 10
+             yield 1, 6, 10
+             yield 1, 7, 10
+
+    """
+    def _one_or_None(step):
+        if step.has_size_one(): return step.get_the_only_element()
+        else:                   return None
+
+    def _plug(PlugPositions, PlugSettings, NumberSequence):
+        result = list(NumberSequence) # Clone number sequence
+        for i, value in zip(PlugPositions, PlugSettings):
+            result[i] = value
+        return result
+
+    number_sequence = [ _one_or_None(step) for step in NumberSetSequence ]
+    if None not in number_sequence:
+        # If all elements of the sequence are of 'size = one number', then
+        # then nothing has to be expanded.
+        yield number_sequence
+        return
+
+    # Positions where there is more than one alternative, because
+    # the NumberSet's size is greater than 1.
+    plug_positions = [
+        i for i, step in enumerate(number_sequence) if step is None
+    ]
+    plug_setting_db = [
+        NumberSetSequence[i].get_number_list() for i in plug_positions
+    ]
+    for plug_settings in iterator_N_slots_with_setting_db(plug_setting_db):
+        # Plug the number settings into the 'open' positions of the 
+        # lexatom sequence
+        yield _plug(plug_positions, plug_settings, number_sequence)

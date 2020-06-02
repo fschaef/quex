@@ -1,0 +1,184 @@
+lexemes-command.qx:4: lexemes for '{P}' (max loops=0, sets=False)
+lexemes-command.qx:4:  
+lexemes-command.qx:4: a, a
+lexemes-command.qx:4: b, a
+lexemes-command.qx:4: a, b
+lexemes-command.qx:4: b, b
+lexemes-command.qx:4: a, a, a
+lexemes-command.qx:4: b, a, a
+lexemes-command.qx:4: a, b, a
+lexemes-command.qx:4: b, b, a
+lexemes-command.qx:4: a, a, b
+lexemes-command.qx:4: b, a, b
+lexemes-command.qx:4: a, b, b
+lexemes-command.qx:4: b, b, b
+lexemes-command.qx:4:  
+lexemes-command.qx:4: lexemes <terminated>
+lexemes-command.qx:5: lexemes for '{P}' (max loops=1, sets=False)
+lexemes-command.qx:5:  
+lexemes-command.qx:5: a, a
+lexemes-command.qx:5: b, a
+lexemes-command.qx:5: a, b
+lexemes-command.qx:5: b, b
+lexemes-command.qx:5: a, a, a
+lexemes-command.qx:5: b, a, a
+lexemes-command.qx:5: a, b, a
+lexemes-command.qx:5: b, b, a
+lexemes-command.qx:5: a, a, b
+lexemes-command.qx:5: b, a, b
+lexemes-command.qx:5: a, b, b
+lexemes-command.qx:5: b, b, b
+lexemes-command.qx:5:  
+lexemes-command.qx:5: lexemes <terminated>
+lexemes-command.qx:6: lexemes for '{P}' (max loops=1, sets=False)
+lexemes-command.qx:6:  
+lexemes-command.qx:6: 0061, 0061
+lexemes-command.qx:6: 0062, 0061
+lexemes-command.qx:6: 0061, 0062
+lexemes-command.qx:6: 0062, 0062
+lexemes-command.qx:6: 0061, 0061, 0061
+lexemes-command.qx:6: 0062, 0061, 0061
+lexemes-command.qx:6: 0061, 0062, 0061
+lexemes-command.qx:6: 0062, 0062, 0061
+lexemes-command.qx:6: 0061, 0061, 0062
+lexemes-command.qx:6: 0062, 0061, 0062
+lexemes-command.qx:6: 0061, 0062, 0062
+lexemes-command.qx:6: 0062, 0062, 0062
+lexemes-command.qx:6:  
+lexemes-command.qx:6: lexemes <terminated>
+lexemes-command.qx:7: lexemes for '{P}' (max loops=1, sets=False)
+lexemes-command.qx:7:  
+lexemes-command.qx:7: 97, 97
+lexemes-command.qx:7: 98, 97
+lexemes-command.qx:7: 97, 98
+lexemes-command.qx:7: 98, 98
+lexemes-command.qx:7: 97, 97, 97
+lexemes-command.qx:7: 98, 97, 97
+lexemes-command.qx:7: 97, 98, 97
+lexemes-command.qx:7: 98, 98, 97
+lexemes-command.qx:7: 97, 97, 98
+lexemes-command.qx:7: 98, 97, 98
+lexemes-command.qx:7: 97, 98, 98
+lexemes-command.qx:7: 98, 98, 98
+lexemes-command.qx:7:  
+lexemes-command.qx:7: lexemes <terminated>
+lexemes-command.qx:8: lexemes for '{P}' (max loops=1, sets=True)
+lexemes-command.qx:8:  
+lexemes-command.qx:8: {[a, b]}, {[a, b]}
+lexemes-command.qx:8: {[a, b]}, {[a, b]}, {[a, b]}
+lexemes-command.qx:8:  
+lexemes-command.qx:8: lexemes <terminated>
+lexemes-command.qx:9: lexemes for '{P}' (max loops=1, sets=True)
+lexemes-command.qx:9:  
+lexemes-command.qx:9: {[0061, 0062]}, {[0061, 0062]}
+lexemes-command.qx:9: {[0061, 0062]}, {[0061, 0062]}, {[0061, 0062]}
+lexemes-command.qx:9:  
+lexemes-command.qx:9: lexemes <terminated>
+lexemes-command.qx:10: lexemes for '{P}' (max loops=1, sets=True)
+lexemes-command.qx:10:  
+lexemes-command.qx:10: {[97, 98]}, {[97, 98]}
+lexemes-command.qx:10: {[97, 98]}, {[97, 98]}, {[97, 98]}
+lexemes-command.qx:10:  
+lexemes-command.qx:10: lexemes <terminated>
+lexemes-command.qx:13: lexemes for '{Q}' (max loops=0, sets=False)
+lexemes-command.qx:13:  
+lexemes-command.qx:13:  
+lexemes-command.qx:13: lexemes <terminated>
+lexemes-command.qx:14: lexemes for '{Q}' (max loops=1, sets=False)
+lexemes-command.qx:14:  
+lexemes-command.qx:14: a
+lexemes-command.qx:14: b
+lexemes-command.qx:14:  
+lexemes-command.qx:14: lexemes <terminated>
+lexemes-command.qx:15: lexemes for '{Q}' (max loops=2, sets=False)
+lexemes-command.qx:15:  
+lexemes-command.qx:15: a
+lexemes-command.qx:15: b
+lexemes-command.qx:15: a, a
+lexemes-command.qx:15: b, a
+lexemes-command.qx:15: a, b
+lexemes-command.qx:15: b, b
+lexemes-command.qx:15:  
+lexemes-command.qx:15: lexemes <terminated>
+lexemes-command.qx:16: lexemes for '{Q}' (max loops=3, sets=False)
+lexemes-command.qx:16:  
+lexemes-command.qx:16: a
+lexemes-command.qx:16: b
+lexemes-command.qx:16: a, a
+lexemes-command.qx:16: b, a
+lexemes-command.qx:16: a, b
+lexemes-command.qx:16: b, b
+lexemes-command.qx:16: a, a, a
+lexemes-command.qx:16: b, a, a
+lexemes-command.qx:16: a, b, a
+lexemes-command.qx:16: b, b, a
+lexemes-command.qx:16: a, a, b
+lexemes-command.qx:16: b, a, b
+lexemes-command.qx:16: a, b, b
+lexemes-command.qx:16: b, b, b
+lexemes-command.qx:16:  
+lexemes-command.qx:16: lexemes <terminated>
+lexemes-command.qx:17: lexemes for '{Q}' (max loops=4, sets=False)
+lexemes-command.qx:17:  
+lexemes-command.qx:17: a
+lexemes-command.qx:17: b
+lexemes-command.qx:17: a, a
+lexemes-command.qx:17: b, a
+lexemes-command.qx:17: a, b
+lexemes-command.qx:17: b, b
+lexemes-command.qx:17: a, a, a
+lexemes-command.qx:17: b, a, a
+lexemes-command.qx:17: a, b, a
+lexemes-command.qx:17: b, b, a
+lexemes-command.qx:17: a, a, b
+lexemes-command.qx:17: b, a, b
+lexemes-command.qx:17: a, b, b
+lexemes-command.qx:17: b, b, b
+lexemes-command.qx:17: a, a, a, a
+lexemes-command.qx:17: b, a, a, a
+lexemes-command.qx:17: a, b, a, a
+lexemes-command.qx:17: b, b, a, a
+lexemes-command.qx:17: a, a, b, a
+lexemes-command.qx:17: b, a, b, a
+lexemes-command.qx:17: a, b, b, a
+lexemes-command.qx:17: b, b, b, a
+lexemes-command.qx:17: a, a, a, b
+lexemes-command.qx:17: b, a, a, b
+lexemes-command.qx:17: a, b, a, b
+lexemes-command.qx:17: b, b, a, b
+lexemes-command.qx:17: a, a, b, b
+lexemes-command.qx:17: b, a, b, b
+lexemes-command.qx:17: a, b, b, b
+lexemes-command.qx:17: b, b, b, b
+lexemes-command.qx:17:  
+lexemes-command.qx:17: lexemes <terminated>
+lexemes-command.qx:18: lexemes for '{Q}' (max loops=0, sets=True)
+lexemes-command.qx:18:  
+lexemes-command.qx:18:  
+lexemes-command.qx:18: lexemes <terminated>
+lexemes-command.qx:19: lexemes for '{Q}' (max loops=1, sets=True)
+lexemes-command.qx:19:  
+lexemes-command.qx:19: {[a, b]}
+lexemes-command.qx:19:  
+lexemes-command.qx:19: lexemes <terminated>
+lexemes-command.qx:20: lexemes for '{Q}' (max loops=2, sets=True)
+lexemes-command.qx:20:  
+lexemes-command.qx:20: {[a, b]}
+lexemes-command.qx:20: {[a, b]}, {[a, b]}
+lexemes-command.qx:20:  
+lexemes-command.qx:20: lexemes <terminated>
+lexemes-command.qx:21: lexemes for '{Q}' (max loops=3, sets=True)
+lexemes-command.qx:21:  
+lexemes-command.qx:21: {[a, b]}
+lexemes-command.qx:21: {[a, b]}, {[a, b]}
+lexemes-command.qx:21: {[a, b]}, {[a, b]}, {[a, b]}
+lexemes-command.qx:21:  
+lexemes-command.qx:21: lexemes <terminated>
+lexemes-command.qx:22: lexemes for '{Q}' (max loops=4, sets=True)
+lexemes-command.qx:22:  
+lexemes-command.qx:22: {[a, b]}
+lexemes-command.qx:22: {[a, b]}, {[a, b]}
+lexemes-command.qx:22: {[a, b]}, {[a, b]}, {[a, b]}
+lexemes-command.qx:22: {[a, b]}, {[a, b]}, {[a, b]}, {[a, b]}
+lexemes-command.qx:22:  
+lexemes-command.qx:22: lexemes <terminated>

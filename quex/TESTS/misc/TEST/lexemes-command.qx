@@ -1,0 +1,25 @@
+
+define {
+   P             [ab]{2,3}
+   \lexemes      {P} 
+   \lexemes(c)   {P} 
+   \lexemes(h)   {P} 
+   \lexemes(d)   {P} 
+   \lexemes(sc)  {P} 
+   \lexemes(sh)  {P} 
+   \lexemes(sd)  {P} 
+
+   Q             [ab]*
+   \lexemes(1)   {Q} 
+   \lexemes(2)   {Q} 
+   \lexemes(3)   {Q} 
+   \lexemes(4)   {Q} 
+   \lexemes(5)   {Q} 
+   \lexemes(1s)  {Q} 
+   \lexemes(2s)  {Q} 
+   \lexemes(3s)  {Q} 
+   \lexemes(4s)  {Q} 
+   \lexemes(5s)  {Q} 
+}
+
+mode X { keyword_list (i) { X } }

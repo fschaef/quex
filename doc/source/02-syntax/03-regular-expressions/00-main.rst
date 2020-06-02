@@ -22,6 +22,9 @@ define patterns in DNA and RNA.
    
     01-basic-re.rst
     02-character-sets.rst
+    03-composition.rst
+    04-modifications.rst
+    05-edit-distance.rst
     03-unicode-properties.rst
     04-context.rst
     05-edit-distance.rst

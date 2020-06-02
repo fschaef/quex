@@ -1,10 +1,11 @@
-# DerivedJoiningGroup-8.0.0.txt
-# Date: 2015-02-13, 13:47:12 GMT [MD]
+# DerivedJoiningGroup-13.0.0.txt
+# Date: 2019-09-08, 23:31:07 GMT
+# © 2019 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use, see http://www.unicode.org/terms_of_use.html
 #
 # Unicode Character Database
-# Copyright (c) 1991-2015 Unicode, Inc.
-# For terms of use, see http://www.unicode.org/terms_of_use.html
-# For documentation, see http://www.unicode.org/reports/tr44/
+#   For documentation, see http://www.unicode.org/reports/tr44/
 
 # ================================================
 
@@ -22,8 +23,9 @@
 06FC          ; Ain # Lo       ARABIC LETTER GHAIN WITH DOT BELOW
 075D..075F    ; Ain # Lo   [3] ARABIC LETTER AIN WITH TWO DOTS ABOVE..ARABIC LETTER AIN WITH TWO DOTS VERTICALLY ABOVE
 08B3          ; Ain # Lo       ARABIC LETTER AIN WITH THREE DOTS BELOW
+08C3          ; Ain # Lo       ARABIC LETTER GHAIN WITH THREE DOTS ABOVE
 
-# Total code points: 8
+# Total code points: 9
 
 # ================================================
 
@@ -50,8 +52,10 @@
 0679..0680    ; Beh # Lo   [8] ARABIC LETTER TTEH..ARABIC LETTER BEHEH
 0750..0756    ; Beh # Lo   [7] ARABIC LETTER BEH WITH THREE DOTS HORIZONTALLY BELOW..ARABIC LETTER BEH WITH SMALL V
 08A0..08A1    ; Beh # Lo   [2] ARABIC LETTER BEH WITH SMALL V BELOW..ARABIC LETTER BEH WITH HAMZA ABOVE
+08B6..08B8    ; Beh # Lo   [3] ARABIC LETTER BEH WITH SMALL MEEM ABOVE..ARABIC LETTER TEH WITH SMALL TEH ABOVE
+08BE..08C0    ; Beh # Lo   [3] ARABIC LETTER PEH WITH SMALL V..ARABIC LETTER TTEH WITH SMALL V
 
-# Total code points: 21
+# Total code points: 27
 
 # ================================================
 
@@ -107,8 +111,9 @@
 06AF..06B4    ; Gaf # Lo   [6] ARABIC LETTER GAF..ARABIC LETTER GAF WITH THREE DOTS ABOVE
 0762..0764    ; Gaf # Lo   [3] ARABIC LETTER KEHEH WITH DOT ABOVE..ARABIC LETTER KEHEH WITH THREE DOTS POINTING UPWARDS BELOW
 08B0          ; Gaf # Lo       ARABIC LETTER GAF WITH INVERTED STROKE
+08C2          ; Gaf # Lo       ARABIC LETTER KEHEH WITH SMALL V
 
-# Total code points: 14
+# Total code points: 15
 
 # ================================================
 
@@ -127,8 +132,10 @@
 0772          ; Hah # Lo       ARABIC LETTER HAH WITH SMALL ARABIC LETTER TAH ABOVE
 077C          ; Hah # Lo       ARABIC LETTER HAH WITH EXTENDED ARABIC-INDIC DIGIT FOUR BELOW
 08A2          ; Hah # Lo       ARABIC LETTER JEEM WITH TWO DOTS ABOVE
+08C1          ; Hah # Lo       ARABIC LETTER TCHEH WITH SMALL V
+08C5..08C6    ; Hah # Lo   [2] ARABIC LETTER JEEM WITH THREE DOTS ABOVE..ARABIC LETTER JEEM WITH THREE DOTS BELOW
 
-# Total code points: 18
+# Total code points: 21
 
 # ================================================
 
@@ -188,8 +195,9 @@
 06B5..06B8    ; Lam # Lo   [4] ARABIC LETTER LAM WITH SMALL V..ARABIC LETTER LAM WITH THREE DOTS BELOW
 076A          ; Lam # Lo       ARABIC LETTER LAM WITH BAR
 08A6          ; Lam # Lo       ARABIC LETTER LAM WITH DOUBLE BAR
+08C7          ; Lam # Lo       ARABIC LETTER LAM WITH SMALL ARABIC LETTER TAH ABOVE
 
-# Total code points: 7
+# Total code points: 8
 
 # ================================================
 
@@ -256,8 +264,9 @@
 0771          ; Reh # Lo       ARABIC LETTER REH WITH SMALL ARABIC LETTER TAH AND TWO DOTS
 08AA          ; Reh # Lo       ARABIC LETTER REH WITH LOOP
 08B2          ; Reh # Lo       ARABIC LETTER ZAIN WITH INVERTED V ABOVE
+08B9          ; Reh # Lo       ARABIC LETTER REH WITH SMALL NOON ABOVE
 
-# Total code points: 18
+# Total code points: 19
 
 # ================================================
 
@@ -365,8 +374,9 @@
 06D0..06D1    ; Yeh # Lo   [2] ARABIC LETTER E..ARABIC LETTER YEH WITH THREE DOTS BELOW
 0777          ; Yeh # Lo       ARABIC LETTER FARSI YEH WITH EXTENDED ARABIC-INDIC DIGIT FOUR BELOW
 08A8..08A9    ; Yeh # Lo   [2] ARABIC LETTER YEH WITH TWO DOTS BELOW AND HAMZA ABOVE..ARABIC LETTER YEH WITH TWO DOTS BELOW AND DOT ABOVE
+08BA          ; Yeh # Lo       ARABIC LETTER YEH WITH TWO DOTS BELOW AND SMALL NOON ABOVE
 
-# Total code points: 10
+# Total code points: 11
 
 # ================================================
 
@@ -610,5 +620,107 @@
 10AC9..10ACA  ; Manichaean_Zayin # Lo   [2] MANICHAEAN LETTER ZAYIN..MANICHAEAN LETTER ZHAYIN
 
 # Total code points: 2
+
+# ================================================
+
+08BB          ; African_Feh # Lo       ARABIC LETTER AFRICAN FEH
+
+# Total code points: 1
+
+# ================================================
+
+08BC          ; African_Qaf # Lo       ARABIC LETTER AFRICAN QAF
+08C4          ; African_Qaf # Lo       ARABIC LETTER AFRICAN QAF WITH THREE DOTS ABOVE
+
+# Total code points: 2
+
+# ================================================
+
+08BD          ; African_Noon # Lo       ARABIC LETTER AFRICAN NOON
+
+# Total code points: 1
+
+# ================================================
+
+0860          ; Malayalam_Nga # Lo       SYRIAC LETTER MALAYALAM NGA
+
+# Total code points: 1
+
+# ================================================
+
+0861          ; Malayalam_Ja # Lo       SYRIAC LETTER MALAYALAM JA
+
+# Total code points: 1
+
+# ================================================
+
+0862          ; Malayalam_Nya # Lo       SYRIAC LETTER MALAYALAM NYA
+
+# Total code points: 1
+
+# ================================================
+
+0863          ; Malayalam_Tta # Lo       SYRIAC LETTER MALAYALAM TTA
+
+# Total code points: 1
+
+# ================================================
+
+0864          ; Malayalam_Nna # Lo       SYRIAC LETTER MALAYALAM NNA
+
+# Total code points: 1
+
+# ================================================
+
+0865          ; Malayalam_Nnna # Lo       SYRIAC LETTER MALAYALAM NNNA
+
+# Total code points: 1
+
+# ================================================
+
+0866          ; Malayalam_Bha # Lo       SYRIAC LETTER MALAYALAM BHA
+
+# Total code points: 1
+
+# ================================================
+
+0867          ; Malayalam_Ra # Lo       SYRIAC LETTER MALAYALAM RA
+
+# Total code points: 1
+
+# ================================================
+
+0868          ; Malayalam_Lla # Lo       SYRIAC LETTER MALAYALAM LLA
+
+# Total code points: 1
+
+# ================================================
+
+0869          ; Malayalam_Llla # Lo       SYRIAC LETTER MALAYALAM LLLA
+
+# Total code points: 1
+
+# ================================================
+
+086A          ; Malayalam_Ssa # Lo       SYRIAC LETTER MALAYALAM SSA
+
+# Total code points: 1
+
+# ================================================
+
+10D02         ; Hanifi_Rohingya_Pa # Lo       HANIFI ROHINGYA LETTER PA
+10D09         ; Hanifi_Rohingya_Pa # Lo       HANIFI ROHINGYA LETTER FA
+10D1C         ; Hanifi_Rohingya_Pa # Lo       HANIFI ROHINGYA LETTER VA
+
+# Total code points: 3
+
+# ================================================
+
+10D19         ; Hanifi_Rohingya_Kinna_Ya # Lo       HANIFI ROHINGYA LETTER KINNA YA
+10D1E         ; Hanifi_Rohingya_Kinna_Ya # Lo       HANIFI ROHINGYA VOWEL I
+10D20         ; Hanifi_Rohingya_Kinna_Ya # Lo       HANIFI ROHINGYA VOWEL E
+10D23         ; Hanifi_Rohingya_Kinna_Ya # Lo       HANIFI ROHINGYA MARK NA KHONNA
+
+# Total code points: 4
 
 # EOF

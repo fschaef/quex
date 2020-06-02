@@ -1,7 +1,7 @@
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
-from   quex.engine.misc.tools                   import iterator_N_slots_with_setting_db
+from   quex.engine.misc.tools                   import quex_chr
 import quex.engine.misc.error                   as     error
 from   quex.engine.misc.file_operations         import open_file_or_die
 from   quex.engine.misc.file_in                 import optional_flags, \
@@ -37,9 +37,10 @@ def parse(fh):
        only have one regular expression.
     """
     command_db = {
-        "\\macro": _parse_macro,
-        "\\plot":  _parse_plot,
-        "\\run":   _parse_run
+        "\\macro":   _parse_macro,
+        "\\plot":    _parse_plot,
+        "\\run":     _parse_run,
+        "\\lexemes": _parse_lexemes
     }
     assert set(command_db.keys()) == DEFINE_SECTION_COMMAND_SET
 
@@ -61,9 +62,7 @@ def parse(fh):
 
         if name is None: continue
 
-        ## print "#DONE"
         blackboard.shorthand_db[name] = value
-        ## print "#shorthand_db:", id(shorthand_db), shorthand_db
 
 def _parse_plot(fh):
     PatternDict = blackboard.shorthand_db
@@ -112,15 +111,9 @@ def _parse_plot(fh):
         fh.seek(pos)
         error.log("Expression did not result in DFA.", fh)
 
-    if "h" in flags:
-        Option = "hex"
-    elif "d" in flags:
-        Option = "dec"
-    else:
-        Option = "utf8"
-
     dfa = transform_to_encoding.do(dfa)
-    txt = dfa.get_graphviz_string(NormalizeF=True, Option=Option)
+    txt = dfa.get_graphviz_string(NormalizeF = True, 
+                                  Option     = _flag_to_character_display(flags))
 
     fh = open_file_or_die(file_name, "w", Encoding="utf-8")
     fh.write(txt)
@@ -129,6 +122,11 @@ def _parse_plot(fh):
     error.note("plot (%s) to file '%s'." % (flags, file_name), sr)
 
     return None, None
+
+def _flag_to_character_display(flags):
+    if   "h" in flags: return "hex"
+    elif "d" in flags: return "dec"
+    else:              return "utf8"
 
 def _parse_macro(fh):
     signature_str = read_until_character(fh, ":").strip()
@@ -190,7 +188,7 @@ def _parse_run(fh):
                     "This would result in an infinite number of test sequences.",
                     fh)
 
-    test_sequence_list = _get_run_test_sequence_list(tsql_dfa)
+    test_sequence_list = tsql_dfa.iterable_lexemes() 
 
     error.note("run on '%s'" % dfa_string, sr)
     error.note(" ", sr)
@@ -200,47 +198,58 @@ def _parse_run(fh):
     error.note("run <terminated>", sr)
     return None, None
 
-def _get_run_test_sequence_list(tsql_dfa):
-    def _plug(PlugPositions, PlugSettings, LexatomSequence):
-        result = list(LexatomSequence) # Clone 'LexatomSequence'
-        for i, value in zip(PlugPositions, PlugSettings):
-            result[i] = value
-        return result
+def _parse_lexemes(fh):
+    sr = SourceRef.from_FileHandle(fh)
 
-    def _expand(NumberSetSequence):
-        """Expand a sequence of number sets to sequences of single lexatoms."""
-        def _one_or_None(step):
-            if step.has_size_one(): return step.get_the_only_element()
-            else:                   return None
+    flags = optional_flags(fh, "lexemes for a given DFA", "1c", 
+                           {"1": "(default) max. 1 loop re-entries",
+                            "2": "max. 2 loop re-entries",
+                            "3": "max. 2 loop re-entries",
+                            "4": "max. 2 loop re-entries",
+                            "5": "max. 2 loop re-entries",
+                            "h": "hexadecimal values",
+                            "d": "decimal values",
+                            "c": "(default) unicode characters",
+                            "s": "print sets instead of single characters",
+                           },
+                           BadCombinationList=["hdc", "12345"])
 
-        lexatom_sequence = [ _one_or_None(step) for step in NumberSetSequence ]
-        if None not in lexatom_sequence:
-            # If all elements of the sequence are of 'size = one number', then
-            # then nothing has to be expanded.
-            yield lexatom_sequence
-            return
+    loop_n = 1
+    for i, value in enumerate("12345"):
+        if value in flags: loop_n = i
 
-        # Positions where there is more than one alternative, because
-        # the NumberSet's size is greater than 1.
-        plug_positions = [
-            i for i, step in enumerate(lexatom_sequence) if step is None
-        ]
-        plug_setting_db = [
-            NumberSetSequence[i].get_number_list() for i in plug_positions
-        ]
-        for plug_settings in iterator_N_slots_with_setting_db(plug_setting_db):
-            # Plug the number settings into the 'open' positions of the 
-            # lexatom sequence
-            yield _plug(plug_positions, plug_settings, lexatom_sequence)
+    skip_whitespace(fh)
+    pattern = regular_expression.parse(fh, 
+                                       Name="\\lexemes",
+                                       AllowAcceptanceOnNothingF = True,
+                                       AllowPreContextF=False,
+                                       AllowPostContextF=False) 
+    if not pattern: 
+        error.log("\\lexemes command: first argument missing: the DFA (1st argument)", sr)
 
-    result = []
-    for path in [p for p in tsql_dfa.iterable_paths(1)]:
-        number_set_sequence = [step[1] for step in path[1:]]
-        result.extend([
-            lexatom_sequence 
-            for lexatom_sequence in _expand(number_set_sequence)
-        ])
-    return result
+    dfa        = pattern.extract_sm()
+    dfa_string = pattern.pattern_string()
+
+    error.note("lexemes for '%s' (max loops=%i, sets=%s)" % (dfa_string, loop_n, "s" in flags), sr)
+    error.note(" ", sr)
+    if "s" in flags:
+        option = _flag_to_character_display(flags)
+        for number_set_sequence in dfa.iterable_NumberSetSequences(loop_n):
+            txt = [ "{%s}" % step.get_string(option).strip() for step in number_set_sequence ]
+            error.note(", ".join(txt), sr)
+    else:
+        if   "h" in flags: char_function = lambda x: "%04X" % x
+        elif "d" in flags: char_function = lambda x: "%d" % x
+        elif "c" in flags: char_function = quex_chr
+        else:              char_function = quex_chr
+
+        for number_sequence in dfa.iterable_lexemes(loop_n):
+            txt = [ char_function(step) for step in number_sequence ]
+            error.note(", ".join(txt), sr)
+
+    error.note(" ", sr)
+    error.note("lexemes <terminated>", sr)
+    return None, None
 
 def _perform_run(dfa, TestSeq, sr):
     """Print test sequence, step along and show where acceptance

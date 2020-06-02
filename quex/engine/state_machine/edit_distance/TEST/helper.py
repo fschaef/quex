@@ -5,8 +5,8 @@ from   quex.engine.state_machine.core import *
 import quex.engine.state_machine.algorithm.beautifier  as beautifier 
 
 def DFA_compare_path_iterables_in_state_machines(Sm0, Sm1, N):
-    paths_0 = [[step[1] for step in path[1:]] for path in Sm0.iterable_paths(N) ]
-    paths_1 = [[step[1] for step in path[1:]] for path in Sm1.iterable_paths(N) ]
+    paths_0 = Sm0.iterable_NumberSetSequences()
+    paths_1 = Sm1.iterable_NumberSetSequences()
 
     for path in paths_1:
         print("path:", _repr_sequence(path))

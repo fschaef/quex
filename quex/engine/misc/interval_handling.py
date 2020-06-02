@@ -519,8 +519,13 @@ class NumberSet(object):
         return (self.__intervals[0].end - self.__intervals[0].begin) == 1
 
     def minimum(self):
-        if len(self.__intervals) == 0: return INTEGER_MAX   # i.e. an absurd value
-        else:                          return self.__intervals[0].begin
+        if not self.__intervals: return INTEGER_MAX   # i.e. an absurd value
+        else:                    return self.__intervals[0].begin
+
+    def maximum(self):
+        if not self.__intervals:               return -INTEGER_MAX   # i.e. an absurd value
+        elif self.__intervals[-1].size() == 0: return -INTEGER_MAX
+        else:                                  return self.__intervals[0].end - 1
 
     def least_greater_bound(self):
         if len(self.__intervals) == 0: return - INTEGER_MAX # i.e. an absurd value

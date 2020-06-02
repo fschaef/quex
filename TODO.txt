@@ -1,5 +1,7 @@
 Next Release:
-(w) Migration to Python3
+(w) '\lexemes' in define section
+(/) Migration of dev to Ubuntu 20.4
+(/) Migration to UCS 13.0
 () Logical Or in single patterns (multiple return pattern infrastructure is already in place)
 () TODO_ALTERNATIVE_get_intermediate_transition_map() 
 () check for new iteration in 'position_register_map.py' (see TODO)

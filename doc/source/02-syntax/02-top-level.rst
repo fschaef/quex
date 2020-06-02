@@ -151,7 +151,8 @@ Definitions
 
 .. data:: define
 
-   Section to define shorthands, macros, and trigger plots of state machines.
+   Section to define shorthands, macros, and trigger plots and lexeme set displays 
+   for regular expressions.
 
    .. code-block:: cpp
 
@@ -169,7 +170,9 @@ definitions. To achieve this, the instructions below are provided.
 
 * ``\run``: running sample data on a DFA.
           
-* ``\plot``: Plotting a DFA.
+* ``\plot``: plotting a DFA.
+
+* ``\lexemes``: determine lexemes matched by a DFA.
 
 The following paragraphs discuss their use. The most essential part of a define
 section are shorthand definitions. Those are the output to be used later. An
@@ -385,6 +388,79 @@ the output becomes::
 
 which meets the expectations. As shown in this example, the ``\run`` command is a
 convinient tool to find errors in regular expression definitions quickly.
+
+.. data:: \lexemes '(' [FLAGS]* ')' RE
+
+The ``\lexemes`` command determines the set of lexemes possibly matched by a
+DFA. This is another way to see whether a regular expression does what it should.
+For example.::
+
+    define {
+       \lexemes for|forest
+    }
+   
+delivers::
+
+    test.qx:2: lexemes for 'for|forest' (max loops=0, sets=False)
+    test.qx:2:  
+    test.qx:2: f, o, r
+    test.qx:2: f, o, r, e, s, t
+    test.qx:2:  
+    test.qx:2: lexemes <terminated>
+
+when a regular expression contains repetition, it makes sense to restrict
+the maximum number of loop iterations. This is done by a decimal number flag
+between 1 and 5. For example::
+
+    define {
+       IDENTIFIER [a-z][0-9a-z]*
+       \lexemes (3) {IDENTIFIER}
+    }
+
+iterates at maximum three times through a loop and delivers::
+
+    test.qx:3: lexemes for '{IDENTIFIER}' (max loops=2, sets=False)
+    test.qx:3:  
+    test.qx:3: a
+    ...
+    test.qx:3: z
+    test.qx:3: a, 0
+    ...
+    test.qx:3: a, 9
+    ...
+    test.qx:3: z, z, z
+    test.qx:3:  
+    test.qx:3: lexemes <terminated>
+
+which is, indeed, a very lengthy expression. Instead of printing each possible
+number, number sets can be printed using the ``s`` flag. This shortens the list
+of printed lines and the result of ``\lexemes (3s) {IDENTIFIER}`` becomes::
+
+    test.qx:3: lexemes for '{IDENTIFIER}' (max loops=2, sets=True)
+    test.qx:3:  
+    test.qx:3: {[a, z]}
+    test.qx:3: {[a, z]}, {[0, 9] [a, z]}
+    test.qx:3: {[a, z]}, {[0, 9] [a, z]}, {[0, 9] [a, z]}
+    test.qx:3:  
+    test.qx:3: lexemes <terminated>
+
+The complete list of flags to be passed to the ``\lexemes`` command is shown
+in :numref:`tab:flags_of_lexeme_command`.
+
+.. _tab:flags_of_lexeme_command:
+
+.. table:: Flags passed to ``\plot``.
+
+   ===============  ==============================================
+   Flag             Meaning
+   ===============  ==============================================
+   ``1`` - ``5``    maximum number of loop iterations.
+   ``h``            display hexadecimal numbers.
+   ``d``            display decimal numbers.
+   ``c``            display unicode ``c``\ haracters.
+   ``s``            display sets instead of single lexatoms.
+   ===============  ==============================================
+
 
 .. _sec:basic-concepts-top-level-token:
  

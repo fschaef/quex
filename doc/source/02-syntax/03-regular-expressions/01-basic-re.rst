@@ -148,10 +148,11 @@ sets can be specified in the following ways.
     * Operations bracketed in ``[:`` and ``:]``.
 
 
-The ``.`` defines a character set consisting of all characters except newline 
+The ``.`` defines a character set consisting of all characters except newline
 (code point 0x0A). This operator is rooted in tradition of lex/flex. Since its
-appearance does not suggest what it actually does, it is probably better avoided
-in favor of explicit definitions.
+appearance does not suggest what it actually does, it is probably better
+avoided [#f0].  The later discussed ``intersection`` operation allows for an explicit
+definition of this operation.
 
 Sets can be described in terms of a list of their elements inside a 
 range in square brackets.
@@ -159,7 +160,7 @@ range in square brackets.
 .. describe:: [xyz]
 
    a set of characters consisting of the listed characters. In this example,
-   the pattern matches either an ``x``, a ``y``, or a ``z``. Any elementary
+   the a lexatom euqal to ``x``, ``y``, or ``z`` triggers a match. Any elementary
    single character expression may be used inside the brackets.
 
 .. describe:: [j-o]
@@ -170,15 +171,19 @@ range in square brackets.
    points of the first and the last character--both borders included.  Sorting
    orders are therefore irrelevant.  ``j-o`` is equivalent to ``jklmno``. 
 
-Lists of characters and ranges may occur together and multiple times inside
-one square bracket pair. For example, the expression ``[A-Za-z0-9_]`` matches all lower and
-uppercase letters, all numbers and the underscore ``_``.
+Lists of characters and ranges may occur together and multiple times inside one
+square bracket pair. For example, the expression ``[A-Za-z0-9_]`` matches all
+lower and uppercase letters, all numbers and the underscore ``_``.
 
 .. describe:: [^ ...]
 
-   matches a negated character set, i.e. any character but those specified.
-   The ``^`` signalizes *negation* in this context.  For example ``[^ \t\n]``
+   matches a negated character set. That is, it consists of all characters
+   not mentioned following ``^``.  For example ``[^ \t\n]``
    matches anything but space, tabulator, and newline.  
+
+Similar to ``.`` the ``^`` operator is rooted in the lex/flex tradition. The
+later explained ``complement`` operation is a more expressive means to achieve
+the same.
 
 Character sets can also be defined as the result of queries. During the
 discussion of single character DFAs, the ``\N{...}`` has been introduced
@@ -215,8 +220,8 @@ encoding. ``\E{iso8859_9}``, for example consists of all characters provided
 by ISO8859-9 (8bit encoding for Turkish). None of the query expressions
 can be used in quotes, since they result in character sets and not in characters.
 
-Queries are a special type of operation. In general, character set operations
-are bracketted by ``[:`` and ``:]``.
+Queries are a special kind of character set operation. General character set
+operations are bracketted by ``[:`` and ``:]``.
 
 .. describe:: [: OP :]
 
@@ -253,8 +258,8 @@ expressions :ref:`Burns2001real` which are listed in
 
 POSIX bracket expressions are only concerned with the ASCII subset of Unicode
 code points. This makes them impractical for a usage beyond the context of
-English. The query expressions ``\P{}`` and ``\G{}``, in contrast, provide 
-general solutions [#f1]_. 
+English or Latin. The query expressions ``\P{}`` and ``\G{}``, in contrast,
+provide solutions fit for an international context [#f1]_. 
 
 Bracket operations can also contain set algebraic expressions
 :cite:`Quine1969set` in terms of the operations ``union``, ``intersection``,
@@ -284,22 +289,16 @@ brackets.  An ``intersection`` expression results in the intersection of all
 sets mentioned. The ``complement`` builds the complementary set of the union of
 all mentioned sets. That is, the result is a set of characters which do not
 occur in any the given set.  The difference between one set and another can be
-computed via the ``difference`` function. Contrary to the ``union`` and
-``intersection`` expressions, the arguments to ``difference`` may not be listed
-arbitrarily-- ``difference(A, B)`` is not equal to ``difference(B, A)``.  The
-``difference`` determines the difference between the first mentioned set and
-all following arguments. 
+computed via the ``difference`` function. The ``difference`` determines the
+difference operation results in all elements of the first argument minus
+the elements of the following arguments. The arguments of those functions
+must all be sets, not DFAs. The result of those operations are, of course,
+character sets.
 
 At first glance, it seems unnatural to allow argument lists of arbitrary length
 as arguments to ``complement`` and ``difference``. This choice, though, has
-been made for the sake of convenience, to spare the user a ``union``
-expression, in case that multiple sets are concerned.
-
-A similar functionality to the character set algebra is provided by algebraic
-functions on DFAs, as shown later in :ref:`sec_dfa_algebra` [#f2]_. The latter
-are much more powerful than the character set related functions. However, they
-relate to operations on sets of lexemes which are much more difficult to 
-reflect on than the simple functions related algebra on numerical sets.
+been made for the sake of convenience, to spare the user lengthy nested
+sequences of two-argument calls to handle more than two sets.
 
 .. note::
 
@@ -334,37 +333,64 @@ The command line query feature is discussed in chapter
 Encoding
 ^^^^^^^^
 
-That is,
-they are defined independently of how they are coded.  
-When
-such an elementary DFA is translated into a specific encoding, the result might
-actually be a DFA with more than two states.
-:numref:`fig:syntax-re-pure-and-encoded` shows a DFA for matching an Arabic
-number on character level (left) and encoded in UTF8, on lexatom level (right).
+Elementary regular expressions describe trivial DFAs consisting of an initial
+state and an acceptance state where a character triggers the transition. Actual
+generated DFAs, though, trigger on lexatoms.  Characters and lexatoms are
+equivalent as long as the data in the buffer is coded in Unicode (or ASCII). 
+In other words, it holds as long as the input stream is coded in Unicode, or
+if a lexatom loader is applied that converts the input stream into Unicode.
 
+Quex, however, can generate analyzers that run directly, without conversion, on
+a specific encoding. For example, applying the command line argument
+``--encoding utf8`` lets Quex generate a DFA that triggers on byte-wide
+lexatoms of UTF8 code units (Option ``--encoding-list`` delivers all available
+encodings). The DFA in :numref:`fig:state-machine-general-category-separator-space` 
+shows a DFA corresponding to ``\G{Zs}``, i.e. the set of whitespace characters without
+newline and tabulator. The according character-based DFA consist still of two
+states. Applying the encoding UTF8, the resulting DFA contains many more states
+and paths of different lengths.
 
-By default, lexatoms consist of unicode numeric values corresponding to the
-given characters. This is appropriate as long as the data source is provided in
-Unicode (or ASCII), or if a converting lexatom loader is applied to convert
-towards unicode. On the other hand, the command line option ``--encoding``
-followed by an encoding name instructs Quex to generate a DFA that runs on
-numeric codes of a specific encoding. The list of possible encodings is
-listed with the command line option ``--encoding-list``.
+.. note::
 
+   The diagram can be reproduced as a PDF file ``plot.pdf`` applying::
 
-Summary
-^^^^^^^
+      > quex -i plot.qx --encoding utf8      
+      > dot A.dot -Tpdf > plot.pdf
 
-An elementary regular expression related to a state transition in a pattern
-matching DFA. It is the basic building block of any regular expression.
-With concatenation, alternatives, and repetition DFAs can be designed that
-circumscribe sets of lexemes to be matched. To this point, match conditions are
-concerned solely with the lexeme that they match.  Dependencies on conditions
-before or after the lexeme are now discussed in the following section. Later
-sections will further introduce sophisticated operations on DFAs as they are
-*cut arithmetic* and *DFA algebra*.
+   with the file ``plot.qx`` given as 
+
+   .. code-block:: cpp
+
+        define {
+           A  \G{Zs}
+           \plot (fh) A.dot {A}
+        }
+
+.. _fig:state-machine-general-category-separator-space:
+
+.. figure:: ../../figures/state-machine-general-category-separator-space.svg
+   :scale: 60%
+   :align: center
+   
+   Elementary DFA of general category 'Separator Space' encoded in UTF8.
+
+So, an elementary regular expression may be translated into a DFA of many
+states and transitions when the encoding implies that characters
+are not equivalent to lexatoms. They are still elementary, because, their
+structure is determined by a single character, or a single character set.
+DFA structures which are built by means of modification or composition
+are discussed in the following sections.
 
 .. rubric:: Footnotes
+
+   [#f0] Applications of ``.`` may sometims have surprising results. The repetition ``.+`` 
+         matches everything *until*
+         newline.  This also works on systems where newline is coded as the sequence
+         'carriage return', 'line feed' (0x0D, 0x0A), because the 0x0D is eaten before
+         the 0x0A arrives.  However, it fails where newline is encoded as 'line feed',
+         'carriage return' (0x0A, 0x0D). Here the ``\Not`` operator must be used
+         :ref:`sec_dfa_algebra` to define ``\Not{(\r\n)|(\n\r)|\n}``. 
+
 
    [#f1b] The form *lexatom is element of set* can be interpreted as the
           results of an *alternative* (logical or) composition of multiple *lexatom
@@ -389,8 +415,7 @@ sections will further introduce sophisticated operations on DFAs as they are
          of union, intersection, difference, and complementation delivers a DFA 
          with a state transition on a character set that is equal to the character 
          set produced algebraic operations.
-.. [#f1] In such cases, the ``\Not`` operator, as explained in
-         :ref:`sec_dfa_algebra`, comes handy to define ``\Not{(\r\n)|(\n\r)|\n}``.
+
 
 .. [#f2] When the buffer runs on an encoding where a character is represented
          by more than one code unit, there might actually be multiple intermediate
