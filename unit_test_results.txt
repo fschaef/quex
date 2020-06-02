@@ -197,15 +197,15 @@ TEST                                                                 <no date>
         bug-3115741.sh general .......................................[OK]
                        undo-line-colum-count .........................[OK]
     3307919 Support for more general Unicode categories
-        feature-3307919.sh C .........................................[OK]
-                           L .........................................[OK]
-                           LC ........................................[OK]
-                           M .........................................[OK]
-                           N .........................................[OK]
-                           Number ....................................[OK]
-                           Other .....................................[OK]
-                           P .........................................[OK]
-                           S .........................................[OK]
+        feature-3307919.sh C .......................................[FAIL]
+                           L .......................................[FAIL]
+                           LC ......................................[FAIL]
+                           M .......................................[FAIL]
+                           N .......................................[FAIL]
+                           Number ..................................[FAIL]
+                           Other ...................................[FAIL]
+                           P .......................................[FAIL]
+                           S .......................................[FAIL]
                            Z .........................................[OK]
 
  * kromaks:
@@ -451,7 +451,7 @@ TEST                                                                 <no date>
  * timdawborn:
 
     3106424 0.55.2 --set-by-expression with inverse fails
-        bug-3106424.sh ...............................................[OK]
+        bug-3106424.sh .............................................[FAIL]
 
  * wryun:
 
@@ -502,10 +502,21 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] feature-3307919.sh _ C
+                            \__ L
+                            \__ LC
+                            \__ M
+                            \__ N
+                            \__ Number
+                            \__ Other
+                            \__ P
+                            \__ S
+    [FAIL] bug-3106424.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -946,16 +957,16 @@ quex/input/TEST                                                      <no date>
  * Quex Queries:
 
     Character Sets for Property Settings
-        test-query-character-set.py ..................................[OK]
+        test-query-character-set.py ................................[FAIL]
     Character Sets for Property Settings II
         test-query-character-set-by-expression.py ....................[OK]
     Information about Properties
         test-query.py CodecInfo ......................................[OK]
                       CodecList ......................................[OK]
-                      PropertyInfo ...................................[OK]
-                      PropertyList ...................................[OK]
+                      PropertyInfo .................................[FAIL]
+                      PropertyList .................................[FAIL]
     Wildcard Property Values
-        test-query-property-wildcard-values.py .......................[OK]
+        test-query-property-wildcard-values.py .....................[FAIL]
 
  * token_type:
 
@@ -999,10 +1010,15 @@ quex/input/TEST                                                      <no date>
                         Some-2 .......................................[OK]
                         Twice ........................................[OK]
                         Twice-2 ......................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-query-character-set.py
+    [FAIL] test-query.py _ PropertyInfo
+                       \__ PropertyList
+    [FAIL] test-query-property-wildcard-values.py
 ===============================================================================
                                                                                
                   Acceptance Conditions: Begin/End of Stream                   
@@ -1052,14 +1068,13 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py .............................[FAIL]
+        test-token_id_file-find_ids.py ...............................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
-    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1442,6 +1457,8 @@ quex/TESTS/misc/TEST                                                 <no date>
                                             PRE_X ....................[OK]
                                             PRE_X_DTC ................[OK]
                                             PRE_X_PC .................[OK]
+ * Command '\lexemes' in section 'define'
+        lexemes-command.sh ...........................................[OK]
  * Command '\plot' in section 'define'
         plot-command.sh ..............................................[OK]
  * Command '\run' in section 'define'
@@ -2218,7 +2235,7 @@ quex/input/regular_expression/TEST                                   <no date>
  * Replacement:
 
     Character Sets
-        test-replacement-2.py ........................................[OK]
+        test-replacement-2.py ......................................[FAIL]
     Macro Calls
         test-replacement-3.py direct .................................[OK]
                               shadowed ...............................[OK]
@@ -2236,13 +2253,17 @@ quex/input/regular_expression/TEST                                   <no date>
  * Unicode properties:
 
     Set Operations
-        test-properties-2.py .........................................[OK]
+        test-properties-2.py .......................................[FAIL]
     Simple
-        test-properties.py ...........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-properties.py .........................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-replacement-2.py
+    [FAIL] test-properties-2.py
+    [FAIL] test-properties.py
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -3009,7 +3030,7 @@ quex/engine/state_machine/transformation/TEST                        <no date>
                                      4 ...............................[OK]
                                      5 ...............................[OK]
     Unicode Language-Scripts as Examplary Ranges
-        test-utf16-on-unicode-script-ranges.py .......................[OK]
+        test-utf16-on-unicode-script-ranges.py .....................[FAIL]
 
  * UTF8 Split:
 
@@ -3032,11 +3053,14 @@ quex/engine/state_machine/transformation/TEST                        <no date>
         test-utf8-boarders.py error-detect ...........................[OK]
                               plain ..................................[OK]
     Unicode Language-Scripts as Examplary Ranges
-        test-utf8-on-unicode-script-ranges.py ........................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-utf8-on-unicode-script-ranges.py ......................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] test-utf16-on-unicode-script-ranges.py
+    [FAIL] test-utf8-on-unicode-script-ranges.py
 ===============================================================================
                                                                                
                                   Output Cpp                                   
@@ -3688,12 +3712,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           244     [OK] TEST                                                          
+       10  244   [FAIL] TEST                                                          
            60      [OK] demo/C/TEST                                                   
            60      [OK] ..../Cpp/TEST                                                 
            20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        2  11    [FAIL] ........../code/TEST                                          
+        1  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3706,7 +3730,7 @@ SUMMARY:
            32      [OK] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
-           35      [OK] ........../misc/TEST                                          
+           36      [OK] ........../misc/TEST                                          
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            9       [OK] ........../token-class/TEST                                   
@@ -3743,21 +3767,21 @@ SUMMARY:
            9       [OK] ........................./construction/TEST                   
            39      [OK] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
-           62      [OK] ........................./transformation/TEST                 
-           58      [OK] ..../input/TEST                                               
+        2  62    [FAIL] ........................./transformation/TEST                 
+        4  58    [FAIL] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-           36      [OK] ........../regular_expression/TEST                            
+        3  36    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _       _____          _          
-    |  ___|_ _(_) |___  |_   _|_      _(_) ___ ___ 
-    | |_ / _` | | / __|   | | \ \ /\ / / |/ __/ _ \
-    |  _| (_| | | \__ \   | |  \ V  V /| | (__| __/
-    |_|  \__,_|_|_|___/   |_|   \_/\_/ |_|\___\___|
-                                                                   (1893 tests)
+     _____     _ _          ____    ___            
+    |  ___|_ _(_) |___     |___ \  / _ \     __  __
+    | |_ / _` | | / __|      __) || | | |    \ \/ /
+    |  _| (_| | | \__ \     / __/ | |_| |     >  < 
+    |_|  \__,_|_|_|___/    |_____| \___/     /_/\_\
+                                                                   (1894 tests)
 
 ===============================================================================
