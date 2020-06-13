@@ -13,7 +13,7 @@ digraph ((state_machine_1)) {
 rankdir=LR;
 size="8,5"
 node [shape = doublecircle]; 
-node [shape = circle];
+node [shape = circle]; 11; 12; 14; 15; 16; 17; 18; 
 ((12)) -> ((14)) [label ="[00F0, 00F1] "];
 ((12)) -> ((20)) [label ="[00F2] "];
 ((14)) -> ((19)) [label ="[0080, 00BF] "];

@@ -4,13 +4,13 @@
 #
 # -------------------------
 # Byte Sequences:     
-# (0)      [0000, 007F]
+# (0)      [0000, 007F] 
 #    L    = 1
 #    DIdx = 0
 digraph ((state_machine_2)) {
 rankdir=LR;
 size="8,5"
 node [shape = doublecircle]; 
-node [shape = circle];
+node [shape = circle]; 2; 3; 
 ((0)) -> ((1)) [label ="[0000, 007F] "];
 }

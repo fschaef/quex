@@ -4,14 +4,14 @@
 #
 # -------------------------
 # Byte Sequences:     
-# (0)      [0000, 007F]     [0080, 00BF]
+# (0)      [0000, 007F]     [0080, 00BF] 
 #    L    = 2
 #    DIdx = 0
 digraph ((state_machine_2)) {
 rankdir=LR;
 size="8,5"
 node [shape = doublecircle]; 
-node [shape = circle];
+node [shape = circle]; 4; 5; 6; 7; 
 ((0)) -> ((8)) [label ="[0000, 007F] "];
 ((0)) -> ((8)) [label ="[0080, 00BF] [00FE, 00FF] "];
 ((8)) -> ((8)) [label ="[0000, 007F] [00C0, 00FF] "];

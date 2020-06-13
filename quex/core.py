@@ -47,7 +47,7 @@ def do():
 
     blackboard.mode_db = mode_db # Announce!
 
-    if not mode_db and not Setup.token_class_only_f:
+    if not mode_db and not Setup.token_class_only_f and not Setup.converter_only_f:
         return
     else:
         _configure_output_directory()
