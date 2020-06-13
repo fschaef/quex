@@ -19,21 +19,23 @@ def do(the_state_machine_list,
     If MountToFirstStateMachineF is set, then the first state machine will
     contain the result of the concatination.
     """
-    assert len(the_state_machine_list) != 0
+    assert the_state_machine_list
 
     for sm in the_state_machine_list:   # DEBUG
         sm.assert_consistency()         # DEBUG
 
+    if any(sm.is_Empty() for sm in the_state_machine_list):
+        error.log("Empty state machine cannot be subject to concatenation.\n"
+                  "It does not have an acceptance state.", the_state_machine_list[0].sr)
+
     # state machines with no states can be deleted from the list. they do not do anything
     # and do not introduce triggers.          
     state_machine_list = [
-        sm for sm in the_state_machine_list 
-        if not sm.is_Empty() and not sm.is_Nothing()
+        sm for sm in the_state_machine_list if not sm.is_Nothing()
     ]
    
-    if len(state_machine_list) < 2:
-        if len(state_machine_list) < 1: return DFA()
-        else:                           return state_machine_list[0]
+    if not state_machine_list:         return DFA.Nothing()
+    elif len(state_machine_list) == 1: return state_machine_list[0]
 
     # (*) collect all transitions from both state machines into a single one
     #     (clone to ensure unique identifiers of states)

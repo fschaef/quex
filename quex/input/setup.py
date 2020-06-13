@@ -413,27 +413,28 @@ class NotificationDB:
     #            different versions. Otherwise, updates of quex may cause
     #            compatibility issues.
     #
-    # Notification Name:                             Notification ID:
-    token_id_ignored_files_report                    = 0
-    message_on_extra_options                         = 1
-    error_on_dominated_pattern                       = 2
-    error_on_special_pattern_same                    = 3
-    error_on_special_pattern_outrun                  = 4
-    error_on_special_pattern_subset                  = 5
-    warning_on_no_token_queue                        = 6
-    warning_usage_of_undefined_token_id_name         = 7
-    warning_repeated_token_not_yet_defined           = 8
-    warning_token_id_prefix_appears_in_token_id_name = 9
-    warning_codec_error_with_non_unicode             = 10
-    warning_counter_setup_without_newline            = 11
-    warning_counter_setup_without_else               = 12
-    warning_default_newline_0A_impossible            = 13
-    warning_default_newline_0D_impossible            = 14
-    warning_on_no_token_class_take_text              = 15
-    warning_on_no_warning_on_missing_take_text       = 16
-    error_ufo_on_command_line_f                      = 17
-    warning_on_duplicate_token_id                    = 18
-    warning_incidence_handler_overwrite              = 19
+    # Notification Name:                              Notification ID:
+    token_id_ignored_files_report                     = 0
+    message_on_extra_options                          = 1
+    error_on_dominated_pattern                        = 2
+    error_on_special_pattern_same                     = 3
+    error_on_special_pattern_outrun                   = 4
+    error_on_special_pattern_subset                   = 5
+    warning_on_no_token_queue                         = 6
+    warning_usage_of_undefined_token_id_name          = 7
+    warning_repeated_token_not_yet_defined            = 8
+    warning_token_id_prefix_appears_in_token_id_name  = 9
+    warning_codec_error_with_non_unicode              = 10
+    warning_counter_setup_without_newline             = 11
+    warning_counter_setup_without_else                = 12
+    warning_default_newline_0A_impossible             = 13
+    warning_default_newline_0D_impossible             = 14
+    warning_on_no_token_class_take_text               = 15
+    warning_on_no_warning_on_missing_take_text        = 16
+    error_ufo_on_command_line_f                       = 17
+    warning_on_duplicate_token_id                     = 18
+    warning_incidence_handler_overwrite               = 19
+    warning_pattern_contains_elements_beyond_encoding = 20
 
 DEPRECATED = { 
   "XX_token_class_support_repetition_f": 

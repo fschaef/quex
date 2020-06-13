@@ -38,12 +38,14 @@ class DFA_State(object):
     __slots__ = ("__target_map", "__single_entry")
 
     @typed(AcceptanceF=bool, CloneF=bool)
-    def __init__(self, AcceptanceF=False, CloneF=False):
+    def __init__(self, AcceptanceF=False, CloneF=False, TheTargetMap=None):
         """Contructor of a DFA_State, i.e. a aggregation of transitions.
         """
         if CloneF: return
 
-        self.__target_map   = TargetMap()
+        if TheTargetMap:  self.__target_map = TheTargetMap
+        else:             self.__target_map = TargetMap()
+
         self.__single_entry = SingleEntry()
         if AcceptanceF: self.set_acceptance()
 

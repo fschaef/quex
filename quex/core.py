@@ -34,13 +34,12 @@ def do():
     """
     if Setup.language == "DOT": 
         return do_plot()
-
-    if Setup.converter_only_f:
+    elif Setup.converter_only_f:
         mode_db = None
     elif Setup.token_class_only_f:
         mode_prep_prep_db = quex_file_parser.do(Setup.input_mode_files)
         if mode_prep_prep_db:
-            error.log("Mode definition found in input files, while in token class \n"
+            error.log("Mode definition found in input files, while in token class\n"
                       "generation mode.")
         mode_db = None
     else:
@@ -48,14 +47,20 @@ def do():
 
     blackboard.mode_db = mode_db # Announce!
 
-    _configure_output_directory()
-    _generate(mode_db)
-    _show_name_spaces()
+    if not mode_db and not Setup.token_class_only_f:
+        return
+    else:
+        _configure_output_directory()
+        _generate(mode_db)
+        _show_name_spaces()
 
 def _parse_modes_and_more(InputFileList):
     mode_prep_prep_db = quex_file_parser.do(InputFileList)
-    if not mode_prep_prep_db:
-        error.log("Missing mode definition in input files.")
+    if not mode_prep_prep_db: 
+        if blackboard.dfa_command_executed_f: 
+             return
+        else:
+             error.log("Missing mode definition in input files.")
         
     # Finalization of Mode_PrepPrep --> Mode
     # requires consideration of inheritance and transition rules.

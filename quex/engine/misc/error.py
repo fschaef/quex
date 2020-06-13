@@ -72,8 +72,9 @@ def log(ErrMsg, Fh_or_Sr=-1, DontExitF=False, Prefix="", WarningF=False, NoteF=F
 
     if not DontExitF: sys.exit(-1)  # Here, sys.exit(-1) is accepted
 
-def note(Text, Sr, MorePrefix=""):
-    prefix = __SourceRef_to_string(Sr)
+def note(Text, Sr, MorePrefix="", PrefixF=True):
+    if PrefixF: prefix = __SourceRef_to_string(Sr)
+    else:       prefix = ""
     for line in Text.splitlines():
         print(prefix + "%s %s" % (MorePrefix, line))
 

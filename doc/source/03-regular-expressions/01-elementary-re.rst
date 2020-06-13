@@ -7,7 +7,7 @@
 _sec:syntax-re-elementary-regular-expressions:
 
 Elementary Regular Expressions
-------------------------------
+==============================
 
 An elementary regular expression describes an elementary DFA. An elementary DFA
 consisting of an initial state, an acceptance state and a condition for which
@@ -34,7 +34,7 @@ result in non-trivial DFAs when a character cannot be mapped one-to-one into
 a lexatom. 
 
 Single Character Transition DFAs
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+--------------------------------
 
 The syntax elements to specify a DFA consisting of a single transition
 triggered by a single character are the following. 
@@ -131,7 +131,7 @@ triggered by a single character are the following.
    represents the value 0x1D11E representing the musical symbol 𝄞.
 
 Character Set Transition DFAs
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+------------------------------
 
 To this point, only those elementary DFAs have been describe with a transition
 condition of the form *lexatom equals value*. This section describes regular
@@ -139,7 +139,7 @@ expressions matching any lexatom of a set. That is, the according elementary
 DFA has transition conditions of the form *lexatom is element of set*. Character
 sets can be specified in the following ways.
 
-    * Syntactic operator, namely ``.``\ .
+    * Syntactic operator, namely ``.``\  and ``\Any``.
 
     * Definitions bracketed in ``[`` and ``]``.
 
@@ -151,8 +151,9 @@ sets can be specified in the following ways.
 The ``.`` defines a character set consisting of all characters except newline
 (code point 0x0A). This operator is rooted in tradition of lex/flex. Since its
 appearance does not suggest what it actually does, it is probably better
-avoided [#f0].  The later discussed ``intersection`` operation allows for an explicit
-definition of this operation.
+avoided [#f0].  The later discussed ``intersection`` operation allows for an
+explicit definition of this operation. ``\Any`` matches the complete set of
+lexatoms (not lexemes).
 
 Sets can be described in terms of a list of their elements inside a 
 range in square brackets.
@@ -331,7 +332,7 @@ The command line query feature is discussed in chapter
 :ref:`sec:command-line-queries`.  
 
 Encoding
-^^^^^^^^
+--------
 
 Elementary regular expressions describe trivial DFAs consisting of an initial
 state and an acceptance state where a character triggers the transition. Actual

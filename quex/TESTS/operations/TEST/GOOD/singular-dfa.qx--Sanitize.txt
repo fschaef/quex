@@ -1,0 +1,12 @@
+ plot (thq) '\Sanitize{\Nothing}'
+     init-state = 0
+     00000
+ plot <terminated>
+ plot (thq) '\Sanitize{\Empty}'
+     init-state = 0
+     00000
+ plot <terminated>
+ plot (thq) '\Sanitize{\Universal}'
+     init-state = 0
+     00000
+ plot <terminated>

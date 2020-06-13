@@ -92,7 +92,8 @@ SPECIAL_TERMINATOR = None
 def do(UTF8_String_or_Stream, PatternDict, 
        AllowNothingIsNecessaryF = False, 
        SpecialTerminator = None,
-       AllowLogicOrAfterPostContextF = False):
+       AllowLogicOrAfterPostContextF = False,
+       AllowEmptyF = False):
     global SPECIAL_TERMINATOR 
     assert type(AllowNothingIsNecessaryF) == bool
     assert type(PatternDict) == dict
@@ -163,7 +164,8 @@ def do(UTF8_String_or_Stream, PatternDict,
                                  PostContextSM  = post,
                                  Sr             = sr,
                                  PatternString  = read_pattern_string(stream, initial_position),
-                                 AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
+                                 AllowNothingIsNecessaryF = AllowNothingIsNecessaryF, 
+                                 AllowEmptyF              = AllowEmptyF)
         pattern_1 = Pattern_Prep(CoreSM         = core, 
                                  BeginOfLineF   = begin_of_line_f,
                                  BeginOfStreamF = begin_of_stream_f,
@@ -173,7 +175,8 @@ def do(UTF8_String_or_Stream, PatternDict,
                                  PostContextSM  = None,
                                  Sr             = sr,
                                  PatternString  = read_pattern_string(stream, initial_position),
-                                 AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
+                                 AllowNothingIsNecessaryF = AllowNothingIsNecessaryF,
+                                 AllowEmptyF              = AllowEmptyF)
         result = [ pattern_0, pattern_1 ]
     else:
         result = [
@@ -186,7 +189,8 @@ def do(UTF8_String_or_Stream, PatternDict,
                           PostContextSM  = post,
                           Sr             = sr,
                           PatternString  = read_pattern_string(stream, initial_position),
-                          AllowNothingIsNecessaryF = AllowNothingIsNecessaryF)
+                          AllowNothingIsNecessaryF = AllowNothingIsNecessaryF,
+                          AllowEmptyF              = AllowEmptyF)
         ]
     
     if AllowLogicOrAfterPostContextF:
@@ -580,11 +584,7 @@ def snap_stem(stream, PatternDict):
 
 def snap_crown(stream, PatternDict):
     result = snap_curly_bracketed_expression(stream, PatternDict, "\\Crown", "A")[0]
-    return union.do(stem_and_branches.branches(result))
-
-def snap_anti_pattern(stream, PatternDict):
-    result = snap_curly_bracketed_expression(stream, PatternDict, "anti-pattern operator", "A")[0]
-    return sanitizer.do(complement.do(result))
+    return stem_and_branches.crown(result)
 
 def snap_complement(stream, PatternDict):
     pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "complement operator", "Not")
@@ -639,23 +639,23 @@ def snap_leave_end(stream, PatternDict):
                                                     stream, PatternDict,
                                                     "leave-end", "LeaveEnd")
 
-def snap_tersest_complement(stream, PatternDict):
-    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "tersest complement operator", "TNot")
+def snap_infimum_deviant(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "infimum deviant", "InfDev")
     if len(pattern_list) == 1: tmp = pattern_list[0]
     else:                      tmp = union.do(pattern_list)
-    return complement_variants.tersest_not(tmp)
+    return complement_variants.infimum_deviant(tmp)
 
-def snap_prolix(stream, PatternDict):
-    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "prolix", "Prolix")
+def snap_acceptance_flush(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "acceptance flush", "AccFlush")
     if len(pattern_list) == 1: tmp = pattern_list[0]
     else:                      tmp = union.do(pattern_list)
-    return complement_variants.prolix(tmp)
+    return complement_variants.acceptance_flush(tmp)
 
-def snap_inner_prolix(stream, PatternDict):
-    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "innner prolix", "InnerProlix")
+def snap_acceptance_inversion(stream, PatternDict):
+    pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "acceptance inversion", "AccInv")
     if len(pattern_list) == 1: tmp = pattern_list[0]
     else:                      tmp = union.do(pattern_list)
-    return complement_variants.inner_prolix(tmp)
+    return complement_variants.acceptance_inversion(tmp)
 
 def snap_begin(stream, PatternDict):
     return snap_two_or_union_of_more_state_machines(derived.is_begin, 
@@ -929,6 +929,7 @@ def snap_hex_number_6(stream, PatternDict=None, DfaRequiredF=True):
 
 # MUST BE SORTED WITH LONGEST PATTERN FIRST!
 CommandDB = {
+   "Any":          (False, snap_any),
    # Note, that there are backlashed elements that may appear also in strings.
    # \a, \r, ... those are not treated here. They are treated in 
    # 'snap_backslashed_character()'.
@@ -937,7 +938,6 @@ CommandDB = {
    "U":            (False, snap_hex_number_6),
    # Case folding, Reversion
    "C":            (False, snap_case_folded_pattern),
-   "R":            (False, snap_reverse),
    # Unicode Property Sets
    "P":            (True, snap_unicode_property_P),
    "N":            (True, snap_unicode_property_N),
@@ -952,16 +952,12 @@ CommandDB = {
    "Not":          (False, snap_complement),
    "Diff":         (False, snap_difference),
    "SymDiff":      (False, snap_symmetric_difference),
+   # Singular DFAs
    "Universal":    (False, snap_universal),
    "Empty":        (False, snap_empty),
-   # Helpers
    "Nothing":      (False, snap_nothing),
-   "Any":          (False, snap_any),
-   "Sanitize":     (False, snap_sanitizer),
-   "A":            (False, snap_anti_pattern),
    #
-   "Stem":         (False, snap_stem),
-   "Crown":        (False, snap_crown),
+   "Sanitize":     (False, snap_sanitizer),
    #
    "Begin":        (False, snap_begin),
    "End":          (False, snap_end),
@@ -978,9 +974,12 @@ CommandDB = {
    "LeaveBegin":   (False, snap_leave_begin),
    "LeaveEnd":     (False, snap_leave_end),
    #
-   "TNot":         (False, snap_tersest_complement),
-   "Prolix":       (False, snap_prolix),
-   "InnerProlix":  (False, snap_inner_prolix),
+   "R":            (False, snap_reverse),
+   "Stem":         (False, snap_stem),
+   "Crown":        (False, snap_crown),
+   "InfDev":       (False, snap_infimum_deviant),
+   "AccFlush":     (False, snap_acceptance_flush),
+   "AccInv":       (False, snap_acceptance_inversion),
    #
    # Edit Distance / Levenstein Distance
    "EdInsert":        (False, snap_ed_insertion),

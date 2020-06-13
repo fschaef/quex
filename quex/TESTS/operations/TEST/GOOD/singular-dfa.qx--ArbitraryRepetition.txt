@@ -1,0 +1,13 @@
+ plot (thq) '(\Nothing)*'
+     init-state = 0
+     00000 A
+ plot <terminated>
+ plot (thq) '(\Empty)*'
+     init-state = 0
+     00000
+ plot <terminated>
+ plot (thq) '(\Universal)*'
+     init-state = 0
+     00000 A
+          == [0000, 00FF]  ==> 00000
+ plot <terminated>

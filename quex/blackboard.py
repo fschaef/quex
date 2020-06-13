@@ -183,6 +183,12 @@ all_section_title_list = ["start", "define", "token", "mode", "repeated_token", 
 shorthand_db = {}
 
 #-----------------------------------------------------------------------------------------
+# dfa_command_executed_f: If a dfa command in a 'define' section has been evaluated
+#                         no mode need to be defined.
+#-----------------------------------------------------------------------------------------
+dfa_command_executed_f = False
+
+#-----------------------------------------------------------------------------------------
 # signal_lexatoms: List of lexatoms that mark positions in the input stream wich are
 #                  relevant only to the lexical analyzer.
 #-----------------------------------------------------------------------------------------

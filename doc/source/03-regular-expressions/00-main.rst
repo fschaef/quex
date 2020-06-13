@@ -6,8 +6,9 @@
 
 .. _sec:syntax-regular-expressions:
 
+*******************
 Regular Expressions
-===================
+*******************
 
 Patterns and their according DFAs are specified in terms of regular expressions
 :cite:`Friedl2006mastering`.  The syntax follows a scheme that has been
@@ -18,16 +19,17 @@ database [#f1]_\ , to define *fuzzy matching* :cite:`Astrain2006fuzzy` based
 on an *edit distance* :cite:`Bille2005survey` from a nominal pattern, and to
 define patterns in DNA and RNA.
 
+
+
 .. toctree::
    
-    01-basic-re.rst
-    02-character-sets.rst
+    01-elementary-re.rst
     03-composition.rst
+    02-singular-dfas.rst
     04-modifications.rst
     05-edit-distance.rst
     03-unicode-properties.rst
     04-context.rst
-    05-edit-distance.rst
     06-summary.rst
 
 

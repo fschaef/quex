@@ -1,0 +1,12 @@
+ plot (thq) '\AccInv{\Nothing}'
+     init-state = 0
+     00000
+ plot <terminated>
+ plot (thq) '\AccInv{\Empty}'
+     init-state = 0
+     00000 A
+ plot <terminated>
+ plot (thq) '\AccInv{\Universal}'
+     init-state = 0
+     00000
+ plot <terminated>

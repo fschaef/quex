@@ -55,7 +55,6 @@ def do(the_state_machine, pre_context_sm, BeginOfLinePreContextF, BeginOfStreamP
         pre_context_sm = beautifier.do(new_pre_context_sm)
 
     # (*) Once an acceptance state is reached no further analysis is necessary.
-    ## stem_and_branches.prune_branches(reverse_pre_context)
     pre_context_sm.delete_loops_to_init_state()
 
     if     Setup.fallback_mandatory_f \

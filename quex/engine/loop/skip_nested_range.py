@@ -171,7 +171,7 @@ def _delimiters(opener, closer, opener_suppressor, closer_suppressor,
                 Op.GotoDoorId(UNTIL_FIRST_door_id)]))
 
     delimiter_union_tnot = union.do([
-        complement_variants.inner_prolix(dfa)
+        complement_variants.acceptance_inversion(dfa)
         for dfa, x, x, x in dfa_code_list
     ])
 

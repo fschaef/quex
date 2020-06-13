@@ -2,6 +2,7 @@
 # (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
 from   quex.blackboard         import setup as Setup
+from   quex.input.setup        import NotificationDB
 import quex.engine.misc.error  as     error
 
 def do(sm, OriginalSmList=None):
@@ -16,7 +17,8 @@ def _warn_transformation_incomplete(Sr, OriginalSmList):
     if not OriginalSmList: 
         error.warning("Pattern contains elements not found in engine codec '%s'.\n" % Setup.buffer_encoding.name \
                       + "(Buffer element size is %s [byte])" % Setup.lexatom.size_in_byte,
-                      Sr)
+                      Sr, 
+                      SuppressCode=NotificationDB.warning_pattern_contains_elements_beyond_encoding)
         return
 
     # Find out which pattern violated the encoding

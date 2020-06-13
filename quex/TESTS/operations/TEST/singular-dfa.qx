@@ -1,0 +1,90 @@
+Singular DFAs;
+
+Concatenation------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) (\Nothing)a
+    \plot (thq) a(\Nothing)
+    \plot (thq) (\Universal)a
+    \plot (thq) a(\Universal)
+
+    \plot (thq) \Nothing\Nothing
+    \plot (thq) \Nothing\Universal
+    \plot (thq) \Universal\Nothing
+    \plot (thq) \Universal\Universal
+}
+-------------------------------------------------------------
+
+Union------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) \Nothing|\Nothing
+    \plot (thq) \Nothing|\Universal
+    \plot (thq) \Universal|\Nothing
+    \plot (thq) \Universal|\Universal
+}
+-------------------------------------------------------------
+
+ArbitraryRepetition------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) (\Nothing)*
+    \plot (thq) (\Empty)*
+    \plot (thq) (\Universal)*
+}
+-------------------------------------------------------------
+
+Sanitize-----------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) \Sanitize{\Nothing} 
+    \plot (thq) \Sanitize{\Empty} 
+    \plot (thq) \Sanitize{\Universal} 
+}
+-------------------------------------------------------------
+
+Not----------------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) \Not{\Nothing} 
+    \plot (thq) \Not{\Empty} 
+    \plot (thq) \Not{\Universal} 
+}
+-------------------------------------------------------------
+
+AccInv----------------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) \AccInv{\Nothing} 
+    \plot (thq) \AccInv{\Empty} 
+    \plot (thq) \AccInv{\Universal} 
+}
+-------------------------------------------------------------
+
+AccFlush-----------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) \AccFlush{\Nothing} 
+    \plot (thq) \AccFlush{\Empty} 
+    \plot (thq) \AccFlush{\Universal} 
+}
+-------------------------------------------------------------
+
+InfDev-----------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) \InfDev{\Nothing} 
+    \plot (thq) \InfDev{\Empty} 
+    \plot (thq) \InfDev{\Universal} 
+}
+-------------------------------------------------------------
+
+Stem-----------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) \Stem{\Nothing} 
+    \plot (thq) \Stem{\Empty} 
+    \plot (thq) \Stem{\Universal} 
+    \plot (thq) \Stem{abc|abcde}
+}
+-------------------------------------------------------------
+
+Crown-----------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (thq) \Crown{\Nothing} 
+    \plot (thq) \Crown{\Empty} 
+    \plot (thq) \Crown{\Universal} 
+}
+-------------------------------------------------------------
+

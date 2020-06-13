@@ -1,0 +1,25 @@
+ plot (thq) '\Stem{\Nothing}'
+     init-state = 0
+     00000 A
+ plot <terminated>
+ plot (thq) '\Stem{\Empty}'
+     init-state = 0
+     00000
+ plot <terminated>
+ plot (thq) '\Stem{\Universal}'
+     init-state = 0
+     00000 A
+ plot <terminated>
+ plot (thq) '\Stem{abc|abcde}'
+     init-state = 0
+     00000 
+          == [0061]  ==> 00001
+         
+     00001 
+          == [0062]  ==> 00002
+         
+     00002 
+          == [0063]  ==> 00003
+         
+     00003 A
+ plot <terminated>

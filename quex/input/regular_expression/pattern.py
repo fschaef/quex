@@ -77,6 +77,10 @@ class Pattern_Prep(object):
         self.__validate(Sr, AllowEmptyF)
         self.__finalized_f = False
 
+        # Equip state machines with source reference
+        if self.__sm:                            self.__sm.sr                            = self.__sr
+        if self.__post_context_sm:               self.__post_context_sm.sr               = self.__sr
+        if self.__pre_context_sm_to_be_reversed: self.__pre_context_sm_to_be_reversed.sr = self.__sr
 
     @staticmethod
     def Empty():

@@ -72,7 +72,7 @@ Concatenation Operation
 
 Concatenation may be applied to any kind of composition.  The example in
 :numref:` `  shows the concatenation of ``car`` and ``pet``.  The
-resulting DFA, therefore matches ``carpet``. 
+resulting DFA, therefore matches ``carpet``.
 
 Union
 ^^^^^
@@ -190,19 +190,24 @@ Precedence can be overwritten by explicit grouping of operations using
 
 .. note::
 
-    Concatenation applied to two DFAs, form a *monoid* :cite:`Hazewinkel1997`. That
+    *Concatenation* applied to two DFAs, form a *monoid* :cite:`Hazewinkel1997`. That
     is, concatenation of two DFAs result in a valid DFA.  Concatenation is
     associative and there exists a neutral element that provides the identity
     operation. With ``T`` as a regular expression, this is concluded briefly below.
 
         * The concatenation of two DFAs is always a DFA.
 
-        * Associativity: The DFA of ``(RS)T`` is equal the DFA of ``R(ST)``.
+        * Associativity: ``(RS)T`` is equivalent to ``R(ST)``.
 
-        * Identity: ``\Empty`` provides a neutral element, i.e. ``(\Empty)R`` 
-                     and ``R(\Empty)`` are equivalent to ``R``.
+        * Identity: ``\Nothing`` provides a neutral element, i.e. ``(\Nothing)R`` and ``R(\Nothing)`` are equivalent to ``R``.
 
-    Notably, the union operation is binary, produces a valid DFA, it is associative
-    (``(R|S)|T`` is equivalent to ``R|(S|T)``), but there is no neutral element.
-    Arbitrary repetition cannot be a monoid, since it is not a binary operation.
+    The same holds for the *union* operation.
+
+        * The union of two DFAs is always a DFA.
+
+        * Associativity: ``(R|S)|T`` is equivalent to ``R|(S|T)``.
+
+        * Identity: ``\Empty`` provides a neutral element, i.e. ``\Empty|R`` and ``R|\Empty`` are equivalent to ``R``.
+
+    *Arbitrary repetition* cannot be a monoid, because it is not a binary operation.
 

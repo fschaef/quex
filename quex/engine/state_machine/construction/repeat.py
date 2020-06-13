@@ -6,66 +6,71 @@
 #          start state.
 import quex.engine.state_machine.construction.sequentialize as sequentialize
 
-def do(the_state_machine, min_repetition_n = 0, max_repetition_n = -1):
+def do(dfa, min_repetition_n = 0, max_repetition_n = -1):
     """ Creates a state machine that represents a repetition of the given 
-        'the_state_machine'. Minimum and maximim number of repetitions 
+        'dfa'. Minimum and maximim number of repetitions 
         can be specified.
     """
     assert min_repetition_n <= max_repetition_n or max_repetition_n == -1
+    assert min_repetition_n >= 0
+
     def clone_n(SM, N):
         return [SM.clone() for i in range(N)]
 
+    def mount_repeated_dfa(head, dfa, n, LeaveIntermediateAcceptanceStatesF=False):
+        if head: sm_list = [ head ]
+        else:    sm_list = []
+        sm_list.extend(clone_n(dfa, n))
+        return sequentialize.do(sm_list, 
+                                LeaveIntermediateAcceptanceStatesF=LeaveIntermediateAcceptanceStatesF)
+
     # (*) if minimum number of repetitions is required, then the initial
     #     repetition is produced by sequentialization.
-    initial_state_machine = None
-    if min_repetition_n != 0:
+    if min_repetition_n:
         # Concatinate the state machine N times, at the beginning, so that 
         # there are N repetitions at least. Any 'bail out' before the first N
         # repetitions happen from a 'non-acceptance' state => fail. Only, when
         # the first N repetitions happend, the state machines enters into the
         # following 'repetition states'.
         # NOTE: sequentialize clones the given state machines 
-        sm_list = clone_n(the_state_machine, min_repetition_n)
-        initial_state_machine = sequentialize.do(sm_list)
+        head_dfa = mount_repeated_dfa(None, dfa, min_repetition_n, 
+                                      LeaveIntermediateAcceptanceStatesF=False)
+    else:
+        head_dfa = None
 
     if max_repetition_n != -1:
         # if a maximum number of repetitions is given, then the state machine needs 
         # to be repeated 'physically'. No new 'repeated' version of the state machine
         # is computed.
         # NOTE: sequentialize clones the given state machines 
-        if initial_state_machine is not None: 
-            sm_list = [initial_state_machine]
-            sm_list.extend(
-                clone_n(the_state_machine, (max_repetition_n - min_repetition_n))
-            )
-            return sequentialize.do(sm_list, 
-                                    LeaveIntermediateAcceptanceStatesF = True)
+        if head_dfa is not None: 
+            return mount_repeated_dfa(head_dfa, dfa, (max_repetition_n - min_repetition_n),
+                                      LeaveIntermediateAcceptanceStatesF=True)
         else:
-            sm_list = clone_n(the_state_machine, max_repetition_n)
-            concatenation = sequentialize.do(sm_list,
-                                             LeaveIntermediateAcceptanceStatesF = True)
+            result = mount_repeated_dfa(None, dfa, max_repetition_n,
+                                        LeaveIntermediateAcceptanceStatesF=True)
             # Here, zero initial repetitions are required, thus the initial state must be
             # an acceptance state.
-            concatenation.states[concatenation.init_state_index].set_acceptance(True)                                      
-            return concatenation
+            if dfa.has_acceptance_state():
+                result.get_init_state().set_acceptance(True)                                      
+            return result
     else:
-        # (*) clone the state machine
-        #     NOTE: kleene_closure() clones the state machine.
-        pure_repetition = kleene_closure(the_state_machine)
-        if initial_state_machine is not None: 
-            sm_list = [initial_state_machine, pure_repetition]
-            return sequentialize.do(sm_list,
-                                    LeaveIntermediateAcceptanceStatesF = True)
+        arbitrary_repetition = kleene_closure(dfa)
+        if head_dfa:
+            return sequentialize.do([head_dfa, arbitrary_repetition], 
+                                    LeaveIntermediateAcceptanceStatesF=True)
         else:
-            return pure_repetition
+            return arbitrary_repetition
 
-def kleene_closure(the_state_machine):
+def kleene_closure(dfa):
     """Creates a state machine that is repeated any number of times 
        (zero is also accepted).
        See: Thomson construction.
     """    
     # (*) clone the machine
-    result = the_state_machine.clone()
+    result = dfa.clone()
+    if not result.has_acceptance_state():
+        return result
 
     # (*) add additional initial state
     prev_init_state_index = result.init_state_index

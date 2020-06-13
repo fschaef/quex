@@ -12,12 +12,12 @@ import quex.input.regular_expression.engine     as     regex
 
 def parse(Txt_or_File, Terminator=None, Name=None, 
           AllowAcceptanceOnNothingF=False, AllowPreContextF=True, 
-          AllowPostContextF=True):
+          AllowPostContextF=True, AllowEmptyF=False):
     sh  = UniStream(Txt_or_File)
     pos = sh.tell()
 
     pattern, dummy = __parse(sh, AllowAcceptanceOnNothingF=AllowAcceptanceOnNothingF, 
-                             Terminator=Terminator, Name=Name)
+                             Terminator=Terminator, Name=Name, AllowEmptyF=AllowEmptyF)
 
     return __check(pattern, AllowPreContextF, AllowPostContextF, sh, pos, Name)
 
@@ -29,13 +29,13 @@ def parse_character_set(Txt_or_File, Terminator=None):
     return __parse(Txt_or_File, DFA.get_number_set, "character set", Terminator)
 
 def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None, 
-            AllowAcceptanceOnNothingF=False):
+            AllowAcceptanceOnNothingF=False, AllowEmptyF=False):
 
     sh = UniStream(Txt_or_File)
     start_position = sh.tell()
 
     # (*) Parse the pattern => A Pattern object
-    pattern = __core(sh, AllowNothingIsNecessaryF=AllowAcceptanceOnNothingF, Terminator=Terminator)
+    pattern = __core(sh, AllowNothingIsNecessaryF=AllowAcceptanceOnNothingF, Terminator=Terminator, AllowEmptyF=AllowEmptyF)
 
     # (*) Extract the object as required 
     if ExtractFunction is not None:
@@ -53,7 +53,7 @@ def __parse(Txt_or_File, ExtractFunction=None, Name=None, Terminator=None,
 
     return pattern, result
 
-def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowLogicOrAfterPostContextF=False):
+def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowLogicOrAfterPostContextF=False, AllowEmptyF=False):
     """RETURNS: pattern list, if AllowLogicOrAfterPostContextF = True,
                 pattern,      else.
     """
@@ -62,7 +62,8 @@ def __core(sh, AllowNothingIsNecessaryF, Terminator, AllowLogicOrAfterPostContex
         result = regex.do(sh, blackboard.shorthand_db, 
                           AllowNothingIsNecessaryF = AllowNothingIsNecessaryF,
                           SpecialTerminator        = Terminator,
-                          AllowLogicOrAfterPostContextF = AllowLogicOrAfterPostContextF)
+                          AllowLogicOrAfterPostContextF = AllowLogicOrAfterPostContextF,
+                          AllowEmptyF = AllowEmptyF)
         if result is None:
             if check_end_of_file(sh):
                 raise EndOfStreamException()

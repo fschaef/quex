@@ -56,6 +56,7 @@ def parse(fh):
         for command, parse_function in command_db.items():
             if check(fh, command):
                 name, value = parse_function(fh)
+                blackboard.dfa_command_executed_f = True
                 break
         else:
             name, value = _parse_shorthand(fh)
@@ -73,10 +74,12 @@ def _parse_plot(fh):
                            {"h": "(default) hexadecimal values",
                             "d": "decimal values",
                             "c": "unicode characters",
+                            "t": "text to console representation (not graphviz-dot format to file)",
+                            "q": "suppress display of location (file name, line number)",
                             "s": "(default) print shortcut to file with same name + \".dot\"",
                             "f": "plot expression to file (name to follow)",
                            },
-                           BadCombinationList=["hdc", "sf"])
+                           BadCombinationList=["hdc", "sf", "tf"])
 
     skip_whitespace(fh)
     if "f" in flags:
@@ -86,14 +89,20 @@ def _parse_plot(fh):
         if not file_name:
             error.log("Missing file name after '\plot' (option 'f' for filename).", sr)
 
+    if "t" in flags or "f" in flags:
         skip_whitespace(fh)
         pattern = regular_expression.parse(fh, 
                                            Name="\\plot",
                                            AllowAcceptanceOnNothingF = True,
+                                           AllowEmptyF=True,
                                            AllowPreContextF=False,
                                            AllowPostContextF=False) 
-        if not pattern: dfa = None
-        else:           dfa = pattern.extract_sm()
+        if not pattern: 
+            dfa        = None
+            dfa_string = None
+        else:           
+            dfa        = pattern.extract_sm()
+            dfa_string = pattern.pattern_string()
 
     else:
         identifier = read_identifier(fh)
@@ -104,22 +113,30 @@ def _parse_plot(fh):
         reference = PatternDict.get(identifier)
         if not reference:
             error.log("Dfa '%s' has not been defined yet." % identifier, sr)
-
         dfa = reference.get_DFA()
+        dfa_string = "Macro '%s'" % identifier
 
     if dfa is None:
         fh.seek(pos)
         error.log("Expression did not result in DFA.", fh)
 
+    locaction_display_f = "q" not in flags
+
     dfa = transform_to_encoding.do(dfa)
-    txt = dfa.get_graphviz_string(NormalizeF = True, 
-                                  Option     = _flag_to_character_display(flags))
+    if "t" in flags:
+        error.note("plot (%s) '%s'" % (flags, dfa_string), sr, PrefixF=locaction_display_f)
+        txt = dfa.get_string(NormalizeF = True, 
+                             Option     = _flag_to_character_display(flags))
+        error.note("    " + txt.strip().replace("\n", "\n    "), sr, PrefixF=locaction_display_f)
+        error.note("plot <terminated>", sr, PrefixF=locaction_display_f)
+    else:
+        txt = dfa.get_graphviz_string(NormalizeF = True, 
+                                      Option     = _flag_to_character_display(flags))
 
-    fh = open_file_or_die(file_name, "w", Encoding="utf-8")
-    fh.write(txt)
-    fh.close()
-
-    error.note("plot (%s) to file '%s'." % (flags, file_name), sr)
+        fh = open_file_or_die(file_name, "w", Encoding="utf-8")
+        fh.write(txt)
+        fh.close()
+        error.note("plot (%s) to file '%s'." % (flags, file_name), sr, PrefixF=locaction_display_f)
 
     return None, None
 
@@ -208,6 +225,7 @@ def _parse_lexemes(fh):
                             "4": "max. 2 loop re-entries",
                             "5": "max. 2 loop re-entries",
                             "h": "hexadecimal values",
+                            "q": "suppress display of location (file name, line number)",
                             "d": "decimal values",
                             "c": "(default) unicode characters",
                             "s": "print sets instead of single characters",
@@ -217,11 +235,13 @@ def _parse_lexemes(fh):
     loop_n = 1
     for i, value in enumerate("12345"):
         if value in flags: loop_n = i
+    locaction_display_f = "q" not in flags
 
     skip_whitespace(fh)
     pattern = regular_expression.parse(fh, 
                                        Name="\\lexemes",
                                        AllowAcceptanceOnNothingF = True,
+                                       AllowEmptyF               = True,
                                        AllowPreContextF=False,
                                        AllowPostContextF=False) 
     if not pattern: 
@@ -230,13 +250,13 @@ def _parse_lexemes(fh):
     dfa        = pattern.extract_sm()
     dfa_string = pattern.pattern_string()
 
-    error.note("lexemes for '%s' (max loops=%i, sets=%s)" % (dfa_string, loop_n, "s" in flags), sr)
-    error.note(" ", sr)
+    error.note("lexemes for '%s' (max loops=%i, sets=%s)" % (dfa_string, loop_n, "s" in flags), sr, PrefixF=locaction_display_f)
+    error.note(" ", sr, PrefixF=locaction_display_f)
     if "s" in flags:
         option = _flag_to_character_display(flags)
         for number_set_sequence in dfa.iterable_NumberSetSequences(loop_n):
             txt = [ "{%s}" % step.get_string(option).strip() for step in number_set_sequence ]
-            error.note(", ".join(txt), sr)
+            error.note(", ".join(txt), sr, PrefixF=locaction_display_f)
     else:
         if   "h" in flags: char_function = lambda x: "%04X" % x
         elif "d" in flags: char_function = lambda x: "%d" % x
@@ -245,10 +265,10 @@ def _parse_lexemes(fh):
 
         for number_sequence in dfa.iterable_lexemes(loop_n):
             txt = [ char_function(step) for step in number_sequence ]
-            error.note(", ".join(txt), sr)
+            error.note(", ".join(txt), sr, PrefixF=locaction_display_f)
 
-    error.note(" ", sr)
-    error.note("lexemes <terminated>", sr)
+    error.note(" ", sr, PrefixF=locaction_display_f)
+    error.note("lexemes <terminated>", sr, PrefixF=locaction_display_f)
     return None, None
 
 def _perform_run(dfa, TestSeq, sr):

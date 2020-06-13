@@ -186,7 +186,6 @@ def mount(the_state_machine, PostConditionSM):
     #     The inversion may depend on the input codec(!). So, it is 
     #     done just before code generation.
     bipd_sm_to_be_reversed = PostConditionSM.clone()
-    ## DOES NOT WORK: stem_and_branches.prune_branches(backward_detector_sm)
 
     # NOTE: We do not need to mark any origins in the backward detector,
     #       since it is not concerned with acceptance states. Its only

@@ -1,0 +1,51 @@
+ plot (thq) '(\Nothing)a'
+     init-state = 0
+     00000 
+          == [0061]  ==> 00001
+         
+     00001 A
+ plot <terminated>
+ plot (thq) 'a(\Nothing)'
+     init-state = 0
+     00000 
+          == [0061]  ==> 00001
+         
+     00001 A
+ plot <terminated>
+ plot (thq) '(\Universal)a'
+     init-state = 0
+     00000 
+          == [0000, 0060] [0062, 00FF]  ==> 00000
+          == [0061]  ==> 00001
+         
+     00001 A
+          == [0000, 0060] [0062, 00FF]  ==> 00000
+          == [0061]  ==> 00001
+ plot <terminated>
+ plot (thq) 'a(\Universal)'
+     init-state = 0
+     00000 
+          == [0061]  ==> 00001
+         
+     00001 A
+          == [0000, 00FF]  ==> 00001
+ plot <terminated>
+ plot (thq) '\Nothing\Nothing'
+     init-state = 0
+     00000 A
+ plot <terminated>
+ plot (thq) '\Nothing\Universal'
+     init-state = 0
+     00000 A
+          == [0000, 00FF]  ==> 00000
+ plot <terminated>
+ plot (thq) '\Universal\Nothing'
+     init-state = 0
+     00000 A
+          == [0000, 00FF]  ==> 00000
+ plot <terminated>
+ plot (thq) '\Universal\Universal'
+     init-state = 0
+     00000 A
+          == [0000, 00FF]  ==> 00000
+ plot <terminated>

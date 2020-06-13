@@ -1,0 +1,17 @@
+ plot (thq) '\Not{\Nothing}'
+     init-state = 0
+     00000 
+          == [0000, 00FF]  ==> 00001
+         
+     00001 A
+          == [0000, 00FF]  ==> 00001
+ plot <terminated>
+ plot (thq) '\Not{\Empty}'
+     init-state = 0
+     00000 A
+          == [0000, 00FF]  ==> 00000
+ plot <terminated>
+ plot (thq) '\Not{\Universal}'
+     init-state = 0
+     00000
+ plot <terminated>

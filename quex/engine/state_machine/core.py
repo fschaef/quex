@@ -297,7 +297,8 @@ class DFA(object):
             for si, state in self.states.items()
         )
         
-        result = DFA.from_iterable(ReplDbStateIndex[self.init_state_index], iterable)
+        new_init_si = ReplDbStateIndex[self.init_state_index]
+        result = DFA.from_iterable(new_init_si, iterable)
         if StateMachineId is not None: result.set_id(StateMachineId)
 
         return result
@@ -750,20 +751,24 @@ class DFA(object):
         frame_txt += "rankdir=LR;\n"
         frame_txt += "size=\"8,5\"\n"
         frame_txt += "node [shape = doublecircle]; $$ACCEPTANCE_STATES$$\n"
-        frame_txt += "node [shape = circle];\n"
+        frame_txt += "node [shape = circle]; $$NON_ACCEPTANCE_STATES$$\n"
         frame_txt += "$$TRANSITIONS$$"
         frame_txt += "}\n"
 
-        transition_str       = ""
-        acceptance_state_str = ""
+        transition_str           = ""
+        acceptance_state_str     = ""
+        non_acceptance_state_str = ""
         for printed_state_i, state in sorted(map(lambda i: (index_map[i], self.states[i]), index_sequence)):
             if state.is_acceptance(): 
-                acceptance_state_str += "%i; " % int(printed_state_i)
+                acceptance_state_str     += "%i; " % int(printed_state_i)
+            else:
+                non_acceptance_state_str += "%i; " % int(printed_state_i)
             transition_str += state.get_graphviz_string(printed_state_i, index_map, Option)
 
         if acceptance_state_str != "": acceptance_state_str = acceptance_state_str[:-2] + ";"
-        return blue_print(frame_txt, [["$$ACCEPTANCE_STATES$$", acceptance_state_str ],
-                                      ["$$TRANSITIONS$$",       transition_str]])
+        return blue_print(frame_txt, [["$$ACCEPTANCE_STATES$$",     acceptance_state_str ],
+                                      ["$$NON_ACCEPTANCE_STATES$$", non_acceptance_state_str ],
+                                      ["$$TRANSITIONS$$",           transition_str]])
         
     def __get_state_sequence_for_normalization(self):
         def _key(state_db, tm, A):
@@ -841,6 +846,10 @@ class DFA(object):
         self.delete_orphaned_states()
         # Delete states from where there is no connection to an acceptance state.
         self.delete_hopeless_states() 
+
+    def delete_state(self, StateIdx):
+        try:    del self.states[StateIdx]
+        except: pass
 
     def delete_loops_to_init_state(self):
         """Deleting transitions to the init state makes sure that there is no
@@ -973,6 +982,11 @@ class DFA(object):
     def has_specific_acceptance_id(self):
         return any(state.single_entry.has_specific_acceptance_id()
                    for state in self.states.values())
+
+    def set_new_init_state(self, new_state):
+        self.init_state_index              = state_machine_index.get()
+        self.states[self.init_state_index] = new_state
+        return self.init_state_index
 
     def create_new_init_state(self, AcceptanceF=False):
         self.init_state_index = self.create_new_state()
