@@ -2,7 +2,7 @@ digraph state_machine_0 {
 rankdir=LR;
 size="8,5"
 node [shape = doublecircle]; 15; 16; 17; 18; 19;
-node [shape = circle];
+node [shape = circle]; 14; 7777; 
 14 -> 16 [label ="a"];
 14 -> 17 [label ="b"];
 14 -> 15 [label ="c"];
