@@ -15,9 +15,7 @@ member_variables
 __missing__
 __next__
 pair_combinations
-partials
 print_mouth
-prune_branches
 TODO_ALTERNATIVE_get_intermediate_transition_map
 <terminated>
 

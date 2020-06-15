@@ -585,6 +585,9 @@ def snap_stem(stream, PatternDict):
 def snap_crown(stream, PatternDict):
     result = snap_curly_bracketed_expression(stream, PatternDict, "\\Crown", "A")[0]
     return stem_and_branches.crown(result)
+def snap_sanitized_complement(stream, PatternDict):
+    result = snap_curly_bracketed_expression(stream, PatternDict, "anti-pattern operator", "A")[0]
+    return sanitizer.do(complement.do(result))
 
 def snap_complement(stream, PatternDict):
     pattern_list = snap_curly_bracketed_expression(stream, PatternDict, "complement operator", "Not")
@@ -974,6 +977,7 @@ CommandDB = {
    "LeaveBegin":   (False, snap_leave_begin),
    "LeaveEnd":     (False, snap_leave_end),
    #
+   "A":            (False, snap_sanitized_complement),
    "R":            (False, snap_reverse),
    "Stem":         (False, snap_stem),
    "Crown":        (False, snap_crown),

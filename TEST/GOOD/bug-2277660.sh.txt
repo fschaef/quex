@@ -1,21 +1,30 @@
 ## 1 seconds
 tokenizer.qx:69:warning: Pattern contains elements not found in engine codec 'unicode'.
 tokenizer.qx:69:warning: (Buffer element size is 1 [byte])
+tokenizer.qx:69:warning: ('--suppress 20' to avoid this message)
 tokenizer.qx:71:warning: Pattern contains elements not found in engine codec 'unicode'.
 tokenizer.qx:71:warning: (Buffer element size is 1 [byte])
+tokenizer.qx:71:warning: ('--suppress 20' to avoid this message)
 tokenizer.qx:72:warning: Pattern contains elements not found in engine codec 'unicode'.
 tokenizer.qx:72:warning: (Buffer element size is 1 [byte])
+tokenizer.qx:72:warning: ('--suppress 20' to avoid this message)
 tokenizer.qx:73:warning: Pattern contains elements not found in engine codec 'unicode'.
 tokenizer.qx:73:warning: (Buffer element size is 1 [byte])
+tokenizer.qx:73:warning: ('--suppress 20' to avoid this message)
 tokenizer.qx:75:warning: Pattern contains elements not found in engine codec 'unicode'.
 tokenizer.qx:75:warning: (Buffer element size is 1 [byte])
-## 2 seconds
+tokenizer.qx:75:warning: ('--suppress 20' to avoid this message)
 Oll Korrekt
 ----
 Lexer
 Lexer-configuration
 Lexer.cpp
+## 2 seconds
 Lexer-token
 Lexer-token_ids
 lib
+
+
+
+
 

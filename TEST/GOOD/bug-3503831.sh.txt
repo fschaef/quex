@@ -1,1 +1,5 @@
 error.qx:1:error: Pre- or post contexts are not allowed in anti-pattern operator \A{...} expressions.
+error.qx:1:error: Acceptable: AccFlush, AccInv, Any, Begin, C, Crown, CutBegin, CutEnd, DNA, Diff, E, EdDelete, EdDeleteN, 
+error.qx:1:error: EdInsert, EdInsertN, EdLevenshtein, EdPseudoDamerau, EdSubstitute, EdSubstituteN, 
+error.qx:1:error: EdTranspose, EdTransposeN, Empty, End, First, G, In, InfDev, Intersection, LeaveBegin, LeaveEnd, N, Not, 
+error.qx:1:error: NotBegin, NotEnd, NotFirst, NotIn, Nothing, P, R, RNA, Sanitize, Stem, SymDiff, U, Union, Universal, X, x.

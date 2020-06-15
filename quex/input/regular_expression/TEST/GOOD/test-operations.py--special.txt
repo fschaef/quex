@@ -40,14 +40,6 @@ state machine
 
 -------------------------------------------------------------------
 expression    = "x\Empty"
-state machine
- init-state = 0
-00000 
-     == x ==> 00001
-    
-00001 A
-    
-
 -------------------------------------------------------------------
 expression    = "\Empty"
 <command line>:1:error: Empty pattern.
