@@ -38,7 +38,7 @@ example_db = {
    "Diff":         "\\Diff{[012] [1]}",
    "SymDiff":      "\\SymDiff{[012] [123]}",
    "Universal":    "\\Universal",
-   "Empty":        "A\\Empty",
+   "Empty":        "\\Empty",
    # Helpers
    "Nothing":      "\\Nothing",
    "Any":          "\\Any",
@@ -52,7 +52,7 @@ example_db = {
    "RNA":          "\\RNA{GAUC}",
    #
    "InfDev":       "\\InfDev{abc}",
-   "AccFlush":     "\\Prolix{abc}",
+   "AccFlush":     "\\AccFlush{abc}",
    "AccInv":       "\\AccInv{abc}",
    #
    "Begin":        "\\Begin{123 12}",
@@ -89,9 +89,8 @@ def test(Cmd, TestString):
         for test_string in TestString: test(Cmd, test_string)
         return
 
-    core.do(TestString, {}, AllowNothingIsNecessaryF=True)
     try: 
-        core.do(TestString, {}, AllowNothingIsNecessaryF=True)
+        core.do(TestString, {}, AllowNothingIsNecessaryF=True, AllowEmptyF=True)
     except:
         verdict = "FAIL"
     else:

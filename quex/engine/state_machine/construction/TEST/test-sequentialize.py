@@ -19,7 +19,7 @@ if "--hwut-info" in sys.argv:
     sys.exit(0)
    
 if "simply-three" in sys.argv:
-    empty_state_machine = DFA(7777)    
+    empty_state_machine = DFA.Nothing()
     print("##sm0", sm0)
     print("##sm1", sm1)
     print("##sm2", sm2)

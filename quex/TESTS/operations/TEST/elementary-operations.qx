@@ -1,0 +1,19 @@
+Elementary Operations; 
+
+Concatenation------------------------------------------------
+define {                                                                                                                                                                     
+    \plot (tq) ab
+    \plot (tq) a(b?)
+    \plot (tq) a(b*)
+    \plot (tq) a(bc?)
+    \plot (tq) a(bc*)
+    \plot (tq) a?(b?)
+    \plot (tq) a?(b*)
+    \plot (tq) a?(bc?)
+    \plot (tq) a?(bc*)
+    \plot (tq) a(b?c)
+    \plot (tq) a(b*c)
+    \plot (tq) a(bc)?
+}
+-------------------------------------------------------------
+

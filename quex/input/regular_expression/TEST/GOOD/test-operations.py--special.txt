@@ -40,6 +40,10 @@ state machine
 
 -------------------------------------------------------------------
 expression    = "x\Empty"
+<default>:1:error: Empty state machine cannot be subject to concatenation.
+<default>:1:error: It does not have an acceptance state.
 -------------------------------------------------------------------
 expression    = "\Empty"
 <command line>:1:error: Empty pattern.
+
+

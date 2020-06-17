@@ -13,7 +13,7 @@ if [[ $choice == "--hwut-info" ]]; then
 fi
 
 qx_file_choice=$(mktemp)
-awk -v choice=$choice 'BEGIN{flush=0;}  /^---/ {flush=0;} { if( match($0, "^" choice) != 0 ) { flush=1; } else if(flush) { print $0; } }' $qx_file > $qx_file_choice
+awk -v choice=$choice 'BEGIN{flush=0;}  /^---/ {flush=0;} { if( match($0, "^" choice "-") != 0 ) { flush=1; } else if(flush) { print $0; } }' $qx_file > $qx_file_choice
 quex -i $qx_file_choice -s 20 --debug-exception
 
 rm $qx_file_choice

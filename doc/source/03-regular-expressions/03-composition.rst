@@ -1,33 +1,160 @@
 
-Composition
------------
+Elementary Compositions
+=======================
 
-Composition generates new regular expressions from elementary regular
-expressions and other compositions. Let *R* and *S* be two regular 
-expressions. Then, the means of composition can be defined as follows.
+The following paragraphs deliver a rationale for the set of elementary
+compositions consisting of  *concatenation*, *union*, and *arbitrary
+repetition*. The subsequent sections explains their syntax.  
+
+Elementary compositions operate on elements present in every (non-empty) DFA:
+initial states and acceptance states. A-priori no acceptance state is
+preferable over another, so acceptance states are treated always as a whole.
+The most neutral operation is to plug ε-transitions between them. On this
+basis, elementary composition can now be defined.
+
+Elementary Composition
+
+   * connect *initial states* and *acceptance states* of one or more DFAs 
+     via ε-transition, 
+
+   * transform the result into a DFA via powerset construction and 
+   
+   * assign a specific acceptance to the concerned combined states.  
+
+   It holds that
+   
+   * the set of elementary compositions is such that no composition 
+     can be derived from another and
+   
+   * the effect on the set of matched lexemes can be determined 
+     without considering particular instances of the operands.
+
+An ε-transition between two states :math:`x` and :math:`y` means that the state
+machine enters into the two states :math:`x` and :math:`y`, at the same time,
+as soon as it enters state :math:`x`. Powerset construction transforms
+this NFA into a DFA which maintains a distinct state at a distinct
+time.  For each state combination present in the NFA, there must be a
+*combined state* which carries the characteristics of all states of the
+possibly concurrent state combination. Briefly, an ε-transition results
+in a state which merged from the states at both ends of the transition. 
+
+To come up with elementary compositions, the possible plug positions for
+ε-transitions are investigated: from initial to initial
+state, from acceptance to acceptance states, from initial to acceptance states
+and from acceptance states to the initial state. An elementary composition is,
+then, defined by the position of the ε-transition and the determination of
+the acceptance behavior of the combined state. 
+
+A *unary* composition plugs ε-transitions between the initial state and
+acceptance states of a *single* DFA. Here, the combined state must accept,
+otherwise there would be no acceptance state left and the result
+would be the *empty* DFA.  A single DFA does only have one initial
+state, so it cannot be connected to another initial state.
+Connecting acceptance states results in a DFA that matches a set of 
+lexemes which cannot be reflected upon without considering the detailed
+structure of the operand.
+
+
+Considering the left example in :numref:`fig:re-connecting-acceptance-states`,
+where all paths to acceptance states are independent, connecting
+the acceptance states is the identity operation--nothing changes.
+The DFA matches on either ``a`` or ``b``. The right example,
+results in a DFA that matches on ``a``, ``ab``, ``abb``, ``abbb``
+etc. This already shows, that the outcome is dependent on the
+operand's structure. Namely, to describe only the two considered
+cases, the condition 'of one acceptance state lies on the path to
+the other' must be considered. Connecting acceptance states violates
+the requirement of operand-independence. Therefore, it cannot be an
+elementary composition.
+
+An ε-transition from the initial state of to all acceptance states is
+equivalent to the union (as shown below) with ``\Nothing``. So it cannot be an
+elementary composition either. 
+
+The only remaining possible unary composition is to add ε-transitions from all
+acceptance states to the initial state. This result matches an *arbitrary
+repetition* of all lexemes of the original DFA. 
+
+Arbitrary Repetition
+   The arbitrary repetition of *R* matches any lexeme that can be 
+   described as an arbitrary amount of concatenations of lexemes 
+   matching *R*, including zero concatenations.
+
+:numref:`tab:elementary-unary-composition` delivers a brief summary over the
+rationale for *arbitrary repetition* being the only unary elementary
+composition.  I:sub:`R` represent the initial state of operand :math:`R` and
+A:sub:`R` represent all acceptance states.
+
+.. _tab:elementary-unary-composition:
+
+.. table:: Conceibable unary compositions.
+
+   ========================================= =====================================================
+    plug ε-transition                         effect
+   ========================================= =====================================================
+    I:sub:`R` :math:`\rightarrow` I:sub:`R`   impossible: there is only one initial state.
+    A:sub:`R` :math:`\rightarrow` A:sub:`R`   impossible: operation depends on operand structure.
+    I:sub:`R` :math:`\rightarrow` A:sub:`R`   not elementary: equivalent to union(\Nothing, R).
+    A:sub:`R` :math:`\rightarrow` I:sub:`R`   **good**: *arbitrary repetitions.*
+   ========================================= =====================================================
+
+*Binary* compositions connect the initial state and acceptance states of two
+(or more) DFAs. Connecting two initial states via ε-transition makes sense.
+The ε-transition, though must be symmetric, since no initial state is preferable
+over the other. Further, the combined state must accept if and only if one of
+the initial states accepts. Otherwise, a potential match of ``\Nothing`` would
+be lost. Intuitively, such a construction walks along the paths of both DFAs
+and triggers as soon as the acceptance state of one of them is reached. The
+according elementary composition is called *union*.  A union composition is
+also called an *alternative*, because it matches alternatively if one of the
+DFAs matches. 
+
+Union
+   The union of two DFAs matches the superset of lexemes matched by each 
+   of them.
+
+Connecting only acceptance states does not make sense as a binary composition.
+Then, the DFA would not have a distinct entry point and, same as with the unary
+composition, the resulting paths were are unmanageable. Also, an ε-transition
+from *R*'s initial state to *S* acceptance state would result in more than one
+initial state, namely the combined state of *R*s initial state and *S*'s
+acceptance states and the initial state of *S*.
+
+The only remaining elementary binary composition is to plug a ε-transitions
+from the acceptance states of one DFA to the initial state of the other.  The
+combined state carries the acceptance behavior of the initial state of the
+second.  The resulting DFA matches all possible concatenations of lexemes
+from the former and the latter.
 
 Concatenation
    The concatenation of *R* and *S* matches any lexeme that can be described
    as a concatenation of a lexeme that matches *R* and a lexeme that 
    matches *S*.
 
-Union
-   The union of a set of regular expression matches all lexemes of all 
-   given regular expressions.
+If the combined state was always accepting, then this composition would
+actually match the union of the concatenation and the first DFA. The complete
+rationale for the three elementary compositions is summarized in
+:numref:`tab:elementary-unary-composition` and
+:numref:`tab:elementary-binary-composition`. I:sub:`R` and I:sub:`R` represent
+the initial states of *R* and *S*. A:sub:`R` and A:sub:`R` represent the
+acceptance states of *R* and *S*. *Acc(X)* is true if and only if state *X*
+accepts.
 
-Arbitrary Repetition
-   The arbitrary repetition of *R* matches any lexeme that can be 
-   described as an arbitrary amount of concatenations of lexemes 
-   matching *R*, including zero concatenations.
-   
-Restricted repetitions with respect to their minimum or maximum number 
-are, actually, compositions that include concatenations.  The following
-sections discuss how the three composition operations correspond to three
-elementary ways to connect operations between initial and acceptance states. 
+.. _tab:elementary-binary-composition:
 
+.. table:: Conceivable binary compositions.
+
+   ========================================= ==================== ===================================================
+    plug ε-transition                         comb. acc.           effect
+   ========================================= ==================== ===================================================
+    I:sub:`R` :math:`\rightarrow` I:sub:`S`   Acc(I0) or Acc(I1)   **good**: *union*.
+    A:sub:`R` :math:`\rightarrow` A:sub:`S`                        impossible: no distinct initial state. 
+    I:sub:`R` :math:`\rightarrow` A:sub:`S`                        impossible: no distinct initial state
+    A:sub:`R` :math:`\rightarrow` I:sub:`S`   Acc(I1)              **good**: *concatenation*.
+   ========================================= ==================== ===================================================
 
 Concatenation
-^^^^^^^^^^^^^
+--------------
 
 The predominant way of composing regular expressions is concatenation.
 Consequently, concatenations are expressed in the most intuitive way, namely as
@@ -75,7 +202,7 @@ Concatenation may be applied to any kind of composition.  The example in
 resulting DFA, therefore matches ``carpet``.
 
 Union
-^^^^^
+----^
 
 Unions express alternative matches. A union is specified by means of a ``|`` 
 (i.e. the logical or-operator in many programming languages)
@@ -95,7 +222,7 @@ be followed by a powerset construction :ref:`Rabin:1959:FAD`. :numref:``
 shows the steps of construction of a DFA that matches ``car`` and ``cat``.
 
 Repetition
-^^^^^^^^^^
+----------
 
 The repeated regular expression *R* match as long as the input can be described
 as a concatenation of lexemes of *R*. The arbitrary repetition matches and
@@ -131,7 +258,7 @@ repeated.
    is still the original hyperwebster.
 
 Derived Compositions
-^^^^^^^^^^^^^^^^^^^^
+--------------------
 
 In practical applications, repetitions are often restricted with respect to
 their number. Since the Kleene closure matches the lexeme of zero length, it
@@ -176,9 +303,80 @@ lexeme of zero length and ``R``.
 
     *zero* or *one* ``R``, i.e. ``R`` is optional. 
 
+Singular DFAs and Elementary Operations
+---------------------------------------
+
+Concatenation
+^^^^^^^^^^^^^
+
+``\Nothing`` accept the zero-length lexeme. It is the neutral element with
+respect to *concatenation* i.e.::
+
+    (\Nothing)R == R
+    R(\Nothing) == R
+
+``\Empty`` cannot be applied to concatenation, since it has no acceptance
+states and therefore, no place to dock a subsequent DFA. Concatenating
+``\Universal`` with other DFA results in an expression that accepts 
+anything starting or ending with the other DFA, i.e.::
+
+    (\Universal)R = matches anything ending with 'R'
+    R(\Universal) = matches anything beginning with 'R'
+
+Concatenations of ``\Nothing`` and ``\Universal`` are subject to the 
+following rules::
+
+    \Nothing\Nothing     == \Nothing
+    \Universal\Universal == \Universal
+
+    \Nothing\Universal   == \Universal
+    \Universal\Nothing   == \Universal
+
+Union
+^^^^^
+
+The alternative/union of something with ``\Nothing`` and anything is equivalent
+to an *option*, i.e.:: 
+
+   \Nothing|R = matches if R is there, or if there is nothing.
+
+``\Empty``, failing always to match, is the neutral element with respect to the
+*union* operation, i.e.::
+
+    \Emtpy|R == R
+
+The union of ``\Universal`` with any other DFA is ``\Universal``, i.e.::
+
+    \Universal|R == \Universal
+
+Unions of ``\Nothing`` and ``\Universal`` are subject to the following rules::
+
+       \Nothing|\Nothing       == \Nothing
+       \Universal|\Universal   == \Universal
+
+       \Nothing|\Universal     == \Universal
+       \Universal|\Nothing     == \Universal
+
+
+Arbitrary Repetition
+^^^^^^^^^^^^^^^^^^^^
+
+All singular DFAs are immune against arbitrary repetition, i.e.
+
+   \Nothing*   ==  \Nothing
+   \Empty*     ==  \Empty
+   \Universal* ==  \Universal
+
+``\Nothing*`` matches an arbitrary number of concatenations of the zero length
+lexeme.  The length of the result is of length zero, i.e. ``\Nothing*`` is
+equivalent to ``\Nothing``. ``\Empty`` always fails to match. Failing always
+an arbitrary amount of times means not more than failing always and ``\Empty*`` is 
+equivalent to ``\Empty``. Any repetition of a lexeme that matches ``\Universal``
+is a lexeme and therefore element of ``\Universal``. Therefore ``\Universal*``
+is equivalent to ``\Universal``.
 
 Grouping
-^^^^^^^^
+--------
 
 Precedence can be overwritten by explicit grouping of operations using 
 ``(`` and ``)`` brackets. 

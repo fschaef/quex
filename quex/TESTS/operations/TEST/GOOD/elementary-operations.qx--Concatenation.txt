@@ -1,0 +1,135 @@
+ plot (tq) 'ab'
+     init-state = 0
+     00000 
+          == a ==> 00001
+         
+     00001 
+          == b ==> 00002
+         
+     00002 A
+ plot <terminated>
+ plot (tq) 'a(b?)'
+     init-state = 0
+     00000 
+          == a ==> 00001
+         
+     00001 A
+          == b ==> 00002
+         
+     00002 A
+ plot <terminated>
+ plot (tq) 'a(b*)'
+     init-state = 0
+     00000 
+          == a ==> 00001
+         
+     00001 A
+          == b ==> 00001
+ plot <terminated>
+ plot (tq) 'a(bc?)'
+     init-state = 0
+     00000 
+          == a ==> 00001
+         
+     00001 
+          == b ==> 00002
+         
+     00002 A
+          == c ==> 00003
+         
+     00003 A
+ plot <terminated>
+ plot (tq) 'a(bc*)'
+     init-state = 0
+     00000 
+          == a ==> 00001
+         
+     00001 
+          == b ==> 00002
+         
+     00002 A
+          == c ==> 00002
+ plot <terminated>
+ plot (tq) 'a?(b?)'
+     init-state = 0
+     00000 A
+          == a ==> 00001
+          == b ==> 00002
+         
+     00001 A
+          == b ==> 00002
+         
+     00002 A
+ plot <terminated>
+ plot (tq) 'a?(b*)'
+     init-state = 0
+     00000 A
+          == [a, b] ==> 00001
+         
+     00001 A
+          == b ==> 00001
+ plot <terminated>
+ plot (tq) 'a?(bc?)'
+     init-state = 0
+     00000 
+          == a ==> 00001
+          == b ==> 00002
+         
+     00001 
+          == b ==> 00002
+         
+     00002 A
+          == c ==> 00003
+         
+     00003 A
+ plot <terminated>
+ plot (tq) 'a?(bc*)'
+     init-state = 0
+     00000 
+          == a ==> 00001
+          == b ==> 00002
+         
+     00001 
+          == b ==> 00002
+         
+     00002 A
+          == c ==> 00002
+ plot <terminated>
+ plot (tq) 'a(b?c)'
+     init-state = 0
+     00000 
+          == a ==> 00001
+         
+     00001 
+          == b ==> 00002
+          == c ==> 00003
+         
+     00002 
+          == c ==> 00003
+         
+     00003 A
+ plot <terminated>
+ plot (tq) 'a(b*c)'
+     init-state = 0
+     00000 
+          == a ==> 00001
+         
+     00001 
+          == b ==> 00001
+          == c ==> 00002
+         
+     00002 A
+ plot <terminated>
+ plot (tq) 'a(bc)?'
+     init-state = 0
+     00000 
+          == a ==> 00001
+         
+     00001 A
+          == b ==> 00002
+         
+     00002 
+          == c ==> 00003
+         
+     00003 A
+ plot <terminated>

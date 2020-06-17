@@ -1,7 +1,8 @@
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
-from quex.engine.state_machine.core import DFA
-from quex.engine.misc.tools import typed
+from   quex.engine.state_machine.core import DFA
+from   quex.engine.misc.tools         import typed
+import quex.engine.misc.error         as     error
 
 
 @typed(the_state_machine_list=[DFA])

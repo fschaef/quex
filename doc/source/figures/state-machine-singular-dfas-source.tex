@@ -1,0 +1,31 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{automata, positioning, arrows}
+
+\tikzset{
+    cell/.style={rectangle, draw, fill=blue!10,draw=blue, rounded corners, minimum width=0.6cm, minimum height=0.6cm, node distance=0.6cm},
+    none/.style={rectangle, node distance=0.6cm},
+    main/.style={rectangle, draw, fill=green!10,draw=green, rounded corners, minimum width=0.6cm, minimum height=0.6cm, node distance=0.6cm}
+}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    every state/.style={thick, fill=gray!10},initial text=$ $,
+                    semithick]
+
+  \node[initial, state, node distance=4cm, label={empty}]            (EMPTY)     {$0$};
+  \node[initial, state, right of=EMPTY, node distance=4cm, accepting, label={nothing}] (NOTHING)   {$0$};
+  \node[initial, state, right of=NOTHING, node distance=4cm, accepting, label={universal}] (UNIVERSAL) {$0$};
+
+  \path (UNIVERSAL) edge [loop right] node(x){$U$} (UNIVERSAL);
+            
+\end{tikzpicture}
+
+\end{document}

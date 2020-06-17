@@ -73,7 +73,7 @@ TEST                                                                 <no date>
     3495127 Event Handler on_after_match
         feature-3495127.sh queue .....................................[OK]
     3503831 0.61.2 Missleading error message in anti-pattern A{foo$}
-        bug-3503831.sh .............................................[FAIL]
+        bug-3503831.sh ...............................................[OK]
     3504730 0.61.2 Post condition with OR causes crash
         bug-3504730.sh more ..........................................[OK]
                        simple ........................................[OK]
@@ -502,12 +502,10 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] bug-3503831.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -798,7 +796,7 @@ demo/Cpp/TEST                                                        <no date>
 
     Engine Encoding (Example ISO8859-7)
         12-EngineEncoding.sh iso8859-7 ...............................[OK]
-                             utf16-be ..............................[FAIL]
+                             utf16-be ................................[OK]
                              utf16-le ................................[OK]
                              utf8 ....................................[OK]
 
@@ -824,7 +822,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ..........................................[OK]
+        16-OSAL-Embedded.sh ...................................[NO OUTPUT]
 
  * demo/006:
 
@@ -842,7 +840,7 @@ demo/Cpp/TEST                                                        <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] 12-EngineEncoding.sh _ utf16-be
+    [FAIL] 16-OSAL-Embedded.sh
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1043,7 +1041,7 @@ quex/TESTS/code/TEST                                                 <no date>
         git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
-                          real .....................................[FAIL]
+                          real .......................................[OK]
  * Code Check with pyflakes
         pyflakes-check.sh ............................................[OK]
  * Double Check that Exception Handlers are in place
@@ -1056,15 +1054,13 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py .............................[FAIL]
+        test-token_id_file-find_ids.py ...............................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
-    [FAIL] function-check.sh _ real
-    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1454,7 +1450,7 @@ quex/TESTS/misc/TEST                                                 <no date>
  * Command '\run' in section 'define'
         run-command.sh ...............................................[OK]
  * Customized codec files (option --encoding-file)
-        customized_codec.sh ........................................[FAIL]
+        customized_codec.sh ..........................................[OK]
  * FSM DFA_State Tracer
         debug_show.sh ................................................[OK]
  * Inadmissible commonalities
@@ -1493,12 +1489,10 @@ quex/TESTS/misc/TEST                                                 <no date>
                                                      PRE_X ...........[OK]
                                                      PRE_X_DTC .......[OK]
                                                      PRE_X_PC ........[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] customized_codec.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                             Several Operation Tests                            
@@ -1513,16 +1507,14 @@ quex/TESTS/operations/TEST                                           <no date>
                         Crown ........................................[OK]
                         InfDev .......................................[OK]
                         Not ..........................................[OK]
-                        Sanitize ...................................[FAIL]
+                        Sanitize .....................................[OK]
                         SanitizedComplement ..........................[OK]
                         Stem .........................................[OK]
                         Union ........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] singular-dfa.qx _ Sanitize
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                      Reset                                     
@@ -2118,8 +2110,8 @@ quex/engine/state_machine/TEST                                       <no date>
  * Plot:
 
     Get graphviz string of state machine.
-        test-StateMachine-get_graphviz_string.py 1 .................[FAIL]
-                                                 2 .................[FAIL]
+        test-StateMachine-get_graphviz_string.py 1 ...................[OK]
+                                                 2 ...................[OK]
 
  * Predetermined Character Count:
 
@@ -2162,13 +2154,10 @@ quex/engine/state_machine/TEST                                       <no date>
 
     Has Trigger
         test-StateInfo-has_trigger.py ................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-StateMachine-get_graphviz_string.py _ 1
-                                                  \__ 2
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                              Testing Mode Parsing                              
@@ -2211,7 +2200,7 @@ quex/input/regular_expression/TEST                                   <no date>
  * Transformations
         test-transformation.py .......................................[OK]
  * Very basic examples for all commands in CommandDB
-        test-CommandDB.py ..........................................[FAIL]
+        test-CommandDB.py ............................................[OK]
 
  * Backslashed Characters:
 
@@ -2281,7 +2270,6 @@ quex/input/regular_expression/TEST                                   <no date>
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] test-operations.py _ special
-    [FAIL] test-CommandDB.py
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -2844,7 +2832,7 @@ quex/engine/state_machine/construction/TEST                          <no date>
     Repetitions Kleene closure 0 or arbitrary repetitions
         test-repeat-pure.py ..........................................[OK]
     Sequence
-        test-sequentialize.py simply-three .........................[FAIL]
+        test-sequentialize.py simply-three ...........................[OK]
     Setup Pre-Condition
         test-setup_pre_condition.py ..................................[OK]
 
@@ -2857,12 +2845,10 @@ quex/engine/state_machine/construction/TEST                          <no date>
 
     Paralellization
         test-parallelize-trace-origin.py .............................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-sequentialize.py _ simply-three
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                               DFA Cut Arithmetic                               
@@ -3731,12 +3717,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-        1  244   [FAIL] TEST                                                          
+           244     [OK] TEST                                                          
            60      [OK] demo/C/TEST                                                   
         1  60    [FAIL] ..../Cpp/TEST                                                 
            20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        3  11    [FAIL] ........../code/TEST                                          
+        1  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3749,8 +3735,8 @@ SUMMARY:
            32      [OK] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
-        1  36    [FAIL] ........../misc/TEST                                          
-        1  11    [FAIL] ........../operations/TEST                                    
+           36      [OK] ........../misc/TEST                                          
+           11      [OK] ........../operations/TEST                                    
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            9       [OK] ........../token-class/TEST                                   
@@ -3777,31 +3763,31 @@ SUMMARY:
            23      [OK] .........../loop/TEST                                         
            15      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
-        2  58    [FAIL] .........../state_machine/TEST                                
+           58      [OK] .........../state_machine/TEST                                
            14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
            5       [OK] ......................................./fundamental_laws/TEST 
            4       [OK] ......................................./subset/TEST           
            11      [OK] ........................./algorithm/TEST                      
            16      [OK] ........................./check/TEST                          
-        1  9     [FAIL] ........................./construction/TEST                   
+           9       [OK] ........................./construction/TEST                   
            39      [OK] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
         1  62    [FAIL] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-        2  36    [FAIL] ........../regular_expression/TEST                            
+        1  36    [FAIL] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _          _  _____           
-    |  ___|_ _(_) |___     / ||___ /     __  __
-    | |_ / _` | | / __|    | |  |_ \     \ \/ /
-    |  _| (_| | | \__ \    | | ___) |     >  < 
-    |_|  \__,_|_|_|___/    |_||____/     /_/\_\
+     _____     _ _          _  _            
+    |  ___|_ _(_) |___     | || |     __  __
+    | |_ / _` | | / __|    | || |_    \ \/ /
+    |  _| (_| | | \__ \    |__   _     >  < 
+    |_|  \__,_|_|_|___/       |_|     /_/\_\
                                                                    (1905 tests)
 
 ===============================================================================
