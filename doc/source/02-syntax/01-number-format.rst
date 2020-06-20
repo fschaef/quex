@@ -13,25 +13,25 @@ Numbers are specified in a way similar to what is common practice in many
 programming languages such as C, Python, Java, etc.  The number formats are
 presented in table :ref:`table:number-formats`.
 
- .. _table:number-formats:
+.. _table:number-formats:
 
- .. table:: Number formats
+.. table:: Number formats
 
-       +--------------+----------+---------------------------+
-       | Type         | Prefix   | Example(s)                |
-       +==============+==========+===========================+
-       | Decimal      | none     | ``4711``                  |
-       +--------------+----------+---------------------------+
-       | Hexadecimal  | 0x       | ``0x8A5``, ``0xfe.43.a5`` |
-       +--------------+----------+---------------------------+
-       | Octal        | 0o       | ``0o721``                 |
-       +--------------+----------+---------------------------+
-       | Binary       | 0b       | ``0b0001.1010``           |
-       +--------------+----------+---------------------------+
-       | Roman        | 0r       | ``0rXMVIIII``, ``0rvii``  |
-       +--------------+----------+---------------------------+
-       | Napier       | 0n       | ``0nnaabdea``, ``0nABHJ`` |
-       +--------------+----------+---------------------------+
+      +--------------+----------+---------------------------+
+      | Type         | Prefix   | Example(s)                |
+      +==============+==========+===========================+
+      | Decimal      | none     | ``4711``                  |
+      +--------------+----------+---------------------------+
+      | Hexadecimal  | 0x       | ``0x8A5``, ``0xfe.43.a5`` |
+      +--------------+----------+---------------------------+
+      | Octal        | 0o       | ``0o721``                 |
+      +--------------+----------+---------------------------+
+      | Binary       | 0b       | ``0b0001.1010``           |
+      +--------------+----------+---------------------------+
+      | Roman        | 0r       | ``0rXMVIIII``, ``0rvii``  |
+      +--------------+----------+---------------------------+
+      | Napier       | 0n       | ``0nnaabdea``, ``0nABHJ`` |
+      +--------------+----------+---------------------------+
 
 Decimal integers do not start with zero and have no prefixes.
 Hexadecimal numbers are preceded by ``0x``. Octal numbers are preceded by

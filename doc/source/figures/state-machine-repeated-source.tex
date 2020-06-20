@@ -1,0 +1,46 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{automata, positioning, arrows}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    every state/.style={thick, fill=gray!10},initial text=$ $,
+                    semithick]
+
+  \node[initial, state]               (A) {$0$};
+  \node[state, right of=A]            (B) {$1$};
+  \node[state, right of=B]            (C) {$2$};
+  \node[state, right of=C, accepting] (D) {$3$};
+
+  \path (A) edge [above] node{a} (B);
+  \path (B) edge [above] node{b} (C);
+  \path (C) edge [above] node{c} (D);
+  \path (D) edge [bend right, dashed, draw=blue] node[text=blue]{$\epsilon$} (A);
+
+  %%
+  \node[below=2.5cm of A]                                (REF) {};
+  \node[initial, state, right=1cm of REF, accepting] (A1) {$0$};
+  \node[state, right of=A1]                            (B1) {$1$};
+  \node[state, right of=B1]                            (C1) {$2$};
+
+  %%
+
+  \node[above=1cm of B1,-,align=center] (TEXT)      {};
+  \node[above=0.5cm of TEXT]              (BEGIN)     {};
+  \node[below=0.5cm of TEXT]              (END)       {};
+
+  \path[->] (BEGIN) edge [] node{NFA $\rightarrow$ DFA} (END);
+  \path (A1) edge [above] node{a} (B1);
+  \path (B1) edge [above] node{b} (C1);
+  \path (C1) edge [above, bend left] node[below]{c} (A1);
+
+\end{tikzpicture}
+
+\end{document}

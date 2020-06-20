@@ -1,0 +1,62 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{automata, positioning, arrows}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    every state/.style={thick, fill=gray!10},initial text=$ $,
+                    semithick]
+
+  \node[initial, state]               (A) {$0$};
+  \node[state, right of=A]            (B) {$1$};
+  \node[state, right of=B]            (C) {$2$};
+  \node[state, right of=C, accepting] (D) {$3$};
+
+  \path (A) edge [above] node{c} (B);
+  \path (B) edge [above] node{a} (C);
+  \path (C) edge [above] node{t} (D);
+
+  %-----------------------
+
+  \node[initial, right=2cm of D, state]   (A) {$0$};
+  \node[state, right of=A]                (B) {$1$};
+  \node[state, right of=B]                (C) {$2$};
+  \node[state, right of=C, accepting]     (D) {$3$};
+
+  \path (A) edge [above] node{c} (B);
+  \path (B) edge [above] node{a} (C);
+  \path (C) edge [above] node{r} (D);
+
+  %-----------------------
+
+  \node[left=1cm of A]      (MID)   {};
+  \node[below=0.5cm of MID] (BEGIN) {};
+  \node[below=2.5cm of MID] (END)   {};
+
+  \path[->] (BEGIN) edge [] node{\it union} (END);
+
+  %-----------------------
+
+  \node[right=1cm of END]                 (REF) {};
+  \node[state, below=1cm of REF]          (C) {$2$};
+  \node[state, left of=C]                 (B) {$1$};
+  \node[initial, left of=B, state]        (A) {$0$};
+  \node[right of=C]                       (X) {};
+  \node[state, above=1cm of X, accepting] (D) {$3$};
+  \node[state, below=1cm of X, accepting] (E) {$4$};
+
+  \path (A) edge [above] node{c} (B);
+  \path (B) edge [above] node{a} (C);
+  \path (C) edge [above] node{t} (D);
+  \path (C) edge [above] node{r} (E);
+
+\end{tikzpicture}
+
+\end{document}

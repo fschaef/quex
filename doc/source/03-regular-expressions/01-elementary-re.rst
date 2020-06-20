@@ -22,7 +22,7 @@ of *lexatom equals value*. The second part shows how to express conditions of
 
 .. _fig:syntax-re-single-transition:
 
-.. figure:: ../../figures/state-machine-two-states.svg
+.. figure:: ../figures/state-machine-two-states.svg
    :scale: 60%
    :align: center
    

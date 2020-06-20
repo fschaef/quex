@@ -1,52 +1,146 @@
-Modifiers
-=========
+Unary Graph Operations
+======================
 
-Modifications are unary operations resulting a DFA which is not necessarily
-equivalent to the original one.  At this point, basic modifications explained
-as they are achieved by the following operations.  Further modifications of
-edit distance, cut arithmetic or DFA algebra are discussed in dedicated
-sections.  
+Elementary compositions only operated by plugging ε-transitions in the original
+DFAs and did not process their graphs. This section is dedicated to operations
+on a single DFAs graph.
 
-.. describe:: \\R{ RE }
+Reversible Unary Graph Operations
+---------------------------------
 
-    Matches any lexeme that can be described as a reversed lexeme of ``RE``.
+An modification is reversible, if for all possible operands ``A`` it is
+possible to find a procedure that re-generates the original ``A`` from its
+modification. There are two reversible graph operations, namely *reversion*
+and *complement*.
+
+.. describe:: \R{ RE }
+
+    Reversion: Matches any lexeme that can be described as a reversed lexeme 
+    matched by ``RE``.
     
+    For example, ``\R{World}`` is equivalent to ``dlroW``.  This feature is
+    useful for definitions of patterns of right-to-left writing systems such as
+    Arabic, Binti and Hebrew. While in left-to-right mode, the words can be written
+    in their original sequence. The reversion operator reorders the characters so
+    that they match in reverse direction. Twofold reversion is equivalent to
+    identity, for any DFA ``P`` it holds::
 
-If for example, ``\R{World}`` is equivalent to ``dlroW``.  This feature is
-useful for definitions of patterns of right-to-left writing systems such as
-Arabic, Binti and Hebrew. While in left-to-right mode, the words can be written
-in their original sequence. The reversion operator reorders the characters so
-that they match in reverse direction. Twofold reversion is equivalent to
-identity, for any pattern ``P`` it holds::
+           \R{\R{P}} == P
 
-       \R{\R{P}} = P
+.. describe:: \Not{ RE }
 
-for any pattern ``P``. 
+    Complement: Matches any lexeme not matched by ``RE``. The complement of the
+    complement is equivalent to identity, namely for any DFA ``P``, it holds::
 
-.. describe:: \\TNot{RE}
+           \Not{\Not{P}} == P
 
-   Matches the *tersest deviation* of ``RE``.  This expression accepts when the
-   first character appears that wards off ``RE`` from matching. 
+Irreversible Unary Graph Operations
+-----------------------------------
 
-For example, ``\TNot{abc}`` matches on an incoming ``z`` immediately, because a
-lexeme starting with ``z`` may never match ``abc``. When a sequence starts with
-``ab``, then ``\TNot{abc}`` matches only, if ``ab`` is followed by something
-different from ``c``. So, ``abz`` is a lexeme matched by ``\TNot{abc}``. The
-symmetric equivalent to the tersest deviation operator is the *prolix*
-operator.
+.. describe:: \\AccInv{R}
 
-.. describe:: \\Prolix{R}
+   Makes all non-acceptance states in ``R`` acceptance states and all
+   acceptance states non-acceptance states.
 
-   Matches any sequence of lexatoms that does not deviate from the graph of
-   ``R`` when starting from the initial state. The sequence does not necessarily
-   end in an acceptance state.
+.. describe:: \\AccFlush{R}
 
-For example, if ``R`` is ``"abc"``, then ``\\Prolix{R}`` matches ``a``, ``ab``,
-and ``abc``, because they are all paths that can be walked inside ``R``
-from its initial state without deviating from its graph.
+   Makes all states in ``R`` acceptance states.
 
-Auxiliary Modifiers
--------------------
+.. describe:: \\InvDev{R}
+
+   Matches the *infimum deviation* of ``R``. This expression accepts when the
+   first character appears that wards off ``R`` from matching. 
+
+.. describe:: \\Stem{R}
+
+   Generates a DFA with a graph consisting of paths which stop at the
+   first reached acceptance state of ``R``.
+
+.. describe:: \\Crown{R}
+
+   Generates a DFA with a graph consisting of paths starting from 
+   first acceptance states of ``R``.
+
+Sanity
+------
+
+Regular expressions may, actually, describe dysfunctional patterns.  A
+*dysfunctional* pattern has, at least, one of the following properties.
+
+    * It matches the zero-length lexeme. This would make the lexer accept
+      without consuming any further lexatom from  the input stream, if no
+      other pattern matches. The lexer would *stall in the loop of 
+      accepting nothing and not progressing*.
+
+    * There exists a state from where it matches on arbitrary repetitions of 
+      any lexatom. If this state is reached the complete input stream would
+      be consumed. Since the matching pattern is longer than any other,
+      *all other patterns were outrun and dominated*.
+
+The singular DFAs ``\Nothing`` and ``\Universal`` from
+:numref:`sec:re-singular` are the prime example for dysfunctional patterns.
+``\Nothing`` directly implements the first condition. ``\Universal`` implements
+the second condition.  Notably, ``\Empty`` is not dysfunctional. It does not
+accept the empty lexeme and does not consume an arbitrary number of arbitrary
+lexatoms. It does what it is expected to do: it never ever matches.
+Dysfunctionality can be healed by the ``\Sanitize`` command.
+
+.. describe:: \\Sanitize{P}
+
+   Sanitizes a pattern with regards to two issues. It removes a possible
+   acceptance of the zero-length lexeme. It removes any possible acceptance of
+   of arbitrary repetitions of arbirtrary lexatoms. 
+
+The ``\Sanitize`` command is an irreversible unary operation. It leaves
+``\Empty`` unchanged and transforms ``\Nothing`` and ``\Universal`` into
+``\Empty``. The operation on singular DFAs is displayed in
+:numref:`tab:syntax-modifications-sanity`.  
+
+.. _tab:syntax-modifications-sanity:
+
+.. table:: ``\Sanitize`` applied on singular DFAs.
+
+  +-----------------+------------------------+---------------------------+
+  |                 | Singular DFA           | Result of ``\Sanitize``   |
+  +=================+========================+===========================+
+  | functional      | ``\Empty``             | ``\Empty``                |
+  +-----------------+------------------------+---------------------------+
+  | dysfunctional   | ``\Nothing``           | ``\Emtpy``                |
+  |                 +------------------------+---------------------------+
+  |                 | ``\Universal``         | ``\Empty``                |
+  +-----------------+------------------------+---------------------------+
+
+Since the complement operation on a functional DFA is, by definition,
+dysfunctional (it matches the zero-length lexeme), there is a shorthand
+for a sanitized complement, namely:
+
+.. describe:: \A{ R }
+
+   Matches anything not matching ``R`` but not the zero-length lexeme.
+  
+.. note::  
+
+    When sanitization is applied, instead of a propper definition, it is
+    advisable to review the resulting DFA. This can be done within the
+    ``define`` section with the ``\plot`` command. For example,::
+
+       define {
+           ...
+           RAW_IDENTIFIER  {LETTER}{MORE}*
+           IDENTIFIER      \Sanitize{RAW_IDENTIFIER}
+           \plot (fh)      raw.dot       {RAW_IDENTIFIER}
+           \plot (fh)      sanitized.dot {IDENTIFIER}
+       }
+
+    creates state machine graphs for the raw and the sanitized implementation
+    of ``IDENTIFIER`` in the files ``raw.dot`` and ``sanitized.dot``. With the
+    graphviz package, the commands::
+
+       > dot -Tpdf raw.dot       -o raw.pdf
+       > dot -Tpdf sanitized.dot -o sanitized.pdf
+
+Auxiliary Unary Graph Operations
+--------------------------------
 
 .. describe:: \\DNA{ RE }
 
@@ -160,80 +254,3 @@ Quex might warn about the violation of numerical limits.
 
 
 
-Sanity
-------
-
-Regular expressions may, actually, describe dysfunctional patterns.  An
-*dysfunctional* pattern has one ore more of the following properties.
-
-    * It matches the zero-length lexeme. This would make the lexer accept
-      without consuming any further lexatom from  the input stream, if no
-      other pattern matches. The lexer would *stall in the loop of 
-      accepting nothing and not progressing*.
-
-    * There exists a state from where it matches on arbitrary repetitions of 
-      any lexatom. If this state is reached the complete input stream would
-      be consumed. Since the matching pattern is longer than any other,
-      *all other patterns were outrun and dominated*.
-
-The singular DFAs ``\Nothing`` and ``\Universal`` from :numref:`sec:re-singular`
-are the prime example for dysfunctional patterns. ``\Nothing`` directly
-implements the first condition. Further, any composition with ``\Nothing`` that
-leaves ``\Nothing`` at the beginning is, therefore, also an dysfunctional
-pattern. ``\Universal`` implements the second condition. Any composition with
-``\Universal`` which leaves ``\Universal`` at the end forms an dysfunctional
-pattern.
-
-Whenever an dysfunctional pattern is detected, an error is reported.  To
-transform a pattern into a *sane* pattern the following command may be used.
-
-.. describe:: \\Sanitize{P}
-
-   Sanitizes a pattern with regards to two issues. First, it removes
-   acceptance of the zero-length lexeme. Second, it removes acceptance of
-   tails of infinite length and arbirtrary lexatoms. 
-
-.. note::  
-
-    When sanitization is applied, instead of a propper definition, it is
-    advisable to review the resulting DFA. This can be done within the
-    ``define`` section with the ``\plot`` command. For example,::
-
-       define {
-           ...
-           RAW_IDENTIFIER  {LETTER}{MORE}*
-           IDENTIFIER      \Sanitize{RAW_IDENTIFIER}
-           \plot (fh)      raw.dot       {RAW_IDENTIFIER}
-           \plot (fh)      sanitized.dot {IDENTIFIER}
-       }
-
-    creates state machine graphs for the raw and the sanitized implementation
-    of ``IDENTIFIER`` in the files ``raw.dot`` and ``sanitized.dot``. With the
-    graphviz package, the commands::
-
-       > dot -Tpdf raw.dot       -o raw.pdf
-       > dot -Tpdf sanitized.dot -o sanitized.pdf
-
-The ``\Sanitize`` command always delivers a functional DFA. Functional DFAs are
-meaningful except for one: the ``\Empty`` DFA. It does not disrupt proper
-lexical analysis and it does what it is expected to do: it never ever matches.
-Any association of an action with ``\Empty`` is redundant and meaningless to
-the generation of a lexical analyzer. The ``\Sanitize`` command produces
-``\Empty`` DFAs when applied to singular DFAs as shown in
-:numref:`tab:syntax-modifications-sanity`. ``\Empty`` is functional on its own
-and ``\Sanitize`` does not modify it. ``\Nothing`` and ``\Universal`` are
-dysfunctional and ``\Sanitize`` transforms them into ``\Empty``.
-
-.. _tab:syntax-modifications-sanity:
-
-.. table:: ``\Sanitize`` applied on singular DFAs.
-
-  +-----------------+------------------------+---------------------------+
-  |                 | Singular DFA           | Result of ``\Sanitize``   |
-  +=================+========================+===========================+
-  | functional      | ``\Empty``             | ``\Empty``                |
-  +-----------------+------------------------+---------------------------+
-  | dysfunctional   | ``\Nothing``           | ``\Emtpy``                |
-  |                 +------------------------+---------------------------+
-  |                 | ``\Universal``         | ``\Empty``                |
-  +-----------------+------------------------+---------------------------+

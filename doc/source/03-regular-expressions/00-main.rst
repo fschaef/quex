@@ -24,8 +24,9 @@ define patterns in DNA and RNA.
 .. toctree::
    
     01-elementary-re.rst
-    03-composition.rst
     02-singular-dfas.rst
+    03-elementary-compositions.rst
+    04-derived-compositions.rst
     04-modifications.rst
     05-edit-distance.rst
     03-unicode-properties.rst

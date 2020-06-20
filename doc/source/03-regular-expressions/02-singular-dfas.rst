@@ -34,19 +34,5 @@ Figure :ref:`fig:syntax-singular-dfas` displays the three singular DFAs.
    
    Elementary DFAs consisting of an initial state and an acceptance states. 
 
-Singular DFAs have special properties with respect to elementary compositions as
-they are explained in the next section. Not a DFA, but an important concept
-is the ε-transition. 
-
-ε-Transition
-    A transition triggering on no lexatom is called an ε-transition.
-    As soon as a state machine activates a state with an ε-transition it
-    it activates at the same time all target states of all its ε-transitions.
-
-Clearly, adding a single ε-transition to a DFA renders it an NFA, because it
-can be potentially in more than one state at a time. Any NFA, though, can be
-transformed into equivalent DFA using the powerset construction
-:cite:`Rabin:1959:FAD` (with the disadvantage of possibly :math:`2^n` states
-in the DFA instead of :math:`n` states in the NFA). 
 
 

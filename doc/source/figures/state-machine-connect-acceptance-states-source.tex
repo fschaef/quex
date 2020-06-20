@@ -1,0 +1,65 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{automata, positioning, arrows}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    every state/.style={thick, fill=gray!10},initial text=$ $,
+                    semithick]
+
+  \node[initial, state]                   (A) {$0$};
+  \node[right of=A]                       (X) {};
+  \node[state, above=1cm of X, accepting] (B) {$1$};
+  \node[state, below=1cm of X, accepting] (C) {$2$};
+
+  \path (A) edge [above] node{a} (B);
+  \path (A) edge [above] node{b} (C);
+  \path (B) edge [bend left, dashed, draw=blue] node[text=blue]{$\epsilon$} (C);
+  \path (C) edge [bend left, dashed, draw=blue] node[text=blue]{$\epsilon$} (B);
+
+  \node[initial, state, below=5cm of A]  (A1) {$0$};
+  \node[state, right of=A1, accepting]   (Y) {$1$};
+
+  \path (A1) edge [above] node{a, b}     (Y);
+
+  \node[right=1cm of A1]                     (MID_BELOW) {};
+  \node[above=2cm   of MID_BELOW,-,align=center] (TEXT) {};
+  \node[above=0.5cm of TEXT]              (BEGIN)     {};
+  \node[below=0.5cm of TEXT]              (END)       {};
+
+  \path[->] (BEGIN) edge [] node{NFA $\rightarrow$ DFA} (END);
+
+%%-----------------------------------------------------------------------------
+
+  \node[initial, state, right=6cm of A] (A2) {$0$};
+  \node[state, right of=A2, accepting]  (B2) {$1$};
+  \node[state, right of=B2, accepting]  (C2) {$2$};
+
+  \path (A2) edge [above] node{a} (B2);
+  \path (B2) edge [above] node{b} (C2);
+  \path (B2) edge [bend left, dashed, draw=blue] node[text=blue]{$\epsilon$} (C2);
+  \path (C2) edge [bend left, dashed, draw=blue] node[text=blue]{$\epsilon$} (B2);
+
+  \node[initial, state, below=5cm of A2]  (X2) {$0$};
+  \node[state, right of=X2, accepting]    (Y2) {$1$};
+
+  \path[->] (X2) edge [above]      node{a} (Y2);
+  \path[->] (Y2) edge [loop right] node{b} ();
+            
+  \node[right=1cm of X2]                       (MID_BELOW) {};
+  \node[above=2cm   of MID_BELOW,-,align=center] (TEXT) {};
+  \node[above=0.5cm of TEXT]              (BEGIN)     {};
+  \node[below=0.5cm of TEXT]              (END)       {};
+
+  \path[->] (BEGIN) edge [] node{NFA $\rightarrow$ DFA} (END);
+
+\end{tikzpicture}
+
+\end{document}

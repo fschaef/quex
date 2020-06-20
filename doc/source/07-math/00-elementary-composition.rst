@@ -1,16 +1,27 @@
+.. _sec:math-elementary-compositions:
 
 Elementary Compositions
 =======================
 
-The following paragraphs deliver a rationale for the set of elementary
-compositions consisting of  *concatenation*, *union*, and *arbitrary
-repetition*. The subsequent sections explains their syntax.  
+This section explains how the set of elementary compositions is derived from an
+understanding of elementary operations on DFAs.  An elementary operation shall
+operate on elements present in every (non-empty) DFA: initial states and
+acceptance states. An elementary operation shall not consider a DFAs structure.
+A-priori no acceptance state is preferable over another, so acceptance states
+are treated always as a whole.  The most neutral operation is to plug
+ε-transitions between them. 
 
-Elementary compositions operate on elements present in every (non-empty) DFA:
-initial states and acceptance states. A-priori no acceptance state is
-preferable over another, so acceptance states are treated always as a whole.
-The most neutral operation is to plug ε-transitions between them. On this
-basis, elementary composition can now be defined.
+ε-Transition
+    A transition triggering on no lexatom is called an ε-transition.
+    As soon as a state machine activates a state with an ε-transition it
+    it activates at the same time all target states of all its ε-transitions.
+
+Clearly, adding a single ε-transition to a DFA renders it an NFA, because it
+can be potentially in more than one state at a time. Any NFA, though, can be
+transformed into equivalent DFA using the powerset construction
+:cite:`Rabin:1959:FAD` (with the disadvantage of possibly :math:`2^n` states in
+the DFA instead of :math:`n` states in the NFA).  On
+this basis of discussion, elementary composition can now be defined.
 
 Elementary Composition
 
@@ -54,6 +65,13 @@ Connecting acceptance states results in a DFA that matches a set of
 lexemes which cannot be reflected upon without considering the detailed
 structure of the operand.
 
+.. _fig:re-connecting-acceptance-states:
+
+.. figure:: ../figures/state-machine-connect-acceptance-states.svg
+   :scale: 60%
+   :align: center
+   
+   The effect of plugging ε-transitions between acceptance states.
 
 Considering the left example in :numref:`fig:re-connecting-acceptance-states`,
 where all paths to acceptance states are independent, connecting
@@ -61,24 +79,38 @@ the acceptance states is the identity operation--nothing changes.
 The DFA matches on either ``a`` or ``b``. The right example,
 results in a DFA that matches on ``a``, ``ab``, ``abb``, ``abbb``
 etc. This already shows, that the outcome is dependent on the
-operand's structure. Namely, to describe only the two considered
-cases, the condition 'of one acceptance state lies on the path to
-the other' must be considered. Connecting acceptance states violates
-the requirement of operand-independence. Therefore, it cannot be an
-elementary composition.
+operand's structure. Already with these two examples, 
+the condition 'if one acceptance state lies on the path to
+the other' is required as part of the operation on the set of matched 
+lexemes. This violates the requirement of 
+operand-independence. Therefore, it cannot be an elementary composition.
 
 An ε-transition from the initial state of to all acceptance states is
-equivalent to the union (as shown below) with ``\Nothing``. So it cannot be an
-elementary composition either. 
+equivalent to the union (as shown later) with ``\Nothing``. An operation
+which can be derived from another elementary composition cannot be an 
+elementary composition.
+
+.. _fig:re-arbitrary-repetition:
+
+.. figure:: ../figures/state-machine-repeated.svg
+   :scale: 60%
+   :align: center
+   
+   Arbitrary repetition by plugging an ε-transition from acceptance state
+   to the initial state.
 
 The only remaining possible unary composition is to add ε-transitions from all
 acceptance states to the initial state. This result matches an *arbitrary
-repetition* of all lexemes of the original DFA. 
+repetition* of all lexemes of the original DFA. This operation is also called
+the *Kleene-Closure* :cite:`Hopcroft2006automata` or *free monoid
+construction* :cite:`Lothaire1997combinatorics`. An example of an arbitrary
+repetition of the regular expression ``abc`` is shown in 
+:numref:`fig:re-arbitrary-repetition`.
 
 Arbitrary Repetition
-   The arbitrary repetition of *R* matches any lexeme that can be 
-   described as an arbitrary amount of concatenations of lexemes 
-   matching *R*, including zero concatenations.
+   The arbitrary repetition operation (Kleene Closure) on a DFA is 
+   achieved, by plugging ε-transitions from its acceptance state
+   to its initial state.
 
 :numref:`tab:elementary-unary-composition` delivers a brief summary over the
 rationale for *arbitrary repetition* being the only unary elementary
@@ -109,9 +141,9 @@ according elementary composition is called *union*.  A union composition is
 also called an *alternative*, because it matches alternatively if one of the
 DFAs matches. 
 
-Union
-   The union of two DFAs matches the superset of lexemes matched by each 
-   of them.
+Union 
+    The union operation on two DFAs plugs ε-transitions between their
+    initial states in both directions.
 
 Connecting only acceptance states does not make sense as a binary composition.
 Then, the DFA would not have a distinct entry point and, same as with the unary
@@ -127,9 +159,8 @@ second.  The resulting DFA matches all possible concatenations of lexemes
 from the former and the latter.
 
 Concatenation
-   The concatenation of *R* and *S* matches any lexeme that can be described
-   as a concatenation of a lexeme that matches *R* and a lexeme that 
-   matches *S*.
+    The concatenation of two DFAs consists of plugging ε-transitions from 
+    a first DFAs acceptance states to the second DFAs initial state.
 
 If the combined state was always accepting, then this composition would
 actually match the union of the concatenation and the first DFA. The complete
@@ -153,158 +184,8 @@ accepts.
     A:sub:`R` :math:`\rightarrow` I:sub:`S`   Acc(I1)              **good**: *concatenation*.
    ========================================= ==================== ===================================================
 
-Concatenation
---------------
-
-The predominant way of composing regular expressions is concatenation.
-Consequently, concatenations are expressed in the most intuitive way, namely as
-a sequence.  
-
-
-.. describe:: RS 
-
-   Concatenation of *R* and *S*. 
-   
-Two regular expressions are concatenated by writing them in
-sequence. That is ``H`` matches ``H`` and ``i`` matches ``i`` so that the
-concatenated regular expression ``Hi`` matches ``Hi``. Concatenation is the
-bases for matching words. In order to avoid interferences with syntactic
-operators, concatenated characters can be listed in double quotes. The
-following shows three example of concatenated characters.::
-
-    \r\n             // matching DOS newline
-    define           // matching keyword 'define'
-    "is in"          // matches the sequence 'is in' 
-    "key\tvalue"     // matching keyword 'key', tabulator, keyword 'value'
-
-.. note::
-
-   Syntax operators loose their meaning inside quoted string. Instead
-   they represent their Unicode code point. For example, a ``[`` stands 
-   for code point 91 (hex.  5B), matches against a ``[``. They do not 
-   open or close character set expressions.
-     
-   The ANSI-C escape characters are available via ``\a``, ``\b``, ``\f``,
-   ``\n``, ``\r``, ``\t``, ``\v``.  Further, there is ``\\`` which represents a
-   'real' backslash and ``\"`` which represents a double quote. 
-     
-   The Unicode property ``\N{...}`` is also available since it results in a
-   *single character*. However, other operators such as ``\P{....}`` result
-   in *character sets*. They cannot be used inside quoted strings.
-
-
-Concatenation Operation
-    The concatenation of two DFAs *R* and *S* consist of merging the 
-    acceptance states of *R* with the initial state of *S*.
-
-Concatenation may be applied to any kind of composition.  The example in
-:numref:` `  shows the concatenation of ``car`` and ``pet``.  The
-resulting DFA, therefore matches ``carpet``.
-
-Union
-----^
-
-Unions express alternative matches. A union is specified by means of a ``|`` 
-(i.e. the logical or-operator in many programming languages)
-between two or more regular expressions.
-
-.. describe:: R|S 
-
-   Union of ``R`` and ``S``. 
-
-Union Operation
-    The union operation on two DFAs *R* and *S* merges the initial states 
-    of *R* and *S*.
-
-The resulting state machine is actually an NFA, that is it may be in more
-than one state at the same time. To obtain a DFA this operation must
-be followed by a powerset construction :ref:`Rabin:1959:FAD`. :numref:``
-shows the steps of construction of a DFA that matches ``car`` and ``cat``.
-
-Repetition
-----------
-
-The repeated regular expression *R* match as long as the input can be described
-as a concatenation of lexemes of *R*. The arbitrary repetition matches and
-arbitrary number of concatenations include nothing at all. This operation is
-called the *Kleene closure* :cite:`Hopcroft2006automata` or *free monoid
-construction* :cite:`Lothaire1997combinatorics`.
-
-Arbitrary Repetition Operation
-    The arbitrary repetition of a DFA *R* merges its own acceptance state
-    with its initial state.
-
-As with the union operation, the general result is an NFA and is followed by a
-powerset constuction to obtain a DFA. :numref:`` shows the steps of
-construction of a DFA that an arbitrary repetition of ``otto``. Arbitrary
-repetition is expressed with the ``*`` following the expression to be
-repeated.
-
-.. describe:: R*
-
-   Arbitrary repetition of *R*.
-
-.. note::
-
-   The Kleene closure on the complete set of letters of a language 
-   comprises all possible words including those that are not yet
-   invented and those that do not make sense.  Applied on the nucleotide basis
-   ``[GATC]``, it includes any DNA possible, those of all possibly living
-   things and those beyond.  Indeed, such expressions are instances of Ian
-   Stewart's 'hyperwebster' :cite:`Wapner2005pea` [#f3]_. It has commonalities
-   with the concept of infinity in real numbers. Infinity plus or minus any
-   real number is still infinity. When the lexemes of a hyperwebster are all
-   pruned at the front or the end by any string of letters, the remaining set
-   is still the original hyperwebster.
-
-Derived Compositions
---------------------
-
-In practical applications, repetitions are often restricted with respect to
-their number. Since the Kleene closure matches the lexeme of zero length, it
-could actually stall a lexical analyzer while matching nothing and not
-preceding forward in the input stream.  The *Kleene plus operation* heals this
-propblem of the Kleene closure by not matching the lexeme of zero length. The
-syntactic means is the ``+`` operator.
-
-.. describe:: R+ 
-
-    *One* or more number of repetitions of lexemes matching ``R``. 
-
-The operation of one or arbitrary operations is actually, the concatenation
-of ``R`` and ``R*``. Restricting the minimum or maximum amount of repetitions
-is accomplished with ranges in ``{`` and ``}`` brackets.
-
-.. describe:: R{2,5} 
-
-    Two to five concatenations of lexemes matching ``R``.
-
-.. describe:: R{2,} 
-
-    Two or more repetitions of lexemes matching ``R``.
-
-.. describe:: R{4} 
-
-    Four concatenations of lexemes matching ``R``.
-
-From the three expressions above, actually only the second one ``R{2,}``
-implies an arbitrary repetition. The other two are shorthands for a finite
-number of repeated concatenations. The optional match is expressed with 
-the suffix ``?``.
-
-.. describe:: R? 
-
-    *zero* or *one* lexeme matching ``R``.
-
-Practically, this is the union of the regular expression matching the
-lexeme of zero length and ``R``.
-
-.. describe:: R? 
-
-    *zero* or *one* ``R``, i.e. ``R`` is optional. 
-
-Singular DFAs and Elementary Operations
----------------------------------------
+Elementary Compositions on Singular DFAs
+----------------------------------------
 
 Concatenation
 ^^^^^^^^^^^^^
@@ -375,37 +256,43 @@ equivalent to ``\Empty``. Any repetition of a lexeme that matches ``\Universal``
 is a lexeme and therefore element of ``\Universal``. Therefore ``\Universal*``
 is equivalent to ``\Universal``.
 
-Grouping
---------
+Monoids
+^^^^^^^
 
-Precedence can be overwritten by explicit grouping of operations using 
-``(`` and ``)`` brackets. 
+*Concatenation* applied to two DFAs, form a *monoid* :cite:`Hazewinkel1997`. That
+is, concatenation of two DFAs result in a valid DFA.  Concatenation is
+associative and there exists a neutral element that provides the identity
+operation. With ``T`` as a regular expression, this is concluded briefly below.
 
-.. describe:: (R) 
+    * The concatenation of two DFAs is always a DFA.
 
-    Grouping ensuring that what is inside the brackets is evaluated before
-    what surrounds it.
+    * Associativity: ``(RS)T`` is equivalent to ``R(ST)``.
+
+    * Identity: ``\Nothing`` provides a neutral element, i.e. ``(\Nothing)R`` and ``R(\Nothing)`` are equivalent to ``R``.
+
+The same holds for the *union* operation.
+
+    * The union of two DFAs is always a DFA.
+
+    * Associativity: ``(R|S)|T`` is equivalent to ``R|(S|T)``.
+
+    * Identity: ``\Empty`` provides a neutral element, i.e. ``\Empty|R`` and ``R|\Empty`` are equivalent to ``R``.
+
+*Arbitrary repetition* cannot be a monoid, because it is not a binary operation. However,
+for a given DFA ``R`` the composition ``R*`` delivers the *free monoid* of ``R``, i.e.
+the monoid whose elements are describable as zero or more concatenations of lexemes 
+matched by ``R`` itself.
 
 .. note::
 
-    *Concatenation* applied to two DFAs, form a *monoid* :cite:`Hazewinkel1997`. That
-    is, concatenation of two DFAs result in a valid DFA.  Concatenation is
-    associative and there exists a neutral element that provides the identity
-    operation. With ``T`` as a regular expression, this is concluded briefly below.
-
-        * The concatenation of two DFAs is always a DFA.
-
-        * Associativity: ``(RS)T`` is equivalent to ``R(ST)``.
-
-        * Identity: ``\Nothing`` provides a neutral element, i.e. ``(\Nothing)R`` and ``R(\Nothing)`` are equivalent to ``R``.
-
-    The same holds for the *union* operation.
-
-        * The union of two DFAs is always a DFA.
-
-        * Associativity: ``(R|S)|T`` is equivalent to ``R|(S|T)``.
-
-        * Identity: ``\Empty`` provides a neutral element, i.e. ``\Empty|R`` and ``R|\Empty`` are equivalent to ``R``.
-
-    *Arbitrary repetition* cannot be a monoid, because it is not a binary operation.
+   The Kleene closure on the complete set of letters of a language 
+   comprises all possible words including those that are not yet
+   invented and those that do not make sense.  Applied on the nucleotide basis
+   ``[GATC]``, it includes any DNA possible, those of all possibly living
+   things and those beyond.  Indeed, such expressions are instances of Ian
+   Stewart's 'hyperwebster' :cite:`Wapner2005pea` [#f3]_. It has commonalities
+   with the concept of infinity in real numbers. Infinity plus or minus any
+   real number is still infinity. When the lexemes of a hyperwebster are all
+   pruned at the front or the end by any string of letters, the remaining set
+   is still the original hyperwebster.
 

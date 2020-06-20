@@ -1,0 +1,47 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{automata, positioning, arrows}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    every state/.style={thick, fill=gray!10},initial text=$ $,
+                    semithick]
+
+  \node[initial, state]               (A) {$0$};
+  \node[state, right of=A]            (B) {$1$};
+  \node[state, right of=B]            (C) {$2$};
+  \node[state, right of=C, accepting] (D) {$3$};
+
+  \path (A) edge [above] node{a} (B);
+  \path (B) edge [above] node{b} (C);
+  \path (C) edge [above] node{c} (D);
+
+  %-----------------------
+
+  \node[right=1cm of B]      (MID)   {};
+  \node[below=0.5cm of MID] (BEGIN) {};
+  \node[below=2.5cm of MID] (END)   {};
+
+  \path[->] (BEGIN) edge [] node{\it arbitrary repetition} (END);
+
+  %-----------------------
+
+  \node[below=1cm of END]                           (REF) {};
+  \node[initial, left=2cm of REF, state, accepting] (A) {$0$};
+  \node[state, right of=A]                          (B) {$1$};
+  \node[state, right of=B]                          (C) {$2$};
+
+  \path (A) edge [above] node{a} (B);
+  \path (B) edge [above] node{b} (C);
+  \path (C) edge [below, bend left] node{c} (A);
+
+\end{tikzpicture}
+
+\end{document}
