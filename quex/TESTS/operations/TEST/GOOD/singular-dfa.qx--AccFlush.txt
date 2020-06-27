@@ -6,7 +6,7 @@
      init-state = 0
      00000 A
  plot <terminated>
- plot (thq) '\AccFlush{\Universal}'
+ plot (thq) '\AccFlush{\Universe}'
      init-state = 0
      00000 A
           == [0000, 00FF]  ==> 00000

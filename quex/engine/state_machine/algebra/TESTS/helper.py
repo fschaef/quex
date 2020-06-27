@@ -20,7 +20,7 @@ def dfa(Str):
     return regex.do(Str, {}, AllowNothingIsNecessaryF=True).extract_sm()
 
 __dfa_list = [
-        DFA.Universal(),  # Matches all lexemes
+        DFA.Universe(),  # Matches all lexemes
         DFA.Empty(),      # Matches the lexeme of zero length
         #
         dfa('a'),

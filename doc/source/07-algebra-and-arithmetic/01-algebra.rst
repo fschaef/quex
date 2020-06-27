@@ -56,7 +56,7 @@ The set of all lexemes, the *universal set*, and the *empty set* of lexemes
 find the counterpart in the space of DFAs in the *universal DFA* and the *empty
 DFA* given by:
 
-.. describe:: \\Universal 
+.. describe:: \\Universe 
    
     matches any lexatom sequence.
 
@@ -64,8 +64,8 @@ DFA* given by:
 
     matches no lexeme at all, not even the zero-length lexeme. 
 
-The patterns ``\Empty`` and ``\Universal`` are symmetric with respect to the 
-complement operation, i.e. ``\Not{\Empty}`` is equivalent to ``\Universal``
+The patterns ``\Empty`` and ``\Universe`` are symmetric with respect to the 
+complement operation, i.e. ``\Not{\Empty}`` is equivalent to ``\Universe``
 and vice versa. Both are important elements of the algebraic structure.
 Derived from the fundamental operators are the operators for *difference*
 and *symmetric difference*, i.e.
@@ -105,13 +105,13 @@ from the algebra of sets, as there are the fundamental laws:
        \Intersection{A \Union{B C}} = \Union{\Intersection{A B} \Intersection{A C}}
 
 Union and intersection of a given pattern ``A`` with ``\Empty`` and the
-``\Universal`` obey the *identity* and the *complement laws*.
+``\Universe`` obey the *identity* and the *complement laws*.
 
     .. code:: tex
 
        \Union{A \Empty}            = A
-       \Intersection{A \Universal} = A
-       \Union{A \Not{A}}           = \Universal
+       \Intersection{A \Universe} = A
+       \Union{A \Not{A}}           = \Universe
        \Intersection{A \Not{A}}    = \Empty
 
 The introduced fundamental DFA operations of union, intersection, and

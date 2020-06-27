@@ -3680,11 +3680,11 @@ quex/engine/state_machine/algebra/TESTS/fundamental_laws/TEST        <no date>
         associativity.py .............................................[OK]
  * Commutativity
         commutativity.py .............................................[OK]
- * Complement laws producing Empty and Universal
+ * Complement laws producing Empty and Universe
         complement.py ................................................[OK]
  * Distributivity
         distributivity.py ............................................[OK]
- * Identity with. Empty and Universal
+ * Identity with. Empty and Universe
         identity.py ..................................................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 

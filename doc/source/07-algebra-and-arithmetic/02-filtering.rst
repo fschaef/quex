@@ -20,21 +20,21 @@ constraints are
       Only those lexemes that match ``P`` which *begin* with something
       that matches ``Q``.  The corresponding regular expression is::
 
-          \Intersection{P Q(\Universal)}  
+          \Intersection{P Q(\Universe)}  
 
 .. describe:: ``\End{P Q}`` 
 
       Only those lexemes that match ``P`` which *end* with something
       that matches ``Q``.  The corresponding regular expression is::
 
-          \Intersection{P (\Universal)Q}  
+          \Intersection{P (\Universe)Q}  
 
 .. describe:: ``\In{P Q}`` 
 
       Only lexemes that match ``P`` which *contain* a subsequence 
       that matches ``Q``.  The corresponding regular expression is::
 
-          \Intersection{P (\Universal)Q(\Universal)}  
+          \Intersection{P (\Universe)Q(\Universe)}  
 
 Negative constraints are 
 
@@ -43,9 +43,9 @@ Negative constraints are
       All lexemes that match ``P``, except for those that *begin* with something
       that matches ``Q``.  The corresponding regular expression is::
 
-          \Diff{P Q(\Universal)}  
+          \Diff{P Q(\Universe)}  
 
-      TODO: Explore: \NotBegin{\Universal X} = \Diff{\Universal X(\Universal)} = \Not{X}
+      TODO: Explore: \NotBegin{\Universe X} = \Diff{\Universe X(\Universe)} = \Not{X}
 
           
 
@@ -54,14 +54,14 @@ Negative constraints are
       All lexemes that match ``P``, except for those that *end* with something
       that matches ``Q``.  The corresponding regular expression is::
 
-          \Diff{P (\Universal)Q}  
+          \Diff{P (\Universe)Q}  
 
 .. describe:: ``\NotIn{P Q}`` 
 
       All lexemes that match ``P``, except for those that *contain* a subsequence 
       that matches ``Q``.  The corresponding regular expression is::
 
-          \Diff{P (\Universal)Q(\Universal)}  
+          \Diff{P (\Universe)Q(\Universe)}  
 
 In the last section the derived operations ``\Begin``, ``\In``, ``\End``, 
 ``\NotBegin``, ``\NotIn``, and ``\NotEnd`` were introduced that prune the
@@ -72,25 +72,25 @@ itself.
 Rules
 =====
 
-With respect to possitive conditions, ``\Universal`` is the neutral element 
+With respect to possitive conditions, ``\Universe`` is the neutral element 
 and ``\Empty`` has the zero property, i.e.::
 
-    \Begin{P \Universal} = P
-    \End{P   \Universal} = P
-    \In{P    \Universal} = P
+    \Begin{P \Universe} = P
+    \End{P   \Universe} = P
+    \In{P    \Universe} = P
     \Begin{P \Empty}     = \Empty
     \End{P   \Empty}     = \Empty
     \In{P    \Empty}     = \Empty
 
-With respect to negative conditions, ``\Universal`` has the zero property
+With respect to negative conditions, ``\Universe`` has the zero property
 and ``\Empty`` is the neutral element.::
 
     \NotBegin{P \Empty}     = P
     \NotEnd{P   \Empty}     = P
     \NotIn{P    \Empty}     = P
-    \NotBegin{P \Universal} = \Empty
-    \NotEnd{P   \Universal} = \Empty
-    \NotIn{P    \Universal} = \Empty
+    \NotBegin{P \Universe} = \Empty
+    \NotEnd{P   \Universe} = \Empty
+    \NotIn{P    \Universe} = \Empty
 
 Possitive and negative conditions are complementary, i.e.::
 
@@ -116,15 +116,15 @@ It transforms the *inside* condition on itself::
     \R{\In{\R{P} \R{Q}}}    = \In{P Q}
     \R{\NotIn{\R{P} \R{Q}}} = \NotIn{P Q}
 
-Operations applied on ``\Universal`` result in concatenations of
-``\Universal`` to the original or complementory DFA.::
+Operations applied on ``\Universe`` result in concatenations of
+``\Universe`` to the original or complementory DFA.::
     
-    \Begin{\Universal Q}    = Q(\Universal)
-    \End{\Universal Q}      = (\Universal)Q
-    \In{\Universal Q}       = (\Universal)Q(\Universal)
-    \NotBegin{\Universal Q} = \Not{Q}(\Universal)
-    \NotEnd{\Universal Q}   = (\Universal)\Not{Q}
-    \NotIn{\Universal Q}    = (\Universal)\Not{Q}(\Universal)
+    \Begin{\Universe Q}    = Q(\Universe)
+    \End{\Universe Q}      = (\Universe)Q
+    \In{\Universe Q}       = (\Universe)Q(\Universe)
+    \NotBegin{\Universe Q} = \Not{Q}(\Universe)
+    \NotEnd{\Universe Q}   = (\Universe)\Not{Q}
+    \NotIn{\Universe Q}    = (\Universe)\Not{Q}(\Universe)
 
 Any operation applied on ``\Empty`` results in ``\Empty``.::
 

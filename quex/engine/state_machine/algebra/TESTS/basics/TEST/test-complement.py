@@ -81,8 +81,8 @@ elif "Misc" in sys.argv:
 
 elif "Special" in sys.argv:
     test(DFA.Empty())
-    test(DFA.Universal())
-    sm = DFA.Universal()
+    test(DFA.Universe())
+    sm = DFA.Universe()
     sm.get_init_state().set_acceptance(True)
     sm = beautifier.do(sm)
     test(sm)

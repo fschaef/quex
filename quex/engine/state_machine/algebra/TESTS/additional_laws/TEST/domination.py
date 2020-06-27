@@ -23,8 +23,8 @@ count = 0
 
 def domination(A):
     global count
-    first  = union([A, DFA.Universal()])
-    assert identity(first, DFA.Universal())
+    first  = union([A, DFA.Universe()])
+    assert identity(first, DFA.Universe())
 
     first  = intersection([A, DFA.Empty()]) 
     assert identity(first, DFA.Empty())

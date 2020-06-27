@@ -28,7 +28,7 @@ def test(Original):
     print("Head")
     print("    " + clean(stem_and_branches.stem(orig)).replace("\n", "\n    "))
     print() 
-    tails = stem_and_branches.__all_branches(orig)
+    tails = stem_and_branches.__all_paths_between_acceptance_states(orig)
     if not tails:
         print("<no tails>")
     else:

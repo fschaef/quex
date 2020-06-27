@@ -49,13 +49,13 @@ def unary_checks(Q, operation):
     y = operation(DFA.Nothing(), Q)
     assert y.is_Nothing()
 
-    # \Cut{Q \Universal} = \Nothing
-    y = operation(Q, DFA.Universal())
+    # \Cut{Q \Universe} = \Nothing
+    y = operation(Q, DFA.Universe())
     assert y.is_Nothing()
 
-    # NOT: \Cut{\Universal Q} = \Universal
+    # NOT: \Cut{\Universe Q} = \Universe
     if not Q_is_Q_star and not Q_is_Q_plus:
-        y = operation(Q, DFA.Universal())
+        y = operation(Q, DFA.Universe())
         assert y.is_Nothing()
 
     return Q_star, Q_plus

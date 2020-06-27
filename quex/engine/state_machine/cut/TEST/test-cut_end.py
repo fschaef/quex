@@ -24,7 +24,7 @@ ADDITIONAL TESTS:
 
     () \CutEnd{Q Q}                   = \Empty
     () \CutEnd{P          \Empty}     = P
-    () \CutEnd{P          \\Universal} = \Empty
+    () \CutEnd{P          \\Universe} = \Empty
     () \CutEnd{\Empty     P}          = \Empty
 
     () \CutEnd{P Q}                  = \CutEnd{P Q+} 

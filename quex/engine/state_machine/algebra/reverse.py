@@ -4,7 +4,7 @@
 """Algebraic relations:
 
        reverse(reverse(P)) == P
-       reverse(\\Universal) == \\Universal
+       reverse(\\Universe) == \\Universe
        reverse(\Empty)     == \Empty
 
        reverse(union(P, Q))        == union(reverse(P), reverse(Q))

@@ -25,8 +25,8 @@ def one(A):
     assert identity(difference(A, A), DFA.Empty())
     assert identity(difference(DFA.Empty(), A), DFA.Empty())
     assert identity(difference(A, DFA.Empty()), A) 
-    assert identity(difference(DFA.Universal(), A), complement(A))
-    assert identity(difference(A, DFA.Universal()), DFA.Empty()) 
+    assert identity(difference(DFA.Universe(), A), complement(A))
+    assert identity(difference(A, DFA.Universe()), DFA.Empty()) 
     count += 1
 
 def two(A, B):

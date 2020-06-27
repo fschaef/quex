@@ -26,14 +26,14 @@ def is_in(P, Q):
     return beautifier.do(intersection.do([P, anything_containing(Q)]))
 
 def anything_beginning_with(Q):
-    tmp = sequentialize.do([Q, DFA.Universal()])
+    tmp = sequentialize.do([Q, DFA.Universe()])
     return beautifier.do(tmp)
 
 def anything_ending_with(Q):
-    tmp = sequentialize.do([DFA.Universal(), Q])
+    tmp = sequentialize.do([DFA.Universe(), Q])
     return beautifier.do(tmp)
 
 def anything_containing(Q):
-    tmp = sequentialize.do([DFA.Universal(), Q, DFA.Universal()])
+    tmp = sequentialize.do([DFA.Universe(), Q, DFA.Universe()])
     return beautifier.do(tmp)
 

@@ -37,7 +37,7 @@ example_db = {
    "Not":          "\\Not{\x42}",
    "Diff":         "\\Diff{[012] [1]}",
    "SymDiff":      "\\SymDiff{[012] [123]}",
-   "Universal":    "\\Universal",
+   "Universe":    "\\Universe",
    "Empty":        "\\Empty",
    # Helpers
    "Nothing":      "\\Nothing",

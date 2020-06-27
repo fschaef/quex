@@ -198,20 +198,20 @@ respect to *concatenation* i.e.::
 
 ``\Empty`` cannot be applied to concatenation, since it has no acceptance
 states and therefore, no place to dock a subsequent DFA. Concatenating
-``\Universal`` with other DFA results in an expression that accepts 
+``\Universe`` with other DFA results in an expression that accepts 
 anything starting or ending with the other DFA, i.e.::
 
-    (\Universal)R = matches anything ending with 'R'
-    R(\Universal) = matches anything beginning with 'R'
+    (\Universe)R = matches anything ending with 'R'
+    R(\Universe) = matches anything beginning with 'R'
 
-Concatenations of ``\Nothing`` and ``\Universal`` are subject to the 
+Concatenations of ``\Nothing`` and ``\Universe`` are subject to the 
 following rules::
 
     \Nothing\Nothing     == \Nothing
-    \Universal\Universal == \Universal
+    \Universe\Universe == \Universe
 
-    \Nothing\Universal   == \Universal
-    \Universal\Nothing   == \Universal
+    \Nothing\Universe   == \Universe
+    \Universe\Nothing   == \Universe
 
 Union
 ^^^^^
@@ -226,17 +226,17 @@ to an *option*, i.e.::
 
     \Emtpy|R == R
 
-The union of ``\Universal`` with any other DFA is ``\Universal``, i.e.::
+The union of ``\Universe`` with any other DFA is ``\Universe``, i.e.::
 
-    \Universal|R == \Universal
+    \Universe|R == \Universe
 
-Unions of ``\Nothing`` and ``\Universal`` are subject to the following rules::
+Unions of ``\Nothing`` and ``\Universe`` are subject to the following rules::
 
        \Nothing|\Nothing       == \Nothing
-       \Universal|\Universal   == \Universal
+       \Universe|\Universe   == \Universe
 
-       \Nothing|\Universal     == \Universal
-       \Universal|\Nothing     == \Universal
+       \Nothing|\Universe     == \Universe
+       \Universe|\Nothing     == \Universe
 
 
 Arbitrary Repetition
@@ -246,15 +246,15 @@ All singular DFAs are immune against arbitrary repetition, i.e.
 
    \Nothing*   ==  \Nothing
    \Empty*     ==  \Empty
-   \Universal* ==  \Universal
+   \Universe* ==  \Universe
 
 ``\Nothing*`` matches an arbitrary number of concatenations of the zero length
 lexeme.  The length of the result is of length zero, i.e. ``\Nothing*`` is
 equivalent to ``\Nothing``. ``\Empty`` always fails to match. Failing always
 an arbitrary amount of times means not more than failing always and ``\Empty*`` is 
-equivalent to ``\Empty``. Any repetition of a lexeme that matches ``\Universal``
-is a lexeme and therefore element of ``\Universal``. Therefore ``\Universal*``
-is equivalent to ``\Universal``.
+equivalent to ``\Empty``. Any repetition of a lexeme that matches ``\Universe``
+is a lexeme and therefore element of ``\Universe``. Therefore ``\Universe*``
+is equivalent to ``\Universe``.
 
 Monoids
 ^^^^^^^

@@ -85,8 +85,8 @@ class DFA(object):
         else:                                       return True
 
     @staticmethod
-    def Universal():
-        """'Universal' <=> Matches everything      .------<-----------.
+    def Universe():
+        """'Universe' <=> Matches everything      .------<-----------.
                                                  .===.                |
                                                  | A |--- any char ---'
                                                  '==='                 
@@ -143,7 +143,7 @@ class DFA(object):
                         |   |--- any char --->| A |--- any char ---'
                         '---'                 '==='                 
 
-        Difference to 'Universal': match at least once.
+        Difference to 'Universe': match at least once.
         """
         result = DFA()
         si = result.add_transition(result.init_state_index, NumberSet_All(), AcceptanceF=True)

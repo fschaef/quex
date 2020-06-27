@@ -44,22 +44,22 @@ lexeme set modification vs. lexeme modification
        \LeaveBegin{\Empty Q} --> inadmissible
        \LeaveEnd{\Empty Q}   --> inadmissible
 
-``\Universal`` as a chunk or a cutter in leave-cutting results in an identity
+``\Universe`` as a chunk or a cutter in leave-cutting results in an identity
 for its counterpart.
 
-   \LeaveBegin{P \Universal} = P
-   \LeaveEnd{P \Universal}   = P
-   \LeaveBegin{\Universal Q} = Q
-   \LeaveEnd{\Universal Q}   = Q
+   \LeaveBegin{P \Universe} = P
+   \LeaveEnd{P \Universe}   = P
+   \LeaveBegin{\Universe Q} = Q
+   \LeaveEnd{\Universe Q}   = Q
 
 Neutral Element
 
-The neutral element of leave-cutting is ``\Universal``
+The neutral element of leave-cutting is ``\Universe``
 
-         \LeaveBegin{P \Universal} = P
-         \LeaveEnd{P \Universal} = P
-         \LeaveBegin{\Universal P} = P
-         \LeaveEnd{\Universal P} = P
+         \LeaveBegin{P \Universe} = P
+         \LeaveEnd{P \Universe} = P
+         \LeaveBegin{\Universe P} = P
+         \LeaveEnd{\Universe P} = P
          \Leavebegin{P P} = P
          \LeaveEnd{P P}   = P
 

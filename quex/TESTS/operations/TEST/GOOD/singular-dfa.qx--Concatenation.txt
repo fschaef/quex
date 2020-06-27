@@ -12,7 +12,7 @@
          
      00001 A
  plot <terminated>
- plot (thq) '(\Universal)a'
+ plot (thq) '(\Universe)a'
      init-state = 0
      00000 
           == [0000, 0060] [0062, 00FF]  ==> 00000
@@ -22,7 +22,7 @@
           == [0000, 0060] [0062, 00FF]  ==> 00000
           == [0061]  ==> 00001
  plot <terminated>
- plot (thq) 'a(\Universal)'
+ plot (thq) 'a(\Universe)'
      init-state = 0
      00000 
           == [0061]  ==> 00001
@@ -34,17 +34,17 @@
      init-state = 0
      00000 A
  plot <terminated>
- plot (thq) '\Nothing\Universal'
+ plot (thq) '\Nothing\Universe'
      init-state = 0
      00000 A
           == [0000, 00FF]  ==> 00000
  plot <terminated>
- plot (thq) '\Universal\Nothing'
+ plot (thq) '\Universe\Nothing'
      init-state = 0
      00000 A
           == [0000, 00FF]  ==> 00000
  plot <terminated>
- plot (thq) '\Universal\Universal'
+ plot (thq) '\Universe\Universe'
      init-state = 0
      00000 A
           == [0000, 00FF]  ==> 00000

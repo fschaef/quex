@@ -1,0 +1,38 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{automata, positioning, arrows}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    every state/.style={thick, fill=gray!10},initial text=$ $,
+                    semithick]
+
+    \node[initial, state, accepting]    (0)            {$0$};
+    \node[state, right of=0, accepting] (1)            {$1$};
+    \node[state, right of=1, accepting] (2)            {$2$};
+    \node[state, right of=2] (3)            {$3$};
+    \node[state, right of=3] (4)            {$4$};
+    \node[state, right of=4, accepting] (5)            {$5$};
+    \node[state, right of=5, accepting] (6)            {$6$};
+
+    \path (0) edge node{[0-9]} (1) ;
+    \path (1) edge node{+, -} (2) ;
+    \path (1) edge [bend right] node{.} (5) ;
+    \path (1) edge [loop above] node{[0-9]} (1) ;
+    \path (2) edge node{E, e} (3) ;
+    \path (3) edge node{[0-9]} (4) ;
+    \path (4) edge node{.} (5) ;
+    \path (4) edge [loop above] node{[0-9]} (4) ;
+    \path (5) edge node{+, -} (6) ;
+    \path (5) edge [loop above] node{[0-9]} (5) ;
+
+\end{tikzpicture}
+
+\end{document}

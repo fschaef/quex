@@ -565,7 +565,7 @@ def snap_any(stream, PatternDict):
     return DFA.Any()
 
 def snap_universal(stream, PatternDict):
-    return DFA.Universal()
+    return DFA.Universe()
 
 def snap_empty(stream, PatternDict):
     return DFA.Empty()
@@ -956,7 +956,7 @@ CommandDB = {
    "Diff":         (False, snap_difference),
    "SymDiff":      (False, snap_symmetric_difference),
    # Singular DFAs
-   "Universal":    (False, snap_universal),
+   "Universe":    (False, snap_universal),
    "Empty":        (False, snap_empty),
    "Nothing":      (False, snap_nothing),
    #

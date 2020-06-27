@@ -57,7 +57,7 @@ something matching the cutter, i.e. neither ``helm`` nor ``otto`` match
 ``\NotBegin{\CutBegin{P Q} Q} = \CutBegin{P Q}``. The same would be true for
 end-related cutting if the result's tail does not match the cutter.
 
-``\Empty`` and ``\Universal``
+``\Empty`` and ``\Universe``
 -----------------------------
 
 ``\Empty`` cannot be concatenated before a DFA, since it has no acceptance
@@ -85,23 +85,23 @@ This holds for an arbitrary ``Q``.  Both, cutting and concatenating ``\Empty``
 is is an *undefined operation* in the same way that division by zero in
 ordinary arithmetic has no meaning.
 
-``\Universal`` as a cutter cuts everything and the result matches only the
+``\Universe`` as a cutter cuts everything and the result matches only the
 zero-length lexeme.
 
-   \CutBegin{P \Universal}   = \Nothing
-   \CutEnd{P \Universal}     = \Nothing
+   \CutBegin{P \Universe}   = \Nothing
+   \CutEnd{P \Universe}     = \Nothing
 
-``\Universal`` as a chunk remains only, if ``Q`` does not contain arbitrary
-repetition. Any modification done to any lexeme in ``\Universal`` results in a
-lexeme that is matched by ``\Universal``. So, cutting does not generate lexemes
-outside. On the other hand, for any lexeme X in ``\Universal`` pruned by a
-finite lexeme there exists another lexeme in ``\Universal`` that results in X
+``\Universe`` as a chunk remains only, if ``Q`` does not contain arbitrary
+repetition. Any modification done to any lexeme in ``\Universe`` results in a
+lexeme that is matched by ``\Universe``. So, cutting does not generate lexemes
+outside. On the other hand, for any lexeme X in ``\Universe`` pruned by a
+finite lexeme there exists another lexeme in ``\Universe`` that results in X
 after pruning. So no lexeme is lost. This last statement is only true as long
 as ``Q`` does not contain arbitrary repetition. In that case, it can dig holes
 until infinity.
 
-   \CutBegin{\Universal Q} = \Universal  <=> Q does not contain arbitrary repetion
-   \CutEnd{\Universal Q}   = \Universal  <=> Q does not contain arbitrary repetion
+   \CutBegin{\Universe Q} = \Universe  <=> Q does not contain arbitrary repetion
+   \CutEnd{\Universe Q}   = \Universe  <=> Q does not contain arbitrary repetion
 
 
 Neutral Element
@@ -269,8 +269,8 @@ Cutting at the beginning, however prevents match interference. Similar
 statements can be made for ``\CutEnd`` and ``\CutIn`` as summarized below.
 
       \Intersection{\CutBegin{P Q} Q} = \Empty
-      \Intersection{\CutEnd{P Q}   (\Universal)Q} = \Empty
-      \Intersection{\CutIn{P Q}    (\Universal)Q(\Universal)} = \Empty
+      \Intersection{\CutEnd{P Q}   (\Universe)Q} = \Empty
+      \Intersection{\CutIn{P Q}    (\Universe)Q(\Universe)} = \Empty
 
 
 Figure :ref:`fig:cut-in` displays the effect of the ``\CutIn`` operation

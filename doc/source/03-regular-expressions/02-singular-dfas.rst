@@ -18,13 +18,11 @@ constructs without any primary practical application.  They are the following:
    matches never at all. A lexer containing nothing but this pattern will 
    inavitably trigger a *match failure*.
 
-.. describe:: \\Universal
+.. describe:: \\Universe
 
    matches all possible lexemes, even the lexeme of zero length. A lexer with
    this pattern will *consume the complete input stream* at once and ignore any
    other pattern.
-
-Figure :ref:`fig:syntax-singular-dfas` displays the three singular DFAs.
 
 .. _fig:syntax-singular-dfas:
 
@@ -34,5 +32,20 @@ Figure :ref:`fig:syntax-singular-dfas` displays the three singular DFAs.
    
    Elementary DFAs consisting of an initial state and an acceptance states. 
 
+Figure :ref:`fig:syntax-singular-dfas` displays the three singular DFAs. 
+``\Universe`` is implemented as an arbitrary repetition of ``\Any``. The range
+of ``\Any`` is determined by the number of bytes associated with a lexatom.
+``\Universe`` enables the following derived compositions for a given DFA ``R``.
 
+.. describe:: R(\Universe)
+
+    matches anything beginning with a lexeme matched by ``R``.
+
+.. describe:: (\Universe)R
+
+    matches anything ending with a lexeme matched by ``R``.
+
+.. describe:: (\Universe)R(\Universe)
+
+    matches anything containing a lexeme matched by ``R`` as a subsequence.
 

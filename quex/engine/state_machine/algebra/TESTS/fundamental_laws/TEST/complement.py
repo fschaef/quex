@@ -14,7 +14,7 @@ from quex.engine.state_machine.algebra.TESTS.helper import test1, \
 import sys
 
 if "--hwut-info" in sys.argv:
-    print("Complement laws producing Empty and Universal;")
+    print("Complement laws producing Empty and Universe;")
     print("HAPPY: [0-9]+;")
     sys.exit()
 
@@ -23,7 +23,7 @@ count = 0
 def complement_laws(A):
     global count
     first  = union([A.clone(), complement(A.clone())])
-    assert identity(first, DFA.Universal())
+    assert identity(first, DFA.Universe())
 
     first  = intersection([A.clone(), complement(A.clone())]) 
     assert identity(first, DFA.Empty())

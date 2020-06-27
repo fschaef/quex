@@ -11,7 +11,7 @@ from quex.engine.state_machine.algebra.TESTS.helper import test1, union, \
                                                            add_more_DFAs
 
 if "--hwut-info" in sys.argv:
-    print("Identity with. Empty and Universal;")
+    print("Identity with. Empty and Universe;")
     print("HAPPY: [0-9]+;")
     sys.exit()
 
@@ -24,7 +24,7 @@ def identity_vs_empty_and_universal(A):
     first  = union([A.clone(), DFA.Empty()])
     assert identity(first, A.clone())
 
-    first  = intersection([A.clone(), DFA.Universal()]) 
+    first  = intersection([A.clone(), DFA.Universe()]) 
     assert identity(first, A)
 
 add_more_DFAs()

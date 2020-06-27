@@ -29,8 +29,8 @@ def do(sm):
     character.  In that case, the transition on any character to itself is
     removed.
 
-    Noteably, the 'Empty' DFA and the 'Universal' DFA cannot be healed. The
-    former case is obvious. The 'Universal' DFA has only one initial state on
+    Noteably, the 'Empty' DFA and the 'Universe' DFA cannot be healed. The
+    former case is obvious. The 'Universe' DFA has only one initial state on
     which it accepts. Through the admissibility removal it has no further
     acceptance states.
     """

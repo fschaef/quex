@@ -28,8 +28,8 @@ ADDITIONAL TESTS:
     () \CutBegin{Q          Q}          = \\Nothing
     () \CutBegin{P          \\Nothing}   = P
 
-    () \CutBegin{P          \\Universal} = \\Nothing
-    (not) \CutBegin{\\Universal P}       = \\Universal  # Does not hold 'p = 1+'
+    () \CutBegin{P          \\Universe} = \\Nothing
+    (not) \CutBegin{\\Universe P}       = \\Universe  # Does not hold 'p = 1+'
     (not) \CutBegin{Q*P Q}              = Q*P        => Does not hold if P starts with Q
 
     () \Intersection{Q \CutBegin{P Q+}} = \Empty

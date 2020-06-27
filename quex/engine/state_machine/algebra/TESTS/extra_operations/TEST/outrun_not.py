@@ -15,7 +15,7 @@ from quex.engine.state_machine.algebra.TESTS.helper import test1, \
 import sys
 
 if "--hwut-info" in sys.argv:
-    print("Complement laws producing Empty and Universal;")
+    print("Complement laws producing Empty and Universe;")
     print("HAPPY: [0-9]+;")
     sys.exit()
 

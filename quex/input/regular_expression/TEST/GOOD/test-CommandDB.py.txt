@@ -45,6 +45,6 @@
 [  OK] SymDiff:         "\SymDiff{[012] [123]}"
 [  OK] U:               "\U000042"
 [  OK] Union:           "\Union{[02] [1]}"
-[  OK] Universal:       "\Universal"
+[  OK] Universe:       "\Universe"
 [  OK] X:               "\X2022"
 [  OK] x:               "\x42"

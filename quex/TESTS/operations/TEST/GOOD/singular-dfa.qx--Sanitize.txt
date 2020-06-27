@@ -6,7 +6,7 @@
      init-state = 0
      00000
  plot <terminated>
- plot (thq) '\Sanitize{\Universal}'
+ plot (thq) '\Sanitize{\Universe}'
      init-state = 0
      00000
  plot <terminated>

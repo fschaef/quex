@@ -29,11 +29,11 @@ def crown(Dfa):
     """RETURNS: DFA consisting of all branchest starting from any acceptance 
                 state.
     """
-    branch_list = __all_branches(Dfa)
+    branch_list = __all_paths_between_acceptance_states(Dfa)
     if not branch_list: return DFA.Empty()
     else:               return parallelize.do(branch_list)
 
-def __all_branches(Dfa):
+def __all_paths_between_acceptance_states(Dfa):
     """Generates for each front acceptance state a copy of the complete
     graph which can be reached inside 'Dfa' starting from it until the next
     acceptance state.

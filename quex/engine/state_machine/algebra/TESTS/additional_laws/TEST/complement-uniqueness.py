@@ -22,7 +22,7 @@ count = 0
 def uniqueness(A):
     """Uniqueness of complement:
         
-              A u B = Universal   and    A n B = Empty
+              A u B = Universe   and    A n B = Empty
 
            => A = complement B  and vice versa
 
@@ -32,9 +32,9 @@ def uniqueness(A):
     """
     global count
 
-    B = difference(DFA.Universal(), A)
-    # => A u B = Universal   and    A n B = Empty
-    assert identity(union([A, B]), DFA.Universal())
+    B = difference(DFA.Universe(), A)
+    # => A u B = Universe   and    A n B = Empty
+    assert identity(union([A, B]), DFA.Universe())
     assert identity(intersection([A, B]), DFA.Empty())
 
     # Uniqueness of complement

@@ -24,7 +24,7 @@ count = 0
 def least_and_greatest(A):
     global count
     assert superset(A, DFA.Empty())
-    assert superset(DFA.Universal(), A)
+    assert superset(DFA.Universe(), A)
 
     count += 1
 

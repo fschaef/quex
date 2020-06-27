@@ -43,21 +43,21 @@
     token { X; }
 
     // Non-Swallowing-Complement
-    \NotIn{\Universal P}
+    \NotIn{\Universe P}
     => never steps over P
     => but, may eat into P
     => specific condition (TODO):
        not safe to stop right before P
        
     // Non-Byting-Complement
-    \NotEnd{\Universal \Prolix{P}}
+    \NotEnd{\Universe \Prolix{P}}
     => never steps over P
     => never eats into into P
     => specific condition (TODO):
        not safe to stop right before P
 
     // Eat Until Before
-    \Universal/P
+    \Universe/P
     => stops right before P
     => does not match if there is no P
 

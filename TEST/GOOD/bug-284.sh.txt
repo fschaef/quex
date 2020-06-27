@@ -1,7 +1,7 @@
 -----------------------------------------------------------------------
 --version
 
-Quex - Fast Universal Lexical FSM Generator
+Quex - Fast Universe Lexical FSM Generator
 Version 0.71.0
 (C) Frank-Rene Schaefer
 ABSOLUTELY NO WARRANTY

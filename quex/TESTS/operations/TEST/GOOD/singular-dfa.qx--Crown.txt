@@ -6,7 +6,7 @@
      init-state = 0
      00000
  plot <terminated>
- plot (thq) '\Crown{\Universal}'
+ plot (thq) '\Crown{\Universe}'
      init-state = 0
      00000 
           == [0000, 00FF]  ==> 00001

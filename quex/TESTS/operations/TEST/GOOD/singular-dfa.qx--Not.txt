@@ -11,7 +11,7 @@
      00000 A
           == [0000, 00FF]  ==> 00000
  plot <terminated>
- plot (thq) '\Not{\Universal}'
+ plot (thq) '\Not{\Universe}'
      init-state = 0
      00000
  plot <terminated>
