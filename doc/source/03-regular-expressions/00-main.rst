@@ -20,19 +20,21 @@ on an *edit distance* :cite:`Bille2005survey` from a nominal pattern, and to
 define patterns in DNA and RNA.
 
 
-
 .. toctree::
    
+    00-main.rst
     01-elementary-re.rst
     02-singular-dfas.rst
     03-elementary-compositions.rst
     04-derived-compositions.rst
-    04-elementary-commonality.rst
-    04-modifications.rst
-    05-edit-distance.rst
-    03-unicode-properties.rst
-    04-context.rst
-    06-summary.rst
+    05-elementary-commonality.rst
+    06-unary-operations.rst
+    07-binary-operations.rst
+    08-edit-distance.rst
+    09-auxiliary.rst
+    10-context.rst
+    11-macros.rst
+    12-summary.rst
 
 
 .. rubric:: Footnotes

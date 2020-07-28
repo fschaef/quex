@@ -13,7 +13,7 @@ possible to find a procedure that re-generates the original ``A`` from its
 modification. There are two reversible graph operations, namely *reversion*
 and *complement*.
 
-.. describe:: \R{ RE }
+.. describe:: \\R{ RE }
 
     Reversion: Matches any lexeme that can be described as a reversed lexeme 
     matched by ``RE``.
@@ -27,7 +27,7 @@ and *complement*.
 
            \R{\R{P}} == P
 
-.. describe:: \Not{ RE }
+.. describe:: \\Not{ RE }
 
     Complement: Matches any lexeme not matched by ``RE``. The complement of the
     complement is equivalent to identity, namely for any DFA ``P``, it holds::
@@ -61,11 +61,12 @@ floating point numbers. The reversion operation consists:
    Reversion of the DFA matching IEEE floating point numbers.
 
 The result of the reverted IEEE floating point number DFA is displayed in
-:numref:`fig:re-modifications-ieee-float-reverse`. The complement operation
-is, actually, implemented as *difference* between ``\Universe`` and the given
-DFA. For that, the *intersection* operation is required, which is defined in
-a later section :numref:`TODO`. The resulting DFA as seen in :numref:`fig:re-modifications-ieee-float-complement`,
-also, is clearly not trivially derived from its source.
+:numref:`fig:re-modifications-ieee-float-reverse`. The complement operation is,
+actually, implemented as *difference* between ``\Universe`` and the given
+DFA. For that, the *intersection* operation is required, which is defined
+in a later section :numref:`TODO`. The resulting DFA as seen in
+:numref:`fig:re-modifications-ieee-float-complement`, also, is clearly not
+trivially derived from its source.
 
 .. _fig:re-modifications-ieee-complement:
 
@@ -128,6 +129,17 @@ Irreversible Operations
    
    Infimum deviation of the DFA matching IEEE floating point numbers.
 
+.. describe:: \\First{R}
+
+   Generates a DFA that consists solely of the first transitions of ``R``.
+   For example, ``\First{123|abc}`` is equivalent to ``[1a]``.
+
+.. describe:: \\NotFirst{R}
+
+   Generates a DFA that consists solely of the complement of the first 
+   transitions of ``R``.  For example, ``\First{123|abc}`` is equivalent 
+   to ``[^1a]``.
+
 Sanity
 ------
 
@@ -162,7 +174,7 @@ The complement of any functional DFA is by definition dysfunctional. To
 acquire a complement for practical use, it must be sanitized. For this, there 
 exists the following shorthand:
 
-.. describe:: \A{ R }
+.. describe:: \\A{ R }
 
    Matches anything not matching ``R`` but not the zero-length lexeme and
    not an arbitrary number of repetitions at the end.

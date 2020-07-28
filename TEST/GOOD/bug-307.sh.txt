@@ -1,0 +1,37 @@
+test.qx:2: lexemes for '\End{(\Universe)abc abc}' (max loops=1, sets=False)
+test.qx:2:  
+test.qx:2: -oo, a, a, b, c
+test.qx:2: oo, a, a, b, c
+test.qx:2: -oo, a, b, a, b, c
+test.qx:2: oo, a, b, a, b, c
+test.qx:2: -oo, a, b, c
+test.qx:2: oo, a, b, c
+test.qx:2: -oo, a, b, c, a, b, c
+test.qx:2: oo, a, b, c, a, b, c
+test.qx:2: a, -oo, a, b, c
+test.qx:2: a, oo, a, b, c
+test.qx:2: a, a, b, c
+test.qx:2: a, b, -oo, a, b, c
+test.qx:2: a, b, oo, a, b, c
+test.qx:2: a, b, a, b, c
+test.qx:2: a, b, c
+test.qx:2: a, b, c, -oo, a, b, c
+test.qx:2: a, b, c, oo, a, b, c
+test.qx:2: a, b, c, a, b, c
+test.qx:2:  
+test.qx:2: lexemes <terminated>
+test.qx:3: lexemes for '\NotEnd{(\Universe)abc abc}' (max loops=1, sets=False)
+test.qx:3:  
+test.qx:3:  
+test.qx:3: lexemes <terminated>
+test.qx:4: lexemes for '\CutEnd{(\Universe)abc abc}' (max loops=1, sets=False)
+test.qx:4:  
+test.qx:4: -oo
+test.qx:4: oo
+test.qx:4:  
+test.qx:4: lexemes <terminated>
+test.qx:5: lexemes for '\LeaveEnd{(\Universe)abc abc}' (max loops=1, sets=False)
+test.qx:5:  
+test.qx:5: a, b, c
+test.qx:5:  
+test.qx:5: lexemes <terminated>

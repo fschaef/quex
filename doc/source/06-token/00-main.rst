@@ -1,19 +1,19 @@
 Token Class Design
 ==================
 
-The a lexical analyzer is to find meaning in a sequential stream of
-lexatoms. Meaning is expressed in terms of tokens, i.e.  instances of a token
-class (or, a ``struct`` in C). The minimum amount of meaning a token may carry
-is information about the *category* which it matched. A numeric representation
-of this category is called a token identified, i.e. a *token-id*. A ``+`` sign,
-for example, may match the regular expression ``\+`` and trigger the
-creation of a token with the *token-id* ``OPERATOR_PLUS``. For many
-patterns, such as arithmetic operators ``+``, ``-``, or brackets ``(`` and
-``)``, only the category is relevant. Other patterns, such as numbers and names
-carry further information which emerges from *interpretation*. The lexeme
-``"0x42"`` in the C programming language, for example, matches a pattern
-designed for hexadecimal numbers. Its interpretation is an object of type
-integer with the decimal value of 66.
+The lexical analyzer finds meaning in a sequence of lexatoms. Meaning
+is expressed in terms of tokens, i.e.  instances of a token class (or, a
+``struct`` in C). The minimum amount of meaning a token may carry is 
+information about the *category*
+which it matched. A numeric representation of this category is called a token
+identified, i.e. a *token-id*. A ``+`` sign, for example, may match the regular
+expression ``\+`` and trigger the creation of a token with the *token-id*
+``OPERATOR_PLUS``. For many patterns, such as arithmetic operators ``+``,
+    ``-``, or brackets ``(`` and ``)``, only the category is relevant. Other
+    patterns, such as numbers and names carry further information which emerges
+    from *interpretation*. The lexeme ``"0x42"`` in the C programming language,
+    for example, matches a pattern designed for hexadecimal numbers. Its
+    interpretation is an object of type integer with the decimal value of 66.
 
 .. _table_default_token_class
 

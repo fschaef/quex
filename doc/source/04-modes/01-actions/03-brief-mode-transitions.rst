@@ -5,8 +5,8 @@
 ..
 
 
-Brief Command: Mode Transition
-------------------------------
+Mode Transitions
+----------------
 
 Mode changes correspond to changes in the way that the input stream is
 interpreted.  The brief commands to achieve this are ``GOTO``, ``GOSUB``, and

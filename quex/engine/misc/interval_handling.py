@@ -1048,11 +1048,13 @@ class NumberSet(object):
 
     def get_number_list(self):
         """RETURNS: -- List of all numbers which are contained in the number set. 
-                    -- None, if one border is 'INTEGER_MAX'. The list would be too big.
+                    -- INTEGER_MAX borders, if one border is 'INTEGER_MAX'. The list 
+                       would be too big.
         """
-        if   not self.__intervals:                      return []
-        elif self.__intervals[0].begin == -INTEGER_MAX: return None
-        elif self.__intervals[-1].end == INTEGER_MAX:   return None
+        if   not self.__intervals:                      
+            return []
+        elif self.__intervals[0].begin == -INTEGER_MAX or self.__intervals[-1].end == INTEGER_MAX: 
+            return [-INTEGER_MAX, INTEGER_MAX-1]
 
         return flatten(
             range(interval.begin, interval.end)

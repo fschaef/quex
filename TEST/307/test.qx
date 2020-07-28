@@ -1,0 +1,6 @@
+define {                                                                                                                                                                     
+    \lexemes (2) \End{(\Universe)abc abc}
+    \lexemes (2) \NotEnd{(\Universe)abc abc}
+    \lexemes (2) \CutEnd{(\Universe)abc abc}
+    \lexemes (2) \LeaveEnd{(\Universe)abc abc}
+}

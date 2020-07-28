@@ -35,17 +35,3 @@ constructs without any primary practical application.  They are the following:
 Figure :ref:`fig:syntax-singular-dfas` displays the three singular DFAs. 
 ``\Universe`` is implemented as an arbitrary repetition of ``\Any``. The range
 of ``\Any`` is determined by the number of bytes associated with a lexatom.
-``\Universe`` enables the following derived compositions for a given DFA ``R``.
-
-.. describe:: R(\Universe)
-
-    matches anything beginning with a lexeme matched by ``R``.
-
-.. describe:: (\Universe)R
-
-    matches anything ending with a lexeme matched by ``R``.
-
-.. describe:: (\Universe)R(\Universe)
-
-    matches anything containing a lexeme matched by ``R`` as a subsequence.
-
