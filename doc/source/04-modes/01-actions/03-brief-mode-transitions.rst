@@ -9,17 +9,19 @@ Mode Transitions
 ----------------
 
 Mode changes correspond to changes in the way that the input stream is
-interpreted.  The brief commands to achieve this are ``GOTO``, ``GOSUB``, and
-``RETURN``.  ``GOTO`` initiates a plain transition. ``GOSUB`` stores the
-current mode on the *mode stack* before the transition happens. ``RETURN`` is
-the counter part to ``GOSUB``. It lets the lexer transit to the mode from where
-the last ``GOSUB`` happened, i.e. the last mode put on the mode stack. This
-corresponds to the elementary implementations of a function call/return
-mechanism [#f4]_.
+interpreted.  Following the ``=>``, mode transitions are triggered with the
+commands ``GOTO``, ``GOSUB``, and ``RETURN``.  ``GOTO`` initiates a plain
+mode transition. ``GOSUB`` stores the current mode on the *mode stack* before the
+transition happens. ``RETURN`` is the counter part to ``GOSUB``. It lets the
+lexer transit to the mode from where the last ``GOSUB`` happened, i.e. the last
+mode put on the mode stack. This corresponds to the elementary implementations
+of a function call/return mechanism [#f4]_.
 
 ``GOTO`` and ``GOSUB`` take at least one argument, namely the target mode.  The
 following implements the transition to and from a ``STRING`` interpretation
 mode via ``GOTO`` as a reaction to a ``"``.::
+
+.. code-block:: cpp
 
    mode NORMAL { "\"" => GOTO(STRING); }
    mode STRING { "\"" => GOTO(NORMAL); }
@@ -27,6 +29,8 @@ mode via ``GOTO`` as a reaction to a ``"``.::
 With plain ``GOTO``, ``STRING`` needs to know the mode to which it needs to
 return once the string is terminated.  With ``GOSUB`` and ``RETURN`` the same
 behavior may be implemented as follows.::
+
+.. code-block:: cpp
 
    mode NORMAL { "\"" => GOSUB(STRING); }
    mode STRING { "\"" => RETURN(); }
@@ -72,7 +76,7 @@ Mode names are listed inside those tags are separated by whitespace. When the
 ``<entry:>`` tag is specified, only those modes may enter which are mentioned
 in its list. Respectively, tag ``<exit:>`` restricts the modes towards the mode
 may exit. Entry and exit conditions support firmness and clarity of possible
-mode transitions--a feature that comes particulary handy when modes become
+mode transitions--a feature that comes particularly handy when modes become
 rather large constructs.
 
 .. code-block:: cpp

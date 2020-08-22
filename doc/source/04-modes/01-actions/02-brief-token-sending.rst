@@ -7,10 +7,10 @@
 Brief Commands
 --------------
 
-A ``=>`` behind a regular expression is followed either by a token sending
-command or a mode transition command. A token sending command starts with
-token id. A mode transitions command starts with one of the keywords ``GOTO``,
-``GOSUB``, or ``RETURN``. 
+A ``=>`` following the regular expression of a pattern action pair initiates
+either a token sending command or a mode transition command. A token sending
+command starts with token id. A mode transitions command starts with one of the
+keywords ``GOTO``, ``GOSUB``, or ``RETURN``. 
 
 Token Sending
 ^^^^^^^^^^^^^
@@ -101,30 +101,31 @@ token class definition and token construction are discussed in chapter
    keyword lexeme ``print``, then this token, while being sent upon the match
    of a list of digits, its ``.text`` member still contains ``print``.
 
-   Token objects are comparable to cargo ships. They are produced
-   ('constructed') once. They are loaded, transport their chare from one place
-   to another, and they are unloaded many times during. Finally, at the end of
-   their long lifetime they are disposed ('destructed'). Tokens are constructed
-   upon start of lexical analysis.  They are filled upon match of a pattern and
-   their content is considered by the user of the lexical analyzer (e.g. a
-   parser).  Then, they are made available again to be filled upon another match. Only
-   when lexical analysis is completely over, they are destructed. For the
-   sake of computational efficiency, repeated construction and destruction is
-   avoided.
-
    Nevertheless, the potentially confusing behavior of ``.text`` carrying
    unrelated content may be avoided by explicitly passing the ``LexemeNull``
    as an argument.::
 
          [0-9]+ => QUEX_TKN_NUMBER(number=atoi(Lexeme), text=LexemeNull)
 
+Token objects are comparable to cargo ships. They are produced
+('constructed') once. They are loaded, transport their charge from origin to
+their destination where they are unloaded. This cycle repeats many times until they
+reach the end of their lifetime when they are, finally, are disposed
+('destructed'). Tokens are constructed upon start of lexical analysis.  They
+are filled upon match of a pattern and their content is considered by the
+user of the lexical analyzer (e.g. a parser).  Then, they are made available
+again to be filled upon another match. Only when lexical analysis is
+completely over, they are destructed. For the sake of computational
+efficiency, repeated construction and destruction is avoided.
 
 .. note::
 
-   The default token class copies the lexeme. An alternative would be to store
-   a pointer to the lexeme and its length inside a token.  In that case,
-   however, it must be guaranteed that the handler ``on_buffer_before_change``
-   allocates a new habitat and updates the pointers properly.
+   The default token class copies the lexeme when assiging it to the ``text``
+   member. Alternatively, one might reference directly with a pointer to the lexeme
+   inside the buffer.  In that case, however, it must be guaranteed that
+   one properly reacts on changes to the buffer content. That is,
+   inside the handler ``on_buffer_before_change`` new habitats for existing
+   references to its content must be allocated and assigned.
 
 Argument names may be omitted, if only the ``text`` member is to be set, as
 long as the token class provides setting it [#f3]_.

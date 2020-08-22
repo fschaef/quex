@@ -7,33 +7,45 @@
 Event Handlers
 ==============
 
-A mode is an association between events and the reaction which are caused by
-them. Pattern matches, as discussed in earlier sections, are events related to
-the input stream.  In this section, event handling is discussed beyond the
+Pattern matches, as discussed in earlier sections, are events related to
+the input stream.  In this section, event handling is discussed beyond
 plain pattern matching.  Event handlers are defined inside mode definitions and
 follow the scheme ``on_`` + *event name*.  For example, the event handler for
-buffer overflow inside a mode ``EXAMPLE`` is specified as
+``event`` inside a mode ``EXAMPLE`` is specified as
 
 .. code-block:: cpp
 
     mode EXAMPLE {
-        on_buffer_overflow /* Arguments are implicit */ {
+        on_event /* Arguments are implicit */ {
             /* user code */ 
         }
     }
 
-The following subsections correspond to different aspects of events related to
-the analysis process.  Arguments to event handler are passed *implicitly*, in
-the same way as ``Lexeme`` is passed to match actions.  All arguments are
-passed implicitly with a specific *name* and *type*. They are explained
-alongside their event handlers as follows. 
+Arguments to event handler are passed *implicitly*, in the same way as
+``Lexeme``, ``LexemeNull``, ``LexemeBegin`` etc. are passed to pattern match
+actions. The following subsections describe all handlers which can be 
+specified as reactions to lexical analysis event. The description of an
+event handler follows the scheme below.
 
-.. function:: on_event: (This, That)
+.. function:: on_event: (Argument0, Argument1, ...)
 
-means, that the event handler ``on_event`` receives two implicit arguments,
-namely ``This`` and ``That``. Lexeme-related variables are typed as mentioned
-in :ref:`table_variables_implicit_lexemes`. Further implicit variables are 
-shown in ref:`table_more_implicit_variables`.
+     Event description.
+
+     *raises*: Error flag which is raised by the handler.
+
+     *default:* Default behavior.
+
+The name of the event handler is mentioned before the colon, here ``on_event``.
+The implicitly passed arguments are specified as a comma-separated list in
+brackets.  It follows the description of the event which triggers the handler.
+The code after *raises:* is the error code which is assigned to ``.error_code``
+before the user's handler is executed. After *default:* the default behavior of
+the handler is described, if none is specified by the user.  The list possible
+passed implicit variables together with their type are shown in
+ref:`table_more_implicit_variables`.  Lexeme-related variables are typed as
+mentioned in :ref:`table_variables_implicit_lexemes`.  A brief list of handlers
+and their error code is given in :ref:`tab_events_and_error_codes`.
+
 
 .. _table_more_implicit_variables:
 
@@ -43,22 +55,13 @@ shown in ref:`table_more_implicit_variables`.
    name              type                 meanining
    ==============    ===================  ======================================
    self              LEXER                lexical analyser
-   FromModeP         pointer(MODE)        starting mode of transition
-   ToModeP           pointer(MODE)        terminal mode of transition
+   FromModeP         pointer to MODE      starting mode of transition
+   ToModeP           pointer to MODE      terminal mode of transition
    BufferSize        SIZE                 size of the current buffer
-   BufferBegin       pointer(LEXATOM)     begin of current buffer
-   BufferEnd         pointer(LEXATOM)     end of current buffer
+   BufferBegin       pointer to LEXATOM   begin of current buffer
+   BufferEnd         pointer to LEXATOM   end of current buffer
    BadLexatom        LEXATOM              lexatom non-compliant to encoding
    ==============    ===================  ======================================
-
-The default behavior of any unspecified handler is to *do nothing*, or to
-*raise an error flag* if analysis must be assumed to be flawed beyond any
-repair. Then, it sends the token ``TERMINATION`` and immediately exits the
-analysis state machine. The token receiver can check the lexer's member
-``.error_code`` against ``E_Error_None`` in order to determine whether to stop
-the token reception. The event handlers an the error codes which are set
-immediately upon the occurence of an event are listed in
-:ref:`tab_events_and_error_codes`.
 
 .. _tab_events_and_error_codes:
 
@@ -75,9 +78,11 @@ immediately upon the occurence of an event are listed in
      on_skip_range_open              ``E_Error_OnSkipRangeOpen``  
     ==============================  ===========================================
 
-Setting and releasing an error code is an essential part in event handling.
-Prefetching later explanations, two useful functions to operate on the current
-error code are.
+As mentioned in the introductory examples, the ``.error_code`` should be
+checked in the token reception loop, so that the analysis process can be
+stopped immediately upon the occurrence of an error. Inside the event handlers,
+setting and releasing an error code is an essential.  Two useful functions to
+operate on the current error code are.
 
 .. function:: error_code_set_if_first(ErrorCode)
 
@@ -108,20 +113,19 @@ Pattern Matching Adornments
 Whenever a pattern matches on a lexeme in the input stream, the following sequence
 of actions is performed.
 
-  #. Count line and column number, if required.
+  #. (If line/column counting active) Count line and column number.
 
-  #. Call indentation handler, if *off-side rule* is enabled.
+  #. (If *off-side rule* enabled) Call indentation handler.
 
-  #. Storage of last character, if required for 'begin of line' pre-context.
+  #. (If there is a *begin-of-line* pre-context) Store of last character.
 
-  #. Storage of the terminating zero, if the ``Lexeme`` is required as a 
-     zero-terminated string.
+  #. (If ``Lexeme`` appears in action) Store terminating zero at end of lexeme.
 
-  #. ``on_match`` event handler.
+  #. Evaluate ``on_match`` event handler.
 
-  #. pattern-match action
+  #. Evaluate user action
 
-  #. ``on_after_match`` event handler.
+  #. Evaluate ``on_after_match`` event handler.
 
 With the handlers ``on_match`` and ``on_after_match`` it is possible to 
 define actions which are to be performed at any match without writing it
@@ -129,11 +133,19 @@ in every pattern action.
 
 .. function:: on_match: (Lexeme, LexemeBegin, LexemeEnd, LexemeL)
 
-    Is executed on every match *before* the pattern's action is executed.  
+    Upon pattern match *before* the user's action is executed.  
+
+    *raises:* nothing
+
+    *default:* empty
 
 .. function:: on_after_match: (Lexeme, LexemeBegin, LexemeEnd, LexemeL)
 
-    Is executed on every match *after* the pattern's action is executed.  
+    Upon pattern match *after* the user's action is executed.  
+
+    *raises:* nothing
+
+    *default:* empty
 
 To make sure that the ``on_after_match`` handler is always executed, it is
 essential that the ``return`` statement is never used in any pattern action
@@ -158,10 +170,19 @@ executed.
    Handles the event of entering the current mode. The ``FromMode``
    determines the mode from where this mode is entered.
 
+   *raises:* Nothing
+
+   *default:* empty
+
+
 .. function:: on_exit: (self, ToModeP)
 
    Handles the event of exeting the current mode. The ``ToMode``
    determines the mode from where this mode is entered.
+
+   *raises:* Nothing
+
+   *default:* empty
 
 ``on_exit`` is called before the mode transition is accomplished. ``on_entry``
 is called when the new mode has been set. Tokens may be sent from inside the
@@ -181,66 +202,88 @@ Buffer Handling
    corresponding default handler tries to extend the current buffer, or copy it
    to a different location. 
 
-   .. note::
-   
-       The default on-buffer-overflow strategy for extending is the following.
-       It starts with the attempt to allocate memory of a target size `s` as
-       the double of the current size. If that fails a new size `s` is tried
-       which is the average between the current size and the previous size `s`.
-       This procedure is repeated until the allocation succeeds or `s` becomes
-       equal to the current size *+ 2 x B + F* where ``B`` is the number of
-       border lexatoms on each border (usually 1), and ``F`` is the required
-       fallback region' size.
-   
-   .. note::
+   *raises:* ``E_Error_Buffer_Overflow_LexemeTooLong`` on failure.
 
-       In any case, if the overflow handler does not end with a buffer that
-       contains free space, the error ``E_Error_Buffer_Overflow_LexemeTooLong``
-       is set.
+   *default:* 
 
-   A customized ``on_buffer_overflow`` handler becomes mandatory, when the user
-   applies his own buffer memory management.  In embedded systems where dynamic
-   allocation is forbidden, a user defined handler might be required. Then, 
-   error code might be sufficient and an empty handler might do.
+   1. Set the target size of allocation ``s`` to ``s = 2 * c`` and ``c`` is the
+      current buffer size.
 
-   .. block:: cpp
+   2. If allocation is successful, the handler is successful and done.
 
-      on_buffer_overflow {
-          // Empty handler:
-          // => re-allocation is prevented.
-          // => after overflow, still free space == 0.
-          // => 'E_Error_Buffer_Overflow_LexemeTooLong'.                      
-      }
+   3. Set ``s = (s + c) / 2``. 
 
-   Inside the handler, the current buffer is available via ``self.buffer``. In
-   particular the following two functions assign new memory or to extend it.
+   3. If ``s == 2 * B + F`` then raise error and quit. ``B`` is the number of
+   border lexatoms on each border (usually 1), and ``F`` is the required
+   fallback region' size.
 
-   .. function:: bool QUEX_NAME(Buffer_nested_extend)(QUEX_NAME(Buffer)*  me, ptrdiff_t           SizeAdd)
 
-      Attempts to allocate new memory for the buffer and migrates the 
-      current buffer content to the new memory. Returns ``false`` if and only
-      if that attempt fails.
+A customized ``on_buffer_overflow`` handler becomes mandatory, when the user
+applies his own buffer memory management.  In embedded systems where dynamic
+allocation is forbidden, a user defined handler might be required. Then, 
+error code might be sufficient and an empty, but existing, handler suffices.
 
-   .. function:: bool QUEX_NAME(Buffer_nested_migrate)(QUEX_NAME(Buffer)*  me, QUEX_TYPE_LEXATOM*  memory, const size_t        MemoryLexatomN, E_Ownership         Ownership) 
+.. block:: cpp
 
-      Migrates the current buffer's content to the specified memory chunk.
-      Returns ``false`` if and only if that attempt fails.
+     on_buffer_overflow {
+         // Empty handler:
+         // => re-allocation is prevented.
+         // => after overflow, still free space == 0.
+         // => 'E_Error_Buffer_Overflow_LexemeTooLong'.                      
+     }
 
-    Operations on the buffer's setup are very sensitive.  Besides the two
-    mentioned functions, it is advised not to tamper with the current buffer.
-    The two functions operate on the ``root`` of nested buffers. This accounts
-    for the fact that a buffer may be potentially nested into an *including*
-    buffer due to an include operation. When applied to a nested buffer, the
-    extension and migration concerns the root nesting buffer.
+If, for any reason, one directly refers with pointers into the content of the
+lexical analyzer's buffer, then it is essential to react on the event that the
+buffer content changes. 
 
 .. function:: on_buffer_before_change: (self, BufferBegin, BufferEnd)
 
-   For performance reasons, it is conceivable, that users relate to buffer
-   content via pointers, instead of copying lexemes to other places. For 
-   these scenarios, the handler ``on_buffer_before_change`` offers the
-   possibility to copy referred content away before the buffer's content
-   changes and the references become invalid.
+   This handler is called before any change to the buffer happens so that
+   content is no longer at the same position. 
    
+   *raises:* Nothing
+
+   *default:* empty
+
+.. note:: The required adaption of pointers inside the lexical analyzer
+          are,/ of course, done in any case. They are not overwritten by
+          ``on_buffer_before_change``.
+
+After a change in buffer content, it can no longer be assumed that a pointer
+into the buffer points to the same content.  If this is the case, the handler
+``on_buffer_before_change`` offers the possibility to copy buffer content to a
+safe location and change the referring pointers accordingly.
+
+To handle buffer overflow, the following two functions assign new memory or to
+extend it. Actually, the two functions below are used internally to allocate
+buffer memory for included streams (that's why 'nested' appears in their
+names). However, since operations on the buffer's setup are very sensitive,
+they are the means of choice to assign new memory to the buffer [#f2]_.
+
+.. function:: bool LEXER_Buffer_nested_extend(Buffer*  me, ptrdiff_t SizeAdd)
+
+    Attempts to allocate new memory for the buffer and migrates the 
+    current buffer content to the new memory. Returns ``false`` if and only
+    if that attempt fails. 
+    
+    *calls handler:* ``on_buffer_before_change``.
+
+.. function:: bool LEXER_Buffer_nested_migrate(Buffer*  me, LEXER*  memory, const size_t MemoryLexatomN, E_Ownership         Ownership) 
+
+    Migrates the current buffer's content to the specified memory chunk.
+    Returns ``false`` if and only if that attempt fails.
+
+    *calls handler:* ``on_buffer_before_change``.
+
+Since both functions call potentially the event handler ``on_buffer_before_change``,
+they cannot be called from inside it without risking infinite recursion.
+
+.. note::
+
+   Inside event handlers, the current lexer buffer is available via 
+   ``self.buffer``.
+  
+
 Failures and End of Stream
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -251,38 +294,43 @@ these cases, the following incidence handlers may be provided.
         
 .. function:: on_end_of_stream
 
-   Incidence handler for the case that the end of file, or end of stream is reached.
-   By means of this handler the termination of lexical analysis, or the return
-   to an including file can be handled. This is equivalent to the ``<<EOF>>`` 
-   pattern.
+   Handles the event of input stream exhaustion, when no new content can
+   be loaded into the buffer and the last lexatom has been consumed.
 
-   To provide compatibility with lex/flex, the marker ``<<EOF>>`` may be used
-   alternatively.
+   *raises:*
+
+   *default:* Send token ``TERMINATION``.
+
+By means of this handler the termination of lexical analysis, or the return to
+an including file can be handled. 
 
 .. function:: on_failure 
 
+   This handler is executed when for the given starting position in the stream
+   none of the specified patterns in a mode matches.  
+   
    *raises:* ``E_Error_OnFailure``
 
-   This handler is executed when for the given starting position in the stream
-   none of the specified patterns in a mode matches.  ``on_failure`` consumes one
-   character. The lexical analyzer may retry matching from what follows.
+   *default:* Consume one lexatom; enter next analysis step.
 
-   To provide compatibility with lex/flex, the marker ``<<FAIL>>`` may be used
-   alternatively.
-
-
-``on_failure`` catches unexpected lexemes where there is no foresought pattern.
-This may be due to a syntax error in the data stream, or due to an incomplete
-mode definition. In the first case, failure handling helps the user to reflect
-on what it feeds into the interpreter. In the second case, it helps the
+``on_failure`` catches unexpected lexemes where there is no forethought pattern.
+This may occur due to a syntax error in the data stream, or due to an incomplete
+mode definition. In the first case, a failure handler can help the user to reflect
+on what it feeds into the interpreter. In the second case, it can help the
 developer of the interpreter to debug its specification. Anyway, it is always a
 good idea to implement this handler.
 
+.. note::
+
+   To provide compatibility with lex/flex, the marker ``<<FAIL>>`` may be used
+   as alternative to ``on_failure`` and ``<<EOF>>`` as an alternative to 
+   ``end_of_stream``.
+   
 The ``on_match`` and ``on_after_match`` handlers are *not* executed before and
 after the ``on_failure``. ``on_failure`` signals that nothing matched which
 contradicts the condition under which the two handlers operate. In case,
-that ``on_failure`` is deliberately designed to catch exceptions, it may
-make sense to remove the ``E_Error_OnFailure`` flag, i.e.
+that ``on_failure`` is desired to react normally to failure exceptions, 
+the ``E_Error_OnFailure`` flag must be explicitly removed, i.e.
 
 .. code-block:: cpp
 
@@ -317,11 +365,11 @@ mode was not able to swallow. Care has to be taken, though, that at some
 point the current position is continued and the lexer does not iterate in
 infinite ``on_failure``, ``undo()``, mode transition cycles.
 
-Also, the ``on_failure`` handler may be used to react on lexemes which
-are unknown at the point in time when the mode has been written. This may be
-used to count strands of DNA, for example, which are not identified as a
-sequence motif :cite:`TODO`. Also, the error flag must be cancelled, since
-otherwise the lexer may break up analysis.
+Also, the ``on_failure`` handler may be used to react on lexemes which are
+still unknown when the lexer is written. This may be used to count strands of
+DNA, for example, which are not identified as a sequence motif :cite:`TODO`.
+Also, the error flag must be cancelled, since otherwise the lexer may break up
+analysis.
 
 .. code-block:: cpp
 
@@ -336,56 +384,68 @@ otherwise the lexer may break up analysis.
     Singalizing an actual error by sending a ``FAILURE`` token instead of an
     error flag has a significant disadvantage.  An error flag immediately stops
     the reception loop. A ``FAILURE`` token is stacked in the token queue.  The
-    momement when the token is popped from the queue might be so much delayed,
+    moment when the token is popped from the queue might be so much delayed,
     that the circumstances of failure may no longer be apparent.
 
 .. function:: on_load_failure
 
+   Buffer loading failed for some unspecific reason.    
+
    *raises:* ``E_Error_OnLoadFailure``
 
-   Buffer loading failed for some unspecific reason. Under normal conditions,
-   this error must never occurr. However, it may occurr for example if a file
-   has changed in the background, someone inadvertedly tempered with the
-   analyzers data structures, or if a defective low-level file system driver is
-   used. The default behavior is to set an error flag, send ``TERMINATION`` and
-   exit the analysis state machine.
+   *default:* Set error flag; send token-id ``TERMINATION`` and 
+              exit the analysis state machine.
+
+Under normal conditions, this error must never occurr. However, it occurrs
+for example if a file has changed in the background, or someone inadvertedly
+tempered with the analyzers data structures, or if a defective low-level file
+system driver is used. 
 
 .. function:: on_bad_lexatom(BadLexatom)
 
+   This handler is called upon the occurence of a character which is not
+   present in the lexer's character encoding. If a converter is used 
+   it signalizes the occurence of a conversion error. 
+
+   Only in the former case ``BadLexatom`` carries the value that has no
+   correspondance in the lexer's encoding. In the latter case, the reason is
+   hidden inside the converters.
+
    *raises:* ``E_Error_OnBadLexatom``
 
-   This handler is called upon the occurence of a character which is not present
-   in the engine's encoding, or if a converter is used the occurence of a
-   conversion error. Only in the former case ``BadLexatom`` carries the value
-   that has no correspondance in the engine's encoding. In the latter case,
-   the value is hidden inside the converters.
+   *default:* 
 
-   The default behavior is to set an error flag, send ``TERMINATION`` and exit
-   the analysis state machine.  The bad lexatom detection can be disabled by
-   the command line options ``--no-bad-lexatom-detection`` or ``--nbld``.
-   
-The handler ``on_bad_lexatom`` has always precedence over ``on_failure``. That
-is, if ``--encoding ASCII`` is specified as engine encoding and a value greater
-than 0x7F appears, an encoding error is issued even if at the same time no
-pattern matches. ``on_bad_lexatom`` may also detects buffer loads that contain
-the border sentinel.
+   1. Set ``E_Error_OnBadLexatom``.
+   2. Send ``TERMINATION`` and exit.
+
+The bad lexatom detection can be disabled by the command line options
+``--no-bad-lexatom-detection`` or ``--nbld``.  The handler ``on_bad_lexatom`` 
+has always precedence over ``on_failure``. That is, if ``--encoding ASCII`` is 
+specified as engine encoding and a value greater than 0x7F appears, an encoding 
+error is issued even if at the same time no pattern matches. ``on_bad_lexatom`` 
+may also detects buffer loads that contain the border sentinel.
 
 Skippers
 ^^^^^^^^
 
-Lexers may be setup to skip range from an opening to a closing delimiter.  This
-comes handy, for example, to skip a C-style comment from ``/*`` to ``*/``. If
-it happens that the closing ``*/`` is missing, an event handler is called.
+Range skippers exempt stream ranges from consideration which lie inside
+a defined set of open and closing delimiters. In C, for example, anything
+from ``/*`` to ``*/`` is considered a 'comment', that is, it does not
+result in any syntactical token. The following event handler signalizes
+when a range is not closed.
 
-.. function:: on_skip_range_open
+.. function:: on_skip_range_open: (self, Counter)
+
+   Handles the event, that an opening delimiter occurred, but the according
+   closing delimiter did not occurr before the end of stream.
 
    *raises:* ``E_Error_OnSkipRangeOpen``
 
-   This handler is called when a range skipper was started upon the 
-   occurrence of an opening delimiter, but the closing delimiter never
-   occurred. This may occurr with ``skip_range`` and ``skip_nested_range``.
-   For a nested range skipper the ``Counter`` argument notifies additionally
-   about the nesting level, i.e. the number of missing closing delimiters.
+   *default:* nothing
+
+This handler is relevant for ``skip_range`` and ``skip_nested_range``.  For a nested
+range skipper the ``Counter`` argument notifies additionally about the nesting
+level, i.e. the number of missing closing delimiters.
 
 
 Indentation Based Scopes
@@ -445,3 +505,8 @@ it as ``bad``.
 
 .. [#f1] Or, if the root error code has been remove by means of 
          ``error_code_clear_this()`` at the time of its occcurence.
+
+.. [#f2] The two functions operate on the ``root`` of nested buffers. This accounts
+         for the fact that a buffer may be potentially nested into an *including*
+         buffer due to an include operation. When applied to a nested buffer, the
+         extension and migration concerns the root nesting buffer.

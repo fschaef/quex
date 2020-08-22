@@ -47,7 +47,7 @@ avoid them.
 .. toctree::
 
     01-actions/00-main.rst 
-    05-event-handlers.rst
+    02-event-handlers.rst
     02-skipping-text.rst
     03-line-and-column-counting.rst
     04-indentation-counting.rst

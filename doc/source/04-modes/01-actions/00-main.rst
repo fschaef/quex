@@ -25,11 +25,11 @@ in the code fragment below.
 .. code-block:: cpp
 
    mode EXAMPLE {
-       // pattern:      action:
+       // pattern:   action:
        //
-       [a-z]+        => QUEX_TKN_IDENTIFIER(Lexeme);
-       \"            => GOTO(STRING);
-       [0-9]+        { self.send_string(QUEX_TKN_NUMBER, Lexeme); }
+       [a-z]+     => QUEX_TKN_IDENTIFIER(Lexeme);           // => token sending
+       \"         => GOTO(STRING);                          // => mode transition
+       [0-9]+     { self.send_string(TKN_NUMBER, Lexeme); } // { source code }
    }
 
 The first two pattern-action pairs show examples of ``=>`` syntax. A token with
@@ -37,7 +37,7 @@ id ``QUEX_TKN_IDENTIFER`` is sent upon detection of a sequence of lower-case
 letters. The ``STRING`` mode is entered upon detection of a double quote. The
 last pattern-action pair is an example for direct source code specification.
 When a sequence of digits is detected, a token with token-id
-``QUEX_TKN_NUMBER`` is sent with the lexer's member function
+``TKN_NUMBER`` is sent with the lexer's member function
 ``.send_string()``.  The following sections elaborate further on how to specify
 pattern-action pairs.
 
@@ -45,8 +45,8 @@ pattern-action pairs.
 
    01-lexeme-variables.rst
    02-brief-token-sending.rst
-   02-sections-brief-and-keywords.rst
    03-brief-mode-transitions.rst
-   04-source-code-fragments.rst
+   04-brief-and-keywords.rst
+   05-source-code-fragments.rst
 
 

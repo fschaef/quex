@@ -59,7 +59,7 @@ in listed in :numref:`tab:variables_implicit_lexemes`.
 
 The generated engine will only assign values to ``LexemeBegin``, ``LexemeEnd``,
 or ``Lexeme`` if they are mentioned by in the according action explicitly
-by their name. Consider the following example. 
+by their name. Consider the following counter example. 
 
 .. code-block:: cpp
 
