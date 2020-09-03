@@ -57,6 +57,8 @@ code_ON_BUFFER_OVERFLOW = lambda Lng: [
 
 code_Empty = lambda Lng: []
 
+txt_Empty = lambda Lng, ModeName, IncidenceId: ""
+
 class Language(dict):
     #------------------------------------------------------------------------------
     # Define Regular Expressions
@@ -151,7 +153,26 @@ class Language(dict):
     }
     extension_db = None # To be set by 'setup' to one of 'all_extension_db'
 
-    default_event_db = {
+    event_prolog_db = {
+        E_IncidenceIDs.MATCH:                txt_Empty,
+        E_IncidenceIDs.AFTER_MATCH:          txt_Empty,
+        E_IncidenceIDs.MODE_ENTRY:           lambda Lng, ModeName, IncidenceId: Lng.CALL_MODE_HAS_ENTRY_FROM(ModeName),
+        E_IncidenceIDs.MODE_EXIT:            lambda Lng, ModeName, IncidenceId: Lng.CALL_MODE_HAS_EXIT_TO(ModeName),
+        E_IncidenceIDs.BUFFER_BEFORE_CHANGE: txt_Empty,
+        E_IncidenceIDs.BUFFER_OVERFLOW:      txt_Empty,
+        E_IncidenceIDs.INDENTATION_INDENT:   txt_Empty,
+        E_IncidenceIDs.INDENTATION_NODENT:   txt_Empty,
+        E_IncidenceIDs.INDENTATION_DEDENT:   txt_Empty,
+        E_IncidenceIDs.INDENTATION_MISFIT:   lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
+        E_IncidenceIDs.INDENTATION_BAD:      lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
+        E_IncidenceIDs.BAD_LEXATOM:          lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
+        E_IncidenceIDs.MATCH_FAILURE:        lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
+        E_IncidenceIDs.LOAD_FAILURE:         lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
+        E_IncidenceIDs.SKIP_RANGE_OPEN:      lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
+        E_IncidenceIDs.END_OF_STREAM:        txt_Empty,
+    }
+
+    event_handler_default_db = {
         E_IncidenceIDs.MATCH:                code_Empty,
         E_IncidenceIDs.AFTER_MATCH:          code_Empty,
         E_IncidenceIDs.MODE_ENTRY:           code_Empty,
@@ -170,6 +191,16 @@ class Language(dict):
         E_IncidenceIDs.END_OF_STREAM:        code_send_TERMINATE_RETURN,
     }
 
+    error_code_db = {
+        E_IncidenceIDs.MATCH_FAILURE:     "E_Error_OnFailure",       
+        E_IncidenceIDs.SKIP_RANGE_OPEN:   "E_Error_OnSkipRangeOpen",  
+        E_IncidenceIDs.INDENTATION_MISFIT:"E_Error_OnIndentationMisfit", 
+        E_IncidenceIDs.INDENTATION_BAD:   "E_Error_OnIndentationBad", 
+        E_IncidenceIDs.BAD_LEXATOM:       "E_Error_OnBadLexatom",     
+        E_IncidenceIDs.LOAD_FAILURE:      "E_Error_OnLoadFailure",    
+    }
+            
+
     def __init__(self):      
         self.__analyzer                           = None
         self.__code_generation_reload_label       = None
@@ -180,15 +211,7 @@ class Language(dict):
         # NOTE: 'END_OF_STREAM' is not an error, it is the event of input 
         #       stream exhaustion.
         #       E_IncidenceIDs.END_OF_STREAM:   "",                         
-        self.error_code_db = {
-            E_IncidenceIDs.MATCH_FAILURE:     "E_Error_OnFailure",       
-            E_IncidenceIDs.SKIP_RANGE_OPEN:   "E_Error_OnSkipRangeOpen",  
-            E_IncidenceIDs.INDENTATION_MISFIT:"E_Error_OnIndentationMisfit", 
-            E_IncidenceIDs.INDENTATION_BAD:   "E_Error_OnIndentationBad", 
-            E_IncidenceIDs.BAD_LEXATOM:       "E_Error_OnBadLexatom",     
-            E_IncidenceIDs.LOAD_FAILURE:      "E_Error_OnLoadFailure",    
-        }
-            
+
     def ASSERT(self, Condition):
         return "__quex_assert(%s);" % Condition
 

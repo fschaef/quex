@@ -36,8 +36,12 @@ class AuxMode:
         self.incidence_db = {}
         self.indentation_f = IndentationF
 
-        for event_id, default_handler in LanguageCpp.default_event_db.items():
-            self.incidence_db[event_id] = CodeFragment(default_handler(Lng))
+        for event_id, default_handler in LanguageCpp.event_handler_default_db.items():
+            code = CodeFragment(default_handler(Lng))
+            txt  = code.get_pure_code()
+            txt.insert(0, LanguageCpp.event_prolog_db[event_id](Lng, "UT", event_id))                                                   
+            self.incidence_db[event_id] = code
+
 
 
     def indentation_handling_f(self):

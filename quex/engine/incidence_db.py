@@ -66,28 +66,18 @@ class IncidenceDB(dict):
             elif IncidenceId == E_IncidenceIDs.INDENTATION_HANDLER:  
                 return code
             else:
-                return CodeFragment(Lng.default_event_db[IncidenceId](Lng), 
+                return CodeFragment(Lng.event_handler_default_db[IncidenceId](Lng), 
                                     SourceRef_DEFAULT)
 
         def insert_prechecks(IncidenceId, code_fragment, mode_name):
             """Modifies 'code_fragment' so that the error flag is always raised, even
                if the user might have missed to set it.
             """
-            txt = code_fragment.get_pure_code()
-            if   IncidenceId == E_IncidenceIDs.END_OF_STREAM: 
+            if IncidenceId == E_IncidenceIDs.INDENTATION_HANDLER:  
                 pass
-            elif IncidenceId == E_IncidenceIDs.MODE_ENTRY:
-                txt.insert(0,
-                    Lng.CALL_MODE_HAS_ENTRY_FROM(mode_name)
-                )
-            elif IncidenceId == E_IncidenceIDs.MODE_EXIT:
-                txt.insert(0,
-                    Lng.CALL_MODE_HAS_EXIT_TO(mode_name)
-                )
-            elif IncidenceId in Lng.error_code_db:        
-                txt.insert(0,
-                    Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId])
-                )
+            else:
+               txt = code_fragment.get_pure_code()
+               txt.insert(0, Lng.event_prolog_db[IncidenceId](Lng, mode_name, IncidenceId))
             return code_fragment
 
         mode_name = BaseModeSequence[-1].name
