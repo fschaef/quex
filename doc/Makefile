@@ -36,14 +36,14 @@ it: html latex
 	mv build/quex-doc-html-$(DATE).tbz .
 	mv build/latex/quex-doc-$(DATE).pdf .
 
-somePictures:
+pictures:
 	cd source/figures; bash tikz2svg.sh
 
 clean:
 	cd source/figures; bash tikz2svg.sh clean
 	-rm -rf build/*
 
-html: somePictures
+html: 
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) build/html
 	@echo
 	@echo "Build finished. The HTML pages are in build/html."

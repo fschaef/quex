@@ -159,6 +159,8 @@ TEST                                                                 <no date>
         bug-305.sh ...................................................[OK]
     306 RE: Backslash + Space causes assertion error
         bug-306.sh ...................................................[OK]
+    307 Assertion on define lexeme command
+        bug-307.sh ...................................................[OK]
     3082041 0.52.4 Buffer Memory Size not Accepted
         bug-3082041.sh ...............................................[OK]
     3102035 0.55.1 Weird Setup causes Duplicate State Label
@@ -533,16 +535,19 @@ demo/TEST                                                            <no date>
                               08-DeletionAndPriorityMark .............[OK]
                               09-WithBisonParser .....................[OK]
                               10-SocketsAndTerminal ..................[OK]
-                              11-ManualBufferFilling .................[OK]
+                              11-ManualBufferFilling ...........[TIME_OUT]
                               12-EngineEncoding ......................[OK]
                               13-MultipleLexers ......................[OK]
                               14-MultipleLexersSameToken .............[OK]
-                              15-FuzzyMatch ..........................[OK]
+                              15-FuzzyMatch ....................[TIME_OUT]
                               16-OSAL-Embedded .......................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh _ 11-ManualBufferFilling
+                               \__ 15-FuzzyMatch
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -822,7 +827,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ...................................[NO OUTPUT]
+        16-OSAL-Embedded.sh ..........................................[OK]
 
  * demo/006:
 
@@ -835,12 +840,10 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 16-OSAL-Embedded.sh
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1054,13 +1057,14 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py ...............................[OK]
+        test-token_id_file-find_ids.py .............................[FAIL]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
+    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1126,6 +1130,8 @@ quex/TESTS/documentation/TEST                                        <no date>
         event_handlers.py error-flags ................................[OK]
                           existing ...................................[OK]
                           mentioned ..................................[OK]
+ * Regular expression commands
+        re-commands.py ...............................................[OK]
                                                                     ___  _  _  
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
@@ -1499,6 +1505,11 @@ quex/TESTS/misc/TEST                                                 <no date>
                                                                                
 quex/TESTS/operations/TEST                                           <no date>
 -------------------------------------------------------------------------------
+ * Elementary Operations
+        elementary-operations.qx Concatenation .......................[OK]
+ * Lexeme Cutting Operations
+        cut.qx Begin .................................................[OK]
+               End ...................................................[OK]
  * Singular DFAs
         singular-dfa.qx AccFlush .....................................[OK]
                         AccInv .......................................[OK]
@@ -2196,7 +2207,7 @@ quex/input/regular_expression/TEST                                   <no date>
                            1 .........................................[OK]
                            2 .........................................[OK]
                            3 .........................................[OK]
-                           special .................................[FAIL]
+                           special ...................................[OK]
  * Transformations
         test-transformation.py .......................................[OK]
  * Very basic examples for all commands in CommandDB
@@ -2264,12 +2275,10 @@ quex/input/regular_expression/TEST                                   <no date>
         test-properties-2.py .........................................[OK]
     Simple
         test-properties.py ...........................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-operations.py _ special
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                              Output Core Generator                             
@@ -2818,6 +2827,10 @@ quex/engine/state_machine/check/TEST                                 <no date>
                                                                                
 quex/engine/state_machine/construction/TEST                          <no date>
 -------------------------------------------------------------------------------
+ * Epsilon Transitions
+        test-epsilon.py parallel-acc .................................[OK]
+                        repeated-acc .................................[OK]
+                        sequence-acc .................................[OK]
 
  * DFA Operations:
 
@@ -3000,7 +3013,7 @@ quex/engine/state_machine/transformation/TEST                        <no date>
                                        4.1 ...........................[OK]
                                        4.2 ...........................[OK]
                                        4.3 ...........................[OK]
-                                       4.4 .........................[FAIL]
+                                       4.4 ...........................[OK]
     Plug Interval Sequence - With BL Detection
         test-plug-interval-sequence-with-bad-lexatom-detection.py 1.1 [OK]
                                                                   1.2 [OK]
@@ -3060,12 +3073,10 @@ quex/engine/state_machine/transformation/TEST                        <no date>
                               plain ..................................[OK]
     Unicode Language-Scripts as Examplary Ranges
         test-utf8-on-unicode-script-ranges.py ........................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-plug-interval-sequence.py _ 4.4
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   Output Cpp                                   
@@ -3717,16 +3728,16 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           244     [OK] TEST                                                          
+           245     [OK] TEST                                                          
            60      [OK] demo/C/TEST                                                   
-        1  60    [FAIL] ..../Cpp/TEST                                                 
-           20      [OK] ..../TEST                                                     
+           60      [OK] ..../Cpp/TEST                                                 
+        2  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        1  11    [FAIL] ........../code/TEST                                          
+        2  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
-           5       [OK] ........../documentation/TEST                                 
+           6       [OK] ........../documentation/TEST                                 
            6       [OK] ........../drop-outs/TEST                                     
            4       [OK] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
@@ -3736,7 +3747,7 @@ SUMMARY:
            12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
            36      [OK] ........../misc/TEST                                          
-           11      [OK] ........../operations/TEST                                    
+           14      [OK] ........../operations/TEST                                    
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            9       [OK] ........../token-class/TEST                                   
@@ -3770,13 +3781,13 @@ SUMMARY:
            4       [OK] ......................................./subset/TEST           
            11      [OK] ........................./algorithm/TEST                      
            16      [OK] ........................./check/TEST                          
-           9       [OK] ........................./construction/TEST                   
+           12      [OK] ........................./construction/TEST                   
            39      [OK] ........................./cut/TEST                            
            25      [OK] ........................./edit_distance/TEST                  
-        1  62    [FAIL] ........................./transformation/TEST                 
+           62      [OK] ........................./transformation/TEST                 
            58      [OK] ..../input/TEST                                               
            2       [OK] ........../files/TEST                                         
-        1  36    [FAIL] ........../regular_expression/TEST                            
+           36      [OK] ........../regular_expression/TEST                            
            208     [OK] ..../output/core/TEST                                         
            22      [OK] ................/state/transition_map/TEST                    
            33      [OK] .........../languages/cpp/TEST                                
@@ -3788,6 +3799,6 @@ SUMMARY:
     | |_ / _` | | / __|    | || |_    \ \/ /
     |  _| (_| | | \__ \    |__   _     >  < 
     |_|  \__,_|_|_|___/       |_|     /_/\_\
-                                                                   (1905 tests)
+                                                                   (1913 tests)
 
 ===============================================================================

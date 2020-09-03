@@ -32,7 +32,7 @@ if "--hwut-info" in sys.argv:
     sys.exit()
 
 
-doc_file_name   = "%s/doc/source/04-modes/05-event-handlers.rst" % os.environ["QUEX_PATH"] 
+doc_file_name   = "%s/doc/source/04-modes/02-event-handlers.rst" % os.environ["QUEX_PATH"] 
 
 ok_f = True
 count = 0
@@ -71,7 +71,7 @@ if "existing" in sys.argv:
     print()
 
 elif "mentioned" in sys.argv:
-    mexpr            = re.compile(r"function[ ]*::[ ]+(on_[_a-z]+)\b")
+    mexpr            = re.compile(r"^[\t ]*``(on_[_a-z]+)``[ \t]*$", re.MULTILINE)
     txt              = open(doc_file_name, "r").read()
     description_list = set(mexpr.findall(txt))
 
@@ -91,19 +91,33 @@ elif "mentioned" in sys.argv:
     print()
 
 elif "error-flags" in sys.argv:
-    txt = open(doc_file_name, "r").read()
-    begin_f   = False
-    count_bar = 0
-    doc_db    = {}
-    for line in txt.splitlines():
-        if   "event handler" in line and "error code" in line: begin_f = True; count_bar = 0; continue
-        if begin_f and "=======" in line: count_bar += 1; continue
-        if not count_bar: continue
-        if count_bar > 1: break
-        if not line: continue
-        fields = line.replace("``", "").strip().split()
-        doc_db[fields[0]] = fields[1]
+    def get_docDb(txt):
+        doc_db = {}
+        lineIt = iter(txt.splitlines())
+        for line in lineIt:
+            if "Event handlers and implicitly set error codes" in line: break
+        else:
+            return {}
+        for line in lineIt:
+            if "=======" in line:  break
+        else:
+            return {}
 
+        for line in lineIt:
+            if "=======" in line:  break
+        else:
+            return {}
+
+        for line in lineIt:
+            if not line: continue
+            if "=======" in line:  break
+            fields = line.replace("``", "").strip().split()
+            if len(fields) < 2: continue
+            doc_db[fields[0]] = fields[1]
+
+        return doc_db
+
+    doc_db = get_docDb(open(doc_file_name, "r").read())
     if not doc_db:
         print("#No event-handler error-code table found in")
         print("# file '%s'" % doc_file_name)

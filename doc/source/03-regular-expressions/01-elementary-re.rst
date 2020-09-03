@@ -384,7 +384,7 @@ are discussed in the following sections.
 
 .. rubric:: Footnotes
 
-   [#f0] Applications of ``.`` may sometims have surprising results. The repetition ``.+`` 
+.. [#f0] Applications of ``.`` may sometims have surprising results. The repetition ``.+`` 
          matches everything *until*
          newline.  This also works on systems where newline is coded as the sequence
          'carriage return', 'line feed' (0x0D, 0x0A), because the 0x0D is eaten before
@@ -393,7 +393,7 @@ are discussed in the following sections.
          :ref:`sec_dfa_algebra` to define ``\Not{(\r\n)|(\n\r)|\n}``. 
 
 
-   [#f1b] The form *lexatom is element of set* can be interpreted as the
+.. [#f1b] The form *lexatom is element of set* can be interpreted as the
           results of an *alternative* (logical or) composition of multiple *lexatom
           equals value* conditions. This seems to be more complex, at first sight. 
           However, *lexatom equals value* consists of one comparison operation of a 
@@ -402,14 +402,14 @@ are discussed in the following sections.
           On an operational level, the complexity is the same. The latter, though,
           has expressive advantages.
 
-   [#f1] In particular, the following expressions are preferable over the POSIX
+.. [#f1] In particular, the following expressions are preferable over the POSIX
          expressions in practical applications of a broader range: 
          ``\P{ID_Start}`` for the character set with which identifiers start, 
          ``\P{ID_Continue}`` for the character set on that identifiers continue, 
          ``\P{Hex_Digit}`` for hexadecimal digits, ``\P{White_Space}`` for all 
          kinds of whitespace, and ``\G{Nd}`` for numbers.
 
-   [#f2] The algebra on character sets can be considered as a projection of
+.. [#f2] The algebra on character sets can be considered as a projection of
          the algebra on DFAs, which is discussed in section :ref:`sec_dfa_algebra`.
          That is, assume the subset of DFAs that consist solely of an initial state 
          and an acceptance state reached by a character set. Applying DFA operations 

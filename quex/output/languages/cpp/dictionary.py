@@ -40,6 +40,23 @@ from   math      import log
 import re
 import os
 
+code_send_TERMINATE_RETURN = lambda Lng: [
+    "%s\n" % Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION"),
+    '%s\n' % Lng.PURE_RETURN
+]
+
+code_ON_BUFFER_OVERFLOW = lambda Lng: [
+"""
+    /* Try to double the size of the buffer, by default.                      */
+    if( ! QUEX_NAME(Buffer_nested_negotiate_extend)(&self.buffer, 2.0) ) {
+        QUEX_NAME(MF_error_code_set_if_first)(&self, E_Error_Buffer_Overflow_LexemeTooLong);
+        QUEX_NAME(Buffer_print_overflow_message)(&self.buffer);
+    }
+"""                         
+]
+
+code_Empty = lambda Lng: []
+
 class Language(dict):
     #------------------------------------------------------------------------------
     # Define Regular Expressions
@@ -133,6 +150,25 @@ class Language(dict):
         },
     }
     extension_db = None # To be set by 'setup' to one of 'all_extension_db'
+
+    default_event_db = {
+        E_IncidenceIDs.MATCH:                code_Empty,
+        E_IncidenceIDs.AFTER_MATCH:          code_Empty,
+        E_IncidenceIDs.MODE_ENTRY:           code_Empty,
+        E_IncidenceIDs.MODE_EXIT:            code_Empty,
+        E_IncidenceIDs.BUFFER_BEFORE_CHANGE: code_Empty,
+        E_IncidenceIDs.BUFFER_OVERFLOW:      code_ON_BUFFER_OVERFLOW,
+        E_IncidenceIDs.INDENTATION_INDENT:   lambda Lng: [ Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_INDENT") ],
+        E_IncidenceIDs.INDENTATION_NODENT:   lambda Lng: [ Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_NODENT") ],
+        E_IncidenceIDs.INDENTATION_DEDENT:   lambda Lng: [ Lng.TOKEN_SEND_N("N", "QUEX_SETTING_TOKEN_ID_DEDENT") ],
+        E_IncidenceIDs.INDENTATION_MISFIT:   code_Empty,
+        E_IncidenceIDs.INDENTATION_BAD:      code_Empty,
+        E_IncidenceIDs.BAD_LEXATOM:          code_send_TERMINATE_RETURN,
+        E_IncidenceIDs.MATCH_FAILURE:        code_send_TERMINATE_RETURN,
+        E_IncidenceIDs.LOAD_FAILURE:         code_send_TERMINATE_RETURN,
+        E_IncidenceIDs.SKIP_RANGE_OPEN:      code_send_TERMINATE_RETURN,
+        E_IncidenceIDs.END_OF_STREAM:        code_send_TERMINATE_RETURN,
+    }
 
     def __init__(self):      
         self.__analyzer                           = None
@@ -1380,9 +1416,6 @@ class Language(dict):
         if     IncidenceId not in self.error_code_db \
            and IncidenceId != E_IncidenceIDs.END_OF_STREAM: return False
         return self.__re_FLUSH.search(EventHandlerTxt) is not None
-
-    def ON_BUFFER_BEFORE_CHANGE_default(self):
-        return ""
 
     @typed(dial_db=DialDB)
     def RELOAD_PROCEDURE(self, ForwardF, dial_db, variable_db):

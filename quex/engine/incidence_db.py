@@ -25,8 +25,11 @@ class IncidenceDB(dict):
 
     ---------------------------------------------------------------------------
     """
-    # When webbed into a state machine, certain incidences may not be changed, 
-    # because their address is used all over the place.
+    @staticmethod
+    def from_iterable(iterable):
+        result = IncidenceDB()
+        result.update(iterable)
+        return result
 
     @staticmethod
     def from_BaseModeSequence(BaseModeSequence):
@@ -36,6 +39,8 @@ class IncidenceDB(dict):
 
         RETURNS:      map:    incidence_id --> [ CodeFragment ]
         """
+        assert BaseModeSequence
+
         def find_in_mode_hierarchy(BaseModeSequence, incidence_name):
             """Find incidence handler in the mode hierarchy. An incidence handler
             can only be defined once. If none is found 'None' is returned.
@@ -55,51 +60,63 @@ class IncidenceDB(dict):
                 found_mode = mode_descr.name
             return found
 
-        assert len(BaseModeSequence) > 0
+        def ensure_mandatory_handlers(code, IncidenceId, mode_name):
+            if   code is not None:                                   
+                return code
+            elif IncidenceId == E_IncidenceIDs.INDENTATION_HANDLER:  
+                return code
+            else:
+                return CodeFragment(Lng.default_event_db[IncidenceId](Lng), 
+                                    SourceRef_DEFAULT)
+
+        def insert_prechecks(IncidenceId, code_fragment, mode_name):
+            """Modifies 'code_fragment' so that the error flag is always raised, even
+               if the user might have missed to set it.
+            """
+            txt = code_fragment.get_pure_code()
+            if   IncidenceId == E_IncidenceIDs.END_OF_STREAM: 
+                pass
+            elif IncidenceId == E_IncidenceIDs.MODE_ENTRY:
+                txt.insert(0,
+                    Lng.CALL_MODE_HAS_ENTRY_FROM(mode_name)
+                )
+            elif IncidenceId == E_IncidenceIDs.MODE_EXIT:
+                txt.insert(0,
+                    Lng.CALL_MODE_HAS_EXIT_TO(mode_name)
+                )
+            elif IncidenceId in Lng.error_code_db:        
+                txt.insert(0,
+                    Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId])
+                )
+            return code_fragment
+
         mode_name = BaseModeSequence[-1].name
-        result    = IncidenceDB()
+        
+        # Collect event handlers from base modes
+        #
+        user_defined_code_list = [
+            # info[0]: incidence id related to 'incidence_name'
+            (incidence_name, info[0], find_in_mode_hierarchy(BaseModeSequence, incidence_name))
+            for incidence_name, info in standard_incidence_db.items()
+        ]
 
-        # Collect all possible incidence handlers.
-        for incidence_name, info in standard_incidence_db.items():
+        # Implement default event handlers for missing handlers
+        #
+        code_db = dict(
+            (incidence_id, ensure_mandatory_handlers(code, incidence_id, mode_name))
+            for incidence_name, incidence_id, code in user_defined_code_list
+        )
 
-            # (1) Find handler definition in base mode sequence
-            code = find_in_mode_hierarchy(BaseModeSequence, incidence_name)
-
-            # (2) Add default handler for undefined mandatory handlers
-            incidence_id, comment = info
-            if code is None and standard_incidence_db_is_mandatory(incidence_id): 
-                code = IncidenceDB.__default_code_fragment(incidence_id, mode_name)
-
-            # (3) Add incidence handler to result database
-            if code is None: continue
-
-            IncidenceDB.__insert_raise_error_flag_in_front_if_relevant(incidence_id, code)
-
-            result[incidence_id] = code
-
-        return result
+        # Provide an entry for each existing handler
+        #
+        return IncidenceDB.from_iterable(
+            (incidence_id, insert_prechecks(incidence_id, code, mode_name))
+            for incidence_id, code in code_db.items()
+            if code is not None
+        )
 
     def __setitem__(self, Key, Value):
         dict.__setitem__(self, Key, Value)
-
-    @staticmethod
-    def __insert_raise_error_flag_in_front_if_relevant(IncidenceId, code_fragment):
-        """Modifies 'code_fragment' so that the error flag is always raised, even
-           if the user might have missed to set it.
-        """
-        if   IncidenceId == E_IncidenceIDs.END_OF_STREAM: return
-        elif not IncidenceId in Lng.error_code_db:        return
-        code_fragment.get_pure_code().insert(0,
-            Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId])
-        )
-
-    @staticmethod
-    def __default_code_fragment(IncidenceId, ModeName):
-        code = [
-            "%s\n" % Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_TERMINATION"),
-            '%s\n' % Lng.PURE_RETURN
-        ]
-        return CodeFragment(code, SourceRef_DEFAULT)
 
     @typed(factory=TerminalFactory)
     def extract_terminal_db(self, factory, ReloadRequiredF):

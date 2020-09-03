@@ -28,13 +28,17 @@ import quex.output.analyzer.adapt                    as     adapt
 import quex.output.analyzer.indentation_handler      as     indentation_handler
 import quex.output.core.base                         as     generator
 import quex.output.counter.run_time                  as     run_time_counter
-
+from   quex.output.languages.cpp.dictionary          import Language as LanguageCpp
 from   quex.constants import E_R
 
 class AuxMode:
     def __init__(self, IndentationF=False):
         self.incidence_db = {}
         self.indentation_f = IndentationF
+
+        for event_id, default_handler in LanguageCpp.default_event_db.items():
+            self.incidence_db[event_id] = CodeFragment(default_handler(Lng))
+
 
     def indentation_handling_f(self):
         return self.indentation_f

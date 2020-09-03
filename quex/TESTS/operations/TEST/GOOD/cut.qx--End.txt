@@ -1,0 +1,21 @@
+ lexemes for '\End{otto|friedhelm helm}' (max loops=1, sets=False)
+  
+ f, r, i, e, d, h, e, l, m
+  
+ lexemes <terminated>
+ lexemes for '\NotEnd{otto|friedhelm helm}' (max loops=1, sets=False)
+  
+ o, t, t, o
+  
+ lexemes <terminated>
+ lexemes for '\CutEnd{otto|friedhelm helm}' (max loops=1, sets=False)
+  
+ f, r, i, e, d
+ o, t, t, o
+  
+ lexemes <terminated>
+ lexemes for '\LeaveEnd{otto|friedhelm helm}' (max loops=1, sets=False)
+  
+ h, e, l, m
+  
+ lexemes <terminated>

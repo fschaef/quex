@@ -145,8 +145,6 @@ class FSM_State(Processor):
         # (1) Door for RELOAD SUCCESS
         #
         after_cl = []
-        if TheAnalyzer.engine_type.is_FORWARD(): pass # after_cl.append(Op.Increment(E_R.InputP))
-        else:                                    pass # after_cl.append(Op.Decrement(E_R.InputP))
         if AfterReloadOpList is not None:
             after_cl.extend(AfterReloadOpList)
         after_cl.append(Op.InputPDereference())

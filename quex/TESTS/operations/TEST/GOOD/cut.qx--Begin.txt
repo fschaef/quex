@@ -1,0 +1,21 @@
+ lexemes for '\Begin{otto|friedhelm fried}' (max loops=1, sets=False)
+  
+ f, r, i, e, d, h, e, l, m
+  
+ lexemes <terminated>
+ lexemes for '\NotBegin{otto|friedhelm fried}' (max loops=1, sets=False)
+  
+ o, t, t, o
+  
+ lexemes <terminated>
+ lexemes for '\CutBegin{otto|friedhelm fried}' (max loops=1, sets=False)
+  
+ o, t, t, o
+ h, e, l, m
+  
+ lexemes <terminated>
+ lexemes for '\LeaveBegin{otto|friedhelm fried}' (max loops=1, sets=False)
+  
+ f, r, i, e, d
+  
+ lexemes <terminated>

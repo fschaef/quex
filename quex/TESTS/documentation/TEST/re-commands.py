@@ -22,23 +22,25 @@ if "--hwut-info" in sys.argv:
     print("SAME;")
     sys.exit()
 
-re_dir     = os.environ["QUEX_PATH"] + "/doc/source/03-regular-expressions"
-command_re = re.compile(r"\.\. describe:: \\\\([_a-zA-Z\-0-9]+)", re.UNICODE) 
-file_list  = [
-    "%s/%s" % (root, file)
-    for root, dir_list, file_list in os.walk(re_dir)
-    for file in fnmatch.filter(file_list, "*.rst")
-]
+def get_file_list():
+    re_dir     = os.environ["QUEX_PATH"] + "/doc/source/03-regular-expressions"
+    return [
+        "%s/%s" % (root, file)
+        for root, dir_list, file_list in os.walk(re_dir)
+        for file in fnmatch.filter(file_list, "*.rst")
+    ]
 
-def extract_commands():
+def extract_commands(file_list):
+    regex         = re.compile(r"\.\. describe:: \\\\([_a-zA-Z\-]+)", re.UNICODE) 
+    exception_set = set(['a']) # [ '0', '123', 'U11A0FF', 'X7A27', 'a', 'x27' ])
     for file_name in file_list:
         txt = open(file_name, "r").read()
-        name_list = set(command_re.findall(txt))
+        name_list = set(regex.findall(txt)).difference(exception_set)
         for name in name_list:
             yield name, os.path.basename(file_name)
 
-check_command_db = dict((key, False) for key in CommandDB)
-documented_command_set = set(extract_commands())
+documented_command_set = set(extract_commands(get_file_list()))
+check_command_db       = dict((key, False) for key in CommandDB)
 
 print()
 print("--( All documented commands real? )----------------------------------------")
@@ -57,6 +59,7 @@ print()
 print("--( All commands documented? )--------------------------------------------")
 print()
 for command in undocument_command_list:
+    if command == "Any": continue # 'Any' is documented along with '.' in text.
     print("Command '%s' is not mentioned in documentation." % command)
 
     

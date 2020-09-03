@@ -150,7 +150,7 @@ its client. A client receives these atomic chunks of meaning and derives
 analyzer* or a *parser* :cite:`Sammuelsson2000parsing`\ . This subject, though,
 is beyond of what is treated in this text.
 
-.. rubrik:: footnotes
+.. rubric:: footnotes
 
 .. [#f10] A similar abstraction layer is provided in OpenSSL :cite:`Viega2002network`, 
           namely 'BIO'. Quex's relies on byte loaders which are explained in 

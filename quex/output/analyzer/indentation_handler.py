@@ -11,32 +11,19 @@ def do(Mode, ModeNameList):
     assert Mode.indentation_handling_f()
 
     code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_INDENT)
-    if code_fragment is not None:
-        on_indent_str   = Lng.SOURCE_REFERENCED(code_fragment)
-    else:
-        on_indent_str   = Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_INDENT")
+    on_indent_str = Lng.SOURCE_REFERENCED(code_fragment)
 
     code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_NODENT)
-    if code_fragment is not None:
-        on_nodent_str   = Lng.SOURCE_REFERENCED(code_fragment)
-    else:
-        on_nodent_str   = Lng.TOKEN_SEND("QUEX_SETTING_TOKEN_ID_NODENT")
+    on_nodent_str = Lng.SOURCE_REFERENCED(code_fragment)
 
-    code_fragment   = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_DEDENT)
-    if code_fragment is not None:
-        on_dedent_str = Lng.SOURCE_REFERENCED(code_fragment)
-    else:
-        on_dedent_str = Lng.TOKEN_SEND_N("N", "QUEX_SETTING_TOKEN_ID_DEDENT")
+    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_DEDENT)
+    on_dedent_str = Lng.SOURCE_REFERENCED(code_fragment)
 
-    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_MISFIT)
-    on_indentation_misfit = ""
-    if code_fragment is not None:
-        on_indentation_misfit = Lng.SOURCE_REFERENCED(code_fragment) 
+    code_fragment         = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_MISFIT)
+    on_indentation_misfit = Lng.SOURCE_REFERENCED(code_fragment) 
 
-    on_indentation_bad = ""
     code_fragment      = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_BAD)
-    if code_fragment is not None:
-        on_indentation_bad = Lng.SOURCE_REFERENCED(code_fragment) 
+    on_indentation_bad = Lng.SOURCE_REFERENCED(code_fragment) 
 
     # Note: 'on_indentation_bad' is applied in code generation for 
     #       indentation counter in 'indentation_counter.py'.
@@ -115,7 +102,6 @@ $$N-DEDENT-PROCEDURE$$
             (void)IndentationUpper;
             (void)IndentationStack;
             (void)IndentationStackSize;
-            QUEX_NAME(MF_error_code_set_if_first)(me,  E_Error_OnIndentationMisfit);
 $$EVENT_HANDLER-on_indentation_misfit$$
             return;
         }

@@ -1,0 +1,53 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz]{standalone}
+
+\usepackage{pgf}
+\usetikzlibrary{automata, positioning, arrows, shapes.multipart}
+
+\tikzset{
+    cell/.style={rectangle, draw, fill=blue!10,draw=blue, rounded corners, minimum width=0.6cm, minimum height=0.6cm, node distance=0.6cm},
+    none/.style={rectangle, node distance=0.6cm},
+    main/.style={rectangle, draw, fill=green!10,draw=green, rounded corners, minimum width=0.6cm, minimum height=0.6cm, node distance=0.6cm},
+    reddy/.style={rectangle, draw, fill=red!10,draw=red, rounded corners, minimum width=0.6cm, minimum height=0.6cm, node distance=0.6cm}
+}
+
+\begin{document}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=3cm,
+                    every state/.style={thick, fill=gray!10},initial text=$ $,
+                    semithick]
+
+  \node[none]               (01) {.};
+  \node[none, right of=01]  (02) {.};
+  \node[cell, right of=02]  (08) {A};
+  \node[cell, right of=08]  (09) {T};
+  \node[cell, right of=09]  (10) {G};
+
+  \node[main, right of=09]  (11) {\bf G};
+  \node[main, right of=10]  (12) {\bf G};
+  \node[main, right of=12]  (13) {\bf A};
+  \node[main, right of=13]  (14) {\bf T};
+  \node[main, right of=14]  (15) {\bf C};
+  \node[main, right of=15]  (16) {\bf C};
+
+  \node[reddy, right of=16]  (17) {$0$};
+  \node[cell, right of=17]  (18) {G};
+  \node[cell, right of=18]  (19) {A};
+  \node[none, right of=19]  (24) {.};
+  \node[none, right of=24]  (25) {.};
+
+  \node[none, below of=11]  (LEFTUP) {};
+  \node[none, below of=17]  (RIGHTUP) {};
+
+  \node[none, above=1cm of 11, node distance=1cm, align=left] (START) {\tt LexemeBegin \\ \tt Lexeme};
+  \draw[->,thick]          (START) -- (11);
+  \node[none, above=1cm of 17, node distance=1cm] (END)   {\tt LexemeEnd};
+  \draw[->,thick]          (END)   -- (17);
+            
+\end{tikzpicture}
+
+\end{document}

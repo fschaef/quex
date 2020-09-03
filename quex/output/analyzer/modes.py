@@ -108,14 +108,6 @@ $$ON_BUFFER_OVERFLOW$$
 }
 """                         
 
-on_buffer_overflow_DEFAULT = """
-    /* Try to double the size of the buffer, by default.                      */
-    if( ! QUEX_NAME(Buffer_nested_negotiate_extend)(&self.buffer, 2.0) ) {
-        QUEX_NAME(MF_error_code_set_if_first)(&self, E_Error_Buffer_Overflow_LexemeTooLong);
-        QUEX_NAME(Buffer_print_overflow_message)(&self.buffer);
-    }
-"""                         
-
 def get_implementation_of_mode_functions(mode, Modes):
     """Writes constructors and mode transition functions.
 
@@ -125,19 +117,12 @@ def get_implementation_of_mode_functions(mode, Modes):
     'quex::lexer' is the lexical analysis class.
     """
     # (*) on enter 
-    on_entry_str  = Lng.CALL_MODE_HAS_ENTRY_FROM(mode.name)
-
     code_fragment = mode.incidence_db.get(E_IncidenceIDs.MODE_ENTRY)
-    if code_fragment is not None:
-        on_entry_str += Lng.SOURCE_REFERENCED(code_fragment)
-        if on_entry_str.endswith("\n"): on_entry_str = on_entry_str[:-1]
+    on_entry_str  = Lng.SOURCE_REFERENCED(code_fragment)
 
     # (*) on exit
-    on_exit_str   = Lng.CALL_MODE_HAS_EXIT_TO(mode.name)
-
     code_fragment = mode.incidence_db.get(E_IncidenceIDs.MODE_EXIT)
-    if code_fragment is not None:
-        on_exit_str += Lng.SOURCE_REFERENCED(code_fragment)
+    on_exit_str   = Lng.SOURCE_REFERENCED(code_fragment)
 
     # (*) on indentation
     mode_name_list     = [m.name for m in Modes]
@@ -162,18 +147,12 @@ def get_implementation_of_mode_functions(mode, Modes):
     has_exit_to_str    = "\n    ".join(get_TrueIfModeInList(exit_list))
     
     # (*) on buffer before change
-    code_fragment = mode.incidence_db.get(E_IncidenceIDs.BUFFER_BEFORE_CHANGE)
-    if code_fragment is not None:
-        on_buffer_before_change = Lng.SOURCE_REFERENCED(code_fragment)
-    else:
-        on_buffer_before_change = Lng.ON_BUFFER_BEFORE_CHANGE_default()
+    code_fragment           = mode.incidence_db.get(E_IncidenceIDs.BUFFER_BEFORE_CHANGE)
+    on_buffer_before_change = Lng.SOURCE_REFERENCED(code_fragment)
 
     # (*) on buffer overflow
-    code_fragment = mode.incidence_db.get(E_IncidenceIDs.BUFFER_OVERFLOW)
-    if code_fragment is not None:
-        on_buffer_overflow = Lng.SOURCE_REFERENCED(code_fragment)
-    else:
-        on_buffer_overflow = on_buffer_overflow_DEFAULT
+    code_fragment      = mode.incidence_db.get(E_IncidenceIDs.BUFFER_OVERFLOW)
+    on_buffer_overflow = Lng.SOURCE_REFERENCED(code_fragment)
 
 
     txt = __replace_function_names(mode_function_implementation_str, mode, 
@@ -323,6 +302,7 @@ def __replace_function_names(txt, mode, NullFunctionsF=True):
         on_indentation = Lng.NAME_IN_NAMESPACE_MAIN("Mode_on_indentation_null_function")
     else:
         on_indentation = name("on_indentation", mode.name)
+
     if NullFunctionsF and E_IncidenceIDs.INDENTATION_HANDLER not in mode.incidence_db:
         on_bad_indentation = Lng.NAME_IN_NAMESPACE_MAIN("Mode_on_indentation_bad_null_function")
     else:

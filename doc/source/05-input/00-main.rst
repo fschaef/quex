@@ -49,16 +49,16 @@ how to get things properly running without much background information.
 
 ..
 
-.. rubrik:: Footnotes
+.. rubric:: Footnotes
 
-   [#f1] For example, ASCII characters are stored in single bytes. UTF16 
+.. [#f1] For example, ASCII characters are stored in single bytes. UTF16 
          code units are stored in two-byte wide chunks, and UTF32 in chunks of 
          four bytes.  The homogenous size of input chunks is essential for 
          performance.  In this configuration, a lexatom to trigger a state 
          transition is provided by incrementing a pointer to the next address 
          in memory and dereferencing it. 
 
-   [#f3] The roles of *byte loaders* and *lexatom loaders* are similar to the roles
+.. [#f3] The roles of *byte loaders* and *lexatom loaders* are similar to the roles
          of ``std::basic_streambuf`` (which reads bytes) and ``std::basic_istream`` 
          (which evaluates format) in the Standard C++ library :cite:`Josuttis2012`.  
          The Standard C++ I/O library, though, exposes dozens of low-level, almost 

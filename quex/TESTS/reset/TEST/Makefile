@@ -28,7 +28,7 @@ iconv-lexer: lexer.cpp
 icu-lexer: lexer.cpp 
 	quex --cbm -i simple-hindi.qx -o Simple --bet wchar_t --debug-exception
 	$(CC) lexer.cpp Simple/Simple.cpp  -o $@ \
-		  `icu-config --ldflags`                            \
+		  `pkg-config --libs --cflags icu-uc icu-io`                            \
 		  -DQUEX_SETTING_BUFFER_SIZE_EXT=20                     \
 		  -DQUEX_SETTING_BUFFER_FALLBACK_N_EXT=5                     \
 		  -DQUEX_SETTING_LEXATOM_LOADER_CONVERTER_BUFFER_SIZE_EXT=20         \

@@ -1,0 +1,21 @@
+Lexeme Cutting Operations;
+
+Begin------------------------------------------------
+define {                                                                                                                                                                     
+    \lexemes(q) \Begin{otto|friedhelm fried}
+    \lexemes(q) \NotBegin{otto|friedhelm fried}
+    \lexemes(q) \CutBegin{otto|friedhelm fried}
+    \lexemes(q) \LeaveBegin{otto|friedhelm fried}
+}
+-------------------------------------------------------------
+
+End------------------------------------------------
+define {                                                                                                                                                                     
+    \lexemes(q) \End{otto|friedhelm helm}
+    \lexemes(q) \NotEnd{otto|friedhelm helm}
+    \lexemes(q) \CutEnd{otto|friedhelm helm}
+    \lexemes(q) \LeaveEnd{otto|friedhelm helm}
+}
+-------------------------------------------------------------
+
+
