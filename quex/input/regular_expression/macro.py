@@ -8,7 +8,7 @@ from   quex.engine.misc.interval_handling  import NumberSet
 from   quex.output.syntax_elements    import Argument
 
 class MacroCall:
-    @typed(ArgumentList=[Argument], SourceTxt=(str, str), ReferenceSr=(None, SourceRef))
+    @typed(ArgumentList=[Argument], SourceTxt=str, ReferenceSr=(None, SourceRef))
     def __init__(self, ArgumentList, SourceTxt, ReferenceSr):
         self.argument_list = ArgumentList
         self.source_txt    = SourceTxt

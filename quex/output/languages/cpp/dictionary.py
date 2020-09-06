@@ -55,9 +55,9 @@ code_ON_BUFFER_OVERFLOW = lambda Lng: [
 """                         
 ]
 
-code_Empty = lambda Lng: []
+code_Empty  = lambda Lng: []
 
-txt_Empty = lambda Lng, ModeName, IncidenceId: ""
+code_Empty2 = lambda Lng, ModeName: []
 
 class Language(dict):
     #------------------------------------------------------------------------------
@@ -154,22 +154,22 @@ class Language(dict):
     extension_db = None # To be set by 'setup' to one of 'all_extension_db'
 
     event_prolog_db = {
-        E_IncidenceIDs.MATCH:                txt_Empty,
-        E_IncidenceIDs.AFTER_MATCH:          txt_Empty,
-        E_IncidenceIDs.MODE_ENTRY:           lambda Lng, ModeName, IncidenceId: Lng.CALL_MODE_HAS_ENTRY_FROM(ModeName),
-        E_IncidenceIDs.MODE_EXIT:            lambda Lng, ModeName, IncidenceId: Lng.CALL_MODE_HAS_EXIT_TO(ModeName),
-        E_IncidenceIDs.BUFFER_BEFORE_CHANGE: txt_Empty,
-        E_IncidenceIDs.BUFFER_OVERFLOW:      txt_Empty,
-        E_IncidenceIDs.INDENTATION_INDENT:   txt_Empty,
-        E_IncidenceIDs.INDENTATION_NODENT:   txt_Empty,
-        E_IncidenceIDs.INDENTATION_DEDENT:   txt_Empty,
-        E_IncidenceIDs.INDENTATION_MISFIT:   lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
-        E_IncidenceIDs.INDENTATION_BAD:      lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
-        E_IncidenceIDs.BAD_LEXATOM:          lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
-        E_IncidenceIDs.MATCH_FAILURE:        lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
-        E_IncidenceIDs.LOAD_FAILURE:         lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
-        E_IncidenceIDs.SKIP_RANGE_OPEN:      lambda Lng, ModeName, IncidenceId: Lng.RAISE_ERROR_FLAG(Lng.error_code_db[IncidenceId]),
-        E_IncidenceIDs.END_OF_STREAM:        txt_Empty,
+        E_IncidenceIDs.MATCH:                code_Empty2,
+        E_IncidenceIDs.AFTER_MATCH:          code_Empty2,
+        E_IncidenceIDs.MODE_ENTRY:           lambda Lng, ModeName: [ Lng.CALL_MODE_HAS_ENTRY_FROM(ModeName) ],
+        E_IncidenceIDs.MODE_EXIT:            lambda Lng, ModeName: [ Lng.CALL_MODE_HAS_EXIT_TO(ModeName) ],
+        E_IncidenceIDs.BUFFER_BEFORE_CHANGE: code_Empty2,
+        E_IncidenceIDs.BUFFER_OVERFLOW:      code_Empty2,
+        E_IncidenceIDs.INDENTATION_INDENT:   code_Empty2,
+        E_IncidenceIDs.INDENTATION_NODENT:   code_Empty2,
+        E_IncidenceIDs.INDENTATION_DEDENT:   code_Empty2,
+        E_IncidenceIDs.INDENTATION_MISFIT:   lambda Lng, ModeName: [ Lng.RAISE_ERROR_FLAG(Lng.error_code_db[E_IncidenceIDs.INDENTATION_MISFIT]) ],
+        E_IncidenceIDs.INDENTATION_BAD:      lambda Lng, ModeName: [ Lng.RAISE_ERROR_FLAG(Lng.error_code_db[E_IncidenceIDs.INDENTATION_BAD]) ],
+        E_IncidenceIDs.BAD_LEXATOM:          lambda Lng, ModeName: [ Lng.RAISE_ERROR_FLAG(Lng.error_code_db[E_IncidenceIDs.BAD_LEXATOM]) ],
+        E_IncidenceIDs.MATCH_FAILURE:        lambda Lng, ModeName: [ Lng.RAISE_ERROR_FLAG(Lng.error_code_db[E_IncidenceIDs.MATCH_FAILURE]) ],
+        E_IncidenceIDs.LOAD_FAILURE:         lambda Lng, ModeName: [ Lng.RAISE_ERROR_FLAG(Lng.error_code_db[E_IncidenceIDs.LOAD_FAILURE]) ],
+        E_IncidenceIDs.SKIP_RANGE_OPEN:      lambda Lng, ModeName: [ Lng.RAISE_ERROR_FLAG(Lng.error_code_db[E_IncidenceIDs.SKIP_RANGE_OPEN]) ],
+        E_IncidenceIDs.END_OF_STREAM:        code_Empty2,
     }
 
     event_handler_default_db = {
@@ -230,6 +230,9 @@ class Language(dict):
             else:                                      return "_x%x_" % ord(L)
         return "".join(_safe(letter) for letter in String)
 
+    def event_handler(self, Mode, EventId):
+        return self.SOURCE_REFERENCED(Mode.incidence_db.get(EventId)) 
+
     def INCLUDE_GUARD(self, Filename):
         if Filename: return self.SAFE_IDENTIFIER(Filename).upper()
         else:        return ""
@@ -284,10 +287,12 @@ class Language(dict):
         return os.path.join(Setup.output_directory, "lib/lexeme", 
                             "converter-from-%s.i" % Suffix)
 
-    def DEFINE_SELF(self, Name):
+    def UNDEFINE_SELF(self):
         return "#   ifdef     self\n" \
                "#       undef self\n" \
-               "#   endif\n" \
+               "#   endif\n" 
+    def DEFINE_SELF(self, Name):
+        return self.UNDEFINE_SELF() + \
                "#   define self (*((QUEX_TYPE_ANALYZER*)%s))\n" % Name\
 
     def MODE_DEFINITION(self, ModeNameList):

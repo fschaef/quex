@@ -10,33 +10,17 @@ def do(Mode, ModeNameList):
     assert required_support_indentation_count()
     assert Mode.indentation_handling_f()
 
-    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_INDENT)
-    on_indent_str = Lng.SOURCE_REFERENCED(code_fragment)
+    on_indent_str         = Lng.event_handler(Mode, E_IncidenceIDs.INDENTATION_INDENT)
+    on_nodent_str         = Lng.event_handler(Mode, E_IncidenceIDs.INDENTATION_NODENT)
+    on_dedent_str         = Lng.event_handler(Mode, E_IncidenceIDs.INDENTATION_DEDENT)
+    on_indentation_misfit = Lng.event_handler(Mode, E_IncidenceIDs.INDENTATION_MISFIT) 
+    on_indentation_bad    = Lng.event_handler(Mode, E_IncidenceIDs.INDENTATION_BAD) 
 
-    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_NODENT)
-    on_nodent_str = Lng.SOURCE_REFERENCED(code_fragment)
-
-    code_fragment = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_DEDENT)
-    on_dedent_str = Lng.SOURCE_REFERENCED(code_fragment)
-
-    code_fragment         = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_MISFIT)
-    on_indentation_misfit = Lng.SOURCE_REFERENCED(code_fragment) 
-
-    code_fragment      = Mode.incidence_db.get(E_IncidenceIDs.INDENTATION_BAD)
-    on_indentation_bad = Lng.SOURCE_REFERENCED(code_fragment) 
-
-    # Note: 'on_indentation_bad' is applied in code generation for 
-    #       indentation counter in 'indentation_counter.py'.
-    counter_define_str, counter_undefine_str = Lng.DEFINE_COUNTER_VARIABLES()
+    define_str, undefine_str = _get_definition_strings(Lng, ModeNameList)
 
     return blue_print(on_indentation_str, [
-        ["$$DEFINE_SELF$$",                         Lng.DEFINE_SELF("me")],
-        ["$$LEXEME_DEFINITIONS$$",                  Lng.DEFINE_LEXEME_VARIABLES()],
-        ["$$LEXEME_UNDEFINITIONS$$",                Lng.UNDEFINE_LEXEME_VARIABLES()],
-        ["$$COUNTER_DEFINITIONS$$",                 counter_define_str],
-        ["$$COUNTER_UNDEFINITIONS$$",               counter_undefine_str],
-        ["$$MODE_DEFINITION$$",                     Lng.MODE_DEFINITION(ModeNameList)],
-        ["$$MODE_UNDEFINITION$$",                   Lng.MODE_UNDEFINITION(ModeNameList)],
+        ["$$DEFINITIONS$$",                         define_str],
+        ["$$UNDEFINITIONS$$",                       undefine_str],
         ["$$INDENT-PROCEDURE$$",                    on_indent_str],
         ["$$NODENT-PROCEDURE$$",                    on_nodent_str],
         ["$$N-DEDENT-PROCEDURE$$",                  on_dedent_str],
@@ -44,19 +28,40 @@ def do(Mode, ModeNameList):
         ["$$EVENT_HANDLER-on_indentation_bad$$",    on_indentation_bad]
     ])
 
+
+
+def _get_definition_strings(Lng, ModeNameList):
+    # Note: 'on_indentation_bad' is applied in code generation for 
+    #       indentation counter in 'indentation_counter.py'.
+    counter_define_str, counter_undefine_str = Lng.DEFINE_COUNTER_VARIABLES()
+
+    define_str = "\n".join([    
+        Lng.DEFINE_SELF("me"),
+        Lng.DEFINE_LEXEME_VARIABLES(),
+        counter_define_str,
+        Lng.MODE_DEFINITION(ModeNameList),
+    ])
+    undefine_str = "\n".join([
+        Lng.UNDEFINE_SELF(),
+        Lng.UNDEFINE_LEXEME_VARIABLES(),
+        counter_undefine_str,
+        Lng.MODE_UNDEFINITION(ModeNameList)
+    ])
+
+    return define_str, undefine_str
+
+
 on_indentation_str = """
 void
 $on_indentation(QUEX_TYPE_ANALYZER*    me, 
                 QUEX_TYPE_INDENTATION  Indentation, 
                 QUEX_TYPE_LEXATOM*     Begin) 
 {
+$$DEFINITIONS$$
+
     (void)me;
     (void)Indentation;
     (void)Begin;
-$$DEFINE_SELF$$
-$$MODE_DEFINITION$$
-$$LEXEME_DEFINITIONS$$
-$$COUNTER_DEFINITIONS$$
 
     QUEX_NAME(IndentationStack)*  stack = &me->counter._indentation_stack;
     QUEX_TYPE_INDENTATION*        start = 0x0;
@@ -107,25 +112,21 @@ $$EVENT_HANDLER-on_indentation_misfit$$
         }
     }
 
-$$LEXEME_UNDEFINITIONS$$
-$$COUNTER_UNDEFINITIONS$$
+$$UNDEFINITIONS$$
 }
 
 void
 $on_bad_indentation(QUEX_TYPE_ANALYZER* me) 
 {
-$$DEFINE_SELF$$
-$$MODE_DEFINITION$$
+$$DEFINITIONS$$
 #define BadCharacter  (me->buffer._read_p[-1])
-$$LEXEME_DEFINITIONS$$
-$$COUNTER_DEFINITIONS$$
+
+(void)me;
 
 $$EVENT_HANDLER-on_indentation_bad$$
 
 #undef  BadCharacter
-$$LEXEME_UNDEFINITIONS$$
-$$COUNTER_UNDEFINITIONS$$
-$$MODE_UNDEFINITION$$
+$$UNDEFINITIONS$$
 }
 """
 

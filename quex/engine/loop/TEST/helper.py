@@ -39,7 +39,7 @@ class AuxMode:
         for event_id, default_handler in LanguageCpp.event_handler_default_db.items():
             code = CodeFragment(default_handler(Lng))
             txt  = code.get_pure_code()
-            txt.insert(0, LanguageCpp.event_prolog_db[event_id](Lng, "UT", event_id))                                                   
+            txt.insert(0, "".join(LanguageCpp.event_prolog_db[event_id](Lng, "UT")))
             self.incidence_db[event_id] = code
 
 

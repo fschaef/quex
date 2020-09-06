@@ -98,7 +98,7 @@ class CodeFragment(object):
     or is a default setting.
     """
     __slots__ = ("__code", "__source_reference")
-    @typed(Code=(list, str, str, type(None)), SourceReference=SourceRef)
+    @typed(Code=(list, str, type(None)), SourceReference=SourceRef)
     def __init__(self, Code=None, SourceReference=SourceRef_VOID):
         # Elements of 'Code' shall not be lists.
         assert not isinstance(Code, list) or none_isinstance(Code, list)
@@ -151,7 +151,7 @@ class CodeFragment(object):
         May contain annotations to the code may by the derived class.
         """
         code = self.get_code()
-        assert all_isinstance(code, (str, str))
+        assert all_isinstance(code, str)
         return "".join(code)
 
     def get_pure_text(self):
@@ -159,7 +159,7 @@ class CodeFragment(object):
 
         The returned text is free from any annotations.
         """
-        assert all_isinstance(self.__code, (str, str))
+        assert all_isinstance(self.__code, str)
         return "".join(self.__code)
 
     def requires_lexeme_begin_f(self, Lng):            

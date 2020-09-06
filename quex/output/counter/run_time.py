@@ -101,7 +101,7 @@ def __frame(FunctionName, CodeTxt, IteratorName, DoorIdReturn, dial_db):
         state_router_adr   = DoorID.global_state_router(dial_db).related_address
         state_router_label = Lng.LABEL_STR_BY_ADR(state_router_adr)
         txt.extend([
-            "#   define self (*me)\n",
+            Lng.DEFINE_SELF("me"),
             "/*  'QUEX_GOTO_STATE' requires 'QUEX_LABEL_STATE_ROUTER' */\n",
             "#   define QUEX_LABEL_STATE_ROUTER %s\n" % state_router_label
         ])

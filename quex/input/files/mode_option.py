@@ -89,7 +89,7 @@ class OptionSetting:
             if hasattr(X, "clone"): 
                 return X.clone()
             else:
-                assert type(X) in (str, str, int, int, float)
+                assert type(X) in (str, int, int, float)
                 return X
         if   type(self.value) == list:   new_value = [cloney(x) for x in self.value]
         elif type(self.value) == tuple:  new_value = tuple(cloney(x) for x in self.value)

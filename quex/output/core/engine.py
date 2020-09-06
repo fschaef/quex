@@ -16,7 +16,7 @@ from   quex.blackboard import setup as Setup, \
 from   quex.constants  import E_IncidenceIDs
 from   operator import attrgetter
 
-@typed(ModeNameList = [(str, str)])
+@typed(ModeNameList = [str])
 def do(Mode, ModeNameList):
     """RETURNS: The analyzer code for a mode defined in 'Mode'.
     """
@@ -143,7 +143,7 @@ def wrap_up(ModeName, FunctionBody, VariableDefs, ModeNameList, dial_db):
     assert isinstance(txt_header, str)
 
     txt_analyzer = get_plain_strings(txt_function, dial_db)
-    assert all_isinstance(txt_analyzer, (str, str))
+    assert all_isinstance(txt_analyzer, str)
 
     return [ txt_header ] + txt_analyzer
 

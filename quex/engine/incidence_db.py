@@ -26,12 +26,6 @@ class IncidenceDB(dict):
     ---------------------------------------------------------------------------
     """
     @staticmethod
-    def from_iterable(iterable):
-        result = IncidenceDB()
-        result.update(iterable)
-        return result
-
-    @staticmethod
     def from_BaseModeSequence(BaseModeSequence):
         """Collects the content of the 'incidence_db' member of this mode and
         its base modes. Incidence handlers can only defined ONCE in a mode
@@ -60,50 +54,54 @@ class IncidenceDB(dict):
                 found_mode = mode_descr.name
             return found
 
-        def ensure_mandatory_handlers(code, IncidenceId, mode_name):
-            if   code is not None:                                   
-                return code
-            elif IncidenceId == E_IncidenceIDs.INDENTATION_HANDLER:  
-                return code
-            else:
-                return CodeFragment(Lng.event_handler_default_db[IncidenceId](Lng), 
-                                    SourceRef_DEFAULT)
-
-        def insert_prechecks(IncidenceId, code_fragment, mode_name):
-            """Modifies 'code_fragment' so that the error flag is always raised, even
-               if the user might have missed to set it.
-            """
+        def prepare(code, IncidenceId, ModeName):
             if IncidenceId == E_IncidenceIDs.INDENTATION_HANDLER:  
-                pass
+                return code
+
+            # Event handler core: user defined or default
+            #
+            if code is not None:                                   
+                event_handler_txt = code.get_pure_code()
+                sr                = code.sr
             else:
-               txt = code_fragment.get_pure_code()
-               txt.insert(0, Lng.event_prolog_db[IncidenceId](Lng, mode_name, IncidenceId))
-            return code_fragment
+                event_handler_txt = Lng.event_handler_default_db[IncidenceId](Lng) 
+                sr                = SourceRef_DEFAULT
+
+            # Event handler prolog
+            #
+            event_handler_prolog_txt = Lng.event_prolog_db[IncidenceId](Lng, mode_name)
+
+            txt = event_handler_prolog_txt + event_handler_txt
+
+            if not txt: return None
+            else:       return CodeFragment(txt, sr)
 
         mode_name = BaseModeSequence[-1].name
         
-        # Collect event handlers from base modes
+        # Collect from base modes event handlers
         #
-        user_defined_code_list = [
+        event_handler_list_raw = [
             # info[0]: incidence id related to 'incidence_name'
-            (incidence_name, info[0], find_in_mode_hierarchy(BaseModeSequence, incidence_name))
+            (info[0], find_in_mode_hierarchy(BaseModeSequence, incidence_name))
             for incidence_name, info in standard_incidence_db.items()
         ]
 
-        # Implement default event handlers for missing handlers
+        # Implement and prepare all event handlers
         #
-        code_db = dict(
-            (incidence_id, ensure_mandatory_handlers(code, incidence_id, mode_name))
-            for incidence_name, incidence_id, code in user_defined_code_list
-        )
+        event_handler_list = [
+            (incidence_id, prepare(code, incidence_id, mode_name))
+            for incidence_id, code in event_handler_list_raw
+        ]
 
         # Provide an entry for each existing handler
         #
-        return IncidenceDB.from_iterable(
-            (incidence_id, insert_prechecks(incidence_id, code, mode_name))
-            for incidence_id, code in code_db.items()
+        result = IncidenceDB()
+        result.update(
+            (incidence_id, code)
+            for incidence_id, code in event_handler_list
             if code is not None
         )
+        return result
 
     def __setitem__(self, Key, Value):
         dict.__setitem__(self, Key, Value)

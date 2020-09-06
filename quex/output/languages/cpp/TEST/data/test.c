@@ -3,7 +3,10 @@
 void
 Lexer_TEST_MODE_counter_on_arbitrary_lexeme(struct Lexer_tag* me, Lexer_lexatom_t* LexemeBegin, Lexer_lexatom_t* LexemeEnd)
 {
-#   define self (*me)
+#   ifdef     self
+#       undef self
+#   endif
+#   define self (*((struct Lexer_tag*)me))
 /*  'QUEX_GOTO_STATE' requires 'QUEX_LABEL_STATE_ROUTER' */
 #   define QUEX_LABEL_STATE_ROUTER _51
     Lexer_lexatom_t    input                   = (Lexer_lexatom_t)(0x00);

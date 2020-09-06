@@ -61,7 +61,7 @@ aux_db = {
 class CountCmdFactory(object):
     __slots__ = ("run_time_counter_f", "mode_name", "ca_map", 
                  "allow_constant_terms_f", "insert_shift_commands_f")
-    @typed(ModeName=(str, str), ExcludeConstTermsF=bool)
+    @typed(ModeName=str, ExcludeConstTermsF=bool)
     def __init__(self, ModeName, CaMap, AllowConstTermsF, InsertShiftCommandsF=True):
         self.run_time_counter_f      = False
         self.mode_name               = ModeName

@@ -246,7 +246,7 @@ def token_id_db_verify_or_enter_token_id(fh, TokenName):
         token_id_db_enter(fh, prefix_less_TokenName)
 
 def __create_token_sender_by_token_name(fh, TokenName, LexemeNullOnlyF=False, LexemeOnlyF=False):
-    assert type(TokenName) in (str, str)
+    assert type(TokenName) == str
     assert not(LexemeNullOnlyF and LexemeOnlyF)
 
     # Enter token_id into database, if it is not yet defined.

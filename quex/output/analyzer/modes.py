@@ -87,6 +87,8 @@ $$HAS_EXIT_TO$$
 void
 $on_buffer_before_change(void* me /* 'aux' -> 'self' via 'me' */)
 {
+$$DEFINE_SELF$$
+
     const QUEX_TYPE_LEXATOM* BufferBegin = self.buffer.begin(&self.buffer);
     const QUEX_TYPE_LEXATOM* BufferEnd   = self.buffer.end(&self.buffer);
     (void)me; (void)BufferBegin; (void)BufferEnd;
@@ -99,6 +101,7 @@ QUEX_NAME(Buffer_print_overflow_message)(QUEX_NAME(Buffer)* buffer);
 void
 $on_buffer_overflow(void*  me /* 'aux' -> 'self' via 'me' */)
 {
+$$DEFINE_SELF$$
     const QUEX_TYPE_LEXATOM* LexemeBegin = self.buffer._lexeme_start_p;
     const QUEX_TYPE_LEXATOM* LexemeEnd   = self.buffer._read_p;
     const size_t             BufferSize  = (size_t)(self.buffer.size(&self.buffer)); 
@@ -116,13 +119,8 @@ def get_implementation_of_mode_functions(mode, Modes):
     where EXAMPLE_MODE is a lexer mode from the given lexer-modes, and
     'quex::lexer' is the lexical analysis class.
     """
-    # (*) on enter 
-    code_fragment = mode.incidence_db.get(E_IncidenceIDs.MODE_ENTRY)
-    on_entry_str  = Lng.SOURCE_REFERENCED(code_fragment)
-
-    # (*) on exit
-    code_fragment = mode.incidence_db.get(E_IncidenceIDs.MODE_EXIT)
-    on_exit_str   = Lng.SOURCE_REFERENCED(code_fragment)
+    on_entry_str = Lng.event_handler(mode, E_IncidenceIDs.MODE_ENTRY)
+    on_exit_str  = Lng.event_handler(mode, E_IncidenceIDs.MODE_EXIT)
 
     # (*) on indentation
     mode_name_list     = [m.name for m in Modes]
@@ -146,19 +144,14 @@ def get_implementation_of_mode_functions(mode, Modes):
     has_entry_from_str = "\n    ".join(get_TrueIfModeInList(entry_list))
     has_exit_to_str    = "\n    ".join(get_TrueIfModeInList(exit_list))
     
-    # (*) on buffer before change
-    code_fragment           = mode.incidence_db.get(E_IncidenceIDs.BUFFER_BEFORE_CHANGE)
-    on_buffer_before_change = Lng.SOURCE_REFERENCED(code_fragment)
-
-    # (*) on buffer overflow
-    code_fragment      = mode.incidence_db.get(E_IncidenceIDs.BUFFER_OVERFLOW)
-    on_buffer_overflow = Lng.SOURCE_REFERENCED(code_fragment)
-
+    on_buffer_before_change = Lng.event_handler(mode, E_IncidenceIDs.BUFFER_BEFORE_CHANGE)
+    on_buffer_overflow      = Lng.event_handler(mode, E_IncidenceIDs.BUFFER_OVERFLOW)
 
     txt = __replace_function_names(mode_function_implementation_str, mode, 
                                    NullFunctionsF=False)
 
     result = blue_print(txt, [
+        ["$$DEFINE_SELF$$",          Lng.DEFINE_SELF("me")],
         ["$$ENTER-PROCEDURE$$",      on_entry_str],
         ["$$EXIT-PROCEDURE$$",       on_exit_str],
         #
