@@ -99,7 +99,6 @@ class TerminalFactory:
         """
         self.run_time_counter_required_f = False
         self.mode_name    = ModeName
-        self.incidence_db = IncidenceDb
         self.dial_db      = dial_db
 
         if IndentationHandlingF: 

@@ -35,7 +35,7 @@ class IncidenceDB(dict):
         """
         assert BaseModeSequence
 
-        def find_in_mode_hierarchy(BaseModeSequence, incidence_name):
+        def _find_in_mode_hierarchy(BaseModeSequence, incidence_name):
             """Find incidence handler in the mode hierarchy. An incidence handler
             can only be defined once. If none is found 'None' is returned.
             """
@@ -54,7 +54,7 @@ class IncidenceDB(dict):
                 found_mode = mode_descr.name
             return found
 
-        def prepare(code, IncidenceId, ModeName):
+        def _compose_event_handler(code, IncidenceId, ModeName):
             if IncidenceId == E_IncidenceIDs.INDENTATION_HANDLER:  
                 return code
 
@@ -82,14 +82,14 @@ class IncidenceDB(dict):
         #
         event_handler_list_raw = [
             # info[0]: incidence id related to 'incidence_name'
-            (info[0], find_in_mode_hierarchy(BaseModeSequence, incidence_name))
+            (info[0], _find_in_mode_hierarchy(BaseModeSequence, incidence_name))
             for incidence_name, info in standard_incidence_db.items()
         ]
 
         # Implement and prepare all event handlers
         #
         event_handler_list = [
-            (incidence_id, prepare(code, incidence_id, mode_name))
+            (incidence_id, _compose_event_handler(code, incidence_id, mode_name))
             for incidence_id, code in event_handler_list_raw
         ]
 
@@ -138,10 +138,4 @@ class IncidenceDB(dict):
         if IncidenceId not in self: return CodeTerminal([""])
 
         return CodeTerminal.from_CodeFragment(self[IncidenceId]) 
-
-    def get_text(self, IncidenceId):
-        code_fragment = self.get(IncidenceId)
-        if code_fragment is None: return ""
-        else:                     return "".join(code_fragment.get_code())
-
 
