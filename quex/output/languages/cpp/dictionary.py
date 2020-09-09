@@ -1670,7 +1670,7 @@ class Language(dict):
         # QUEX_TOKEN
         token_descr = token_db.token_type_definition
         if token_descr and token_db.support_repetition():
-            member_name = token_descr.token_repetition_n_member_name.get_pure_text()
+            member_name = token_descr.token_repetition_n_member_name.get_text()
             if not hasattr(token_descr, "get_member_db") or member_name not in token_descr.get_member_db():
                 access = member_name
             else:
@@ -1764,9 +1764,9 @@ class Language(dict):
             if Setup.computed_gotos_f: type_goto_label  = "void*"
             else:                      type_goto_label  = "int32_t"
             if token_descr:
-                type_token_id        = token_descr.token_id_type.get_pure_text()
-                type_token_line_n    = token_descr.line_number_type.get_pure_text()
-                type_token_column_n  = token_descr.column_number_type.get_pure_text()
+                type_token_id        = token_descr.token_id_type.get_text()
+                type_token_line_n    = token_descr.line_number_type.get_text()
+                type_token_column_n  = token_descr.column_number_type.get_text()
         else:
             def namespaced(Raw):
                 return self.NAME_IN_NAMESPACE("%s_%s" % (Setup.analyzer_class_name, Raw), Setup.analyzer_name_space)

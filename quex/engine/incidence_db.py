@@ -5,7 +5,6 @@ from   quex.engine.analyzer.terminal.factory import TerminalFactory
 import quex.engine.misc.error                as     error
 from   quex.input.code.base                  import CodeFragment, \
                                                     SourceRef_DEFAULT
-from   quex.input.code.core                  import CodeTerminal
 from   quex.input.setup                      import NotificationDB
 from   quex.blackboard import standard_incidence_db, \
                               standard_incidence_db_is_mandatory, \
@@ -35,47 +34,6 @@ class IncidenceDB(dict):
         """
         assert BaseModeSequence
 
-        def _find_in_mode_hierarchy(BaseModeSequence, incidence_name):
-            """Find incidence handler in the mode hierarchy. An incidence handler
-            can only be defined once. If none is found 'None' is returned.
-            """
-            found      = None # Note on style: 'for-else' does not make sense,
-            #                 # because multi-definitions need to be detected.
-            found_mode = None
-            for mode_descr in BaseModeSequence:
-                code_fragment = mode_descr.incidence_db.get(incidence_name)
-                if code_fragment is None:         
-                    continue
-                elif found is not None:
-                    error.warning("Handler '%s' in mode '%s' overwrites previous in mode '%s'." \
-                                  % (incidence_name, mode_descr.name, found_mode), code_fragment.sr,
-                                  SuppressCode=NotificationDB.warning_incidence_handler_overwrite)
-                found      = code_fragment
-                found_mode = mode_descr.name
-            return found
-
-        def _compose_event_handler(code, IncidenceId, ModeName):
-            if IncidenceId == E_IncidenceIDs.INDENTATION_HANDLER:  
-                return code
-
-            # Event handler core: user defined or default
-            #
-            if code is not None:                                   
-                event_handler_txt = code.get_pure_code()
-                sr                = code.sr
-            else:
-                event_handler_txt = Lng.event_handler_default_db[IncidenceId](Lng) 
-                sr                = SourceRef_DEFAULT
-
-            # Event handler prolog
-            #
-            event_handler_prolog_txt = Lng.event_prolog_db[IncidenceId](Lng, mode_name)
-
-            txt = event_handler_prolog_txt + event_handler_txt
-
-            if not txt: return None
-            else:       return CodeFragment(txt, sr)
-
         mode_name = BaseModeSequence[-1].name
         
         # Collect from base modes event handlers
@@ -95,47 +53,55 @@ class IncidenceDB(dict):
 
         # Provide an entry for each existing handler
         #
-        result = IncidenceDB()
-        result.update(
+        return IncidenceDB.from_iterable(
             (incidence_id, code)
-            for incidence_id, code in event_handler_list
-            if code is not None
+            for incidence_id, code in event_handler_list if code is not None
         )
+
+    @staticmethod
+    def from_iterable(iterable):
+        result = IncidenceDB()
+        result.update(iterable)
         return result
 
-    def __setitem__(self, Key, Value):
-        dict.__setitem__(self, Key, Value)
+def _find_in_mode_hierarchy(BaseModeSequence, incidence_name):
+    """Find incidence handler in the mode hierarchy. An incidence handler
+    can only be defined once. If none is found 'None' is returned.
+    """
+    found      = None # Note on style: 'for-else' does not make sense,
+    #                 # because multi-definitions need to be detected.
+    found_mode = None
+    for mode in BaseModeSequence:
+        code_fragment = mode.incidence_db.get(incidence_name)
+        if code_fragment is None:         
+            continue
+        elif found is not None:
+            error.warning("Handler '%s' in mode '%s' overwrites previous in mode '%s'." \
+                          % (incidence_name, mode.name, found_mode), code_fragment.sr,
+                          SuppressCode=NotificationDB.warning_incidence_handler_overwrite)
+        found      = code_fragment.clone()
+        found_mode = mode.name
+    return found
 
-    @typed(factory=TerminalFactory)
-    def extract_terminal_db(self, factory, ReloadRequiredF):
-        """SpecialTerminals: END_OF_STREAM
-                             FAILURE
-                             BAD_LEXATOM
-                             ...
-        """
-        result = {}
-        for incidence_id, code_fragment in self.items():
-            terminal_type = standard_incidence_db_get_terminal_type(incidence_id)
-            if terminal_type is None:
-                continue
-            elif     incidence_id == E_IncidenceIDs.END_OF_STREAM \
-                 and not ReloadRequiredF:
-                continue
-            code_terminal = CodeTerminal.from_CodeFragment(code_fragment)
-            assert terminal_type not in result
-            terminal = factory.do(terminal_type, code_terminal)
-            terminal.set_incidence_id(incidence_id)
-            result[incidence_id] = terminal
+def _compose_event_handler(code, IncidenceId, ModeName):
+    if IncidenceId == E_IncidenceIDs.INDENTATION_HANDLER:  
+        return code
 
-        return result
+    # Event handler core: user defined or default
+    #
+    if code is not None:                                   
+        event_handler_txt = code.get_code()
+        sr                = code.sr
+    else:
+        event_handler_txt = Lng.event_handler_default_db[IncidenceId](Lng) 
+        sr                = SourceRef_DEFAULT
 
-    def get_CodeTerminal(self, IncidenceId):
-        """TODO: RETURN [0] code
-                        [1] LexemeBeginF required
-                        [2] LexemeTerminatingZeroF required
-        """
+    # Event handler prolog
+    #
+    event_handler_prolog_txt = Lng.event_prolog_db[IncidenceId](Lng, ModeName)
 
-        if IncidenceId not in self: return CodeTerminal([""])
+    txt = event_handler_prolog_txt + event_handler_txt
 
-        return CodeTerminal.from_CodeFragment(self[IncidenceId]) 
+    if not txt: return None
+    else:       return CodeFragment(txt, sr)
 

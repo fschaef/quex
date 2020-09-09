@@ -137,7 +137,11 @@ def reentry_preparation(Lng, PreConditionIDList, OnAfterMatchCode, dial_db):
     """Reentry preperation (without returning from the function."""
     # (*) Unset all pre-context flags which may have possibly been set
     unset_pre_context_flags_str = Lng.PRE_CONTEXT_RESET(PreConditionIDList)
-    on_after_match_str          = Lng.SOURCE_REFERENCED(OnAfterMatchCode)
+    if OnAfterMatchCode:
+        on_after_match_str = Lng.SOURCE_REFERENCED(OnAfterMatchCode)
+    else:
+        on_after_match_str = ""
+
     return [ 
         "\n%s\n"  % Lng.LABEL(DoorID.return_with_on_after_match(dial_db)), 
         Lng.COMMENT("FLUSH: return after executing 'on_after_match' code."),

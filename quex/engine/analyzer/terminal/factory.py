@@ -2,8 +2,7 @@
 # (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
 # (C) Frank-Rene Schaefer
-from   quex.input.code.core                        import CodeFragment, \
-                                                          CodeTerminal
+from   quex.input.code.core                        import CodeFragment
 from   quex.engine.state_machine.character_counter import SmLineColumnCountInfo
 from   quex.engine.pattern                         import Pattern
 from   quex.engine.analyzer.terminal.core          import Terminal
@@ -19,13 +18,13 @@ def _aux_adorn_nothing(Code):
     return Code
 
 def _aux_adorn_on_skip_range_open(Code):
-    return CodeTerminal([
+    return CodeFragment([
         "%s\n" % Lng.DEFINE_NESTED_RANGE_COUNTER(), 
         Lng.SOURCE_REFERENCED(Code)
     ])
 
 def _aux_adorn_on_bad_lexatom(Code):
-    return CodeTerminal([
+    return CodeFragment([
         "%s\n" % Lng.DEFINE_BAD_LEXATOM(), 
         Lng.SOURCE_REFERENCED(Code),
         "%s\n" % Lng.UNDEFINE_BAD_LEXATOM(),
@@ -108,8 +107,11 @@ class TerminalFactory:
 
         self.txt_store_last_character = Lng.STORE_LAST_CHARACTER(blackboard.required_support_begin_of_line())
 
-        self.on_match       = IncidenceDb.get_CodeTerminal(E_IncidenceIDs.MATCH)
-        self.on_after_match = IncidenceDb.get_CodeTerminal(E_IncidenceIDs.AFTER_MATCH)
+        self.on_match = IncidenceDb.get(E_IncidenceIDs.MATCH)
+        if not self.on_match: self.on_match = CodeFragment()
+
+        self.on_after_match = IncidenceDb.get(E_IncidenceIDs.AFTER_MATCH)
+        if not self.on_after_match: self.on_after_match = CodeFragment()
 
     @typed(Code=CodeFragment)
     def do(self, TerminalType, Code, ThePattern=None):
@@ -306,13 +308,18 @@ class TerminalFactory:
                    LexemeTerminatingZeroF=False, LexemeBeginF=False,
                    RequiredRegisterSet=None):
 
-        code = CodeTerminal(Text, SourceReference = Code.sr, 
-                            PureCode = Code.get_pure_code())
+        pure_code = Code.get_code()
+        if not pure_code: pure_code = Text
 
-        return Terminal(code, Name, 
+        code = CodeFragment(Text, SourceReference = Code.sr) 
+
+        result = Terminal(code, Name, 
                         IncidenceId                   = IncidenceId,
                         RequireLexemeTerminatingZeroF = LexemeTerminatingZeroF,
                         RequiresLexemeBeginF          = LexemeBeginF,
                         RequiredRegisterSet           = RequiredRegisterSet, 
-                        dial_db                       = self.dial_db)
+                        dial_db                       = self.dial_db,
+                        PureCode                      = pure_code)
 
+        assert all(x==y for x, y in zip(pure_code, result.pure_code()))
+        return result

@@ -151,11 +151,11 @@ def get_standard_members(Descr):
 
     txt = []
     if Descr.token_contains_token_id_f:
-        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.token_id_type.get_pure_text(), TL, "id"))
+        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.token_id_type.get_text(), TL, "id"))
     if condition.do("count-column"):
-        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.column_number_type.get_pure_text(), TL, "column_n"))
+        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.column_number_type.get_text(), TL, "column_n"))
     if condition.do("count-line"):
-        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.line_number_type.get_pure_text(), TL, "line_n"))
+        txt.append(Lng.CLASS_MEMBER_DEFINITION(Descr.line_number_type.get_text(), TL, "line_n"))
     return "".join(txt)
 
 def get_distinct_members(Descr):
@@ -190,7 +190,7 @@ def get_union_members(Descr):
 def __member(TypeCode, MaxTypeNameL, VariableName, MaxVariableNameL, IndentationOffset=""):
     my_def  = Lng._SOURCE_REFERENCE_BEGIN(TypeCode.sr)
     my_def += IndentationOffset
-    my_def += Lng.CLASS_MEMBER_DEFINITION(TypeCode.get_pure_text(), MaxTypeNameL, 
+    my_def += Lng.CLASS_MEMBER_DEFINITION(TypeCode.get_text(), MaxTypeNameL, 
                                           VariableName)
     my_def += Lng._SOURCE_REFERENCE_END(TypeCode.sr)
     return my_def
@@ -204,7 +204,7 @@ def get_setter_getter(Descr):
     for variable_name, info in sorted(variable_db.items()):
         type_code = info[0]
         access    = info[1]
-        type_str  = type_code.get_pure_text()
+        type_str  = type_code.get_text()
         txt += Lng._SOURCE_REFERENCE_BEGIN(type_code.sr)
         my_def = "    %s%s get_%s() const %s{ return %s; }" \
                  % (type_str,      " " * (TL - len(type_str)), 
@@ -249,7 +249,7 @@ def get_quick_setters(Descr):
                  This is so, since functions are overloaded, have the same name
                  and only identify with their types.
         """
-        signature = [x[1].get_pure_text() for x in ArgList]
+        signature = [x[1].get_text() for x in ArgList]
         if signature in used_signature_list:
             return []
         else:
@@ -257,7 +257,7 @@ def get_quick_setters(Descr):
 
         def _get_arg(info, i):
             name, type_info = info
-            type_str = type_info.get_pure_text()
+            type_str = type_info.get_text()
             if type_str.find("const") != -1: type_str = type_str[5:]
             return "const %s& Value%i" % (type_str, i)
 

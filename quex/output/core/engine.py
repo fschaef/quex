@@ -56,7 +56,7 @@ def do_core(Mode):
     # Prepare the combined state machines and terminals 
     TerminalDb         = Mode.terminal_db
     ReloadStateForward = Mode.reload_state_forward
-    OnAfterMatchCode   = Mode.incidence_db.get_CodeTerminal(E_IncidenceIDs.AFTER_MATCH)
+    OnAfterMatchCode   = Mode.incidence_db.get(E_IncidenceIDs.AFTER_MATCH)
     dial_db            = Mode.dial_db
 
     variable_db.require_registers(flatten(

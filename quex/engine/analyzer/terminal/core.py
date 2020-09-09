@@ -40,7 +40,8 @@ class Terminal(Processor):
     @typed(Name=(str,str), Code=CodeFragment)
     def __init__(self, Code, Name, IncidenceId=None, RequiredRegisterSet=None,
                  RequiresLexemeBeginF=False, RequireLexemeTerminatingZeroF=False, 
-                 dial_db=None):
+                 dial_db=None,
+                 PureCode=None):
         assert dial_db is not None
         assert    isinstance(IncidenceId, int) \
                or IncidenceId is None \
@@ -54,6 +55,9 @@ class Terminal(Processor):
             self.__door_id      = None
 
         self.__code = Code
+        self.__pure_code = PureCode
+        if self.__pure_code is None: 
+            self.__pure_code = Code.get_code()
         self.__name = Name
         if RequiredRegisterSet is not None:
             self.__required_register_set = RequiredRegisterSet
@@ -77,7 +81,8 @@ class Terminal(Processor):
                           RequiredRegisterSet           = self.__required_register_set,
                           RequiresLexemeBeginF          = self.__requires_lexeme_begin_f,
                           RequireLexemeTerminatingZeroF = self.__requires_lexeme_terminating_zero_f,
-                          dial_db                       = self.entry.dial_db)
+                          dial_db                       = self.entry.dial_db, 
+                          PureCode                      = self.__pure_code)
         result.__door_id = self.__door_id
 
         if NewIncidenceId is not None:
@@ -99,7 +104,7 @@ class Terminal(Processor):
         return self.__code.get_code()
 
     def pure_code(self):
-        return self.__code.get_pure_code()
+        return self.__pure_code
 
     def requires_lexeme_terminating_zero_f(self):
         return self.__requires_lexeme_terminating_zero_f

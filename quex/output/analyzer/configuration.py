@@ -53,7 +53,7 @@ def do(ModeDb):
         ("VERSION",                         '"%s"' % QUEX_VERSION),
         ("ANALYZER_VERSION",                '"%s"' % Setup.user_application_version_id),
         ("BUILD_DATE",                      '"%s"' % time.asctime()),
-        ("MODE_INITIAL_P",                  '&%s'  % Lng.NAME_IN_NAMESPACE_MAIN(blackboard.initial_mode.get_pure_text())),
+        ("MODE_INITIAL_P",                  '&%s'  % Lng.NAME_IN_NAMESPACE_MAIN(blackboard.initial_mode.get_text())),
         ("BUFFER_LEXATOM_BUFFER_BORDER",    "0x%X" % Setup.buffer_limit_code),
         ("BUFFER_LEXATOM_NEWLINE",          _lexatom_newline_in_engine_encoding()),
         ("BUFFER_LEXATOM_PATH_TERMINATION", "0x%X" % Setup.path_limit_code),
@@ -83,9 +83,9 @@ def _type_definitions():
 
     type_def_list = [
         ("lexatom_t",         Setup.lexatom.type),
-        ("token_id_t",        token_descr.token_id_type.get_pure_text()),
-        ("token_line_n_t",    token_descr.line_number_type.get_pure_text()),
-        ("token_column_n_t",  token_descr.column_number_type.get_pure_text()),
+        ("token_id_t",        token_descr.token_id_type.get_text()),
+        ("token_line_n_t",    token_descr.line_number_type.get_text()),
+        ("token_column_n_t",  token_descr.column_number_type.get_text()),
         ("acceptance_id_t",   "int"),
         ("indentation_t",     "int"),
         ("stream_position_t", "intmax_t"),

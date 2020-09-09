@@ -44,7 +44,7 @@ from   quex.input.files.specifier.mode             import ModeDocumentation
 from   quex.input.regular_expression.macro         import PatternShorthand
 import quex.input.regular_expression.engine        as     regex
 from   quex.input.regular_expression.exception     import RegularExpressionException
-from   quex.input.code.core                        import CodeTerminal
+from   quex.input.code.base                        import CodeFragment
 from   quex.input.files.specifier.counter          import LineColumnCount_Default
 import quex.engine.state_machine.transformation.core  as  bc_factory
 from   quex.engine.analyzer.door_id_address_label  import DoorID, DialDB
@@ -457,7 +457,7 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
 
         txt.append("%s\n" % Lng.GOTO(DoorID.continue_with_on_after_match(dial_db), dial_db))
         ## print "#", txt
-        return CodeTerminal(txt)
+        return CodeFragment(txt)
     
     pattern_action_list = []
 
@@ -482,7 +482,7 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
     # -- PatternList/TerminalDb
     #    (Terminals can only be generated after the 'mount procedure', because, 
     #     the bipd_sm is generated through mounting.)
-    on_failure = CodeTerminal(["QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_UnitTest_Termination); return;\n"])
+    on_failure = CodeFragment(["QUEX_NAME(MF_error_code_set_if_first)(me, E_Error_UnitTest_Termination); return;\n"])
     terminal_db.update({
         E_IncidenceIDs.MATCH_FAILURE: Terminal(on_failure, "FAILURE", 
                                                E_IncidenceIDs.MATCH_FAILURE,

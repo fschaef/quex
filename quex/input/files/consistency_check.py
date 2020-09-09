@@ -116,7 +116,7 @@ def __start_mode(implemented_mode_name_list, mode_name_list):
 
     assert blackboard.initial_mode is not None
 
-    start_mode = blackboard.initial_mode.get_pure_text()
+    start_mode = blackboard.initial_mode.get_text()
 
     # Start mode present and applicable?
     error.verify_word_in_list(start_mode, mode_name_list,

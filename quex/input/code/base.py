@@ -85,97 +85,7 @@ class SourceRef(namedtuple("SourceRef_tuple", ("file_f", "file_name", "position"
 SourceRef_VOID    = SourceRef(False, "<default>", None)
 SourceRef_DEFAULT = SourceRef(False, "<default>", None)
 
-class CodeFragment(object):
-    """base class for all kinds of generated code and code which
-    potentially contains text formatting instructions. Sole feature:
-
-       .get_code() = A list of strings and text formatting instructions.
-
-       .sr         = Reference to the source where the code fragment 
-                     was taken from. 
-                     
-    '.sr.is_void()' tells that the code fragment was either generated
-    or is a default setting.
-    """
-    __slots__ = ("__code", "__source_reference")
-    @typed(Code=(list, str, type(None)), SourceReference=SourceRef)
-    def __init__(self, Code=None, SourceReference=SourceRef_VOID):
-        # Elements of 'Code' shall not be lists.
-        assert not isinstance(Code, list) or none_isinstance(Code, list)
-
-        if   Code is None:                     self.__code = []
-        elif isinstance(Code, str): self.__code = [ Code ]
-        else:                                  self.__code = Code
-
-        self.__source_reference = SourceReference
-
-    def __check_code(self, condition):
-        for string in self.get_code():
-            if not isinstance(string, str): continue
-            elif condition(string):                    return True
-        return False
-
-    @property
-    def sr(self):                   
-        return self.__source_reference
-
-    @property
-    def mode_name(self):
-        return self.sr.mode_name
-
-    def set_source_reference(self, SourceReference): 
-        self.__source_reference = SourceReference
-
-    @typed(Re=re.Pattern)
-    def contains_string(self, Re):  return self.__check_code(lambda x: Re.search(x) is not None)
-    def is_empty(self):             return not self.__check_code(lambda x: len(x) != 0)
-    def is_whitespace(self):        return not self.__check_code(lambda x: len(x.strip()) != 0)
-
-    def get_code(self):
-        """RETURNS: List of text elements. 
-        
-        May contain annotations to the code made by the derived class. 
-        """
-        return self.__code
-
-    def get_pure_code(self):
-        """RETURNS: List of text elements. 
-
-        The returned code is free from any annotations.
-        """
-        return self.__code
-
-    def get_text(self):
-        """RETURNS: Text
-
-        May contain annotations to the code may by the derived class.
-        """
-        code = self.get_code()
-        assert all_isinstance(code, str)
-        return "".join(code)
-
-    def get_pure_text(self):
-        """RETURNS: Text
-
-        The returned text is free from any annotations.
-        """
-        assert all_isinstance(self.__code, str)
-        return "".join(self.__code)
-
-    def requires_lexeme_begin_f(self, Lng):            
-        # NOT: if self.__requires_lexeme_begin_f is None: ...
-        #      The construction is too dynamic.
-        return    self.requires_lexeme_terminating_zero_f(Lng) \
-               or self.contains_string(Lng.Match_LexemeBegin)
-
-    def requires_lexeme_terminating_zero_f(self, Lng): 
-        # NOT: if self.__requires_lexeme_terminating_zero_f is None: ...
-        #      The construction is too dynamic.
-        return self.contains_string(Lng.Match_Lexeme) 
-
-CodeFragment_NULL = CodeFragment([])
-
-class SourceRefObject:
+class SourceRefObject(object):
     """________________________________________________________________________
     Maintains information about an object which has been defined somewhere in
     the source code. It stores the name, the value, and the source code 
@@ -210,4 +120,72 @@ class SourceRefObject:
 
     def set_f(self):
         return self.__set_f
+
+class CodeFragment(SourceRefObject):
+    """base class for all kinds of generated code and code which
+    potentially contains text formatting instructions. Sole feature:
+
+       .get_code() = A list of strings and text formatting instructions.
+
+       .sr         = Reference to the source where the code fragment 
+                     was taken from. 
+                     
+    '.sr.is_void()' tells that the code fragment was either generated
+    or is a default setting.
+    """
+    @typed(Code=(list, str, None), SourceReference=SourceRef)
+    def __init__(self, Code=None, SourceReference=SourceRef_VOID):
+        assert not isinstance(Code, list) or not any(isinstance(s, list) for s in Code)
+
+        if   Code is None:          code = []
+        elif isinstance(Code, str): code = [ Code ]
+        else:                       code = Code
+        self.set(code, SourceReference)
+
+    def clone(self):
+        return CodeFragment(Code=copy(self.get_code()), SourceReference=self.sr)
+
+    def __check_code(self, condition):
+        return any(isinstance(s, str) and condition(s) for s in self.get_code())
+
+    @property
+    def mode_name(self):
+        return self.sr.mode_name
+
+    def set_source_reference(self, SourceReference): 
+        self.sr = SourceReference
+
+    @typed(Re=re.Pattern)
+    def contains_string(self, Re):  return self.__check_code(lambda x: Re.search(x) is not None)
+    def is_empty(self):             return not self.__check_code(lambda x: len(x) != 0)
+    def is_whitespace(self):        return not self.__check_code(lambda x: len(x.strip()) != 0)
+
+    def get_code(self):
+        """RETURNS: List of text elements. 
+        
+        May contain annotations to the code made by the derived class. 
+        """
+        return self.get()
+
+    def get_text(self):
+        """RETURNS: Text
+
+        May contain annotations to the code may by the derived class.
+        """
+        code = self.get_code()
+        assert all_isinstance(code, str)
+        return "".join(code)
+
+    def requires_lexeme_begin_f(self, Lng):            
+        # NOT: if self.__requires_lexeme_begin_f is None: ...
+        #      The construction is too dynamic.
+        return    self.requires_lexeme_terminating_zero_f(Lng) \
+               or self.contains_string(Lng.Match_LexemeBegin)
+
+    def requires_lexeme_terminating_zero_f(self, Lng): 
+        # NOT: if self.__requires_lexeme_terminating_zero_f is None: ...
+        #      The construction is too dynamic.
+        return self.contains_string(Lng.Match_Lexeme) 
+
+CodeFragment_NULL = CodeFragment([])
 

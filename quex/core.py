@@ -139,11 +139,11 @@ def do_token_class_info():
         "  --lexatom-type     %s" % Setup.lexatom.type,
     ]
     if not token_descr.token_id_type.sr.is_void():
-        info_list.append("  --token-id-type    %s" % token_descr.token_id_type.get_pure_text())
+        info_list.append("  --token-id-type    %s" % token_descr.token_id_type.get_text())
     if not token_descr.line_number_type.sr.is_void():
-        info_list.append("  --token-line-n-type    %s" % token_descr.line_number_type.get_pure_text())
+        info_list.append("  --token-line-n-type    %s" % token_descr.line_number_type.get_text())
     if not token_descr.column_number_type.sr.is_void():
-        info_list.append("  --token-column-n-type    %s" % token_descr.column_number_type.get_pure_text())
+        info_list.append("  --token-column-n-type    %s" % token_descr.column_number_type.get_text())
     if not token_descr.token_repetition_n_member_name.sr.is_void():
         info_list.append("  --token-repetition-n-member-name %s" % token_descr.token_repetition_n_member_name.get_text())
     if token_db.support_take_text():

@@ -362,7 +362,7 @@ TEST                                                                 <no date>
     1887163 Single state mode causes quex to crash
         bug-1887163.sh ...............................................[OK]
     1889086 Single state mode causes quex to crash
-        bug-1889086.sh ...............................................[OK]
+        bug-1889086.sh .............................................[FAIL]
     1889089 Single state mode causes quex to crash
         bug-1889089.sh ...............................................[OK]
     1889321 Quex does not handle actions including quote literal
@@ -504,10 +504,12 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-1889086.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -824,7 +826,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ..........................................[OK]
+        16-OSAL-Embedded.sh ...................................[NO OUTPUT]
 
  * demo/006:
 
@@ -837,10 +839,12 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 16-OSAL-Embedded.sh
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1054,13 +1058,14 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py ...............................[OK]
+        test-token_id_file-find_ids.py .............................[FAIL]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
     [FAIL] git-status.sh
+    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1075,7 +1080,7 @@ quex/TESTS/command-line/TEST                                         <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
-Error: Directory: /home/fschaef/prj/quex/git/quex/TESTS/counter/TEST
+Error: Directory: /home/fschaef/prj/quex/clone/quex/TESTS/counter/TEST
 Error:
 Error:     Makefile: no response on 'make hwut-info'.
 Error:
@@ -1178,7 +1183,7 @@ quex/TESTS/errors-warnings/TEST                                      <no date>
                                                                    / _ \| |/ ) 
                                                                   ( (_) | _ <  
                                                                    \___/|_|\_) 
-Error: Directory: /home/fschaef/prj/quex/git/quex/TESTS/event-handling/TEST
+Error: Directory: /home/fschaef/prj/quex/clone/quex/TESTS/event-handling/TEST
 Error:
 Error:     Makefile: no response on 'make hwut-info'.
 Error:
@@ -3724,12 +3729,12 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           245     [OK] TEST                                                          
+        1  245   [FAIL] TEST                                                          
            60      [OK] demo/C/TEST                                                   
-           60      [OK] ..../Cpp/TEST                                                 
+        1  60    [FAIL] ..../Cpp/TEST                                                 
            20      [OK] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-        1  11    [FAIL] ........../code/TEST                                          
+        2  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
            5       [OK] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
@@ -3790,11 +3795,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _        ___                 
-    |  ___|_ _(_) |___   / _ \ _ __   ___ ___ 
-    | |_ / _` | | / __| | | | | '_ \ / __/ _ \
-    |  _| (_| | | \__ \ | |_| | | | | (_|  __/
-    |_|  \__,_|_|_|___/  \___/|_| |_|\___\___|
+     _____     _ _          _  _            
+    |  ___|_ _(_) |___     | || |     __  __
+    | |_ / _` | | / __|    | || |_    \ \/ /
+    |  _| (_| | | \__ \    |__   _     >  < 
+    |_|  \__,_|_|_|___/       |_|     /_/\_\
                                                                    (1913 tests)
 
 ===============================================================================

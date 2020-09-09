@@ -40,7 +40,9 @@ from   quex.constants  import E_IncidenceIDs, E_R
 from   collections  import namedtuple
 from   operator     import attrgetter
 
-from   quex.blackboard import setup as Setup
+from   quex.blackboard import setup as Setup, \
+                              standard_incidence_db_get_terminal_type, \
+                              E_IncidenceIDs
 
 class PatternPriority(object):
     """Description of a pattern's priority.
@@ -290,6 +292,22 @@ class PPT_List(list):
     def finalize_terminal_db(self, IncidenceDb):
         """This function MUST be called after 'finalize_pattern_list()'!
         """
+        def extract_terminal_db(event_db, factory, ReloadRequiredF):
+            result = {}
+            for incidence_id, code_fragment in event_db.items():
+                terminal_type = standard_incidence_db_get_terminal_type(incidence_id)
+                if terminal_type is None:
+                    continue
+                elif     incidence_id == E_IncidenceIDs.END_OF_STREAM \
+                     and not ReloadRequiredF:
+                    continue
+                assert terminal_type not in result
+                terminal = factory.do(terminal_type, code_fragment)
+                terminal.set_incidence_id(incidence_id)
+                result[incidence_id] = terminal
+
+            return result
+
         terminal_list = [
             terminal for priority, pattern, terminal in self
                      if terminal is not None
@@ -298,8 +316,9 @@ class PPT_List(list):
         # Some incidences have their own terminal
         # THEIR INCIDENCE ID REMAINS FIXED!
         terminal_list.extend(
-            iter(IncidenceDb.extract_terminal_db(self.terminal_factory, 
-                                            ReloadRequiredF=True).values())
+            iter(extract_terminal_db(IncidenceDb, 
+                                     self.terminal_factory, 
+                                     ReloadRequiredF=True).values())
         )
 
         terminal_list.extend(self.__extra_terminal_list)
