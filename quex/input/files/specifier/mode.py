@@ -38,6 +38,10 @@ class Mode_Builder:
     def sr(self):
         return self.parsed_mode.sr
 
+    def get_Mode_Prep(self):
+        assert self.__product_Mode_Prep
+        return self.__product_Mode_Prep
+
     def collect_base_mode_information(self, BaseModeSequence, DerivedModeNameDb):
         """REQUIRES: All Mode_PrepPrep-s have been defined.
            TASK:     Collect loopers, options, and incidence_db from base
@@ -70,9 +74,16 @@ class Mode_Builder:
                                              self.parsed_mode.deletion_info_list, 
                                              self.parsed_mode.reprioritization_info_list)
 
-    def get_Mode_Prep(self):
-        assert self.__product_Mode_Prep
-        return self.__product_Mode_Prep
+    def collect_and_prioritize_patterns(self, mode_prep_db):
+        # (*) Mode_Prep: pre finalize
+        #     All patterns of all modes have been finalized
+        #     => collect all patterns and loopers from base modes 
+        #     => generate pattern list / terminal configuration
+        self.__product_Mode_Prep.dial_db            = DialDB()
+        self.__product_Mode_Prep.base_mode_sequence = [ 
+            mode_prep_db[name] for name in self.__product_Mode_Prep.base_mode_name_sequence 
+        ]
+        self.__product_Mode_Prep.pre_finalize()
 
 
 class Loopers:
@@ -321,10 +332,7 @@ class Mode_Prep:
             if mode_name in DerivedModeNameDb))
         self.entry_mode_name_list = list(set(entry_mode_name_list))
 
-    def pre_finalize(self, ModePrepDb):
-        self.dial_db            = DialDB()
-
-        self.base_mode_sequence = [ ModePrepDb[name] for name in self.base_mode_name_sequence ]
+    def pre_finalize(self):
 
         self.pattern_list,                \
         self.terminal_db,                 \

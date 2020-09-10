@@ -112,12 +112,12 @@ def __finalize_modes_prep(ModePrepPrepDb):
     #     All patterns of all modes have been finalized
     #     => collect all patterns and loopers from base modes 
     #     => generate pattern list / terminal configuration
-    for mode_prep in mode_prep_db.values():
-        mode_prep.pre_finalize(mode_prep_db)
+    for builder in builderList:
+        builder.collect_and_prioritize_patterns(mode_prep_db)
 
     consistency_check.do_pre(list(mode_prep_db.values()))
 
-    __determine_initial_mode(mode_prep_db)
+    blackboard.initial_mode = __determine_initial_mode(mode_prep_db)
 
     # (*) Mode_Prep --> Mode
     #     Pattern lists are determined for each mode
@@ -132,7 +132,7 @@ def __determine_initial_mode(ModePrepDb):
     assert not Setup.converter_only_f
 
     if not blackboard.initial_mode.sr.is_void():
-        return
+        return blackboard.initial_mode
 
     # Choose an applicable mode as start mode
     first_candidate = None
@@ -149,7 +149,7 @@ def __determine_initial_mode(ModePrepDb):
     if first_candidate is None:
         error.log("No mode that can be implemented--all modes <inheritable: only>.")
     else:
-        blackboard.initial_mode = CodeUser(first_candidate.name, SourceReference=first_candidate.sr)
+        return CodeUser(first_candidate.name, SourceReference=first_candidate.sr)
 
 def _parse_base_mode_list(fh):
     """RETURNS: List of names of direct base modes.
