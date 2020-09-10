@@ -56,7 +56,7 @@ TEST                                                                 <no date>
                        4 .............................................[OK]
                        5 .............................................[OK]
     3025852 0.49.2 Instatiation of inheritable-only-modes
-        bug-3025852.sh ...............................................[OK]
+        bug-3025852.sh .............................................[FAIL]
 
  * clemwang:
 
@@ -111,7 +111,7 @@ TEST                                                                 <no date>
  * fschaef:
 
     1948456 (feature) Inheritance Info
-        feature-1948456.sh ...........................................[OK]
+        feature-1948456.sh .........................................[FAIL]
     1952133 0.24.11 Crash in Buffer Handling with tiny buffer size
         bug-1952133.sh 127 ...........................................[OK]
                        128 ...........................................[OK]
@@ -125,10 +125,10 @@ TEST                                                                 <no date>
     1952747 TKN_TERMINATION
         bug-1952747.sh ...............................................[OK]
     2078087 (feature) Mode transition shortcuts GOTO, GOSUB, RETURN
-        feature-2078087.sh GOSUB .....................................[OK]
-                           GOSUB-2 ...................................[OK]
-                           GOTO ......................................[OK]
-                           GOTO-2 ....................................[OK]
+        feature-2078087.sh GOSUB ...................................[FAIL]
+                           GOSUB-2 .................................[FAIL]
+                           GOTO ....................................[FAIL]
+                           GOTO-2 ..................................[FAIL]
     2161098 0.32.1 Nested-Range Skipper Line Number Counter
         bug-2161098-x.sh c_comments ..................................[OK]
                          funny_comments ..............................[OK]
@@ -138,8 +138,8 @@ TEST                                                                 <no date>
                        funny_comments ................................[OK]
                        shell_comments ................................[OK]
     2209142 0.33.1-pre-release: RE not suited for comment elimination
-        bug-2209142.sh error .........................................[OK]
-                       good ..........................................[OK]
+        bug-2209142.sh error .......................................[FAIL]
+                       good ........................................[FAIL]
     2277660 character count pre-determination
         bug-2277660.sh ...............................................[OK]
     2349109 0.33.5 Line and Column number counts with Set skippers
@@ -167,12 +167,12 @@ TEST                                                                 <no date>
         bug-3102035.sh 1 .............................................[OK]
                        2 .............................................[OK]
                        3 .............................................[OK]
-                       4 .............................................[OK]
-                       5 .............................................[OK]
+                       4 ...........................................[FAIL]
+                       5 ...........................................[FAIL]
     3157923 Memory Leak by Components
         bug-3157923.sh ...............................................[OK]
     3513568 0.62.2 Memory Leak when using ICU
-        bug-3513568.sh ...............................................[OK]
+        bug-3513568.sh .............................................[FAIL]
 
  * inhenriksen:
 
@@ -251,7 +251,7 @@ TEST                                                                 <no date>
  * nazim-can-bedir:
 
     2896732 0.46.2 - Memory leak
-        bug-2896732.sh ...............................................[OK]
+        bug-2896732.sh .............................................[FAIL]
 
  * nobody:
 
@@ -293,8 +293,8 @@ TEST                                                                 <no date>
     298 Quex exception in loop generation.
         bug-298.sh ...................................................[OK]
     299 LoopRestartP -- generated code does not compile
-        bug-299.sh original ..........................................[OK]
-                   with-derivation ...................................[OK]
+        bug-299.sh original ........................................[FAIL]
+                   with-derivation .................................[FAIL]
                    without-derivation ................................[OK]
     300 Missing error message on non-existing mode.
         bug-300.sh ...................................................[OK]
@@ -340,12 +340,12 @@ TEST                                                                 <no date>
  * rofr3:
 
     3009642 0.48.3 Begin of Line Precondition flag
-        bug-3009642.sh ...............................................[OK]
+        bug-3009642.sh .............................................[FAIL]
 
  * sbellon:
 
     265 Modification time change on input file.
-        bug-265.sh ...................................................[OK]
+        bug-265.sh .................................................[FAIL]
     3524729 0.62.4 token_type distinct members cause overloading error
         bug-3524729.sh ...............................................[OK]
     3538026 Handling of spurious transition in PathWalkerState
@@ -370,7 +370,7 @@ TEST                                                                 <no date>
     1889692 0.19.4 does not gracefully handle unbalanced quotations
         bug-1889692.sh ...............................................[OK]
     1889702 0.19.4 forbids derived modes that only add event handlers
-        bug-1889702.sh ...............................................[OK]
+        bug-1889702.sh .............................................[FAIL]
     1889871 0.19.4 crashes if [] expression contains unescaped -
         bug-1889871.sh ...............................................[OK]
     1889877 '*' or '+' without prececing expression crashes 0.19.4
@@ -411,7 +411,7 @@ TEST                                                                 <no date>
     1902175 invalid escape in character set expression crashes 0.21.12
         bug-1902175.sh ...............................................[OK]
     1905768 0.22.9 doesn't create analyzer function for event only modes
-        bug-1905768.sh ...............................................[OK]
+        bug-1905768.sh .............................................[FAIL]
     1908092 0.23.5 uses --token-class without --token-class-file
         bug-1908092.sh ...............................................[OK]
     1908436 0.23.6 rule precedence reversed for identical patterns
@@ -504,10 +504,29 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] bug-3025852.sh
+    [FAIL] feature-1948456.sh
+    [FAIL] feature-2078087.sh _ GOSUB
+                            \__ GOSUB-2
+                            \__ GOTO
+                            \__ GOTO-2
+    [FAIL] bug-2209142.sh _ error
+                        \__ good
+    [FAIL] bug-3102035.sh _ 4
+                        \__ 5
+    [FAIL] bug-3513568.sh
+    [FAIL] bug-2896732.sh
+    [FAIL] bug-299.sh _ original
+                    \__ with-derivation
+    [FAIL] bug-3009642.sh
+    [FAIL] bug-265.sh
+    [FAIL] bug-1889702.sh
+    [FAIL] bug-1905768.sh
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -527,24 +546,31 @@ demo/TEST                                                            <no date>
         same-build-results.sh 00-Minimalist ..........................[OK]
                               01-Trivial .............................[OK]
                               02-ModesAndStuff .......................[OK]
-                              03-Indentation .........................[OK]
-                              04-ConvertersAndBOM ....................[OK]
+                              03-Indentation .......................[FAIL]
+                              04-ConvertersAndBOM ..................[FAIL]
                               05-LexerForC ...........................[OK]
-                              06-Include .............................[OK]
+                              06-Include ...........................[FAIL]
                               07-TrailingPostContext .................[OK]
-                              08-DeletionAndPriorityMark .............[OK]
+                              08-DeletionAndPriorityMark ...........[FAIL]
                               09-WithBisonParser .....................[OK]
                               10-SocketsAndTerminal ..................[OK]
                               11-ManualBufferFilling .................[OK]
                               12-EngineEncoding ......................[OK]
-                              13-MultipleLexers ......................[OK]
-                              14-MultipleLexersSameToken .............[OK]
+                              13-MultipleLexers ....................[FAIL]
+                              14-MultipleLexersSameToken ...........[FAIL]
                               15-FuzzyMatch ..........................[OK]
                               16-OSAL-Embedded .......................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh _ 03-Indentation
+                               \__ 04-ConvertersAndBOM
+                               \__ 06-Include
+                               \__ 08-DeletionAndPriorityMark
+                               \__ 13-MultipleLexers
+                               \__ 14-MultipleLexersSameToken
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -571,35 +597,35 @@ demo/C/TEST                                                          <no date>
  * 03-Indentation:
 
     Off-side rule
-        03-Indentation.sh asserts ....................................[OK]
-                          no-asserts .................................[OK]
+        03-Indentation.sh asserts ..................................[FAIL]
+                          no-asserts ...............................[FAIL]
     Off-side rule (second case)
-        03-Indentation-2.sh asserts ..................................[OK]
-                            no-asserts ...............................[OK]
+        03-Indentation-2.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
 
  * 04-ConvertersAndBOM:
 
     Analysis with GNU IConv Converter (asserts active)
-        04-ConvertersAndBOM.sh BPC=2 .................................[OK]
-                               BPC=4 .................................[OK]
-                               BPC=wchar_t ...........................[OK]
+        04-ConvertersAndBOM.sh BPC=2 ...............................[FAIL]
+                               BPC=4 ...............................[FAIL]
+                               BPC=wchar_t .........................[FAIL]
     Analysis with GNU IConv Converter (no asserts)
-        04-ConvertersAndBOM-no-asserts.sh BPC=2 ......................[OK]
-                                          BPC=4 ......................[OK]
-                                          BPC=wchar_t ................[OK]
+        04-ConvertersAndBOM-no-asserts.sh BPC=2 ....................[FAIL]
+                                          BPC=4 ....................[FAIL]
+                                          BPC=wchar_t ..............[FAIL]
     Analysis with IBM's ICU Converter (asserts)
-        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
-                                   BPC=4 .............................[OK]
-                                   BPC=wchar_t .......................[OK]
+        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
+                                   BPC=4 ...........................[FAIL]
+                                   BPC=wchar_t .....................[FAIL]
 
  * 04-ConvertersAndBOM-bom:
 
     Lexer with converter that detects BOM
-        04-ConvertersAndBOM-bom.sh EBCDIC ............................[OK]
-                                   UTF16BE ...........................[OK]
-                                   UTF7 ..............................[OK]
-                                   UTF8 ..............................[OK]
-                                   Without ...........................[OK]
+        04-ConvertersAndBOM-bom.sh EBCDIC ..........................[FAIL]
+                                   UTF16BE .........................[FAIL]
+                                   UTF7 ............................[FAIL]
+                                   UTF8 ............................[FAIL]
+                                   Without .........................[FAIL]
 
  * 05-LexerForC:
 
@@ -610,8 +636,8 @@ demo/C/TEST                                                          <no date>
  * 06-Include:
 
     From within reception lexer (very simple)
-        06-Include-2.sh deep .........................................[OK]
-                        shallow ......................................[OK]
+        06-Include-2.sh deep .......................................[FAIL]
+                        shallow ....................................[FAIL]
     From within reception loop (complicated)
         06-Include.sh deep ...........................................[OK]
                       shallow ........................................[OK]
@@ -619,7 +645,7 @@ demo/C/TEST                                                          <no date>
  * 08-DeletionAndPriorityMark:
 
     Priorization
-        08-DeletionAndPriorityMark.sh ................................[OK]
+        08-DeletionAndPriorityMark.sh ..............................[FAIL]
 
  * 09-WithBisonParser:
 
@@ -657,14 +683,14 @@ demo/C/TEST                                                          <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
-                             no-asserts ..............................[OK]
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ............................[FAIL]
 
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -676,7 +702,7 @@ demo/C/TEST                                                          <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ..........................................[OK]
+        16-OSAL-Embedded.sh ....................................[TIME_OUT]
 
  * demo/006:
 
@@ -689,10 +715,37 @@ demo/C/TEST                                                          <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 03-Indentation.sh _ asserts
+                           \__ no-asserts
+    [FAIL] 03-Indentation-2.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 04-ConvertersAndBOM.sh _ BPC=2
+                                \__ BPC=4
+                                \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-no-asserts.sh _ BPC=2
+                                           \__ BPC=4
+                                           \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
+                                    \__ BPC=4
+                                    \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-bom.sh _ EBCDIC
+                                    \__ UTF16BE
+                                    \__ UTF7
+                                    \__ UTF8
+                                    \__ Without
+    [FAIL] 06-Include-2.sh _ deep
+                         \__ shallow
+    [FAIL] 08-DeletionAndPriorityMark.sh
+    [FAIL] 13-MultipleLexers.sh _ asserts
+                              \__ no-asserts
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
+    [FAIL] 16-OSAL-Embedded.sh
 ===============================================================================
                                                                                
                                  Demos for Cpp                                 
@@ -719,35 +772,35 @@ demo/Cpp/TEST                                                        <no date>
  * 03-Indentation:
 
     Off-side rule
-        03-Indentation.sh asserts ....................................[OK]
-                          no-asserts .................................[OK]
+        03-Indentation.sh asserts ..................................[FAIL]
+                          no-asserts ...............................[FAIL]
     Off-side rule (second case)
-        03-Indentation-2.sh asserts ..................................[OK]
-                            no-asserts ...............................[OK]
+        03-Indentation-2.sh asserts ................................[FAIL]
+                            no-asserts .............................[FAIL]
 
  * 04-ConvertersAndBOM:
 
     Analysis with GNU IConv Converter (asserts active)
-        04-ConvertersAndBOM.sh BPC=2 .................................[OK]
-                               BPC=4 .................................[OK]
-                               BPC=wchar_t ...........................[OK]
+        04-ConvertersAndBOM.sh BPC=2 ...............................[FAIL]
+                               BPC=4 ...............................[FAIL]
+                               BPC=wchar_t .........................[FAIL]
     Analysis with GNU IConv Converter (no asserts)
-        04-ConvertersAndBOM-no-asserts.sh BPC=2 ......................[OK]
-                                          BPC=4 ......................[OK]
-                                          BPC=wchar_t ................[OK]
+        04-ConvertersAndBOM-no-asserts.sh BPC=2 ....................[FAIL]
+                                          BPC=4 ....................[FAIL]
+                                          BPC=wchar_t ..............[FAIL]
     Analysis with IBM's ICU Converter (asserts)
-        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
-                                   BPC=4 .............................[OK]
-                                   BPC=wchar_t .......................[OK]
+        04-ConvertersAndBOM-icu.sh BPC=2 ...........................[FAIL]
+                                   BPC=4 ...........................[FAIL]
+                                   BPC=wchar_t .....................[FAIL]
 
  * 04-ConvertersAndBOM-bom:
 
     Lexer with converter that detects BOM
-        04-ConvertersAndBOM-bom.sh EBCDIC ............................[OK]
-                                   UTF16BE ...........................[OK]
-                                   UTF7 ..............................[OK]
-                                   UTF8 ..............................[OK]
-                                   Without ...........................[OK]
+        04-ConvertersAndBOM-bom.sh EBCDIC ..........................[FAIL]
+                                   UTF16BE .........................[FAIL]
+                                   UTF7 ............................[FAIL]
+                                   UTF8 ............................[FAIL]
+                                   Without .........................[FAIL]
 
  * 05-LexerForC:
 
@@ -758,8 +811,8 @@ demo/Cpp/TEST                                                        <no date>
  * 06-Include:
 
     From within reception lexer (very simple)
-        06-Include-2.sh deep .........................................[OK]
-                        shallow ......................................[OK]
+        06-Include-2.sh deep .......................................[FAIL]
+                        shallow ....................................[FAIL]
     From within reception loop (complicated)
         06-Include.sh deep ...........................................[OK]
                       shallow ........................................[OK]
@@ -767,7 +820,7 @@ demo/Cpp/TEST                                                        <no date>
  * 08-DeletionAndPriorityMark:
 
     Priorization
-        08-DeletionAndPriorityMark.sh ................................[OK]
+        08-DeletionAndPriorityMark.sh ..............................[FAIL]
 
  * 09-WithBisonParser:
 
@@ -805,14 +858,14 @@ demo/Cpp/TEST                                                        <no date>
  * 13-MultipleLexers:
 
     Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
-                             no-asserts ..............................[OK]
+        13-MultipleLexers.sh asserts ...............................[FAIL]
+                             no-asserts ............................[FAIL]
 
  * 14-MultipleLexersSameToken:
 
     Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
+        14-MultipleLexersSameToken.sh asserts ......................[FAIL]
+                                      no-asserts ...................[FAIL]
 
  * 15-FuzzyMatch:
 
@@ -837,10 +890,36 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] 03-Indentation.sh _ asserts
+                           \__ no-asserts
+    [FAIL] 03-Indentation-2.sh _ asserts
+                             \__ no-asserts
+    [FAIL] 04-ConvertersAndBOM.sh _ BPC=2
+                                \__ BPC=4
+                                \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-no-asserts.sh _ BPC=2
+                                           \__ BPC=4
+                                           \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-icu.sh _ BPC=2
+                                    \__ BPC=4
+                                    \__ BPC=wchar_t
+    [FAIL] 04-ConvertersAndBOM-bom.sh _ EBCDIC
+                                    \__ UTF16BE
+                                    \__ UTF7
+                                    \__ UTF8
+                                    \__ Without
+    [FAIL] 06-Include-2.sh _ deep
+                         \__ shallow
+    [FAIL] 08-DeletionAndPriorityMark.sh
+    [FAIL] 13-MultipleLexers.sh _ asserts
+                              \__ no-asserts
+    [FAIL] 14-MultipleLexersSameToken.sh _ asserts
+                                       \__ no-asserts
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1038,7 +1117,7 @@ quex/TESTS/code/TEST                                                 <no date>
  * Check that there are no trailing unused Enum Values
         no-unused-enum-values.py .....................................[OK]
  * Checking GIT status
-        git-status.sh ................................................[OK]
+        git-status.sh ..............................................[FAIL]
  * Checking for defined but unused functions.
         function-check.sh example ....................................[OK]
                           real .......................................[OK]
@@ -1054,11 +1133,14 @@ quex/TESTS/code/TEST                                                 <no date>
  * User defined token id file:
 
     __parse_token_id_file
-        test-token_id_file-find_ids.py ...............................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        test-token_id_file-find_ids.py .............................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] git-status.sh
+    [FAIL] test-token_id_file-find_ids.py
 ===============================================================================
                                                                                
                               Command Line Checks                              
@@ -1068,11 +1150,13 @@ quex/TESTS/command-line/TEST                                         <no date>
  * Detect lower prio-patterns outrun higher-prio patterns
         outrun.sh ....................................................[OK]
  * Disable several error messages.
-        no-error-flags.sh ............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        no-error-flags.sh ..........................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] no-error-flags.sh
 Error: Directory: /home/fschaef/prj/quex/git/quex/TESTS/counter/TEST
 Error:
 Error:     Makefile: no response on 'make hwut-info'.
@@ -1084,15 +1168,21 @@ Error:
 quex/TESTS/counter/TEST                                              <no date>
 -------------------------------------------------------------------------------
  * Sample counter definition
-        trivial.qx INDENTATION .......................................[OK]
-                   MATCHER ...........................................[OK]
-                   SKIP ..............................................[OK]
-                   SKIP_NESTED_RANGE .................................[OK]
-                   SKIP_RANGE ........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        trivial.qx INDENTATION .....................................[FAIL]
+                   MATCHER ....................................[NO OUTPUT]
+                   SKIP .......................................[NO OUTPUT]
+                   SKIP_NESTED_RANGE ..........................[NO OUTPUT]
+                   SKIP_RANGE .................................[NO OUTPUT]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] trivial.qx _ INDENTATION
+                    \__ MATCHER
+                    \__ SKIP
+                    \__ SKIP_NESTED_RANGE
+                    \__ SKIP_RANGE
 ===============================================================================
                                                                                
                          Check Lexical Similarity FSM                          
@@ -1137,16 +1227,23 @@ quex/TESTS/documentation/TEST                                        <no date>
 quex/TESTS/drop-outs/TEST                                            <no date>
 -------------------------------------------------------------------------------
  * Testing states with no hole in transition map
-        lexer BEGIN-1 ................................................[OK]
-              BEGIN-many .............................................[OK]
-              END-1 ..................................................[OK]
-              END-many ...............................................[OK]
-              MIDDLE-1 ...............................................[OK]
-              MIDDLE-many ............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        lexer BEGIN-1 .......................................[MAKE FAILED]
+              BEGIN-many ....................................[MAKE FAILED]
+              END-1 .........................................[MAKE FAILED]
+              END-many ......................................[MAKE FAILED]
+              MIDDLE-1 ......................................[MAKE FAILED]
+              MIDDLE-many ...................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] lexer _ BEGIN-1
+               \__ BEGIN-many
+               \__ END-1
+               \__ END-many
+               \__ MIDDLE-1
+               \__ MIDDLE-many
 ===============================================================================
                                                                                
                 Mode Transition Permissions 'entry' and 'exit'                 
@@ -1155,15 +1252,19 @@ quex/TESTS/entry-exit/TEST                                           <no date>
 -------------------------------------------------------------------------------
  * Inheritance and transitions
         inheritance.sh @destination ..................................[OK]
-                       @start ........................................[OK]
+                       @start ......................................[FAIL]
  * With Errors
-        bad.sh .......................................................[OK]
+        bad.sh .....................................................[FAIL]
  * Without Errors
-        good.sh ......................................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        good.sh ....................................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] inheritance.sh _ @start
+    [FAIL] bad.sh
+    [FAIL] good.sh
 ===============================================================================
                                                                                
                               Errors and Warnings                              
@@ -1252,19 +1353,28 @@ quex/TESTS/event-handling/TEST                                       <no date>
  * Mode Transitions:
 
     more on on_entry, on_exit
-        transition-x.qx 1 ............................................[OK]
-                        2 ............................................[OK]
-                        3 ............................................[OK]
-                        error ........................................[OK]
+        transition-x.qx 1 ..........................................[FAIL]
+                        2 ..........................................[FAIL]
+                        3 ..........................................[FAIL]
+                        error ......................................[FAIL]
     on_entry, on_exit
-        transition.qx 1 ..............................................[OK]
-                      2 ..............................................[OK]
-                      3 ..............................................[OK]
-                      error ..........................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        transition.qx 1 ............................................[FAIL]
+                      2 ............................................[FAIL]
+                      3 ............................................[FAIL]
+                      error ........................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] transition-x.qx _ 1
+                         \__ 2
+                         \__ 3
+                         \__ error
+    [FAIL] transition.qx _ 1
+                       \__ 2
+                       \__ 3
+                       \__ error
 ===============================================================================
                                                                                
                                  Include Stack                                 
@@ -1275,17 +1385,25 @@ quex/TESTS/include-stack/TEST                                        <no date>
  * Include Stack:
 
     Misc Scenarios
-        queue.exe 1 ..................................................[OK]
-                  2 ..................................................[OK]
-                  20 .................................................[OK]
-                  3 ..................................................[OK]
-                  4 ..................................................[OK]
-                  5 ..................................................[OK]
-                  empty ..............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        queue.exe 1 .........................................[MAKE FAILED]
+                  2 .........................................[MAKE FAILED]
+                  20 ........................................[MAKE FAILED]
+                  3 .........................................[MAKE FAILED]
+                  4 .........................................[MAKE FAILED]
+                  5 .........................................[MAKE FAILED]
+                  empty .....................................[MAKE FAILED]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] queue.exe _ 1
+                   \__ 2
+                   \__ 20
+                   \__ 3
+                   \__ 4
+                   \__ 5
+                   \__ empty
 ===============================================================================
                                                                                
                        Indentation Counter / Birds View                        
@@ -1298,7 +1416,7 @@ quex/TESTS/indentation_count/TEST                                    <no date>
                default ...............................................[OK]
  * Commonalities of Indentation Counter vs. Patterns
         commonalities.sh 1 ...........................................[OK]
-                         2 ...........................................[OK]
+                         2 .........................................[FAIL]
                          3 ...........................................[OK]
                          4 ...........................................[OK]
                          5 ...........................................[OK]
@@ -1331,10 +1449,12 @@ quex/TESTS/indentation_count/TEST                                    <no date>
                           Front ......................................[OK]
                           InComment ..................................[OK]
                           Potpourri ..................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] commonalities.sh _ 2
 ===============================================================================
                                                                                
                     Testing general patterns for 'loopers'                     
@@ -1381,15 +1501,15 @@ quex/TESTS/match-precedence/TEST                                     <no date>
                     3-mid ............................................[OK]
                     Nonsense .........................................[OK]
                     before ...........................................[OK]
-                    derived-1 ........................................[OK]
-                    derived-2-begin ..................................[OK]
-                    derived-2-end ....................................[OK]
-                    derived-3-begin ..................................[OK]
-                    derived-3-end ....................................[OK]
-                    derived-3-mid ....................................[OK]
-                    derived-Nonsense .................................[OK]
-                    derived-before ...................................[OK]
-                    derived-deeply ...................................[OK]
+                    derived-1 .................................[NO OUTPUT]
+                    derived-2-begin ...........................[NO OUTPUT]
+                    derived-2-end .............................[NO OUTPUT]
+                    derived-3-begin ...........................[NO OUTPUT]
+                    derived-3-end .............................[NO OUTPUT]
+                    derived-3-mid .............................[NO OUTPUT]
+                    derived-Nonsense ..........................[NO OUTPUT]
+                    derived-before ............................[NO OUTPUT]
+                    derived-deeply ............................[NO OUTPUT]
                     subset ...........................................[OK]
                     superset .........................................[OK]
  * Checking DEMOTION internally.
@@ -1401,35 +1521,61 @@ quex/TESTS/match-precedence/TEST                                     <no date>
                     3-mid ............................................[OK]
                     Nonsense .........................................[OK]
                     before ...........................................[OK]
-                    derived-1 ........................................[OK]
-                    derived-2-begin ..................................[OK]
-                    derived-2-end ....................................[OK]
-                    derived-3-begin ..................................[OK]
-                    derived-3-end ....................................[OK]
-                    derived-3-mid ....................................[OK]
-                    derived-Nonsense .................................[OK]
-                    derived-before ...................................[OK]
-                    derived-deeply ...................................[OK]
+                    derived-1 ......................................[FAIL]
+                    derived-2-begin ................................[FAIL]
+                    derived-2-end ..................................[FAIL]
+                    derived-3-begin ................................[FAIL]
+                    derived-3-end ..................................[FAIL]
+                    derived-3-mid ..................................[FAIL]
+                    derived-Nonsense ...............................[FAIL]
+                    derived-before .................................[FAIL]
+                    derived-deeply .................................[FAIL]
                     subset ...........................................[OK]
                     superset .........................................[OK]
  * DEMOTION or DELETION on not existing pattern.
-        unvalid-marks.sh DELETION-fail ...............................[OK]
-                         DELETION-good ...............................[OK]
-                         PRIORITY-fail ...............................[OK]
-                         PRIORITY-good ...............................[OK]
+        unvalid-marks.sh DELETION-fail .............................[FAIL]
+                         DELETION-good .............................[FAIL]
+                         PRIORITY-fail .............................[FAIL]
+                         PRIORITY-good .............................[FAIL]
  * Local variables.
-        local-variables.sh ...........................................[OK]
+        local-variables.sh .........................................[FAIL]
 
  * Precedence:
 
     Derived before Base
-        derived-before-base.sh .......................................[OK]
+        derived-before-base.sh .....................................[FAIL]
     Larger Inheritance Tree
-        large-tree.sh ................................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        large-tree.sh ..............................................[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] deletion.py _ derived-1
+                     \__ derived-2-begin
+                     \__ derived-2-end
+                     \__ derived-3-begin
+                     \__ derived-3-end
+                     \__ derived-3-mid
+                     \__ derived-Nonsense
+                     \__ derived-before
+                     \__ derived-deeply
+    [FAIL] priority.py _ derived-1
+                     \__ derived-2-begin
+                     \__ derived-2-end
+                     \__ derived-3-begin
+                     \__ derived-3-end
+                     \__ derived-3-mid
+                     \__ derived-Nonsense
+                     \__ derived-before
+                     \__ derived-deeply
+    [FAIL] unvalid-marks.sh _ DELETION-fail
+                          \__ DELETION-good
+                          \__ PRIORITY-fail
+                          \__ PRIORITY-good
+    [FAIL] local-variables.sh
+    [FAIL] derived-before-base.sh
+    [FAIL] large-tree.sh
 ===============================================================================
                                                                                
                                      Misc                                      
@@ -1437,12 +1583,12 @@ quex/TESTS/match-precedence/TEST                                     <no date>
 quex/TESTS/misc/TEST                                                 <no date>
 -------------------------------------------------------------------------------
  * Challenges with Buffer Size 5
-        challenge-with-tiny-buffer-sizes.sh PRE_LONG_X ...............[OK]
-                                            PRE_LONG_X_DTC ...........[OK]
-                                            PRE_LONG_X_PC ............[OK]
-                                            PRE_X ....................[OK]
-                                            PRE_X_DTC ................[OK]
-                                            PRE_X_PC .................[OK]
+        challenge-with-tiny-buffer-sizes.sh PRE_LONG_X .............[FAIL]
+                                            PRE_LONG_X_DTC .........[FAIL]
+                                            PRE_LONG_X_PC ..........[FAIL]
+                                            PRE_X ..................[FAIL]
+                                            PRE_X_DTC ..............[FAIL]
+                                            PRE_X_PC ...............[FAIL]
  * Command '\lexemes' in section 'define'
         lexemes-command.sh ...........................................[OK]
  * Command '\plot' in section 'define'
@@ -1451,6 +1597,9 @@ quex/TESTS/misc/TEST                                                 <no date>
         run-command.sh ...............................................[OK]
  * Customized codec files (option --encoding-file)
         customized_codec.sh ..........................................[OK]
+ * Exception occurred -- please, report a bug under
+        line-number-pragma.sh qx ...................................[FAIL]
+                              source ...............................[FAIL]
  * FSM DFA_State Tracer
         debug_show.sh ................................................[OK]
  * Inadmissible commonalities
@@ -1464,35 +1613,54 @@ quex/TESTS/misc/TEST                                                 <no date>
         overflow-and-reallocate.sh included ..........................[OK]
                                    plain .............................[OK]
  * Respect max. recursion depth upon base mode inclusion.
-        huge-inheritance.sh ..........................................[OK]
+        huge-inheritance.sh ........................................[FAIL]
  * Run with --config-by-cmake
         cmake-example.sh .............................................[OK]
  * Test code comments
         comment.sh ...................................................[OK]
- * Testing the implementation of line number pragmas
-        line-number-pragma.sh qx .....................................[OK]
-                              source .................................[OK]
 
  * Challenges with Buffer Size 5:
 
     Extend on Overflow
-        challenge-with-tiny-buffer-sizes-overflow-error.sh PRE_LONG_X [OK]
-                                                           PRE_LONG_X_DTC [OK]
-                                                           PRE_LONG_X_PC [OK]
-                                                           PRE_X .....[OK]
-                                                           PRE_X_DTC .[OK]
-                                                           PRE_X_PC ..[OK]
+        challenge-with-tiny-buffer-sizes-overflow-error.sh PRE_LONG_X [FAIL]
+                                                           PRE_LONG_X_DTC [FAIL]
+                                                           PRE_LONG_X_PC [FAIL]
+                                                           PRE_X ...[FAIL]
+                                                           PRE_X_DTC [FAIL]
+                                                           PRE_X_PC [FAIL]
     Extend on Overflow
-        challenge-with-tiny-buffer-sizes-overflow.sh PRE_LONG_X ......[OK]
-                                                     PRE_LONG_X_DTC ..[OK]
-                                                     PRE_LONG_X_PC ...[OK]
-                                                     PRE_X ...........[OK]
-                                                     PRE_X_DTC .......[OK]
-                                                     PRE_X_PC ........[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+        challenge-with-tiny-buffer-sizes-overflow.sh PRE_LONG_X ....[FAIL]
+                                                     PRE_LONG_X_DTC [FAIL]
+                                                     PRE_LONG_X_PC .[FAIL]
+                                                     PRE_X .........[FAIL]
+                                                     PRE_X_DTC .....[FAIL]
+                                                     PRE_X_PC ......[FAIL]
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] challenge-with-tiny-buffer-sizes.sh _ PRE_LONG_X
+                                             \__ PRE_LONG_X_DTC
+                                             \__ PRE_LONG_X_PC
+                                             \__ PRE_X
+                                             \__ PRE_X_DTC
+                                             \__ PRE_X_PC
+    [FAIL] line-number-pragma.sh _ qx
+                               \__ source
+    [FAIL] huge-inheritance.sh
+    [FAIL] challenge-with-tiny-buffer-sizes-overflow-error.sh _ PRE_LONG_X
+                                                            \__ PRE_LONG_X_DTC
+                                                            \__ PRE_LONG_X_PC
+                                                            \__ PRE_X
+                                                            \__ PRE_X_DTC
+                                                            \__ PRE_X_PC
+    [FAIL] challenge-with-tiny-buffer-sizes-overflow.sh _ PRE_LONG_X
+                                                      \__ PRE_LONG_X_DTC
+                                                      \__ PRE_LONG_X_PC
+                                                      \__ PRE_X
+                                                      \__ PRE_X_DTC
+                                                      \__ PRE_X_PC
 ===============================================================================
                                                                                
                             Several Operation Tests                            
@@ -1658,13 +1826,15 @@ quex/TESTS/token-policies/TEST                                       <no date>
  * Token Policy 'queue':
 
     Pseudo Analysis
-        queue.exe ....................................................[OK]
+        queue.exe ...........................................[MAKE FAILED]
     Real Analysis
         queue-real.exe ...............................................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] queue.exe
 ===============================================================================
                                                                                
                                  FSM Code Base                                 
@@ -3722,30 +3892,30 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-           245     [OK] TEST                                                          
-           60      [OK] demo/C/TEST                                                   
-           60      [OK] ..../Cpp/TEST                                                 
-           20      [OK] ..../TEST                                                     
+       18  245   [FAIL] TEST                                                          
+       26  60    [FAIL] demo/C/TEST                                                   
+       25  60    [FAIL] ..../Cpp/TEST                                                 
+        6  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
-           11      [OK] ........../code/TEST                                          
-           2       [OK] ........../command-line/TEST                                  
-           5       [OK] ........../counter/TEST                                       
+        2  11    [FAIL] ........../code/TEST                                          
+        1  2     [FAIL] ........../command-line/TEST                                  
+        5  5     [FAIL] ........../counter/TEST                                       
            5       [OK] ........../did-you-mean/TEST                                  
            6       [OK] ........../documentation/TEST                                 
-           6       [OK] ........../drop-outs/TEST                                     
-           4       [OK] ........../entry-exit/TEST                                    
+        6  6     [FAIL] ........../drop-outs/TEST                                     
+        3  4     [FAIL] ........../entry-exit/TEST                                    
            1       [OK] ........../errors-warnings/TEST                               
-           48      [OK] ........../event-handling/TEST                                
-           7       [OK] ........../include-stack/TEST                                 
-           32      [OK] ........../indentation_count/TEST                             
+        8  48    [FAIL] ........../event-handling/TEST                                
+        7  7     [FAIL] ........../include-stack/TEST                                 
+        1  32    [FAIL] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
-           45      [OK] ........../match-precedence/TEST                              
-           36      [OK] ........../misc/TEST                                          
+       25  45    [FAIL] ........../match-precedence/TEST                              
+       21  36    [FAIL] ........../misc/TEST                                          
            14      [OK] ........../operations/TEST                                    
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
            9       [OK] ........../token-class/TEST                                   
-           2       [OK] ........../token-policies/TEST                                
+        1  2     [FAIL] ........../token-policies/TEST                                
            10      [OK] ..../code_base/TESTS/general/TEST                             
            1       [OK] ............../analyzer/TEST                                  
            11      [OK] ......................./struct/TEST                           
@@ -3788,11 +3958,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     ___  _ _   _  __                        _      _ 
-    / _ \| | | | |/ /___  _ __ _ __ ___  ___| |_   | |
-   | | | | | | | ' // _ \| '__| '__/ _ \/ __| __|  | |
-   | |_| | | | | . \ (_) | |  | | |  __/ (__| |_   |_|
-    \___/|_|_| |_|\_\___/|_|  |_|  \___|\___|\__|  (_)
+     _____     _ _          _  ____    ____             
+    |  ___|_ _(_) |___     / || ___|  | ___|      __  __
+    | |_ / _` | | / __|    | ||___ \  |___ \      \ \/ /
+    |  _| (_| | | \__ \    | | ___) |  ___) |      >  < 
+    |_|  \__,_|_|_|___/    |_||____/  |____/      /_/\_\
                                                                    (1913 tests)
 
 ===============================================================================

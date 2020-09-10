@@ -6,7 +6,7 @@ import quex.input.regular_expression.core as     regular_expression
 import quex.input.files.mode_option       as     mode_option
 import quex.input.files.consistency_check as     consistency_check
 import quex.input.files.code_fragment     as     code_fragment
-from   quex.input.files.specifier.mode    import Mode_PrepPrep     
+from   quex.input.files.specifier.mode    import Mode_PrepPrep, Mode_Builder
 from   quex.input.code.core               import CodeUser
 from   quex.input.code.base               import SourceRef
                                           
@@ -30,7 +30,6 @@ from   quex.blackboard import setup as Setup, \
                               standard_incidence_db
 
 from   collections import namedtuple
-
 
 def parse(fh, mode_prep_prep_db):
     """This function parses a mode description and enters it into the 
@@ -89,19 +88,24 @@ def __finalize_modes_prep(ModePrepPrepDb):
 
     _add_entry_exit_permissions_to_all_if_none_is_set(ModePrepPrepDb)
 
+    builderList = [Mode_Builder(mode) for name, mode in ModePrepPrepDb.items()]
+
     _check_inheritance_relationships(ModePrepPrepDb)
     base_class_sequence_db = _determine_base_mode_db(ModePrepPrepDb)
-    derived_class_db       = _determine_derived_mode_name_db(ModePrepPrepDb)
+    derived_mode_db       = _determine_derived_mode_name_db(ModePrepPrepDb)
 
     # (*) Mode_PrepPrep --> Mode_Prep
     #     * collection of options_db from base modes
     #     * collection of incidence_db from base modes
     #     * finalize all mentioned patterns in a mode
     #       (patterns are not yet collected from base modes)
+    for builder in builderList:
+        builder.collect_base_mode_information(base_class_sequence_db[builder.name],
+                                              derived_mode_db)
+
     mode_prep_db = dict(
-        (name, mode_prep_prep.finalize(base_class_sequence_db[name],
-                                       derived_class_db))
-        for name, mode_prep_prep in ModePrepPrepDb.items()
+        (builder.name, builder.get_Mode_Prep())
+        for builder in builderList
     )
 
     # (*) Mode_Prep: pre finalize

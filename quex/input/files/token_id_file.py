@@ -41,7 +41,7 @@ def parse(ForeignTokenIdFile):
 
         elif not os.access(normed_included_file, os.F_OK): 
             line_n = __get_line_n_of_include(including_file, included_file)
-            not_found_set.append((including_file, line_n, included_file))
+            not_found_set.add((including_file, line_n, included_file))
 
         elif normed_included_file not in done_list:
             work_list.append(included_file)

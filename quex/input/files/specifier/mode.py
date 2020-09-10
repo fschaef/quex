@@ -25,6 +25,56 @@ import quex.blackboard as     blackboard
 from   collections import namedtuple
 from   itertools   import islice
 
+class Mode_Builder:
+    def __init__(self, parsed_mode):
+        self.parsed_mode = parsed_mode
+        self.__product_Mode_Prep = None
+
+    @property
+    def name(self):
+        return self.parsed_mode.name
+
+    @property
+    def sr(self):
+        return self.parsed_mode.sr
+
+    def collect_base_mode_information(self, BaseModeSequence, DerivedModeNameDb):
+        """REQUIRES: All Mode_PrepPrep-s have been defined.
+           TASK:     Collect loopers, options, and incidence_db from base
+                     mode list.
+                     Finalize all patterns and loopers!
+        """
+        assert BaseModeSequence
+        assert BaseModeSequence[-1].name == self.name
+
+        # IncidenceDb
+        #
+        incidence_db = IncidenceDB.from_BaseModeSequence(BaseModeSequence)
+
+        # Extract information from OptionDb 
+        #
+        option_db = OptionDB.from_BaseModeSequence(BaseModeSequence)
+
+        # Finalize patterns (requires ca_map)
+        #
+        ca_map = option_db.value("counter")
+        pap_list = [
+            PatternActionPair(pap.pattern().finalize(ca_map), pap.action())
+            for pap in self.parsed_mode.pattern_action_pair_list
+        ]
+
+        # At this stage, no information is aggregated from base types.
+        self.__product_Mode_Prep = Mode_Prep(self.parsed_mode.name, self.sr, 
+                                             [m.name for m in BaseModeSequence], DerivedModeNameDb,
+                                             pap_list, incidence_db, option_db,
+                                             self.parsed_mode.deletion_info_list, 
+                                             self.parsed_mode.reprioritization_info_list)
+
+    def get_Mode_Prep(self):
+        assert self.__product_Mode_Prep
+        return self.__product_Mode_Prep
+
+
 class Loopers:
     """Loopers -- loops that are integrated into the pattern state machine.
     """
@@ -220,39 +270,6 @@ class Mode_PrepPrep:
             PatternDeletion(ThePattern.finalize(None), PatternIdx, 
                             SourceRef.from_FileHandle(fh, self.name))
         )
-
-    def finalize(self, BaseModeSequence, DerivedModeNameDb):
-        """REQUIRES: All Mode_PrepPrep-s have been defined.
-           TASK:     Collect loopers, options, and incidence_db from base
-                     mode list.
-                     Finalize all patterns and loopers!
-        """
-        assert BaseModeSequence
-        assert BaseModeSequence[-1].name == self.name
-
-        # IncidenceDb
-        #
-        incidence_db = IncidenceDB.from_BaseModeSequence(BaseModeSequence)
-
-        # Extract information from OptionDb 
-        #
-        option_db = OptionDB.from_BaseModeSequence(BaseModeSequence)
-
-        # Finalize patterns (requires ca_map)
-        #
-        ca_map = option_db.value("counter")
-        pap_list = [
-            PatternActionPair(pap.pattern().finalize(ca_map), pap.action())
-            for pap in self.pattern_action_pair_list
-        ]
-
-        # At this stage, no information is aggregated from base types.
-        return Mode_Prep(self.name, self.sr, 
-                         [m.name for m in BaseModeSequence], DerivedModeNameDb,
-                         pap_list, incidence_db, option_db,
-                         self.deletion_info_list, 
-                         self.reprioritization_info_list)
-
 
 class Mode_Prep:
     focus = ("<skip>", "<skip_range opener>", "<skip_nested_range opener>", "<indentation newline>")
