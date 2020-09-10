@@ -19,11 +19,13 @@ command line: }
 command line: Token ids found in file 'data/example.h' {
 command line:      TKN_in_example => 'in_example'
 command line: }
-data/example-x-x.h:7:warning: Files not found:
-data/example-x-x.h:7:warning: data/not-found.h
-data/example-x-x.h:7:note: 
-data/example-x-x.h:7:note: Quex does not handle C-Preprocessor instructions.
-data/example-x-x.h:7:note: ('--suppress 0' to avoid this message)
+data/example-x-x.h:8:warning: Files not found:
+data/example-x-x.h:8:warning: data/not-found.h
+data/example-x.h:5:warning: Files recursively included (ignored second inclusion):
+data/example-x.h:5:warning: data/example.h
+data/example-x.h:5:note: 
+data/example-x.h:5:note: Quex does not handle C-Preprocessor instructions.
+data/example-x.h:5:note: ('--suppress 0' to avoid this message)
 ##-----------------------------------------------------------------
 command line: Token ids found in file 'data/example-2.h' {
 command line:      token::0               => '0'

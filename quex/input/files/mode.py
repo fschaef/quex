@@ -31,6 +31,7 @@ from   quex.blackboard import setup as Setup, \
 
 from   collections import namedtuple
 
+
 def parse(fh, mode_prep_prep_db):
     """This function parses a mode description and enters it into the 
     'blackboard.mode_prep_prep_db'. Modes are represented by Mode_PrepPrep

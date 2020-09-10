@@ -18,12 +18,48 @@ from   quex.engine.pattern                               import Pattern
 from   quex.engine.counter                               import CountActionMap
 from   quex.engine.mode                                  import Mode           
 import quex.engine.misc.error                            as     error
-from   quex.engine.misc.tools                            import typed
+from   quex.engine.misc.tools                            import typed, flatten
 
 import quex.blackboard as     blackboard
 
 from   collections import namedtuple
 from   itertools   import islice
+
+class Loopers:
+    """Loopers -- loops that are integrated into the pattern state machine.
+    """
+    #@typed(Skip               = (None, [Pattern_Prep]), 
+    #       SkipRange          = (None, [dict]),
+    #       SkipNestedRange    = (None, [dict]),
+    #       IndentationHandler = (None, IndentationCount))
+    def __init__(self, Skip, SkipRange, SkipNestedRange, IndentationHandler):
+        self.skip                = Skip
+        self.skip_range          = SkipRange
+        self.skip_nested_range   = SkipNestedRange
+        self.indentation_handler = IndentationHandler
+
+    def combined_skip(self, CaMap):
+        """Character Set Skipper: Multiple skippers from different modes are 
+        combined into one pattern.
+
+        RETURNS: [0] Total set of skipped characters
+                 [1] Pattern string for total set of skipped characters
+                 [2] Auxiliary source reference.
+
+        Not all source references can be maintained (only one). It must be 
+        assumed that the necessary checks to report errors have been done at
+        this point in time. The given source reference is 'auxiliary' to 
+        be able to point at least to some position.
+        """
+        iterable           = iter(self.skip)
+        pattern, total_set = next(iterable)
+        pattern_str        = pattern.pattern_string()
+        source_reference   = pattern.sr
+        for ipattern, icharacter_set in iterable:
+            total_set.unite_with(icharacter_set)
+            pattern_str += "|" + ipattern.pattern_string()
+
+        return total_set, pattern_str, source_reference
 
 class ModeDocumentation:
     def __init__(self, HistDel, HistRepr, EntryMnl, ExitMnl, BMNS):
@@ -194,20 +230,17 @@ class Mode_PrepPrep:
         assert BaseModeSequence
         assert BaseModeSequence[-1].name == self.name
 
-        # Collect Options
-        # (A finalized Mode does not contain an option_db anymore).
-        inheritable,           \
-        exit_mode_name_list,   \
-        entry_mode_name_list,  \
-        loopers,               \
-        ca_map                 = OptionDB.from_BaseModeSequence(BaseModeSequence) \
-                                 .finalize(DerivedModeNameDb)
-        assert isinstance(ca_map, CountActionMap)
+        # IncidenceDb
+        #
+        incidence_db = IncidenceDB.from_BaseModeSequence(BaseModeSequence)
 
-        abstract_f             = (inheritable == "only")
+        # Extract information from OptionDb 
+        #
+        option_db = OptionDB.from_BaseModeSequence(BaseModeSequence)
 
-        collected_incidence_db = IncidenceDB.from_BaseModeSequence(BaseModeSequence)
-
+        # Finalize patterns (requires ca_map)
+        #
+        ca_map = option_db.value("counter")
         pap_list = [
             PatternActionPair(pap.pattern().finalize(ca_map), pap.action())
             for pap in self.pattern_action_pair_list
@@ -215,10 +248,8 @@ class Mode_PrepPrep:
 
         # At this stage, no information is aggregated from base types.
         return Mode_Prep(self.name, self.sr, 
-                         [m.name for m in BaseModeSequence], 
-                         pap_list, loopers, abstract_f,
-                         collected_incidence_db, ca_map, 
-                         entry_mode_name_list, exit_mode_name_list,
+                         [m.name for m in BaseModeSequence], DerivedModeNameDb,
+                         pap_list, incidence_db, option_db,
                          self.deletion_info_list, 
                          self.reprioritization_info_list)
 
@@ -227,10 +258,8 @@ class Mode_Prep:
     focus = ("<skip>", "<skip_range opener>", "<skip_nested_range opener>", "<indentation newline>")
 
     @typed(AbstractF=bool)
-    def __init__(self, Name, Sr, BaseModeNameSequence, 
-                 PapList, Loopers, AbstractF, 
-                 IncidenceDb, CaMap,
-                 EntryModeNameList, ExitModeNameList,
+    def __init__(self, Name, Sr, BaseModeNameSequence, DerivedModeNameDb,
+                 PapList, incidence_db, option_db,
                  DeletionInfoList, RepriorizationInfoList):
         """REQUIRES: Loopers, options, and incidence_db has been collected 
                      from base modes.
@@ -240,28 +269,40 @@ class Mode_Prep:
         self.name                    = Name
         self.sr                      = Sr
         self.base_mode_name_sequence = BaseModeNameSequence
-
-        self.abstract_f              = AbstractF
+        self.incidence_db            = incidence_db
 
         # PapList = list with 'finalized' Pattern objects
         # BUT: Only local patterns!
         #      Patterns from base modes are collected later in 
         #      'ppt_list.collect_match_pattern()'.
         self.pattern_action_pair_list = PapList
-        # Loopers = Containing all 'looping' objects for skipping and 
-        #           indentation handling. (patterns are finalized)
-        self.loopers                  = Loopers
-
-        # OptionsDb, IncidenceDb, and CounterDb contain aggregated content
-        # from base modes.
-        self.incidence_db = IncidenceDb
-        self.ca_map       = CaMap
 
         self.deletion_info_list         = DeletionInfoList
         self.reprioritization_info_list = RepriorizationInfoList
 
-        self.entry_mode_name_list = EntryModeNameList # This mode can be entered from those.
-        self.exit_mode_name_list  = ExitModeNameList  # This mode can exit to those.
+        self.abstract_f  = (option_db.value("inheritable") == "only")
+
+        # Loopers = Containing all 'looping' objects for skipping and 
+        #           indentation handling. (patterns are finalized)
+        self.loopers = Loopers(option_db.value_list("skip"), 
+                          option_db.value_list("skip_range"),
+                          option_db.value_list("skip_nested_range"),
+                          option_db.value("indentation"))
+
+        # CaMap: Counting information for lines and columns
+        #
+        self.ca_map  = option_db.value("counter")
+        assert isinstance(self.ca_map, CountActionMap)
+
+        # Entry/Exit restrictions
+        #
+        # Entry from base includes entry permission from derived.
+        self.exit_mode_name_list  = option_db.value_list("exit")
+        entry_mode_name_list = list(option_db.value_list("entry"))
+        entry_mode_name_list.extend(flatten(
+            DerivedModeNameDb[mode_name] for mode_name in option_db.value_list("entry")
+            if mode_name in DerivedModeNameDb))
+        self.entry_mode_name_list = list(set(entry_mode_name_list))
 
     def pre_finalize(self, ModePrepDb):
         self.dial_db            = DialDB()

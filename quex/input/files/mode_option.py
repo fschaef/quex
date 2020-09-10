@@ -41,42 +41,6 @@ class SkipRangeData(object):
                              OpenerSuppressorPattern = self.opener_suppressor_pattern.clone(),
                              CloserSuppressorPattern = self.closer_suppressor_pattern.clone())
 
-class Loopers:
-    """Loopers -- loops that are integrated into the pattern state machine.
-    """
-    #@typed(Skip               = (None, [Pattern_Prep]), 
-    #       SkipRange          = (None, [dict]),
-    #       SkipNestedRange    = (None, [dict]),
-    #       IndentationHandler = (None, IndentationCount))
-    def __init__(self, Skip, SkipRange, SkipNestedRange, IndentationHandler):
-        self.skip                = Skip
-        self.skip_range          = SkipRange
-        self.skip_nested_range   = SkipNestedRange
-        self.indentation_handler = IndentationHandler
-
-    def combined_skip(self, CaMap):
-        """Character Set Skipper: Multiple skippers from different modes are 
-        combined into one pattern.
-
-        RETURNS: [0] Total set of skipped characters
-                 [1] Pattern string for total set of skipped characters
-                 [2] Auxiliary source reference.
-
-        Not all source references can be maintained (only one). It must be 
-        assumed that the necessary checks to report errors have been done at
-        this point in time. The given source reference is 'auxiliary' to 
-        be able to point at least to some position.
-        """
-        iterable           = iter(self.skip)
-        pattern, total_set = next(iterable)
-        pattern_str        = pattern.pattern_string()
-        source_reference   = pattern.sr
-        for ipattern, icharacter_set in iterable:
-            total_set.unite_with(icharacter_set)
-            pattern_str += "|" + ipattern.pattern_string()
-
-        return total_set, pattern_str, source_reference
-
 class OptionSetting:
     __slots__ = ("value", "sr", "mode_name")
     def __init__(self, Value, Sr, ModeName):
@@ -193,34 +157,6 @@ class OptionDB(dict):
             result.__enter_setting(name, info.default_setting(mode_name).clone())
 
         return result
-
-    def finalize(self, DerivedModeNameDb):
-        """RETURNS: [0] "inheritable" --> "no", "yes", "only"
-                    [1] "exit"    --> list of exit mode names
-                    [2] "entry"   --> list of entry mode names
-                    [3] loopers   --> description of 'loops' that need to be webbed
-                                      into the state machine.
-                    [4] "counter" --> character counter information
-        """
-        loopers = Loopers(self.value_list("skip"), 
-                          self.value_list("skip_range"),
-                          self.value_list("skip_nested_range"),
-                          self.value("indentation"))
-        ca_map  = self.value("counter")
-
-        # Entry from base includes entry permission from derived.
-        entry_mode_name_list = list(set(
-              self.value_list("entry") 
-            + flatten(
-                DerivedModeNameDb[mode_name] for mode_name in self.value_list("entry")
-                if mode_name in DerivedModeNameDb
-            )
-        ))
-        return self.value("inheritable"), \
-               self.value_list("exit"),   \
-               entry_mode_name_list,      \
-               loopers,                   \
-               ca_map
 
     def enter(self, Name, Value, SourceReference, ModeName):
         """Enters a new definition of a mode option as it comes from the parser.
