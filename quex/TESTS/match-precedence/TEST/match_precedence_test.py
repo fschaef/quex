@@ -26,7 +26,7 @@ def do(TxtList, DELETED_Op):
 
     blackboard.initial_mode = CodeUser("X", SourceRef.from_FileHandle(sh))
 
-    mode_prep_db = mode.__finalize_modes_prep(mode_prep_prep_db)
+    dummy, mode_prep_db = mode.__finalize_modes_prep(mode_prep_prep_db)
     for x in sorted(iter(mode_prep_db.values()), key=lambda x: x.name):
         print("Mode: '%s'" % x.name)
         for i, pattern in enumerate(x.pattern_list):

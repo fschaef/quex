@@ -74,11 +74,9 @@ def finalize_modes(ModePrepPrepDb):
     assert not Setup.converter_only_f
     assert ModePrepPrepDb
 
-    mode_prep_db = __finalize_modes_prep(ModePrepPrepDb)
+    mode_db, mode_prep_db = __finalize_modes_prep(ModePrepPrepDb)
 
-    return dict((name, mode_prep.finalize(mode_prep_db)) 
-                for name, mode_prep in mode_prep_db.items() 
-                if mode_prep.implemented_f())
+    return mode_db
 
 def __finalize_modes_prep(ModePrepPrepDb):
     assert not Setup.token_class_only_f
@@ -125,7 +123,13 @@ def __finalize_modes_prep(ModePrepPrepDb):
     #     => Determine the concerned mode names for mode handlers
     consistency_check.do(list(mode_prep_db.values()))
 
-    return mode_prep_db
+    builderList = [
+        b for b in builderList if b.get_Mode_Prep().implemented_f()
+    ]
+
+    mode_db = dict((builder.name, builder.get_Mode_Prep().finalize(mode_prep_db)) 
+                   for builder in builderList)
+    return mode_db, mode_prep_db
 
 def __determine_initial_mode(ModePrepDb):
     assert not Setup.token_class_only_f
