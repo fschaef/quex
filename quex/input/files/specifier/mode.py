@@ -79,11 +79,57 @@ class Mode_Builder:
         #     All patterns of all modes have been finalized
         #     => collect all patterns and loopers from base modes 
         #     => generate pattern list / terminal configuration
-        self.__product_Mode_Prep.dial_db            = DialDB()
-        self.__product_Mode_Prep.base_mode_sequence = [ 
-            mode_prep_db[name] for name in self.__product_Mode_Prep.base_mode_name_sequence 
+        mp = self.__product_Mode_Prep
+        mp.dial_db            = DialDB()
+        mp.base_mode_sequence = [ 
+            mode_prep_db[name] for name in mp.base_mode_name_sequence 
         ]
-        self.__product_Mode_Prep.pre_finalize()
+        mp.reload_state_forward = ReloadState(EngineType=engine.FORWARD, 
+                                              dial_db=mp.dial_db)
+        mp.pattern_list,                \
+        mp.terminal_db,                 \
+        mp.extra_analyzer_list,         \
+        mp.run_time_counter_required_f, \
+        mp.required_register_set        = self.__setup_matching_configuration(mp)
+
+    def __setup_matching_configuration(self, mp):
+        """Collect all pattern-action pairs and 'loopers' and align it in a list
+        of 'priority-pattern-terminal' objects, i.e. a 'ppt_list'. That list associates
+        each pattern with a priority and a terminal containing an action to be executed
+        upon match. 
+
+        RETURNS: [0] List of all patterns to be matched, each pattern has a unique
+                     'incidence_id'
+                 [1] TerminalDb: incidence_id--> Terminal object
+                 [2] Flag indicating if run-time character counting is required.
+                 [3] ReloadState in forward direction.
+
+        It is necessary to generate the reload state in forward direction, because, the
+        loopers implement state machines which are subject to reload. The same reload 
+        state later used by the general matching state machine.
+        """
+        # PPT from pattern-action pairs
+        #
+        ppt_list = PPT_List(TerminalFactory(mp.name, mp.incidence_db, mp.dial_db, 
+                                            IndentationHandlingF=mp.loopers.indentation_handler is not None))
+        ppt_list.collect_match_pattern(mp.base_mode_sequence)
+
+        # PPT and Extra Terminals from skippers, and indentation handlers
+        #
+        # PPT from loopers (skip, skip-range, indentation)
+        ppt_list.collect_loopers(mp.loopers, mp.ca_map, 
+                                 mp.reload_state_forward) 
+
+        mp.doc_history_deletion,        \
+        mp.doc_history_reprioritization = \
+                       ppt_list.delete_and_reprioritize(mp.base_mode_sequence)
+
+        return ppt_list.finalize_pattern_list(), \
+               ppt_list.finalize_terminal_db(mp.incidence_db), \
+               ppt_list.extra_analyzer_list(), \
+               ppt_list.finalize_run_time_counter_required_f(), \
+               ppt_list.required_register_set
+
 
 
 class Loopers:
@@ -332,15 +378,6 @@ class Mode_Prep:
             if mode_name in DerivedModeNameDb))
         self.entry_mode_name_list = list(set(entry_mode_name_list))
 
-    def pre_finalize(self):
-
-        self.pattern_list,                \
-        self.terminal_db,                 \
-        self.extra_analyzer_list,         \
-        self.run_time_counter_required_f, \
-        self.reload_state_forward,        \
-        self.required_register_set        = self.__setup_matching_configuration()
-
     def finalize(self, ModePrepDb):
         """REQUIRES: Patterns from base modes have been collected.
         """
@@ -369,47 +406,6 @@ class Mode_Prep:
                     Documentation        = self.doc, 
                     dial_db              = self.dial_db,
                     IndentationHandlingF = self.loopers.indentation_handler is not None)
-
-    def __setup_matching_configuration(self):
-        """Collect all pattern-action pairs and 'loopers' and align it in a list
-        of 'priority-pattern-terminal' objects, i.e. a 'ppt_list'. That list associates
-        each pattern with a priority and a terminal containing an action to be executed
-        upon match. 
-
-        RETURNS: [0] List of all patterns to be matched, each pattern has a unique
-                     'incidence_id'
-                 [1] TerminalDb: incidence_id--> Terminal object
-                 [2] Flag indicating if run-time character counting is required.
-                 [3] ReloadState in forward direction.
-
-        It is necessary to generate the reload state in forward direction, because, the
-        loopers implement state machines which are subject to reload. The same reload 
-        state later used by the general matching state machine.
-        """
-        reload_state_forward = ReloadState(EngineType=engine.FORWARD, 
-                                           dial_db=self.dial_db)
-        # PPT from pattern-action pairs
-        #
-        ppt_list = PPT_List(TerminalFactory(self.name, self.incidence_db, self.dial_db, 
-                                            IndentationHandlingF=self.loopers.indentation_handler is not None))
-        ppt_list.collect_match_pattern(self.base_mode_sequence)
-
-        # PPT and Extra Terminals from skippers, and indentation handlers
-        #
-        # PPT from loopers (skip, skip-range, indentation)
-        ppt_list.collect_loopers(self.loopers, self.ca_map, 
-                                 reload_state_forward) 
-
-        self.doc_history_deletion,        \
-        self.doc_history_reprioritization = \
-                       ppt_list.delete_and_reprioritize(self.base_mode_sequence)
-
-        return ppt_list.finalize_pattern_list(), \
-               ppt_list.finalize_terminal_db(self.incidence_db), \
-               ppt_list.extra_analyzer_list(), \
-               ppt_list.finalize_run_time_counter_required_f(), \
-               reload_state_forward, \
-               ppt_list.required_register_set
 
     def implemented_f(self):
         """If the mode has incidences and/or patterns defined it is free to be 
