@@ -29,6 +29,9 @@ from   collections import namedtuple
 
 class ModeDb_Builder:
     def __init__(self, ModePrepPrepDb):
+        assert not Setup.token_class_only_f
+        assert not Setup.converter_only_f
+        assert ModePrepPrepDb
         assert all(isinstance(x, Mode_PrepPrep) for x in ModePrepPrepDb.values())
 
         _add_entry_exit_permissions_to_all_if_none_is_set(ModePrepPrepDb)

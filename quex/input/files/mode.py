@@ -74,20 +74,12 @@ def finalize_modes(ModePrepPrepDb):
     assert not Setup.converter_only_f
     assert ModePrepPrepDb
 
-    mode_db, mode_prep_db = __finalize_modes_prep(ModePrepPrepDb)
-
-    return mode_db
-
-def __finalize_modes_prep(ModePrepPrepDb):
-    assert not Setup.token_class_only_f
-    assert not Setup.converter_only_f
-
     builder = ModeDb_Builder(ModePrepPrepDb)
     builder.collect_base_mode_information()
     builder.collect_and_prioritize_patterns()
     builder.finalize()
 
-    return builder.result, builder.mode_prep_db
+    return builder.result
 
 def _parse_base_mode_list(fh):
     """RETURNS: List of names of direct base modes.
