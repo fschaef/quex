@@ -42,6 +42,10 @@ class Mode_Builder:
         assert self.__product_Mode_Prep
         return self.__product_Mode_Prep
 
+    def get_Mode(self):
+        assert self.__product_Mode
+        return self.__product_Mode
+
     def collect_base_mode_information(self, BaseModeSequence, DerivedModeNameDb):
         """REQUIRES: All Mode_PrepPrep-s have been defined.
            TASK:     Collect loopers, options, and incidence_db from base
@@ -91,6 +95,36 @@ class Mode_Builder:
         mp.extra_analyzer_list,         \
         mp.run_time_counter_required_f, \
         mp.required_register_set        = self.__setup_matching_configuration(mp)
+
+    def finalize(self, ModePrepDb):
+        """REQUIRES: Patterns from base modes have been collected.
+        """
+        mp = self.__product_Mode_Prep
+        assert mp.implemented_f()
+
+        def filter_implemented(L):
+            return [m for m in L if ModePrepDb[m].implemented_f()]
+
+        mp.doc = ModeDocumentation(mp.doc_history_deletion,
+                                     mp.doc_history_reprioritization,
+                                     filter_implemented(mp.entry_mode_name_list),
+                                     filter_implemented(mp.exit_mode_name_list),
+                                     filter_implemented(mp.base_mode_name_sequence))
+
+        if not mp.run_time_counter_required_f:
+            ca_map_for_run_time_counter = None
+        else:
+            ca_map_for_run_time_counter = mp.ca_map
+
+        self.__product_Mode = Mode(mp.name, mp.sr, 
+                    mp.pattern_list, mp.terminal_db, mp.extra_analyzer_list, 
+                    mp.incidence_db,
+                    CaMap4RunTimeCounter = ca_map_for_run_time_counter,
+                    ReloadStateForward   = mp.reload_state_forward,
+                    RequiredRegisterSet  = mp.required_register_set,
+                    Documentation        = mp.doc, 
+                    dial_db              = mp.dial_db,
+                    IndentationHandlingF = mp.loopers.indentation_handler is not None)
 
     def __setup_matching_configuration(self, mp):
         """Collect all pattern-action pairs and 'loopers' and align it in a list
@@ -377,35 +411,6 @@ class Mode_Prep:
             DerivedModeNameDb[mode_name] for mode_name in option_db.value_list("entry")
             if mode_name in DerivedModeNameDb))
         self.entry_mode_name_list = list(set(entry_mode_name_list))
-
-    def finalize(self, ModePrepDb):
-        """REQUIRES: Patterns from base modes have been collected.
-        """
-        assert self.implemented_f()
-
-        def filter_implemented(L):
-            return [m for m in L if ModePrepDb[m].implemented_f()]
-
-        self.doc = ModeDocumentation(self.doc_history_deletion,
-                                     self.doc_history_reprioritization,
-                                     filter_implemented(self.entry_mode_name_list),
-                                     filter_implemented(self.exit_mode_name_list),
-                                     filter_implemented(self.base_mode_name_sequence))
-
-        if not self.run_time_counter_required_f:
-            ca_map_for_run_time_counter = None
-        else:
-            ca_map_for_run_time_counter = self.ca_map
-
-        return Mode(self.name, self.sr, 
-                    self.pattern_list, self.terminal_db, self.extra_analyzer_list, 
-                    self.incidence_db,
-                    CaMap4RunTimeCounter = ca_map_for_run_time_counter,
-                    ReloadStateForward   = self.reload_state_forward,
-                    RequiredRegisterSet  = self.required_register_set,
-                    Documentation        = self.doc, 
-                    dial_db              = self.dial_db,
-                    IndentationHandlingF = self.loopers.indentation_handler is not None)
 
     def implemented_f(self):
         """If the mode has incidences and/or patterns defined it is free to be 
