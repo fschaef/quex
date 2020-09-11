@@ -1,7 +1,7 @@
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
-from   quex.input.files.specifier.mode import Mode_PrepPrep     
+from   quex.input.files.specifier.mode import ModeParsed     
 from   quex.input.files.mode           import _parse_pattern_action_pair as parse_mode_element
 from   quex.input.files.core           import _parse_default_token_definition
 from   quex.input.code.base            import SourceRef
@@ -23,7 +23,7 @@ def test(Command, Txt):
     print() 
     expr     = "%s%s" % (Command, Txt)
     sh       = StringIO(expr)
-    new_mode = Mode_PrepPrep("UT_Mode", SourceRef.from_FileHandle(sh))
+    new_mode = ModeParsed("UT_Mode", SourceRef.from_FileHandle(sh))
     parse_mode_element(new_mode, sh)
     print(expr)
     print()

@@ -5,7 +5,7 @@
 import quex.input.regular_expression.core as     regular_expression
 import quex.input.files.mode_option       as     mode_option
 import quex.input.files.code_fragment     as     code_fragment
-from   quex.input.files.specifier.mode    import Mode_PrepPrep
+from   quex.input.files.specifier.mode    import ModeParsed
 from   quex.input.files.specifier.mode_db import ModeDb_Builder
 from   quex.input.code.core               import CodeUser
 from   quex.input.code.base               import SourceRef
@@ -33,7 +33,7 @@ from   collections import namedtuple
 
 def parse(fh, mode_prep_prep_db):
     """This function parses a mode description and enters it into the 
-    'blackboard.mode_prep_prep_db'. Modes are represented by Mode_PrepPrep
+    'blackboard.mode_prep_prep_db'. Modes are represented by ModeParsed
     objects.
     """
 
@@ -44,7 +44,7 @@ def parse(fh, mode_prep_prep_db):
     error.insight("Mode '%s'" % mode_name)
 
     # NOTE: constructor does register this mode in the mode_db
-    new_mode = Mode_PrepPrep(mode_name, SourceRef.from_FileHandle(fh))
+    new_mode = ModeParsed(mode_name, SourceRef.from_FileHandle(fh))
     if new_mode.name in mode_prep_prep_db:
         error.log("Mode '%s' has been defined twice.\n" % new_mode.name,
                   new_mode.sr, DontExitF=True)
@@ -69,15 +69,17 @@ def parse(fh, mode_prep_prep_db):
             error.log("End of file reached while parsing mode '%s'." % mode_name, fh, position)
         _parse_pattern_action_pair(new_mode, fh)
 
-def finalize_modes(ModePrepPrepDb):
+def finalize_modes(ModeParsedDb):
     assert not Setup.token_class_only_f
     assert not Setup.converter_only_f
-    assert ModePrepPrepDb
+    assert ModeParsedDb
 
-    builder = ModeDb_Builder(ModePrepPrepDb)
+    builder = ModeDb_Builder(ModeParsedDb)
     builder.collect_base_mode_information()
     builder.collect_and_prioritize_patterns()
     builder.finalize()
+
+    blackboard.initial_mode = _determine_initial_mode(builder.result)
 
     return builder.result
 
@@ -362,4 +364,21 @@ def _check_against_old_syntax_of_base_mode_definitions(fh, direct_base_mode_name
                   % (direct_base_mode_name_list[-1], dummy_identifier) + \
                   "(The comma separator is mandatory since quex 0.53.1)", fh)
     fh.seek(pos)
+
+def _determine_initial_mode(ModeDb):
+    if not blackboard.initial_mode.sr.is_void():
+        return blackboard.initial_mode
+
+    elif not ModeDb:
+        error.log("No mode that can be implemented--all modes <inheritable: only>.")
+
+    elif len(ModeDb) > 1:
+        some_mode = iter(ModeDb).next()
+        error.log("No initial mode defined via 'start' while more than one applicable mode exists.\n" + \
+                  "Use for example 'start = %s;' in the quex source file to define an initial mode." \
+                  % some_mode.name)
+
+    else:
+        one_and_only_mode = iter(ModeDb).next()
+        return CodeUser(one_and_only_mode.name, SourceReference=one_and_only_mode.sr)
 

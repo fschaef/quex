@@ -26,8 +26,8 @@ def do(file_list):
     if not file_list and not (Setup.token_class_only_f or Setup.converter_only_f): 
         error.log("No input files.")
 
-    mode_prep_prep_db = {} # mode name --> Mode_PrepPrep object
-    #                      # later: Mode_PrepPrep is transformed into Mode objects.
+    mode_prep_prep_db = {} # mode name --> ModeParsed object
+    #                      # later: ModeParsed is transformed into Mode objects.
 
     # If a foreign token-id file was presented even the standard token ids
     # must be defined there.

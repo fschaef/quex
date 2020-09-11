@@ -67,8 +67,8 @@ class Mode(BasicMode):
 
     Modes are developpe in three steps:
 
-        (i)   Parsing                                     --> Mode_PrepPrep
-        (ii)  Inheritance Handling of all Mode_PrepPrep-s --> Mode_Prep
+        (i)   Parsing                                     --> ModeParsed
+        (ii)  Inheritance Handling of all ModeParsed-s --> Mode_Prep
         (iii) Finalization of Mode_Prep                   --> Mode
 
     ____________________________________________________________________________

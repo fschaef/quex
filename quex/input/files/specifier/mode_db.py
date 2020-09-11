@@ -1,7 +1,7 @@
 import quex.input.regular_expression.core as     regular_expression
 import quex.input.files.mode_option       as     mode_option
 import quex.input.files.code_fragment     as     code_fragment
-from   quex.input.files.specifier.mode    import Mode_PrepPrep, Mode_Builder
+from   quex.input.files.specifier.mode    import ModeParsed, Mode_Builder
 import quex.input.files.consistency_check as     consistency_check
 from   quex.input.code.core               import CodeUser
 from   quex.input.code.base               import SourceRef
@@ -28,22 +28,22 @@ from   quex.blackboard import setup as Setup, \
 from   collections import namedtuple
 
 class ModeDb_Builder:
-    def __init__(self, ModePrepPrepDb):
+    def __init__(self, ModeParsedDb):
         assert not Setup.token_class_only_f
         assert not Setup.converter_only_f
-        assert ModePrepPrepDb
-        assert all(isinstance(x, Mode_PrepPrep) for x in ModePrepPrepDb.values())
+        assert ModeParsedDb
+        assert all(isinstance(x, ModeParsed) for x in ModeParsedDb.values())
 
-        _add_entry_exit_permissions_to_all_if_none_is_set(ModePrepPrepDb)
+        _add_entry_exit_permissions_to_all_if_none_is_set(ModeParsedDb)
 
-        self.builderList = [Mode_Builder(mode) for name, mode in ModePrepPrepDb.items()]
+        self.builderList = [Mode_Builder(mode) for name, mode in ModeParsedDb.items()]
 
-        _check_inheritance_relationships(ModePrepPrepDb)
-        self.base_class_sequence_db = _determine_base_mode_db(ModePrepPrepDb)
-        self.derived_mode_db        = _determine_derived_mode_name_db(ModePrepPrepDb)
+        _check_inheritance_relationships(ModeParsedDb)
+        self.base_class_sequence_db = _determine_base_mode_db(ModeParsedDb)
+        self.derived_mode_db        = _determine_derived_mode_name_db(ModeParsedDb)
 
     def collect_base_mode_information(self):
-        # (*) Mode_PrepPrep --> Mode_Prep
+        # (*) ModeParsed --> Mode_Prep
         #     * collection of options_db from base modes
         #     * collection of incidence_db from base modes
         #     * finalize all mentioned patterns in a mode
@@ -87,14 +87,14 @@ class ModeDb_Builder:
                            for builder in self.builderList)
 
 
-def _determine_derived_mode_name_db(ModePrepPrepDb):
+def _determine_derived_mode_name_db(ModeParsedDb):
     """RETURNS: 'derived_db'
 
            mode_name ---> list of all names of derived mode
     """
-    derived_db = dict((name, set([name])) for name in ModePrepPrepDb)
-    for name in ModePrepPrepDb:
-        base_mode_list = ModePrepPrepDb[name].direct_base_mode_name_list
+    derived_db = dict((name, set([name])) for name in ModeParsedDb)
+    for name in ModeParsedDb:
+        base_mode_list = ModeParsedDb[name].direct_base_mode_name_list
         for base_name in base_mode_list:
             derived_db[base_name].add(name)
 
@@ -113,38 +113,38 @@ def _determine_derived_mode_name_db(ModePrepPrepDb):
 
     return derived_db
 
-def _determine_base_mode_db(ModePrepPrepDb):
+def _determine_base_mode_db(ModeParsedDb):
     """RETURNS: 'base_mode_db'
 
             mode_name --> list of base modes (according to sequentialization)
     """
     result = {}
-    for mode_name in ModePrepPrepDb:
-        base_mode_name_sequence = _determine_base_mode_db_core(mode_name, ModePrepPrepDb)
-        result[mode_name] = [ModePrepPrepDb[m] for m in base_mode_name_sequence]
+    for mode_name in ModeParsedDb:
+        base_mode_name_sequence = _determine_base_mode_db_core(mode_name, ModeParsedDb)
+        result[mode_name] = [ModeParsedDb[m] for m in base_mode_name_sequence]
     return result
 
-def _add_entry_exit_permissions_to_all_if_none_is_set(ModePrepPrepDb):
+def _add_entry_exit_permissions_to_all_if_none_is_set(ModeParsedDb):
     """Entry/Exit Default Behavior:
 
     If no <entry: > or <exit: > tag is set, then every mode can enter every mode
     except for itself.
     """
     entry_exit_f = any(
-        mode.option_db.has("entry", "exit") for mode in ModePrepPrepDb.values()
+        mode.option_db.has("entry", "exit") for mode in ModeParsedDb.values()
     )
     if entry_exit_f: return
 
-    for mode in ModePrepPrepDb.values():
+    for mode in ModeParsedDb.values():
         all_but_this = [
-            name for name in ModePrepPrepDb if name != mode.name 
+            name for name in ModeParsedDb if name != mode.name 
         ]
         mode.option_db.enter("exit", all_but_this, SourceReference=-1, ModeName=mode.name)
         mode.option_db.enter("entry", all_but_this, SourceReference=-1, ModeName=mode.name)
         
     return
 
-def _determine_base_mode_db_core(ModeName, ModePrepPrepDb):
+def _determine_base_mode_db_core(ModeName, ModeParsedDb):
     """Determine the sequence of base modes. The type of sequencing determines
        also the pattern precedence. The 'deep first' scheme is chosen here. For
        example a mode hierarchie of
@@ -176,14 +176,14 @@ def _determine_base_mode_db_core(ModeName, ModePrepPrepDb):
 
         inheritance_path = node.inheritance_path + [node.mode_name]
         
-        mode = ModePrepPrepDb[node.mode_name]
+        mode = ModeParsedDb[node.mode_name]
         i    = result.index(node.mode_name)
         for name in reversed(mode.direct_base_mode_name_list):
-            error.verify_word_in_list(name, list(ModePrepPrepDb.keys()),
+            error.verify_word_in_list(name, list(ModeParsedDb.keys()),
                                       "Mode '%s' inherits mode '%s' which does not exist." \
                                       % (mode.name, name), mode.sr)
             if name in inheritance_path: 
-                _error_circular_inheritance(inheritance_path, ModePrepPrepDb)
+                _error_circular_inheritance(inheritance_path, ModeParsedDb)
             elif name not in result:
                 result.insert(i, name)
         worklist.extend(Node(name, inheritance_path) 
@@ -191,20 +191,20 @@ def _determine_base_mode_db_core(ModeName, ModePrepPrepDb):
 
     return result
 
-def _check_inheritance_relationships(ModePrepPrepDb):
-    for mode in ModePrepPrepDb.values():
-        mode_name_set = set(ModePrepPrepDb.keys())
+def _check_inheritance_relationships(ModeParsedDb):
+    for mode in ModeParsedDb.values():
+        mode_name_set = set(ModeParsedDb.keys())
         for mode_name in mode.direct_base_mode_name_list:
             if mode_name not in mode_name_set:
                 error.verify_word_in_list(mode_name, mode_name_set,
                           "mode '%s' inherits from a mode '%s'\nbut no such mode exists." % \
                           (mode.name, mode_name), mode.sr)
-            if ModePrepPrepDb[mode_name].option_db.value("inheritable") == "no":
+            if ModeParsedDb[mode_name].option_db.value("inheritable") == "no":
                 error.log("mode '%s' inherits mode '%s' which is not inheritable." % \
                           (mode.name, mode_name), mode.sr)
 
-def _error_circular_inheritance(InheritancePath, ModePrepPrepDb):
-    def sr(ModeName): return ModePrepPrepDb[ModeName].sr
+def _error_circular_inheritance(InheritancePath, ModeParsedDb):
+    def sr(ModeName): return ModeParsedDb[ModeName].sr
     name0     = InheritancePath[-1]
     msg       = "circular inheritance detected:\n"
     msg      += "mode '%s'\n" % name0

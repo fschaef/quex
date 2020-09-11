@@ -161,7 +161,7 @@ class OptionDB(dict):
     def enter(self, Name, Value, SourceReference, ModeName):
         """Enters a new definition of a mode option as it comes from the parser.
         At this point, it is assumed that the OptionDB belongs to one single
-        Mode_PrepPrep and not to a base-mode accumulated Mode. Thus, one
+        ModeParsed and not to a base-mode accumulated Mode. Thus, one
         option can only be set once, otherwise an error is notified.
         """
         global mode_option_info_db
@@ -184,7 +184,7 @@ class OptionDB(dict):
 
     @typed(Setting=(None, OptionSetting))
     def __enter_setting(self, Name, Setting):
-        """During building of a Mode_PrepPrep. Enters a OptionSetting safely into the 
+        """During building of a ModeParsed. Enters a OptionSetting safely into the 
         OptionDB. It checks whether it is already present.
         """
         info = mode_option_info_db[Name]

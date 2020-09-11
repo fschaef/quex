@@ -47,7 +47,7 @@ class Mode_Builder:
         return self.__product_Mode
 
     def collect_base_mode_information(self, BaseModeSequence, DerivedModeNameDb):
-        """REQUIRES: All Mode_PrepPrep-s have been defined.
+        """REQUIRES: All ModeParsed-s have been defined.
            TASK:     Collect loopers, options, and incidence_db from base
                      mode list.
                      Finalize all patterns and loopers!
@@ -257,14 +257,14 @@ class ModeDocumentation:
         return "".join(txt)
 
 #-----------------------------------------------------------------------------------------
-# Mode_PrepPrep/Mode Objects:
+# ModeParsed/Mode Objects:
 #
-# During parsing 'Mode_PrepPrep' objects are generated. Once parsing is over, 
+# During parsing 'ModeParsed' objects are generated. Once parsing is over, 
 # the descriptions are translated into 'real' mode objects where code can be generated
 # from. All matters of inheritance and pattern resolution are handled in the
 # transition from description to real mode.
 #-----------------------------------------------------------------------------------------
-class Mode_PrepPrep:
+class ModeParsed:
     """Mode description delivered directly from the parser.
     ______________________________________________________________________________
     MAIN MEMBERS:
@@ -319,7 +319,7 @@ class Mode_PrepPrep:
                  "deletion_info_list")
 
     def __init__(self, Name, SourceReference):
-        # Register Mode_PrepPrep at the mode database
+        # Register ModeParsed at the mode database
         self.name  = Name
         self.sr    = SourceReference
 

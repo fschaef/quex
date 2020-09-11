@@ -62,7 +62,7 @@ def _parse_modes_and_more(InputFileList):
         else:
              error.log("Missing mode definition in input files.")
         
-    # Finalization of Mode_PrepPrep --> Mode
+    # Finalization of ModeParsed --> Mode
     # requires consideration of inheritance and transition rules.
     return mode.finalize_modes(mode_prep_prep_db)
 

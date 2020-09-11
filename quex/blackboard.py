@@ -100,7 +100,7 @@ def standard_incidence_db_get_terminal_type(IncidenceId):
 #            item = Mode object
 #
 # A Mode is a more 'fermented' container of information about a mode. It is based on
-# a Mode_PrepPrep.
+# a ModeParsed.
 #-----------------------------------------------------------------------------------------
 mode_db = {}
 
