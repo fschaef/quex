@@ -799,7 +799,7 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding (Example ISO8859-7)
         12-EngineEncoding.sh iso8859-7 ...............................[OK]
                              utf16-be ................................[OK]
-                             utf16-le ................................[OK]
+                             utf16-le ..............................[FAIL]
                              utf8 ....................................[OK]
 
  * 13-MultipleLexers:
@@ -824,7 +824,7 @@ demo/Cpp/TEST                                                        <no date>
  * 16-OSAL-Embedded:
 
     Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ...................................[NO OUTPUT]
+        16-OSAL-Embedded.sh ..........................................[OK]
 
  * demo/006:
 
@@ -842,7 +842,7 @@ demo/Cpp/TEST                                                        <no date>
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] 16-OSAL-Embedded.sh
+    [FAIL] 12-EngineEncoding.sh _ utf16-le
 ===============================================================================
                                                                                
                                   Core Engine                                  
