@@ -6,9 +6,6 @@ from   quex.input.regular_expression.pattern             import Pattern_Prep
 from   quex.input.files.mode_option                      import OptionDB
 from   quex.input.code.core                              import CodeUser
 from   quex.input.code.base                              import SourceRef
-import quex.engine.state_machine.algebra.is_disjoint     as     is_disjoint
-import quex.engine.state_machine.check.outrun            as     outrun_checker
-import quex.engine.state_machine.check.superset          as     superset_check
 from   quex.engine.analyzer.door_id_address_label        import DialDB
 from   quex.engine.analyzer.terminal.factory             import TerminalFactory
 import quex.engine.analyzer.engine_supply_factory        as     engine
@@ -431,76 +428,6 @@ class Mode_Prep:
         for i, high in enumerate(self.pattern_list):
             for low in islice(self.pattern_list, i+1, None):
                 yield high, low
-
-    def check_special_incidence_outrun(self, ErrorCode):
-        for high, low in self.unique_pattern_pair_iterable():
-            if     high.pattern_string() not in Mode_Prep.focus \
-               and low.pattern_string()  not in Mode_Prep.focus: 
-                continue
-            
-            elif not outrun_checker.do(high.sm, low.sm):                  
-                continue
-
-            error.log_consistency_issue(high, low, ExitF=False, 
-                            ThisComment  = "has higher precedence but",
-                            ThatComment  = "may outrun it",
-                            SuppressCode = ErrorCode)
-                                 
-    def check_higher_priority_matches_subset(self, ErrorCode):
-        """Checks whether a higher prioritized pattern matches a common subset
-           of the ReferenceSM. For special patterns of skipper, etc. this would
-           be highly confusing.
-        """
-        global special_pattern_list
-        for high, low in self.unique_pattern_pair_iterable():
-            if     high.pattern_string() not in Mode_Prep.focus \
-               and low.pattern_string() not in Mode_Prep.focus: continue
-
-            if not superset_check.do(high.sm, low.sm):             
-                continue
-
-            error.log_consistency_issue(high, low, ExitF=True, 
-                            ThisComment  = "has higher precedence and",
-                            ThatComment  = "matches a subset of",
-                            SuppressCode = ErrorCode)
-
-    def check_dominated_pattern(self, ErrorCode):
-        for high, low in self.unique_pattern_pair_iterable():
-            # 'low' comes after 'high' => 'i' has precedence
-            # Check for domination.
-            if superset_check.do(high, low):
-                error.log_consistency_issue(high, low, 
-                                ThisComment  = "matches a superset of what is matched by",
-                                EndComment   = "The former has precedence and the latter can never match.",
-                                ExitF        = True, 
-                                SuppressCode = ErrorCode)
-
-    def check_match_same(self, ErrorCode):
-        """Special patterns shall never match on some common lexemes."""
-        for high, low in self.unique_pattern_pair_iterable():
-            if     high.pattern_string() not in Mode_Prep.focus \
-               and low.pattern_string() not in Mode_Prep.focus: continue
-
-            # A superset of B, or B superset of A => there are common matches.
-            if is_disjoint.do(high.sm, low.sm): continue
-
-            # The 'match what remains' is exempted from check.
-            if high.pattern_string() == "." or low.pattern_string() == ".":
-                continue
-
-            error.log_consistency_issue(high, low, 
-                            ThisComment  = "matches on some common lexemes as",
-                            ThatComment  = "",
-                            ExitF        = True,
-                            SuppressCode = ErrorCode)
-
-    def check_low_priority_outruns_high_priority_pattern(self):
-        """Warn when low priority patterns may outrun high priority patterns.
-        Assume that the pattern list is sorted by priority!
-        """
-        for high, low in self.unique_pattern_pair_iterable():
-            if outrun_checker.do(high.sm, low.sm):
-                error.log_consistency_issue(low, high, ExitF=False, ThisComment="may outrun")
 
 PatternRepriorization = namedtuple("PatternRepriorization", ("pattern", "new_pattern_index", "sr"))
 PatternDeletion       = namedtuple("PatternDeletion",       ("pattern", "pattern_index",     "sr"))

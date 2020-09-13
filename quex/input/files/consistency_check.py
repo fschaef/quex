@@ -3,6 +3,9 @@
 #_______________________________________________________________________________
 from   quex.input.files.specifier.mode import Mode_Prep
 from   quex.input.setup                import NotificationDB
+import quex.engine.state_machine.check.superset          as     superset_check
+import quex.engine.state_machine.algebra.is_disjoint     as     is_disjoint
+import quex.engine.state_machine.check.outrun            as     outrun_checker
 import quex.engine.misc.error          as     error
 from   quex.engine.misc.tools          import typed
 import quex.blackboard                 as     blackboard
@@ -88,25 +91,95 @@ def do(ModePrepList):
     for mode in ModePrepList:
         # (*) [Optional] Warnings on Outrun
         if Setup.warning_on_outrun_f:
-             mode.check_low_priority_outruns_high_priority_pattern()
+             _check_low_priority_outruns_high_priority_pattern(mode)
 
         # (*) Special Patterns shall not match on same lexemes
         if NotificationDB.error_on_special_pattern_same not in Setup.suppressed_notification_list:
-            mode.check_match_same(NotificationDB.error_on_special_pattern_same)
+            _check_match_same(mode, NotificationDB.error_on_special_pattern_same)
 
         # (*) Special Patterns (skip, indentation, etc.) 
         #     shall not be outrun by another pattern.
         if NotificationDB.error_on_special_pattern_outrun not in Setup.suppressed_notification_list:
-            mode.check_special_incidence_outrun(NotificationDB.error_on_special_pattern_outrun)
+            _check_special_incidence_outrun(mode, NotificationDB.error_on_special_pattern_outrun)
 
         # (*) Special Patterns shall not have common matches with patterns
         #     of higher precedence.
         if NotificationDB.error_on_special_pattern_subset not in Setup.suppressed_notification_list:
-            mode.check_higher_priority_matches_subset(NotificationDB.error_on_special_pattern_subset)
+            _check_higher_priority_matches_subset(mode, NotificationDB.error_on_special_pattern_subset)
 
         # (*) Check for dominated patterns
         if NotificationDB.error_on_dominated_pattern not in Setup.suppressed_notification_list:
-            mode.check_dominated_pattern(NotificationDB.error_on_dominated_pattern)
+            _check_dominated_pattern(mode, NotificationDB.error_on_dominated_pattern)
+
+def _check_special_incidence_outrun(mode, ErrorCode):
+    for high, low in mode.unique_pattern_pair_iterable():
+        if     high.pattern_string() not in Mode_Prep.focus \
+           and low.pattern_string()  not in Mode_Prep.focus: 
+            continue
+        
+        elif not outrun_checker.do(high.sm, low.sm):                  
+            continue
+
+        error.log_consistency_issue(high, low, ExitF=False, 
+                        ThisComment  = "has higher precedence but",
+                        ThatComment  = "may outrun it",
+                        SuppressCode = ErrorCode)
+                             
+def _check_higher_priority_matches_subset(mode, ErrorCode):
+    """Checks whether a higher prioritized pattern matches a common subset
+       of the ReferenceSM. For special patterns of skipper, etc. this would
+       be highly confusing.
+    """
+    global special_pattern_list
+    for high, low in mode.unique_pattern_pair_iterable():
+        if     high.pattern_string() not in Mode_Prep.focus \
+           and low.pattern_string() not in Mode_Prep.focus: continue
+
+        if not superset_check.do(high.sm, low.sm):             
+            continue
+
+        error.log_consistency_issue(high, low, ExitF=True, 
+                        ThisComment  = "has higher precedence and",
+                        ThatComment  = "matches a subset of",
+                        SuppressCode = ErrorCode)
+
+def _check_dominated_pattern(mode, ErrorCode):
+    for high, low in mode.unique_pattern_pair_iterable():
+        # 'low' comes after 'high' => 'i' has precedence
+        # Check for domination.
+        if superset_check.do(high, low):
+            error.log_consistency_issue(high, low, 
+                            ThisComment  = "matches a superset of what is matched by",
+                            EndComment   = "The former has precedence and the latter can never match.",
+                            ExitF        = True, 
+                            SuppressCode = ErrorCode)
+
+def _check_match_same(mode, ErrorCode):
+    """Special patterns shall never match on some common lexemes."""
+    for high, low in mode.unique_pattern_pair_iterable():
+        if     high.pattern_string() not in Mode_Prep.focus \
+           and low.pattern_string() not in Mode_Prep.focus: continue
+
+        # A superset of B, or B superset of A => there are common matches.
+        if is_disjoint.do(high.sm, low.sm): continue
+
+        # The 'match what remains' is exempted from check.
+        if high.pattern_string() == "." or low.pattern_string() == ".":
+            continue
+
+        error.log_consistency_issue(high, low, 
+                        ThisComment  = "matches on some common lexemes as",
+                        ThatComment  = "",
+                        ExitF        = True,
+                        SuppressCode = ErrorCode)
+
+def _check_low_priority_outruns_high_priority_pattern(mode):
+    """Warn when low priority patterns may outrun high priority patterns.
+    Assume that the pattern list is sorted by priority!
+    """
+    for high, low in mode.unique_pattern_pair_iterable():
+        if outrun_checker.do(high.sm, low.sm):
+            error.log_consistency_issue(low, high, ExitF=False, ThisComment="may outrun")
 
 def __start_mode(implemented_mode_name_list, mode_name_list):
     """If more then one mode is defined, then that requires an explicit 

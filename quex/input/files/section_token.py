@@ -102,21 +102,3 @@ def do(fh, NamesOnlyF=False):
     else:
         return # Changes are applied to 'token_db.token_id_db'
 
-def _parse_default_token_definition(mode_prep_prep_db):
-    sub_fh = Lng.open_template_fh(Lng.token_default_file())
-    parse_section(sub_fh, mode_prep_prep_db, CustomizedTokenTypeF=False)
-    sub_fh.close()
-    token_type.command_line_settings_overwrite(CustomizedTokenTypeF=False)
-
-def _token_consistency_check():
-    if not token_db.token_repetition_token_id_list: 
-        return
-    elif token_db.support_repetition():
-        return
-
-    hint = ""
-    if Setup.extern_token_class_file:
-        hint = " (possibly specify '--token-repetition-n-member-name')"
-    error.log("Token with option '\\repeatable' defined, but current token class does not\n"
-              "support implicit token repetition%s." % hint, token_db.token_repetition_source_reference_example)
-
