@@ -42,6 +42,17 @@ class ModeDb_Builder:
         self.base_class_sequence_db = _determine_base_mode_db(ModeParsedDb)
         self.derived_mode_db        = _determine_derived_mode_name_db(ModeParsedDb)
 
+    @staticmethod
+    def do(ModeParsedDb):
+        builder = ModeDb_Builder(ModeParsedDb)
+        builder.collect_base_mode_information()
+        builder.collect_and_prioritize_patterns()
+        builder.finalize()
+
+        blackboard.initial_mode = _determine_initial_mode(builder.result)
+
+        return builder.result
+
     def collect_base_mode_information(self):
         # (*) ModeParsed --> Mode_Prep
         #     * collection of options_db from base modes

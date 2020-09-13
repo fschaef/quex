@@ -8,6 +8,7 @@ import quex.input.files.mode                     as     mode
 from   quex.engine.misc.tools                    import flatten
 import quex.engine.misc.error                    as     error
 from   quex.engine.misc.file_operations          import write_safely_and_close
+from   quex.input.files.specifier.mode_db        import ModeDb_Builder
 #
 import quex.output.core.engine                   as     engine_generator
 import quex.output.analyzer.core                 as     analyzer_class
@@ -43,7 +44,7 @@ def do():
                       "generation mode.")
         mode_db = None
     else:
-        mode_db = _parse_modes_and_more(Setup.input_mode_files)
+        mode_db = _parse_modes_and_build(Setup.input_mode_files)
 
     blackboard.mode_db = mode_db # Announce!
 
@@ -54,7 +55,7 @@ def do():
         _generate(mode_db)
         _show_name_spaces()
 
-def _parse_modes_and_more(InputFileList):
+def _parse_modes_and_build(InputFileList):
     mode_prep_prep_db = quex_file_parser.do(InputFileList)
     if not mode_prep_prep_db: 
         if blackboard.dfa_command_executed_f: 
@@ -62,9 +63,7 @@ def _parse_modes_and_more(InputFileList):
         else:
              error.log("Missing mode definition in input files.")
         
-    # Finalization of ModeParsed --> Mode
-    # requires consideration of inheritance and transition rules.
-    return mode.finalize_modes(mode_prep_prep_db)
+    return ModeDb_Builder.do(mode_prep_prep_db)
 
 def _configure_output_directory():
     if os.path.isfile(Setup.output_directory):
@@ -112,7 +111,7 @@ def _generate(mode_db):
         return
 
 def do_plot():
-    mode_db = _parse_modes_and_more(Setup.input_mode_files)
+    mode_db = _parse_modes_and_build(Setup.input_mode_files)
 
     for m in mode_db.values():        
         plotter = grapviz_generator.Generator(m)

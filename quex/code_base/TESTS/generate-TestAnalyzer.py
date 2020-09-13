@@ -9,6 +9,7 @@ sys.path.insert(0, os.environ["QUEX_PATH"])
 import quex.input.command_line.core              as command_line
 import quex.input.files.mode                     as mode
 import quex.input.files.core                     as quex_file_parser
+from   quex.input.files.specifier.mode_db        import ModeDb_Builder
 import quex.output.analyzer.core                 as analyzer_class
 import quex.output.analyzer.adapt                as adapt
 import quex.output.languages.cpp.templates       as templates
@@ -45,8 +46,7 @@ def code(Language):
                      "--debug-QUEX_TYPE_LEXATOM_EXT", 
                      "--config-by-macros"])
     mode_prep_prep_db = quex_file_parser.do(Setup.input_mode_files)
-    mode_db = mode.finalize_modes(mode_prep_prep_db)
-
+    mode_db = ModeDb_Builder.do(mode_prep_prep_db)
 
     core._generate(mode_db)
 

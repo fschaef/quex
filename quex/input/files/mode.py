@@ -69,20 +69,6 @@ def parse(fh, mode_prep_prep_db):
             error.log("End of file reached while parsing mode '%s'." % mode_name, fh, position)
         _parse_pattern_action_pair(new_mode, fh)
 
-def finalize_modes(ModeParsedDb):
-    assert not Setup.token_class_only_f
-    assert not Setup.converter_only_f
-    assert ModeParsedDb
-
-    builder = ModeDb_Builder(ModeParsedDb)
-    builder.collect_base_mode_information()
-    builder.collect_and_prioritize_patterns()
-    builder.finalize()
-
-    blackboard.initial_mode = _determine_initial_mode(builder.result)
-
-    return builder.result
-
 def _parse_base_mode_list(fh):
     """RETURNS: List of names of direct base modes.
 
