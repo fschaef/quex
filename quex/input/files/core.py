@@ -53,8 +53,7 @@ def do(file_list):
 
     _token_consistency_check()
 
-    if mode_prep_prep_db: return mode_prep_prep_db 
-    else:                 return dict()
+    return mode_prep_prep_db
 
 def parse_section(fh, mode_prep_prep_db, CustomizedTokenTypeF=True):
     position = fh.tell()
