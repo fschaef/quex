@@ -85,13 +85,13 @@ class Mode_Builder:
         mp.base_mode_sequence = [ 
             mode_prep_db[name] for name in mp.base_mode_name_sequence 
         ]
-        mp.reload_state_forward = ReloadState(EngineType=engine.FORWARD, 
-                                              dial_db=mp.dial_db)
-        mp.pattern_list,                \
-        mp.terminal_db,                 \
-        mp.extra_analyzer_list,         \
-        mp.run_time_counter_required_f, \
-        mp.required_register_set        = self.__setup_matching_configuration(mp)
+        self.reload_state_forward = ReloadState(EngineType=engine.FORWARD, 
+                                                dial_db=mp.dial_db)
+        mp.pattern_list,                  \
+        mp.terminal_db,                   \
+        self.extra_analyzer_list,         \
+        self.run_time_counter_required_f, \
+        self.required_register_set        = self.__setup_matching_configuration(mp)
 
     def finalize(self, ModePrepDb):
         """REQUIRES: Patterns from base modes have been collected.
@@ -102,24 +102,24 @@ class Mode_Builder:
         def filter_implemented(L):
             return [m for m in L if ModePrepDb[m].implemented_f()]
 
-        mp.doc = ModeDocumentation(mp.doc_history_deletion,
-                                     mp.doc_history_reprioritization,
-                                     filter_implemented(mp.entry_mode_name_list),
-                                     filter_implemented(mp.exit_mode_name_list),
-                                     filter_implemented(mp.base_mode_name_sequence))
+        doc = ModeDocumentation(mp.doc_history_deletion,
+                                mp.doc_history_reprioritization,
+                                filter_implemented(mp.entry_mode_name_list),
+                                filter_implemented(mp.exit_mode_name_list),
+                                filter_implemented(mp.base_mode_name_sequence))
 
-        if not mp.run_time_counter_required_f:
+        if not self.run_time_counter_required_f:
             ca_map_for_run_time_counter = None
         else:
             ca_map_for_run_time_counter = mp.ca_map
 
-        self.__product_Mode = Mode(mp.name, mp.sr, 
-                    mp.pattern_list, mp.terminal_db, mp.extra_analyzer_list, 
+        self.__product_Mode = Mode(mp.name, mp.sr, mp.pattern_list, 
+                    mp.terminal_db, self.extra_analyzer_list, 
                     mp.incidence_db,
                     CaMap4RunTimeCounter = ca_map_for_run_time_counter,
-                    ReloadStateForward   = mp.reload_state_forward,
-                    RequiredRegisterSet  = mp.required_register_set,
-                    Documentation        = mp.doc, 
+                    ReloadStateForward   = self.reload_state_forward,
+                    RequiredRegisterSet  = self.required_register_set,
+                    Documentation        = doc, 
                     dial_db              = mp.dial_db,
                     IndentationHandlingF = mp.loopers.indentation_handler is not None)
 
@@ -148,12 +148,12 @@ class Mode_Builder:
         # PPT and Extra Terminals from skippers, and indentation handlers
         #
         # PPT from loopers (skip, skip-range, indentation)
-        ppt_list.collect_loopers(mp.loopers, mp.ca_map, 
-                                 mp.reload_state_forward) 
+        ppt_list.collect_loopers(mp.loopers, mp.ca_map, self.reload_state_forward) 
 
-        mp.doc_history_deletion,        \
-        mp.doc_history_reprioritization = \
-                       ppt_list.delete_and_reprioritize(mp.base_mode_sequence)
+        ppt_list.delete_and_reprioritize(mp.base_mode_sequence)
+
+        mp.doc_history_deletion         = ppt_list.history_deletion
+        mp.doc_history_reprioritization = ppt_list.history_reprioritization
 
         return ppt_list.finalize_pattern_list(), \
                ppt_list.finalize_terminal_db(mp.incidence_db), \

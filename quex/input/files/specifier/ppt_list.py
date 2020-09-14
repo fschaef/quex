@@ -169,11 +169,13 @@ class PPT_List(list):
         self._assert_incidence_id_consistency([p.incidence_id for dummy, p, t in self])
         #________________
 
-        if not self: return [], []
+        self.history_deletion = []
+        self.history_reprioritization = []
+        if not self: return 
 
         # Delete and reprioritize
-        history_deletion         = self._pattern_deletion(BaseModeSequence) 
-        history_reprioritization = self._pattern_reprioritization(BaseModeSequence) 
+        self.history_deletion         = self._pattern_deletion(BaseModeSequence) 
+        self.history_reprioritization = self._pattern_reprioritization(BaseModeSequence) 
 
         self._adapt_pattern_id_to_priority(self)
 
@@ -181,8 +183,6 @@ class PPT_List(list):
         assert all(p.incidence_id == t.incidence_id() for dummy, p, t in self)
         self._assert_incidence_id_consistency([p.incidence_id for dummy, p, t in self])
         #________________
-
-        return history_deletion, history_reprioritization
 
     @staticmethod
     def _adapt_pattern_id_to_priority(ppt_list):

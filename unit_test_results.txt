@@ -19,7 +19,7 @@ TEST                                                                 <no date>
     3025173 0.49.2 Custom Token struct for quex
         bug-3025173.sh ...............................................[OK]
     3032877 -b, --buffer-element-size enhancement
-        feature-3032877.sh codec ...............................[TIME_OUT]
+        feature-3032877.sh codec .....................................[OK]
                            normal ....................................[OK]
 
  * attardi:
@@ -504,12 +504,10 @@ TEST                                                                 <no date>
 
     2974074 0.48.1 union modifies its arguments
         bug-2974074.sh ...............................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] feature-3032877.sh _ codec
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                    Testing the Consistency of the Demo-Tests                   
@@ -537,16 +535,19 @@ demo/TEST                                                            <no date>
                               08-DeletionAndPriorityMark .............[OK]
                               09-WithBisonParser .....................[OK]
                               10-SocketsAndTerminal ..................[OK]
-                              11-ManualBufferFilling .................[OK]
+                              11-ManualBufferFilling ...........[TIME_OUT]
                               12-EngineEncoding ......................[OK]
                               13-MultipleLexers ......................[OK]
                               14-MultipleLexersSameToken .............[OK]
-                              15-FuzzyMatch ..........................[OK]
+                              15-FuzzyMatch ....................[TIME_OUT]
                               16-OSAL-Embedded .......................[OK]
-                                                                    ___  _  _  
-                                                                   / _ \| |/ ) 
-                                                                  ( (_) | _ <  
-                                                                   \___/|_|\_) 
+                                                           ___   _    _   _    
+                                                          |  _| / \  | | | |   
+                                                          | |_|/ - \ | | | |_  
+                                                          |_|  |_|_| |_| |___| 
+-------------------------------------------------------------------------------
+    [FAIL] same-build-results.sh _ 11-ManualBufferFilling
+                               \__ 15-FuzzyMatch
 ===============================================================================
                                                                                
                                   Demos for C                                  
@@ -569,156 +570,6 @@ demo/C/TEST                                                          <no date>
     Multiple Modes, Mode Transitions
         02-ModesAndStuff.sh asserts ..................................[OK]
                             no-asserts ...............................[OK]
-
- * 03-Indentation:
-
-    Off-side rule
-        03-Indentation.sh asserts ....................................[OK]
-                          no-asserts .................................[OK]
-    Off-side rule (second case)
-        03-Indentation-2.sh asserts ............................[TIME_OUT]
-                            no-asserts ...............................[OK]
-
- * 04-ConvertersAndBOM:
-
-    Analysis with GNU IConv Converter (asserts active)
-        04-ConvertersAndBOM.sh BPC=2 .................................[OK]
-                               BPC=4 .................................[OK]
-                               BPC=wchar_t ...........................[OK]
-    Analysis with GNU IConv Converter (no asserts)
-        04-ConvertersAndBOM-no-asserts.sh BPC=2 ......................[OK]
-                                          BPC=4 ......................[OK]
-                                          BPC=wchar_t ................[OK]
-    Analysis with IBM's ICU Converter (asserts)
-        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
-                                   BPC=4 .............................[OK]
-                                   BPC=wchar_t .......................[OK]
-
- * 04-ConvertersAndBOM-bom:
-
-    Lexer with converter that detects BOM
-        04-ConvertersAndBOM-bom.sh EBCDIC ............................[OK]
-                                   UTF16BE ...........................[OK]
-                                   UTF7 ..............................[OK]
-                                   UTF8 ..............................[OK]
-                                   Without ...........................[OK]
-
- * 05-LexerForC:
-
-    A C-Lexical Analyser
-        05-LexerForC.sh DEBUG ........................................[OK]
-                        NDEBUG .......................................[OK]
-
- * 06-Include:
-
-    From within reception lexer (very simple)
-        06-Include-2.sh deep .........................................[OK]
-                        shallow ......................................[OK]
-    From within reception loop (complicated)
-        06-Include.sh deep ...........................................[OK]
-                      shallow ........................................[OK]
-
- * 08-DeletionAndPriorityMark:
-
-    Priorization
-        08-DeletionAndPriorityMark.sh ................................[OK]
-
- * 09-WithBisonParser:
-
-    Linking Lexical Analysis to Bison Parser
-        09-WithBisonParser.sh asserts ................................[OK]
-                              no-asserts .............................[OK]
-
- * 10-SocketsAndTerminal:
-
-    Lexers on pipes, sockets, and the command line.
-        10-SocketsAndTerminal.sh command-line ........................[OK]
-                                 command-line-utf8 ...................[OK]
-                                 socket ..............................[OK]
-                                 socket-utf8 .........................[OK]
-                                 stdin ...............................[OK]
-                                 stdin-utf8 ..........................[OK]
-
- * 11-ManualBufferFilling:
-
-    Manual Buffer Filling (w/o Converter)
-        11-ManualBufferFilling.sh feeder-converter ...................[OK]
-                                  feeder-plain .......................[OK]
-                                  gavager-converter ..................[OK]
-                                  gavager-plain ......................[OK]
-                                  point-plain ........................[OK]
-
- * 12-EngineEncoding:
-
-    Engine Encoding (Example ISO8859-7)
-        12-EngineEncoding.sh iso8859-7 ...............................[OK]
-                             utf16-be ................................[OK]
-                             utf16-le ................................[OK]
-                             utf8 ....................................[OK]
-
- * 13-MultipleLexers:
-
-    Single Application/Multiple Lexical Analyzers
-        13-MultipleLexers.sh asserts .................................[OK]
-                             no-asserts ..............................[OK]
-
- * 14-MultipleLexersSameToken:
-
-    Multiple Lexical Analyzers -- shared token
-        14-MultipleLexersSameToken.sh asserts ........................[OK]
-                                      no-asserts .....................[OK]
-
- * 15-FuzzyMatch:
-
-    Fuzzy match with Levenshtein and Pseudo-Damerau
-        15-FuzzyMatch.sh dna_statistics ..............................[OK]
-                         spelling ....................................[OK]
-                         vowel_tolerance .............................[OK]
-
- * 16-OSAL-Embedded:
-
-    Lexical analysis in an OSAL environment
-        16-OSAL-Embedded.sh ..........................................[OK]
-
- * demo/006:
-
-    Pseudo Ambiguous Post Conditions
-        07-TrailingPostContext.sh asserts ............................[OK]
-                                  no-asserts .........................[OK]
-
- * demo/011b:
-
-    Engine Encoding UTF16
-        12-EngineEncoding-2nd.sh BE ..................................[OK]
-                                 LE ..................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] 03-Indentation-2.sh _ asserts
-===============================================================================
-                                                                               
-                                 Demos for Cpp                                 
-                                                                               
-demo/Cpp/TEST                                                        <no date>
--------------------------------------------------------------------------------
- * 00-Minimalist
-        00-Minimalist.sh .............................................[OK]
- * No references to C demos
-        no-references-to-c.sh ........................................[OK]
-
- * 01-Trivial:
-
-    Single Mode Example
-        01-Trivial.sh asserts ........................................[OK]
-                      no-asserts .....................................[OK]
-
- * 02-ModesAndStuff:
-
-    Multiple Modes, Mode Transitions
-        02-ModesAndStuff.sh asserts ..................................[OK]
-                            no-asserts .........................[TIME_OUT]
 
  * 03-Indentation:
 
@@ -841,12 +692,160 @@ demo/Cpp/TEST                                                        <no date>
     Engine Encoding UTF16
         12-EngineEncoding-2nd.sh BE ..................................[OK]
                                  LE ..................................[OK]
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
+===============================================================================
+                                                                               
+                                 Demos for Cpp                                 
+                                                                               
+demo/Cpp/TEST                                                        <no date>
+-------------------------------------------------------------------------------
+ * 00-Minimalist
+        00-Minimalist.sh .............................................[OK]
+ * No references to C demos
+        no-references-to-c.sh ........................................[OK]
+
+ * 01-Trivial:
+
+    Single Mode Example
+        01-Trivial.sh asserts ........................................[OK]
+                      no-asserts .....................................[OK]
+
+ * 02-ModesAndStuff:
+
+    Multiple Modes, Mode Transitions
+        02-ModesAndStuff.sh asserts ..................................[OK]
+                            no-asserts ...............................[OK]
+
+ * 03-Indentation:
+
+    Off-side rule
+        03-Indentation.sh asserts ....................................[OK]
+                          no-asserts .................................[OK]
+    Off-side rule (second case)
+        03-Indentation-2.sh asserts ..................................[OK]
+                            no-asserts ...............................[OK]
+
+ * 04-ConvertersAndBOM:
+
+    Analysis with GNU IConv Converter (asserts active)
+        04-ConvertersAndBOM.sh BPC=2 .................................[OK]
+                               BPC=4 .................................[OK]
+                               BPC=wchar_t ...........................[OK]
+    Analysis with GNU IConv Converter (no asserts)
+        04-ConvertersAndBOM-no-asserts.sh BPC=2 ......................[OK]
+                                          BPC=4 ......................[OK]
+                                          BPC=wchar_t ................[OK]
+    Analysis with IBM's ICU Converter (asserts)
+        04-ConvertersAndBOM-icu.sh BPC=2 .............................[OK]
+                                   BPC=4 .............................[OK]
+                                   BPC=wchar_t .......................[OK]
+
+ * 04-ConvertersAndBOM-bom:
+
+    Lexer with converter that detects BOM
+        04-ConvertersAndBOM-bom.sh EBCDIC ............................[OK]
+                                   UTF16BE ...........................[OK]
+                                   UTF7 ..............................[OK]
+                                   UTF8 ..............................[OK]
+                                   Without ...........................[OK]
+
+ * 05-LexerForC:
+
+    A C-Lexical Analyser
+        05-LexerForC.sh DEBUG ........................................[OK]
+                        NDEBUG .......................................[OK]
+
+ * 06-Include:
+
+    From within reception lexer (very simple)
+        06-Include-2.sh deep .........................................[OK]
+                        shallow ......................................[OK]
+    From within reception loop (complicated)
+        06-Include.sh deep ...........................................[OK]
+                      shallow ........................................[OK]
+
+ * 08-DeletionAndPriorityMark:
+
+    Priorization
+        08-DeletionAndPriorityMark.sh ................................[OK]
+
+ * 09-WithBisonParser:
+
+    Linking Lexical Analysis to Bison Parser
+        09-WithBisonParser.sh asserts ................................[OK]
+                              no-asserts .............................[OK]
+
+ * 10-SocketsAndTerminal:
+
+    Lexers on pipes, sockets, and the command line.
+        10-SocketsAndTerminal.sh command-line ........................[OK]
+                                 command-line-utf8 ...................[OK]
+                                 socket ..............................[OK]
+                                 socket-utf8 .........................[OK]
+                                 stdin ...............................[OK]
+                                 stdin-utf8 ..........................[OK]
+
+ * 11-ManualBufferFilling:
+
+    Manual Buffer Filling (w/o Converter)
+        11-ManualBufferFilling.sh feeder-converter ...................[OK]
+                                  feeder-plain .......................[OK]
+                                  gavager-converter ..................[OK]
+                                  gavager-plain ......................[OK]
+                                  point-plain ........................[OK]
+
+ * 12-EngineEncoding:
+
+    Engine Encoding (Example ISO8859-7)
+        12-EngineEncoding.sh iso8859-7 ...............................[OK]
+                             utf16-be ................................[OK]
+                             utf16-le ................................[OK]
+                             utf8 ....................................[OK]
+
+ * 13-MultipleLexers:
+
+    Single Application/Multiple Lexical Analyzers
+        13-MultipleLexers.sh asserts .................................[OK]
+                             no-asserts ..............................[OK]
+
+ * 14-MultipleLexersSameToken:
+
+    Multiple Lexical Analyzers -- shared token
+        14-MultipleLexersSameToken.sh asserts ........................[OK]
+                                      no-asserts .....................[OK]
+
+ * 15-FuzzyMatch:
+
+    Fuzzy match with Levenshtein and Pseudo-Damerau
+        15-FuzzyMatch.sh dna_statistics ..............................[OK]
+                         spelling ....................................[OK]
+                         vowel_tolerance .............................[OK]
+
+ * 16-OSAL-Embedded:
+
+    Lexical analysis in an OSAL environment
+        16-OSAL-Embedded.sh ...................................[NO OUTPUT]
+
+ * demo/006:
+
+    Pseudo Ambiguous Post Conditions
+        07-TrailingPostContext.sh asserts ............................[OK]
+                                  no-asserts .........................[OK]
+
+ * demo/011b:
+
+    Engine Encoding UTF16
+        12-EngineEncoding-2nd.sh BE ..................................[OK]
+                                 LE ..................................[OK]
                                                            ___   _    _   _    
                                                           |  _| / \  | | | |   
                                                           | |_|/ - \ | | | |_  
                                                           |_|  |_|_| |_| |___| 
 -------------------------------------------------------------------------------
-    [FAIL] 02-ModesAndStuff.sh _ no-asserts
+    [FAIL] 16-OSAL-Embedded.sh
 ===============================================================================
                                                                                
                                   Core Engine                                  
@@ -1484,7 +1483,7 @@ quex/TESTS/misc/TEST                                                 <no date>
  * Challenges with Buffer Size 5:
 
     Extend on Overflow
-        challenge-with-tiny-buffer-sizes-overflow-error.sh PRE_LONG_X [TIME_OUT]
+        challenge-with-tiny-buffer-sizes-overflow-error.sh PRE_LONG_X [OK]
                                                            PRE_LONG_X_DTC [OK]
                                                            PRE_LONG_X_PC [OK]
                                                            PRE_X .....[OK]
@@ -1497,12 +1496,10 @@ quex/TESTS/misc/TEST                                                 <no date>
                                                      PRE_X ...........[OK]
                                                      PRE_X_DTC .......[OK]
                                                      PRE_X_PC ........[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] challenge-with-tiny-buffer-sizes-overflow-error.sh _ PRE_LONG_X
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                             Several Operation Tests                            
@@ -3332,7 +3329,7 @@ quex/code_base/buffer/TESTS/navigation/TEST                          <no date>
                              ICU-linear:2 ............................[OK]
                              ICU-stepping-cls:0 ......................[OK]
                              ICU-stepping-cls:1 ......................[OK]
-                             ICU-stepping-cls:2 ................[TIME_OUT]
+                             ICU-stepping-cls:2 ......................[OK]
                              ICU-stepping:0 ..........................[OK]
                              ICU-stepping:1 ..........................[OK]
                              ICU-stepping:2 ..........................[OK]
@@ -3394,12 +3391,10 @@ quex/code_base/buffer/TESTS/navigation/TEST                          <no date>
                                          stepping:0 ..................[OK]
                                          stepping:1 ..................[OK]
                                          stepping:2 ..................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] test-Converter-4.exe _ ICU-stepping-cls:2
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                            IConv Converter Interface                           
@@ -3644,16 +3639,14 @@ quex/engine/state_machine/algebra/TESTS/additional_laws/TEST         <no date>
         complement-de-morgan.py ......................................[OK]
     Relativity in difference operations
         complement-relative.py 1 .....................................[OK]
-                               2 ...............................[TIME_OUT]
+                               2 .....................................[OK]
                                3 .....................................[OK]
     Uniqueness and Involution
         complement-uniqueness.py .....................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] complement-relative.py _ 2
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   DFA Algebra                                  
@@ -3698,19 +3691,17 @@ quex/engine/state_machine/algebra/TESTS/fundamental_laws/TEST        <no date>
  * Associativity
         associativity.py .............................................[OK]
  * Commutativity
-        commutativity.py .......................................[TIME_OUT]
+        commutativity.py .............................................[OK]
  * Complement laws producing Empty and Universe
         complement.py ................................................[OK]
  * Distributivity
         distributivity.py ............................................[OK]
  * Identity with. Empty and Universe
         identity.py ..................................................[OK]
-                                                           ___   _    _   _    
-                                                          |  _| / \  | | | |   
-                                                          | |_|/ - \ | | | |_  
-                                                          |_|  |_|_| |_| |___| 
--------------------------------------------------------------------------------
-    [FAIL] commutativity.py
+                                                                    ___  _  _  
+                                                                   / _ \| |/ ) 
+                                                                  ( (_) | _ <  
+                                                                   \___/|_|\_) 
 ===============================================================================
                                                                                
                                   DFA Algebra                                  
@@ -3738,10 +3729,10 @@ SUMMARY:
 
     Fails: N:  Verdict: Directory:                                                    
 
-        1  245   [FAIL] TEST                                                          
-        1  60    [FAIL] demo/C/TEST                                                   
+           245     [OK] TEST                                                          
+           60      [OK] demo/C/TEST                                                   
         1  60    [FAIL] ..../Cpp/TEST                                                 
-           20      [OK] ..../TEST                                                     
+        2  20    [FAIL] ..../TEST                                                     
            8       [OK] quex/TESTS/bof-eos-context/TEST                               
         1  11    [FAIL] ........../code/TEST                                          
            2       [OK] ........../command-line/TEST                                  
@@ -3756,7 +3747,7 @@ SUMMARY:
            32      [OK] ........../indentation_count/TEST                             
            12      [OK] ........../loop/TEST                                          
            45      [OK] ........../match-precedence/TEST                              
-        1  36    [FAIL] ........../misc/TEST                                          
+           36      [OK] ........../misc/TEST                                          
            14      [OK] ........../operations/TEST                                    
            55      [OK] ........../reset/TEST                                         
            14      [OK] ........../source-package/TEST                                
@@ -3768,7 +3759,7 @@ SUMMARY:
            18      [OK] ............../buffer/TESTS/load/TEST                         
            11      [OK] .........................../misc/TEST                         
            26      [OK] .........................../move/TEST                         
-        1  96    [FAIL] .........................../navigation/TEST                   
+           96      [OK] .........................../navigation/TEST                   
            5       [OK] ............../extra/accumulator/TEST                         
            36      [OK] ..................../post_categorizer/TEST                    
            10      [OK] ............../lexeme_converter/TEST                          
@@ -3785,9 +3776,9 @@ SUMMARY:
            15      [OK] .........../misc/TEST                                         
            17      [OK] .........../operations/TEST                                   
            58      [OK] .........../state_machine/TEST                                
-        1  14    [FAIL] ........................./algebra/TESTS/additional_laws/TEST  
+           14      [OK] ........................./algebra/TESTS/additional_laws/TEST  
            21      [OK] ......................................./basics/TEST           
-        1  5     [FAIL] ......................................./fundamental_laws/TEST 
+           5       [OK] ......................................./fundamental_laws/TEST 
            4       [OK] ......................................./subset/TEST           
            11      [OK] ........................./algorithm/TEST                      
            16      [OK] ........................./check/TEST                          
@@ -3804,11 +3795,11 @@ SUMMARY:
            3       [OK] ...................../graphviz/TEST                           
 
 -------------------------------------------------------------------------------
-     _____     _ _           ___            
-    |  ___|_ _(_) |___      ( _ )     __  __
-    | |_ / _` | | / __|     / _ \     \ \/ /
-    |  _| (_| | | \__ \    | (_) |     >  < 
-    |_|  \__,_|_|_|___/     \___/     /_/\_\
+     _____     _ _          _  _            
+    |  ___|_ _(_) |___     | || |     __  __
+    | |_ / _` | | / __|    | || |_    \ \/ /
+    |  _| (_| | | \__ \    |__   _     >  < 
+    |_|  \__,_|_|_|___/       |_|     /_/\_\
                                                                    (1913 tests)
 
 ===============================================================================
