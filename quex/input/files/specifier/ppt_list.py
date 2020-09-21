@@ -22,6 +22,7 @@ import quex.engine.state_machine.check.tail         as     tail
 import quex.engine.state_machine.check.superset     as     superset_check
 import quex.engine.state_machine.check.identity     as     identity_checker
 from   quex.engine.operations.operation_list        import Op
+from   quex.engine.analyzer.terminal.factory        import TerminalFactory
 from   quex.engine.analyzer.terminal.core           import Terminal, \
                                                            TerminalGotoDoorId
 from   quex.engine.analyzer.door_id_address_label   import DoorID
@@ -92,12 +93,53 @@ class PPT(namedtuple("PPT_tuple", ("priority", "pattern", "terminal"))):
         return "{ priority: %s; pattern: %s; terminal_iid: %s; }" \
                 % (self.priority, self.pattern.pattern_string(), self.terminal.incidence_id)
 
-class PPT_List(list):
+class PPTList_Builder(list):
     def __init__(self, terminal_factory):
-        self.__extra_terminal_list = [] 
-        self.__extra_analyzer_list = [] 
+        self.extra_terminal_list = [] 
+        self.extra_analyzer_list = [] 
         self.terminal_factory      = terminal_factory
         self.required_register_set = set()
+
+    @staticmethod
+    def do(mp, dial_db, reload_state_forward):
+        """Collect all pattern-action pairs and 'loopers' and align it in a list
+        of 'priority-pattern-terminal' objects, i.e. a 'ppt_list'. That list associates
+        each pattern with a priority and a terminal containing an action to be executed
+        upon match. 
+
+        RETURNS: [0] List of all patterns to be matched, each pattern has a unique
+                     'incidence_id'
+                 [1] TerminalDb: incidence_id--> Terminal object
+                 [2] Flag indicating if run-time character counting is required.
+                 [3] ReloadState in forward direction.
+
+        It is necessary to generate the reload state in forward direction, because, the
+        loopers implement state machines which are subject to reload. The same reload 
+        state later used by the general matching state machine.
+        """
+        # PPT from pattern-action pairs
+        #
+        terminal_factory = TerminalFactory(mp.name, mp.incidence_db, dial_db, 
+                                           IndentationHandlingF=mp.loopers.indentation_handler is not None)
+
+        builder = PPTList_Builder(terminal_factory)
+        builder.collect_match_pattern(mp.base_mode_sequence)
+        builder.collect_loopers(mp.loopers, mp.ca_map, reload_state_forward) 
+        builder.delete_and_reprioritize(mp.base_mode_sequence)
+        builder.finalize(mp)
+
+        return builder.pattern_list, \
+               builder.terminal_db, \
+               builder.extra_analyzer_list, \
+               builder.run_time_counter_required_f, \
+               builder.required_register_set, \
+               builder.history_deletion, \
+               builder.history_reprioritization
+
+    def finalize(self, mp):
+        self.finalize_pattern_list()
+        self.finalize_terminal_db(mp.incidence_db)
+        self.finalize_run_time_counter_required_f()
 
     def collect_match_pattern(self, BaseModeSequence):
         """Collect patterns of all inherited modes. Patterns are like virtual functions
@@ -120,9 +162,6 @@ class PPT_List(list):
             for mhi, pattern, code in pap_iterator(BaseModeSequence)
         )
 
-    def extra_analyzer_list(self):
-        return self.__extra_analyzer_list
-
     @typed(CaMap=CountActionMap)
     def collect_loopers(self, Loopers, CaMap, ReloadState):
         """Collect patterns and terminals which are required to implement
@@ -141,15 +180,14 @@ class PPT_List(list):
             pl, al, tl = func(mode_hierarchy_index, Loopers, CaMap, ReloadState)
 
             new_ppt_list.extend(pl)
-            self.__extra_terminal_list.extend(tl)
-            self.__extra_analyzer_list.extend(al)
+            self.extra_terminal_list.extend(tl)
+            self.extra_analyzer_list.extend(al)
 
         # IMPORTANT: Incidence Ids of Looper terminals CANNOT CHANGE!
         #            They are already 'gotoed'!
         #            They cannot be subject to reprioritization!
         #            Mode Hierarchy Index < 0!
-        assert all(priority.mode_hierarchy_index < 0 
-                   for priority, x, x in new_ppt_list)
+        assert all(priority.mode_hierarchy_index < 0 for priority, x, x in new_ppt_list)
         self._assert_incidence_id_consistency(
             [p.incidence_id for dummy, p, t in new_ppt_list]
         )
@@ -283,11 +321,8 @@ class PPT_List(list):
         return history
 
     def finalize_pattern_list(self): 
-        pattern_list = [ p for prio, p, t in self ]
-        self._assert_incidence_id_consistency(
-            [p.incidence_id for p in pattern_list]
-        )
-        return pattern_list
+        self.pattern_list = [ p for prio, p, t in self ]
+        self._assert_incidence_id_consistency([p.incidence_id for p in self.pattern_list])
 
     def finalize_terminal_db(self, IncidenceDb):
         """This function MUST be called after 'finalize_pattern_list()'!
@@ -321,13 +356,13 @@ class PPT_List(list):
                                      ReloadRequiredF=True).values())
         )
 
-        terminal_list.extend(self.__extra_terminal_list)
+        terminal_list.extend(self.extra_terminal_list)
 
         self._assert_incidence_id_consistency(
             [t.incidence_id() for t in terminal_list]
         )
 
-        return dict((t.incidence_id(), t) for t in terminal_list)
+        self.terminal_db = dict((t.incidence_id(), t) for t in terminal_list)
 
     @staticmethod
     def _assert_incidence_id_consistency(IncidenceIdList):
@@ -342,10 +377,98 @@ class PPT_List(list):
 
     def finalize_run_time_counter_required_f(self):
         if self.terminal_factory.run_time_counter_required_f:
-            return True
-        return any(p.lcci.run_time_counter_required_f 
-                   for prio, p, t in self
-                   if p.lcci is not None)
+            self.run_time_counter_required_f = True
+        else:
+            self.run_time_counter_required_f = any(p.lcci.run_time_counter_required_f 
+                                                   for prio, p, t in self if p.lcci is not None)
+
+    def NEW_prepare_indentation_counter(self, MHI, Loopers, CaMap, ReloadState):
+        """Prepare indentation counter. An indentation counter is implemented by 
+        the following:
+
+        'newline' pattern --> triggers as soon as an UNSUPPRESSED newline occurs. 
+                          --> entry to the INDENTATION COUNTER.
+
+        'suppressed newline' --> INDENTATION COUNTER is NOT triggered.
+         
+        The supressed newline pattern is longer (and has precedence) over the
+        newline pattern. With the suppressed newline it is possible to write
+        lines which overstep the newline (see backslahs in Python, for example).
+
+        RETURNS: List of:
+                 [0] newline PPT and
+                 [1] optionally the PPT of the newline suppressor.
+
+        The primary pattern action pair list is to be the head of all pattern
+        action pairs.
+
+        MHI = Mode hierarchie index defining the priority of the current mode.
+        """
+        ISetup = Loopers.indentation_handler
+        if ISetup is None: return [], [], []
+
+
+        def _indentation_start_pattern_terminal(ISetup, CaMap, terminal_factory, pattern_newline, SmId):
+            # 'newline' triggers --> indentation counter
+            pattern  = pattern_newline.finalize(CaMap)
+            pattern  = pattern.clone_with_new_incidence_id(E_IncidenceIDs.INDENTATION_HANDLER)
+            terminal = TerminalGotoDoorId(DoorID.state_machine_entry(SmId, 
+                                                                     terminal_factory.dial_db),
+                                          IncidenceId         = pattern.incidence_id, 
+                                          LCCI                = pattern.lcci,
+                                          Name                = "<indentation handler>", 
+                                          RequiredRegisterSet = required_register_set, 
+                                          terminal_factory    = terminal_factory) 
+            return pattern, terminal
+
+        def _suppressed_newline_pattern_terminal(ISetup, CaMap, terminal_factory, pattern_suppressed_newline):
+            # 'newline-suppressor' causes following 'newline' to be ignored.
+            # => next line not subject to new indentation counting.
+            pattern  = pattern_suppressed_newline.finalize(CaMap)
+            terminal = TerminalGotoDoorId(DoorID.global_reentry(terminal_factory.dial_db),
+                                          IncidenceId         = pattern.incidence_id, 
+                                          LCCI                = pattern.lcci,
+                                          Name                =  "<indentation handler suppressed newline>", 
+                                          RequiredRegisterSet = None, 
+                                          terminal_factory    = terminal_factory) 
+            return pattern, terminal
+
+        check_indentation_setup(ISetup)
+
+
+        new_analyzer_list,     \
+        new_terminal_list,     \
+        required_register_set, \
+        run_time_counter_f     = indentation_counter.do(self.terminal_factory.mode_name, 
+                                                        CaMap, ISetup, ReloadState, 
+                                                        self.terminal_factory.dial_db)
+
+        pattern_newline = ISetup.pattern_newline.clone()
+
+        # Isolate the pattern objects, so alternatively, 
+        # they may be treated in 'indentation_counter'.
+        pattern, \
+        terminal = _indentation_start_pattern_terminal(ISetup, CaMap, self.terminal_factory, 
+                                                       pattern_newline, new_analyzer_list[0].state_machine_id)
+
+        self.indentation_handler_newline_sm = pattern_newline.get_cloned_sm()
+        self.indentation_handler_door_id    = DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
+                                                                         terminal_factory.dial_db)
+        self.terminal_factory.run_time_counter_required_f |= run_time_counter_f
+        self.required_register_set.update(required_register_set)
+
+        new_ppt_list = [
+            PPT(PatternPriority(MHI, 0), pattern, terminal)
+        ]
+
+        if ISetup.pattern_suppressed_newline:
+            pattern, terminal = _suppressed_newline_pattern_terminal(ISetup, CaMap, self.terminal_factory, 
+                                                                     ISetup.pattern_suppressed_newline)
+            new_ppt_list.append(
+                PPT(PatternPriority(MHI, 1), pattern, terminal)
+            )
+
+        return new_ppt_list, new_analyzer_list, new_terminal_list
 
     def _prepare_indentation_counter(self, MHI, Loopers, CaMap, ReloadState):
         """Prepare indentation counter. An indentation counter is implemented by 
@@ -426,7 +549,6 @@ class PPT_List(list):
             )
 
         return new_ppt_list, new_analyzer_list, new_terminal_list
-
     def _prepare_skip_character_set(self, MHI, Loopers, CaMap, ReloadState):
         """MHI = Mode hierarchie index."""
         if Loopers.skip is None: return [], [], []
@@ -583,7 +705,6 @@ class PPT_List(list):
     def _match_indentation_counter_newline_pattern(self, CloserPattern):
 
         if CloserPattern is None: return False
-
 
         inewline_sm = self.indentation_handler_newline_sm
         closer_sm   = CloserPattern.get_cloned_sm()

@@ -25,6 +25,7 @@ import quex.token_db   as     token_db
 from   quex.blackboard import setup as Setup, \
                               Lng
 import quex.blackboard as     blackboard
+import quex.condition  as     condition
 
 import os
 
@@ -46,7 +47,7 @@ def do():
     else:
         mode_db = _parse_modes_and_build(Setup.input_mode_files)
 
-    blackboard.mode_db = mode_db # Announce!
+    condition.mode_db = mode_db # Announce!
 
     if not mode_db and not Setup.token_class_only_f and not Setup.converter_only_f:
         return

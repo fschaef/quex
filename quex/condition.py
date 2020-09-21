@@ -4,13 +4,16 @@
 import quex.token_db          as     token_db
 import quex.engine.misc.error as     error
 from   quex.constants         import E_IncidenceIDs
-import quex.blackboard        as     blackboard
 from   quex.blackboard        import setup as Setup, \
                                      required_support_indentation_count, \
                                      required_support_begin_of_line, \
                                      required_counter
 
+mode_db = {}
+
 def do(Condition):
+    global mode_db
+
     """Determines whether a condition for code generation holds."""
     if   not Condition:                                                        
         return True
@@ -52,13 +55,13 @@ def do(Condition):
         return True                                  # NEEDS REWORK
         return any(
             E_IncidenceIDs.MODE_ENTRY in mode.incidence_db
-            for mode in list(blackboard.mode_db.values())
+            for mode in list(mode_db.values())
         )
     elif Condition == "mode-on-exit-handler":
         return True                                  # NEEDS REWORK
         return any(
             E_IncidenceIDs.MODE_EXIT in mode.incidence_db
-            for mode in list(blackboard.mode_db.values())
+            for mode in list(mode_db.values())
         )
     elif Condition == "C":
         return Setup.language == "C"

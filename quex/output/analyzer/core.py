@@ -70,7 +70,7 @@ def do_implementation(ModeDB, MemberFunctionSignatureList):
 
     func_txt = Lng.open_template(Lng.analyzer_template_i_file())
 
-    if blackboard.mode_db: 
+    if ModeDB: 
         map_token_ids_to_names_str = token_id_maker.do_map_id_to_name_cases()
     else:                 
         map_token_ids_to_names_str = ""

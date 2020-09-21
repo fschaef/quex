@@ -14,11 +14,6 @@ import quex.token_db                   as     token_db
 from   quex.constants                  import E_IncidenceIDs
 
 @typed(ModePrepList=[Mode_Prep])
-def do_pre(ModePrepList):
-    for mode_pp in ModePrepList:
-        __detect_empty_non_abstract_mode(mode_pp)
-
-@typed(ModePrepList=[Mode_Prep])
 def do(ModePrepList):
     """Consistency check of mode database
 
@@ -29,58 +24,23 @@ def do(ModePrepList):
           -- start mode is not inheritable only?
        -- Entry/Exit transitions are allows?
     """
-    if Setup.token_class_only_f:
-        if ModePrepList:
-            error.log("Modes found in input files. However, only a token class is generated.", 
-                      DontExitF=True)
-        return
+    assert not Setup.token_class_only_f
+    assert ModePrepList
 
-    if not ModePrepList:
-        error.log("No single mode defined - bailing out", Prefix="consistency check")
+    for mode_pp in ModePrepList:
+        _check_empty_non_abstract_modes(mode_pp)
 
-    mode_name_list             = sorted([mode.name for mode in ModePrepList]) 
-    # Applicable modes can only be determined after possible addition of "inheritable: only"
-    implemented_mode_name_list = sorted([mode.name for mode in ModePrepList 
-                                         if mode.implemented_f()]) 
-
-    if len(implemented_mode_name_list) == 0:
-        error.log("There is no mode that can be implemented---all existing modes are 'inheritable only'.\n" + \
-                  "modes are = " + repr(mode_name_list)[1:-1],
-                  Prefix="consistency check")
+    mode_name_list,            \
+    implemented_mode_name_list = _get_mode_name_lists(ModePrepList)
 
     # (*) If a conversion or a codec engine is specified, then the 
     #     'on_bad_lexatom' handler must be specified in every mode.
     if Setup.buffer_encoding.bad_lexatom_possible():
-        bad_mode_name_list = [ 
-            mode.name for mode in ModePrepList
-            if E_IncidenceIDs.BAD_LEXATOM not in mode.incidence_db
-        ]
-        if bad_mode_name_list:
-            lexatom_range = Setup.lexatom.type_range
-            modes_str     = ", ".join(name for name in bad_mode_name_list)
-            error.warning("Missing 'on_bad_lexatom' handler in mode(s) %s.\n" \
-                          % modes_str + \
-                          "The range of values in buffer elements is [%i:%i].\n" \
-                          % (lexatom_range.begin, lexatom_range.end-1) + \
-                          "Not all of those contain representations in the buffer's encoding '%s'." % Setup.buffer_encoding.name,
-                          mode.sr, 
-                          SuppressCode=NotificationDB.warning_codec_error_with_non_unicode)
+        _check_on_bad_lexatom_handler_implemented(ModePrepList)
 
     # (*) on_n_dedent 
     for mode in ModePrepList:
-        if mode.loopers.indentation_handler:
-            if not token_db.support_repetition():
-                error.warning("Option 'indentation' defined token repetition is not supported.\n" \
-                              "May be: * Define 'token { DEDENT \\repeatable; }'.\n"
-                              "        * And, if token type is customized, define 'repetition_n = member-name'.", 
-                              mode.sr)
-            elif "DEDENT" not in token_db.token_repetition_token_id_list:   
-                error.warning("Option 'indentation' defined, but 'DEDENT' is not marked as repeatable.\n" \
-                              "Define 'token { DEDENT \\repeatable; }'.\n",
-                              mode.sr)
-
-    # (*) Start mode specified?
-    __start_mode(implemented_mode_name_list, mode_name_list)
+        _check_token_repetition_enabled(mode, token_db)
 
     # (*) Entry/Exit Transitions
     for mode in ModePrepList:
@@ -181,22 +141,25 @@ def _check_low_priority_outruns_high_priority_pattern(mode):
         if outrun_checker.do(high.sm, low.sm):
             error.log_consistency_issue(low, high, ExitF=False, ThisComment="may outrun")
 
-def __start_mode(implemented_mode_name_list, mode_name_list):
+def start_mode(ModePrepList):
+    # (*) Start mode specified?
+    mode_name_list, \
+    implemented_mode_name_list = _get_mode_name_lists(ModePrepList)
+
     """If more then one mode is defined, then that requires an explicit 
        definition 'start = mode'.
     """
-    assert len(implemented_mode_name_list) != 0
-
+    assert implemented_mode_name_list
     assert blackboard.initial_mode is not None
 
-    start_mode = blackboard.initial_mode.get_text()
+    mode = blackboard.initial_mode.get_text()
 
     # Start mode present and applicable?
-    error.verify_word_in_list(start_mode, mode_name_list,
-                        "Start mode '%s' is not defined." % start_mode,
+    error.verify_word_in_list(mode, mode_name_list,
+                        "Start mode '%s' is not defined." % mode,
                         blackboard.initial_mode.sr)
-    error.verify_word_in_list(start_mode, implemented_mode_name_list,
-                        "Start mode '%s' is inheritable only and cannot be instantiated." % start_mode,
+    error.verify_word_in_list(mode, implemented_mode_name_list,
+                        "Start mode '%s' is inheritable only and cannot be instantiated." % mode,
                         blackboard.initial_mode.sr)
 
 def __access_mode(Mode, ModePrepList, OtherModeName, ModeNameList, EntryF):
@@ -243,7 +206,7 @@ def __entry_transitions(mode, ModePrepList, mode_name_list):
         else:
             __error_transition(mode, entry_mode, EntryF=True)
            
-def __detect_empty_non_abstract_mode(mode):
+def _check_empty_non_abstract_modes(mode):
     """Detects whether there is a mode that is not abstract while it is 
     completely void of patterns/event handlers.
 
@@ -258,3 +221,47 @@ def __detect_empty_non_abstract_mode(mode):
 
     error.warning("Mode without pattern or pattern-related event handlers.\n" + \
                   "Option <inheritable: only> has been added automatically.", mode.sr)
+
+def _check_on_bad_lexatom_handler_implemented(ModePrepList):
+    bad_mode_name_list = [ 
+        mode.name for mode in ModePrepList
+        if E_IncidenceIDs.BAD_LEXATOM not in mode.incidence_db
+    ]
+    if not bad_mode_name_list: 
+        return 
+
+    lexatom_range = Setup.lexatom.type_range
+    modes_str     = ", ".join(name for name in bad_mode_name_list)
+    mode          = ModePrepList[0]
+    error.warning("Missing 'on_bad_lexatom' handler in mode(s) %s.\n" \
+                  % modes_str + \
+                  "The range of values in buffer elements is [%i:%i].\n" \
+                  % (lexatom_range.begin, lexatom_range.end-1) + \
+                  "Not all of those contain representations in the buffer's encoding '%s'." % Setup.buffer_encoding.name,
+                  mode.sr, 
+                  SuppressCode=NotificationDB.warning_codec_error_with_non_unicode)
+
+def _check_token_repetition_enabled(mode, token_db):
+    if mode.loopers.indentation_handler:
+        if not token_db.support_repetition():
+            error.warning("Option 'indentation' defined token repetition is not supported.\n" \
+                          "May be: * Define 'token { DEDENT \\repeatable; }'.\n"
+                          "        * And, if token type is customized, define 'repetition_n = member-name'.", 
+                          mode.sr)
+        elif "DEDENT" not in token_db.token_repetition_token_id_list:   
+            error.warning("Option 'indentation' defined, but 'DEDENT' is not marked as repeatable.\n" \
+                          "Define 'token { DEDENT \\repeatable; }'.\n",
+                          mode.sr)
+
+def _get_mode_name_lists(ModePrepList):
+    mode_name_list             = sorted([mode.name for mode in ModePrepList]) 
+    # Applicable modes can only be determined after possible addition of "inheritable: only"
+    implemented_mode_name_list = sorted([mode.name for mode in ModePrepList 
+                                         if mode.implemented_f()]) 
+
+    if not implemented_mode_name_list:
+        error.log("There is no mode that can be implemented---all existing modes are 'inheritable only'.\n" + \
+                  "modes are = " + repr(mode_name_list)[1:-1],
+                  Prefix="consistency check")
+
+    return mode_name_list, implemented_mode_name_list

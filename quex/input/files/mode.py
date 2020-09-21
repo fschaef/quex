@@ -32,11 +32,6 @@ from   quex.blackboard import setup as Setup, \
 from   collections import namedtuple
 
 def parse(fh, mode_prep_prep_db):
-    """This function parses a mode description and enters it into the 
-    'blackboard.mode_prep_prep_db'. Modes are represented by ModeParsed
-    objects.
-    """
-
     # NOTE: Catching of EOF happens in caller: parse_section(...)
     skip_whitespace(fh)
     position  = fh.tell()
@@ -350,21 +345,4 @@ def _check_against_old_syntax_of_base_mode_definitions(fh, direct_base_mode_name
                   % (direct_base_mode_name_list[-1], dummy_identifier) + \
                   "(The comma separator is mandatory since quex 0.53.1)", fh)
     fh.seek(pos)
-
-def _determine_initial_mode(ModeDb):
-    if not blackboard.initial_mode.sr.is_void():
-        return blackboard.initial_mode
-
-    elif not ModeDb:
-        error.log("No mode that can be implemented--all modes <inheritable: only>.")
-
-    elif len(ModeDb) > 1:
-        some_mode = iter(ModeDb).next()
-        error.log("No initial mode defined via 'start' while more than one applicable mode exists.\n" + \
-                  "Use for example 'start = %s;' in the quex source file to define an initial mode." \
-                  % some_mode.name)
-
-    else:
-        one_and_only_mode = iter(ModeDb).next()
-        return CodeUser(one_and_only_mode.name, SourceReference=one_and_only_mode.sr)
 

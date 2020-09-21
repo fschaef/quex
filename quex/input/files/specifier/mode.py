@@ -1,13 +1,12 @@
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
-from   quex.input.files.specifier.ppt_list               import PPT_List
+from   quex.input.files.specifier.ppt_list               import PPTList_Builder
 from   quex.input.regular_expression.pattern             import Pattern_Prep
 from   quex.input.files.mode_option                      import OptionDB
 from   quex.input.code.core                              import CodeUser
 from   quex.input.code.base                              import SourceRef
 from   quex.engine.analyzer.door_id_address_label        import DialDB
-from   quex.engine.analyzer.terminal.factory             import TerminalFactory
 import quex.engine.analyzer.engine_supply_factory        as     engine
 from   quex.engine.analyzer.state.core                   import ReloadState
 from   quex.engine.incidence_db                          import IncidenceDB
@@ -24,6 +23,9 @@ from   itertools   import islice
 
 class Mode_Builder:
     def __init__(self, parsed_mode):
+        self.dial_db = DialDB()
+        self.reload_state_forward = ReloadState(EngineType=engine.FORWARD, dial_db=self.dial_db)
+
         self.parsed_mode = parsed_mode
         self.__product_Mode_Prep = None
 
@@ -81,17 +83,33 @@ class Mode_Builder:
         #     => collect all patterns and loopers from base modes 
         #     => generate pattern list / terminal configuration
         mp = self.__product_Mode_Prep
-        mp.dial_db            = DialDB()
         mp.base_mode_sequence = [ 
             mode_prep_db[name] for name in mp.base_mode_name_sequence 
         ]
-        self.reload_state_forward = ReloadState(EngineType=engine.FORWARD, 
-                                                dial_db=mp.dial_db)
         mp.pattern_list,                  \
         mp.terminal_db,                   \
         self.extra_analyzer_list,         \
-        self.run_time_counter_required_f, \
-        self.required_register_set        = self.__setup_matching_configuration(mp)
+        run_time_counter_required_f,      \
+        self.required_register_set,       \
+        self.doc_history_deletion,        \
+        self.doc_history_reprioritization = PPTList_Builder.do(mp, self.dial_db, self.reload_state_forward)
+
+        if not run_time_counter_required_f:
+            self.ca_map_for_run_time_counter = None
+        else:
+            self.ca_map_for_run_time_counter = mp.ca_map
+
+    def finalize_documentation(self, ModePrepDb):
+        def filter_implemented(L):
+            return [m for m in L if ModePrepDb[m].implemented_f()]
+
+        mp = self.__product_Mode_Prep
+        self.doc = ModeDocumentation(mp.pattern_list, 
+                                     self.doc_history_deletion,
+                                     self.doc_history_reprioritization,
+                                     filter_implemented(mp.entry_mode_name_list),
+                                     filter_implemented(mp.exit_mode_name_list),
+                                     filter_implemented(mp.base_mode_name_sequence))
 
     def finalize(self, ModePrepDb):
         """REQUIRES: Patterns from base modes have been collected.
@@ -99,68 +117,14 @@ class Mode_Builder:
         mp = self.__product_Mode_Prep
         assert mp.implemented_f()
 
-        def filter_implemented(L):
-            return [m for m in L if ModePrepDb[m].implemented_f()]
-
-        doc = ModeDocumentation(mp.doc_history_deletion,
-                                mp.doc_history_reprioritization,
-                                filter_implemented(mp.entry_mode_name_list),
-                                filter_implemented(mp.exit_mode_name_list),
-                                filter_implemented(mp.base_mode_name_sequence))
-
-        if not self.run_time_counter_required_f:
-            ca_map_for_run_time_counter = None
-        else:
-            ca_map_for_run_time_counter = mp.ca_map
-
         self.__product_Mode = Mode(mp.name, mp.sr, mp.pattern_list, 
-                    mp.terminal_db, self.extra_analyzer_list, 
-                    mp.incidence_db,
-                    CaMap4RunTimeCounter = ca_map_for_run_time_counter,
+                    mp.terminal_db, self.extra_analyzer_list, mp.incidence_db,
+                    CaMap4RunTimeCounter = self.ca_map_for_run_time_counter,
                     ReloadStateForward   = self.reload_state_forward,
                     RequiredRegisterSet  = self.required_register_set,
-                    Documentation        = doc, 
-                    dial_db              = mp.dial_db,
+                    Documentation        = self.doc, 
+                    dial_db              = self.dial_db,
                     IndentationHandlingF = mp.loopers.indentation_handler is not None)
-
-    def __setup_matching_configuration(self, mp):
-        """Collect all pattern-action pairs and 'loopers' and align it in a list
-        of 'priority-pattern-terminal' objects, i.e. a 'ppt_list'. That list associates
-        each pattern with a priority and a terminal containing an action to be executed
-        upon match. 
-
-        RETURNS: [0] List of all patterns to be matched, each pattern has a unique
-                     'incidence_id'
-                 [1] TerminalDb: incidence_id--> Terminal object
-                 [2] Flag indicating if run-time character counting is required.
-                 [3] ReloadState in forward direction.
-
-        It is necessary to generate the reload state in forward direction, because, the
-        loopers implement state machines which are subject to reload. The same reload 
-        state later used by the general matching state machine.
-        """
-        # PPT from pattern-action pairs
-        #
-        ppt_list = PPT_List(TerminalFactory(mp.name, mp.incidence_db, mp.dial_db, 
-                                            IndentationHandlingF=mp.loopers.indentation_handler is not None))
-        ppt_list.collect_match_pattern(mp.base_mode_sequence)
-
-        # PPT and Extra Terminals from skippers, and indentation handlers
-        #
-        # PPT from loopers (skip, skip-range, indentation)
-        ppt_list.collect_loopers(mp.loopers, mp.ca_map, self.reload_state_forward) 
-
-        ppt_list.delete_and_reprioritize(mp.base_mode_sequence)
-
-        mp.doc_history_deletion         = ppt_list.history_deletion
-        mp.doc_history_reprioritization = ppt_list.history_reprioritization
-
-        return ppt_list.finalize_pattern_list(), \
-               ppt_list.finalize_terminal_db(mp.incidence_db), \
-               ppt_list.extra_analyzer_list(), \
-               ppt_list.finalize_run_time_counter_required_f(), \
-               ppt_list.required_register_set
-
 
 
 class Loopers:
@@ -200,15 +164,12 @@ class Loopers:
         return total_set, pattern_str, source_reference
 
 class ModeDocumentation:
-    def __init__(self, HistDel, HistRepr, EntryMnl, ExitMnl, BMNS):
+    def __init__(self, PatternList, HistDel, HistRepr, EntryMnl, ExitMnl, BMNS):
         self.history_deletion         = HistDel 
         self.history_reprioritization = HistRepr
         self.entry_mode_name_list     = EntryMnl
         self.exit_mode_name_list      = ExitMnl
         self.base_mode_name_sequence  = BMNS
-        self.pattern_info_list        = None
-
-    def absorb_pattern_list(self, PatternList):
         self.pattern_info_list = [
             (p.incidence_id, p.sr.mode_name, p.pattern_string())
             for p in PatternList]

@@ -504,7 +504,7 @@ def create_state_machine_function(PatternActionPairList, PatternDictionary,
                 ReloadStateForward=None, 
                 RequiredRegisterSet=set(),
                 dial_db=dial_db,
-                Documentation=ModeDocumentation([],[],[],[],[]),
+                Documentation=ModeDocumentation(pattern_list, [],[],[],[],[]),
                 IndentationHandlingF=False)
 
     print("## (1) code generation")    

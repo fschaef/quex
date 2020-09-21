@@ -49,8 +49,6 @@ class ModeDb_Builder:
         builder.collect_and_prioritize_patterns()
         builder.finalize()
 
-        blackboard.initial_mode = _determine_initial_mode(builder.result)
-
         return builder.result
 
     def collect_base_mode_information(self):
@@ -76,16 +74,16 @@ class ModeDb_Builder:
         for builder in self.builderList:
             builder.collect_and_prioritize_patterns(self.mode_prep_db)
 
-        consistency_check.do_pre(list(self.mode_prep_db.values()))
-
-        blackboard.initial_mode = _determine_initial_mode(self.mode_prep_db)
-
     def finalize(self):
         # (*) Mode_Prep --> Mode
         #     Pattern lists are determined for each mode
         #     => Each mode is determined whether mode is implemented or not.
         #     => Determine the concerned mode names for mode handlers
         consistency_check.do(list(self.mode_prep_db.values()))
+
+        for builder in self.builderList:
+            builder.finalize_documentation(self.mode_prep_db)
+        
 
         self.builderList = [
             b for b in self.builderList if b.get_Mode_Prep().implemented_f()
@@ -94,9 +92,11 @@ class ModeDb_Builder:
         for builder in self.builderList:
             builder.finalize(self.mode_prep_db)
 
-        self.result = dict((builder.name, builder.get_Mode())
-                           for builder in self.builderList)
+        self.result = dict((b.name, b.get_Mode()) for b in self.builderList)
 
+        blackboard.initial_mode = _determine_initial_mode(self.result)
+
+        consistency_check.start_mode(self.mode_prep_db.values())
 
 def _determine_derived_mode_name_db(ModeParsedDb):
     """RETURNS: 'derived_db'
@@ -229,24 +229,21 @@ def _error_circular_inheritance(InheritancePath, ModeParsedDb):
 def _determine_initial_mode(ModePrepDb):
     assert not Setup.token_class_only_f
     assert not Setup.converter_only_f
+    assert ModePrepDb
+
+    prototype = list(ModePrepDb.values())[0]
 
     if not blackboard.initial_mode.sr.is_void():
         return blackboard.initial_mode
 
-    # Choose an applicable mode as start mode
-    first_candidate = None
-    for name, mode in ModePrepDb.items():
-        if not mode.implemented_f(): 
-            continue
-        elif first_candidate is not None:
-            error.log("No initial mode defined via 'start' while more than one applicable mode exists.\n" + \
-                      "Use for example 'start = %s;' in the quex source file to define an initial mode." \
-                      % first_candidate.name)
-        else:
-            first_candidate = mode
+    elif len(ModePrepDb) > 1:
+        error.log("No initial mode defined via 'start' while more than one applicable mode exists.\n" + \
+                  "Use for example 'start = %s;' in the quex source file to define an initial mode." \
+                  % prototype.name)
 
-    if first_candidate is None:
-        error.log("No mode that can be implemented--all modes <inheritable: only>.")
+    elif len(ModePrepDb) == 1: 
+        return CodeUser(prototype.name, SourceReference=prototype.sr)
+
     else:
-        return CodeUser(first_candidate.name, SourceReference=first_candidate.sr)
+        assert False
 

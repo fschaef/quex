@@ -11,5 +11,6 @@ command line: Use for example 'start = A;' in the quex source file to define an 
 (3)
 error-3.qx:2:warning: Mode without pattern or pattern-related event handlers.
 error-3.qx:2:warning: Option <inheritable: only> has been added automatically.
-command line: No mode that can be implemented--all modes <inheritable: only>.
+consistency check: There is no mode that can be implemented---all existing modes are 'inheritable only'.
+consistency check: modes are = 'DERIVED'
 

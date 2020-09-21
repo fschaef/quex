@@ -67,9 +67,9 @@ class Mode(BasicMode):
 
     Modes are developpe in three steps:
 
-        (i)   Parsing                                     --> ModeParsed
+        (i)   Parsing                                  --> ModeParsed
         (ii)  Inheritance Handling of all ModeParsed-s --> Mode_Prep
-        (iii) Finalization of Mode_Prep                   --> Mode
+        (iii) Finalization of Mode_Prep                --> Mode
 
     ____________________________________________________________________________
     """
@@ -111,27 +111,24 @@ class Mode(BasicMode):
         Documentation: Contains information about entry, exit, and base mode names.
         """
         assert all(p.incidence_id in TerminalDb for p in PatternList)
+
+        BasicMode.__init__(self, Name, PatternList)
+
         self.name    = Name
         self.sr      = Sr
         self.mode_id = Mode.__mode_id_counter  # Used for mode sorting, nothing else.
         Mode.__mode_id_counter += 1
 
-        self.terminal_db         = TerminalDb
-        self.extra_analyzer_list = ExtraAnalyzerList
-        self.incidence_db        = IncidenceDb
-
+        self.terminal_db                 = TerminalDb
+        self.extra_analyzer_list         = ExtraAnalyzerList
+        self.incidence_db                = IncidenceDb
+        self.dial_db                     = dial_db
+        self.documentation               = Documentation
         self.ca_map_for_run_time_counter = CaMap4RunTimeCounter # None, if not counter required.
+        self.reload_state_forward        = ReloadStateForward
+        self.required_register_set       = RequiredRegisterSet
 
-        self.reload_state_forward  = ReloadStateForward
-        self.required_register_set = RequiredRegisterSet
-        self.dial_db               = dial_db
-
-        self.documentation = Documentation
-        self.documentation.absorb_pattern_list(PatternList)
-
-        self.__indentation_handling_f = IndentationHandlingF
-
-        BasicMode.__init__(self, Name, PatternList)
+        self.__indentation_handling_f    = IndentationHandlingF
 
     def indentation_handling_f(self):
         return self.__indentation_handling_f
