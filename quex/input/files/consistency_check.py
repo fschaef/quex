@@ -13,11 +13,6 @@ from   quex.blackboard                                import setup as Setup
 import quex.token_db                                  as     token_db
 from   quex.constants                                 import E_IncidenceIDs
 
-@typed(ModeParsedList=[ModeParsed])
-def do_parsed_modes(ModeParsedList):
-    for mode in ModeParsedList:
-        _check_empty_non_abstract_modes(mode)
-
 @typed(ModePrepList=[Mode_Prep])
 def do(ModePrepList):
     """Consistency check of mode database
