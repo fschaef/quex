@@ -2,5 +2,5 @@ Use Case 1:
 
 Use Case 2:
 error-2.qx:9:warning: Mode without pattern or pattern-related event handlers.
-error-2.qx:9:warning: Option <inheritable: only> has been added automatically.
+error-2.qx:9:warning: Option <inheritable: only> will be added automatically.
 

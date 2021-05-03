@@ -124,9 +124,9 @@ class OptionDB(dict):
 
     ---------------------------------------------------------------------------
     """
-    def get(self, Key):         assert False
-    def __getitem__(self, Key): assert False
-    def __setitem__(self, Key): assert False 
+    def get(self, Key):                assert False, "'.get()' not supported. Use '.value()'"
+    def __getitem__(self, Key):        assert False, "'[]' not supported. Use '.value()'"
+    def __setitem__(self, Key, Value): assert False, "'[]' not supported. Use '.enter()'"
 
     @classmethod
     def from_BaseModeSequence(cls, BaseModeSequence):

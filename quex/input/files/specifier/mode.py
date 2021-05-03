@@ -87,7 +87,7 @@ class Mode_Builder:
             mode_prep_db[name] for name in mp.base_mode_name_sequence 
         ]
         mp.pattern_list,                  \
-        mp.terminal_db,                   \
+        self.terminal_db,                   \
         self.extra_analyzer_list,         \
         run_time_counter_required_f,      \
         self.required_register_set,       \
@@ -111,14 +111,14 @@ class Mode_Builder:
                                      filter_implemented(mp.exit_mode_name_list),
                                      filter_implemented(mp.base_mode_name_sequence))
 
-    def finalize(self, ModePrepDb):
+    def finalize(self):
         """REQUIRES: Patterns from base modes have been collected.
         """
         mp = self.__product_Mode_Prep
         assert mp.implemented_f()
 
         self.__product_Mode = Mode(mp.name, mp.sr, mp.pattern_list, 
-                    mp.terminal_db, self.extra_analyzer_list, mp.incidence_db,
+                    self.terminal_db, self.extra_analyzer_list, mp.incidence_db,
                     CaMap4RunTimeCounter = self.ca_map_for_run_time_counter,
                     ReloadStateForward   = self.reload_state_forward,
                     RequiredRegisterSet  = self.required_register_set,

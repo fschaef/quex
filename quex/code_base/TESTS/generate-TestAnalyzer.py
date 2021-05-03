@@ -20,7 +20,7 @@ import quex.core                        as core
 from   quex.blackboard                  import Lng, \
                                                setup as Setup
 import quex.blackboard                  as     blackboard
-from   quex.input.code.base             import CodeFragment
+from   quex.input.code.base             import CodeFragment, CodeFragment_NULL, SourceRef_VOID
 
 # re_include_guard = re.compile(r"__QUEX_INCLUDE_[A-Z_a-z0-9]*")
 output_dir = None
@@ -45,8 +45,11 @@ def code(Language):
                      "--odir", output_dir, "--language", Language,
                      "--debug-QUEX_TYPE_LEXATOM_EXT", 
                      "--config-by-macros"])
-    mode_prep_prep_db = quex_file_parser.do(Setup.input_mode_files)
+    mode_prep_prep_db, dummy = quex_file_parser.do(Setup.input_mode_files)
     mode_db = ModeDb_Builder.do(mode_prep_prep_db)
+
+    blackboard.initial_mode = CodeFragment("M", SourceRef_VOID)
+
 
     core._generate(mode_db)
 

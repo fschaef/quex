@@ -43,7 +43,7 @@ clean:
 	cd source/figures; bash tikz2svg.sh clean
 	-rm -rf build/*
 
-html: 
+html: pictures
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) build/html
 	@echo
 	@echo "Build finished. The HTML pages are in build/html."

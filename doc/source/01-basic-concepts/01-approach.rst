@@ -246,9 +246,32 @@ Pattern:
 Match:
    A match is the incidence of a DFA reaching an acceptance state. 
    The sequence of lexatoms that triggered the transitions from initial 
-   state to acceptance state constitute the matching lexeme.
+   state to acceptance state constitute the matching lexeme. 
 
-With this basic understanding of lexical structures and their role in history
+From here, the lexical analysis step and lexical analysis can be 
+defined with respect to the underlying mechanics.
+
+Lexical analysis step:
+   A lexical analysis step starts with the attemp to match a set of
+   patterns at a specific input position in the input stream. Once 
+   it is determined which pattern matches, or which matches best, a 
+   reaction according to the 'winning' pattern is executed. Eventually, 
+   the input position is set to where the next matching shall start.
+
+Lexical analysis:
+   Lexical analysis is a sequence of lexical analysis steps.
+
+Pattern matching itself is deterministic, since it is implemented as state
+transitions of a DFA. If it can be assumed, that the reactions to pattern
+matching do not influence the input stream, and that the subsequent setting of
+the input position is deterministic, then a lexical analysis step is
+deterministic. By induction, with this approach of lexical analysis, the
+token stream is determined distinctly by a given input stream.  This has an
+import impact: it enables *precise interpretation*, which requires a distinct
+relation between information and its representation
+:cite:`Sproat2000computational`. 
+
+With a basic understanding of lexical structures and their role in history
 and nature, the following sections provide with a detailed view on the actual
 process of lexical analysis.  
 

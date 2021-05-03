@@ -1,16 +1,12 @@
 (1)
-command line: No initial mode defined via 'start' while more than one applicable mode exists.
+command line: No start mode defined via 'start' while more than one applicable mode exists.
 command line: Use for example 'start = BASE;' in the quex source file to define an initial mode.
 
 (2)
-error-2.qx:3:warning: Mode without pattern or pattern-related event handlers.
-error-2.qx:3:warning: Option <inheritable: only> has been added automatically.
-command line: No initial mode defined via 'start' while more than one applicable mode exists.
-command line: Use for example 'start = A;' in the quex source file to define an initial mode.
+command line: No start mode defined via 'start' while more than one applicable mode exists.
+command line: Use for example 'start = DERIVED;' in the quex source file to define an initial mode.
 
 (3)
-error-3.qx:2:warning: Mode without pattern or pattern-related event handlers.
-error-3.qx:2:warning: Option <inheritable: only> has been added automatically.
-consistency check: There is no mode that can be implemented---all existing modes are 'inheritable only'.
-consistency check: modes are = 'DERIVED'
+consistency check: There is no mode that can be implemented---all existing modes are empty or 'inheritable only'.
+consistency check: modes are = DERIVED.
 

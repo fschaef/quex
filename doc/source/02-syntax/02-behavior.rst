@@ -124,6 +124,8 @@ up with a shorthand ``NUMBER``, so that the above rule can be expressed as
 A detailed discussion of modes and their syntax is presented in chapter
 :ref:`sec:modes`.
 
+.. _sec:syntax-behavior-define:
+
 Definitions
 ^^^^^^^^^^^
 

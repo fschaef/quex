@@ -5,31 +5,61 @@
 if [ "$1" = "clean" ]; then
     rm -f *.aux *.dvi *.log 
     for file in *-source.tex; do
-        fileStem=${file%%-source.tex}
-        rm -f $fileStem.svg
+        output=${file%%-source.tex}.svg
+        rm -f $output
     done
     for file in *-source-via-pdf.tex; do
-        fileStem=${file%%-source-via-pdf.tex}
-        rm -f $fileStem.svg
+        output=${file%%-source-via-pdf.tex}.svg
+        rm -f $output
     done
     echo "clean"
     exit
 fi
 
-for file in *-source.tex; do
-    fileStem=${file%%-source.tex}
-    echo "$(ls $file) -> $(ls $fileStem.svg)"
+function create_via_dvi_svg { local file=$1; local output_file=$2;
+    ls $file
+
     latex    $file                                      >& /dev/null
-    dvisvgm  ${file%.*}.dvi -o $fileStem.svg --no-fonts >& /dev/null
+    ls ${file%.*}.dvi
+
+    dvisvgm  ${file%.*}.dvi -o $output_file --no-fonts >& /dev/null
+    ls $output_file
+    echo "[DONE]       $output_file"
+}
+
+function create_via_dvi_pdf_svg { local file=$1; local output_file=$2;
+    ls $file
+
+    latex    $file                        >& /dev/null
+    ls ${file%.*}.dvi
+
+    dvipdf   ${file%.*}.dvi               >& /dev/null
+    ls ${file%.*}.pdf
+
+    pdf2svg  ${file%.*}.pdf $output_file  >& /dev/null
+    ls $output_file
+    echo "[DONE]       $output_file"
+}
+
+for file in *-source.tex; do
+    output=${file%%-source.tex}.svg
+
+    if [ ! -f "$output" -o "$output" -ot "$file" ]; then
+        create_via_dvi_svg $file $output
+    else
+        echo "[UP-TO-DATE] $output"
+    fi
 done
 
 # For some files, 'dvisvgm' does not work properly, so: -> pdf -> svg
 for file in *-source-via-pdf.tex; do
-    fileStem=${file%%-source-via-pdf.tex}
-    echo "$(ls $file) -> ${file%.*} -> $(ls $fileStem.svg)"
-    latex    $file                           >& /dev/null
-    dvipdf   ${file%.*}.dvi                  >& /dev/null
-    pdf2svg  ${file%.*}.pdf $fileStem.svg    >& /dev/null
+    output=${file%%-source-via-pdf.tex}.svg
+
+    if [ ! -f "$output" -o "$output" -ot "$file" ]; then
+        create_via_dvi_pdf_svg $file $output
+    else
+        echo "[UP-TO-DATE] $output"
+    fi
 done
 
 rm -f *.aux *.dvi *.log

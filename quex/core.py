@@ -4,12 +4,14 @@
 #
 import quex.input.files.core                     as     quex_file_parser
 import quex.input.files.mode                     as     mode
+from   quex.input.code.core                      import CodeUser
 #                                                
 from   quex.engine.misc.tools                    import flatten
 import quex.engine.misc.error                    as     error
 from   quex.engine.misc.file_operations          import write_safely_and_close
 from   quex.input.files.specifier.mode_db        import ModeDb_Builder
 #
+import quex.input.files.consistency_check        as     consistency_check
 import quex.output.core.engine                   as     engine_generator
 import quex.output.analyzer.core                 as     analyzer_class
 import quex.output.analyzer.adapt                as     adapt
@@ -39,10 +41,9 @@ def do():
     elif Setup.converter_only_f:
         mode_db = None
     elif Setup.token_class_only_f:
-        mode_prep_prep_db = quex_file_parser.do(Setup.input_mode_files)
-        if mode_prep_prep_db:
-            error.log("Mode definition found in input files, while in token class\n"
-                      "generation mode.")
+        mode_parsed_db, \
+        user_defined_initial_mode = quex_file_parser.do(Setup.input_mode_files)
+        assert not mode_parsed_db
         mode_db = None
     else:
         mode_db = _parse_modes_and_build(Setup.input_mode_files)
@@ -57,14 +58,22 @@ def do():
         _show_name_spaces()
 
 def _parse_modes_and_build(InputFileList):
-    mode_prep_prep_db = quex_file_parser.do(InputFileList)
-    if not mode_prep_prep_db: 
-        if blackboard.dfa_command_executed_f: 
-             return
-        else:
+    mode_parsed_db, \
+    user_defined_initial_mode = quex_file_parser.do(InputFileList)
+
+    if not mode_parsed_db: 
+        if not blackboard.dfa_command_executed_f: 
              error.log("Missing mode definition in input files.")
+        return None
         
-    return ModeDb_Builder.do(mode_prep_prep_db)
+    initial_mode = _determine_initial_mode(mode_parsed_db, 
+                                           user_defined_initial_mode) 
+    consistency_check.initial_mode(mode_parsed_db.values(), initial_mode)
+    blackboard.initial_mode = initial_mode
+
+    mode_db = ModeDb_Builder.do(mode_parsed_db)
+
+    return mode_db
 
 def _configure_output_directory():
     if os.path.isfile(Setup.output_directory):
@@ -253,4 +262,29 @@ def _show_name_spaces():
             print("     name_space:  %s;" % repr(token_descr.class_name_space)[1:-1])
             print("     name_prefix: %s;" % token_descr.class_name_safe)   
             print("}")
+
+def _determine_initial_mode(ModeDb, initial_mode_user_defined):
+    assert not Setup.token_class_only_f
+    assert not Setup.converter_only_f
+    assert ModeDb
+
+    implemented_mode_list = [m for m in ModeDb.values() if m.option_db.value("inheritable") != "only"]
+
+    if not implemented_mode_list: 
+        error.log("There is no mode that can be implemented---all existing modes are 'inheritable only'.\n" + \
+                  "modes are = " + repr(mode_name_list)[1:-1],
+                  Prefix="consistency check")
+
+    if not initial_mode_user_defined.is_empty():
+        return initial_mode_user_defined
+
+    prototype = implemented_mode_list[0]
+    if len(implemented_mode_list) > 1:
+        error.log("No start mode defined via 'start' while more than one applicable mode exists.\n" + \
+                  "Use for example 'start = %s;' in the quex source file to define an initial mode." \
+                  % prototype.name)
+
+    else:
+        return CodeUser(prototype.name, SourceReference=prototype.sr)
+
 

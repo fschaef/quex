@@ -1,0 +1,28 @@
+token { X; DEDENT \repeatable; }
+
+mode X : 
+<indentation:
+   \n    => newline;
+   "\\"  => suppressor;
+>
+{ 
+    [^\n#\(]+  { 
+        printf("'%s' @ %i;\n", (const char*)Lexeme, (int)ColumnN); 
+    }
+    on_indent { 
+        printf("INDENT\n"); 
+    }
+    on_dedent { 
+        printf("DEDENT\n"); 
+    }
+    on_nodent { 
+        printf("NODENT\n"); 
+    }
+    on_indentation_misfit { 
+        printf("<error on_indentation_misfit>\n"); 
+    }
+
+    on_failure {
+        printf("on_failure: '%s'\n", Lexeme);
+    }
+}

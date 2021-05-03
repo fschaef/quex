@@ -10,17 +10,19 @@ Inheritance
 *Subtyping*, or *type polymorphism*, in object-oriented programming is a
 mechanism to establish a relationship of substitutability. This, so called
 Liskov Substitution [#f1]_ :ref:`Liskov1999behavioral`, means that if type B is
-a subtype of A, then any instance of B may be used where an A is expected .
+a subtype of A, then any instance of B may be used where an A is expected.
 Inheritance [#f2]_ is different from subtyping :cite:`Cook1989inheritance` as
 it does not guarantee behavioral substitutability [#f3]_. It is a mechanism to
 build a new type on the basis of an existing type, i.e. re-using its
 implementation. Nevertheless, it is common practice to use inheritance to
 express subtype relationships and commonality :ref:`Tempero2013programmers`. 
 
-Modes can be related by inheritance, but not by a strict subtyping.
-That is, if mode ``DERIVED`` is inherits mode ``BASE``, then ``DERIVED`` is not
-expected to play seamlessly the role of ``BASE``. It is more that ``DERIVED``
-picks up the definitions made in ``BASE`` and adds its own definitions to it.
+Modes can be related by inheritance, but not by subtyping.  That is,
+if mode ``DERIVED`` is inherits mode ``BASE``, then ``DERIVED`` matches
+all patterns matched by ``BASE`` plus some additional ones. It also receives
+all event handlers defined in ``BASE``. However, ``DERIVED`` cannot be
+expected to play seamlessly the role of ``BASE`` because it may match other
+things.  An example is shown below.
 
 .. code-block:: cpp
 
@@ -30,48 +32,24 @@ picks up the definitions made in ``BASE`` and adds its own definitions to it.
 The mode ``BASE`` above is expected to send a ``PRINT`` token when the lexeme
 ``print`` occurs and *fails* on anything else. The derived mode ``DERIVED``
 sends ``PRINT`` upon the occurrence of ``print``, but it *does not fail* on
-anything else. Instead any other sequence of lowercase letters lets it send the
-``IDENTIFIER`` token.  This proves that it is impossible to achieve behavioral
-subtyping for modes. Modes define an *interpretation language*. So, it does
-actually not make sense to plug-in a derived mode when a base mode is expected
-or vice versa.  Nevertheless, the mode inheritance mechanisms shown in this
-section accentuate the goal to approximate *is-a* relationships between derived
-and base modes.
+anything else. Instead on any sequence of lowercase letters it sends the
+``IDENTIFIER`` token.  
 
-From a practical prospective, a base mode implements things which are
-present in multiple derived modes to *reduce code duplication* and *prevent
-divergence of common features*.
-
-.. code-block:: cpp
-
-   mode BASE { 
-       on_failure {
-           self.error_code_clear_this(E_Error_OnFailure);
-           std::cerr << "Match failure." << std::endl;
-           self.send(QUEX_TKN_FAILURE);
-           FLUSH;
-       }
-   }
-   mode DERIVED_A : BASE { ... }
-   mode DERIVED_B : BASE { ... }
-   mode DERIVED_C : BASE { ... }
-
-Above, the work to implement the ``on_failure`` event handler is done in
-``BASE``.  ``DERIVED_A``, ``DERIVED_B``, and ``DERIVED_C`` inherit from
-``BASE``. This way, the ``on_failure`` event handler does not have to be
-implemented trice. Also, any modification of the event handler immediately
-affects all three modes. 
-
-Features which are present in a base mode are an expression of *commonality*
-between all derived modes. Features in a derived mode express a derived mode's
-*speciality*.  The following subsections explore how inheritance affects the
-different mode characteristics.
+Each mode defines an *interpretation language*. If one mode was to be
+substituted by another one seamlessly, on the same input sequence, both must be
+identical. Inheritance relationships are nonsensical in this case. 
+Practically, mode inheritance means that a base mode implements things which
+are present in multiple derived modes to *reduce code duplication* and *prevent
+divergence of common features*.  Features which are present in a base mode are
+an expression of *commonality* between all derived modes. Features in a derived
+mode express a derived mode's *speciality*.  The following subsections explore
+how inheritance affects the different mode elements.
 
 *Pattern-Action Pairs*
 
 For a derived mode, inheriting pattern-action pairs is equivalent to 
 pasting a base mode's pattern-action pairs in front of its own. Thus, base
-mode patterns have precedence over one's own patterns [#f4]_.
+mode patterns have precedence over a mode's own patterns [#f4]_.
 
 .. code-block:: cpp
 
@@ -95,17 +73,18 @@ equivalent to the one below where patterns are pasted manually.
 
 *Event Handlers*
 
-Event handlers are *distinct*. They cannot be overwritten. They are not
-aggregated. Overwriting event handlers involves the risk  that a derived mode
-may behaves differently from its base mode as reaction to the same event.  This
-would be repugnant to the ideal of *is-a* relationships between derived and
-base modes.  If code of an event handler was aggregated from shattered event
-handlers in the inheritance tree, it would hardly be assessable.  The 
-ultimate conclusion is to impose uniqueness of an event handler in a mode's
-inheritance tree.
+An event handler in a derived mode cannot overwrite the event handler of a base
+mode. Also, event handler code is not aggregated.  An event handler must only
+be defined once in the inheritance tree of a mode.  Forbidding overwriting and
+code aggregation follows the spirit of subtyping--assuming that it might be
+very counter intuitive, if a derived mode and its base mode behave differently
+on the same event.  Code aggregation of event handlers, shattered in the
+inheritance tree, would cause problems of traceability.  The rational
+conclusion is to impose uniqueness of an event handler in a mode's inheritance
+tree.
 
 An emerging need to implement an event handler in a derived mode which has
-already been defined in a base mode, actually, indicates a need for redesign.
+already been defined in a base mode, actually, indicates a need for *redesign*.
 In the example below, all modes ``A``, ``B``, and ``C`` are derived from
 ``BASE``.  However, ``C`` requires to modify ``on_failure``, which it cannot.
 
@@ -118,8 +97,8 @@ In the example below, all modes ``A``, ``B``, and ``C`` are derived from
 
 To solve this situation, the base modes may be split in a way so that ``C``
 shares all commonalities, except for the ``on_failure`` handler.  An auxiliary
-mode, ``BASE_ON_FAILURE`` behaves like ``BASE`` but has the ``on_failure`` handler which
-is required by ``A`` and ``B``.
+mode, ``BASE_ON_FAILURE`` behaves like ``BASE`` but has the ``on_failure``
+handler which is required by ``A`` and ``B``.
 
 .. code-block:: cpp
 
@@ -131,14 +110,13 @@ is required by ``A`` and ``B``.
 
 *Counters*
 
-Counters are *distinct*, if they are defined explicitly. Again, it would be
-repugnant to inheritance as an *is-a* relationship if a derived mode's counting
-behavior was different from its base mode. 
+Counters must be defined *uniquely* in an inheritance tree. Again, it would be
+repugnant to if a derived mode's counting behavior was different from its base
+mode. 
 
 *Indentation Handlers*
 
-Indentation handlers are *distinct* for the same reason that counters are
-distinct.
+Indentation handlers must be *uniquely defined* in an inheritance tree.
 
 *Skippers*
 
@@ -150,43 +128,47 @@ behavior to what is expected from the base mode.
 
 Entry- and exit-permissions are inherited differently depending on the
 inheritance happening at the beginning or the destination of a mode transition
-option.  As before, let ``BASE`` be a mode from which ``DERIVED`` is derived.
-Let ``X`` be a some mode unrelated to ``BASE`` and ``DERIVED``.
+option.  Let ``X`` be a some mode unrelated to ``BASE`` and ``DERIVED``.
 
-Figure :ref:`fig_inheritance_in_starting_mode` shows a mode ``BASE`` and its
-derived mode ``DERIVED`` as starting modes to the destination mode ``X``.
-Actions from ``BASE`` may be active in ``DERIVED`` and cause a transit to mode
-``X``. Thus, ``DERIVED`` *must inherit* the tag ``<exit: X>`` from its base.
-Otherwise, its actions received from ``BASE`` were dysfunctional.  On the other
-hand, the fact that ``X`` permits entries from ``BASE`` (say ``X : <entry:
-BASE>``) must *include the entry permission* for all derived modes. In brief:
+.. _fig:mode-transition-to-x:
+
+.. figure:: ../../figures/mode-transition-to-x.*
+   :scale: 80%
+   :align: center
+
+   Transition to a mode ``X`` from a base mode and its derived mode.
+
+
+In figure :ref:`fig:mode-transition-to-x` a mode ``BASE`` contains a transition
+to an unrelated mode ``X``. A transition from ``DERIVED`` towards ``X`` exists,
+because it is inherited from ``BASE``. In the spirit of data abstraction,
+the derived mode not have to bother about becoming *implicitly* the *start
+mode* of a transition, though. Consequently, the following is necessary for
+the inherited transition to work.
 
   #. ``BASE : <exit: X>`` implies that ``DERIVED`` is permitted to exit 
      towards ``X``.
 
   #. ``X : <entry: BASE>`` implies that ``X`` permits entry from ``DERIVED``.
 
-Figure :ref:`fig_inheritance_in_terminal_mode` shows a mode ``BASE`` and its
-derived mode ``DERIVED`` as terminals of a transition from mode ``X``.  The
-``<entry: X>`` tag is *not inherited* by ``DERIVED``. There is no need for
-``X`` to be able to enter ``DERIVED`` stemming from the sole fact that it is
-derived from ``BASE``.  This has the convenient consequence, that a glance at a
-mode is enough to see from what modes it may be entered. The underlying
-inheritance hierarchy is irrelevant. ``X`` 's permission to leave towards
-``BASE`` (say ``X : <exit: BASE>``) *must not imply* the exit permission for
-derived modes. In short, this means:
+.. _fig:mode-transition-from-x:
+
+.. figure:: ../../figures/mode-transition-from-x.*
+   :scale: 80%
+   :align: center
+
+   Transition from a mode ``X`` to base mode its derived mode.
+
+Figure :ref:`fig:mode-transition-to-x` shows transitions from an unrelated
+mode ``X`` to ``BASE`` and ``DERIVED``. The *terminal mode* of a transition
+is always explicit (e.g. ``GOTO(DERIVED)``). Thus, there is no need to
+inherit exit and entry restrictions, so it holds that
 
   #. ``X : <exit: BASE>`` does not imply, that ``X`` may exit 
      towards ``DERIVED``.
 
   #. ``BASE : <entry: X>`` does not imply, that ``DERIVED`` may be entered 
      from ``X``.
-
-This shows, that an analogy of '*processing and object*' and '*entering a mode*'
-with respect to substitutability cannot be drawn. With subtyping, the ability
-to process an instance of a base class implies the ability to process an
-instance of any derived class. The permission to enter a base mode, however, does
-not imply the permission to enter any derived mode.
 
 *Multiple Inheritance*
 
@@ -244,7 +226,7 @@ base mode *is-a* ``Z`` does not change anything. In the upshot, ``A`` *is-a*
 
 When working with multiple inheritance, it is advisable  to have a look at the
 documentation string which is generated alongside the lexer code.  Assume the
-modes from the diamond problem matching only three patterns, namely ``alpha``,
+modes from the diamond problem matching only four patterns, namely ``alpha``,
 ``beta``, ``gamma``, and ``delta``, then the generated code might contain a
 table in a comment similar to the following. 
 
@@ -260,9 +242,9 @@ table in a comment similar to the following.
      ...
      */
 
-The first column of the table gives the precedence index that was created for
-the pattern.  The second column tells from what mode the pattern was inherited
-and the third column displays the pattern itself.
+The first column gives the precedence index that was created for the pattern.
+The second column tells from what mode the pattern was inherited and the third
+column displays the pattern itself.
 
 *Controlling Inheritance*
 

@@ -8,58 +8,91 @@ Stall Conditions
 ----------------
 
 A lexer may possibly stall, if mode transitions happen without progress in
-the input stream. This can happen in the following ways. 
+the input stream in the given scenarious below. 
 
-  * ``undo()`` is applied without any mode transition.
+* ``undo()`` undoes the current input position progress, but no pattern
+  and no event occurs that ensures progress.
 
-      The following lexer undoes ``go`` as soon as it is matched, matches
-      it again, and undoes it again. This continues infinitely.
+* Mode transitions in ``on_entry`` and ``on_exit`` handlers may causes
+  infinite loop transitions between modes.
 
-      .. code-block:: cpp
-
-        mode X { "go" { self.undo(); } }
-
-  * ``undo()`` in a sequence of iterating mode transitions.
-
-      The lexer below undoes the input, as soon as ``go`` appears in mode 
-      ``X``, i.e. restarts right before ``go`` and enters ``Y``. ``Y`` 
-      does the same thing before re-entering ``X``. This continues infinitely.
-
-      .. code-block:: cpp
-
-         mode X { "go" { self.undo(); self.enter_mode(Y); } }
-         mode Y { "go" { self.undo(); self.enter_mode(X); } }
-
-  * Mode transitions happen inside ``on_entry`` or ``on_exit`` handlers. 
-  
-      Below, a lexer is defined, that immediately transits to ``X`` upon
-      entry of ``Y``. ``X`` on the other hand immediately transits
-      to ``Y`` upon entry. This continous infinitely.
-
-      .. code-block:: cpp
-
-         mode X { 
-            on_entry { self.enter_mode(Y); }
-            "go" { self.enter_mode(Y); }
-         }
-         mode Y { 
-            on_entry { self.enter_mode(X); }
-         }
-
-These issues can be avoided. First, ``undo()`` is only to be used with regards
-to applying a different interpreter mode to analyze the current input. The
-pattern that triggers the transition shall not have any lexeme in common with a
-pattern that triggers ``undo()`` in a target mode. The following lexer still
-stalls because pattern ``"GO"|"go"`` in mode ``X`` shares the lexeme ``go``
-with pattern ``[a-z]+`` in mode ``Y``.
+When ``undo()``, or any seek backward, is called, it must be ensured that the
+lexer does not drop into the same code that called the ``undo()`` again and
+again. Due to its deterministic behavior, if the lexer remains in the same
+mode, it will enter the same code again, when it restarts after ``undo()``, such
+as in the following example.
 
 .. code-block:: cpp
 
-   mode X { "GO"|"go" { self.undo(); self.enter_mode(Y); } }
-   mode Y { [a-z]+    { self.undo(); self.enter_mode(X); } }
+   mode X { "go" { self.undo(); } }
 
-Second, mode transitions in ``on_entry`` or ``on_exit`` are best avoided
-completely. Finally, the statement ``self.enter_mode(X)`` becomes obfuscated if
-it would result in anything else than a mode transition to ``X``.
+One might either 'flag' the undo operation, such as in 
 
+.. code-block:: cpp
 
+   mode X { 
+       ...
+       "go" { 
+           if( false == self.undone ) { self.undo(); self.undone = true; } 
+           ... 
+       } 
+   }
+
+But, this behavior it is more appropriate to implement this behavior by regular
+expressions. A better way is to to transit to a different mode, i.e. a
+different language, to interpret what cannot be interpreted by the current
+mode. Then, however, it must be ensured, that the transition back does not
+happen on something that triggers the original transition.
+
+.. code-block:: cpp
+
+    mode X { 
+        ...
+        "go" { self.undo(); self.enter_mode(Y); } 
+    }
+    mode Y { 
+        ... /* nothing matching "go" */
+        on_failure { self.undo(); self.enter_mode(X); } 
+    }
+
+In the code above, the lexer being in mode ``X`` undoes the match of ``go`` to
+be interpreted by ``Y``. In mode ``Y`` there might be many patterns but none
+matching ``go``, so that it is caught by ``on_failure``. If ``on_failure`` undoes
+the matching of ``go`` and reenters ``X``, the loop continues infinitely.
+
+Another cause of infinite loops may occur, when mode transition handlers
+trigger mode transitions without being aware about the possible consequences,
+as shown below.
+
+.. code-block:: cpp
+
+     mode X { 
+        on_entry { self.enter_mode(Y); }
+        ...
+     }
+     mode Y { 
+        on_entry { self.enter_mode(X); }
+        ...
+     }
+
+In the case above, ``X`` triggers a direct transition to ``Y`` as soon as it is
+entered. ``Y``, then triggers a direct transition to ``X`` upon entry. The
+result is an infinite repetition of calls to the ``on_entry`` handlers. 
+This case, of course, is oversimplified. However, if mode transitions are not
+avoided completely, such possible flows of control may slip into the 
+lexical analyzer.
+    
+As a reminder, to prevent stalling a lexical analyzers, the following hints
+need to be considered.
+
+* If ``undo()`` or a ``seek()`` in backwards direction is applied in a handler, 
+  it must be made sure, that at all circumstances the lexer starts in a different
+  state where the same ``undo()`` or ``seek()`` cannot appear.
+
+* Entry and exit handlers of modes shall not contain mode transitions.
+
+Mode transitions in ``on_entry`` or ``on_exit``, actually, render the mode
+transition commands obscure. If ``X`` triggers under some circumstance upon
+entry to another mode ``Y``, then ``GOTO(X)`` means to enter ``X`` under some
+implicit conditions and ``Y`` under some implicit conditions. Implicit
+conditions are the mother of confusion, and thus best avoided.

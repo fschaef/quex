@@ -1,17 +1,22 @@
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
-from   quex.input.files.specifier.mode import Mode_Prep
-from   quex.input.setup                import NotificationDB
-import quex.engine.state_machine.check.superset          as     superset_check
-import quex.engine.state_machine.algebra.is_disjoint     as     is_disjoint
-import quex.engine.state_machine.check.outrun            as     outrun_checker
-import quex.engine.misc.error          as     error
-from   quex.engine.misc.tools          import typed
-import quex.blackboard                 as     blackboard
-from   quex.blackboard                 import setup as Setup
-import quex.token_db                   as     token_db
-from   quex.constants                  import E_IncidenceIDs
+from   quex.input.files.specifier.mode                import Mode_Prep, ModeParsed
+from   quex.input.setup                               import NotificationDB
+import quex.engine.state_machine.check.superset       as     superset_check
+import quex.engine.state_machine.algebra.is_disjoint  as     is_disjoint
+import quex.engine.state_machine.check.outrun         as     outrun_checker
+import quex.engine.misc.error                         as     error
+from   quex.engine.misc.tools                         import typed
+import quex.blackboard                                as     blackboard
+from   quex.blackboard                                import setup as Setup
+import quex.token_db                                  as     token_db
+from   quex.constants                                 import E_IncidenceIDs
+
+@typed(ModeParsedList=[ModeParsed])
+def do_parsed_modes(ModeParsedList):
+    for mode in ModeParsedList:
+        _check_empty_non_abstract_modes(mode)
 
 @typed(ModePrepList=[Mode_Prep])
 def do(ModePrepList):
@@ -27,11 +32,7 @@ def do(ModePrepList):
     assert not Setup.token_class_only_f
     assert ModePrepList
 
-    for mode_pp in ModePrepList:
-        _check_empty_non_abstract_modes(mode_pp)
-
-    mode_name_list,            \
-    implemented_mode_name_list = _get_mode_name_lists(ModePrepList)
+    mode_name_list = sorted([m.name for m in ModePrepList]) 
 
     # (*) If a conversion or a codec engine is specified, then the 
     #     'on_bad_lexatom' handler must be specified in every mode.
@@ -141,7 +142,7 @@ def _check_low_priority_outruns_high_priority_pattern(mode):
         if outrun_checker.do(high.sm, low.sm):
             error.log_consistency_issue(low, high, ExitF=False, ThisComment="may outrun")
 
-def start_mode(ModePrepList):
+def initial_mode(ModePrepList, initial_mode):
     # (*) Start mode specified?
     mode_name_list, \
     implemented_mode_name_list = _get_mode_name_lists(ModePrepList)
@@ -152,7 +153,7 @@ def start_mode(ModePrepList):
     assert implemented_mode_name_list
     assert blackboard.initial_mode is not None
 
-    mode = blackboard.initial_mode.get_text()
+    mode = initial_mode.get_text()
 
     # Start mode present and applicable?
     error.verify_word_in_list(mode, mode_name_list,
@@ -160,7 +161,7 @@ def start_mode(ModePrepList):
                         blackboard.initial_mode.sr)
     error.verify_word_in_list(mode, implemented_mode_name_list,
                         "Start mode '%s' is inheritable only and cannot be instantiated." % mode,
-                        blackboard.initial_mode.sr)
+                        initial_mode.sr)
 
 def __access_mode(Mode, ModePrepList, OtherModeName, ModeNameList, EntryF):
     type_str = { True: "entry from", False: "exit to" }[EntryF]
@@ -206,22 +207,6 @@ def __entry_transitions(mode, ModePrepList, mode_name_list):
         else:
             __error_transition(mode, entry_mode, EntryF=True)
            
-def _check_empty_non_abstract_modes(mode):
-    """Detects whether there is a mode that is not abstract while it is 
-    completely void of patterns/event handlers.
-
-    THROWS: Error in case.
-    
-    At this point in time, the matching configuration has been expressed
-    in the 'pattern_list'. That is, if there are event handler's then the
-    'pattern_list' is not empty.
-    """
-    if   mode.abstract_f:   return
-    elif mode.pattern_list: return
-
-    error.warning("Mode without pattern or pattern-related event handlers.\n" + \
-                  "Option <inheritable: only> has been added automatically.", mode.sr)
-
 def _check_on_bad_lexatom_handler_implemented(ModePrepList):
     bad_mode_name_list = [ 
         mode.name for mode in ModePrepList
@@ -257,11 +242,6 @@ def _get_mode_name_lists(ModePrepList):
     mode_name_list             = sorted([mode.name for mode in ModePrepList]) 
     # Applicable modes can only be determined after possible addition of "inheritable: only"
     implemented_mode_name_list = sorted([mode.name for mode in ModePrepList 
-                                         if mode.implemented_f()]) 
-
-    if not implemented_mode_name_list:
-        error.log("There is no mode that can be implemented---all existing modes are 'inheritable only'.\n" + \
-                  "modes are = " + repr(mode_name_list)[1:-1],
-                  Prefix="consistency check")
+                                         if mode.option_db.value("inheritable") != "only"]) 
 
     return mode_name_list, implemented_mode_name_list

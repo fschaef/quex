@@ -16,12 +16,14 @@ if "--hwut-info" in sys.argv:
                    "before, derived-before, derived-deeply, superset, subset;")
     sys.exit()
 
+initial_mode = "X"
 def check(*TxtList):
+    global initial_mode
     print("#---------------------------------------------------------------------------")
     for txt in TxtList:
         print("mode %s" % txt)
     print()
-    test.do(TxtList, "PRIORITY")
+    test.do(TxtList, "PRIORITY", InitialMode=initial_mode)
 
 if   "3-begin" in sys.argv:
     check("X { A {a} B {b} C {c} A DEMOTION; }")
@@ -88,6 +90,7 @@ elif "derived-Nonsense" in sys.argv:
     check("X { A {a} }", "Y : X {       Nonsense DEMOTION; D {d} }")
     check("X { A {a} }", "Y : X { D {d} Nonsense DEMOTION; E {e} }")
 elif "derived-deeply" in sys.argv:
+    initial_mode = "X0"
     check("X0 { A0 {a0} }", 
           "X1 : X0 { A1 {a1} }",
           "X2 : X1 { A2 {a2} }",

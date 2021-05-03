@@ -6,7 +6,6 @@ import quex.input.regular_expression.core as     regular_expression
 import quex.input.files.mode_option       as     mode_option
 import quex.input.files.code_fragment     as     code_fragment
 from   quex.input.files.specifier.mode    import ModeParsed
-from   quex.input.files.specifier.mode_db import ModeDb_Builder
 from   quex.input.code.core               import CodeUser
 from   quex.input.code.base               import SourceRef
                                           
@@ -31,7 +30,7 @@ from   quex.blackboard import setup as Setup, \
 
 from   collections import namedtuple
 
-def parse(fh, mode_prep_prep_db):
+def parse(fh, mode_parsed_db):
     # NOTE: Catching of EOF happens in caller: parse_section(...)
     skip_whitespace(fh)
     position  = fh.tell()
@@ -40,13 +39,13 @@ def parse(fh, mode_prep_prep_db):
 
     # NOTE: constructor does register this mode in the mode_db
     new_mode = ModeParsed(mode_name, SourceRef.from_FileHandle(fh))
-    if new_mode.name in mode_prep_prep_db:
+    if new_mode.name in mode_parsed_db:
         error.log("Mode '%s' has been defined twice.\n" % new_mode.name,
                   new_mode.sr, DontExitF=True)
         error.log("Earlier definition here.",
-                  mode_prep_prep_db[new_mode.name].sr)
+                  mode_parsed_db[new_mode.name].sr)
 
-    mode_prep_prep_db[new_mode.name] = new_mode
+    mode_parsed_db[new_mode.name] = new_mode
 
     # (*) inherited modes / option_db
     skip_whitespace(fh)
@@ -116,7 +115,6 @@ def __parse_pattern_and_action(new_mode, fh):
     for pattern in pattern_list:
         sr = SourceRef.from_FileHandle(fh, new_mode.name)
         pattern.set_source_reference(sr)
-
     __parse_action(new_mode, fh, pattern_list)
 
 def __parse_action(new_mode, fh, pattern_list):

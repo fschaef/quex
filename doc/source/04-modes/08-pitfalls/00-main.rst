@@ -8,11 +8,11 @@ Pitfalls
 =========
 
 The robustness of lexical analysis relies upon the distinct relationship
-between cause and effect.  Furthermore, a robust design must *prevent
-surprises* that potentially jeopardize the safety of a system [#f1]_.
-Preventing unexpected behavior, however, requires awareness about the
-indwelling sources of astonishment in the underlying process. This section
-investigates such pitfalls and explains their origin. 
+between cause and effect.  A robust design prevents *surprises* that
+potentially jeopardize the safety of a system [#f1]_.  Preventing unexpected
+behavior, however, requires awareness about the indwelling causes of
+astonishment in the underlying process. This section investigates such pitfalls
+and explains their origin. 
 
 .. toctree::
 

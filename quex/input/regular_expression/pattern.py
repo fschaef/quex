@@ -1,7 +1,6 @@
 # Project Quex (http://quex.sourceforge.net); License: MIT;
 # (C) 2005-2020 Frank-Rene Schaefer; 
 #_______________________________________________________________________________
-# (C) Frank-Rene Schaefer
 from   quex.input.code.base                                      import SourceRef_VOID, \
                                                                         SourceRef
 from   quex.engine.state_machine.core                            import DFA
@@ -10,7 +9,7 @@ import quex.engine.state_machine.construction.setup_post_context as     setup_po
 import quex.engine.state_machine.construction.setup_pre_context  as     setup_pre_context
 import quex.engine.state_machine.algorithm.beautifier            as     beautifier
 import quex.engine.misc.error                                    as     error
-from   quex.engine.misc.tools                                    import typed
+from   quex.engine.misc.tools                                    import typed, print_callstack
 
 from   quex.engine.pattern import Pattern
 

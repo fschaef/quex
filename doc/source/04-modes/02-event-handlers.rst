@@ -4,6 +4,8 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
+.. _sec:event-handlers
+
 Event Handlers
 ==============
 
@@ -39,8 +41,8 @@ be used, for example:
 
 This section discusses all events handlers which can be handled by event
 handlers. The description of an event handler includes its syntax/name, the
-list of implicitly passed arguments, the error code which is set before the
-handler is called and its default behavior, as shown below.
+list of implicitly passed arguments, the prologue code execute anyways before
+the event handler, and its default behavior, as shown below.
 
 .. table::
 
@@ -50,33 +52,34 @@ handler is called and its default behavior, as shown below.
     Explanation of the event that triggers the call.
     --------------------------------------------------------
     **Arguments**     Names of implicitly passed arguments.
-    **Error Preset**  Code assigned to ``.error_code``
-                      before handler is called.
+    **Prologue**      Code executed before event handler,
+                      even if event handler is customized.
     **Default**       Description of default behavior.
     ================= ======================================
 
 The list possible passed implicit arguments together with their type are shown
-in ref:`table_more_implicit_variables`.  Lexeme-related variables are typed as
-mentioned in :ref:`table_variables_implicit_lexemes`. 
+in :numref:`tab:more_implicit_variables`.  Lexeme-related variables are typed as
+mentioned in :numref:`tab:variables_implicit_lexemes`. 
 
-.. _table_more_implicit_variables:
+.. _tab:more_implicit_variables:
 
 .. table:: Implicit variables and their type, if they occur.
 
    ==============    ===================  ======================================
    name              type                 meanining
    ==============    ===================  ======================================
-   self              LEXER                lexical analyser
-   FromModeP         pointer to MODE      starting mode of transition
-   ToModeP           pointer to MODE      terminal mode of transition
-   BufferSize        SIZE                 size of the current buffer
-   BufferBegin       pointer to LEXATOM   begin of current buffer
-   BufferEnd         pointer to LEXATOM   end of current buffer
-   BadLexatom        LEXATOM              lexatom non-compliant to encoding
+   ``self``          LEXER                lexical analyser
+   ``FromModeP``     pointer to MODE      starting mode of transition
+   ``ToModeP``       pointer to MODE      terminal mode of transition
+   ``BufferSize``    SIZE                 size of the current buffer
+   ``BufferBegin``   pointer to LEXATOM   begin of current buffer
+   ``BufferEnd``     pointer to LEXATOM   end of current buffer
+   ``BadLexatom``    LEXATOM              lexatom non-compliant to encoding
    ==============    ===================  ======================================
 
-Inside the event handlers, setting and releasing an error code is an essential.
-Two useful functions to operate on the current error code are.
+An essential operation inside an event handler is to set or unset error codes.
+The following paragraphs discuss the two functions to perform setting and
+clearing in conformity with the 'first error remains' paradigm.
 
 .. function:: error_code_set_if_first(ErrorCode)
 
@@ -92,34 +95,34 @@ other words, ``.error_code`` carries the code of the first error event. It
 assumed that the first error handler, most probably, treats the root cause of
 trouble. 
 
-`.. function:: error_code_clear_this(ErrorCode)
+.. function:: error_code_clear_this(ErrorCode)
 
    Clears the current error code if it is equal to ``ErrorCode``. 
 
 With this function, the functionality of *'first come, first served'* can be
-repealed. Calling this function before ``error_code_set_if_first()`` forces
-the setting of a specific error code. Specifying the error code to be cleared
-forces the user to be aware about the scenarios in which he is acting.
+repealed. However, this function imposes to specify the specific error code
+(``ErrorCode``) to be cancelled. This requirement forces the user to be aware
+about the scenarios in which he is acting.
 
 Failures and End of Stream
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Whenever it is impossible to match at a given position, whenever a lexatom
 appears that is unknown to the current encoding, and whenever the input stream
-terminates, then the lexer is in a state where it cannot proceed. To handle
-these cases, the following incidence handlers may be provided.
+terminates, then the lexer is in a state where it cannot proceed. These cases
+are handled by the following event handlers. 
         
 .. table::
 
-    ================ ==========================================================
+    ==================== ==========================================================
     ``on_end_of_stream``
-    ---------------------------------------------------------------------------
+    -------------------------------------------------------------------------------
      Input stream exhaustion, 
-    ---------------------------------------------------------------------------
-    **Arguments**     *None*
-    **Error Preset**  *none*
-    **Default**       Send token ``TERMINATION``.
-    ================ ==========================================================
+    -------------------------------------------------------------------------------
+    **Arguments**         *None*
+    **Prologue**          *None*
+    **Default**           Send ``TERMINATION``; end analysis step.
+    ==================== ==========================================================
 
 By means of this handler the termination of lexical analysis, or the return to
 an including file can be handled. 
@@ -132,16 +135,15 @@ an including file can be handled.
      No pattern of the mode matches at the current input stream position.
     ---------------------------------------------------------------------------
     **Arguments**     *None*
-    **Error Preset**  ``E_Error_OnFailure``
-    **Default**       Consume one lexatom; enter next analysis step.
+    **Prologue**      Set ``E_Error_OnFailure``.
+    **Default**       Send ``TERMINATION``; end analysis step.
     ================ ==========================================================
 
 ``on_failure`` catches unexpected lexemes where there is no forethought pattern.
 This may occur due to a syntax error in the data stream, or due to an incomplete
 mode definition. In the first case, a failure handler can help the user to reflect
 on what it feeds into the interpreter. In the second case, it can help the
-developer of the interpreter to debug its specification. Anyway, it is always a
-good idea to implement this handler.
+developer of the interpreter to debug its specification. 
 
 .. note::
 
@@ -150,10 +152,11 @@ good idea to implement this handler.
    ``end_of_stream``.
    
 The ``on_match`` and ``on_after_match`` handlers are *not* executed before and
-after the ``on_failure``. ``on_failure`` signals that nothing matched which
-contradicts the condition under which the two handlers operate. In case,
-that ``on_failure`` is desired to react normally to failure exceptions, 
-the ``E_Error_OnFailure`` flag must be explicitly removed, i.e.
+after the ``on_failure`` handler. ``on_failure`` signals that nothing matched
+which contradicts the condition under which the two handlers operate. The
+prologue of this ``on_failure`` always sets the ``E_Error_OnFailure`` flag. If
+this flag is not desired, it must be cleared explicitly inside the handler as shown 
+below.
 
 .. code-block:: cpp
 
@@ -183,16 +186,17 @@ implemented by ``on_failure`` and ``undo()`` as
       self.enter_mode(NEW_MODE); 
   }
 
-With ``undo()`` the ``NEW_MODE`` gets a chance to swallow what the current
-mode was not able to swallow. Care has to be taken, though, that at some
-point the current position is continued and the lexer does not iterate in
-infinite ``on_failure``, ``undo()``, mode transition cycles.
+With ``undo()`` the lexeme unmatched by the current mode's patterns is put
+back to the input stream. It then gets a second chance to produce a match in
+the in ``NEW_MODE``. Care has to be taken, though, that at some point the
+current position is continued and the lexer does not iterate in infinite
+``on_failure``, ``undo()``, mode transition cycles.
 
-Also, the ``on_failure`` handler may be used to react on lexemes which are
-still unknown when the lexer is written. This may be used to count strands of
-DNA, for example, which are not identified as a sequence motif :cite:`TODO`.
-Also, the error flag must be cancelled, since otherwise the lexer may break up
-analysis.
+The ``on_failure`` handler may be used to react on lexemes which are still
+unknown when the lexer is written. This may be used to count strands of DNA,
+for example, which are not identified as a sequence motif :cite:`TODO`.
+Also, the error flag must be cancelled, since otherwise the lexer may
+break up analysis.
 
 .. code-block:: cpp
 
@@ -218,9 +222,8 @@ analysis.
     Buffer loading failed for some unspecific reason.    
     ---------------------------------------------------------------------------
     **Arguments**     *None*
-    **Error Preset**  ``E_Error_OnLoadFailure``
-    **Default**       Set error flag.
-                      Send token-id ``TERMINATION` and return.
+    **Prologue**      Set ``E_Error_OnLoadFailure``.
+    **Default**       Send ``TERMINATION``; end analysis step.
     ================ ==========================================================
 
 Under normal conditions, this error must never occurr. However, it occurrs
@@ -230,22 +233,23 @@ system driver is used.
 
 .. table::
 
-    ================ ==========================================================
+    ================== ==========================================================
     ``on_bad_lexatom``
     ---------------------------------------------------------------------------
     Lexatom occurred in buffer which is undefined in specified encoding.
     ---------------------------------------------------------------------------
-    **Arguments**     ``BadLexatom``
-    **Error Preset**  ``E_Error_OnBadLexatom``
-    **Default**       Set ``E_Error_OnBadLexatom``.
-                      Send ``TERMINATION`` and return.
-    ================ ==========================================================
+    **Arguments**      ``BadLexatom``
+    **Prologue**       ``E_Error_OnBadLexatom``
+    **Default**        Set ``E_Error_OnBadLexatom``.
+                       Send ``TERMINATION``; end analysis step.
+    ================== ==========================================================
 
 This handler is called upon the occurence of a character which is not present
-in the lexer's character encoding. If a converter is used it signalizes the
-occurence of a conversion error.  Only in the former case ``BadLexatom``
-carries the value that has no correspondance in the lexer's encoding. In the
-latter case, the reason is hidden inside the converters.
+in the lexer's character encoding. In that case, ``BadLexatom`` carries the
+code unit which has no correspondance in the current encoding. If a converter
+is used it signalizes the occurence of a conversion error. In the latter case,
+``BadLexatom`` has no valid meaning. The offending code unit is remains
+hidden inside the converter.
 
 The bad lexatom detection can be disabled by the command line options
 ``--no-bad-lexatom-detection`` or ``--nbld``.  The handler ``on_bad_lexatom`` 
@@ -287,8 +291,8 @@ in every pattern action.
     Upon pattern match *before* the user's action is executed.  
     ---------------------------------------------------------------------------
     **Arguments**     ``Lexeme``, ``LexemeBegin``, ``LexemeEnd``, ``LexemeL``.
-    **Error Preset**  *none*
-    **Default**       *none*
+    **Prologue**      *None*
+    **Default**       *None*
     ================ ==========================================================
 
 .. table::
@@ -299,8 +303,8 @@ in every pattern action.
     Upon pattern match *after* the user's action is executed.  
     ------------------------------------------------------------------------------
     **Arguments**       ``Lexeme``, ``LexemeBegin``, ``LexemeEnd``, ``LexemeL``.
-    **Error Preset**    *none*
-    **Default**         *none*
+    **Prologue**        *None*
+    **Default**         *None*
     =================== ==========================================================
 
 To make sure that the ``on_after_match`` handler is always executed, it is
@@ -328,9 +332,9 @@ executed.
     ------------------------------------------------------------------------------
     Before entering the present mode.
     ------------------------------------------------------------------------------
-    **Arguments**     ``self``, ``FromModeP``
-    **Error Preset**  *none*
-    **Default**       *none*
+    **Arguments**       ``self``, ``FromModeP``
+    **Prologue**        Assert transmission is admissible (in ``DEBUG``).
+    **Default**         *None*
     =================== ==========================================================
 
 .. table::
@@ -340,9 +344,9 @@ executed.
     ------------------------------------------------------------------------------
     Before exiting the present mode.
     ------------------------------------------------------------------------------
-    **Arguments**     ``self``, ``ToModeP``
-    **Error Preset**  *none*
-    **Default**       *none*
+    **Arguments**       ``self``, ``ToModeP``
+    **Prologue**        Assert transmission is admissible (in ``DEBUG``).
+    **Default**         *None*
     =================== ==========================================================
 
 
@@ -357,13 +361,13 @@ Buffer Handling
 
 .. table::
 
-    =================== ==========================================================
+    =================== =============================================================
     ``on_buffer_overflow``
-    ------------------------------------------------------------------------------
+    ---------------------------------------------------------------------------------
     Before exiting the present mode.
-    ------------------------------------------------------------------------------
+    ---------------------------------------------------------------------------------
     **Arguments**       ``self``, ``LexemeBegin``, ``LexemeEnd``, ``BufferSize``, ``BufferBegin``, ``BufferEnd``
-    **Error Preset**    ``E_Error_Buffer_Overflow_LexemeTooLong`` on failure.
+    **Prologue**        *None*
     **Default**         * ``c`` current buffer size.
                         * ``s`` target size of allocation.
                         * ``B`` number of buffer border lexatoms (usually 1).
@@ -376,8 +380,8 @@ Buffer Handling
                         3. Set ``s = (s + c) / 2``. 
 
                         4. If ``s == 2 * B + F``, 
-                           then raise ``E_Error_Buffer_Overflow_LexemeTooLong``.
-    =================== ==========================================================
+                           then set error ``E_Error_Buffer_Overflow_LexemeTooLong``.
+    =================== =============================================================
 
 When new content is about to be loaded into the lexer's buffer, there must
 be enough free space. If there is not enough, it is tried to move content
@@ -406,20 +410,20 @@ buffer content changes.
 
 .. table::
 
-    =================== ==========================================================
+    =========================== ==========================================================
     ``on_buffer_before_change``
     ------------------------------------------------------------------------------
     Before buffer content is moved or removed.
     ------------------------------------------------------------------------------
-    **Arguments**       ``self``, ``BufferBegin``, ``BufferEnd``
-    **Error Preset**    *none*
-    **Default**         *none*
-    =================== ==========================================================
+    **Arguments**               ``self``, ``BufferBegin``, ``BufferEnd``
+    **Prologue**                *None*
+    **Default**                 Adaption of the engine's pointers.
+    =========================== ==========================================================
 
-.. note:: The required adaption of pointers inside the lexical analyzer
-          is accomplished in any case. A user-defined handler ``on_buffer_before_change``
-          cannot suspend the actions which are essential for the lexer's
-          functioning.
+.. note:: The required adaption of pointers of the lexical analyzer's engine
+          is accomplished is never overwritten. Quex prevents, that a user-defined 
+          handler ``on_buffer_before_change`` overwrites such actions which 
+          are essential for the lexer's functioning.
 
 After a change in buffer content, it can no longer be assumed that a pointer
 into the buffer points to the same content.  If this important, the handler
@@ -457,6 +461,7 @@ they cannot be called from inside it without risking infinite recursion.
   
 Finally, a handler may be specified for unforeseen errors related to buffer loading.
 
+
 .. table::
 
     =================== ==========================================================
@@ -465,14 +470,15 @@ Finally, a handler may be specified for unforeseen errors related to buffer load
     Buffer loading failed for some unforeseen reason.    
     ------------------------------------------------------------------------------
     **Arguments**       ``self``
-    **Error Preset**    ``E_Error_OnLoadFailure``
-    **Default**         Set error flag; send token-id ``TERMINATION`` and 
-                        exit the analysis state machine.
+    **Prologue**        Set ``E_Error_OnLoadFailure``.
+    **Default**         Send ``TERMINATION``; end analysis step.
+    =================== ==========================================================
 
 The related error occurrs, for example, if a file has changed in the
 background, or someone inadvertedly tempered with the analyzers data
 structures, or if a defective low-level file system driver is used. 
     
+.. _sec:event-handlers-skippers
 
 Skippers
 ^^^^^^^^
@@ -485,15 +491,15 @@ when a range is not closed.
 
 .. table::
 
-    =================== ==========================================================
+    ======================= ==========================================================
     ``on_skip_range_open``
     ------------------------------------------------------------------------------
     Closing skip delimiter is not found before end of file.
     ------------------------------------------------------------------------------
-    **Arguments**       ``self``, ``Counter``
-    **Error Preset**    ``E_Error_OnSkipRangeOpen``.
-    **Default**         *none*
-    =================== ==========================================================
+    **Arguments**            ``self``, ``Counter``
+    **Prologue**             Set ``E_Error_OnSkipRangeOpen``.
+    **Default**              Send ``TERMINATION``; end analysis step.
+    ======================= ==========================================================
 
 This handler is relevant for ``skip_range`` and ``skip_nested_range``.  For a nested
 range skipper the ``Counter`` argument notifies additionally about the nesting
@@ -505,7 +511,7 @@ Indentation Based Scopes
 The default indentation handler already sends ``INDENT``, ``DEDENT`` and
 ``NODENT`` tokens as soon as it is activated by the mode tag
 ``<indentation:>``.  If the behavior needs to be controlled in more detail, the
-following incidence handlers may be used. 
+following event handlers may be used. 
 
 .. table::
 
@@ -515,9 +521,12 @@ following incidence handlers may be used.
     A line starts with a *higher* indentation than in the previous line.
     ------------------------------------------------------------------------------
     **Arguments**       ``Indentation``: Column number count of whitespace.
-    **Error Preset**    *none*
-    **Default**         *none*
+    **Prologue**        *None*
+    **Default**         Send ``INDENT``.
     =================== ==========================================================
+
+The ``on_indent`` event handler is called whenever an indentation is occurred,
+right before the first non-whitespace character is treated. 
 
 .. table::
 
@@ -528,16 +537,18 @@ following incidence handlers may be used.
     ------------------------------------------------------------------------------
     **Arguments**       * ``N``: Number of scopes that closed.
                         * ``Indentation``: Column number count of whitespace.
-    **Error Preset**    *none*
-    **Default**         *none*
+    **Prologue**        *None*
+    **Default**         Send ``N`` times ``DEDENT``.
     =================== ==========================================================
 
 The ``on_dedent`` handler should send ``N`` of ``DEDENT`` tokens. If repeated
-tokens are enabled, then::
+tokens are enabled, a repeated token communicates the ``N`` sendings. 
+Manually, the repeated token sending is accomplised by
+
+.. code-block::cpp
 
     send.self_n(QUEX_TKN_DEDENT, N) 
     
-might be used to communicate several closings in a single token.
 
 .. table::
 
@@ -546,9 +557,9 @@ might be used to communicate several closings in a single token.
     ------------------------------------------------------------------------------
     A line starts with a *same* indentation as in the previous line.
     ------------------------------------------------------------------------------
-    **Arguments**       *none*
-    **Error Preset**    *none*
-    **Default**         *none*
+    **Arguments**       *None*
+    **Prologue**        *None*
+    **Default**         Send ``NODENT``.
     =================== ==========================================================
 
 .. table::
@@ -560,8 +571,8 @@ might be used to communicate several closings in a single token.
     ------------------------------------------------------------------------------
     **Arguments**       ``IndentationStackSize``, ``IndentationStack[]``,
                         ``IndentationUpper``, ``IndentationLower``, ``N``
-    **Error Preset**    ``E_Error_OnIndentationMisfit``
-    **Default**         *none*
+    **Prologue**        Set ``E_Error_OnIndentationMisfit``.
+    **Default**         *None*
     =================== ==========================================================
 
 ``on_indentation_misfit`` handles the event that an indentation block was
@@ -573,15 +584,15 @@ highest indentation and ``IndentationLower`` the lowest.
 
 .. table::
 
-    =================== ==========================================================
+    ======================= ==========================================================
     ``on_indentation_bad``
     ------------------------------------------------------------------------------
     Occurrence of an inadmissible indentation character (lexatom sequence).
     ------------------------------------------------------------------------------
-    **Arguments**       ``BadCharacter``
-    **Error Preset**    ``E_Error_OnBadLexatom``
-    **Default**         *none*
-    =================== ==========================================================
+    **Arguments**           ``BadCharacter``
+    **Prologue**            Set ``E_Error_OnIndentationBad``.
+    **Default**             *None*
+    ======================= ==========================================================
 
 The ``on_indentation_bad`` handler is called as soon as a character occurs
 which is specified as *bad* in the indentation handler definition.  For
@@ -593,11 +604,10 @@ define it as ``bad``.
 Summary
 =======
 
-The previous subsections elaborated on hwo to customize event handlers for a
-variety of events related to lexical analysis. Events like *match failure*
-or *end of stream* should be handled by any lexer. Others enable one
-to react on buffer content change, or to customize an indentation handling
-strategy.
+The previous subsections elaborated on event handlers related to lexical
+analysis. Events like *match failure* or *end of stream* should be handled by
+any lexer. Others enable one to react on buffer content change, or to customize
+an indentation handling strategy.
 
 Many event handlers are linked to errors being preset before their activation.
 A error code as assigned to the lexer's ``.error_code`` member is given in
@@ -618,9 +628,9 @@ A error code as assigned to the lexer's ``.error_code`` member is given in
      on_skip_range_open              ``E_Error_OnSkipRangeOpen``  
     ==============================  ===========================================
 
-As mentioned in the introductory examples, the ``.error_code`` should be
-checked in the token reception loop, so that the analysis process can be
-stopped immediately upon the occurrence of an error. 
+In the introductory examples (e.g. :ref:`sec:make-it-main`) the ``.error_code``
+has been always checked at the beginning of the token reception loop. This
+ensures that the analysis process stops immediately upon the event of an error. 
 
 .. rubric:: Footnotes
 

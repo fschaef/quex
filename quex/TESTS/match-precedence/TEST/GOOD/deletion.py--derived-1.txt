@@ -1,5 +1,5 @@
 <string>:1:warning: Mode without pattern or pattern-related event handlers.
-<string>:1:warning: Option <inheritable: only> has been added automatically.
+<string>:1:warning: Option <inheritable: only> will be added automatically.
 Mode: 'X'
 (0) A {a}
 Mode: 'Y'

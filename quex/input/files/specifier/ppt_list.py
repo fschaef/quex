@@ -382,94 +382,6 @@ class PPTList_Builder(list):
             self.run_time_counter_required_f = any(p.lcci.run_time_counter_required_f 
                                                    for prio, p, t in self if p.lcci is not None)
 
-    def NEW_prepare_indentation_counter(self, MHI, Loopers, CaMap, ReloadState):
-        """Prepare indentation counter. An indentation counter is implemented by 
-        the following:
-
-        'newline' pattern --> triggers as soon as an UNSUPPRESSED newline occurs. 
-                          --> entry to the INDENTATION COUNTER.
-
-        'suppressed newline' --> INDENTATION COUNTER is NOT triggered.
-         
-        The supressed newline pattern is longer (and has precedence) over the
-        newline pattern. With the suppressed newline it is possible to write
-        lines which overstep the newline (see backslahs in Python, for example).
-
-        RETURNS: List of:
-                 [0] newline PPT and
-                 [1] optionally the PPT of the newline suppressor.
-
-        The primary pattern action pair list is to be the head of all pattern
-        action pairs.
-
-        MHI = Mode hierarchie index defining the priority of the current mode.
-        """
-        ISetup = Loopers.indentation_handler
-        if ISetup is None: return [], [], []
-
-
-        def _indentation_start_pattern_terminal(ISetup, CaMap, terminal_factory, pattern_newline, SmId):
-            # 'newline' triggers --> indentation counter
-            pattern  = pattern_newline.finalize(CaMap)
-            pattern  = pattern.clone_with_new_incidence_id(E_IncidenceIDs.INDENTATION_HANDLER)
-            terminal = TerminalGotoDoorId(DoorID.state_machine_entry(SmId, 
-                                                                     terminal_factory.dial_db),
-                                          IncidenceId         = pattern.incidence_id, 
-                                          LCCI                = pattern.lcci,
-                                          Name                = "<indentation handler>", 
-                                          RequiredRegisterSet = required_register_set, 
-                                          terminal_factory    = terminal_factory) 
-            return pattern, terminal
-
-        def _suppressed_newline_pattern_terminal(ISetup, CaMap, terminal_factory, pattern_suppressed_newline):
-            # 'newline-suppressor' causes following 'newline' to be ignored.
-            # => next line not subject to new indentation counting.
-            pattern  = pattern_suppressed_newline.finalize(CaMap)
-            terminal = TerminalGotoDoorId(DoorID.global_reentry(terminal_factory.dial_db),
-                                          IncidenceId         = pattern.incidence_id, 
-                                          LCCI                = pattern.lcci,
-                                          Name                =  "<indentation handler suppressed newline>", 
-                                          RequiredRegisterSet = None, 
-                                          terminal_factory    = terminal_factory) 
-            return pattern, terminal
-
-        check_indentation_setup(ISetup)
-
-
-        new_analyzer_list,     \
-        new_terminal_list,     \
-        required_register_set, \
-        run_time_counter_f     = indentation_counter.do(self.terminal_factory.mode_name, 
-                                                        CaMap, ISetup, ReloadState, 
-                                                        self.terminal_factory.dial_db)
-
-        pattern_newline = ISetup.pattern_newline.clone()
-
-        # Isolate the pattern objects, so alternatively, 
-        # they may be treated in 'indentation_counter'.
-        pattern, \
-        terminal = _indentation_start_pattern_terminal(ISetup, CaMap, self.terminal_factory, 
-                                                       pattern_newline, new_analyzer_list[0].state_machine_id)
-
-        self.indentation_handler_newline_sm = pattern_newline.get_cloned_sm()
-        self.indentation_handler_door_id    = DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
-                                                                         terminal_factory.dial_db)
-        self.terminal_factory.run_time_counter_required_f |= run_time_counter_f
-        self.required_register_set.update(required_register_set)
-
-        new_ppt_list = [
-            PPT(PatternPriority(MHI, 0), pattern, terminal)
-        ]
-
-        if ISetup.pattern_suppressed_newline:
-            pattern, terminal = _suppressed_newline_pattern_terminal(ISetup, CaMap, self.terminal_factory, 
-                                                                     ISetup.pattern_suppressed_newline)
-            new_ppt_list.append(
-                PPT(PatternPriority(MHI, 1), pattern, terminal)
-            )
-
-        return new_ppt_list, new_analyzer_list, new_terminal_list
-
     def _prepare_indentation_counter(self, MHI, Loopers, CaMap, ReloadState):
         """Prepare indentation counter. An indentation counter is implemented by 
         the following:
@@ -517,38 +429,47 @@ class PPTList_Builder(list):
                                                                          self.terminal_factory.dial_db)
 
         self.terminal_factory.run_time_counter_required_f |= run_time_counter_f
-
         self.required_register_set.update(required_register_set)
 
-        # 'newline' triggers --> indentation counter
-        pattern  = pattern_newline.finalize(CaMap)
-        pattern  = pattern.clone_with_new_incidence_id(E_IncidenceIDs.INDENTATION_HANDLER)
-        terminal = TerminalGotoDoorId(DoorID.state_machine_entry(new_analyzer_list[0].state_machine_id, 
-                                                                 self.terminal_factory.dial_db),
-                                      IncidenceId         = pattern.incidence_id, 
-                                      LCCI                = pattern.lcci,
-                                      Name                = "<indentation handler>", 
-                                      RequiredRegisterSet = required_register_set, 
-                                      terminal_factory    = self.terminal_factory) 
-        new_ppt_list = [
-            PPT(PatternPriority(MHI, 0), pattern, terminal)
-        ]
+        def _indentation_start_pattern_terminal(ISetup, CaMap, terminal_factory, pattern_newline, SmId):
+            # 'newline' triggers --> indentation counter
+            pattern  = pattern_newline.finalize(CaMap)
+            pattern  = pattern.clone_with_new_incidence_id(E_IncidenceIDs.INDENTATION_HANDLER)
+            terminal = TerminalGotoDoorId(DoorID.state_machine_entry(SmId, 
+                                                                     terminal_factory.dial_db),
+                                          IncidenceId         = pattern.incidence_id, 
+                                          LCCI                = pattern.lcci,
+                                          Name                = "<indentation handler>", 
+                                          RequiredRegisterSet = required_register_set, 
+                                          terminal_factory    = terminal_factory) 
+            return PPT(PatternPriority(MHI, 0), pattern, terminal)
 
-        if pattern_suppressed_newline is not None:
+        def _suppressed_newline_pattern_terminal(ISetup, CaMap, terminal_factory, pattern_suppressed_newline):
             # 'newline-suppressor' causes following 'newline' to be ignored.
             # => next line not subject to new indentation counting.
             pattern  = pattern_suppressed_newline.finalize(CaMap)
-            terminal = TerminalGotoDoorId(DoorID.global_reentry(self.terminal_factory.dial_db),
+            terminal = TerminalGotoDoorId(DoorID.global_reentry(terminal_factory.dial_db),
                                           IncidenceId         = pattern.incidence_id, 
                                           LCCI                = pattern.lcci,
                                           Name                =  "<indentation handler suppressed newline>", 
                                           RequiredRegisterSet = None, 
-                                          terminal_factory    = self.terminal_factory) 
+                                          terminal_factory    = terminal_factory) 
+            return PPT(PatternPriority(MHI, 1), pattern, terminal)
+
+
+        new_ppt_list = [
+            _indentation_start_pattern_terminal(ISetup, CaMap, self.terminal_factory, 
+                                                pattern_newline, new_analyzer_list[0].state_machine_id)
+        ]
+
+        if pattern_suppressed_newline is not None:
             new_ppt_list.append(
-                PPT(PatternPriority(MHI, 1), pattern, terminal)
+                _suppressed_newline_pattern_terminal(ISetup, CaMap, self.terminal_factory, 
+                                                     pattern_suppressed_newline) 
             )
 
         return new_ppt_list, new_analyzer_list, new_terminal_list
+
     def _prepare_skip_character_set(self, MHI, Loopers, CaMap, ReloadState):
         """MHI = Mode hierarchie index."""
         if Loopers.skip is None: return [], [], []

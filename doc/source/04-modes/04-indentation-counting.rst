@@ -9,12 +9,19 @@ Indentation Counting / Off-Side Rule
 
 With the rise of structured programming :cite:`Knuth1980early`,
 :cite:`Campbell1980programming`, the concept of nested *statement blocks*
-emerged as a means to express control flow.  For automated interpretation of
-nested blocks, lexical expressions are required to detect a block's begin
-and end. This leads directly to the use of markers in the input stream, 
-such as curly brackets ``{`` for opening a block and ``}`` for closing it. 
-In actual programming, for the sake of readability, nested blocks are often 
-indented, such as shown in the C-like code fragment below. 
+emerged as a means to express control flow.  The most explicit, most
+direct, way to design the interpretation is by means of of *opening* 
+and *closing* delimiters. Many programming languages use the curly braces 
+``{`` and ``}`` for opening and closing of if-blocks, while-loops, and the like.
+
+For the sake of readability, nested blocks are often indented. Comparing 
+the two following code fragments
+
+.. code-block:: cpp
+
+   while(1+1==2){if(check(This,That)){something(Else);break;}make();}
+
+and
 
 .. code-block:: cpp
 
@@ -26,27 +33,24 @@ indented, such as shown in the C-like code fragment below.
        make();
    }
 
-Indeed, the *indentation of nested blocks* has become indispensable for
-programs which are subject to human reflection. The following code fragment
-would do exactly the same as the aforementioned one, but is almost unreadable:: 
-
-   while(1+1==2){if(check(This,That)){something(Else);break;}make();}
-
-The efficiency of human reflection on content relates directly to the clarity
-of its expression. In programming, computational efficiency and robustness can
-only be achieved, if the code exhibits a certain degree of clarity.  Since
-indentation is such a crucial means for clarity, it does not come as a surprise
-that practically almost every statement block in any program is indented.
+it becomes obvious that the latter is clearer to the human reader than the
+former-with less visual noise.  The efficiency of human reflection on content
+relates directly to the clarity of its expression. Independent of its
+application the design of a language must strive for, or at least support,
+clarity of expression, if the goal is to provide a useful tool for
+communication.  Since indentation is such a crucial means for
+clarity in languages with nested syntactic blocks, it does not come
+as a surprise that indentation of nested blocks has become widely
+accepted common practise. 
 
 Indentation:
     *Indentation* is a measure for the extend of whitespace between the 
     beginning of a line and its first non-white space character.
 
-Thought through to its logical conclusion, lexical markers for blocks in the
-input stream become redundant once indentation block boundaries can be
-automatically detected.  This realization has influenced the design of a
-variety of programming languages such as Python :cite:`Rossum1995python` and
-Haskell :cite:`Hudak2007` (in some cases when braces are omitted), Occam
+Conclusively, lexical markers for blocks in the input stream become redundant 
+once indentation block boundaries can be automatically detected.  This realization 
+has influenced the design of a variety of programming languages such as Python 
+:cite:`Rossum1995python` and Haskell :cite:`Hudak2007` (in some cases when braces are omitted), Occam
 :cite:`May1984occam`, CoffeeScript :cite:`Bates2012programming`, F#
 :cite:`Syme2007expertFs`, Inform 6/7 :cite:`Nelson2006natural`,
 reStructuredText :cite:`Goodger7302restructuredtext`, and YAML
@@ -61,21 +65,32 @@ aforementioned code might be rewritten as follows.
            break
        make()
 
-The removal of the redundant lexical markers ``{`` and ``}`` results in less
-visual noise. To achieve this, however, the lexer must automatically produce
-block delimiters from indentation.  The specification of an ``<indentation:>``
-tag activates this required so-called *off-side rule* behavior
-:cite:`hutton1990parsing`.  Once the tag is present, even if left empty, the
-lexer sends ``INDENT``, ``DEDENT``, and ``NODENT`` tokens depending on a
-detected higher indentation, lower indentation, or the same indentation
-compared to the indentation of the previous line. For a more fine-grained
-control, the event handlers ``on_indent``, ``on_dedent``, and ``on_nodent`` may
-be customized.  Table :ref:`tab_indentation_events` shows token-ids related to
-indentation counting, their correspondent event handlers and their meaning.
+The removal of the redundant lexical markers ``{`` and ``}``, in favor of
+invisible white space, results in less visual noise. To achieve this, 
+the lexer must automatically produce block delimiters from indentation.  The 
+specification of an ``<indentation:>`` tag in a mode activates the so-called 
+*off-side rule* behavior :cite:`hutton1990parsing`.   
+
+.. code-block:: cpp
+
+   mode EXAMPLE : 
+        <indentation:>   // Activate indentation-based scope handling.
+   {
+       ...
+   }
+
+Indentation-based scope detection relies on the comparison of a line's
+indentation with the indentation of its predecessor. If the indentation has
+become greater, the ``INDENT`` token is sent. If the indentation has become
+lower, the ``DEDENT`` token is sent. If the indentation has remained the same, the
+token ``NODENT`` is sent.  For a fine-grained control, the event handlers
+``on_indent``, ``on_dedent``, and ``on_nodent`` may be customized.  Table
+:ref:`tab_indentation_events` shows token-ids related to indentation counting,
+their correspondent event handlers and their meaning.
 
 .. _tab_indentation_events:
 
-.. table:: Token identifiers and event handlers related to indentation detection.
+.. table:: Token identifiers and event handlers related to indentation-based scoping.
 
    ============ =================================== ======================= 
    Token-Id      Meaning                             Related event handler  
@@ -85,26 +100,15 @@ indentation counting, their correspondent event handlers and their meaning.
    ``NODENT``    indentation same as previous line   ``on_nodent``          
    ============ =================================== ======================= 
 
-While an empty tag ``<indentation:>`` is sufficient to activate an automated
-detection of indentation blocks and sending appropriate tokens, it is possible
-to customize the indentation detection procedure by a set of parameters.  
-Following the scheme for line and column counting, parameters can be specified
-inside the tag by means of the syntax below.
+Inside the ``<indentation: ...>`` tag the character sets related to concepts of
+indentation-based scoping can be specified following the scheme below.
 
-        <regex> '=>' <name> ';'
+        <regex> '=>' keyword ';'
 
-where ``name`` can be one of: ``whitespace``, ``suspend``, ``newline``,
-``suppressor``, or ``bad`` as shown in table
+where ``keyword`` can be one of: ``newline``,
+``whitespace``, ``suppressor``, ``suspend``, or ``bad`` as shown in table
 :ref:`tab_indentation_parameters`.  The ``<regex>`` may be any regular
-expression that results in a DFA without pre- or post-context.  These
-parameters span the design space of possible indentation based languages.
-It is possible to set up any philosophy of *tabs vs. spaces* (see section
-:ref:`sec_tabs_vs_spaces`).  Newline suppressors may be, for example, 
-``_``, ``^``, or an odd number of ``\`` followed by whitespace, or none 
-at all. Comments may be designed at will.  Depending on the definition 
-of ``bad``, as soon as indentation character occurs which is contrary 
-to the preferred philosophy, the lexer calls the ``on_indentation_bad`` 
-event handler.
+expression that results in a DFA without pre- or post-context. 
 
 .. _tab_indentation_parameters:
 
@@ -120,95 +124,89 @@ event handler.
    ``bad``           If line begins with ``bad``, notify 'bad indentation'.
    ================  ===========================================================
 
-The next code fragment shows a mode setup for indentation handling. 
+``newline`` defines what notifies the beginning of a newline, i.e. what
+triggers indentation counting. ``whitespace`` defines the patterns that may
+appear at the beginning of a line to be considered as indentation space.
+``suppressor`` permits to define characters that, if preceding, prevent
+``newline`` from triggering indentation counting. ``suspend`` allows to define
+patterns, that prevent indentation counting of reporting if the first
+non-whitespace matches them. The ``bad`` keyword defines patterns, that when
+they occur at the beginning of a line are considered 'bad indentation'. This is
+particularly useful to implement one's preferred philosophy of *tabs vs.
+spaces* (see section :ref:`sec_tabs_vs_spaces`). 
+
+The next code fragment shows an example mode setup for indentation-based scoping.
 
 .. code-block:: cpp
 
-    define {
-        NL_SUPPRESSOR  "\\\\"*"\\"[ \t]*
-        MIXED_WS       ([ ]+"\t")|([\t]+" ")
-        CLEAN_WS       [ ]*|[\t]*
-    }
-
     mode EXAMPLE :
     <indentation:
-        \r?\n           => newline;
-        {NL_SUPPRESSOR} => suppressor;
-        {CLEAN_WS}      => whitespace;
-        {MIXED_WS}      => bad;
-        "#"             => suspend;
-        "//"            => suspend;
+        \r?\n                 => newline;    // what triggers indentation counting
+        "\\\\"*"\\"[ \t]*     => suppressor; // backslash + whitespace
+        [ ]*|[\t]*            => whitespace; // only space or only tab
+        ([ ]+"\t")|([\t]+" ") => bad;        // space and tab mixed
+        "#"                   => suspend;    // bash-like comment until newline
+        "//"                  => suspend;    // C++-like comment until newline
     >
     <skip_range: "#" "\n">
+    <skip_range: "//" "\n">
     {
         ...
     }
 
-``whitespace`` is defined so that indentation can be either spaces or
-tabulators exclusively. Thus, zealots of *tabs* and zealots of *spaces* are both 
-tolerated, as long as they consistently abide by their own paradigm.
-Whenever a line begins with a mix of spaces and tabs, it is considered ``bad``. 
-A ``newline`` can either consist of a sole *line feed* (``\n``, Unicode 0x0A), or 
-*carriage return* followed by *line feed* (``\r\n``, Unicode 0x0D, 0x0A). ``suppressor`` 
-is defined, so that an odd number of backslashes followed by any or none space 
-character prevents ``newline`` from triggering indentation counting. 
+Here, ``whitespace`` is defined so that indentation can be either spaces or
+tabulators exclusively, but not mixed.  Whenever a line begins with a mix of
+spaces and tabs, it is considered ``bad``.  A ``newline`` can either consist of
+a sole *line feed* (``\n``, Unicode 0x0A), or *carriage return* followed by
+*line feed* (``\r\n``, Unicode 0x0D, 0x0A).  ``suppressor`` is defined, so that
+an odd number of backslashes followed by any or none space character prevents
+``newline`` from triggering indentation counting. 
 
-The first non-whitespace of a line may be of two kinds. If it starts with
-a something that matches ``suspend``, then indentation handling is suspended
-for this line. Else, the indentation is considered and according indentation
-events trigger.
+The ``suspend`` keyword defines circumstances where indentation shall not
+trigger indentation events.  In the example above, indentation events are
+blocked, if a line's first non-whitespace starts with ``#`` (bash/Python-like
+comments) or ``//`` (C++ comments). This expresses the idea, that a line 
+containing only whitespace and comments is irrelevant for code, and therefore 
+irrelevant for indentation. When suspend triggers, the input stream pointer
+is set to the begging of what triggered ``suspend``. 
+For example, if ``//`` appeared at the beginning of a line, the next analysis
+step starts right before ``//``. The mode ``EXAMPLE`` is prepared for this event with
+the ``<skip_range: ...>`` tag, which lets it ignore anything until newline.
 
-The ``suspend`` ensures that indentation is ignored, if a line starts with ``#``
-after whitespace.  Upon occurrence, the input stream is reset before
-the ``#`` and the next analysis step is applied. The mode ``EXAMPLE`` is
-prepared for this event with the ``<skip_range: ...>`` tag, which lets it
-ignore anything until newline.
+.. note:: warning
 
-For the further discussion, let ``⏎`` denote newline, ``→`` denote tabulator,
-and ``␣`` denote space. Let column counting be setup, so that
-spaces count as 1 column and tabulators are aligned on a grid of 4 columns
-width (see :ref:`sec_linen_and_column_counting`). 
-
-.. note::
-
-   Ignored regions which may appear inside the indentation space and must be
-   webbed into the ``whitespace`` definition. For example, the regular expression
-   ``\"[^\"]\"`` added to the possible repeated whitespace characters permitts
-   the usage of comments inside quotes at the beginning of a line, while still
-   counting it as indentation whitespace. However, the following does not work!
-   
-   .. code-block:: cpp
-   
-      <indentation: 
-       ([ \t]|\"[^\"]*\")+ => whitespace; > // BAD!
-
-   The problem with this definition is, that set of 'everything but a double
-   quote' defined as ``[^\"]``, swallows newline which is by default ``\n``.
-   Whitespace may not eat neither one of the DFAs for ``newline``,
-   ``suppressor`` or ``suspend``.  To exclude newline, the 'everything but a
-   double quote' expression should become ``[^\"\n]``.  The following is an
-   example of a functional indentation specification that skips quoted comments
-   while treating them as indentation space.
+   No lexemes matched by ``whitespace`` must contain a sub-lexeme of the
+   lexemes matching ``newline``, ``suppressor`` or ``suspend``.  Otherwise, it
+   would 'eat' their occurrence and produce unexpected results.  This requires
+   some care to be taken. For example, 
 
    .. code-block:: cpp
    
-      <indentation: 
-        ([ \t]|\"[^\"\n]*\")+ => whitespace;  // GOOD!
-      > 
+      <indentation: :[^:]+: => whitespace; > // NOT GOOD!
 
-   The following input produces an ``INDENT`` in the second line,
-   because anything before ``print`` is ignored. Its indentation is the same as
-   in the third line, so there only ``NODENT`` is sent.
-
-   .. code-block:: literal
-       :linenos:
-       :emphasize-lines: 2,3
+   Seems to define indentation whitespace as ``:`` at the beginning of the line
+   until the next occurence of ``:``. However, the expression ``[^:]`` matches
+   anything but ``:`` which includes the newline character. In this setup, the
+   newline character must be explicitly exempted.
    
-       if True:⏎
-       ␣"german"␣etwas()⏎
-       ␣␣␣␣␣␣␣␣␣␣something()⏎
+   .. code-block:: cpp
+   
+      <indentation: :[^:\n]+: => whitespace; > // BAD!
 
-The first example explains basic indentation counting mechanisms.
+Aspects of Indentation Handling
+###############################
+
+The following subsections discuss mechanics of indentation handling. For that,
+code fragments in a pseudo-programming language are discussed.  Let ``⏎``
+denote newline, ``→`` denote tabulator, and ``␣`` denote space. Let column
+counting be setup, so that spaces count as 1 column and tabulators are aligned
+on a grid of 4 columns width (see :ref:`sec_linen_and_column_counting`). 
+
+Basic Functioning
+^^^^^^^^^^^^^^^^^
+
+The triggering of basic indentation handling events shall be explained by means
+of the code fragment below.
 
 .. code-block:: literal
     :linenos:
@@ -216,6 +214,7 @@ The first example explains basic indentation counting mechanisms.
 
     if True:⏎
     ␣␣␣␣print "hello world"⏎
+    ␣␣␣␣␣⏎
     →   print "bonjour, le monde"⏎
     exit
 
@@ -229,10 +228,40 @@ lexer re-enter indentation counting. However, since the line contains nothing
 but spaces and newline, no indentation is detected. Only, line 4, indentation
 counting walks along the tabulator ``→`` until it reaches the second print
 command. The indentation handler is notified about an indentation of 4. It
-recognizes no difference to the last line and sends ``NODENT``. The last line
+recognizes no difference to the last relevant line and sends ``NODENT``. The last line
 directly begins with non-whitespace.  The indentation handler is notified, it
-recognizes lesser indentation and sends ``DEDENT``.  Let the input now be as
-follows.
+recognizes lesser indentation and sends ``DEDENT``.  
+
+Misfitting Indentation
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Not every indentation is valid. Namely, a *misfitting indentation* triggers
+the ``on_indentation_misfit`` event handler.  The following fragment shows
+such a case.
+
+.. code-block:: literal
+    :linenos:
+    :emphasize-lines: 3
+
+    if True:⏎
+    ␣␣␣while True:⏎
+    ␣␣␣␣␣␣do_something()⏎
+    ␣␣␣␣do_more()⏎
+
+Misfitting indentation occurs, if the indentation is less than the indentation
+of the previous line, but does not fit any indentation of an opening block.
+This happens in line 4 of the example above (the one with ``do_more()``).  Its
+indentation of 4 spaces does not fit any open indentation level, not 0 of the
+first line, not 3 of the second line, and not 6 of the third line.  In such a
+case, the ``on_indentation_misfit`` event handler is triggered. 
+
+Suppressed Newline
+^^^^^^^^^^^^^^^^^^
+
+For languages that require a logical continuation of a line which is terminated
+by a newline character, a newline ``suppressor`` pattern can be specified. When
+a pattern matching ``suppressor`` precedes directly the ``newline`` pattern,
+indentation counting is skipped for the next line. This is shown in the example below.
 
 .. code-block:: literal
     :linenos:
@@ -240,23 +269,77 @@ follows.
 
     print "hello "␣␣\⏎
     ␣␣␣␣␣␣"world"⏎
-    print "bonjour, "\\\␣␣␣→ ␣␣⏎
-    ␣␣␣␣␣␣"le monde"⏎
-    while not foobar():␣␣␣␣\\⏎
-    ␣␣␣␣do_something();\⏎
+    if True:␣␣␣␣\\⏎
     do_more()⏎
     exit
 
-In this example, the lines 1 and 3 end with an odd number of backslashes before
-the newline. The definition of ``suppressor`` also tolerates whitespace after
-the backslashes. Consequently, the initial whitespace in the lines 2 and 4 are
-not considered indentation. Line 5, however, has an odd number of backslashes,
-which does not disable newline. Indentation counting is activated for line
-6 and the ``INDENT`` token is sent upon the first non-whitespace character
-in that line. Since, the newline there is preceded by a backslash, line 7
-is not subject to indentation counting. Only, the last line, which starts
-with non-whitespace, triggers the sending of a ``DEDENT`` token.  The 
-effect of a ``suspend`` definition is explained alongside the following
+The suppressor in mode ``EXAMPLE`` triggers upon an odd number of backslashes
+plus and arbitrary number (possibly none) of whitespace characters.  In this
+example, the lines 1 ends with an odd number of backslashes before the newline.
+Consequently, the initial whitespace in lines 2 are not considered indentation.
+Line 3, however, has an odd number of backslashes, which does not disable
+newline. The even number of backslashes before newline does not deactivate
+Indentation counting.  In line 5 the ``INDENT`` token is sent upon the first
+non-whitespace character. Since, the newline there is preceded by a backslash,
+line 6 is not subject to indentation counting. Only, the last line, which
+starts with non-whitespace, triggers the sending of a ``DEDENT`` token.  
+
+Suppressed newline after indentation does not add up indentation. The following
+pseudo code does trigger the ``on_indent`` event handler before ``do_something()``.
+
+.. code-block:: literal
+    :linenos:
+    :emphasize-lines: 3
+
+    repeat:⏎
+    ␣␣␣␣\⏎
+    do_something()⏎
+
+Suppressed newline does also not trigger ``on_dedent`` upon lower indentation.
+
+.. code-block:: literal
+    :linenos:
+    :emphasize-lines: 3
+
+    while:⏎
+    ␣␣␣␣if True:⏎
+    \⏎
+    ␣␣␣␣else⏎
+
+Here, no indentation event triggers between ``if True:`` and ``else``. It
+does not trigger a misfitting indentation event, in case it occurs as in
+the code below.
+
+.. code-block:: literal
+    :linenos:
+    :emphasize-lines: 3
+
+    while:⏎
+    ␣␣␣␣if True:⏎
+    ␣␣\⏎
+    ␣␣␣␣else⏎
+
+Indentation with suppressed newline does not add up in the next line.
+
+.. code-block:: literal
+    :linenos:
+    :emphasize-lines: 3
+
+    while:⏎
+    ␣␣␣␣if True:⏎
+    ␣␣␣\⏎
+    ␣␣␣\⏎
+    ␣␣␣␣if False:⏎
+
+If indentation was to add-up in lines ending with ``\``, then, in the example
+above, the ``if False:`` had an indentation of 10 (3+3+4). However, no indentation
+event occurs between the two ``if`` lines. The indentation of ``if False:`` is
+simply 4 as it is for ``if True:``. 
+
+Suspended Indentation
+^^^^^^^^^^^^^^^^^^^^^
+
+The effect of a ``suspend`` definition is explained alongside the following
 example.
 
 .. code-block:: literal
@@ -264,46 +347,25 @@ example.
     :emphasize-lines: 3
 
     if is_ok():⏎
-    →   do_something()⏎
-    # some comment⏎
-    →   do_more()⏎
-    exit
-
-After the first newline appeared, and the first ``INDENT`` has been sent, there
-is a ``#`` right at the beginning of line 3. However, since it is identified as
-the beginning of a comment, no indentation handling is triggered. No ``DEDENT``
-token is sent. Instead, the mode starts the next analysis step, finds that ``#`` is
-the beginning of a skip-range expression and skips it. The end of the
-skip-range expression, though is newline. Thus, indentation counting
-immediately starts at line 4. However, since, no indentation has changed no
-``INDENT`` is sent. Only in the last line, where ``exit`` appears at the
-beginning of the line, the final ``DEDENT`` token is produced. The example
-below shall explain the effect of newline and suppressed newline directly
-after indentation.
-
-.. code-block:: literal
-    :linenos:
-    :emphasize-lines: 3
-
-    if True:⏎
+    ␣␣# first comment⏎
     ␣␣␣␣do_something()⏎
-    ␣␣␣␣␣␣␣␣⏎
-    ⏎
+    ␣␣# second comment⏎
     ␣␣␣␣do_more()⏎
-    ␣␣␣␣␣␣␣␣\⏎
-    ␣␣␣␣\⏎
-    \⏎
     exit
 
-Line 2 is indented, so a ``INDENT`` is sent. Line 4 is even more indented, but
-since it ends with newline, it is empty and has no effect on indentation
-counting. No further ``INDENT`` is sent in line 4 and no ``DEDENT`` is sent in
-line 5. Suppressed newline behaves exactly the same. The lines 7, 8 and 9
-neither trigger a ``INDENT``, nor a ``DEDENT``, nor a ``NODENT`` token.
-However, the final line starts with non-whitespace and triggers a ``DEDENT``.
-Depending on one's philosophy, some configurations of indentation may be
-considered bad. In the aforementioned specification of ``bad`` was defined as a
-mixture of tabs and spaces. An example is given below.
+Line 2 starts, after 2 whitespaces with ``#`` which signalizes a comment until
+newline to be skipped. That line does not trigger an indentation event. Line 4
+is also indented with only 2 whitespaces. The fact that it has less whitespace
+at the beginning then its predecessor, however, is irrelevant. Since its starts
+with what matches ``suspend``, the line is exempted from indentation handline.
+
+Bad Indentation Characters
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Mode ``EXAMPLE``  defined the pattern of ``bad`` indentation as a mixture of
+tabs and spaces. In the code fragment below, line 2 and 3 start with a mixture
+of spaces and tabs. As soon as the indentation is detected, the
+``on_indentation_bad`` handler is called.
 
 .. code-block:: literal
     :linenos:
@@ -313,23 +375,8 @@ mixture of tabs and spaces. An example is given below.
     ␣␣→ do_something()⏎
     →   ␣␣do_more()⏎
 
-In line 2, as soon as the first tabulator appears it matches the ``bad``
-pattern which triggers the ``on_indentation_bad`` event handler. The second
-type of error which may occur is *misfitting dedentation*.
-
-.. code-block:: literal
-    :linenos:
-    :emphasize-lines: 3
-
-    if True:⏎
-    ␣␣␣␣while True:⏎
-    ␣␣␣␣␣␣␣␣do_something()⏎
-    ␣␣␣␣␣␣do_more()⏎
-
-In line 4 of the example above, the indentation of 6 spaces does not fit any
-open indentation level. Line 2 opened a block with an indentation of 4 spaces
-and line 3 opened a block with 8 spaces. In that case, the ``on_indentation_misfit``
-event handler is triggered. 
+Token Sending
+#############
 
 Previous paragraphs indicated how the indentation counting process can be
 customized.  What remains is to discuss the customization of automated token
@@ -344,20 +391,11 @@ the meaning of 'statement delimiter'.
    }
 
 Thus, a ``NODENT`` arrives at the parser as a statement delimiter. Another way
-to adapt the token sending process, and do possibly other things too, is by
-writing event handlers related to indentation counting. The list of available
-event handlers has already been given in table :ref:`tab_indentation_events`. 
-Below, they are discussed in detail.
+to adapt the token sending process is to write event handlers related to
+indentation counting. The list of available event handlers has already been
+given in table :ref:`tab_indentation_events`.  Earlier, section :ref:``
+discussed the event handlers related to indentation handling.
 
-
-.. describe:: on_indent: (Indentation, ColumnN, LineN)
-
-    This event handler is called whenever an indentation is occurred, right before
-    the first non-whitespace character is treated. The default behavior is
-
-        on_indent => QUEX_TKN_INDENT()
-
-    That is, it sends a token ``QUEX_TKN_INDENT``.
 
 .. describe:: on_dedent: (CloseN, Indentation, ColumnN, LineN)
 

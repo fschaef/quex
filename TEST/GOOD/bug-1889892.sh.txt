@@ -9,13 +9,11 @@ error-2.qx:2:error: Regular expression parsing:
 error-2.qx:2:error: Missing hexadecimal number.
 (4)
 error-3.qx:5:warning: Mode without pattern or pattern-related event handlers.
-error-3.qx:5:warning: Option <inheritable: only> has been added automatically.
-consistency check: There is no mode that can be implemented---all existing modes are 'inheritable only'.
-consistency check: modes are = 'Hallo'
+error-3.qx:5:warning: Option <inheritable: only> will be added automatically.
+consistency check: There is no mode that can be implemented---all existing modes are empty or 'inheritable only'.
+consistency check: modes are = Hallo.
 (5)
 error-4.qx:6:error: Pattern is empty after deletion of signal lexatom 'Buffer Limit Code'
 (6)
 error-5.qx:3:error: Second definition of pattern 'A'.
 error-5.qx:3:error: Pattern names must be unique.
-
-

@@ -62,7 +62,7 @@ elif "derived-deeply" in sys.argv:
              "X1 : X0 { A1 {a1} }",
              "X2 : X1 { A2 {a2} }",
              "X3 : X2 { A3 {a3} }",
-             "X  : X3 { A0 DELETION; }"], "DELETION")
+             "X  : X3 { A0 DELETION; }"], "DELETION", InitialMode="X0")
     sys.exit(0)
 elif "superset" in sys.argv:
     base    = "X { A+ {a}        0 {b} [A-Za-z]+ DELETION; }"

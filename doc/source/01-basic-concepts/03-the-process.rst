@@ -107,48 +107,21 @@ in this process. A given stream of lexatoms always produces
 the same stream of tokens.  This causal relationship is a solid bases for
 distinct interpretation.
 
-Input may be provided from different sources, through different APIs and in
-different encodings. When it is read from a file, it must be received via the
-operating system's file-access API. A different API is required when its
-received over sockets or via an interactive command line, or directly from
-memory. To achieve a maximum of flexibility, a lexers best receives the raw
-data through an abstraction layer for the lowest level of data acquisition
-[#f10]_ . In this text, these instances are called *byte loaders*.  A second
-issue with input is related to its encoding. Plain ASCII data might be passed
-directly to a lexer, however, when other encodings are applied some type of
-conversion might be necessary. To seamlessly cope with conversions and
-decryption, data is loaded through customizable converters, called *lexatom
-loaders*.  Lexatom loaders fill the buffer of a lexer on which it runs its
-analysis. The loading chain from raw data over bytes to lexatoms and the
-related entities are depicted in :numref:`fig:basic-concepts-the-process-input`.
+For a lexical analyzer to run, it needs to have access to a source providing an
+input stream.  When the stream is stored in a file, then passing a file name to
+a lexer's constructor is all that needs to be done.  However, in practical
+applications, environments such as embedded system which do not provide the
+C-Standard library, or receive data over a serial connection. Other scenarios
+may require the dynamic adaption to a large variety of character encodings.  In
+order to cope with a maximum of possible configurations, Quex provides the
+infrastructure of *byte loaders* and *lexatom loaders*. Those are discussed
+in section :ref:`sec:input` in detail.
 
-.. _fig:basic-concepts-the-process-input:
-
-.. figure:: ../figures/input-stream-chain.svg
-   :align: center
-
-   Input provision from API abstraction to lexatoms.
-
-The lexer, the buffer, the lexatom loader, and the byte loader interact
-closely. This makes it possible to navigate on lexatom level in the input
-stream. The lexer interacts with the buffer via commands the set the
-lexatom-based position for input. The buffer interacts with the lexatom loader
-via a traditional API similar to 'tell(), seek(), and read()'. Internally, it
-manages translation buffers so that it can fulfill the positioning request of
-the lexer. The byte loader also provides an API similar to 'tell(), seek(), and
-read()' on byte level. How the particular byte loader interacts with the low-level
-which it abstracts is, of course, API specific.
-
-This section discussed how data gets into the lexer's buffer from arbitrary
-sources with arbitrary encodings. With this setup, it is possible to implement
-lexers on embedded system which do not even provide the C-Standard library and
-receive data over a serial connection, as well as lexers which adapt
-dynamically to a large variety of encodings. The lexer can then operate
-efficiently on the buffer's lexatom sequence and provide a stream of tokens to
-its client. A client receives these atomic chunks of meaning and derives
-*semantics* from the token's configuration. Such an entity is called a *syntax
-analyzer* or a *parser* :cite:`Sammuelsson2000parsing`\ . This subject, though,
-is beyond of what is treated in this text.
+Given access to an input source, a lexer can identify atomic chunks of
+meaning and transform the input stream into a token stream. The further
+interpretation of those tokens is left to a *syntax analyzer* or *parser*,
+:cite:`Sammuelsson2000parsing`\ . This subject, though, is
+beyond the scope of this text.
 
 .. rubric:: footnotes
 

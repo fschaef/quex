@@ -3,7 +3,6 @@ import quex.input.files.mode_option       as     mode_option
 import quex.input.files.code_fragment     as     code_fragment
 from   quex.input.files.specifier.mode    import ModeParsed, Mode_Builder
 import quex.input.files.consistency_check as     consistency_check
-from   quex.input.code.core               import CodeUser
 from   quex.input.code.base               import SourceRef
                                           
 import quex.engine.misc.error             as     error
@@ -35,31 +34,48 @@ class ModeDb_Builder:
         assert all(isinstance(x, ModeParsed) for x in ModeParsedDb.values())
 
         _add_entry_exit_permissions_to_all_if_none_is_set(ModeParsedDb)
+        _check_inheritance_relationships(ModeParsedDb)
 
         self.builderList = [Mode_Builder(mode) for name, mode in ModeParsedDb.items()]
-
-        _check_inheritance_relationships(ModeParsedDb)
-        self.base_class_sequence_db = _determine_base_mode_db(ModeParsedDb)
-        self.derived_mode_db        = _determine_derived_mode_name_db(ModeParsedDb)
 
     @staticmethod
     def do(ModeParsedDb):
         builder = ModeDb_Builder(ModeParsedDb)
-        builder.collect_base_mode_information()
+        builder.detect_empty_non_abstract_modes(ModeParsedDb)
+        builder.collect_base_mode_information(ModeParsedDb)
         builder.collect_and_prioritize_patterns()
         builder.finalize()
 
         return builder.result
 
-    def collect_base_mode_information(self):
-        # (*) ModeParsed --> Mode_Prep
-        #     * collection of options_db from base modes
-        #     * collection of incidence_db from base modes
-        #     * finalize all mentioned patterns in a mode
-        #       (patterns are not yet collected from base modes)
+    def detect_empty_non_abstract_modes(self, ModeParsedList):
+        """Detects whether there is a mode that is not abstract while it is 
+        completely void of patterns/event handlers.
+
+        THROWS: Error in case.
+        
+        At this point in time, the matching configuration has been expressed
+        in the 'pattern_list'. That is, if there are event handler's then the
+        'pattern_list' is not empty.
+        """
+        for mode in ModeParsedList.values():
+            if   mode.option_db.value("inheritable") == "only": continue
+            elif mode.pattern_action_pair_list:                 continue
+            elif mode.incidence_db:                             continue
+
+            error.warning("Mode without pattern or pattern-related event handlers.\n" + \
+                          "Option <inheritable: only> will be added automatically.", mode.sr)
+
+            mode.option_db.enter("inheritable", "only", mode.sr, mode.name)
+
+    def collect_base_mode_information(self, ModeParsedDb):
+        base_mode_sequence_db = _determine_base_mode_db(ModeParsedDb)
+        derived_mode_db       = _determine_derived_mode_name_db(ModeParsedDb)
+
         for builder in self.builderList:
-            builder.collect_base_mode_information(self.base_class_sequence_db[builder.name],
-                                                  self.derived_mode_db)
+            base_mode_sequence = base_mode_sequence_db[builder.name]
+            builder.collect_base_mode_information(base_mode_sequence,
+                                                  derived_mode_db)
 
         self.mode_prep_db = dict(
             (builder.name, builder.get_Mode_Prep())
@@ -67,36 +83,28 @@ class ModeDb_Builder:
         )
 
     def collect_and_prioritize_patterns(self):
-        # (*) Mode_Prep: pre finalize
-        #     All patterns of all modes have been finalized
-        #     => collect all patterns and loopers from base modes 
-        #     => generate pattern list / terminal configuration
         for builder in self.builderList:
             builder.collect_and_prioritize_patterns(self.mode_prep_db)
 
     def finalize(self):
-        # (*) Mode_Prep --> Mode
-        #     Pattern lists are determined for each mode
-        #     => Each mode is determined whether mode is implemented or not.
-        #     => Determine the concerned mode names for mode handlers
         consistency_check.do(list(self.mode_prep_db.values()))
 
         for builder in self.builderList:
             builder.finalize_documentation(self.mode_prep_db)
-        
 
-        self.builderList = [
+        builderList_real = [
             b for b in self.builderList if b.get_Mode_Prep().implemented_f()
         ]
 
-        for builder in self.builderList:
-            builder.finalize(self.mode_prep_db)
+        if not builderList_real:
+            error.log("There is no mode that can be implemented---all existing modes are empty or 'inheritable only'.\n" + \
+                      "modes are = " + ", ".join(m.name for m in self.mode_prep_db.values()) + ".",
+                      Prefix="consistency check")
 
-        self.result = dict((b.name, b.get_Mode()) for b in self.builderList)
+        for builder in builderList_real:
+            builder.finalize()
 
-        blackboard.initial_mode = _determine_initial_mode(self.result)
-
-        consistency_check.start_mode(self.mode_prep_db.values())
+        self.result = dict((b.name, b.get_Mode()) for b in builderList_real)
 
 def _determine_derived_mode_name_db(ModeParsedDb):
     """RETURNS: 'derived_db'
@@ -225,25 +233,4 @@ def _error_circular_inheritance(InheritancePath, ModeParsedDb):
         error.log("   inherits mode '%s'\n" % name, sr(prev_name), DontExitF=True)
         prev_name = name
     error.log("   inherits mode '%s'\n" % name0, sr(prev_name))
-
-def _determine_initial_mode(ModePrepDb):
-    assert not Setup.token_class_only_f
-    assert not Setup.converter_only_f
-    assert ModePrepDb
-
-    prototype = list(ModePrepDb.values())[0]
-
-    if not blackboard.initial_mode.sr.is_void():
-        return blackboard.initial_mode
-
-    elif len(ModePrepDb) > 1:
-        error.log("No initial mode defined via 'start' while more than one applicable mode exists.\n" + \
-                  "Use for example 'start = %s;' in the quex source file to define an initial mode." \
-                  % prototype.name)
-
-    elif len(ModePrepDb) == 1: 
-        return CodeUser(prototype.name, SourceReference=prototype.sr)
-
-    else:
-        assert False
 

@@ -4,18 +4,37 @@
   (C) 2005-2019 Frank-Rene Schaefer; 
 ..
 
-
 Mode Transitions
 ----------------
 
 Mode changes correspond to changes in the way that the input stream is
-interpreted.  Following the ``=>``, mode transitions are triggered with the
-commands ``GOTO``, ``GOSUB``, and ``RETURN``.  ``GOTO`` initiates a plain
-mode transition. ``GOSUB`` stores the current mode on the *mode stack* before the
-transition happens. ``RETURN`` is the counter part to ``GOSUB``. It lets the
-lexer transit to the mode from where the last ``GOSUB`` happened, i.e. the last
-mode put on the mode stack. This corresponds to the elementary implementations
-of a function call/return mechanism [#f4]_.
+interpreted. Such language changes, are sometimes indispensable, sometimes they
+are a convenient means to handle situations which are difficult to handle,
+otherwise.  In C++, for example, a ``>>`` is a-priory equivocal. It may mean
+two closing delimiters of template specifications, such as in 
+
+.. code-block::cpp
+
+    std::vector<point<int>> vector_of_points;
+
+or a shifting operator in statements [#f2]_ as shown below.  
+
+.. code-block::cpp
+
+    std::cout << "Hello World" << std::endl;
+
+Two dedicated modes for template specifications and statements present
+a straightforward solution. The former only knows ``<`` and ``>`` and
+the latter also knows ``<<`` and ``>>``.
+
+In Quex syntax, mode transition commands follow the ``=>`` marker. Mode
+transitions are triggered with the commands ``GOTO``, ``GOSUB``, and
+``RETURN``.  ``GOTO`` initiates a plain mode transition. ``GOSUB`` stores the
+current mode on the *mode stack* before the transition happens. ``RETURN`` is
+the counter part to ``GOSUB``. It lets the lexer transit to the mode from where
+the last ``GOSUB`` happened, i.e. the last mode put on the mode stack. This
+corresponds to the elementary implementations of a function call/return
+mechanism [#f4]_.
 
 ``GOTO`` and ``GOSUB`` take at least one argument, namely the target mode.  The
 following implements the transition to and from a ``STRING`` interpretation
@@ -94,6 +113,9 @@ are specified inside each mode, the entry/exit guards make it possible to
 view mode transition from a bird's eye perspective.
 
 .. rubric:: Footnotes
+
+.. [#f2] In C++98, the ``>>`` as a delimiter for template specications is a 
+         syntax error. In C++11, this is correct syntax :cite:`openStd:Vandevoorde`.
 
 .. [#f4] The commands ``GOTO``, ``GOSUB``, and ``RETURN`` were actually 
          designated due to the Quex's author's childhood memories of 

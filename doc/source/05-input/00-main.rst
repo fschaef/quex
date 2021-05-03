@@ -1,34 +1,65 @@
 ..
   Documentation for Quex; http://quex.sourceforge.net
   Documentation License: Creative Commons BY-NC-ND
-  (C) 2005-2019 Frank-Rene Schaefer; 
+  (C) 2005-2020 Frank-Rene Schaefer; 
 ..
+
+.. _sec:input
 
 Input
 =====
 
-A lexer evaluates a sequence of lexatoms which trigger state transitions in its
-DFA in the exact order that they appear.  For efficiency, lexatoms are
-represented as integers and stored in a sequence of cells of equal-size in a
-piece of memory close to the CPU, namely *the buffer* [#f1]_.  The original
-source of input may be manifold. For example, input may come from a file, some
-socket connection, or a communication interface. To acquire raw data in
-normalized format through a variety of APIs, Quex sets up the concept of a *byte
-loader*.  The raw-data is then prepared and stored in the buffer by means of
-the *lexatom loader*.  A practical application of a lexatom loader is the
-conversion of encoded input into a Unicode data stream. It is through the
-design of *byte loaders* and *lexatom loaders* that Quex generated code can be
-used on any operating system, any system library, while input can still be
-profoundly be prepared before analysis [#f3]_.
+The lexical analysis process runs on lexatoms, which are represented as
+integers, Practically, for the sake of efficiency, they are stored in 
+adjacent equal-sized memory cells close to the CPU, called *the buffer* [#f1]_.
+This section elaborates on the process of filling the buffer with 
+lexatoms.
 
-After explaining the concept of a lexer's buffer, some first sections deal with
-byte loader and lexatom loaders. In particular, the next section explains how
-to get 'usual' things done quickly. Manual buffer loading, as an alternative
-method is explained in a separate section. The input stream of a lexer is only
-provided at four occasions, namely *construction*, *reset*, *inclusion*, and
-*return from inclusion*.  A dedicated section explains these procedures.  The
-final subject is *stream navigation*. Before all, a small sections explains
-how to get things properly running without much background information.
+If the input source is a file, it can be can be specified by its name being
+passed to a lexer's constructor.  For this to work, the file must be accessible
+via the standard library's file input output API. This does not work for cases,
+where input is received over sockets, via an interactive command line, or
+directly from memory. In order to access raw input data via an  arbitrary
+low level API Quex provides an abstraction layer: the  *byte loaders*.
+That is, an instance of the struct (C) or class (C++) ``ByteLoader`` must
+provide a set of pointers to functions that implement an expected behavior.
+
+If the integers of incoming bytes do not need further interpretation, such as
+when they are encoded in ASCII, they may be filled directly into the buffer.
+However, when some type of encoding or encryption is applied, the raw bytes
+need to be prepared. To handle such situations, the raw bytes are passed
+through customizable converters, managed by *lexatom loaders*.  Lexatom loaders
+fill the buffer of a lexer [#f3]_. The chain of loading raw data through a byte
+loader, converting it via a lexatom loader, filling the buffer, and the running
+lexical analysis on buffer data is depicted in
+:numref:`fig:basic-concepts-the-process-input`. Nicely, by default the complete
+lexatom loading management happens automatically in the background.
+
+.. _fig:basic-concepts-the-process-input:
+
+.. figure:: ../figures/input-stream-chain.svg
+   :align: center
+
+   Input provision from API abstraction to lexatoms.
+
+The lexer, the buffer, the lexatom loader, and the byte loader interact
+closely. This makes it possible to navigate on lexatom level in the input
+stream. The lexer interacts with the buffer via commands the set the
+lexatom-based position for input. The buffer interacts with the lexatom loader
+via a traditional API similar to 'tell(), seek(), and read()'. Internally, it
+manages translation buffers so that it can fulfill the positioning request of
+the lexer. The byte loader also provides an API similar to 'tell(), seek(), and
+read()' on byte level. How the particular byte loader interacts with the low-level
+which it abstracts is, of course, API specific.
+
+The description of a minimalist application of byte loaders and lexatom laoders
+opens the discourse of this chapter.  Then, after explaining the concept of a
+lexer's buffer, byte loaders and lexatom loaders are discussed in detail.  It
+is then shown how manual buffer loading is implemented as an alternative to
+automatic loading.  The input stream of a lexer is only specified at four
+occasions, namely *construction*, *reset*, *inclusion*, and *return from
+inclusion*.  A dedicated section explains these procedures.  The final subject
+is *stream navigation*.  
 
 .. toctree::
 

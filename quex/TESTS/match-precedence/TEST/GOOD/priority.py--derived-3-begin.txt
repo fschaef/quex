@@ -2,6 +2,8 @@
 mode X { A {a} B {b} C {c} }
 mode Y : X {       A DEMOTION; }
 
+<string>:1:warning: Mode without pattern or pattern-related event handlers.
+<string>:1:warning: Option <inheritable: only> will be added automatically.
 Mode: 'X'
 (0) A {a}
 (1) B {b}

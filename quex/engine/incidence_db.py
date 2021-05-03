@@ -100,7 +100,8 @@ def _compose_event_handler(code, IncidenceId, ModeName):
     #
     event_handler_prolog_txt = Lng.event_prolog_db[IncidenceId](Lng, ModeName)
 
-    txt = event_handler_prolog_txt + event_handler_txt
+    txt =   event_handler_prolog_txt \
+          + event_handler_txt
 
     if not txt: return None
     else:       return CodeFragment(txt, sr)

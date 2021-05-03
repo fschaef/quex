@@ -2,6 +2,8 @@
 mode X { A {a} }
 mode Y : X {       Nonsense DEMOTION; }
 
+<string>:1:warning: Mode without pattern or pattern-related event handlers.
+<string>:1:warning: Option <inheritable: only> will be added automatically.
 <string>:1:warning: PRIORITY mark does not have any effect.
 Mode: 'X'
 (0) A {a}
