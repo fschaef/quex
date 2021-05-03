@@ -1,7 +1,7 @@
 #! /usr/bin/env bash
 if [[ $1 == "--hwut-info" ]]; then
     echo "Supressed newline;"
-    echo "CHOICES: normal, c, mix;"
+    echo "CHOICES: no-add-up, no-dedent, no-indent, no-misfit, no-nodent, normal;"
     exit
 fi
 
