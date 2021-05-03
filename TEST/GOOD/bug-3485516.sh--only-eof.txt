@@ -1,0 +1,2 @@
+consistency check: There is no mode that can be implemented---all existing modes are empty or 'inheritable only'.
+consistency check: modes are = ONE.

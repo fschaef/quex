@@ -1,0 +1,18 @@
+\documentclass{standalone}
+\usepackage{pgf-umlsd}
+
+\begin{document}
+  \begin{sequencediagram}
+    \newthread   {BUFFER} {Buffer}            {}
+    \newinst[4]  {LL}     {\tt LexatomLoader} {}
+    \newinst[4]  {BL}     {\tt ByteLoader}    {}
+    \newinst[4]  {DS}     {Data Source}       {}
+
+    \begin{call}{BUFFER}{request $N_0$ lexatoms}{LL}{fill $N_1 \le N_0$ lexatoms} 
+        \begin{call}{LL}{request $M_0$ bytes}{BL}{deliver $M_1 \le M_0$ raw bytes} 
+            \begin{call}{BL}{request $M_0$ bytes}{DS}{deliver $M_1 \le M_0$ raw bytes} 
+            \end{call}
+        \end{call}
+    \end{call}
+  \end{sequencediagram}
+\end{document}

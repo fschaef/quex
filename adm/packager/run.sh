@@ -147,14 +147,18 @@ function create_packages()
     rmdir $dir_copy/doc
 
     # -- create xml file for the install builder
-    $QUEX_PATH/adm/packager/make_install_builder_script.py $dir_copy $1
+    chmod a+x $QUEX_PATH/adm/packager/make_install_builder_script.py
+    echo "Running make_install_builder_script.py: $dir_copy $1"
+    python3 $QUEX_PATH/adm/packager/make_install_builder_script.py $dir_copy $1
 
+    echo "Running Install Builder: $INSTALLBUILDER"
     $INSTALLBUILDER build ./install-builder.xml windows
     $INSTALLBUILDER build ./install-builder.xml linux
     $INSTALLBUILDER build ./install-builder.xml rpm
     $INSTALLBUILDER build ./install-builder.xml osx
     $INSTALLBUILDER build ./install-builder.xml freebsd
     $INSTALLBUILDER build ./install-builder.xml solaris-intel
+    echo "<done>"
 
     cd $INSTALLBUILDER_OUT
     zip -r $version-osx-installer.app.zip $version-osx-installer.app

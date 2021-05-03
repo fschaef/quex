@@ -1,0 +1,28 @@
+%% Figure for Quex; http://quex.sourceforge.net
+%% Documentation License: Creative Commons BY-NC-ND
+%% (C) 2020 Frank-Rene Schaefer; 
+%%_____________________________________________________________________________
+%% See 'tikz2svg.sh' in this directory where tex files are compiled to svg.
+%%_____________________________________________________________________________
+\documentclass[tikz, border=10pt]{standalone}
+\tikzset{
+    vertex/.style = {
+        circle,
+        fill      = black,
+        outer sep = 2pt,
+        inner sep = 1pt,
+    }
+}
+\begin{document}
+\begin{tikzpicture}
+  % Dialectics
+  \node[draw, minimum width=2cm]                                               (derived) {\tt DERIVED};
+  \node[draw, below of=derived, minimum width=2cm]                             (base)    {\tt BASE};
+  \node[draw, fill=lightgray, right of=base, node distance=5cm, minimum width=2cm]  (x)       {\tt X};
+  
+  \path (base) edge [->,left, thick] node[]{inheritance} (derived);
+  \path (base) edge [->,above, dashed]                          (x);
+  \path (derived) edge [->,above, dashed]    node[above=0.5cm]{transition to \tt X} (x);
+
+\end{tikzpicture}
+\end{document}
