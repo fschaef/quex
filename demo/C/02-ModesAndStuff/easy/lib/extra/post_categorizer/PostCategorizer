@@ -1,0 +1,65 @@
+/* -*- C++ -*-   vim:set syntax=cpp:
+ * QUEX_INCLUDE_GUARD_Easy__ANALYZER__POST_CATEGORIZER may be undefined in case
+ *    that multiple lexical analyzers are used.                                       */
+#ifndef QUEX_INCLUDE_GUARD_Easy__EXTRA__POST_CATEGORIZER__POST_CATEGORIZER
+#define QUEX_INCLUDE_GUARD_Easy__EXTRA__POST_CATEGORIZER__POST_CATEGORIZER
+
+
+
+/*________________________________________________________________________________
+ * Post Categorization of Lexemes:
+ *
+ * The implementation of the categorization tree is a little more efficient
+ * than the STL map, since we do not iterator over the content.
+ *________________________________________________________________________________*/
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Easy_DictionaryNode_tag {
+    /* Store the first character separately from the remainder. This might
+     * help to avoid loading 'remotely allocated' strings into the cache if
+     * they do not fit anyway (because of their first character).                 */ 
+    Easy_lexatom_t          name_first_character;
+    const Easy_lexatom_t*   name_remainder;
+
+    Easy_token_id_t           token_id;
+
+    struct Easy_DictionaryNode_tag*   lesser;
+    struct Easy_DictionaryNode_tag*   greater;
+
+} Easy_DictionaryNode;
+
+
+    typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Easy_Dictionary_tag {
+        Easy_DictionaryNode*  root;
+
+        void                (*enter)(struct Easy_Dictionary_tag* me,
+                                     const Easy_lexatom_t*          Lexeme, 
+                                     const Easy_token_id_t          TokenID);
+        void                (*remove)(struct Easy_Dictionary_tag* me,
+                                      const Easy_lexatom_t*          Lexeme);
+        Easy_token_id_t  (*get_token_id)(const struct Easy_Dictionary_tag* me,
+                                            const Easy_lexatom_t*                Lexeme);
+        void                (*clear)(struct Easy_Dictionary_tag* me);
+        void                (*print_this)(struct Easy_Dictionary_tag* me);
+        void                (*destruct_self)(struct Easy_Dictionary_tag* me);
+
+    } Easy_Dictionary;
+
+
+
+ bool
+Easy_PostCategorizer_construct(Easy_Dictionary* me);
+
+ void
+Easy_PostCategorizer_destruct(Easy_Dictionary* me);
+
+ void
+Easy_PostCategorizer_resources_absent_mark(Easy_Dictionary* me);
+
+ bool
+Easy_PostCategorizer_resources_absent(Easy_Dictionary* me);
+
+ void          
+Easy_PostCategorizer_print_this(Easy_Dictionary* me);
+                          
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__EXTRA__POST_CATEGORIZER__POSTCATEGORIZER */

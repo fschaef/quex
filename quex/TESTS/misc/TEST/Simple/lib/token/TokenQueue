@@ -1,0 +1,65 @@
+/* -*- C++ -*- vim: set syntax=cpp: 
+ * (C) 2004-2009 Frank-Rene Schaefer                               */
+#ifndef QUEX_INCLUDE_GUARD_Simple__TOKEN__TOKEN_QUEUE
+#define QUEX_INCLUDE_GUARD_Simple__TOKEN__TOKEN_QUEUE
+
+#include "Simple/lib/definitions"
+#include "Simple/lib/quex/asserts"
+#include "Simple/lib/quex/MemoryManager"
+#include "Simple/Simple-token.h"
+/* #include "Simple/Simple.h" */
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    struct Simple_tag* the_lexer;
+
+    struct Simple_Token_tag*   begin;
+    struct Simple_Token_tag*   read_iterator;    /* pointer to next token to be read          */
+    struct Simple_Token_tag*   write_iterator;   /* pointer to next token to be written       */
+    struct Simple_Token_tag*   end;
+
+} Simple_TokenQueue;
+
+ void             Simple_TokenQueue_reset(Simple_TokenQueue* me);
+ void             Simple_TokenQueue_init(Simple_TokenQueue* me, 
+                                                        struct Simple_Token_tag*       Memory, 
+                                                        struct Simple_Token_tag*       MemoryEnd); 
+ bool             Simple_TokenQueue_construct(Simple_TokenQueue* me, 
+                                                             struct Simple_tag*    lexer,
+                                                             const size_t           N);
+ struct Simple_Token_tag* Simple_TokenQueue_last_token(Simple_TokenQueue* me);
+
+ void             Simple_TokenQueue_resources_absent_mark(Simple_TokenQueue* me);
+ bool             Simple_TokenQueue_resources_absent(Simple_TokenQueue* me);
+ void             Simple_TokenQueue_destruct(Simple_TokenQueue* me);
+ void             Simple_TokenQueue_remainder_get(Simple_TokenQueue* me,
+                                                                 struct Simple_Token_tag**      begin,
+                                                                 struct Simple_Token_tag**      end);
+ void             Simple_TokenQueue_memory_get(Simple_TokenQueue* me,
+                                                              struct Simple_Token_tag**      memory,
+                                                              size_t*                n);
+ bool             Simple_TokenQueue_is_full(Simple_TokenQueue* me);
+ bool             Simple_TokenQueue_is_empty(Simple_TokenQueue* me);
+ void             Simple_TokenQueue_push(Simple_TokenQueue* me,
+                                                        Simple_token_id_t     Id);
+ void             Simple_TokenQueue_push_text(Simple_TokenQueue* me,
+                                                             Simple_token_id_t     Id,
+                                                             Simple_lexatom_t*     BeginP,
+                                                             Simple_lexatom_t*     EndP);
+ void             Simple_TokenQueue_push_repeated(Simple_TokenQueue* me,
+                                                                 Simple_token_id_t     Id,
+                                                                 size_t                 RepetitionN);
+ struct Simple_Token_tag* Simple_TokenQueue_pop(Simple_TokenQueue* me);
+ struct Simple_Token_tag* Simple_TokenQueue_begin(Simple_TokenQueue* me);
+ struct Simple_Token_tag* Simple_TokenQueue_back(Simple_TokenQueue* me);
+ size_t           Simple_TokenQueue_available_n(Simple_TokenQueue* me); 
+ void             Simple_TokenQueue_set_token_TERMINATION(Simple_TokenQueue* me);
+
+
+ bool             Simple_TokenQueue_assert_before_sending(Simple_TokenQueue* me);
+ bool             Simple_TokenQueue_assert_after_sending(Simple_TokenQueue* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__TOKEN__TOKEN_QUEUE */

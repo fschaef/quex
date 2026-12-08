@@ -1,0 +1,138 @@
+/* -*- C++ -*- vim: set syntax=cpp: */
+#ifndef  QUEX_INCLUDE_GUARD_Simple__BUFFER__LEXATOMS__LEXATOM_LOADER
+#define  QUEX_INCLUDE_GUARD_Simple__BUFFER__LEXATOMS__LEXATOM_LOADER
+
+#include "Simple/lib/definitions"
+#include "Simple/lib/buffer/Buffer"
+#include "Simple/lib/quex/byte_loader/ByteLoader"
+#include "Simple/lib/quex/standard_functions"
+
+
+
+struct quex_Converter_tag;
+struct Simple_Buffer_tag;
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Simple_LexatomLoader_tag {
+    ptrdiff_t  (*load)(struct Simple_LexatomLoader_tag*  me, 
+                       Simple_lexatom_t*                    LexatomBufferBeginP, 
+                       const ptrdiff_t                       LexatomBufferSize,
+                       QUEX_TYPE_STREAM_POSITION             LexatomIndexBegin,
+                       bool*                                 end_of_stream_f,
+                       bool*                                 encoding_error_f);
+    void       (*destruct)(struct Simple_LexatomLoader_tag*);         
+
+    /* -- byte order (i.e little- vs. big-endian) reversion: enable/disable
+     *    the reversion of byte order.    
+     *                                                                       */
+    bool                      _byte_order_reversion_active_f;
+
+    QUEX_TYPE_STREAM_POSITION lexatom_index_next_to_fill;
+
+    /* Byte number per lexatom. If != -1 => there is a linear relationship
+     *                            between lexatom position and lexatom
+     *                            index.                                     */
+    ptrdiff_t                 byte_n_per_lexatom;
+
+    /* This is the interface that the buffer sees of the buffer filler. Its
+     * task is to coordinate the filling of buffer content from a stream in the
+     * background. Some fillers may convert lexatoms or filter.  All fillers
+     * must provide functions for the following pointers. The pointers are set
+     * with the function
+     *
+     *              LexatomLoader_setup(...) 
+     *
+     * which shall be called in any '_construct' function of a filler. Note,
+     * that filler types shall inherit this class. This means, that the first
+     * element of the derived struct is to be of this type and best called
+     * 'base'.  For example, please, consider the 'plain' and 'converter'
+     * implementations in the correspondent sub directories.                 */
+    quex_ByteLoader*    byte_loader;
+
+    /* -- 'Tell': Character index of the next lexatom to be loaded into
+     *            the buffer, when 'derived.load()' is called.
+     *                                                                       */
+
+    /* -- 'Stomach Byte Number': is the number of bytes that have been read
+     *                           from the stream but not yet converted.      
+     *                                                                       */
+    /* -- 'Clear': Undo any internal state-dependency. Conversion or what-
+     *             soever starts from a clean page.   
+     *                                                                       */
+    ptrdiff_t   (*stomach_byte_n)(struct Simple_LexatomLoader_tag*);
+    void        (*stomach_clear)(struct Simple_LexatomLoader_tag*);       
+                                                                             
+    struct {
+        /* PASSIVE API: Lexical analyzer requests LexatomLoader to fill its
+         *              buffer.                                              */
+
+        /* -- 'Read' reads N lexatoms from a stream into a buffer 
+         * (independent of their size)                                       */
+        size_t      (*load_lexatoms)(struct Simple_LexatomLoader_tag*,
+                                     Simple_lexatom_t*   memory, 
+                                     const size_t         N,
+                                     bool*                end_of_stream_f,
+                                     bool*                encoding_error_f);
+
+        /* ACTIVE: User fills the buffer manually                                
+         *
+         * To be implemented by the derived class ...                        */
+        void        (*fill_prepare)(struct Simple_LexatomLoader_tag*  me,
+                                    Simple_Buffer*                    buffer,
+                                    void**                                begin_p,
+                                    const void**                          end_p);
+        ptrdiff_t   (*fill_finish)(struct Simple_LexatomLoader_tag* me,
+                                   Simple_lexatom_t*                   BeginP,
+                                   const Simple_lexatom_t*             EndP,
+                                   const void*                         FilledEndP);
+        void        (*get_fill_boundaries)(struct Simple_LexatomLoader_tag*  alter_ego,
+                                           Simple_Buffer*                    buffer,
+                                           void**                                begin_p, 
+                                           const void**                          end_p);
+
+        void        (*print_this)(struct Simple_LexatomLoader_tag*  alter_ego);
+
+        void        (*destruct)(struct Simple_LexatomLoader_tag*);
+
+    } derived;
+} Simple_LexatomLoader;
+
+ Simple_LexatomLoader*
+Simple_LexatomLoader_new(quex_ByteLoader*      byte_loader, 
+                             struct quex_Converter_tag* converter);
+
+ void    
+Simple_LexatomLoader_setup(Simple_LexatomLoader*   me,
+                               size_t       (*load_lexatoms)(Simple_LexatomLoader*,
+                                                             Simple_lexatom_t*, 
+                                                             const size_t, bool*, bool*),
+                               ptrdiff_t    (*stomach_byte_n)(Simple_LexatomLoader*),
+                               void         (*stomach_clear)(Simple_LexatomLoader*),
+                               void         (*destruct_self)(Simple_LexatomLoader*),
+                               void         (*derived_fill_prepare)(Simple_LexatomLoader* me,
+                                                                    Simple_Buffer*        buffer,
+                                                                    void**                    begin_p,
+                                                                    const void**              end_p),
+                               ptrdiff_t    (*derived_fill_finish)(Simple_LexatomLoader*   me,
+                                                                   Simple_lexatom_t*       BeginP,
+                                                                   const Simple_lexatom_t* EndP,
+                                                                   const void*                FilledEndP),
+                               void         (*derived_get_fill_boundaries)(Simple_LexatomLoader* alter_ego,
+                                                                           Simple_Buffer*        buffer,
+                                                                           void**                    begin_p, 
+                                                                           const void**              end_p),
+                               void         (*derived_print_this)(Simple_LexatomLoader*  alter_ego),
+                               quex_ByteLoader*  byte_loader, 
+                               ptrdiff_t                    ByteNPerCharacter);
+
+ bool       
+    Simple_LexatomLoader_lexatom_index_reset(Simple_LexatomLoader* me);
+
+ void       
+    Simple_LexatomLoader_print_this(Simple_LexatomLoader* me);
+
+
+
+#include "Simple/lib/buffer/lexatoms/LexatomLoader_Converter"
+#include "Simple/lib/buffer/lexatoms/LexatomLoader_Plain"
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__BUFFER__BUFFERFILLER */

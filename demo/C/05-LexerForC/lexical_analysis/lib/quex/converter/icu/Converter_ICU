@@ -1,0 +1,53 @@
+/* -*- C++ -*- vim: set syntax=cpp: 
+ * (C) 2009 Frank-Rene Schaefer
+ * NO WARRANTY */
+#ifndef  QUEX_INCLUDE_GUARD_LIB_QUEX__CONVERTER__ICU__CONVERTER_ICU
+#define  QUEX_INCLUDE_GUARD_LIB_QUEX__CONVERTER__ICU__CONVERTER_ICU
+
+#include "lexical_analysis/lib/quex/converter/Converter"
+#include "lexical_analysis/lib/quex/converter/icu/special_headers.h"
+
+#if  defined(QUEX_LexerForC_SETTING_ICU_PIVOT_BUFFER_SIZE_EXT)
+#    define QUEX_LexerForC_SETTING_ICU_PIVOT_BUFFER_SIZE  QUEX_LexerForC_SETTING_ICU_PIVOT_BUFFER_SIZE_EXT
+#else
+#    define QUEX_LexerForC_SETTING_ICU_PIVOT_BUFFER_SIZE                               (64)
+#endif
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    quex_Converter base;
+ 
+
+
+    UConverter*  from_handle;
+    UConverter*  to_handle;
+    UErrorCode   status;
+
+    UBool        reset_upon_next_conversion_f;
+
+    struct {
+        UChar    buffer[QUEX_LexerForC_SETTING_ICU_PIVOT_BUFFER_SIZE];
+        UChar*   source;
+        UChar*   target;
+    } pivot;
+
+} quex_Converter_ICU;
+
+extern quex_Converter* 
+quex_Converter_ICU_new(size_t      LexatomSize_bit, 
+                                 const char* FromEncoding, 
+                                 const char* ToEncoding);
+extern bool 
+quex_Converter_ICU_construct(quex_Converter_ICU* me, 
+                                       size_t                         LexatomSize_bit, 
+                                       const char*                    FromEncoding, 
+                                       const char*                    ToEncoding);
+extern bool
+quex_Converter_ICU_construct_from_BOM(quex_Converter_ICU* me, 
+                                                size_t                           LexatomSize_bit, 
+                                                E_ByteOrderMark                  BomId);
+
+
+
+#endif /*  QUEX_INCLUDE_GUARD_LIB_QUEX__CONVERTER__ICU__CONVERTER_ICU */

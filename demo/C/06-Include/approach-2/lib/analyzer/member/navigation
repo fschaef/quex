@@ -1,0 +1,21 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_Easy__ANALYZER__MEMBER__NAVIGATION
+#define QUEX_INCLUDE_GUARD_Easy__ANALYZER__MEMBER__NAVIGATION
+
+#include "approach-2/lib/definitions"
+
+
+
+/* Tell/Seek/Move on basis of character index */
+ QUEX_TYPE_STREAM_POSITION  Easy_MF_tell(struct Easy_tag* me);
+ void    Easy_MF_seek(struct Easy_tag* me, const QUEX_TYPE_STREAM_POSITION);
+ void    Easy_MF_seek_forward(struct Easy_tag*  me, ptrdiff_t);
+ void    Easy_MF_seek_backward(struct Easy_tag* me, ptrdiff_t);
+ void    Easy_MF_undo(struct Easy_tag* me);
+ void    Easy_MF_undo_n(struct Easy_tag* me, ptrdiff_t LexatomN);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__ANALYZER__MEMBER__NAVIGATION */

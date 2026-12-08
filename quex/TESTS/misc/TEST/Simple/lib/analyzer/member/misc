@@ -1,0 +1,63 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2016 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY                                                    */
+#ifndef QUEX_INCLUDE_GUARD_Simple__ANALYZER__MEMBER__MISC
+#define QUEX_INCLUDE_GUARD_Simple__ANALYZER__MEMBER__MISC
+
+#include "Simple/lib/definitions"
+
+
+
+ void        Simple_MF_error_code_clear(struct Simple_tag* me);
+ void        Simple_MF_error_code_clear_this(struct Simple_tag* me, E_Error ErrorCode);
+ bool        Simple_MF_error_code_is_void(struct Simple_tag* me);
+ void        Simple_MF_error_code_set_void(struct Simple_tag* me);
+ void        Simple_MF_error_code_set_if_first(struct Simple_tag* me, E_Error ErrorCode);
+
+/* Activate/deactivate byte order reversion (big-/little-endian) */
+ bool        Simple_MF_byte_order_reversion(struct Simple_tag* me);
+ void        Simple_MF_byte_order_reversion_set(struct Simple_tag* me,
+                                                            bool                Value);
+/* Version information */
+ const char* Simple_MF_version(struct Simple_tag* me); 
+
+ struct Simple_Token_tag*  Simple_MF_token_p(struct Simple_tag* me);
+ void              Simple_MF_send(struct Simple_tag* me, 
+                                                 Simple_token_id_t  Id);
+ void              Simple_MF_send_n(struct Simple_tag* me, 
+                                                   Simple_token_id_t  Id, 
+                                                   size_t              RepetitionN);
+ void              Simple_MF_send_text(struct Simple_tag* me, 
+                                                      Simple_token_id_t  Id,
+                                                      Simple_lexatom_t*  BeginP, 
+                                                      Simple_lexatom_t*  EndP);
+ void              Simple_MF_send_string(struct Simple_tag* me,
+                                                        Simple_token_id_t  Id,
+                                                        Simple_lexatom_t*  ZeroTerminatedString);
+
+ const char*
+                 Simple_MF_input_name(struct Simple_tag* me);
+ bool Simple_MF_input_name_set(struct Simple_tag* me, 
+                                              const char*         InputNameP);
+/* Print */
+ void    Simple_MF_print_this(struct Simple_tag* me);
+extern      void    Simple_user_print(struct Simple_tag* me);
+
+
+ size_t Simple_MF_line_number(const struct Simple_tag* me);
+ size_t Simple_MF_line_number_at_begin(const struct Simple_tag* me);
+ size_t Simple_MF_line_number_at_end(const struct Simple_tag* me);
+ void   Simple_MF_line_number_set(struct Simple_tag* me, size_t Y);
+
+
+ size_t Simple_MF_column_number(const struct Simple_tag* me);
+ size_t Simple_MF_column_number_at_begin(const struct Simple_tag* me);
+ size_t Simple_MF_column_number_at_end(const struct Simple_tag* me);
+ void   Simple_MF_column_number_set(struct Simple_tag* me, size_t X);
+
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__ANALYZER__MEMBER__MISC */
+

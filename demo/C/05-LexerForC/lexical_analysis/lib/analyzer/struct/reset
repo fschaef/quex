@@ -1,0 +1,46 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ *
+ * Important:
+ *                  RESET != DESTRUCTOR + CONSTRUCTOR
+ *
+ * because DESTRUCTOR and CONSTRUCTOR may involve resource de-allocation and
+ * resource re-allocation. Reset, instead may work on existing resources.
+ *
+ * (C) 2005-2017 Frank-Rene Schaefer
+ *
+ * ABSOLUTELY NO WARRANTY                                                    */
+#ifndef QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__STRUCT__RESET
+#define QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__STRUCT__RESET
+
+#include "lexical_analysis/lib/definitions"
+
+ 
+
+/* The constructor 'core' function is implemented per analyzer.
+ * It's implementation happens inside the generated source file.             */
+
+ bool LexerForC_MF_reset(struct LexerForC_tag* me);
+
+
+ bool LexerForC_MF_reset_file_name(struct LexerForC_tag*   me,
+                                               const char*           Filename, 
+                                               quex_Converter* converter);
+
+
+ bool LexerForC_MF_reset_ByteLoader(struct LexerForC_tag*    me,
+                                                quex_ByteLoader* byte_loader,
+                                                quex_Converter*  converter);
+
+ bool LexerForC_MF_reset_memory(struct LexerForC_tag* me,
+                                            LexerForC_lexatom_t*  BufferMemoryBegin, 
+                                            size_t              BufferMemorySize,
+                                            LexerForC_lexatom_t*  BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+ bool LexerForC_MF_reset_all_but_buffer(struct LexerForC_tag* me);
+extern      bool LexerForC_user_reset(struct LexerForC_tag* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__STRUCT__RESET */

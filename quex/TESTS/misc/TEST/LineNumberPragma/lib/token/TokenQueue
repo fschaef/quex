@@ -1,0 +1,65 @@
+/* -*- C++ -*- vim: set syntax=cpp: 
+ * (C) 2004-2009 Frank-Rene Schaefer                               */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__TOKEN__TOKEN_QUEUE
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__TOKEN__TOKEN_QUEUE
+
+#include "LineNumberPragma/lib/definitions"
+#include "LineNumberPragma/lib/quex/asserts"
+#include "LineNumberPragma/lib/quex/MemoryManager"
+#include "LineNumberPragma/LineNumberPragma-token"
+/* #include "LineNumberPragma/LineNumberPragma" */
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    LineNumberPragma* the_lexer;
+
+    LineNumberPragma_Token*   begin;
+    LineNumberPragma_Token*   read_iterator;    /* pointer to next token to be read          */
+    LineNumberPragma_Token*   write_iterator;   /* pointer to next token to be written       */
+    LineNumberPragma_Token*   end;
+
+} LineNumberPragma_TokenQueue;
+
+inline void             LineNumberPragma_TokenQueue_reset(LineNumberPragma_TokenQueue* me);
+inline void             LineNumberPragma_TokenQueue_init(LineNumberPragma_TokenQueue* me, 
+                                                        LineNumberPragma_Token*       Memory, 
+                                                        LineNumberPragma_Token*       MemoryEnd); 
+inline bool             LineNumberPragma_TokenQueue_construct(LineNumberPragma_TokenQueue* me, 
+                                                             LineNumberPragma*    lexer,
+                                                             const size_t           N);
+inline LineNumberPragma_Token* LineNumberPragma_TokenQueue_last_token(LineNumberPragma_TokenQueue* me);
+
+inline void             LineNumberPragma_TokenQueue_resources_absent_mark(LineNumberPragma_TokenQueue* me);
+inline bool             LineNumberPragma_TokenQueue_resources_absent(LineNumberPragma_TokenQueue* me);
+inline void             LineNumberPragma_TokenQueue_destruct(LineNumberPragma_TokenQueue* me);
+inline void             LineNumberPragma_TokenQueue_remainder_get(LineNumberPragma_TokenQueue* me,
+                                                                 LineNumberPragma_Token**      begin,
+                                                                 LineNumberPragma_Token**      end);
+inline void             LineNumberPragma_TokenQueue_memory_get(LineNumberPragma_TokenQueue* me,
+                                                              LineNumberPragma_Token**      memory,
+                                                              size_t*                n);
+inline bool             LineNumberPragma_TokenQueue_is_full(LineNumberPragma_TokenQueue* me);
+inline bool             LineNumberPragma_TokenQueue_is_empty(LineNumberPragma_TokenQueue* me);
+inline void             LineNumberPragma_TokenQueue_push(LineNumberPragma_TokenQueue* me,
+                                                        LineNumberPragma_token_id_t     Id);
+inline void             LineNumberPragma_TokenQueue_push_text(LineNumberPragma_TokenQueue* me,
+                                                             LineNumberPragma_token_id_t     Id,
+                                                             LineNumberPragma_lexatom_t*     BeginP,
+                                                             LineNumberPragma_lexatom_t*     EndP);
+inline void             LineNumberPragma_TokenQueue_push_repeated(LineNumberPragma_TokenQueue* me,
+                                                                 LineNumberPragma_token_id_t     Id,
+                                                                 size_t                 RepetitionN);
+inline LineNumberPragma_Token* LineNumberPragma_TokenQueue_pop(LineNumberPragma_TokenQueue* me);
+inline LineNumberPragma_Token* LineNumberPragma_TokenQueue_begin(LineNumberPragma_TokenQueue* me);
+inline LineNumberPragma_Token* LineNumberPragma_TokenQueue_back(LineNumberPragma_TokenQueue* me);
+inline size_t           LineNumberPragma_TokenQueue_available_n(LineNumberPragma_TokenQueue* me); 
+inline void             LineNumberPragma_TokenQueue_set_token_TERMINATION(LineNumberPragma_TokenQueue* me);
+
+
+inline bool             LineNumberPragma_TokenQueue_assert_before_sending(LineNumberPragma_TokenQueue* me);
+inline bool             LineNumberPragma_TokenQueue_assert_after_sending(LineNumberPragma_TokenQueue* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__TOKEN__TOKEN_QUEUE */

@@ -1,0 +1,36 @@
+/* vim: ft=c: 
+ * (C) Frank-Rene Schaefer */
+#ifndef  QUEX_INCLUDE_GUARD_LIB_QUEX__BYTE_LOADER__BYTE_LOADER_FILE
+#define  QUEX_INCLUDE_GUARD_LIB_QUEX__BYTE_LOADER__BYTE_LOADER_FILE
+
+#include "LineNumberPragma/lib/quex/byte_loader/ByteLoader"
+
+namespace quex {
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+#include <stdio.h>
+#ifdef __cplusplus
+}
+#endif
+
+class ByteLoader_FILE QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT : public ByteLoader {
+public:
+
+    ByteLoader_FILE(FILE* fh, bool BinaryModeF);
+    ByteLoader_FILE(const char* FileName);
+
+    FILE*  input_handle;
+};
+
+extern quex::ByteLoader*    ByteLoader_FILE_new(FILE* fh, bool BinaryModeF);
+extern quex::ByteLoader*    ByteLoader_FILE_new_from_file_name(const char*);
+extern bool   ByteLoader_FILE_construct(quex::ByteLoader_FILE* me, FILE* fh, 
+                                                       bool BinaryModeF);
+extern bool   ByteLoader_FILE_construct_from_file_name(quex::ByteLoader_FILE* me, 
+                                                                      const char*                      FileName);
+
+} /* close quex */
+
+#endif /*  QUEX_INCLUDE_GUARD_LIB_QUEX__BYTE_LOADER__BYTE_LOADER_FILE */

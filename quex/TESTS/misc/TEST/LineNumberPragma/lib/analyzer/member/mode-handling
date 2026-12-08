@@ -1,0 +1,27 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MEMBER__MODE_HANDLING
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MEMBER__MODE_HANDLING
+
+#include "LineNumberPragma/lib/definitions"
+#include "LineNumberPragma/lib/analyzer/Mode"
+
+
+
+/* Read Access */
+inline const LineNumberPragma_Mode*   LineNumberPragma_MF_mode(LineNumberPragma* me);
+inline void               LineNumberPragma_MF_set_mode_brutally(LineNumberPragma*     me,
+                                                               const LineNumberPragma_Mode*  Mode);
+inline void               LineNumberPragma_MF_enter_mode(LineNumberPragma*    me,
+                                                        const LineNumberPragma_Mode* TargetMode);
+
+/* Changing Modes with stack */ 
+inline void        LineNumberPragma_MF_pop_mode(LineNumberPragma* me);
+inline void        LineNumberPragma_MF_pop_drop_mode(LineNumberPragma* me);
+inline void        LineNumberPragma_MF_push_mode(LineNumberPragma* me, LineNumberPragma_Mode* new_mode);
+  
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MEMBER__MODE_HANDLING */
+

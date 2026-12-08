@@ -1,0 +1,52 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__INCLUDE_STACK
+#define QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__INCLUDE_STACK
+
+#include "Simple/lib/definitions"
+
+ 
+
+/* The constructor 'core' function is implemented per analyzer.
+ * It's implementation happens inside the generated source file.             */
+
+
+ bool Simple_MF_include_push_file_name(struct Simple_tag*   me,
+                                                   const char*           Filename, 
+                                                   quex_Converter* converter);
+
+
+ bool Simple_MF_include_push_ByteLoader(
+                           struct Simple_tag*    me,
+                           const char*            InputName,
+                           quex_ByteLoader* byte_loader,
+                           quex_Converter*  converter);
+
+ bool Simple_MF_include_push_memory(
+                           struct Simple_tag*  me,
+                           const char*          InputName,
+                           Simple_lexatom_t*   BufferMemoryBegin, 
+                           size_t               BufferMemorySize,
+                           Simple_lexatom_t*   BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+ bool   Simple_MF_include_push_core(struct Simple_tag*       me,
+                                                const char*               InputNameP,
+                                                Simple_Buffer*        new_buffer,
+                                                Simple_LexatomLoader* new_filler);
+ bool   Simple_MF_include_pop(struct Simple_tag* me);
+ void   Simple_MF_include_stack_delete(struct Simple_tag* me);
+ bool   Simple_MF_include_detect_recursion(struct Simple_tag* me,
+                                                       const char*         InputName);
+
+extern bool        Simple_user_memento_pack(struct Simple_tag* me, 
+                                                const char*         InputName,
+                                                struct Simple_Memento_tag* memento);
+extern void        Simple_user_memento_unpack(struct Simple_tag* me, 
+                                                  struct Simple_Memento_tag* memento);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__INCLUDE_STACK */

@@ -1,0 +1,65 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2016 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY                                                    */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MEMBER__MISC
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MEMBER__MISC
+
+#include "LineNumberPragma/lib/definitions"
+
+
+
+inline void        LineNumberPragma_MF_error_code_clear(LineNumberPragma* me);
+inline void        LineNumberPragma_MF_error_code_clear_this(LineNumberPragma* me, E_Error ErrorCode);
+inline bool        LineNumberPragma_MF_error_code_is_void(LineNumberPragma* me);
+inline void        LineNumberPragma_MF_error_code_set_void(LineNumberPragma* me);
+inline void        LineNumberPragma_MF_error_code_set_if_first(LineNumberPragma* me, E_Error ErrorCode);
+
+/* Activate/deactivate byte order reversion (big-/little-endian) */
+inline bool        LineNumberPragma_MF_byte_order_reversion(LineNumberPragma* me);
+inline void        LineNumberPragma_MF_byte_order_reversion_set(LineNumberPragma* me,
+                                                            bool                Value);
+/* Version information */
+inline const char* LineNumberPragma_MF_version(LineNumberPragma* me); 
+
+inline LineNumberPragma_Token*  LineNumberPragma_MF_token_p(LineNumberPragma* me);
+inline void              LineNumberPragma_MF_send(LineNumberPragma* me, 
+                                                 LineNumberPragma_token_id_t  Id);
+inline void              LineNumberPragma_MF_send_n(LineNumberPragma* me, 
+                                                   LineNumberPragma_token_id_t  Id, 
+                                                   size_t              RepetitionN);
+inline void              LineNumberPragma_MF_send_text(LineNumberPragma* me, 
+                                                      LineNumberPragma_token_id_t  Id,
+                                                      LineNumberPragma_lexatom_t*  BeginP, 
+                                                      LineNumberPragma_lexatom_t*  EndP);
+inline void              LineNumberPragma_MF_send_string(LineNumberPragma* me,
+                                                        LineNumberPragma_token_id_t  Id,
+                                                        LineNumberPragma_lexatom_t*  ZeroTerminatedString);
+
+inline const char*
+                 LineNumberPragma_MF_input_name(LineNumberPragma* me);
+inline bool LineNumberPragma_MF_input_name_set(LineNumberPragma* me, 
+                                              const char*         InputNameP);
+/* Print */
+inline void    LineNumberPragma_MF_print_this(LineNumberPragma* me);
+extern      void    LineNumberPragma_user_print(LineNumberPragma* me);
+
+
+inline size_t LineNumberPragma_MF_line_number(const LineNumberPragma* me);
+inline size_t LineNumberPragma_MF_line_number_at_begin(const LineNumberPragma* me);
+inline size_t LineNumberPragma_MF_line_number_at_end(const LineNumberPragma* me);
+inline void   LineNumberPragma_MF_line_number_set(LineNumberPragma* me, size_t Y);
+
+
+inline size_t LineNumberPragma_MF_column_number(const LineNumberPragma* me);
+inline size_t LineNumberPragma_MF_column_number_at_begin(const LineNumberPragma* me);
+inline size_t LineNumberPragma_MF_column_number_at_end(const LineNumberPragma* me);
+inline void   LineNumberPragma_MF_column_number_set(LineNumberPragma* me, size_t X);
+
+
+inline size_t  LineNumberPragma_MF_indentation(const LineNumberPragma* me);
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MEMBER__MISC */
+

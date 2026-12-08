@@ -1,0 +1,305 @@
+/* -*- C++ -*-   vim: set syntax=cpp: 
+ * (C) 2004-2009 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY
+ */
+#ifndef QUEX_INCLUDE_GUARD_Simple_Token__TOKEN__TOKEN__GENERATED
+#define QUEX_INCLUDE_GUARD_Simple_Token__TOKEN__TOKEN__GENERATED
+
+
+#   line 2 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+
+
+#include <string>
+
+#include <Simple/lib/quex/types.h>
+#include <Simple/lib/quex/MemoryManager>
+
+#include <Simple/lib/quex/asserts>
+#include <Simple/lib/lexeme/basics>
+#include <Simple/lib/lexeme/converter-from-lexeme>
+
+
+
+extern Simple_lexatom_t Simple_LexemeNull;
+extern const char*       Simple_map_token_id_to_name(const Simple_token_id_t);
+
+
+
+   
+#   line 29 "Simple/Simple-token"
+
+ 
+#include "Simple/Simple-configuration"
+
+
+
+class Simple_Token;
+
+inline void         Simple_Token_construct(Simple_Token*);
+inline void         Simple_Token_copy(Simple_Token*, const Simple_Token*);
+inline void         Simple_Token_destruct(Simple_Token*);
+
+
+inline void         Simple_Token_take_text(Simple_Token*            me, 
+                                                    const Simple_lexatom_t* Begin, 
+                                                    const Simple_lexatom_t* End);
+
+
+class QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Simple_Token {
+public:
+    Simple_Token();
+    Simple_Token(const Simple_Token& That);
+    /* operator=(..): USE WITH CAUTION--POSSIBLE MAJOR PERFORMANCE DECREASE! 
+     *                BETTER USE __copy(That)                                */
+    Simple_Token& operator=(const Simple_Token& That);
+    virtual ~Simple_Token();
+
+public:
+    Simple_token_id_t                               id;
+       Simple_token_line_n_t    line_n;
+     Simple_token_column_n_t  column_n;
+
+
+#   line 27 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+    const Simple_lexatom_t* text;
+#   line 65 "Simple/Simple-token"
+
+#   line 28 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+    size_t                   number;
+#   line 69 "Simple/Simple-token"
+
+
+
+#   line 28 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+    size_t                   get_number() const                         { return number; }
+#   line 28 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+    void                     set_number(size_t Value)                   { number = Value; }
+#   line 27 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+    const Simple_lexatom_t* get_text() const                           { return text; }
+#   line 27 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+    void                     set_text(const Simple_lexatom_t*& Value)  { text = Value; }
+#   line 81 "Simple/Simple-token"
+
+    void set(const Simple_token_id_t ID) { id = ID; }
+    void set(const Simple_token_id_t ID, const  Simple_lexatom_t*& Value0, const size_t& Value1)
+    { id = ID; text = Value0; number = Value1; }
+
+
+public:
+#   define self (*this)
+
+#   line 79 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+
+
+        operator 
+        const std::string() const
+        { return std::string(get_string()); }
+
+        const std::string   get_string() const 
+        {
+            std::string  tmp(Simple_map_token_id_to_name(self.id));
+            tmp += " '" + Simple_lexeme_to_pretty_char(self.text) + "'";
+            return tmp;
+        }
+
+        const char*        id_name() const
+        { return Simple_map_token_id_to_name(id); }
+   
+#   line 108 "Simple/Simple-token"
+
+#   undef  self
+
+private:
+    friend void Simple_Token_construct(Simple_Token* __this);
+    friend void Simple_Token_copy(Simple_Token*       __this, 
+                                     const Simple_Token* That);
+
+    friend void Simple_Token_take_text(Simple_Token*             __this, 
+                                          const Simple_lexatom_t*  Begin, 
+                                          const Simple_lexatom_t*  End);
+
+};
+
+
+
+
+#   line 96 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+
+
+
+
+
+
+inline std::ostream&
+operator<<(std::ostream& ostr, const Simple_Token& Tok)
+{ ostr << Tok.get_string(); return ostr; }
+
+
+
+#include <Simple/lib/lexeme/basics.i>
+   
+#   line 141 "Simple/Simple-token"
+
+
+
+
+extern Simple_lexatom_t Simple_LexemeNull;
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple_Token__TOKEN__TOKEN__GENERATED */
+
+/* This content is pasted into header, so the include guard is superfluous. 
+ * It is left in place, so that if some time later the code generator is 
+ * adapted to generate independent files, it will still work safely.          */
+#ifndef QUEX_INCLUDE_GUARD_Simple_Token__TOKEN__TOKEN__GENERATED_I
+#define QUEX_INCLUDE_GUARD_Simple_Token__TOKEN__TOKEN__GENERATED_I
+
+#include "Simple/Simple-token"
+
+
+
+inline
+Simple_Token::Simple_Token()
+{
+#   define self (*this)
+#   define LexemeNull  (&Simple_LexemeNull)
+
+#   line 33 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+
+       self.number = 0;
+       self.text   = LexemeNull;
+   
+#   line 173 "Simple/Simple-token"
+
+#   undef  LexemeNull
+#   undef  self
+}
+
+inline
+Simple_Token::Simple_Token(const Simple_Token& Other)
+{
+   Simple_Token_copy(this, &Other);
+#   define self (*this)
+#   define LexemeNull  (&Simple_LexemeNull)
+
+#   line 33 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+
+       self.number = 0;
+       self.text   = LexemeNull;
+   
+#   line 191 "Simple/Simple-token"
+
+#   undef  LexemeNull
+#   undef  self
+}
+
+inline
+Simple_Token::~Simple_Token()
+{
+#   define self (*this)
+#   define LexemeNull  (&Simple_LexemeNull)
+
+#   line 40 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+
+       if( self.text != LexemeNull ) {
+           quex::MemoryManager_free((void*)self.text,
+                                      E_MemoryObjectType_TEXT);
+           self.text = LexemeNull;
+       }
+   
+#   line 211 "Simple/Simple-token"
+
+#   undef  LexemeNull
+#   undef  self
+}
+
+inline Simple_Token& 
+Simple_Token::operator=(const Simple_Token& That) 
+{ /* 'this != &That' checked in 'copy' */ Simple_Token_copy(this, &That); return *this; }
+
+inline void
+Simple_Token_construct(Simple_Token* __this)
+{
+    /* Explicit default constructor call via 'placement new' */
+    ::new ((void*)__this) Simple_Token();
+}
+
+inline void
+Simple_Token_destruct(Simple_Token* __this)
+{
+    if( ! __this ) return;
+    __this->Simple_Token::~Simple_Token();  
+}
+
+inline void
+Simple_Token_copy(Simple_Token* __this, const Simple_Token* __That)
+{
+#   define self  (*__this)
+#   define Other (*__That)
+#   define LexemeNull  (&Simple_LexemeNull)
+    if( __this == __That ) { return; }
+
+#   line 48 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+
+        self.id  = Other.id;
+
+        if( self.text != LexemeNull ) {
+            quex::MemoryManager_free((void*)self.text, E_MemoryObjectType_TEXT);
+        }
+        if( Other.text != LexemeNull ) {
+            self.text = Simple_lexeme_clone(self.text, 
+                                                Simple_lexeme_length(Other.text));
+            if( ! self.text ) self.text = LexemeNull;
+        }
+        self.number = Other.number;
+
+           self.line_n   = Other.line_n;
+         self.column_n = Other.column_n;
+   
+#   line 260 "Simple/Simple-token"
+
+#   undef LexemeNull
+#   undef Other
+#   undef self
+   /* If the user even misses to copy the token id, then there's
+    * something seriously wrong.                                 */
+   __quex_assert(__this->id == __That->id);
+      __quex_assert(__this->line_n   == __That->line_n);
+    __quex_assert(__this->column_n == __That->column_n);
+}
+
+
+inline void 
+Simple_Token_take_text(Simple_Token*         __this, 
+                           const Simple_lexatom_t* Begin, 
+                           const Simple_lexatom_t* End)
+{
+#   define self      (*__this)
+#   define LexemeNull  (&Simple_LexemeNull)
+    (void)__this;
+
+#   line 65 "/home/fschaef/prj/quex/git/quex/code_base/token/CppDefault.qx"
+
+        if( self.text != LexemeNull ) {
+            quex::MemoryManager_free((void*)self.text, E_MemoryObjectType_TEXT);
+        }
+        if( Begin != LexemeNull ) {
+            __quex_assert(End >= Begin);
+            self.text = Simple_lexeme_clone(Begin, (size_t)(End - Begin));
+            if( ! self.text ) self.text = LexemeNull;
+            *((Simple_lexatom_t*)(self.text + (End - Begin))) = (Simple_lexatom_t)0;
+        } else {
+            self.text = LexemeNull;
+        }
+   
+#   line 296 "Simple/Simple-token"
+
+#   undef  LexemeNull
+#   undef  self
+}
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple_Token__TOKEN__TOKEN__GENERATED_I */

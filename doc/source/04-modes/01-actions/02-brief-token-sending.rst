@@ -47,7 +47,7 @@ keyword.  Below are listed some examples.
 
 The way that plus and minus operators are passed comes handy in the context of
 parser generators such as Yacc :cite:`Johnson1975yacc`, Bison
-:cite:`Donnelly2000bison`, Lemon :cite:`HippSqLiteLemon:2019`, or ANTLR
+:cite:`Donnelly2000bison`, Lemon :cite:`HippSqLiteLemon:2023`, or ANTLR
 :cite:`parr2013definitive`.  
 
 Finally, token sending commands may be specified with the token-id name.  For

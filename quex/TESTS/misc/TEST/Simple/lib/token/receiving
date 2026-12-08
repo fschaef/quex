@@ -1,0 +1,29 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_Simple__TOKEN__RECEIVING
+#define QUEX_INCLUDE_GUARD_Simple__TOKEN__RECEIVING
+
+#include "Simple/lib/definitions"
+
+
+
+ bool
+Simple_MF_run(struct Simple_tag* me, 
+                  bool                (*callback_on_token)(struct Simple_Token_tag*),
+                  bool                ErrorPrintF);
+
+  void
+Simple_MF_receive(struct Simple_tag* me, 
+                      struct Simple_Token_tag**   token_pp);
+
+ struct Simple_Token_tag*
+Simple_receive_from_chunk(struct Simple_tag*  me, 
+                              bool                 EndOfChunkF,
+                              Simple_token_id_t   StreamTerminatingTokenId);
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__TOKEN__RECEIVING */
+

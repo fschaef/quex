@@ -1,0 +1,26 @@
+/* -*- C++ -*- vim:set syntax=cpp: 
+ * (C) Frank-Rene Schaefer    
+ * ABSOLUTELY NO WARRANTY                                                     */
+#ifndef QUEX_INCLUDE_GUARD_Easy__LEXEME__BASICS
+#define QUEX_INCLUDE_GUARD_Easy__LEXEME__BASICS
+
+
+
+/* HINT: If compiler complaints about non-existing 'lexeme_length' function,
+ *       then this is probably caused by a user-defined token class file which
+ *       does not include 'quex/code_base/lexeme.i'                           */
+ size_t 
+Easy_lexeme_length(const Easy_lexatom_t* Str);
+
+
+ Easy_lexatom_t*
+Easy_lexeme_clone(const Easy_lexatom_t* BeginP,
+                        size_t                   Length);
+
+ size_t 
+Easy_lexeme_compare(const Easy_lexatom_t* it0, 
+                          const Easy_lexatom_t* it1);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__LEXEME__BASICS */

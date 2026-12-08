@@ -1,0 +1,46 @@
+/* -*- C++ -*-   vim:set syntax=cpp:
+ * 
+ * PURPOSE: Gavaging -- Running lexical analysis based on content that is fed
+ *                      via direct access to the analyzer's internal buffer.
+ *
+ * See file 'Gavager.i' for detailed description.
+ * 
+ * (C) 2016 Frank-Rene Schaefer.                                             */
+#ifndef QUEX_INCLUDE_GUARD_Simple__ANALYZER__ADAPTORS__GAVAGER
+#define QUEX_INCLUDE_GUARD_Simple__ANALYZER__ADAPTORS__GAVAGER
+
+#include "Simple/lib/analyzer/adaptors/Feeder"
+
+
+
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Simple_Gavager_tag {
+    Simple_FeederBase  base;
+
+    bool              (*access)(struct Simple_Gavager_tag* me,
+                                void**                         begin_p, 
+                                const void**                   end_p);
+    bool              (*gavage)(struct Simple_Gavager_tag* me, 
+                                ptrdiff_t                      ReceivedN);
+    struct Simple_Token_tag*  (*deliver)(struct Simple_Gavager_tag* me);
+
+} Simple_Gavager;
+
+
+
+ void  Simple_Gavager_construct(Simple_Gavager*  me, 
+                                               struct Simple_tag*  lexer,
+                                               Simple_token_id_t   StreamTerminatingTokenId);
+ bool  Simple_Gavager_access(Simple_Gavager* me,
+                                            void**              begin_p, 
+                                            const void**        end_p);
+ bool  Simple_Gavager_gavage(Simple_Gavager* me, 
+                                            ptrdiff_t           ReceivedN);
+ struct Simple_Token_tag*  
+                  Simple_Gavager_deliver(Simple_Gavager* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__ANALYZER__ADAPTORS__GAVAGER */

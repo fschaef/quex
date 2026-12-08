@@ -1,0 +1,50 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef  QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__CONSTRUCTOR
+#define  QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__CONSTRUCTOR
+
+#include "Simple/lib/definitions"
+#include "Simple/lib/buffer/Buffer"
+
+ 
+
+
+ void Simple_from_file_name(
+                                  struct Simple_tag*     me,
+                                  const char*             Filename, 
+                                  quex_Converter*   converter);
+
+
+ void Simple_from_ByteLoader(
+                                  struct Simple_tag*     me,
+                                  quex_ByteLoader*  byte_loader,
+                                  quex_Converter*   converter);
+
+ void Simple_from_memory(
+                                  struct Simple_tag* me,
+                                  Simple_lexatom_t*  BufferMemoryBegin, 
+                                  size_t              BufferMemorySize,
+                                  Simple_lexatom_t*  BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+ bool Simple_construct_all_but_buffer(struct Simple_tag* me, 
+                                                     bool                CallUserConstructorF);
+ void Simple_destruct(struct Simple_tag* me); 
+ void Simple_destruct_all_but_buffer(struct Simple_tag* me);
+ void Simple_all_but_buffer_resources_absent_mark(struct Simple_tag* me);
+
+ void Simple_MF_collect_user_memory(struct Simple_tag* me, 
+                                                   Simple_lexatom_t** user_buffer_memory_p);
+ bool Simple_MF_resources_absent(struct Simple_tag* me);
+ void Simple_MF_resources_absent_mark(struct Simple_tag* me);
+
+
+extern      bool Simple_user_constructor(struct Simple_tag*);
+extern      void Simple_user_destructor(struct Simple_tag*);
+
+ 
+
+#endif /*  QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__CONSTRUCTOR */
+

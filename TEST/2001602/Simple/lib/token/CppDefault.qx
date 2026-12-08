@@ -1,0 +1,111 @@
+token_type {
+   header {
+
+#include <string>
+
+#include <$$QUEX_LIB_DIR$$/types.h>
+#include <$$QUEX_LIB_DIR$$/MemoryManager>
+
+#include <$$QUEX_LIB_DIR$$/asserts>
+#include <$$OUTPUT_DIR$$/lib/lexeme/basics>
+#include <$$OUTPUT_DIR$$/lib/lexeme/converter-from-lexeme>
+
+
+
+extern Simple_lexatom_t Simple_LexemeNull;
+extern const char*       Simple_map_token_id_to_name(const Simple_token_id_t);
+
+
+
+   }
+   standard {
+        id       : uint32_t;
+        line_n   : size_t;
+        column_n : size_t;
+   }
+   distinct {
+       text   :  const Simple_lexatom_t*;
+       number :  size_t;
+   }
+
+   inheritable;
+
+   constructor {
+       self.number = 0;
+       self.text   = LexemeNull;
+   }
+
+   repetition_n = number;
+
+   destructor {
+       if( self.text != LexemeNull ) {
+           quex::MemoryManager_free((void*)self.text,
+                                      E_MemoryObjectType_TEXT);
+           self.text = LexemeNull;
+       }
+   }
+
+   copy {
+        self.id  = Other.id;
+
+        if( self.text != LexemeNull ) {
+            quex::MemoryManager_free((void*)self.text, E_MemoryObjectType_TEXT);
+        }
+        if( Other.text != LexemeNull ) {
+            self.text = Simple_lexeme_clone(self.text, 
+                                                Simple_lexeme_length(Other.text));
+            if( ! self.text ) self.text = LexemeNull;
+        }
+        self.number = Other.number;
+
+           self.line_n   = Other.line_n;
+         self.column_n = Other.column_n;
+   }
+
+   take_text {
+        if( self.text != LexemeNull ) {
+            quex::MemoryManager_free((void*)self.text, E_MemoryObjectType_TEXT);
+        }
+        if( Begin != LexemeNull ) {
+            __quex_assert(End >= Begin);
+            self.text = Simple_lexeme_clone(Begin, (size_t)(End - Begin));
+            if( ! self.text ) self.text = LexemeNull;
+            *((Simple_lexatom_t*)(self.text + (End - Begin))) = (Simple_lexatom_t)0;
+        } else {
+            self.text = LexemeNull;
+        }
+   }
+
+   body {
+
+        operator 
+        const std::string() const
+        { return std::string(get_string()); }
+
+        const std::string   get_string() const 
+        {
+            std::string  tmp(Simple_map_token_id_to_name(self.id));
+            tmp += " '" + Simple_lexeme_to_pretty_char(self.text) + "'";
+            return tmp;
+        }
+
+        const char*        id_name() const
+        { return Simple_map_token_id_to_name(id); }
+   }
+
+   footer {
+
+
+
+
+NAMESPACE_OPEN$$
+inline std::ostream&
+operator<<(std::ostream& ostr, const $$TOKEN_CLASS$$& Tok)
+{ ostr << Tok.get_string(); return ostr; }
+$$NAMESPACE_CLOSE$$
+$$-----------------------------------------------------------------------------
+
+#include <$$OUTPUT_DIR$$/lib/lexeme/basics.i>
+   }
+}
+

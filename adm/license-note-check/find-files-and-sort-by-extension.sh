@@ -36,4 +36,9 @@ grep -L MIT . -r         \
       --exclude-dir GOOD > tmp0.txt
 
 
-cat tmp0.txt | while read line; do file=${line:1}; root=${file%.*}; ext="${file#"$root"}"; echo "'$ext'" $line; done | sort
+cat tmp0.txt | while read line; do 
+     file=${line:1}; 
+     root=${file%.*}; 
+     ext="${file#"$root"}"; 
+     echo "'$ext'" $line; 
+done | sort

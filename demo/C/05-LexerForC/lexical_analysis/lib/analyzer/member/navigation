@@ -1,0 +1,21 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__MEMBER__NAVIGATION
+#define QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__MEMBER__NAVIGATION
+
+#include "lexical_analysis/lib/definitions"
+
+
+
+/* Tell/Seek/Move on basis of character index */
+ QUEX_TYPE_STREAM_POSITION  LexerForC_MF_tell(struct LexerForC_tag* me);
+ void    LexerForC_MF_seek(struct LexerForC_tag* me, const QUEX_TYPE_STREAM_POSITION);
+ void    LexerForC_MF_seek_forward(struct LexerForC_tag*  me, ptrdiff_t);
+ void    LexerForC_MF_seek_backward(struct LexerForC_tag* me, ptrdiff_t);
+ void    LexerForC_MF_undo(struct LexerForC_tag* me);
+ void    LexerForC_MF_undo_n(struct LexerForC_tag* me, ptrdiff_t LexatomN);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__MEMBER__NAVIGATION */

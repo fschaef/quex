@@ -1,0 +1,46 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ *
+ * Important:
+ *                  RESET != DESTRUCTOR + CONSTRUCTOR
+ *
+ * because DESTRUCTOR and CONSTRUCTOR may involve resource de-allocation and
+ * resource re-allocation. Reset, instead may work on existing resources.
+ *
+ * (C) 2005-2017 Frank-Rene Schaefer
+ *
+ * ABSOLUTELY NO WARRANTY                                                    */
+#ifndef QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__RESET
+#define QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__RESET
+
+#include "Simple/lib/definitions"
+
+ 
+
+/* The constructor 'core' function is implemented per analyzer.
+ * It's implementation happens inside the generated source file.             */
+
+ bool Simple_MF_reset(struct Simple_tag* me);
+
+
+ bool Simple_MF_reset_file_name(struct Simple_tag*   me,
+                                               const char*           Filename, 
+                                               quex_Converter* converter);
+
+
+ bool Simple_MF_reset_ByteLoader(struct Simple_tag*    me,
+                                                quex_ByteLoader* byte_loader,
+                                                quex_Converter*  converter);
+
+ bool Simple_MF_reset_memory(struct Simple_tag* me,
+                                            Simple_lexatom_t*  BufferMemoryBegin, 
+                                            size_t              BufferMemorySize,
+                                            Simple_lexatom_t*  BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+ bool Simple_MF_reset_all_but_buffer(struct Simple_tag* me);
+extern      bool Simple_user_reset(struct Simple_tag* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__RESET */

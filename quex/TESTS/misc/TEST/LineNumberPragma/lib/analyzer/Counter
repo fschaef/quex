@@ -1,0 +1,53 @@
+/* -*- C++ -*-   vim: set syntax=cpp:
+ * (C) Frank-Rene Schaefer                               */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__COUNTER
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__COUNTER
+
+#include "LineNumberPragma/lib/quex/types.h"
+
+#include "LineNumberPragma/lib/definitions"
+
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    LineNumberPragma_indentation_t   front[QUEX_LineNumberPragma_SETTING_INDENTATION_STACK_SIZE];
+    LineNumberPragma_indentation_t*  back;         /* pointer to last element */
+    LineNumberPragma_indentation_t*  memory_end;
+} LineNumberPragma_IndentationStack;
+
+inline void
+LineNumberPragma_IndentationStack_init(LineNumberPragma_IndentationStack* me);
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    
+    size_t  _line_number_at_begin;    /* line where current pattern starts   */
+    size_t  _line_number_at_end;      /* line after current pattern          */
+    
+    
+    size_t  _column_number_at_begin;  /* column where current pattern starts */
+    size_t  _column_number_at_end;    /* column after current pattern        */
+    
+     LineNumberPragma_IndentationStack _indentation_stack;
+} LineNumberPragma_Counter;
+
+
+inline bool  LineNumberPragma_Counter_construct(LineNumberPragma_Counter*  me); 
+inline void  LineNumberPragma_Counter_copy_construct(LineNumberPragma_Counter*      me, 
+                                                    const LineNumberPragma_Counter* That);
+inline void  LineNumberPragma_Counter_resources_absent_mark(LineNumberPragma_Counter* me);
+inline bool  LineNumberPragma_Counter_resources_absent(LineNumberPragma_Counter* me);
+
+inline void  LineNumberPragma_Counter_print_this(LineNumberPragma_Counter* me);
+
+#if ! defined(QUEX_OPTION_ASSERTS)
+#   define        LineNumberPragma_Counter_assert_consistency(ME) /* empty */
+#else
+inline void  LineNumberPragma_Counter_assert_consistency(LineNumberPragma_Counter* counter);
+#endif
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__COUNTER */
+

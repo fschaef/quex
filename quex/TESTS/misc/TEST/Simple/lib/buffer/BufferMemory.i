@@ -1,0 +1,131 @@
+/* vim:set ft=c: -*- C++ -*- */
+#ifndef QUEX_INCLUDE_GUARD_Simple__BUFFER__BUFFER_MEMORY_I
+#define QUEX_INCLUDE_GUARD_Simple__BUFFER__BUFFER_MEMORY_I
+
+#include "Simple/lib/quex/asserts"
+#include "Simple/lib/buffer/asserts"
+#include "Simple/lib/definitions"
+#include "Simple/lib/buffer/Buffer"
+#include "Simple/lib/buffer/Buffer_print.i"
+#include "Simple/lib/buffer/lexatoms/LexatomLoader"
+#include "Simple/lib/quex/MemoryManager"
+
+
+
+ void 
+Simple_BufferMemory_construct(Simple_BufferMemory*  me, 
+                                  Simple_lexatom_t*        Memory, 
+                                  const size_t              Size,
+                                  E_Ownership               Ownership,
+                                  Simple_Buffer*        IncludingBuffer) 
+{
+    __quex_assert(E_Ownership_is_valid(Ownership));    
+
+    if( Memory ) {
+        me->_front    = Memory;
+        me->_back     = &Memory[Size-1];
+        me->ownership = Ownership;
+        me->_front[0] = QUEX_Simple_SETTING_BUFFER_LEXATOM_BUFFER_BORDER;
+        me->_back[0]  = QUEX_Simple_SETTING_BUFFER_LEXATOM_BUFFER_BORDER;
+    } else {
+        me->_front    = (Simple_lexatom_t*)0;
+        me->_back     = me->_front;
+        me->ownership = Ownership;
+    }
+    
+    if( Ownership == E_Ownership_INCLUDING_BUFFER ) { 
+        __quex_assert(0 != IncludingBuffer); 
+    }
+    else { 
+        __quex_assert(0 == IncludingBuffer); 
+        __quex_assert(me != &IncludingBuffer->_memory); 
+    }
+
+    me->including_buffer = IncludingBuffer;
+}
+
+ void 
+Simple_BufferMemory_destruct(Simple_BufferMemory* me) 
+/* Does not set 'me->_front' to zero, if it is not deleted. Thus, the user
+ * may detect wether it needs to be deleted or not.                           */
+{
+    if( me->_front ) {
+        switch( me->ownership ) {
+        case E_Ownership_LEXER:
+            __quex_assert(0 == me->including_buffer);
+            quex_MemoryManager_free((void*)me->_front, 
+                                       E_MemoryObjectType_BUFFER_MEMORY);
+            break;
+        case E_Ownership_INCLUDING_BUFFER:
+            __quex_assert(0 != me->including_buffer);
+            __quex_assert(me->_front == me->including_buffer->end(me->including_buffer));
+            me->including_buffer->_memory._back = me->_back;
+        default: 
+            break;
+        }
+    }
+    Simple_BufferMemory_resources_absent_mark(me);
+}
+
+
+ void 
+Simple_BufferMemory_resources_absent_mark(Simple_BufferMemory* me) 
+/* Marks memory absent. If previously the ownership was 'E_Ownership_EXTERNAL'.
+ * then the concerned memory is no longer referred by this buffer.            */
+{
+    /* 'me->_front == 0' prevents 'MemoryManager_free()'                      */
+    me->_front = me->_back = (Simple_lexatom_t*)0;
+    me->ownership        = E_Ownership_LEXER;
+    me->including_buffer = (Simple_Buffer*)0;
+}
+
+ bool 
+Simple_BufferMemory_resources_absent(Simple_BufferMemory* me) 
+{
+    /* Ownership is irrelevant.                                               */
+    return    (me->_front == me->_back) 
+           && (me->_front == (Simple_lexatom_t*)0)
+           && (me->including_buffer == (Simple_Buffer*)0);
+}
+
+ size_t          
+Simple_BufferMemory_size(Simple_BufferMemory* me)
+{ return (size_t)(me->_back - me->_front + 1); }
+
+ bool
+Simple_BufferMemory_check_chunk(const Simple_lexatom_t* Front, 
+                                    size_t                   Size, 
+                                    const Simple_lexatom_t* EndOfFileP) 
+{
+    const Simple_lexatom_t* Back = &Front[Size-1];
+
+    if( ! Front ) {
+        return (Size == 0 && ! EndOfFileP) ? true : false; 
+    }
+    else if(   Size < 3  
+            || ! EndOfFileP
+            || EndOfFileP    <= Front 
+            || EndOfFileP    >  Back  
+            || Front[0]      != QUEX_Simple_SETTING_BUFFER_LEXATOM_BUFFER_BORDER    
+            || Back[0]       != QUEX_Simple_SETTING_BUFFER_LEXATOM_BUFFER_BORDER 
+            || EndOfFileP[0] != QUEX_Simple_SETTING_BUFFER_LEXATOM_BUFFER_BORDER ) {
+        return false;
+    }
+    else  {
+        return true;
+    }
+}
+
+ void
+Simple_BufferMemory_print_this(Simple_BufferMemory* me)
+{
+    QUEX_DEBUG_PRINT("    memory: {\n");
+    QUEX_DEBUG_PRINT1("      ownership: %s;\n", E_Ownership_NAME(me->ownership));
+    QUEX_DEBUG_PRINT1("      begin:     ((%p)) (== _front);\n",       (void*)me->_front);
+    QUEX_DEBUG_PRINT1("      end:       begin + %i (== _back + 1);\n", (int)(me->_back + 1 - me->_front));
+    QUEX_DEBUG_PRINT("    }\n");
+}
+
+
+
+#endif /*  QUEX_INCLUDE_GUARD_Simple__BUFFER__BUFFER_MEMORY_I */

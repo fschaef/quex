@@ -1,0 +1,71 @@
+/* -*- C++ -*-  vim:set syntax=cpp: 
+ *
+ * (C) 2004-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MODE
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MODE
+
+#include "LineNumberPragma/lib/definitions"
+#include "LineNumberPragma/lib/buffer/Buffer"
+
+
+    
+ class LineNumberPragma;
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LineNumberPragma_Mode_tag {  
+    const char* name;
+
+
+    void (*on_indentation)(LineNumberPragma*    lexer, 
+                           LineNumberPragma_indentation_t  Indentation, 
+                           LineNumberPragma_lexatom_t*     Begin);
+
+    void (*on_entry)(LineNumberPragma*, const struct LineNumberPragma_Mode_tag* FromMode);
+    void (*on_exit)(LineNumberPragma*, const struct LineNumberPragma_Mode_tag* ToMode);
+#   ifdef QUEX_OPTION_ASSERTS
+    bool (*has_base)(const struct LineNumberPragma_Mode_tag* Mode);
+    bool (*has_entry_from)(const struct LineNumberPragma_Mode_tag* Mode);
+    bool (*has_exit_to)(const struct LineNumberPragma_Mode_tag* Mode);
+#   endif
+
+    LineNumberPragma_Buffer_event_callbacks buffer_callbacks;
+
+    /* Choose the analyzer function to be the last, because it has a unique
+     * signature. The function pointers are assigned in a table. If the 
+     * content of this class changes, any mismatch of pointers is likely
+     * to trigger a compilation error, thus signalling that the setup is
+     * incorrect.                                                        */
+    LineNumberPragma_AnalyzerFunctionP      analyzer_function;
+} LineNumberPragma_Mode;
+
+inline void
+LineNumberPragma_Mode_uncallable_analyzer_function(LineNumberPragma*);
+
+
+inline void
+LineNumberPragma_Mode_on_indentation_null_function(LineNumberPragma*    lexer, 
+                                             LineNumberPragma_indentation_t  Indenation, 
+                                             LineNumberPragma_lexatom_t*     Begin);
+
+
+inline void
+LineNumberPragma_Mode_on_entry_exit_null_function(LineNumberPragma*, const LineNumberPragma_Mode*);
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    const LineNumberPragma_Mode** begin;
+    const LineNumberPragma_Mode** end;
+    const LineNumberPragma_Mode** memory_end;
+} LineNumberPragma_ModeStack;
+
+inline bool  LineNumberPragma_ModeStack_construct(LineNumberPragma_ModeStack* me,
+                                                 const size_t          N);
+inline void  LineNumberPragma_ModeStack_destruct(LineNumberPragma_ModeStack* me);
+inline void  LineNumberPragma_ModeStack_resources_absent_mark(LineNumberPragma_ModeStack* me);
+inline bool  LineNumberPragma_ModeStack_resources_absent(LineNumberPragma_ModeStack* me);
+inline void  LineNumberPragma_ModeStack_print(LineNumberPragma_ModeStack* me);
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__QUEX_MODE */

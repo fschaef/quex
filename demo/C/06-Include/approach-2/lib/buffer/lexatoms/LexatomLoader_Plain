@@ -1,0 +1,25 @@
+/*  -*- C++ -*-  vim: set syntax=cpp: */
+/* (C) 2008 Frank-Rene Schaefer*/
+#ifndef  QUEX_INCLUDE_GUARD_Easy__BUFFER__LEXATOMS__LEXATOM_LOADER_PLAIN
+#define  QUEX_INCLUDE_GUARD_Easy__BUFFER__LEXATOMS__LEXATOM_LOADER_PLAIN
+/**/
+
+
+
+#include "approach-2/lib/definitions"
+#include "approach-2/lib/buffer/Buffer"
+#include "approach-2/lib/buffer/lexatoms/LexatomLoader"
+#include "approach-2/lib/quex/byte_loader/ByteLoader"
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Easy_LexatomLoader_Plain_tag {
+    Easy_LexatomLoader     base;
+} Easy_LexatomLoader_Plain;
+
+ Easy_LexatomLoader*
+Easy_LexatomLoader_Plain_new(quex_ByteLoader* byte_loader);
+
+
+
+#endif /* __INCLUDE_GUARD__QUEX_BUFFER_INPUT_STRATEGY_PLAIN__ */

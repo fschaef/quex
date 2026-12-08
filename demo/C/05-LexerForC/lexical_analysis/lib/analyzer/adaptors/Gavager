@@ -1,0 +1,46 @@
+/* -*- C++ -*-   vim:set syntax=cpp:
+ * 
+ * PURPOSE: Gavaging -- Running lexical analysis based on content that is fed
+ *                      via direct access to the analyzer's internal buffer.
+ *
+ * See file 'Gavager.i' for detailed description.
+ * 
+ * (C) 2016 Frank-Rene Schaefer.                                             */
+#ifndef QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__ADAPTORS__GAVAGER
+#define QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__ADAPTORS__GAVAGER
+
+#include "lexical_analysis/lib/analyzer/adaptors/Feeder"
+
+
+
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LexerForC_Gavager_tag {
+    LexerForC_FeederBase  base;
+
+    bool              (*access)(struct LexerForC_Gavager_tag* me,
+                                void**                         begin_p, 
+                                const void**                   end_p);
+    bool              (*gavage)(struct LexerForC_Gavager_tag* me, 
+                                ptrdiff_t                      ReceivedN);
+    struct LexerForC_Token_tag*  (*deliver)(struct LexerForC_Gavager_tag* me);
+
+} LexerForC_Gavager;
+
+
+
+ void  LexerForC_Gavager_construct(LexerForC_Gavager*  me, 
+                                               struct LexerForC_tag*  lexer,
+                                               LexerForC_token_id_t   StreamTerminatingTokenId);
+ bool  LexerForC_Gavager_access(LexerForC_Gavager* me,
+                                            void**              begin_p, 
+                                            const void**        end_p);
+ bool  LexerForC_Gavager_gavage(LexerForC_Gavager* me, 
+                                            ptrdiff_t           ReceivedN);
+ struct LexerForC_Token_tag*  
+                  LexerForC_Gavager_deliver(LexerForC_Gavager* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__ADAPTORS__GAVAGER */

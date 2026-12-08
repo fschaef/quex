@@ -1,0 +1,96 @@
+#ifndef QUEX_INCLUDE_GUARD_Easy__ANALYZER__COUNTER_I
+#define QUEX_INCLUDE_GUARD_Easy__ANALYZER__COUNTER_I
+
+#include "easy/lib/definitions"
+#include "easy/lib/analyzer/asserts"
+#include "easy/lib/analyzer/Counter"
+
+
+
+ bool
+Easy_Counter_construct(Easy_Counter* me)
+{
+       me->_line_number_at_begin   = (size_t)1;
+       me->_line_number_at_end     = (size_t)1;
+     me->_column_number_at_begin = (size_t)1;
+     me->_column_number_at_end   = (size_t)1;
+
+    
+    return true;
+}
+
+ void
+Easy_Counter_resources_absent_mark(Easy_Counter* me)
+{
+     me->_line_number_at_begin               = (size_t)0;
+     me->_line_number_at_end                 = (size_t)0;
+     me->_column_number_at_begin           = (size_t)0;
+     me->_column_number_at_end             = (size_t)0;
+    
+    
+}
+
+ bool
+Easy_Counter_resources_absent(Easy_Counter* me)
+{
+     if( me->_line_number_at_begin               != (size_t)0) return false;
+     if( me->_line_number_at_end                 != (size_t)0) return false;
+     if( me->_column_number_at_begin           != (size_t)0) return false;
+     if( me->_column_number_at_end             != (size_t)0) return false;
+    
+    
+    return true;
+}
+
+
+ void 
+Easy_Counter_print_this(Easy_Counter* me)
+{
+    
+
+    QUEX_DEBUG_PRINT("  counter: ");
+    if( Easy_Counter_resources_absent(me) ) {
+        QUEX_DEBUG_PRINT("<unitialized>\n");
+        return;
+    }
+    QUEX_DEBUG_PRINT("{\n");
+
+
+    QUEX_DEBUG_PRINT1("    _line_number_at_begin:   %i;\n", (int)me->_line_number_at_begin);
+    QUEX_DEBUG_PRINT1("    _line_number_at_end:     %i;\n", (int)me->_line_number_at_end);
+
+
+    QUEX_DEBUG_PRINT1("    _column_number_at_begin: %i;\n", (int)me->_column_number_at_begin);
+    QUEX_DEBUG_PRINT1("    _column_number_at_end:   %i;\n", (int)me->_column_number_at_end);
+
+
+    QUEX_DEBUG_PRINT("  }\n");
+}
+
+
+
+
+#ifdef QUEX_OPTION_ASSERTS
+ void
+Easy_Counter_assert_consistency(Easy_Counter* me)
+{
+
+    /* The line number can never decrease.                                   */ 
+    __quex_assert(me->_line_number_at_begin <= me->_line_number_at_end);            
+    /* Line number remained the same => column number *must* have increased. */ 
+    /* There is not pattern of a length less than 1                          */ 
+    if(me->_line_number_at_begin == me->_line_number_at_end ) {                     
+        __quex_assert(me->_column_number_at_begin < me->_column_number_at_end);     
+    }                                                                                   
+
+
+    /* If only column numbers are counted, then no assumptions can be made 
+     * about increase or decrease. If a newline appears, for example, the 
+     * column number may decrease.                                            */
+}
+#endif
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__ANALYZER__COUNTER_I */
+

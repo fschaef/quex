@@ -1,0 +1,52 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__STRUCT__INCLUDE_STACK
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__STRUCT__INCLUDE_STACK
+
+#include "LineNumberPragma/lib/definitions"
+
+ 
+
+/* The constructor 'core' function is implemented per analyzer.
+ * It's implementation happens inside the generated source file.             */
+
+
+inline bool LineNumberPragma_MF_include_push_file_name(LineNumberPragma*   me,
+                                                   const char*           Filename, 
+                                                   quex::Converter* converter);
+
+
+inline bool LineNumberPragma_MF_include_push_ByteLoader(
+                           LineNumberPragma*    me,
+                           const char*            InputName,
+                           quex::ByteLoader* byte_loader,
+                           quex::Converter*  converter);
+
+inline bool LineNumberPragma_MF_include_push_memory(
+                           LineNumberPragma*  me,
+                           const char*          InputName,
+                           LineNumberPragma_lexatom_t*   BufferMemoryBegin, 
+                           size_t               BufferMemorySize,
+                           LineNumberPragma_lexatom_t*   BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+inline bool   LineNumberPragma_MF_include_push_core(LineNumberPragma*       me,
+                                                const char*               InputNameP,
+                                                LineNumberPragma_Buffer*        new_buffer,
+                                                LineNumberPragma_LexatomLoader* new_filler);
+inline bool   LineNumberPragma_MF_include_pop(LineNumberPragma* me);
+inline void   LineNumberPragma_MF_include_stack_delete(LineNumberPragma* me);
+inline bool   LineNumberPragma_MF_include_detect_recursion(LineNumberPragma* me,
+                                                       const char*         InputName);
+
+extern bool        LineNumberPragma_user_memento_pack(LineNumberPragma* me, 
+                                                const char*         InputName,
+                                                LineNumberPragma_Memento* memento);
+extern void        LineNumberPragma_user_memento_unpack(LineNumberPragma* me, 
+                                                  LineNumberPragma_Memento* memento);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__STRUCT__INCLUDE_STACK */

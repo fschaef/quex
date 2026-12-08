@@ -1,0 +1,44 @@
+/* -*- C++ -*-   vim:set syntax=cpp:
+ * 
+ * PURPOSE: Gavaging -- Running lexical analysis based on content that is fed
+ *                      via direct access to the analyzer's internal buffer.
+ *
+ * See file 'Gavager.i' for detailed description.
+ * 
+ * (C) 2016 Frank-Rene Schaefer.                                             */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__ADAPTORS__GAVAGER
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__ADAPTORS__GAVAGER
+
+#include "LineNumberPragma/lib/analyzer/adaptors/Feeder"
+
+
+
+
+struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LineNumberPragma_Gavager {
+    LineNumberPragma_FeederBase  base;
+
+public:
+    LineNumberPragma_Gavager(LineNumberPragma*, LineNumberPragma_token_id_t);
+    bool              access(void**       begin_p, 
+                             const void** end_p);
+    bool              gavage(ptrdiff_t    ReceivedN);
+    LineNumberPragma_Token*  deliver();
+};
+
+
+
+
+inline void  LineNumberPragma_Gavager_construct(LineNumberPragma_Gavager*  me, 
+                                               LineNumberPragma*  lexer,
+                                               LineNumberPragma_token_id_t   StreamTerminatingTokenId);
+inline bool  LineNumberPragma_Gavager_access(LineNumberPragma_Gavager* me,
+                                            void**              begin_p, 
+                                            const void**        end_p);
+inline bool  LineNumberPragma_Gavager_gavage(LineNumberPragma_Gavager* me, 
+                                            ptrdiff_t           ReceivedN);
+inline LineNumberPragma_Token*  
+                  LineNumberPragma_Gavager_deliver(LineNumberPragma_Gavager* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__ADAPTORS__GAVAGER */

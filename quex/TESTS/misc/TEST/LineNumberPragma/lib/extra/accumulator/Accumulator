@@ -1,0 +1,102 @@
+/* -*- C++ -*-  vim:set syntax=cpp: 
+ *
+ * (C) 2004-2009 Frank-Rene Schaefer
+ *
+ * QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__ACCUMULATOR may be undefined in case
+ *    that multiple lexical analyzers are used. Then, the name of the
+ *    LineNumberPragma_Accumulator must be different.                               */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__EXTRA__ACCUMULATOR__ACCUMULATOR
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__EXTRA__ACCUMULATOR__ACCUMULATOR
+
+/* Initial size of memory to hold accumulated text.                           */
+#if   defined(QUEX_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT)
+#   define QUEX_LineNumberPragma_SETTING_ACCUMULATOR_INITIAL_SIZE QUEX_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT
+#elif defined(QUEX_LineNumberPragma_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT)
+#   define QUEX_LineNumberPragma_SETTING_ACCUMULATOR_INITIAL_SIZE QUEX_LineNumberPragma_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT
+#else
+#   define QUEX_LineNumberPragma_SETTING_ACCUMULATOR_INITIAL_SIZE 256
+#endif
+
+/* Granularity of memory allocation:
+ * Upon overload: new memory's size = current memory's size * (1 + factor)    */
+#if   defined(QUEX_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT)
+#   define QUEX_LineNumberPragma_SETTING_ACCUMULATOR_GRANULARITY_FACTOR QUEX_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT
+#elif defined(QUEX_LineNumberPragma_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT)
+#   define QUEX_LineNumberPragma_SETTING_ACCUMULATOR_GRANULARITY_FACTOR QUEX_LineNumberPragma_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT
+#else
+#   define QUEX_LineNumberPragma_SETTING_ACCUMULATOR_GRANULARITY_FACTOR 0.8
+#endif
+
+#include "LineNumberPragma/lib/definitions"
+
+
+
+
+
+class LineNumberPragma;
+class QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LineNumberPragma_Accumulator {
+public:
+
+       size_t  _begin_line;
+     size_t  _begin_column;
+
+    struct { 
+        LineNumberPragma_lexatom_t* begin;
+        LineNumberPragma_lexatom_t* end;
+        LineNumberPragma_lexatom_t* memory_end;
+    }                   text;
+    LineNumberPragma* the_lexer;     
+
+
+    LineNumberPragma_Accumulator();
+    ~LineNumberPragma_Accumulator();
+
+    void   clear();
+    void   add(const LineNumberPragma_lexatom_t* Begin, 
+               const LineNumberPragma_lexatom_t* End);
+    void   add_character(const LineNumberPragma_lexatom_t Character);
+    bool   extend(size_t MinAddSize);
+    bool   flush(LineNumberPragma_token_id_t);
+    void   print_this();
+
+
+};
+
+inline bool
+LineNumberPragma_Accumulator_construct(LineNumberPragma_Accumulator*, LineNumberPragma*);
+
+inline void
+LineNumberPragma_Accumulator_destruct(LineNumberPragma_Accumulator* me);
+                      
+inline void      
+LineNumberPragma_Accumulator__clear(LineNumberPragma_Accumulator* me);
+                      
+inline void      
+LineNumberPragma_Accumulator__add(LineNumberPragma_Accumulator*  me,
+                            const LineNumberPragma_lexatom_t* Begin, 
+                            const LineNumberPragma_lexatom_t* End);
+                      
+inline void      
+LineNumberPragma_Accumulator__add_character(LineNumberPragma_Accumulator*  me,
+                                      const LineNumberPragma_lexatom_t  Character);
+
+inline bool
+LineNumberPragma_Accumulator__flush(LineNumberPragma_Accumulator*   me,
+                              const LineNumberPragma_token_id_t  TokenID);
+                      
+inline void
+LineNumberPragma_Accumulator_resources_absent_mark(LineNumberPragma_Accumulator* me);
+
+inline bool
+LineNumberPragma_Accumulator_resources_absent(LineNumberPragma_Accumulator* me);
+
+inline bool
+LineNumberPragma_Accumulator_init_memory(LineNumberPragma_Accumulator*   me);
+
+inline void      
+LineNumberPragma_Accumulator_print_this(LineNumberPragma_Accumulator* me);
+                      
+
+
+
+#endif /*  QUEX_INCLUDE_GUARD_LineNumberPragma__EXTRA__ACCUMULATOR__ACCUMULATOR */

@@ -1,0 +1,62 @@
+/* -*- C++ -*-  vim:set syntax=cpp: 
+ *
+ * (C) 2004-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_Simple__ANALYZER__MODE
+#define QUEX_INCLUDE_GUARD_Simple__ANALYZER__MODE
+
+#include "Simple/lib/definitions"
+#include "Simple/lib/buffer/Buffer"
+
+
+    
+
+   struct Simple_tag;
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Simple_Mode_tag {  
+    const char* name;
+
+
+    void (*on_entry)(struct Simple_tag*, const struct Simple_Mode_tag* FromMode);
+    void (*on_exit)(struct Simple_tag*, const struct Simple_Mode_tag* ToMode);
+#   ifdef QUEX_OPTION_ASSERTS
+    bool (*has_base)(const struct Simple_Mode_tag* Mode);
+    bool (*has_entry_from)(const struct Simple_Mode_tag* Mode);
+    bool (*has_exit_to)(const struct Simple_Mode_tag* Mode);
+#   endif
+
+    Simple_Buffer_event_callbacks buffer_callbacks;
+
+    /* Choose the analyzer function to be the last, because it has a unique
+     * signature. The function pointers are assigned in a table. If the 
+     * content of this class changes, any mismatch of pointers is likely
+     * to trigger a compilation error, thus signalling that the setup is
+     * incorrect.                                                        */
+    Simple_AnalyzerFunctionP      analyzer_function;
+} Simple_Mode;
+
+ void
+Simple_Mode_uncallable_analyzer_function(struct Simple_tag*);
+
+
+
+ void
+Simple_Mode_on_entry_exit_null_function(struct Simple_tag*, const Simple_Mode*);
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    const Simple_Mode** begin;
+    const Simple_Mode** end;
+    const Simple_Mode** memory_end;
+} Simple_ModeStack;
+
+ bool  Simple_ModeStack_construct(Simple_ModeStack* me,
+                                                 const size_t          N);
+ void  Simple_ModeStack_destruct(Simple_ModeStack* me);
+ void  Simple_ModeStack_resources_absent_mark(Simple_ModeStack* me);
+ bool  Simple_ModeStack_resources_absent(Simple_ModeStack* me);
+ void  Simple_ModeStack_print(Simple_ModeStack* me);
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__ANALYZER__QUEX_MODE */

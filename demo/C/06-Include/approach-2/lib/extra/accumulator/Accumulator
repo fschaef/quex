@@ -1,0 +1,104 @@
+/* -*- C++ -*-  vim:set syntax=cpp: 
+ *
+ * (C) 2004-2009 Frank-Rene Schaefer
+ *
+ * QUEX_INCLUDE_GUARD_Easy__ANALYZER__ACCUMULATOR may be undefined in case
+ *    that multiple lexical analyzers are used. Then, the name of the
+ *    Easy_Accumulator must be different.                               */
+#ifndef QUEX_INCLUDE_GUARD_Easy__EXTRA__ACCUMULATOR__ACCUMULATOR
+#define QUEX_INCLUDE_GUARD_Easy__EXTRA__ACCUMULATOR__ACCUMULATOR
+
+/* Initial size of memory to hold accumulated text.                           */
+#if   defined(QUEX_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT)
+#   define QUEX_Easy_SETTING_ACCUMULATOR_INITIAL_SIZE QUEX_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT
+#elif defined(QUEX_Easy_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT)
+#   define QUEX_Easy_SETTING_ACCUMULATOR_INITIAL_SIZE QUEX_Easy_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT
+#else
+#   define QUEX_Easy_SETTING_ACCUMULATOR_INITIAL_SIZE 256
+#endif
+
+/* Granularity of memory allocation:
+ * Upon overload: new memory's size = current memory's size * (1 + factor)    */
+#if   defined(QUEX_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT)
+#   define QUEX_Easy_SETTING_ACCUMULATOR_GRANULARITY_FACTOR QUEX_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT
+#elif defined(QUEX_Easy_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT)
+#   define QUEX_Easy_SETTING_ACCUMULATOR_GRANULARITY_FACTOR QUEX_Easy_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT
+#else
+#   define QUEX_Easy_SETTING_ACCUMULATOR_GRANULARITY_FACTOR 0.8
+#endif
+
+#include "approach-2/lib/definitions"
+
+
+
+
+struct Easy_tag;   
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Easy_Accumulator_tag {
+
+
+       size_t  _begin_line;
+     size_t  _begin_column;
+
+    struct { 
+        Easy_lexatom_t* begin;
+        Easy_lexatom_t* end;
+        Easy_lexatom_t* memory_end;
+    }                   text;
+    struct Easy_tag* the_lexer;     
+
+
+
+    void   (*destruct)(struct Easy_Accumulator_tag* me);
+    void   (*clear)(struct Easy_Accumulator_tag* me);
+    void   (*add)(struct Easy_Accumulator_tag*  me,
+                  const Easy_lexatom_t*            Begin, 
+                  const Easy_lexatom_t*            End);
+    void   (*add_character)(struct Easy_Accumulator_tag* me,
+                            const Easy_lexatom_t            Character);
+
+    bool   (*extend)(struct Easy_Accumulator_tag* me, 
+                     size_t                             MinAddSize);
+    bool   (*flush)(struct Easy_Accumulator_tag* me, 
+                    Easy_token_id_t                 TokenID);
+    void   (*print_this)(struct Easy_Accumulator_tag* me);
+
+} Easy_Accumulator;
+
+ bool
+Easy_Accumulator_construct(Easy_Accumulator*, struct Easy_tag*);
+
+ void
+Easy_Accumulator_destruct(Easy_Accumulator* me);
+                      
+ void      
+Easy_Accumulator__clear(Easy_Accumulator* me);
+                      
+ void      
+Easy_Accumulator__add(Easy_Accumulator*  me,
+                            const Easy_lexatom_t* Begin, 
+                            const Easy_lexatom_t* End);
+                      
+ void      
+Easy_Accumulator__add_character(Easy_Accumulator*  me,
+                                      const Easy_lexatom_t  Character);
+
+ bool
+Easy_Accumulator__flush(Easy_Accumulator*   me,
+                              const Easy_token_id_t  TokenID);
+                      
+ void
+Easy_Accumulator_resources_absent_mark(Easy_Accumulator* me);
+
+ bool
+Easy_Accumulator_resources_absent(Easy_Accumulator* me);
+
+ bool
+Easy_Accumulator_init_memory(Easy_Accumulator*   me);
+
+ void      
+Easy_Accumulator_print_this(Easy_Accumulator* me);
+                      
+
+
+
+#endif /*  QUEX_INCLUDE_GUARD_Easy__EXTRA__ACCUMULATOR__ACCUMULATOR */

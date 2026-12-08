@@ -1,0 +1,48 @@
+/* -*- C++ -*-   vim: set syntax=cpp:
+ * (C) Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY                      */
+#ifndef QUEX_INCLUDE_GUARD_Easy__DECLARATIONS
+#define QUEX_INCLUDE_GUARD_Easy__DECLARATIONS
+
+/* NOT: "#include "approach-2/lib/lexeme"
+ *
+ * Lexemes 'live' in the namespace of the token class. The token class 
+ * determines when the converters and helpers need to be included.            */
+
+#include "approach-2/lib/analyzer/asserts"
+
+#include "approach-2/lib/definitions"
+
+
+extern Easy_lexatom_t Easy_LexemeNull;
+
+
+#include "approach-2/lib/quex/StrangeStream"
+
+#include "approach-2/Easy-token.h"
+#include "approach-2/lib/token/TokenQueue"
+#include "approach-2/lib/token/receiving"
+
+#include "approach-2/lib/analyzer/member/misc"
+#include "approach-2/lib/analyzer/member/navigation"
+#include "approach-2/lib/analyzer/member/mode-handling"
+
+#include "approach-2/lib/analyzer/struct/constructor"
+#include "approach-2/lib/analyzer/struct/include-stack"
+#include "approach-2/lib/analyzer/struct/reset"
+
+#include "approach-2/lib/buffer/Buffer"
+#include "approach-2/lib/buffer/lexatoms/LexatomLoader"
+
+#include "approach-2/lib/analyzer/Mode"
+
+#include "approach-2/lib/analyzer/Counter"
+#include "approach-2/lib/lexeme/basics"
+
+#include "approach-2/lib/quex/MemoryManager"
+#include "approach-2/lib/quex/byte_loader/ByteLoader"
+#include "approach-2/lib/quex/byte_loader/ByteLoader_FILE"
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__DECLARATIONS */

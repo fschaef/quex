@@ -1,0 +1,48 @@
+/* -*- C++ -*-   vim: set syntax=cpp:
+ * (C) Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY                      */
+#ifndef QUEX_INCLUDE_GUARD_Simple__DECLARATIONS
+#define QUEX_INCLUDE_GUARD_Simple__DECLARATIONS
+
+/* NOT: "#include "Simple/lib/lexeme"
+ *
+ * Lexemes 'live' in the namespace of the token class. The token class 
+ * determines when the converters and helpers need to be included.            */
+
+#include "Simple/lib/analyzer/asserts"
+
+#include "Simple/lib/definitions"
+
+
+extern Simple_lexatom_t Simple_LexemeNull;
+
+
+#include "Simple/lib/quex/StrangeStream"
+
+#include "Simple/Simple-token"
+#include "Simple/lib/token/TokenQueue"
+#include "Simple/lib/token/receiving"
+
+#include "Simple/lib/analyzer/member/misc"
+#include "Simple/lib/analyzer/member/navigation"
+#include "Simple/lib/analyzer/member/mode-handling"
+
+#include "Simple/lib/analyzer/struct/constructor"
+#include "Simple/lib/analyzer/struct/include-stack"
+#include "Simple/lib/analyzer/struct/reset"
+
+#include "Simple/lib/buffer/Buffer"
+#include "Simple/lib/buffer/lexatoms/LexatomLoader"
+
+#include "Simple/lib/analyzer/Mode"
+
+#include "Simple/lib/analyzer/Counter"
+#include "Simple/lib/lexeme/basics"
+
+#include "Simple/lib/quex/MemoryManager"
+#include "Simple/lib/quex/byte_loader/ByteLoader"
+#include "Simple/lib/quex/byte_loader/ByteLoader_FILE"
+#include "Simple/lib/quex/byte_loader/ByteLoader_stream"
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__DECLARATIONS */

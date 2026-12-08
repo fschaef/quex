@@ -1,0 +1,65 @@
+/* -*- C++ -*-   vim:set syntax=cpp:
+ * QUEX_INCLUDE_GUARD_Simple__ANALYZER__POST_CATEGORIZER may be undefined in case
+ *    that multiple lexical analyzers are used.                                       */
+#ifndef QUEX_INCLUDE_GUARD_Simple__EXTRA__POST_CATEGORIZER__POST_CATEGORIZER
+#define QUEX_INCLUDE_GUARD_Simple__EXTRA__POST_CATEGORIZER__POST_CATEGORIZER
+
+
+
+/*________________________________________________________________________________
+ * Post Categorization of Lexemes:
+ *
+ * The implementation of the categorization tree is a little more efficient
+ * than the STL map, since we do not iterator over the content.
+ *________________________________________________________________________________*/
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Simple_DictionaryNode_tag {
+    /* Store the first character separately from the remainder. This might
+     * help to avoid loading 'remotely allocated' strings into the cache if
+     * they do not fit anyway (because of their first character).                 */ 
+    Simple_lexatom_t          name_first_character;
+    const Simple_lexatom_t*   name_remainder;
+
+    Simple_token_id_t           token_id;
+
+    struct Simple_DictionaryNode_tag*   lesser;
+    struct Simple_DictionaryNode_tag*   greater;
+
+} Simple_DictionaryNode;
+
+
+
+    class Simple_Dictionary {
+    public:
+        Simple_Dictionary();
+        ~Simple_Dictionary();
+
+        Simple_DictionaryNode*  root;
+
+        void                enter(const Simple_lexatom_t* Lexeme, 
+                                  const Simple_token_id_t TokenID);
+        void                remove(const Simple_lexatom_t* Lexeme);
+        Simple_token_id_t  get_token_id(const Simple_lexatom_t* Lexeme) const;
+        void                clear();
+        void                print_this();
+        void                (*destruct_self)(Simple_Dictionary* me);
+    };
+
+
+inline bool
+Simple_PostCategorizer_construct(Simple_Dictionary* me);
+
+inline void
+Simple_PostCategorizer_destruct(Simple_Dictionary* me);
+
+inline void
+Simple_PostCategorizer_resources_absent_mark(Simple_Dictionary* me);
+
+inline bool
+Simple_PostCategorizer_resources_absent(Simple_Dictionary* me);
+
+inline void          
+Simple_PostCategorizer_print_this(Simple_Dictionary* me);
+                          
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__EXTRA__POST_CATEGORIZER__POSTCATEGORIZER */

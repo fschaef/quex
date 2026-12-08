@@ -1,0 +1,211 @@
+/* -*- C++ -*-   vim: set syntax=cpp: 
+ * (C) 2004-2009 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY
+ */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma_Token__TOKEN__TOKEN__GENERATED
+#define QUEX_INCLUDE_GUARD_LineNumberPragma_Token__TOKEN__TOKEN__GENERATED
+
+
+#   line 37 "line-number-pragma.qx"
+ 
+        static void token_header_file_name_and_line_number(void)
+        { printf("((A)) 35"); }
+    
+#   line 14 "LineNumberPragma/LineNumberPragma-token"
+
+ 
+#include "LineNumberPragma/LineNumberPragma-configuration"
+
+
+
+class LineNumberPragma_Token;
+
+inline void         LineNumberPragma_Token_construct(LineNumberPragma_Token*);
+inline void         LineNumberPragma_Token_copy(LineNumberPragma_Token*, const LineNumberPragma_Token*);
+inline void         LineNumberPragma_Token_destruct(LineNumberPragma_Token*);
+
+
+inline void         LineNumberPragma_Token_take_text(LineNumberPragma_Token*            me, 
+                                                    const LineNumberPragma_lexatom_t* Begin, 
+                                                    const LineNumberPragma_lexatom_t* End);
+
+
+class QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LineNumberPragma_Token {
+public:
+    LineNumberPragma_Token();
+    LineNumberPragma_Token(const LineNumberPragma_Token& That);
+    /* operator=(..): USE WITH CAUTION--POSSIBLE MAJOR PERFORMANCE DECREASE! 
+     *                BETTER USE __copy(That)                                */
+    LineNumberPragma_Token& operator=(const LineNumberPragma_Token& That);
+    ~LineNumberPragma_Token();
+
+public:
+    LineNumberPragma_token_id_t                               id;
+       LineNumberPragma_token_line_n_t    line_n;
+     LineNumberPragma_token_column_n_t  column_n;
+
+
+
+
+#   line 50 "LineNumberPragma/LineNumberPragma-token"
+
+    void set(const LineNumberPragma_token_id_t ID) { id = ID; }
+
+
+public:
+#   define self (*this)
+
+#   line 33 "line-number-pragma.qx"
+ 
+        static void token_body_file_name_and_line_number(void)
+        { printf("((A)) 31"); }
+    
+#   line 63 "LineNumberPragma/LineNumberPragma-token"
+
+#   undef  self
+
+private:
+    friend void LineNumberPragma_Token_construct(LineNumberPragma_Token* __this);
+    friend void LineNumberPragma_Token_copy(LineNumberPragma_Token*       __this, 
+                                     const LineNumberPragma_Token* That);
+
+    friend void LineNumberPragma_Token_take_text(LineNumberPragma_Token*             __this, 
+                                          const LineNumberPragma_lexatom_t*  Begin, 
+                                          const LineNumberPragma_lexatom_t*  End);
+
+};
+
+
+
+
+#   line 41 "line-number-pragma.qx"
+ 
+        static void token_footer_file_name_and_line_number(void)
+        { printf("((A)) 39"); }
+    
+#   line 86 "LineNumberPragma/LineNumberPragma-token"
+
+
+
+
+extern LineNumberPragma_lexatom_t LineNumberPragma_LexemeNull;
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma_Token__TOKEN__TOKEN__GENERATED */
+
+/* This content is pasted into header, so the include guard is superfluous. 
+ * It is left in place, so that if some time later the code generator is 
+ * adapted to generate independent files, it will still work safely.          */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma_Token__TOKEN__TOKEN__GENERATED_I
+#define QUEX_INCLUDE_GUARD_LineNumberPragma_Token__TOKEN__TOKEN__GENERATED_I
+
+#include "LineNumberPragma/LineNumberPragma-token"
+
+
+
+inline
+LineNumberPragma_Token::LineNumberPragma_Token()
+{
+#   define self (*this)
+#   define LexemeNull  (&LineNumberPragma_LexemeNull)
+
+#   line 27 "line-number-pragma.qx"
+ printf("((A)) 23"); 
+#   line 115 "LineNumberPragma/LineNumberPragma-token"
+
+#   undef  LexemeNull
+#   undef  self
+}
+
+inline
+LineNumberPragma_Token::LineNumberPragma_Token(const LineNumberPragma_Token& Other)
+{
+   LineNumberPragma_Token_copy(this, &Other);
+#   define self (*this)
+#   define LexemeNull  (&LineNumberPragma_LexemeNull)
+
+#   line 27 "line-number-pragma.qx"
+ printf("((A)) 23"); 
+#   line 130 "LineNumberPragma/LineNumberPragma-token"
+
+#   undef  LexemeNull
+#   undef  self
+}
+
+inline
+LineNumberPragma_Token::~LineNumberPragma_Token()
+{
+#   define self (*this)
+#   define LexemeNull  (&LineNumberPragma_LexemeNull)
+
+#   line 28 "line-number-pragma.qx"
+ printf("((A)) 24"); 
+#   line 144 "LineNumberPragma/LineNumberPragma-token"
+
+#   undef  LexemeNull
+#   undef  self
+}
+
+inline LineNumberPragma_Token& 
+LineNumberPragma_Token::operator=(const LineNumberPragma_Token& That) 
+{ /* 'this != &That' checked in 'copy' */ LineNumberPragma_Token_copy(this, &That); return *this; }
+
+inline void
+LineNumberPragma_Token_construct(LineNumberPragma_Token* __this)
+{
+    /* Explicit default constructor call via 'placement new' */
+    ::new ((void*)__this) LineNumberPragma_Token();
+}
+
+inline void
+LineNumberPragma_Token_destruct(LineNumberPragma_Token* __this)
+{
+    if( ! __this ) return;
+    __this->LineNumberPragma_Token::~LineNumberPragma_Token();  
+}
+
+inline void
+LineNumberPragma_Token_copy(LineNumberPragma_Token* __this, const LineNumberPragma_Token* __That)
+{
+#   define self  (*__this)
+#   define Other (*__That)
+#   define LexemeNull  (&LineNumberPragma_LexemeNull)
+    if( __this == __That ) { return; }
+
+#   line 29 "line-number-pragma.qx"
+ printf("((A)) 25"); 
+#   line 178 "LineNumberPragma/LineNumberPragma-token"
+
+#   undef LexemeNull
+#   undef Other
+#   undef self
+   /* If the user even misses to copy the token id, then there's
+    * something seriously wrong.                                 */
+   __quex_assert(__this->id == __That->id);
+      __quex_assert(__this->line_n   == __That->line_n);
+    __quex_assert(__this->column_n == __That->column_n);
+}
+
+
+inline void 
+LineNumberPragma_Token_take_text(LineNumberPragma_Token*         __this, 
+                           const LineNumberPragma_lexatom_t* Begin, 
+                           const LineNumberPragma_lexatom_t* End)
+{
+#   define self      (*__this)
+#   define LexemeNull  (&LineNumberPragma_LexemeNull)
+    (void)__this;
+
+#   line 30 "line-number-pragma.qx"
+ printf("((A)) 26"); 
+#   line 202 "LineNumberPragma/LineNumberPragma-token"
+
+#   undef  LexemeNull
+#   undef  self
+}
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma_Token__TOKEN__TOKEN__GENERATED_I */

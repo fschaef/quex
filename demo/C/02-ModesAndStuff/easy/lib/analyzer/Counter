@@ -1,0 +1,44 @@
+/* -*- C++ -*-   vim: set syntax=cpp:
+ * (C) Frank-Rene Schaefer                               */
+#ifndef QUEX_INCLUDE_GUARD_Easy__ANALYZER__COUNTER
+#define QUEX_INCLUDE_GUARD_Easy__ANALYZER__COUNTER
+
+#include "easy/lib/quex/types.h"
+
+#include "easy/lib/definitions"
+
+
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    
+    size_t  _line_number_at_begin;    /* line where current pattern starts   */
+    size_t  _line_number_at_end;      /* line after current pattern          */
+    
+    
+    size_t  _column_number_at_begin;  /* column where current pattern starts */
+    size_t  _column_number_at_end;    /* column after current pattern        */
+    
+    
+} Easy_Counter;
+
+
+ bool  Easy_Counter_construct(Easy_Counter*  me); 
+ void  Easy_Counter_copy_construct(Easy_Counter*      me, 
+                                                    const Easy_Counter* That);
+ void  Easy_Counter_resources_absent_mark(Easy_Counter* me);
+ bool  Easy_Counter_resources_absent(Easy_Counter* me);
+
+ void  Easy_Counter_print_this(Easy_Counter* me);
+
+#if ! defined(QUEX_OPTION_ASSERTS)
+#   define        Easy_Counter_assert_consistency(ME) /* empty */
+#else
+ void  Easy_Counter_assert_consistency(Easy_Counter* counter);
+#endif
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__ANALYZER__COUNTER */
+

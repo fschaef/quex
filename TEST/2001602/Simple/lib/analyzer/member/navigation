@@ -1,0 +1,21 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_Simple__ANALYZER__MEMBER__NAVIGATION
+#define QUEX_INCLUDE_GUARD_Simple__ANALYZER__MEMBER__NAVIGATION
+
+#include "Simple/lib/definitions"
+
+
+
+/* Tell/Seek/Move on basis of character index */
+inline QUEX_TYPE_STREAM_POSITION  Simple_MF_tell(Simple* me);
+inline void    Simple_MF_seek(Simple* me, const QUEX_TYPE_STREAM_POSITION);
+inline void    Simple_MF_seek_forward(Simple*  me, ptrdiff_t);
+inline void    Simple_MF_seek_backward(Simple* me, ptrdiff_t);
+inline void    Simple_MF_undo(Simple* me);
+inline void    Simple_MF_undo_n(Simple* me, ptrdiff_t LexatomN);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__ANALYZER__MEMBER__NAVIGATION */

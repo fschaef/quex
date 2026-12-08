@@ -1,0 +1,62 @@
+/* -*- C++ -*-  vim:set syntax=cpp: 
+ *
+ * (C) 2004-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__MODE
+#define QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__MODE
+
+#include "lexical_analysis/lib/definitions"
+#include "lexical_analysis/lib/buffer/Buffer"
+
+
+    
+
+   struct LexerForC_tag;
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LexerForC_Mode_tag {  
+    const char* name;
+
+
+    void (*on_entry)(struct LexerForC_tag*, const struct LexerForC_Mode_tag* FromMode);
+    void (*on_exit)(struct LexerForC_tag*, const struct LexerForC_Mode_tag* ToMode);
+#   ifdef QUEX_OPTION_ASSERTS
+    bool (*has_base)(const struct LexerForC_Mode_tag* Mode);
+    bool (*has_entry_from)(const struct LexerForC_Mode_tag* Mode);
+    bool (*has_exit_to)(const struct LexerForC_Mode_tag* Mode);
+#   endif
+
+    LexerForC_Buffer_event_callbacks buffer_callbacks;
+
+    /* Choose the analyzer function to be the last, because it has a unique
+     * signature. The function pointers are assigned in a table. If the 
+     * content of this class changes, any mismatch of pointers is likely
+     * to trigger a compilation error, thus signalling that the setup is
+     * incorrect.                                                        */
+    LexerForC_AnalyzerFunctionP      analyzer_function;
+} LexerForC_Mode;
+
+ void
+LexerForC_Mode_uncallable_analyzer_function(struct LexerForC_tag*);
+
+
+
+ void
+LexerForC_Mode_on_entry_exit_null_function(struct LexerForC_tag*, const LexerForC_Mode*);
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    const LexerForC_Mode** begin;
+    const LexerForC_Mode** end;
+    const LexerForC_Mode** memory_end;
+} LexerForC_ModeStack;
+
+ bool  LexerForC_ModeStack_construct(LexerForC_ModeStack* me,
+                                                 const size_t          N);
+ void  LexerForC_ModeStack_destruct(LexerForC_ModeStack* me);
+ void  LexerForC_ModeStack_resources_absent_mark(LexerForC_ModeStack* me);
+ bool  LexerForC_ModeStack_resources_absent(LexerForC_ModeStack* me);
+ void  LexerForC_ModeStack_print(LexerForC_ModeStack* me);
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__QUEX_MODE */

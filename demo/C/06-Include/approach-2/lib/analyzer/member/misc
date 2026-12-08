@@ -1,0 +1,63 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2016 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY                                                    */
+#ifndef QUEX_INCLUDE_GUARD_Easy__ANALYZER__MEMBER__MISC
+#define QUEX_INCLUDE_GUARD_Easy__ANALYZER__MEMBER__MISC
+
+#include "approach-2/lib/definitions"
+
+
+
+ void        Easy_MF_error_code_clear(struct Easy_tag* me);
+ void        Easy_MF_error_code_clear_this(struct Easy_tag* me, E_Error ErrorCode);
+ bool        Easy_MF_error_code_is_void(struct Easy_tag* me);
+ void        Easy_MF_error_code_set_void(struct Easy_tag* me);
+ void        Easy_MF_error_code_set_if_first(struct Easy_tag* me, E_Error ErrorCode);
+
+/* Activate/deactivate byte order reversion (big-/little-endian) */
+ bool        Easy_MF_byte_order_reversion(struct Easy_tag* me);
+ void        Easy_MF_byte_order_reversion_set(struct Easy_tag* me,
+                                                            bool                Value);
+/* Version information */
+ const char* Easy_MF_version(struct Easy_tag* me); 
+
+ struct Easy_Token_tag*  Easy_MF_token_p(struct Easy_tag* me);
+ void              Easy_MF_send(struct Easy_tag* me, 
+                                                 Easy_token_id_t  Id);
+ void              Easy_MF_send_n(struct Easy_tag* me, 
+                                                   Easy_token_id_t  Id, 
+                                                   size_t              RepetitionN);
+ void              Easy_MF_send_text(struct Easy_tag* me, 
+                                                      Easy_token_id_t  Id,
+                                                      Easy_lexatom_t*  BeginP, 
+                                                      Easy_lexatom_t*  EndP);
+ void              Easy_MF_send_string(struct Easy_tag* me,
+                                                        Easy_token_id_t  Id,
+                                                        Easy_lexatom_t*  ZeroTerminatedString);
+
+ const char*
+                 Easy_MF_input_name(struct Easy_tag* me);
+ bool Easy_MF_input_name_set(struct Easy_tag* me, 
+                                              const char*         InputNameP);
+/* Print */
+ void    Easy_MF_print_this(struct Easy_tag* me);
+extern      void    Easy_user_print(struct Easy_tag* me);
+
+
+ size_t Easy_MF_line_number(const struct Easy_tag* me);
+ size_t Easy_MF_line_number_at_begin(const struct Easy_tag* me);
+ size_t Easy_MF_line_number_at_end(const struct Easy_tag* me);
+ void   Easy_MF_line_number_set(struct Easy_tag* me, size_t Y);
+
+
+ size_t Easy_MF_column_number(const struct Easy_tag* me);
+ size_t Easy_MF_column_number_at_begin(const struct Easy_tag* me);
+ size_t Easy_MF_column_number_at_end(const struct Easy_tag* me);
+ void   Easy_MF_column_number_set(struct Easy_tag* me, size_t X);
+
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__ANALYZER__MEMBER__MISC */
+

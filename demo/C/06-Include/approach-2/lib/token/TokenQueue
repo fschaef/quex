@@ -1,0 +1,65 @@
+/* -*- C++ -*- vim: set syntax=cpp: 
+ * (C) 2004-2009 Frank-Rene Schaefer                               */
+#ifndef QUEX_INCLUDE_GUARD_Easy__TOKEN__TOKEN_QUEUE
+#define QUEX_INCLUDE_GUARD_Easy__TOKEN__TOKEN_QUEUE
+
+#include "approach-2/lib/definitions"
+#include "approach-2/lib/quex/asserts"
+#include "approach-2/lib/quex/MemoryManager"
+#include "approach-2/Easy-token.h"
+/* #include "approach-2/Easy.h" */
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    struct Easy_tag* the_lexer;
+
+    struct Easy_Token_tag*   begin;
+    struct Easy_Token_tag*   read_iterator;    /* pointer to next token to be read          */
+    struct Easy_Token_tag*   write_iterator;   /* pointer to next token to be written       */
+    struct Easy_Token_tag*   end;
+
+} Easy_TokenQueue;
+
+ void             Easy_TokenQueue_reset(Easy_TokenQueue* me);
+ void             Easy_TokenQueue_init(Easy_TokenQueue* me, 
+                                                        struct Easy_Token_tag*       Memory, 
+                                                        struct Easy_Token_tag*       MemoryEnd); 
+ bool             Easy_TokenQueue_construct(Easy_TokenQueue* me, 
+                                                             struct Easy_tag*    lexer,
+                                                             const size_t           N);
+ struct Easy_Token_tag* Easy_TokenQueue_last_token(Easy_TokenQueue* me);
+
+ void             Easy_TokenQueue_resources_absent_mark(Easy_TokenQueue* me);
+ bool             Easy_TokenQueue_resources_absent(Easy_TokenQueue* me);
+ void             Easy_TokenQueue_destruct(Easy_TokenQueue* me);
+ void             Easy_TokenQueue_remainder_get(Easy_TokenQueue* me,
+                                                                 struct Easy_Token_tag**      begin,
+                                                                 struct Easy_Token_tag**      end);
+ void             Easy_TokenQueue_memory_get(Easy_TokenQueue* me,
+                                                              struct Easy_Token_tag**      memory,
+                                                              size_t*                n);
+ bool             Easy_TokenQueue_is_full(Easy_TokenQueue* me);
+ bool             Easy_TokenQueue_is_empty(Easy_TokenQueue* me);
+ void             Easy_TokenQueue_push(Easy_TokenQueue* me,
+                                                        Easy_token_id_t     Id);
+ void             Easy_TokenQueue_push_text(Easy_TokenQueue* me,
+                                                             Easy_token_id_t     Id,
+                                                             Easy_lexatom_t*     BeginP,
+                                                             Easy_lexatom_t*     EndP);
+ void             Easy_TokenQueue_push_repeated(Easy_TokenQueue* me,
+                                                                 Easy_token_id_t     Id,
+                                                                 size_t                 RepetitionN);
+ struct Easy_Token_tag* Easy_TokenQueue_pop(Easy_TokenQueue* me);
+ struct Easy_Token_tag* Easy_TokenQueue_begin(Easy_TokenQueue* me);
+ struct Easy_Token_tag* Easy_TokenQueue_back(Easy_TokenQueue* me);
+ size_t           Easy_TokenQueue_available_n(Easy_TokenQueue* me); 
+ void             Easy_TokenQueue_set_token_TERMINATION(Easy_TokenQueue* me);
+
+
+ bool             Easy_TokenQueue_assert_before_sending(Easy_TokenQueue* me);
+ bool             Easy_TokenQueue_assert_after_sending(Easy_TokenQueue* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__TOKEN__TOKEN_QUEUE */

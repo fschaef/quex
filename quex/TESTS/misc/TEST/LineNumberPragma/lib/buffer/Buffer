@@ -1,0 +1,370 @@
+/* vim: set ft=cpp: -*- C++ -*- 
+ *
+ * PURPOSE: Buffer handling, loading and maintanance
+ *
+ * All lexical analysis in Quex happens on content located in a region of 
+ * memory, which is quickly accessible by the processor: The buffer. This 
+ * file-and all files prefixed by 'Buffer'-implement what is required from
+ * such an entity, as is:
+ *
+ *  -- pointers which are relevant to the analysis:
+ *     '_read_p', '_lexatom_at_lexeme_start', etc.
+ *  -- relation between buffer content and the stream which feeds it.
+ *  -- the buffer's memory.
+ *  -- loading procedures to read from a stream.
+ *  -- functions which allow to fill content into the buffer.
+ *  -- callbacks on buffer events.
+ *  -- functions to manage the buffer's memory.
+ *
+ * A special feauture of the buffer management, is that it may split buffers
+ * in case that it is required for 'include' handling, i.e. when streams
+ * include other streams and come back. This is referred to as 'nesting'.
+ *
+ * (C) Frank-Rene Schaefer                                                    */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__BUFFER
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__BUFFER
+
+#include "LineNumberPragma/lib/definitions"
+#include "LineNumberPragma/lib/quex/MemoryManager"
+#include "LineNumberPragma/lib/quex/standard_functions"
+
+
+
+struct LineNumberPragma_Buffer_tag;
+struct LineNumberPragma_LexatomLoader_tag;
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT { 
+    E_Ownership                    ownership;
+    /* ownership == E_Ownership_INCLUDING_BUFFER means that the memory is 
+     *              split from an including buffer.                          
+     * else:        including_buffer = 0.                                    */
+    struct LineNumberPragma_Buffer_tag*  including_buffer;  
+
+    /* (*) Buffer Memory Setup:
+     *      memory[0]             = lower buffer limit code lexatom
+     *      memory[1]             = first char of content
+     *      ...
+     *      memory[BUFFER_SIZE-2] = last char of content
+     *      memory[BUFFER_SIZE-1] = upper buffer limit code lexatom          */
+    LineNumberPragma_lexatom_t*  _front;         /* first lexatom in buffer (BLC)     */
+    LineNumberPragma_lexatom_t*  _back;          /* last lexatom in buffer  (BLC)     */
+
+} LineNumberPragma_BufferMemory;
+
+inline void    LineNumberPragma_BufferMemory_construct(LineNumberPragma_BufferMemory*      me, 
+                                                      LineNumberPragma_lexatom_t*            Memory, 
+                                                      const size_t                  Size,
+                                                      E_Ownership                   Ownership,
+                                                      struct LineNumberPragma_Buffer_tag* IncludingBuffer);
+inline void    LineNumberPragma_BufferMemory_destruct(LineNumberPragma_BufferMemory* me);
+
+inline size_t  LineNumberPragma_BufferMemory_size(LineNumberPragma_BufferMemory*);
+inline void    LineNumberPragma_BufferMemory_adapt_to_new_memory_location(LineNumberPragma_BufferMemory*  me, 
+                                                                         LineNumberPragma_lexatom_t*        NewMemoryP); 
+inline void    LineNumberPragma_BufferMemory_resources_absent_mark(LineNumberPragma_BufferMemory* me);
+inline bool    LineNumberPragma_BufferMemory_resources_absent(LineNumberPragma_BufferMemory* me); 
+inline bool    LineNumberPragma_BufferMemory_check_chunk(const LineNumberPragma_lexatom_t* Front, 
+                                                        size_t                   Size, 
+                                                        const LineNumberPragma_lexatom_t* EndOfFileP);
+inline void    LineNumberPragma_BufferMemory_print_this(LineNumberPragma_BufferMemory* me);
+
+typedef struct {
+    /* Event handlers:                                          
+     *
+     * on_buffer_before_change: If the user maintained pointers into the 
+     *     buffer, this callback indicates that everything from 'BeginP' to 
+     *     'EndP' needs to be copied somewhere else.
+     *
+     * on_buffer_overflow: Distance between current '_read_p' and the lexeme 
+     *     start plus the fallback region are too big for the current 
+     *     buffer's size.                                                 
+     *                                                                    */
+    void   (*on_buffer_before_change)(void* aux);
+    void   (*on_buffer_overflow)(void* aux);
+
+    /* Auxiliary data passed to handlers. This is probably the 'lexer'.   */
+    void*  aux; 
+} LineNumberPragma_Buffer_event_callbacks;
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LineNumberPragma_Buffer_tag { 
+/* Buffer of lexatoms on which the lexical analyzer is running. 
+ *
+ * Character Stream:
+ * (by LexatomLoader)     
+ *     
+ *    lexatom_index_end_of_stream ------------------------.
+ *    lexatom_index_begin -----------------.              |
+ *                                         |              |
+ *    lexatom index:   0  1  2  3  4  6  6  7  8  9  10 11 12 13 14 ...
+ *  
+ *    stream:           [aa.bb.cc.dd.ee.ff:gg.hh.ii.jj.kk.ll:mm.nn.oo.pp.qq ...
+ *                              .---------'                 |
+ * Buffer:                      |                 .---------' 
+ *                           [00|gg.hh.ii.jj.kk.ll|00.??.??.??.??|00]
+ *                            |                    |              |
+ *           _front ----------'                    |              |
+ *           input.end_p --------------------------'              |
+ *           _back -----------------------------------------------'
+ * 
+ * 'lexatom_index_end_of_stream == -1' => end of stream has not yet been
+ * detected.                                                                  */
+                                                                             
+    LineNumberPragma_BufferMemory               _memory;                                        
+    struct LineNumberPragma_LexatomLoader_tag*  filler;
+
+                                                                             
+    /* Information about content loaded into the buffer.                      */
+    struct {                                                                 
+        LineNumberPragma_lexatom_t*        end_p;                                     
+        QUEX_TYPE_STREAM_POSITION lexatom_index_begin;                     
+        /* Character index + 1 of the last lexatom in the stream.             */
+        QUEX_TYPE_STREAM_POSITION lexatom_index_end_of_stream; 
+    } input;
+
+    /* (*) Iterator positions for lexical analysis                            */
+    LineNumberPragma_lexatom_t*       _read_p;                                        
+    LineNumberPragma_lexatom_t*       _lexeme_start_p;                                
+    /* If, for a given mode, the pre-contexts have a definite maximum length,
+     * then the number of lexatoms to be maintained backwards upon reload can
+     * be determined: the 'fallback number'. Even if not, the fallback number
+     * may prevent costly reload procedures.                                 */
+    ptrdiff_t                _fallback_n;
+
+    /* (*) When data from a different stream position is loaded than what is 
+     *     required for the current analysis step, the current position is 
+     *     stored in '', so that it can be 
+     *     restored before the analysis forward step starts.                  */
+    QUEX_TYPE_STREAM_POSITION _backup_lexatom_index_of_lexeme_start_p;
+                                                                             
+    /* (*) Information about previous content:
+     *
+     * _lexatom_at_lexeme_start: lexatom that has been covered by a 
+     *                           terminating zero. Reset upon restart of 
+     *                           analysis.
+     * _lexatom_before_lexeme_start: Used to check whether the lexeme's 
+     *                             preceeding lexatom was newline. 
+     *                             (i.e. for begin-of-line pre-context).      */
+    LineNumberPragma_lexatom_t      _lexatom_at_lexeme_start;      
+    
+
+    const void*          (*fill)(struct LineNumberPragma_Buffer_tag*  me, 
+                                 const void*                    ContentBegin,
+                                 const void*                    ContentEnd);
+    bool                 (*fill_prepare)(struct LineNumberPragma_Buffer_tag*  me, 
+                                         void**                         begin_p, 
+                                         const void**                   end_p);
+    void                 (*fill_finish)(struct LineNumberPragma_Buffer_tag* me,
+                                        const void*                   FilledEndP);
+
+    LineNumberPragma_lexatom_t*   (*begin)(const struct LineNumberPragma_Buffer_tag* me);
+    LineNumberPragma_lexatom_t*   (*end)(const struct LineNumberPragma_Buffer_tag* me);
+    ptrdiff_t            (*size)(const struct LineNumberPragma_Buffer_tag* me);
+
+    LineNumberPragma_lexatom_t*   (*content_space_end)(const struct LineNumberPragma_Buffer_tag* me);
+    ptrdiff_t            (*content_space_size)(const struct LineNumberPragma_Buffer_tag* me);
+
+    LineNumberPragma_lexatom_t*   (*content_begin)(const struct LineNumberPragma_Buffer_tag* me);
+    LineNumberPragma_lexatom_t*   (*content_end)(const struct LineNumberPragma_Buffer_tag* me);
+    ptrdiff_t            (*content_size)(const struct LineNumberPragma_Buffer_tag* me);
+
+    LineNumberPragma_Buffer_event_callbacks event;
+
+#   if defined(QUEX_OPTION_DEBUG_SHOW_EXT)
+    void                 (*brief_trace_output)(const struct LineNumberPragma_Buffer_tag* me,
+                                               LineNumberPragma_lexatom_t** position_register,
+                                               const size_t        PositionRegisterN);
+#   endif
+
+} LineNumberPragma_Buffer;
+
+typedef struct {
+    LineNumberPragma_lexatom_t*         front_p;
+    LineNumberPragma_lexatom_t*         back_p;
+    LineNumberPragma_lexatom_t*         read_p;
+    LineNumberPragma_lexatom_t*         end_p;
+    LineNumberPragma_lexatom_t*         lexeme_start_p;
+    QUEX_TYPE_STREAM_POSITION  lexatom_index_begin;
+} LineNumberPragma_BufferInvariance;
+
+/* Constructor, Destructor ___________________________________________________*/
+inline void  LineNumberPragma_Buffer_construct(LineNumberPragma_Buffer*                    me, 
+                                              struct LineNumberPragma_LexatomLoader_tag*  filler,
+                                              LineNumberPragma_lexatom_t*                    memory,
+                                              const size_t                          MemorySize,
+                                              LineNumberPragma_lexatom_t*                    EndOfFileP,
+                                              const ptrdiff_t                       FallbackN,
+                                              E_Ownership                           Ownership,
+                                              LineNumberPragma_Buffer*                    IncludingBuffer);
+inline bool  LineNumberPragma_Buffer_nested_construct(LineNumberPragma_Buffer*                   me,
+                                                     LineNumberPragma_Buffer*                   nested,
+                                                     struct LineNumberPragma_LexatomLoader_tag* filler);
+inline void  LineNumberPragma_Buffer_destruct(LineNumberPragma_Buffer* me);
+
+inline void  LineNumberPragma_Buffer_init(LineNumberPragma_Buffer* me,
+                                         LineNumberPragma_lexatom_t* EndOfFileP); 
+inline void  LineNumberPragma_Buffer_shallow_copy(LineNumberPragma_Buffer*       drain, 
+                                                 const LineNumberPragma_Buffer* source);
+
+/* States: 'resources absent' and 'dysfunctional'                             */
+inline void  LineNumberPragma_Buffer_resources_absent_mark(LineNumberPragma_Buffer* me);
+inline bool  LineNumberPragma_Buffer_resources_absent(LineNumberPragma_Buffer* me);
+inline void  LineNumberPragma_Buffer_dysfunctional_set(LineNumberPragma_Buffer*  me);
+inline bool  LineNumberPragma_Buffer_dysfunctional(LineNumberPragma_Buffer*  me);
+
+/* Move ______________________________________________________________________*/
+inline ptrdiff_t  LineNumberPragma_Buffer_move_towards_begin(LineNumberPragma_Buffer*  me, 
+                                                            ptrdiff_t           MoveDistance,
+                                                            LineNumberPragma_lexatom_t** position_register,
+                                                            const size_t        PositionRegisterN);
+inline ptrdiff_t  LineNumberPragma_Buffer_move_towards_begin_undo(LineNumberPragma_Buffer*           me,
+                                                                 LineNumberPragma_BufferInvariance* bi,
+                                                                 ptrdiff_t                    move_distance);
+inline ptrdiff_t  LineNumberPragma_Buffer_move_towards_end(LineNumberPragma_Buffer* me, 
+                                                          ptrdiff_t          move_distance);
+inline ptrdiff_t  LineNumberPragma_Buffer_move_get_max_distance_towards_begin(LineNumberPragma_Buffer*   me); 
+inline ptrdiff_t  LineNumberPragma_Buffer_move_get_max_distance_towards_end(LineNumberPragma_Buffer* me);
+inline ptrdiff_t  LineNumberPragma_Buffer_move_size_towards_begin(LineNumberPragma_Buffer* me, 
+                                                                 ptrdiff_t move_distance);
+inline ptrdiff_t  LineNumberPragma_Buffer_move_get_distance_forward_to_contain(LineNumberPragma_Buffer*         me,
+                                                                              QUEX_TYPE_STREAM_POSITION* lexatom_index_to_be_contained);
+inline void       LineNumberPragma_Buffer_move_backup_lexatom_index_of_lexeme_start(LineNumberPragma_Buffer* me,
+                                                                                   ptrdiff_t          move_distance);
+/* Buffer pointers ___________________________________________________________*/
+inline void  LineNumberPragma_Buffer_pointers_add_offset(LineNumberPragma_Buffer*  me,
+                                                        ptrdiff_t           offset,
+                                                        LineNumberPragma_lexatom_t** position_register,
+                                                        const size_t        PositionRegisterN);
+inline LineNumberPragma_lexatom_t*  
+                  LineNumberPragma_Buffer_get_min_position_without_lexeme_start_p(LineNumberPragma_Buffer* me, 
+                                                                            LineNumberPragma_lexatom_t** position_register, 
+                                                                            const size_t PositionRegisterN); 
+inline bool  LineNumberPragma_Buffer_adapt_to_new_memory_location(LineNumberPragma_Buffer* me,
+                                                                 LineNumberPragma_lexatom_t* new_memory,
+                                                                 ptrdiff_t          NewSize);
+inline bool  LineNumberPragma_Buffer_has_intersection(LineNumberPragma_Buffer*       me,
+                                                     const LineNumberPragma_lexatom_t* Begin,
+                                                     ptrdiff_t                Size);
+inline bool  LineNumberPragma_Buffer_is_end_of_stream_inside(LineNumberPragma_Buffer* me);
+
+/* Memory nesting ____________________________________________________________*/
+inline bool   LineNumberPragma_Buffer_nested_extend(LineNumberPragma_Buffer*  me,
+                                                 ptrdiff_t           SizeAdd);
+inline bool   LineNumberPragma_Buffer_nested_negotiate_extend(LineNumberPragma_Buffer*  me, 
+                                                             float               Factor);
+inline bool   LineNumberPragma_Buffer_nested_migrate(LineNumberPragma_Buffer*  me,
+                                                    LineNumberPragma_lexatom_t*  memory,
+                                                    ptrdiff_t           MemoryLexatomN,
+                                                    E_Ownership         Ownership);
+inline 
+LineNumberPragma_Buffer* LineNumberPragma_Buffer_nested_find_root(LineNumberPragma_Buffer* me);
+inline 
+ptrdiff_t          LineNumberPragma_Buffer_nested_free_front(LineNumberPragma_Buffer* me);
+inline 
+LineNumberPragma_Buffer* LineNumberPragma_Buffer_nested_get(LineNumberPragma_Buffer* me, 
+                                                LineNumberPragma_Buffer* tail);
+
+
+/* Loading ___________________________________________________________________*/
+inline 
+E_LoadResult  LineNumberPragma_Buffer_load_forward(LineNumberPragma_Buffer*  me,
+                                             LineNumberPragma_lexatom_t** position_register,
+                                             const size_t        PositionRegisterN);
+inline 
+bool          LineNumberPragma_Buffer_load_forward_to_contain(LineNumberPragma_Buffer* me, 
+                                                        QUEX_TYPE_STREAM_POSITION LexatomIndexToBeContained);
+inline 
+E_LoadResult  LineNumberPragma_Buffer_load_backward(LineNumberPragma_Buffer* me);
+inline 
+bool          LineNumberPragma_Buffer_load_backward_to_contain(LineNumberPragma_Buffer* me, 
+                                                         QUEX_TYPE_STREAM_POSITION LexatomIndexToBeContained);
+inline 
+bool          LineNumberPragma_Buffer_move_and_load(LineNumberPragma_Buffer*  me, 
+                                              LineNumberPragma_lexatom_t** position_register,
+                                              size_t              PositionRegisterN,
+                                              ptrdiff_t           move_distance, 
+                                              bool*               encoding_error_f, 
+                                              ptrdiff_t*          loaded_n);
+inline 
+ptrdiff_t     LineNumberPragma_Buffer_move_and_load_backward(LineNumberPragma_Buffer* me, 
+                                                       ptrdiff_t          move_distance,
+                                                       bool*              encoding_error_f, 
+                                                       ptrdiff_t*         load_request_n);
+
+/* Member attributes. */
+inline bool       LineNumberPragma_Buffer_is_empty(LineNumberPragma_Buffer* me);
+inline bool       LineNumberPragma_Buffer_is_end_of_stream(LineNumberPragma_Buffer*);
+inline bool       LineNumberPragma_Buffer_is_begin_of_stream(LineNumberPragma_Buffer*);
+
+inline void       LineNumberPragma_Buffer_register_content(LineNumberPragma_Buffer* me,
+                                                          LineNumberPragma_lexatom_t*        EndOfInputP,
+                                                          QUEX_TYPE_STREAM_POSITION CharacterIndexBegin);
+inline void       LineNumberPragma_Buffer_register_eos(LineNumberPragma_Buffer* me,
+                                                      QUEX_TYPE_STREAM_POSITION CharacterIndexEndOfStream);
+inline QUEX_TYPE_STREAM_POSITION  
+                       LineNumberPragma_Buffer_input_lexatom_index_end(LineNumberPragma_Buffer* me);
+inline QUEX_TYPE_STREAM_POSITION  
+                       LineNumberPragma_Buffer_input_lexatom_index_begin(LineNumberPragma_Buffer* me);
+
+/* Tell & seek '_read_p' to/from lexatom index. ______________________________*/
+inline QUEX_TYPE_STREAM_POSITION  
+                       LineNumberPragma_Buffer_tell(LineNumberPragma_Buffer*);
+inline bool       LineNumberPragma_Buffer_seek(LineNumberPragma_Buffer*, 
+                                              const QUEX_TYPE_STREAM_POSITION LexatomIndex);
+inline bool       LineNumberPragma_Buffer_seek_forward(LineNumberPragma_Buffer*, const ptrdiff_t CharacterN);
+inline bool       LineNumberPragma_Buffer_seek_backward(LineNumberPragma_Buffer*, const ptrdiff_t CharacterN);
+inline bool       LineNumberPragma_Buffer_finish_seek_based_on_read_p(LineNumberPragma_Buffer* me);
+
+/* Callbacks _________________________________________________________________*/
+inline bool       LineNumberPragma_Buffer_callbacks_on_cannot_move_towards_begin(LineNumberPragma_Buffer*  me, 
+                                                                                ptrdiff_t*          move_distance);
+inline void       LineNumberPragma_Buffer_callbacks_set(LineNumberPragma_Buffer* me,
+                                                       void   (*on_buffer_before_change)(void* aux),
+                                                       void   (*on_buffer_overflow)(void* aux),
+                                                       void*  aux);
+inline void       LineNumberPragma_Buffer_callbacks_on_buffer_before_change(LineNumberPragma_Buffer* me);
+inline void       LineNumberPragma_Buffer_callbacks_on_buffer_overflow(LineNumberPragma_Buffer* me);
+
+/* Member functions __________________________________________________________*/
+
+/* User's manual buffer filling.                                              */
+inline const void*          LineNumberPragma_Buffer_fill(LineNumberPragma_Buffer*  me, 
+                                                        const void*         ContentBegin,
+                                                        const void*         ContentEnd);
+inline bool                 LineNumberPragma_Buffer_fill_prepare(LineNumberPragma_Buffer*  me, 
+                                                                void**              begin_p, 
+                                                                const void**        end_p);
+inline void                 LineNumberPragma_Buffer_fill_finish(LineNumberPragma_Buffer* me,
+                                                               const void*        FilledEndP);
+
+/* Memory access.                                                             */
+inline LineNumberPragma_lexatom_t*   LineNumberPragma_Buffer_memory_begin(const LineNumberPragma_Buffer* me);
+inline LineNumberPragma_lexatom_t*   LineNumberPragma_Buffer_memory_end(const LineNumberPragma_Buffer* me);
+inline ptrdiff_t            LineNumberPragma_Buffer_memory_size(const LineNumberPragma_Buffer* me);
+
+inline LineNumberPragma_lexatom_t*   LineNumberPragma_Buffer_memory_content_space_end(const LineNumberPragma_Buffer* me);
+inline ptrdiff_t            LineNumberPragma_Buffer_memory_content_space_size(const LineNumberPragma_Buffer* me);
+
+inline LineNumberPragma_lexatom_t*   LineNumberPragma_Buffer_memory_content_begin(const LineNumberPragma_Buffer* me);
+inline LineNumberPragma_lexatom_t*   LineNumberPragma_Buffer_memory_content_end(const LineNumberPragma_Buffer* me);
+inline ptrdiff_t            LineNumberPragma_Buffer_memory_content_size(const LineNumberPragma_Buffer* me);
+
+
+/* Print _____________________________________________________________________*/
+inline void LineNumberPragma_Buffer_print_this(LineNumberPragma_Buffer*);
+inline void LineNumberPragma_Buffer_print_content(LineNumberPragma_Buffer*);
+
+
+/* BufferInvariance __________________________________________________________*/
+inline void LineNumberPragma_BufferInvariance_construct(LineNumberPragma_BufferInvariance* me, 
+                                                       LineNumberPragma_Buffer*           subject);
+inline void LineNumberPragma_BufferInvariance_assert(LineNumberPragma_BufferInvariance* me, 
+                                                    LineNumberPragma_Buffer*           subject,
+                                                    bool                         SameF);
+inline void LineNumberPragma_BufferInvariance_restore(LineNumberPragma_BufferInvariance* me, 
+                                                     LineNumberPragma_Buffer*           subject);
+
+
+#include "LineNumberPragma/lib/buffer/lexatoms/LexatomLoader"
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__BUFFER */

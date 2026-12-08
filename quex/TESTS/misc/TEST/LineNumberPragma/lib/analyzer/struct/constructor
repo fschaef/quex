@@ -1,0 +1,50 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef  QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__STRUCT__CONSTRUCTOR
+#define  QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__STRUCT__CONSTRUCTOR
+
+#include "LineNumberPragma/lib/definitions"
+#include "LineNumberPragma/lib/buffer/Buffer"
+
+ 
+
+
+inline void LineNumberPragma_from_file_name(
+                                  LineNumberPragma*     me,
+                                  const char*             Filename, 
+                                  quex::Converter*   converter);
+
+
+inline void LineNumberPragma_from_ByteLoader(
+                                  LineNumberPragma*     me,
+                                  quex::ByteLoader*  byte_loader,
+                                  quex::Converter*   converter);
+
+inline void LineNumberPragma_from_memory(
+                                  LineNumberPragma* me,
+                                  LineNumberPragma_lexatom_t*  BufferMemoryBegin, 
+                                  size_t              BufferMemorySize,
+                                  LineNumberPragma_lexatom_t*  BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+inline bool LineNumberPragma_construct_all_but_buffer(LineNumberPragma* me, 
+                                                     bool                CallUserConstructorF);
+inline void LineNumberPragma_destruct(LineNumberPragma* me); 
+inline void LineNumberPragma_destruct_all_but_buffer(LineNumberPragma* me);
+inline void LineNumberPragma_all_but_buffer_resources_absent_mark(LineNumberPragma* me);
+
+inline void LineNumberPragma_MF_collect_user_memory(LineNumberPragma* me, 
+                                                   LineNumberPragma_lexatom_t** user_buffer_memory_p);
+inline bool LineNumberPragma_MF_resources_absent(LineNumberPragma* me);
+inline void LineNumberPragma_MF_resources_absent_mark(LineNumberPragma* me);
+
+
+extern      bool LineNumberPragma_user_constructor(LineNumberPragma*);
+extern      void LineNumberPragma_user_destructor(LineNumberPragma*);
+
+ 
+
+#endif /*  QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__STRUCT__CONSTRUCTOR */
+

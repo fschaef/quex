@@ -1,0 +1,38 @@
+/* -*- C++ -*- vim: set syntax=cpp: */
+#ifndef QUEX_INCLUDE_GUARD_Simple__BUFFER__ASSERTS
+#define QUEX_INCLUDE_GUARD_Simple__BUFFER__ASSERTS
+
+#ifndef QUEX_OPTION_ASSERTS
+
+#define Simple_BUFFER_ASSERT_INVARIANCE_SETUP(BI, ME)       /* empty */    
+#define Simple_BUFFER_ASSERT_INVARIANCE_VERIFY(BI, ME)      /* empty */    
+#define Simple_BUFFER_ASSERT_INVARIANCE_VERIFY_SAME(BI, ME) /* empty */    
+#define Simple_Buffer_assert_pointers_in_range(ME)          /* empty */
+#define Simple_Buffer_assert_consistency(ME)                /* empty */
+#define Simple_Buffer_member_functions_assert(ME)           /* empty */
+
+#else
+#include "Simple/lib/definitions"
+#include "Simple/lib/buffer/Buffer"
+
+
+
+inline void Simple_BUFFER_ASSERT_INVARIANCE_SETUP(Simple_BufferInvariance* bi, 
+                                                           Simple_Buffer*           me);
+inline void Simple_BUFFER_ASSERT_INVARIANCE_VERIFY(Simple_BufferInvariance* bi, 
+                                                            Simple_Buffer*           me);
+inline void Simple_BUFFER_ASSERT_INVARIANCE_VERIFY_SAME(Simple_BufferInvariance* bi, 
+                                                                 Simple_Buffer*           me);
+
+inline void Simple_Buffer_assert_pointers_in_range(const Simple_Buffer* B);                 
+inline void Simple_Buffer_assert_limit_codes_in_place(const Simple_Buffer* B);
+inline void Simple_Buffer_assert_consistency(const Simple_Buffer* B);                                            
+inline void Simple_Buffer_assert_no_lexatom_is_buffer_border(const Simple_lexatom_t* Begin, 
+                                                                      const Simple_lexatom_t* End);
+inline void Simple_Buffer_member_functions_assert(const Simple_Buffer* me);
+
+
+
+#endif
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__BUFFER__ASSERTS */

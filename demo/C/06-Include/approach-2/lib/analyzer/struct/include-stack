@@ -1,0 +1,52 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_Easy__ANALYZER__STRUCT__INCLUDE_STACK
+#define QUEX_INCLUDE_GUARD_Easy__ANALYZER__STRUCT__INCLUDE_STACK
+
+#include "approach-2/lib/definitions"
+
+ 
+
+/* The constructor 'core' function is implemented per analyzer.
+ * It's implementation happens inside the generated source file.             */
+
+
+ bool Easy_MF_include_push_file_name(struct Easy_tag*   me,
+                                                   const char*           Filename, 
+                                                   quex_Converter* converter);
+
+
+ bool Easy_MF_include_push_ByteLoader(
+                           struct Easy_tag*    me,
+                           const char*            InputName,
+                           quex_ByteLoader* byte_loader,
+                           quex_Converter*  converter);
+
+ bool Easy_MF_include_push_memory(
+                           struct Easy_tag*  me,
+                           const char*          InputName,
+                           Easy_lexatom_t*   BufferMemoryBegin, 
+                           size_t               BufferMemorySize,
+                           Easy_lexatom_t*   BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+ bool   Easy_MF_include_push_core(struct Easy_tag*       me,
+                                                const char*               InputNameP,
+                                                Easy_Buffer*        new_buffer,
+                                                Easy_LexatomLoader* new_filler);
+ bool   Easy_MF_include_pop(struct Easy_tag* me);
+ void   Easy_MF_include_stack_delete(struct Easy_tag* me);
+ bool   Easy_MF_include_detect_recursion(struct Easy_tag* me,
+                                                       const char*         InputName);
+
+extern bool        Easy_user_memento_pack(struct Easy_tag* me, 
+                                                const char*         InputName,
+                                                struct Easy_Memento_tag* memento);
+extern void        Easy_user_memento_unpack(struct Easy_tag* me, 
+                                                  struct Easy_Memento_tag* memento);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__ANALYZER__STRUCT__INCLUDE_STACK */

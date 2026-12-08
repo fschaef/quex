@@ -1,0 +1,38 @@
+/* -*- C++ -*- vim: set syntax=cpp: */
+#ifndef QUEX_INCLUDE_GUARD_LexerForC__BUFFER__ASSERTS
+#define QUEX_INCLUDE_GUARD_LexerForC__BUFFER__ASSERTS
+
+#ifndef QUEX_OPTION_ASSERTS
+
+#define LexerForC_BUFFER_ASSERT_INVARIANCE_SETUP(BI, ME)       /* empty */    
+#define LexerForC_BUFFER_ASSERT_INVARIANCE_VERIFY(BI, ME)      /* empty */    
+#define LexerForC_BUFFER_ASSERT_INVARIANCE_VERIFY_SAME(BI, ME) /* empty */    
+#define LexerForC_Buffer_assert_pointers_in_range(ME)          /* empty */
+#define LexerForC_Buffer_assert_consistency(ME)                /* empty */
+#define LexerForC_Buffer_member_functions_assert(ME)           /* empty */
+
+#else
+#include "lexical_analysis/lib/definitions"
+#include "lexical_analysis/lib/buffer/Buffer"
+
+
+
+ void LexerForC_BUFFER_ASSERT_INVARIANCE_SETUP(LexerForC_BufferInvariance* bi, 
+                                                           LexerForC_Buffer*           me);
+ void LexerForC_BUFFER_ASSERT_INVARIANCE_VERIFY(LexerForC_BufferInvariance* bi, 
+                                                            LexerForC_Buffer*           me);
+ void LexerForC_BUFFER_ASSERT_INVARIANCE_VERIFY_SAME(LexerForC_BufferInvariance* bi, 
+                                                                 LexerForC_Buffer*           me);
+
+ void LexerForC_Buffer_assert_pointers_in_range(const LexerForC_Buffer* B);                 
+ void LexerForC_Buffer_assert_limit_codes_in_place(const LexerForC_Buffer* B);
+ void LexerForC_Buffer_assert_consistency(const LexerForC_Buffer* B);                                            
+ void LexerForC_Buffer_assert_no_lexatom_is_buffer_border(const LexerForC_lexatom_t* Begin, 
+                                                                      const LexerForC_lexatom_t* End);
+ void LexerForC_Buffer_member_functions_assert(const LexerForC_Buffer* me);
+
+
+
+#endif
+
+#endif /* QUEX_INCLUDE_GUARD_LexerForC__BUFFER__ASSERTS */

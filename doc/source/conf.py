@@ -45,7 +45,7 @@ master_doc = 'main'
 
 # General information about the project.
 project   = 'Quex Lexical Analyzer Generator'
-copyright = '2005-2019, Frank-Rene Schaefer; Licensing of Documentation: Creative Commons BY-NC-ND.'
+copyright = '2005-2023, Frank-Rene Schaefer; Licensing of Documentation: Creative Commons BY-NC-ND.'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -206,3 +206,5 @@ latex_preamble = """
 
 # Numeric figure reference
 numfig = True
+
+bibtex_bibfiles="citations.bib"

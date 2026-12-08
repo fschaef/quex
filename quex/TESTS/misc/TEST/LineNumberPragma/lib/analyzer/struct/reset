@@ -1,0 +1,46 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ *
+ * Important:
+ *                  RESET != DESTRUCTOR + CONSTRUCTOR
+ *
+ * because DESTRUCTOR and CONSTRUCTOR may involve resource de-allocation and
+ * resource re-allocation. Reset, instead may work on existing resources.
+ *
+ * (C) 2005-2017 Frank-Rene Schaefer
+ *
+ * ABSOLUTELY NO WARRANTY                                                    */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__STRUCT__RESET
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__STRUCT__RESET
+
+#include "LineNumberPragma/lib/definitions"
+
+ 
+
+/* The constructor 'core' function is implemented per analyzer.
+ * It's implementation happens inside the generated source file.             */
+
+inline bool LineNumberPragma_MF_reset(LineNumberPragma* me);
+
+
+inline bool LineNumberPragma_MF_reset_file_name(LineNumberPragma*   me,
+                                               const char*           Filename, 
+                                               quex::Converter* converter);
+
+
+inline bool LineNumberPragma_MF_reset_ByteLoader(LineNumberPragma*    me,
+                                                quex::ByteLoader* byte_loader,
+                                                quex::Converter*  converter);
+
+inline bool LineNumberPragma_MF_reset_memory(LineNumberPragma* me,
+                                            LineNumberPragma_lexatom_t*  BufferMemoryBegin, 
+                                            size_t              BufferMemorySize,
+                                            LineNumberPragma_lexatom_t*  BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+inline bool LineNumberPragma_MF_reset_all_but_buffer(LineNumberPragma* me);
+extern      bool LineNumberPragma_user_reset(LineNumberPragma* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__STRUCT__RESET */

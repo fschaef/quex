@@ -1,0 +1,50 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef  QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__CONSTRUCTOR
+#define  QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__CONSTRUCTOR
+
+#include "Simple/lib/definitions"
+#include "Simple/lib/buffer/Buffer"
+
+ 
+
+
+inline void Simple_from_file_name(
+                                  Simple*     me,
+                                  const char*             Filename, 
+                                  quex::Converter*   converter);
+
+
+inline void Simple_from_ByteLoader(
+                                  Simple*     me,
+                                  quex::ByteLoader*  byte_loader,
+                                  quex::Converter*   converter);
+
+inline void Simple_from_memory(
+                                  Simple* me,
+                                  Simple_lexatom_t*  BufferMemoryBegin, 
+                                  size_t              BufferMemorySize,
+                                  Simple_lexatom_t*  BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+inline bool Simple_construct_all_but_buffer(Simple* me, 
+                                                     bool                CallUserConstructorF);
+inline void Simple_destruct(Simple* me); 
+inline void Simple_destruct_all_but_buffer(Simple* me);
+inline void Simple_all_but_buffer_resources_absent_mark(Simple* me);
+
+inline void Simple_MF_collect_user_memory(Simple* me, 
+                                                   Simple_lexatom_t** user_buffer_memory_p);
+inline bool Simple_MF_resources_absent(Simple* me);
+inline void Simple_MF_resources_absent_mark(Simple* me);
+
+
+extern      bool Simple_user_constructor(Simple*);
+extern      void Simple_user_destructor(Simple*);
+
+ 
+
+#endif /*  QUEX_INCLUDE_GUARD_Simple__ANALYZER__STRUCT__CONSTRUCTOR */
+

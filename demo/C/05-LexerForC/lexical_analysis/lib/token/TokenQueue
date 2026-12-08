@@ -1,0 +1,65 @@
+/* -*- C++ -*- vim: set syntax=cpp: 
+ * (C) 2004-2009 Frank-Rene Schaefer                               */
+#ifndef QUEX_INCLUDE_GUARD_LexerForC__TOKEN__TOKEN_QUEUE
+#define QUEX_INCLUDE_GUARD_LexerForC__TOKEN__TOKEN_QUEUE
+
+#include "lexical_analysis/lib/definitions"
+#include "lexical_analysis/lib/quex/asserts"
+#include "lexical_analysis/lib/quex/MemoryManager"
+#include "lexical_analysis/LexerForC-token.h"
+/* #include "lexical_analysis/LexerForC.h" */
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    struct LexerForC_tag* the_lexer;
+
+    struct LexerForC_Token_tag*   begin;
+    struct LexerForC_Token_tag*   read_iterator;    /* pointer to next token to be read          */
+    struct LexerForC_Token_tag*   write_iterator;   /* pointer to next token to be written       */
+    struct LexerForC_Token_tag*   end;
+
+} LexerForC_TokenQueue;
+
+ void             LexerForC_TokenQueue_reset(LexerForC_TokenQueue* me);
+ void             LexerForC_TokenQueue_init(LexerForC_TokenQueue* me, 
+                                                        struct LexerForC_Token_tag*       Memory, 
+                                                        struct LexerForC_Token_tag*       MemoryEnd); 
+ bool             LexerForC_TokenQueue_construct(LexerForC_TokenQueue* me, 
+                                                             struct LexerForC_tag*    lexer,
+                                                             const size_t           N);
+ struct LexerForC_Token_tag* LexerForC_TokenQueue_last_token(LexerForC_TokenQueue* me);
+
+ void             LexerForC_TokenQueue_resources_absent_mark(LexerForC_TokenQueue* me);
+ bool             LexerForC_TokenQueue_resources_absent(LexerForC_TokenQueue* me);
+ void             LexerForC_TokenQueue_destruct(LexerForC_TokenQueue* me);
+ void             LexerForC_TokenQueue_remainder_get(LexerForC_TokenQueue* me,
+                                                                 struct LexerForC_Token_tag**      begin,
+                                                                 struct LexerForC_Token_tag**      end);
+ void             LexerForC_TokenQueue_memory_get(LexerForC_TokenQueue* me,
+                                                              struct LexerForC_Token_tag**      memory,
+                                                              size_t*                n);
+ bool             LexerForC_TokenQueue_is_full(LexerForC_TokenQueue* me);
+ bool             LexerForC_TokenQueue_is_empty(LexerForC_TokenQueue* me);
+ void             LexerForC_TokenQueue_push(LexerForC_TokenQueue* me,
+                                                        LexerForC_token_id_t     Id);
+ void             LexerForC_TokenQueue_push_text(LexerForC_TokenQueue* me,
+                                                             LexerForC_token_id_t     Id,
+                                                             LexerForC_lexatom_t*     BeginP,
+                                                             LexerForC_lexatom_t*     EndP);
+ void             LexerForC_TokenQueue_push_repeated(LexerForC_TokenQueue* me,
+                                                                 LexerForC_token_id_t     Id,
+                                                                 size_t                 RepetitionN);
+ struct LexerForC_Token_tag* LexerForC_TokenQueue_pop(LexerForC_TokenQueue* me);
+ struct LexerForC_Token_tag* LexerForC_TokenQueue_begin(LexerForC_TokenQueue* me);
+ struct LexerForC_Token_tag* LexerForC_TokenQueue_back(LexerForC_TokenQueue* me);
+ size_t           LexerForC_TokenQueue_available_n(LexerForC_TokenQueue* me); 
+ void             LexerForC_TokenQueue_set_token_TERMINATION(LexerForC_TokenQueue* me);
+
+
+ bool             LexerForC_TokenQueue_assert_before_sending(LexerForC_TokenQueue* me);
+ bool             LexerForC_TokenQueue_assert_after_sending(LexerForC_TokenQueue* me);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LexerForC__TOKEN__TOKEN_QUEUE */

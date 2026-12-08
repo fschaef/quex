@@ -1,0 +1,50 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef  QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__STRUCT__CONSTRUCTOR
+#define  QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__STRUCT__CONSTRUCTOR
+
+#include "lexical_analysis/lib/definitions"
+#include "lexical_analysis/lib/buffer/Buffer"
+
+ 
+
+
+ void LexerForC_from_file_name(
+                                  struct LexerForC_tag*     me,
+                                  const char*             Filename, 
+                                  quex_Converter*   converter);
+
+
+ void LexerForC_from_ByteLoader(
+                                  struct LexerForC_tag*     me,
+                                  quex_ByteLoader*  byte_loader,
+                                  quex_Converter*   converter);
+
+ void LexerForC_from_memory(
+                                  struct LexerForC_tag* me,
+                                  LexerForC_lexatom_t*  BufferMemoryBegin, 
+                                  size_t              BufferMemorySize,
+                                  LexerForC_lexatom_t*  BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+ bool LexerForC_construct_all_but_buffer(struct LexerForC_tag* me, 
+                                                     bool                CallUserConstructorF);
+ void LexerForC_destruct(struct LexerForC_tag* me); 
+ void LexerForC_destruct_all_but_buffer(struct LexerForC_tag* me);
+ void LexerForC_all_but_buffer_resources_absent_mark(struct LexerForC_tag* me);
+
+ void LexerForC_MF_collect_user_memory(struct LexerForC_tag* me, 
+                                                   LexerForC_lexatom_t** user_buffer_memory_p);
+ bool LexerForC_MF_resources_absent(struct LexerForC_tag* me);
+ void LexerForC_MF_resources_absent_mark(struct LexerForC_tag* me);
+
+
+extern      bool LexerForC_user_constructor(struct LexerForC_tag*);
+extern      void LexerForC_user_destructor(struct LexerForC_tag*);
+
+ 
+
+#endif /*  QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__STRUCT__CONSTRUCTOR */
+

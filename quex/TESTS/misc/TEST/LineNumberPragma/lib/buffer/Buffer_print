@@ -1,0 +1,35 @@
+/* -*- C++ -*-  vim: set syntax=cpp:
+ *
+ * (C) 2008 Frank-Rene Schaefer */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__BUFFER_PRINT
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__BUFFER_PRINT
+
+#include "LineNumberPragma/lib/definitions"
+#include "LineNumberPragma/lib/quex/enums"
+#include "LineNumberPragma/lib/buffer/Buffer"
+#include "LineNumberPragma/lib/buffer/lexatoms/LexatomLoader"
+#include "LineNumberPragma/lib/buffer/asserts"
+
+
+
+inline void  
+LineNumberPragma_Buffer_print_content(LineNumberPragma_Buffer* buffer);
+
+inline void  
+LineNumberPragma_Buffer_print_content_detailed(LineNumberPragma_Buffer* buffer);
+
+inline void  
+LineNumberPragma_Buffer_print_content_core(const size_t   ElementSize, 
+                                     const uint8_t* Front,
+                                     const uint8_t* Back,
+                                     const uint8_t* ReadP,
+                                     const uint8_t* InputEnd,
+                                     bool           BordersF);
+
+inline void
+LineNumberPragma_Buffer_print_overflow_message(LineNumberPragma_Buffer* buffer); 
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__BUFFER_PRINT */

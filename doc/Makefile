@@ -78,7 +78,7 @@ qthelp:
 	@echo "To view the help file:"
 	@echo "# assistant -collectionFile build/qthelp/Quex.qhc"
 
-latex: somePictures
+latex: # somePictures
 	$(SPHINXBUILD) -b latex $(ALLSPHINXOPTS) build/latex
 	@echo
 	@echo "Build finished; the LaTeX files are in build/latex."

@@ -1,0 +1,36 @@
+/* vim: ft=c: 
+ * (C) Frank-Rene Schaefer */
+#ifndef  QUEX_INCLUDE_GUARD_LIB_QUEX__BYTE_LOADER__BYTE_LOADER_FILE
+#define  QUEX_INCLUDE_GUARD_LIB_QUEX__BYTE_LOADER__BYTE_LOADER_FILE
+
+#include "lexical_analysis/lib/quex/byte_loader/ByteLoader"
+
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+#include <stdio.h>
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    quex_ByteLoader base;
+
+    
+    
+
+    FILE*  input_handle;
+} quex_ByteLoader_FILE;
+
+extern quex_ByteLoader*    quex_ByteLoader_FILE_new(FILE* fh, bool BinaryModeF);
+extern quex_ByteLoader*    quex_ByteLoader_FILE_new_from_file_name(const char*);
+extern bool   quex_ByteLoader_FILE_construct(quex_ByteLoader_FILE* me, FILE* fh, 
+                                                       bool BinaryModeF);
+extern bool   quex_ByteLoader_FILE_construct_from_file_name(quex_ByteLoader_FILE* me, 
+                                                                      const char*                      FileName);
+
+
+
+#endif /*  QUEX_INCLUDE_GUARD_LIB_QUEX__BYTE_LOADER__BYTE_LOADER_FILE */

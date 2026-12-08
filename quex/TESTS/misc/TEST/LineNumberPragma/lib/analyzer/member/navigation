@@ -1,0 +1,21 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MEMBER__NAVIGATION
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MEMBER__NAVIGATION
+
+#include "LineNumberPragma/lib/definitions"
+
+
+
+/* Tell/Seek/Move on basis of character index */
+inline QUEX_TYPE_STREAM_POSITION  LineNumberPragma_MF_tell(LineNumberPragma* me);
+inline void    LineNumberPragma_MF_seek(LineNumberPragma* me, const QUEX_TYPE_STREAM_POSITION);
+inline void    LineNumberPragma_MF_seek_forward(LineNumberPragma*  me, ptrdiff_t);
+inline void    LineNumberPragma_MF_seek_backward(LineNumberPragma* me, ptrdiff_t);
+inline void    LineNumberPragma_MF_undo(LineNumberPragma* me);
+inline void    LineNumberPragma_MF_undo_n(LineNumberPragma* me, ptrdiff_t LexatomN);
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__ANALYZER__MEMBER__NAVIGATION */

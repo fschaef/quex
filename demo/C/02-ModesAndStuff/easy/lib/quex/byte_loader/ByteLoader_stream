@@ -1,0 +1,258 @@
+#ifndef  QUEX_INCLUDE_GUARD_LIB_QUEX__BYTE_LOADER__BYTE_LOADER_STREAM
+#define  QUEX_INCLUDE_GUARD_LIB_QUEX__BYTE_LOADER__BYTE_LOADER_STREAM
+#ifdef __cplusplus
+
+#include "easy/lib/quex/byte_loader/ByteLoader"
+
+#include <fstream>
+#include <sstream>
+
+
+
+template <class StreamT>
+class quex_ByteLoader_stream : public quex_ByteLoader {
+public:
+    quex_ByteLoader_stream(StreamT* sh,
+                                     bool                              BinaryModeF = false);
+    quex_ByteLoader_stream(const char*        FileName,
+                                     const std::locale* locale = nullptr);
+
+    StreamT*  input_handle;
+};
+
+template <class StreamT> inline quex_ByteLoader*
+quex_ByteLoader_stream_new(StreamT* sh, bool BinaryModeF = false);
+
+template <class charT> inline extern quex_ByteLoader*    
+quex_ByteLoader_stream_new_from_file_name(const char*        FileName,
+                                                    const std::locale* locale = nullptr);
+
+template <class StreamT> inline bool
+quex_ByteLoader_stream_construct(quex_ByteLoader_stream<StreamT>* me, 
+                                           StreamT* sh,
+                                           bool BinaryModeF = false);
+
+template <class StreamT> inline bool
+quex_ByteLoader_stream_construct_from_file_name(quex_ByteLoader_stream<StreamT>* me, 
+                                                          const char*                                     FileName,
+                                                          const std::locale*                              locale = nullptr);
+
+//_____________________________________________________________________________
+// TEMPLATE IMPLEMENTATION (inline functions done in header)
+//
+template <class StreamT> inline void                       quex_ByteLoader_stream_chunk_seek(quex_ByteLoader* me, 
+                                                                                                    QUEX_TYPE_STREAM_POSITION   Pos);
+template <class StreamT> inline size_t                     quex_ByteLoader_stream_chunk_load(quex_ByteLoader* me, 
+                                                                                                    void*                       buffer, 
+                                                                                                    const size_t                ByteChunkN, 
+                                                                                                    bool*                       end_of_stream_f);
+template <class StreamT> inline void                       quex_ByteLoader_stream_destruct(quex_ByteLoader* me);
+template <class StreamT> inline void                       quex_ByteLoader_stream_print_this(quex_ByteLoader* alter_ego);
+template <class StreamT> inline bool                       quex_ByteLoader_stream_compare_handle(const quex_ByteLoader* alter_ego_A, 
+                                                                                                               const quex_ByteLoader* alter_ego_B);
+
+template <class StreamT>  inline 
+quex_ByteLoader_stream<StreamT>::quex_ByteLoader_stream(StreamT* sh, 
+                                                                                 bool                              BinaryModeF /* = false */)
+{
+    (void)quex_ByteLoader_stream_construct(this, sh, BinaryModeF);
+}
+
+template <class StreamT>  inline 
+quex_ByteLoader_stream<StreamT>::quex_ByteLoader_stream(const char*        FileName,
+                                                                                 const std::locale* locale /* = nullptr */)
+{
+    (void)quex_ByteLoader_stream_construct_from_file_name<StreamT>(this, FileName, locale);
+}
+
+template <class StreamT> inline quex_ByteLoader*
+quex_ByteLoader_stream_new(StreamT* sh, bool BinaryModeF /* = false */)
+{
+    quex_ByteLoader_stream<StreamT>* me;
+
+    if( ! sh ) return (quex_ByteLoader*)0;
+
+    me = (quex_ByteLoader_stream<StreamT>*)quex_MemoryManager_allocate(sizeof(quex_ByteLoader_stream<StreamT>),
+                                                                        E_MemoryObjectType_BYTE_LOADER);
+
+    if( ! me ) {
+        return (quex_ByteLoader*)0;
+    } 
+    else if( ! quex_ByteLoader_stream_construct<StreamT>(me, sh, BinaryModeF) ) {
+        quex_MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
+        return (quex_ByteLoader*)0;
+    }
+    else {
+        me->ownership = E_Ownership_LEXER;
+        return me;
+    }
+}
+
+template <class charT> inline extern quex_ByteLoader*    
+quex_ByteLoader_stream_new_from_file_name(const char*        FileName,
+                                                    const std::locale* locale /* = nullptr */)
+{
+    typedef std::basic_ifstream<charT, std::char_traits<charT> > StreamT;
+
+    quex::ByteLoader_stream<StreamT>* me;                                                         
+
+    me = (quex_ByteLoader_stream<StreamT>*)quex_MemoryManager_allocate(sizeof(quex_ByteLoader_stream<StreamT>),
+                                                                                             E_MemoryObjectType_BYTE_LOADER);
+
+    if( ! me ) {
+        return (quex_ByteLoader*)0;
+    }
+    else if( ! quex_ByteLoader_stream_construct_from_file_name<StreamT>(me, FileName, locale) ) {
+        quex_MemoryManager_free(me, E_MemoryObjectType_BYTE_LOADER);
+        return (quex_ByteLoader*)0;
+    }
+    else {
+        me->ownership = E_Ownership_LEXER;
+        return me;
+    }
+}
+
+template <class StreamT> inline bool
+quex_ByteLoader_stream_construct_from_file_name(quex_ByteLoader_stream<StreamT>* me, 
+                                                          const char*                                FileName,
+                                                          const std::locale*                         locale /* = nullptr */)
+{
+    StreamT*  sh;
+    bool      binary_mode_f = true;
+    try {
+        sh = new StreamT();
+    }
+    catch (...) { /* '...' because the provided stream may be a wild one.     */
+        return false;
+    }
+    try {
+        if( locale ) {
+            sh->imbue(*locale);
+            binary_mode_f = false;
+        }
+        sh->open(FileName, std::ios_base::binary | std::ios::in);
+    }
+    catch (...) { /* '...' because the provided stream may be a wild one.     */
+        delete sh; /* 'sh' cannot be a pointer to a local/global variable !   */
+        return false;
+    }
+    return quex_ByteLoader_stream_construct<StreamT>(me, sh, binary_mode_f);
+}
+
+template <class StreamT>  inline bool
+quex_ByteLoader_stream_construct(quex_ByteLoader_stream<StreamT>* me, 
+                                           StreamT*                                    sh,
+                                           bool                                        BinaryModeF /* = false */)
+{
+    QUEX_TYPE_STREAM_POSITION chunk_position_zero = sh ? (QUEX_TYPE_STREAM_POSITION)sh->tellg() 
+                                                       : (QUEX_TYPE_STREAM_POSITION)0;
+
+    quex_ByteLoader_construct(me, BinaryModeF,
+                                         /* ChunkSizeInBytes */ sizeof(typename StreamT::char_type),
+                                         chunk_position_zero,
+                                         quex_ByteLoader_stream_chunk_seek<StreamT>,
+                                         quex_ByteLoader_stream_chunk_load<StreamT>,
+                                         quex_ByteLoader_stream_destruct<StreamT>,
+                                         quex_ByteLoader_stream_print_this<StreamT>,
+                                         quex_ByteLoader_stream_compare_handle<StreamT>);
+
+    if( ! sh )  { 
+        me->input_handle = nullptr; 
+        return false; 
+    }
+    else if( sh->fail() ) { 
+        me->input_handle = nullptr; 
+        delete sh; 
+        return false; 
+    }
+    else {
+        me->input_handle = sh;
+        return true;
+    }
+}
+
+template <class StreamT>  inline void
+quex_ByteLoader_stream_destruct(quex_ByteLoader* alter_ego)
+{
+    quex_ByteLoader_stream<StreamT>* me = (quex_ByteLoader_stream<StreamT>*)alter_ego;
+
+    if( me->input_handle ) {
+        delete me->input_handle;
+        me->input_handle = nullptr;
+    }
+}
+
+template <class StreamT>  inline void                      
+quex_ByteLoader_stream_chunk_seek(quex_ByteLoader*    alter_ego, 
+                                      QUEX_TYPE_STREAM_POSITION Pos) 
+{ 
+    quex_ByteLoader_stream<StreamT>*  me             = (quex_ByteLoader_stream<StreamT>*)alter_ego;
+    typename StreamT::pos_type                        target_chunk_i = (typename StreamT::pos_type)(Pos);
+
+    if( ! me->input_handle ) { return; }
+    try {
+        me->input_handle->clear();          /* Clear any iostate flag. */
+        (void)me->input_handle->seekg(target_chunk_i);
+    }
+    catch (...) {
+    }
+}
+
+template <class StreamT>  inline size_t  
+quex_ByteLoader_stream_chunk_load(quex_ByteLoader*  alter_ego, 
+                                      void*        buffer, 
+                                      const size_t ByteChunkN, 
+                                      bool*        end_of_stream_f) 
+{ 
+    quex_ByteLoader_stream<StreamT>* me = (quex_ByteLoader_stream<StreamT>*)alter_ego;
+
+    if( ! me->input_handle ) { *end_of_stream_f = 0; return 0; }
+
+    if( ! ByteChunkN ) return (size_t)0;
+
+    try {
+        me->input_handle->read((typename StreamT::char_type*)buffer, (std::streamsize)(ByteChunkN)); 
+    }
+    catch (...) {
+        return (size_t)0;
+    }
+
+    *end_of_stream_f = me->input_handle->eof();
+
+    try {
+        return (size_t)(me->input_handle->gcount());
+    }
+    catch (...) {
+        return (size_t)0;
+    }
+}
+
+template <class StreamT> inline  bool  
+quex_ByteLoader_stream_compare_handle(const quex_ByteLoader* alter_ego_A, 
+                                                const quex_ByteLoader* alter_ego_B) 
+/* RETURNS: true  -- if A and B point to the same StreamType object.
+ *          false -- else.                                                   */
+{ 
+    const quex_ByteLoader_stream<StreamT>* A = (quex_ByteLoader_stream<StreamT>*)(alter_ego_A);
+    const quex_ByteLoader_stream<StreamT>* B = (quex_ByteLoader_stream<StreamT>*)(alter_ego_B);
+
+    return A->input_handle == B->input_handle;
+}
+
+template <class StreamT> inline void
+quex_ByteLoader_stream_print_this(quex_ByteLoader* alter_ego)
+{
+    quex_ByteLoader_stream<StreamT>*  me = (quex_ByteLoader_stream<StreamT>*)alter_ego;
+    (void)alter_ego;
+
+    QUEX_DEBUG_PRINT("        type:             istream;\n");
+    QUEX_DEBUG_PRINT1("        stream:           ((%p));\n", (const void*)me->input_handle);
+    if( me->input_handle ) {
+        QUEX_DEBUG_PRINT1("        end_of_stream:    %s;\n", E_Boolean_NAME(me->input_handle->eof()));
+    }
+}
+
+
+
+#endif /* __cplusplus                           */
+#endif /*  QUEX_INCLUDE_GUARD_LIB_QUEX__BYTE_LOADER__BYTE_LOADER_STREAM */

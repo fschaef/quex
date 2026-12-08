@@ -1,0 +1,63 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2016 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY                                                    */
+#ifndef QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__MEMBER__MISC
+#define QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__MEMBER__MISC
+
+#include "lexical_analysis/lib/definitions"
+
+
+
+ void        LexerForC_MF_error_code_clear(struct LexerForC_tag* me);
+ void        LexerForC_MF_error_code_clear_this(struct LexerForC_tag* me, E_Error ErrorCode);
+ bool        LexerForC_MF_error_code_is_void(struct LexerForC_tag* me);
+ void        LexerForC_MF_error_code_set_void(struct LexerForC_tag* me);
+ void        LexerForC_MF_error_code_set_if_first(struct LexerForC_tag* me, E_Error ErrorCode);
+
+/* Activate/deactivate byte order reversion (big-/little-endian) */
+ bool        LexerForC_MF_byte_order_reversion(struct LexerForC_tag* me);
+ void        LexerForC_MF_byte_order_reversion_set(struct LexerForC_tag* me,
+                                                            bool                Value);
+/* Version information */
+ const char* LexerForC_MF_version(struct LexerForC_tag* me); 
+
+ struct LexerForC_Token_tag*  LexerForC_MF_token_p(struct LexerForC_tag* me);
+ void              LexerForC_MF_send(struct LexerForC_tag* me, 
+                                                 LexerForC_token_id_t  Id);
+ void              LexerForC_MF_send_n(struct LexerForC_tag* me, 
+                                                   LexerForC_token_id_t  Id, 
+                                                   size_t              RepetitionN);
+ void              LexerForC_MF_send_text(struct LexerForC_tag* me, 
+                                                      LexerForC_token_id_t  Id,
+                                                      LexerForC_lexatom_t*  BeginP, 
+                                                      LexerForC_lexatom_t*  EndP);
+ void              LexerForC_MF_send_string(struct LexerForC_tag* me,
+                                                        LexerForC_token_id_t  Id,
+                                                        LexerForC_lexatom_t*  ZeroTerminatedString);
+
+ const char*
+                 LexerForC_MF_input_name(struct LexerForC_tag* me);
+ bool LexerForC_MF_input_name_set(struct LexerForC_tag* me, 
+                                              const char*         InputNameP);
+/* Print */
+ void    LexerForC_MF_print_this(struct LexerForC_tag* me);
+extern      void    LexerForC_user_print(struct LexerForC_tag* me);
+
+
+ size_t LexerForC_MF_line_number(const struct LexerForC_tag* me);
+ size_t LexerForC_MF_line_number_at_begin(const struct LexerForC_tag* me);
+ size_t LexerForC_MF_line_number_at_end(const struct LexerForC_tag* me);
+ void   LexerForC_MF_line_number_set(struct LexerForC_tag* me, size_t Y);
+
+
+ size_t LexerForC_MF_column_number(const struct LexerForC_tag* me);
+ size_t LexerForC_MF_column_number_at_begin(const struct LexerForC_tag* me);
+ size_t LexerForC_MF_column_number_at_end(const struct LexerForC_tag* me);
+ void   LexerForC_MF_column_number_set(struct LexerForC_tag* me, size_t X);
+
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__MEMBER__MISC */
+

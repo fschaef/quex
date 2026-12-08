@@ -1,0 +1,48 @@
+/* -*- C++ -*-   vim: set syntax=cpp:
+ * (C) Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY                      */
+#ifndef QUEX_INCLUDE_GUARD_Easy__DECLARATIONS
+#define QUEX_INCLUDE_GUARD_Easy__DECLARATIONS
+
+/* NOT: "#include "easy/lib/lexeme"
+ *
+ * Lexemes 'live' in the namespace of the token class. The token class 
+ * determines when the converters and helpers need to be included.            */
+
+#include "easy/lib/analyzer/asserts"
+
+#include "easy/lib/definitions"
+
+
+extern Easy_lexatom_t Easy_LexemeNull;
+
+
+#include "easy/lib/quex/StrangeStream"
+
+#include "easy/Easy-token.h"
+#include "easy/lib/token/TokenQueue"
+#include "easy/lib/token/receiving"
+
+#include "easy/lib/analyzer/member/misc"
+#include "easy/lib/analyzer/member/navigation"
+#include "easy/lib/analyzer/member/mode-handling"
+
+#include "easy/lib/analyzer/struct/constructor"
+#include "easy/lib/analyzer/struct/include-stack"
+#include "easy/lib/analyzer/struct/reset"
+
+#include "easy/lib/buffer/Buffer"
+#include "easy/lib/buffer/lexatoms/LexatomLoader"
+
+#include "easy/lib/analyzer/Mode"
+
+#include "easy/lib/analyzer/Counter"
+#include "easy/lib/lexeme/basics"
+
+#include "easy/lib/quex/MemoryManager"
+#include "easy/lib/quex/byte_loader/ByteLoader"
+#include "easy/lib/quex/byte_loader/ByteLoader_FILE"
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__DECLARATIONS */

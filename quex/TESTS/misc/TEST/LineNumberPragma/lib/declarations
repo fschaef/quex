@@ -1,0 +1,48 @@
+/* -*- C++ -*-   vim: set syntax=cpp:
+ * (C) Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY                      */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__DECLARATIONS
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__DECLARATIONS
+
+/* NOT: "#include "LineNumberPragma/lib/lexeme"
+ *
+ * Lexemes 'live' in the namespace of the token class. The token class 
+ * determines when the converters and helpers need to be included.            */
+
+#include "LineNumberPragma/lib/analyzer/asserts"
+
+#include "LineNumberPragma/lib/definitions"
+
+
+extern LineNumberPragma_lexatom_t LineNumberPragma_LexemeNull;
+
+
+#include "LineNumberPragma/lib/quex/StrangeStream"
+
+#include "LineNumberPragma/LineNumberPragma-token"
+#include "LineNumberPragma/lib/token/TokenQueue"
+#include "LineNumberPragma/lib/token/receiving"
+
+#include "LineNumberPragma/lib/analyzer/member/misc"
+#include "LineNumberPragma/lib/analyzer/member/navigation"
+#include "LineNumberPragma/lib/analyzer/member/mode-handling"
+
+#include "LineNumberPragma/lib/analyzer/struct/constructor"
+#include "LineNumberPragma/lib/analyzer/struct/include-stack"
+#include "LineNumberPragma/lib/analyzer/struct/reset"
+
+#include "LineNumberPragma/lib/buffer/Buffer"
+#include "LineNumberPragma/lib/buffer/lexatoms/LexatomLoader"
+
+#include "LineNumberPragma/lib/analyzer/Mode"
+
+#include "LineNumberPragma/lib/analyzer/Counter"
+#include "LineNumberPragma/lib/lexeme/basics"
+
+#include "LineNumberPragma/lib/quex/MemoryManager"
+#include "LineNumberPragma/lib/quex/byte_loader/ByteLoader"
+#include "LineNumberPragma/lib/quex/byte_loader/ByteLoader_FILE"
+#include "LineNumberPragma/lib/quex/byte_loader/ByteLoader_stream"
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__DECLARATIONS */

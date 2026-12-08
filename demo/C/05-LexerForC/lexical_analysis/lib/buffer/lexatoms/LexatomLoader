@@ -1,0 +1,138 @@
+/* -*- C++ -*- vim: set syntax=cpp: */
+#ifndef  QUEX_INCLUDE_GUARD_LexerForC__BUFFER__LEXATOMS__LEXATOM_LOADER
+#define  QUEX_INCLUDE_GUARD_LexerForC__BUFFER__LEXATOMS__LEXATOM_LOADER
+
+#include "lexical_analysis/lib/definitions"
+#include "lexical_analysis/lib/buffer/Buffer"
+#include "lexical_analysis/lib/quex/byte_loader/ByteLoader"
+#include "lexical_analysis/lib/quex/standard_functions"
+
+
+
+struct quex_Converter_tag;
+struct LexerForC_Buffer_tag;
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LexerForC_LexatomLoader_tag {
+    ptrdiff_t  (*load)(struct LexerForC_LexatomLoader_tag*  me, 
+                       LexerForC_lexatom_t*                    LexatomBufferBeginP, 
+                       const ptrdiff_t                       LexatomBufferSize,
+                       QUEX_TYPE_STREAM_POSITION             LexatomIndexBegin,
+                       bool*                                 end_of_stream_f,
+                       bool*                                 encoding_error_f);
+    void       (*destruct)(struct LexerForC_LexatomLoader_tag*);         
+
+    /* -- byte order (i.e little- vs. big-endian) reversion: enable/disable
+     *    the reversion of byte order.    
+     *                                                                       */
+    bool                      _byte_order_reversion_active_f;
+
+    QUEX_TYPE_STREAM_POSITION lexatom_index_next_to_fill;
+
+    /* Byte number per lexatom. If != -1 => there is a linear relationship
+     *                            between lexatom position and lexatom
+     *                            index.                                     */
+    ptrdiff_t                 byte_n_per_lexatom;
+
+    /* This is the interface that the buffer sees of the buffer filler. Its
+     * task is to coordinate the filling of buffer content from a stream in the
+     * background. Some fillers may convert lexatoms or filter.  All fillers
+     * must provide functions for the following pointers. The pointers are set
+     * with the function
+     *
+     *              LexatomLoader_setup(...) 
+     *
+     * which shall be called in any '_construct' function of a filler. Note,
+     * that filler types shall inherit this class. This means, that the first
+     * element of the derived struct is to be of this type and best called
+     * 'base'.  For example, please, consider the 'plain' and 'converter'
+     * implementations in the correspondent sub directories.                 */
+    quex_ByteLoader*    byte_loader;
+
+    /* -- 'Tell': Character index of the next lexatom to be loaded into
+     *            the buffer, when 'derived.load()' is called.
+     *                                                                       */
+
+    /* -- 'Stomach Byte Number': is the number of bytes that have been read
+     *                           from the stream but not yet converted.      
+     *                                                                       */
+    /* -- 'Clear': Undo any internal state-dependency. Conversion or what-
+     *             soever starts from a clean page.   
+     *                                                                       */
+    ptrdiff_t   (*stomach_byte_n)(struct LexerForC_LexatomLoader_tag*);
+    void        (*stomach_clear)(struct LexerForC_LexatomLoader_tag*);       
+                                                                             
+    struct {
+        /* PASSIVE API: Lexical analyzer requests LexatomLoader to fill its
+         *              buffer.                                              */
+
+        /* -- 'Read' reads N lexatoms from a stream into a buffer 
+         * (independent of their size)                                       */
+        size_t      (*load_lexatoms)(struct LexerForC_LexatomLoader_tag*,
+                                     LexerForC_lexatom_t*   memory, 
+                                     const size_t         N,
+                                     bool*                end_of_stream_f,
+                                     bool*                encoding_error_f);
+
+        /* ACTIVE: User fills the buffer manually                                
+         *
+         * To be implemented by the derived class ...                        */
+        void        (*fill_prepare)(struct LexerForC_LexatomLoader_tag*  me,
+                                    LexerForC_Buffer*                    buffer,
+                                    void**                                begin_p,
+                                    const void**                          end_p);
+        ptrdiff_t   (*fill_finish)(struct LexerForC_LexatomLoader_tag* me,
+                                   LexerForC_lexatom_t*                   BeginP,
+                                   const LexerForC_lexatom_t*             EndP,
+                                   const void*                         FilledEndP);
+        void        (*get_fill_boundaries)(struct LexerForC_LexatomLoader_tag*  alter_ego,
+                                           LexerForC_Buffer*                    buffer,
+                                           void**                                begin_p, 
+                                           const void**                          end_p);
+
+        void        (*print_this)(struct LexerForC_LexatomLoader_tag*  alter_ego);
+
+        void        (*destruct)(struct LexerForC_LexatomLoader_tag*);
+
+    } derived;
+} LexerForC_LexatomLoader;
+
+ LexerForC_LexatomLoader*
+LexerForC_LexatomLoader_new(quex_ByteLoader*      byte_loader, 
+                             struct quex_Converter_tag* converter);
+
+ void    
+LexerForC_LexatomLoader_setup(LexerForC_LexatomLoader*   me,
+                               size_t       (*load_lexatoms)(LexerForC_LexatomLoader*,
+                                                             LexerForC_lexatom_t*, 
+                                                             const size_t, bool*, bool*),
+                               ptrdiff_t    (*stomach_byte_n)(LexerForC_LexatomLoader*),
+                               void         (*stomach_clear)(LexerForC_LexatomLoader*),
+                               void         (*destruct_self)(LexerForC_LexatomLoader*),
+                               void         (*derived_fill_prepare)(LexerForC_LexatomLoader* me,
+                                                                    LexerForC_Buffer*        buffer,
+                                                                    void**                    begin_p,
+                                                                    const void**              end_p),
+                               ptrdiff_t    (*derived_fill_finish)(LexerForC_LexatomLoader*   me,
+                                                                   LexerForC_lexatom_t*       BeginP,
+                                                                   const LexerForC_lexatom_t* EndP,
+                                                                   const void*                FilledEndP),
+                               void         (*derived_get_fill_boundaries)(LexerForC_LexatomLoader* alter_ego,
+                                                                           LexerForC_Buffer*        buffer,
+                                                                           void**                    begin_p, 
+                                                                           const void**              end_p),
+                               void         (*derived_print_this)(LexerForC_LexatomLoader*  alter_ego),
+                               quex_ByteLoader*  byte_loader, 
+                               ptrdiff_t                    ByteNPerCharacter);
+
+ bool       
+    LexerForC_LexatomLoader_lexatom_index_reset(LexerForC_LexatomLoader* me);
+
+ void       
+    LexerForC_LexatomLoader_print_this(LexerForC_LexatomLoader* me);
+
+
+
+#include "lexical_analysis/lib/buffer/lexatoms/LexatomLoader_Converter"
+#include "lexical_analysis/lib/buffer/lexatoms/LexatomLoader_Plain"
+
+#endif /* QUEX_INCLUDE_GUARD_LexerForC__BUFFER__BUFFERFILLER */

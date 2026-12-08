@@ -1,0 +1,38 @@
+/* -*- C++ -*- vim: set syntax=cpp: */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__ASSERTS
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__ASSERTS
+
+#ifndef QUEX_OPTION_ASSERTS
+
+#define LineNumberPragma_BUFFER_ASSERT_INVARIANCE_SETUP(BI, ME)       /* empty */    
+#define LineNumberPragma_BUFFER_ASSERT_INVARIANCE_VERIFY(BI, ME)      /* empty */    
+#define LineNumberPragma_BUFFER_ASSERT_INVARIANCE_VERIFY_SAME(BI, ME) /* empty */    
+#define LineNumberPragma_Buffer_assert_pointers_in_range(ME)          /* empty */
+#define LineNumberPragma_Buffer_assert_consistency(ME)                /* empty */
+#define LineNumberPragma_Buffer_member_functions_assert(ME)           /* empty */
+
+#else
+#include "LineNumberPragma/lib/definitions"
+#include "LineNumberPragma/lib/buffer/Buffer"
+
+
+
+inline void LineNumberPragma_BUFFER_ASSERT_INVARIANCE_SETUP(LineNumberPragma_BufferInvariance* bi, 
+                                                           LineNumberPragma_Buffer*           me);
+inline void LineNumberPragma_BUFFER_ASSERT_INVARIANCE_VERIFY(LineNumberPragma_BufferInvariance* bi, 
+                                                            LineNumberPragma_Buffer*           me);
+inline void LineNumberPragma_BUFFER_ASSERT_INVARIANCE_VERIFY_SAME(LineNumberPragma_BufferInvariance* bi, 
+                                                                 LineNumberPragma_Buffer*           me);
+
+inline void LineNumberPragma_Buffer_assert_pointers_in_range(const LineNumberPragma_Buffer* B);                 
+inline void LineNumberPragma_Buffer_assert_limit_codes_in_place(const LineNumberPragma_Buffer* B);
+inline void LineNumberPragma_Buffer_assert_consistency(const LineNumberPragma_Buffer* B);                                            
+inline void LineNumberPragma_Buffer_assert_no_lexatom_is_buffer_border(const LineNumberPragma_lexatom_t* Begin, 
+                                                                      const LineNumberPragma_lexatom_t* End);
+inline void LineNumberPragma_Buffer_member_functions_assert(const LineNumberPragma_Buffer* me);
+
+
+
+#endif
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__ASSERTS */

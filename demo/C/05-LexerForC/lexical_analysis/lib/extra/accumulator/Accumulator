@@ -1,0 +1,104 @@
+/* -*- C++ -*-  vim:set syntax=cpp: 
+ *
+ * (C) 2004-2009 Frank-Rene Schaefer
+ *
+ * QUEX_INCLUDE_GUARD_LexerForC__ANALYZER__ACCUMULATOR may be undefined in case
+ *    that multiple lexical analyzers are used. Then, the name of the
+ *    LexerForC_Accumulator must be different.                               */
+#ifndef QUEX_INCLUDE_GUARD_LexerForC__EXTRA__ACCUMULATOR__ACCUMULATOR
+#define QUEX_INCLUDE_GUARD_LexerForC__EXTRA__ACCUMULATOR__ACCUMULATOR
+
+/* Initial size of memory to hold accumulated text.                           */
+#if   defined(QUEX_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT)
+#   define QUEX_LexerForC_SETTING_ACCUMULATOR_INITIAL_SIZE QUEX_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT
+#elif defined(QUEX_LexerForC_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT)
+#   define QUEX_LexerForC_SETTING_ACCUMULATOR_INITIAL_SIZE QUEX_LexerForC_SETTING_ACCUMULATOR_INITIAL_SIZE_EXT
+#else
+#   define QUEX_LexerForC_SETTING_ACCUMULATOR_INITIAL_SIZE 256
+#endif
+
+/* Granularity of memory allocation:
+ * Upon overload: new memory's size = current memory's size * (1 + factor)    */
+#if   defined(QUEX_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT)
+#   define QUEX_LexerForC_SETTING_ACCUMULATOR_GRANULARITY_FACTOR QUEX_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT
+#elif defined(QUEX_LexerForC_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT)
+#   define QUEX_LexerForC_SETTING_ACCUMULATOR_GRANULARITY_FACTOR QUEX_LexerForC_SETTING_ACCUMULATOR_GRANULARITY_FACTOR_EXT
+#else
+#   define QUEX_LexerForC_SETTING_ACCUMULATOR_GRANULARITY_FACTOR 0.8
+#endif
+
+#include "lexical_analysis/lib/definitions"
+
+
+
+
+struct LexerForC_tag;   
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LexerForC_Accumulator_tag {
+
+
+       size_t  _begin_line;
+     size_t  _begin_column;
+
+    struct { 
+        LexerForC_lexatom_t* begin;
+        LexerForC_lexatom_t* end;
+        LexerForC_lexatom_t* memory_end;
+    }                   text;
+    struct LexerForC_tag* the_lexer;     
+
+
+
+    void   (*destruct)(struct LexerForC_Accumulator_tag* me);
+    void   (*clear)(struct LexerForC_Accumulator_tag* me);
+    void   (*add)(struct LexerForC_Accumulator_tag*  me,
+                  const LexerForC_lexatom_t*            Begin, 
+                  const LexerForC_lexatom_t*            End);
+    void   (*add_character)(struct LexerForC_Accumulator_tag* me,
+                            const LexerForC_lexatom_t            Character);
+
+    bool   (*extend)(struct LexerForC_Accumulator_tag* me, 
+                     size_t                             MinAddSize);
+    bool   (*flush)(struct LexerForC_Accumulator_tag* me, 
+                    LexerForC_token_id_t                 TokenID);
+    void   (*print_this)(struct LexerForC_Accumulator_tag* me);
+
+} LexerForC_Accumulator;
+
+ bool
+LexerForC_Accumulator_construct(LexerForC_Accumulator*, struct LexerForC_tag*);
+
+ void
+LexerForC_Accumulator_destruct(LexerForC_Accumulator* me);
+                      
+ void      
+LexerForC_Accumulator__clear(LexerForC_Accumulator* me);
+                      
+ void      
+LexerForC_Accumulator__add(LexerForC_Accumulator*  me,
+                            const LexerForC_lexatom_t* Begin, 
+                            const LexerForC_lexatom_t* End);
+                      
+ void      
+LexerForC_Accumulator__add_character(LexerForC_Accumulator*  me,
+                                      const LexerForC_lexatom_t  Character);
+
+ bool
+LexerForC_Accumulator__flush(LexerForC_Accumulator*   me,
+                              const LexerForC_token_id_t  TokenID);
+                      
+ void
+LexerForC_Accumulator_resources_absent_mark(LexerForC_Accumulator* me);
+
+ bool
+LexerForC_Accumulator_resources_absent(LexerForC_Accumulator* me);
+
+ bool
+LexerForC_Accumulator_init_memory(LexerForC_Accumulator*   me);
+
+ void      
+LexerForC_Accumulator_print_this(LexerForC_Accumulator* me);
+                      
+
+
+
+#endif /*  QUEX_INCLUDE_GUARD_LexerForC__EXTRA__ACCUMULATOR__ACCUMULATOR */

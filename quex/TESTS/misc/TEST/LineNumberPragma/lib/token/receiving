@@ -1,0 +1,29 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_LineNumberPragma__TOKEN__RECEIVING
+#define QUEX_INCLUDE_GUARD_LineNumberPragma__TOKEN__RECEIVING
+
+#include "LineNumberPragma/lib/definitions"
+
+
+
+inline bool
+LineNumberPragma_MF_run(LineNumberPragma* me, 
+                  bool                (*callback_on_token)(LineNumberPragma_Token*),
+                  bool                ErrorPrintF);
+
+inline  void
+LineNumberPragma_MF_receive(LineNumberPragma* me, 
+                      LineNumberPragma_Token**   token_pp);
+
+inline LineNumberPragma_Token*
+LineNumberPragma_receive_from_chunk(LineNumberPragma*  me, 
+                              bool                 EndOfChunkF,
+                              LineNumberPragma_token_id_t   StreamTerminatingTokenId);
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_LineNumberPragma__TOKEN__RECEIVING */
+

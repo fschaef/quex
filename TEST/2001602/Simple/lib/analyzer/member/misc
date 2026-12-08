@@ -1,0 +1,63 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2016 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY                                                    */
+#ifndef QUEX_INCLUDE_GUARD_Simple__ANALYZER__MEMBER__MISC
+#define QUEX_INCLUDE_GUARD_Simple__ANALYZER__MEMBER__MISC
+
+#include "Simple/lib/definitions"
+
+
+
+inline void        Simple_MF_error_code_clear(Simple* me);
+inline void        Simple_MF_error_code_clear_this(Simple* me, E_Error ErrorCode);
+inline bool        Simple_MF_error_code_is_void(Simple* me);
+inline void        Simple_MF_error_code_set_void(Simple* me);
+inline void        Simple_MF_error_code_set_if_first(Simple* me, E_Error ErrorCode);
+
+/* Activate/deactivate byte order reversion (big-/little-endian) */
+inline bool        Simple_MF_byte_order_reversion(Simple* me);
+inline void        Simple_MF_byte_order_reversion_set(Simple* me,
+                                                            bool                Value);
+/* Version information */
+inline const char* Simple_MF_version(Simple* me); 
+
+inline Simple_Token*  Simple_MF_token_p(Simple* me);
+inline void              Simple_MF_send(Simple* me, 
+                                                 Simple_token_id_t  Id);
+inline void              Simple_MF_send_n(Simple* me, 
+                                                   Simple_token_id_t  Id, 
+                                                   size_t              RepetitionN);
+inline void              Simple_MF_send_text(Simple* me, 
+                                                      Simple_token_id_t  Id,
+                                                      Simple_lexatom_t*  BeginP, 
+                                                      Simple_lexatom_t*  EndP);
+inline void              Simple_MF_send_string(Simple* me,
+                                                        Simple_token_id_t  Id,
+                                                        Simple_lexatom_t*  ZeroTerminatedString);
+
+inline const char*
+                 Simple_MF_input_name(Simple* me);
+inline bool Simple_MF_input_name_set(Simple* me, 
+                                              const char*         InputNameP);
+/* Print */
+inline void    Simple_MF_print_this(Simple* me);
+extern      void    Simple_user_print(Simple* me);
+
+
+inline size_t Simple_MF_line_number(const Simple* me);
+inline size_t Simple_MF_line_number_at_begin(const Simple* me);
+inline size_t Simple_MF_line_number_at_end(const Simple* me);
+inline void   Simple_MF_line_number_set(Simple* me, size_t Y);
+
+
+inline size_t Simple_MF_column_number(const Simple* me);
+inline size_t Simple_MF_column_number_at_begin(const Simple* me);
+inline size_t Simple_MF_column_number_at_end(const Simple* me);
+inline void   Simple_MF_column_number_set(Simple* me, size_t X);
+
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Simple__ANALYZER__MEMBER__MISC */
+

@@ -1,0 +1,56 @@
+/* -*- C++ -*- vim: set syntax=cpp: 
+ * (C) 2009 Frank-Rene Schaefer
+ * NO WARRANTY */
+#ifndef  QUEX_INCLUDE_GUARD_LIB_QUEX__CONVERTER__ICU__CONVERTER_ICU
+#define  QUEX_INCLUDE_GUARD_LIB_QUEX__CONVERTER__ICU__CONVERTER_ICU
+
+#include "Simple/lib/quex/converter/Converter"
+#include "Simple/lib/quex/converter/icu/special_headers.h"
+
+#if  defined(QUEX_Simple_SETTING_ICU_PIVOT_BUFFER_SIZE_EXT)
+#    define QUEX_Simple_SETTING_ICU_PIVOT_BUFFER_SIZE  QUEX_Simple_SETTING_ICU_PIVOT_BUFFER_SIZE_EXT
+#else
+#    define QUEX_Simple_SETTING_ICU_PIVOT_BUFFER_SIZE                               (64)
+#endif
+
+namespace quex {
+
+class Converter_ICU QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT : public Converter {
+public:
+ 
+
+    Converter_ICU(size_t LexatomSize_bit, const char* FromEncoding, const char* ToEncoding);
+    Converter_ICU(size_t LexatomSize_bit, E_ByteOrderMark);
+
+
+    UConverter*  from_handle;
+    UConverter*  to_handle;
+    UErrorCode   status;
+
+    UBool        reset_upon_next_conversion_f;
+
+    struct {
+        UChar    buffer[QUEX_Simple_SETTING_ICU_PIVOT_BUFFER_SIZE];
+        UChar*   source;
+        UChar*   target;
+    } pivot;
+
+};
+
+extern quex::Converter* 
+Converter_ICU_new(size_t      LexatomSize_bit, 
+                                 const char* FromEncoding, 
+                                 const char* ToEncoding);
+extern bool 
+Converter_ICU_construct(quex::Converter_ICU* me, 
+                                       size_t                         LexatomSize_bit, 
+                                       const char*                    FromEncoding, 
+                                       const char*                    ToEncoding);
+extern bool
+Converter_ICU_construct_from_BOM(quex::Converter_ICU* me, 
+                                                size_t                           LexatomSize_bit, 
+                                                E_ByteOrderMark                  BomId);
+
+} /* close quex */
+
+#endif /*  QUEX_INCLUDE_GUARD_LIB_QUEX__CONVERTER__ICU__CONVERTER_ICU */

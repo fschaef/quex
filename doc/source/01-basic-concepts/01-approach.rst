@@ -1,7 +1,7 @@
 ..
   Documentation for Quex; http://quex.sourceforge.net
   Documentation License: Creative Commons BY-NC-ND
-  (C) 2005-2019 Frank-Rene Schaefer; 
+  (C) 2005-2023 Frank-Rene Schaefer; 
 ..
 
 .. _sec:basic-concepts-approach:
@@ -11,14 +11,17 @@ Lexical Analysis
 
 .. General concept of lexical analysis.
 
-Lexical analysis :cite:`Hanks2013lexical` relates *structure* to *meaning*.
-Structures as input to lexical analysis consist of distinguishable signalling
-elements. Cave paintings used pictures of creatures and tools as signalling
-elements. In Scripts letters play the role as signalling elements. The
-signalling elements of DNA are the nucleotide basis Adenin, Guanin, Cytosin,
-Thymin, and Uracil (A, G, C, T, and U).  Lexical analysis is the
-first step in the process of interpretation.  It detects signalling
-elements in structures and associates them with atomic chunks of meaning.
+In Layman's terms, lexical analysis breaks down a structure 
+(like a sentence or a DNA strand) into its basic parts to understand 
+its meaning. More precisely, lexical analysis :cite:`Hanks2013lexical` 
+relates *structure* to *meaning*.  Structures as input to lexical analysis 
+consist of distinguishable signalling elements. Cave paintings used pictures 
+of creatures and tools as signalling elements. In Scripts letters play the role 
+as signalling elements. The signalling elements of DNA are the nucleotide basis 
+Adenin, Guanin, Cytosin, Thymin, and Uracil (A, G, C, T, and U).  Lexical 
+analysis is the first step in the interpretation process. It detects signalling 
+elements in structures, then associates them with discrete chunks of meaning.
+
 
 .. list-table:: 
 
@@ -42,38 +45,43 @@ elements in structures and associates them with atomic chunks of meaning.
 
 *Information* is what informs :cite:`wiki:Information`. It contains knowledge,
 to be observed by a conscious observer, or data to be processed.  The
-information content, i.e. the entropy :cite:`Shannon1951`, is only
-different from zero, if it is present at its author and lacks at its
-reader. *Knowledge*, in contrast to information, is not zero if it is
-present in both, author and reader.  Information is the difference between
-the knowledge divulged by an author and the knowledge already known by a
-reader. 
+information content (also known as entropy :cite:`Shannon1951`) only
+differs from zero when the information is present with its author but
+absent with its recipient.  *Knowledge*, in contrast to information, is not
+zero if it is present in both, author and reader.  Information is the
+difference between the knowledge divulged by an author and the knowledge
+already known by a reader. 
 
 .. Information transfer = communication; Important for advancement => Lex is crucial
 
-Information transfer over space and time is called *communication*. To
-communicate a physical substance is modelled by an *author* and transported to its
-*reader*. Examples of physical substance are electromagnetic waves, sounds of
-speech, gestures, pictures, letters on paper, or files on a hard drive
-Communication is the basis for *cooperation* of groups of organisms or
-components, such as bees in a beehive, an ant colony, human society, or
-autonomous robots.  Consequently, the design of effective lexical structures
-and the implementation of lexical analysis is crucial for any kind of
-advancement to be achieved by cooperating entities.
+The process of transferring information over space and time is known as
+communication. In this process, a physical substance is modelled by an author
+and then transported to its recipient.  Examples of physical substance are
+electromagnetic waves, sounds of speech, gestures, pictures, letters on paper,
+or files on a hard drive Communication is the basis for
+*cooperation* of groups of organisms or components, such as
+bees in a beehive, an ant colony, human society, or autonomous
+robots.  
+Therefore, the task of designing efficient lexical structures and implementing
+methods of lexical analysis takes center stage. It's this intricate dance of
+encoding and decoding that drives the advancements in cooperative systems, be
+it in natural language processing, compiler design, or any kind of communication
+protocols. The progression of these systems ultimately hinges on our ability to
+improve and innovate the way we handle lexical analysis.
 
 In the history of human civilization the introduction of new more efficient
 writing systems enacted dramatic turning points in cultural development
-:cite:`Logan1986alphabet`.  A crucial role in the efficiency of a writing
-system is the size of the alphabet.  A reduced set of symbols facilitates
-learning and supports distinctness.  First writing systems
+:cite:`Logan1986alphabet`.  The size of the alphabet plays a crucial role in
+the efficiency of a writing system. Having a reduced set of symbols can
+facilitate learning and promote distinctness.  First writing systems
 :cite:`CoulmanFlorian1989` were pictographic. They may have been used for
 bookkeeping in agriculture to compensate human forgetfulness. Quickly writing
 became the pillar of efficient economics and administration. Pictures convey
-information relying on the reader's intuition [#f3]_\ .
-However, for communication to happen, author and reader must share a cultural
-context [#f4]_\ .  Further, the space of describable things is restricted by
-the set of used pictures. Later proto-writing systems
-:cite:`Robinson2009writing` used symbols to convey specific information. 
+information relying on the reader's intuition [#f3]_\ .  However, for
+communication to happen, author and reader must share a cultural context
+[#f4]_\ .  Further, the space of describable things is restricted by the set of
+used pictures. Later proto-writing systems :cite:`Robinson2009writing` used
+symbols to convey specific information. 
 
 Logographic systems, such as Hieroglyphs associate symbols with a grammatical
 word. They were used to record customs and living conditions.  When humans
@@ -111,8 +119,7 @@ systems in history is shown in
     Nabatean-Arabic      phonetic              600 BCE               22
     Maya Hieroglyphs     logographic           300 BCE               approx. 700              
     Devanagari           syllabic              100-400 CE            47 
-    Binary Code          digital               approx. 1900           2                          
-    Klingon\ [#f5]_      alphabetic            1979                  26
+    Binary Code [#f9]_   digital               approx. 1700          2                          
     ===================  ====================  ==================  ====================
 
 Lexical structures are also found in nature. With the discovery of
@@ -155,17 +162,19 @@ of lexical structures.
 State Machines
 --------------
 
-:numref:`fig:state-machine-students-life` shows a state machine
-representing the slightly idealized daily life of a student. His states are
-'study', 'eat', and 'sleep' as they are shown as names framed by *circles*.
+State machines are intrinsically connected to the concept of lexical 
+analysis of sequential data streams. Let the concept be explained by the
+example of the life the ideal student as shown in 
+:numref:`fig:state-machine-students-life`.  His states are
+'study', 'eat', and 'sleep'. In the graph those states are shown as names framed by *circles*.
 *Arrows* between the states signify transitions between those states which are
 triggered by a finite set of *events*.  Such events are specified as *annotations
-to the arrows*, namely: the student feeling *hunger*, *fatigue*, *satiety*, and
+to the arrows*.  In this example they are *hunger*, *fatigue*, *satiety*, and
 an alarm clock that *buzz*-es. An interpretation goes as follows. Assume, the
-student is in state *sleep*. When the alarm clock *buzz*-es, he enters the
-state *study*. He continues until *hunger* emerges, or he experiences
-*fatigue*. The first event causes him to *eat* the latter causes him to
-*sleep*, etc.
+student is in state *sleep*. The graph describes the student's behavior as follows:  
+when the alarm clock *buzz*-es, he enters the state *study*. He continues until *
+hunger* emerges, or he experiences *fatigue*. The first event causes him to *eat* 
+the latter causes him to *sleep*, etc.
 
 .. _fig:state-machine-students-life:
 
@@ -175,13 +184,13 @@ state *study*. He continues until *hunger* emerges, or he experiences
    
    Description of a student's life in terms of a state machine.
 
-
-A state machine is defined by of a set of *states*, an explicit *initial
-state*, a finite set of *events*, *transition rules*, and *actions* that are
-applied upon transitions :cite:`Arbib1972`.  A state in the state machine can
-be either *active* or *inactive* indicating its ability to react to incoming
-events. A state machine exhibits behavior by activation and deactivation of
-states as reaction to events specified as 'transition map'. 
+A state machine is defined by several elements. These include
+a set of states, an explicit initial state, a finite set of events, transition
+rules, and actions that are applied during transitions :cite:`Arbib1972`.  
+A state in the state machine can be either *active* or *inactive* indicating 
+its ability to react to incoming events. A state machine exhibits behavior 
+by activation and deactivation of states as reaction to events specified 
+as 'transition map'. 
 
 Transition Map:
    A transition map of an active state determines what event causes what
@@ -283,18 +292,13 @@ process of lexical analysis.
 
 .. [#f6] Egyptian hieroglyphs also contain syllabic and alphabetic symbols.
 
-.. [#f5] Fictive language from the Star Trek™ television show. It has been 
-         been defined in several norms such as ISO 639-2 (Library of Congress) 
-         and 639-3 (SIL international). In the present text, it is metioned out 
-         of humorous intent.
-
 .. [#f1] Indeed, Quex first produces a so called NFA that combines all
          concurrent pattern matches in one single state machine. Then, 
          it applies powerset construction :cite:`Rabin:1959:FAD` to generate 
          a state machine where only one state is active at a time.
 
 .. [#f2] In computer science, the expression 'lexeme' corresponds to a 'form of
-         a lexeme' in linguistics TODO:Cite Both!:.
+         a lexeme' in linguistics :cite:`Bloomfield`.
 
 .. [#f3] The popularity of the phrase *"A picture is worth a thousand words"*
          :cite:`TessFlanders1911` documents the human's comfort conveying 
@@ -308,4 +312,8 @@ process of lexical analysis.
          storage diskette, namely 💾. The kids, at the time of this reading,
          are probably not able to associate this symbol with any meaning, 
          simply because diskettes are no longer in use at all.
+
+.. [#f9] In western culture, first traces of a binary code go back to Leibniz
+         :cite:`Leibniz1703`.
+
 

@@ -1,0 +1,37 @@
+/* -*- C++ -*-  vim: set syntax=cpp:
+ * (C) 2007-2008 Frank-Rene Schaefer  */
+#ifndef  QUEX_INCLUDE_GUARD_LIB_QUEX__CONVERTER__ICONV__CONVERTER_ICONV
+#define  QUEX_INCLUDE_GUARD_LIB_QUEX__CONVERTER__ICONV__CONVERTER_ICONV
+
+#include "Simple/lib/quex/converter/Converter"
+#include "Simple/lib/quex/converter/iconv/special_headers.h"
+
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    quex_Converter base;
+ 
+
+    iconv_t                    handle;
+
+
+} quex_Converter_IConv;
+
+extern quex_Converter* 
+quex_Converter_IConv_new(size_t      LexatomSize_bit,
+                                   const char* FromEncoding, 
+                                   const char* ToEncoding);
+extern bool 
+quex_Converter_IConv_construct(quex_Converter_IConv* me, 
+                                         size_t                           LexatomSize_bit, 
+                                         const char*                      FromEncoding, 
+                                         const char*                      ToEncoding);
+extern bool
+quex_Converter_IConv_construct_from_BOM(quex_Converter_IConv* me, 
+                                                  size_t                           LexatomSize_bit, 
+                                                  E_ByteOrderMark                  BomId);
+
+
+
+#endif /*  QUEX_INCLUDE_GUARD_LIB_QUEX__CONVERTER__ICONV__CONVERTER_ICONV */

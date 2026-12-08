@@ -1,0 +1,62 @@
+/* -*- C++ -*-  vim:set syntax=cpp: 
+ *
+ * (C) 2004-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_Easy__ANALYZER__MODE
+#define QUEX_INCLUDE_GUARD_Easy__ANALYZER__MODE
+
+#include "easy/lib/definitions"
+#include "easy/lib/buffer/Buffer"
+
+
+    
+
+   struct Easy_tag;
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT Easy_Mode_tag {  
+    const char* name;
+
+
+    void (*on_entry)(struct Easy_tag*, const struct Easy_Mode_tag* FromMode);
+    void (*on_exit)(struct Easy_tag*, const struct Easy_Mode_tag* ToMode);
+#   ifdef QUEX_OPTION_ASSERTS
+    bool (*has_base)(const struct Easy_Mode_tag* Mode);
+    bool (*has_entry_from)(const struct Easy_Mode_tag* Mode);
+    bool (*has_exit_to)(const struct Easy_Mode_tag* Mode);
+#   endif
+
+    Easy_Buffer_event_callbacks buffer_callbacks;
+
+    /* Choose the analyzer function to be the last, because it has a unique
+     * signature. The function pointers are assigned in a table. If the 
+     * content of this class changes, any mismatch of pointers is likely
+     * to trigger a compilation error, thus signalling that the setup is
+     * incorrect.                                                        */
+    Easy_AnalyzerFunctionP      analyzer_function;
+} Easy_Mode;
+
+ void
+Easy_Mode_uncallable_analyzer_function(struct Easy_tag*);
+
+
+
+ void
+Easy_Mode_on_entry_exit_null_function(struct Easy_tag*, const Easy_Mode*);
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT {
+    const Easy_Mode** begin;
+    const Easy_Mode** end;
+    const Easy_Mode** memory_end;
+} Easy_ModeStack;
+
+ bool  Easy_ModeStack_construct(Easy_ModeStack* me,
+                                                 const size_t          N);
+ void  Easy_ModeStack_destruct(Easy_ModeStack* me);
+ void  Easy_ModeStack_resources_absent_mark(Easy_ModeStack* me);
+ bool  Easy_ModeStack_resources_absent(Easy_ModeStack* me);
+ void  Easy_ModeStack_print(Easy_ModeStack* me);
+
+
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__ANALYZER__QUEX_MODE */

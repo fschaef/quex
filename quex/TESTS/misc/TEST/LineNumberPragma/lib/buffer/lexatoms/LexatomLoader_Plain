@@ -1,0 +1,28 @@
+/*  -*- C++ -*-  vim: set syntax=cpp: */
+/* (C) 2008 Frank-Rene Schaefer*/
+#ifndef  QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__LEXATOMS__LEXATOM_LOADER_PLAIN
+#define  QUEX_INCLUDE_GUARD_LineNumberPragma__BUFFER__LEXATOMS__LEXATOM_LOADER_PLAIN
+/**/
+
+
+#include <cerrno>
+#include <stdexcept>
+
+
+#include "LineNumberPragma/lib/definitions"
+#include "LineNumberPragma/lib/buffer/Buffer"
+#include "LineNumberPragma/lib/buffer/lexatoms/LexatomLoader"
+#include "LineNumberPragma/lib/quex/byte_loader/ByteLoader"
+
+
+
+typedef struct QUEX_SETTING_USER_CLASS_DECLARATION_EPILOG_EXT LineNumberPragma_LexatomLoader_Plain_tag {
+    LineNumberPragma_LexatomLoader     base;
+} LineNumberPragma_LexatomLoader_Plain;
+
+inline LineNumberPragma_LexatomLoader*
+LineNumberPragma_LexatomLoader_Plain_new(quex::ByteLoader* byte_loader);
+
+
+
+#endif /* __INCLUDE_GUARD__QUEX_BUFFER_INPUT_STRATEGY_PLAIN__ */

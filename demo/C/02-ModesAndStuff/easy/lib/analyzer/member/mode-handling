@@ -1,0 +1,27 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef QUEX_INCLUDE_GUARD_Easy__ANALYZER__MEMBER__MODE_HANDLING
+#define QUEX_INCLUDE_GUARD_Easy__ANALYZER__MEMBER__MODE_HANDLING
+
+#include "easy/lib/definitions"
+#include "easy/lib/analyzer/Mode"
+
+
+
+/* Read Access */
+ const Easy_Mode*   Easy_MF_mode(struct Easy_tag* me);
+ void               Easy_MF_set_mode_brutally(struct Easy_tag*     me,
+                                                               const Easy_Mode*  Mode);
+ void               Easy_MF_enter_mode(struct Easy_tag*    me,
+                                                        const Easy_Mode* TargetMode);
+
+/* Changing Modes with stack */ 
+ void        Easy_MF_pop_mode(struct Easy_tag* me);
+ void        Easy_MF_pop_drop_mode(struct Easy_tag* me);
+ void        Easy_MF_push_mode(struct Easy_tag* me, Easy_Mode* new_mode);
+  
+
+
+#endif /* QUEX_INCLUDE_GUARD_Easy__ANALYZER__MEMBER__MODE_HANDLING */
+

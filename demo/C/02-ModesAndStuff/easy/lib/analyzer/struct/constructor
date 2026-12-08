@@ -1,0 +1,50 @@
+/* -*- C++ -*- vim: set syntax=cpp:
+ * (C) 2005-2010 Frank-Rene Schaefer
+ * ABSOLUTELY NO WARRANTY              */
+#ifndef  QUEX_INCLUDE_GUARD_Easy__ANALYZER__STRUCT__CONSTRUCTOR
+#define  QUEX_INCLUDE_GUARD_Easy__ANALYZER__STRUCT__CONSTRUCTOR
+
+#include "easy/lib/definitions"
+#include "easy/lib/buffer/Buffer"
+
+ 
+
+
+ void Easy_from_file_name(
+                                  struct Easy_tag*     me,
+                                  const char*             Filename, 
+                                  quex_Converter*   converter);
+
+
+ void Easy_from_ByteLoader(
+                                  struct Easy_tag*     me,
+                                  quex_ByteLoader*  byte_loader,
+                                  quex_Converter*   converter);
+
+ void Easy_from_memory(
+                                  struct Easy_tag* me,
+                                  Easy_lexatom_t*  BufferMemoryBegin, 
+                                  size_t              BufferMemorySize,
+                                  Easy_lexatom_t*  BufferEndOfFileP); 
+
+/* Basic constructions ________________________________________________________
+ *                                                                           */
+ bool Easy_construct_all_but_buffer(struct Easy_tag* me, 
+                                                     bool                CallUserConstructorF);
+ void Easy_destruct(struct Easy_tag* me); 
+ void Easy_destruct_all_but_buffer(struct Easy_tag* me);
+ void Easy_all_but_buffer_resources_absent_mark(struct Easy_tag* me);
+
+ void Easy_MF_collect_user_memory(struct Easy_tag* me, 
+                                                   Easy_lexatom_t** user_buffer_memory_p);
+ bool Easy_MF_resources_absent(struct Easy_tag* me);
+ void Easy_MF_resources_absent_mark(struct Easy_tag* me);
+
+
+extern      bool Easy_user_constructor(struct Easy_tag*);
+extern      void Easy_user_destructor(struct Easy_tag*);
+
+ 
+
+#endif /*  QUEX_INCLUDE_GUARD_Easy__ANALYZER__STRUCT__CONSTRUCTOR */
+
